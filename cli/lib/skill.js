@@ -1,7 +1,7 @@
 /**
  * Community skill management — install/list/remove skills from npm.
  *
- * Convention: skill packages MUST be named `bear-craft-skill-*` (legacy `claude-craft-skill-*` accepted in 10.x) and ship
+ * Convention: skill packages MUST be named `bear-craft-skill-*` and ship
  * at least one Markdown file at `skills/*.md` or a root `SKILL.md`. The CLI
  * delegates the download to `npm install` (no custom registry) and then
  * symlinks the package's skills into `.claude/skills/<name>/` on the target
@@ -25,13 +25,10 @@ import c from './colors.js';
 import { assertSafeTarget } from './path-safety.js';
 
 const SKILL_PREFIX = 'bear-craft-skill-';
-// Préfixe d'avant le renommage (claude-craft → bear-craft) : accepté en 10.x, retiré en 11.0.
-const LEGACY_SKILL_PREFIX = 'claude-craft-skill-';
 const COMMUNITY_DIR = path.join('.claude', 'skills', 'community');
 
 /**
- * Validate a skill package name follows the `bear-craft-skill-*` convention
- * (legacy `claude-craft-skill-*` still accepted in 10.x).
+ * Validate a skill package name follows the `bear-craft-skill-*` convention.
  * Allows optional npm scopes (e.g. `@org/bear-craft-skill-foo`).
  * @param {string} pkg
  * @returns {{ pkg: string, shortName: string }}
@@ -50,11 +47,10 @@ export function validateSkillPackageName(pkg) {
     if (slash === -1) throw new Error(`skill add: invalid scoped name "${pkg}"`);
     unscoped = baseName.slice(slash + 1);
   }
-  const prefix = [SKILL_PREFIX, LEGACY_SKILL_PREFIX].find((p) => unscoped.startsWith(p));
-  if (!prefix) {
+  if (!unscoped.startsWith(SKILL_PREFIX)) {
     throw new Error(`skill add: package name must start with "${SKILL_PREFIX}" (got "${unscoped}")`);
   }
-  const shortName = unscoped.slice(prefix.length);
+  const shortName = unscoped.slice(SKILL_PREFIX.length);
   if (!/^[a-z0-9][a-z0-9-]*$/.test(shortName)) {
     throw new Error(`skill add: invalid skill short-name "${shortName}"`);
   }

@@ -1,4 +1,4 @@
-#compdef bear-craft claude-craft
+#compdef bear-craft
 # Bear Craft - Zsh Completion
 # Installation: copy to $fpath directory (e.g., /usr/local/share/zsh/site-functions/)
 

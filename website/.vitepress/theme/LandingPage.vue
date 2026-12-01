@@ -244,8 +244,7 @@ function changeLanguage(lang) {
 }
 
 onMounted(() => {
-  // `claude_craft_lang` : clé d'avant le renommage en bear-craft (10.0.0), relue une fois migrée.
-  const saved = localStorage.getItem('bear_craft_lang') ?? localStorage.getItem('claude_craft_lang')
+  const saved = localStorage.getItem('bear_craft_lang')
   const browser = navigator.language.split('-')[0]
   if (saved && availableLangs.includes(saved)) {
     currentLang.value = saved

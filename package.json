@@ -5,9 +5,7 @@
   "type": "module",
   "main": "cli/index.js",
   "bin": {
-    "bear-craft": "./cli/index.js",
-    "claude-craft": "./cli/index.js"
-  },
+    "bear-craft": "./cli/index.js"  },
   "publishConfig": {
     "access": "public"
   },

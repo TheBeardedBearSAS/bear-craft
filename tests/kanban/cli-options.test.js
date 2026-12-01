@@ -31,11 +31,8 @@ describe('resolveUser', () => {
   it('env wins over git', () => {
     expect(resolveUser({}, { BEAR_CRAFT_USER: 'env' }, { gitUserName: 'git' })).toBe('env');
   });
-  it('BEAR_CRAFT_USER wins over the legacy CLAUDE_CRAFT_USER', () => {
-    expect(resolveUser({}, { BEAR_CRAFT_USER: 'new', CLAUDE_CRAFT_USER: 'old' }, { gitUserName: 'git' })).toBe('new');
-  });
-  it('still reads the legacy CLAUDE_CRAFT_USER (10.x compatibility)', () => {
-    expect(resolveUser({}, { CLAUDE_CRAFT_USER: 'old' }, { gitUserName: 'git' })).toBe('old');
+  it('ignores the legacy CLAUDE_CRAFT_USER (removed in 11.0)', () => {
+    expect(resolveUser({}, { CLAUDE_CRAFT_USER: 'old' }, { gitUserName: 'git' })).toBe('git');
   });
   it('falls back to git user.name', () => {
     expect(resolveUser({}, env, { gitUserName: 'Jane Doe' })).toBe('Jane Doe');

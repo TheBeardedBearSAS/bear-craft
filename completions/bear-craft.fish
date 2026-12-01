@@ -121,6 +121,3 @@ complete -c bear-craft -n "__fish_seen_subcommand_from workflow" -a "retro" -d "
 complete -c bear-craft -n "__fish_seen_subcommand_from workflow" -a "review" -d "Review workflow"
 complete -c bear-craft -n "__fish_seen_subcommand_from workflow" -a "start" -d "Start workflow"
 complete -c bear-craft -n "__fish_seen_subcommand_from workflow" -a "status" -d "Workflow status"
-
-# Alias déprécié (retiré en 11.0) : mêmes complétions que bear-craft
-complete -c claude-craft -w bear-craft
