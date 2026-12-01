@@ -7,7 +7,7 @@ What Bear Craft costs in a Claude Code session, what it changes in the code the 
 - **Cost.** Mean cost per session fell from 0.646 $ (10.1.2) to 0.263 $ (−59 %). A bare Claude Code session costs 0.179 $ on the same tasks: Bear Craft went from 3.6× to 1.5× that mean.
 - **Code size.** Bear Craft delivers less code than a bare session (−31 %), but rule 24 alone does not explain it: without the two tasks the rule may have learned from, the candidate is at −25 %, the same as 10.1.2 (−24 %).
 - **Tests.** The tests the agent writes under Bear Craft catch 81 % of injected bugs, against 43 % for Ponytail and 41 % for a bare session. The rework kept that level (10.1.2: 80 %).
-- **Ponytail is still smaller and cheaper**: −58 % lines and −32 % cost against a bare session. Our rules that win over minimalism (analysis before code, TDD, 80 % coverage) make the agent read and write more.
+- **Ponytail is still smaller and cheaper**: −58 % lines and −32 % cost against a bare session. A likely reason, not measured: our rules that win over minimalism (analysis before code, TDD, 80 % coverage) make the agent read and write more.
 
 ## Method
 
@@ -89,7 +89,7 @@ Where the candidate does worse:
 
 - It writes **more code than a bare session** on `tmpl-fe-colorpicker` (170 against 121, a held-out task), `rate-limit`, `sql-user` and `tmpl-be-search`.
 - It writes **more code than 10.1.2** on the three React widget tasks (`tmpl-fe-colorpicker`, `tmpl-fe-dropzone`, `tmpl-fe-rating`), and slightly more on `rate-limit`, `sql-user` and `todo-null`.
-- It takes **more turns** (+28 %): with the full rule text moved out of the startup context, the agent reads it on demand.
+- It takes **more turns** (+28 %). A possible cause, not checked in the transcripts: the full rule text is now read on demand instead of being in the startup context.
 
 ## Why the cost fell: startup context
 
@@ -124,7 +124,7 @@ The mutations are simple (no industrial mutation tool) and equivalent mutants ar
 - One model (Opus 5.5), short headless sessions from a cold cache, 3 runs per task, 4 held-out tasks only. In a real project the cache stays warm between sessions: with 10.1.2, a warm session cost about 0.09 $ more than bare instead of about 0.49 $ cold (one task, n = 1).
 - Sub-agents and reviewers are not exercised: a single `claude -p` prompt rarely starts one. The `SubagentStart` injection and the review protocol are not measured here.
 - In the reference run, the `SessionStart` hook of the Bear Craft install did not show in any transcript; this was not re-checked in the final run.
-- The harness records which install each arm used by path, not by commit. The candidate install was built from the RFC-002 branches two minutes before the final run, and its rule 24, `minimal-change` and `review-protocol` files are identical to the ones merged on `main`.
+- The harness does not record which install an arm used. Two signs show the candidate had rule 24: the install built from the RFC-002 branches two minutes before the final run has rule 24, `minimal-change` and `review-protocol` files identical to the ones merged on `main`; and on `tmpl-fe-datepicker` and `vibe-password` the candidate delivered 49 and 77 lines, like an earlier pilot with rule 24 (24 and 91), not like the shorter-rules install without it (175–184 and 122–123).
 - Costs are the CLI's catalogue-price estimates; the sessions ran on a subscription.
 - The harness (adapted from Ponytail's MIT harness) and the raw transcripts are not published.
 

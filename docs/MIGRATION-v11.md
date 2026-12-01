@@ -21,8 +21,9 @@ Things to check:
   find your additions and move them to `CLAUDE.local.md` or to a rule file of your own.
 - **Your scripts, prompts or docs quote a rule's long text or link to a section of it.** Point them to
   `.claude/references/base/<topic>.md`.
-- **`.claude/CLAUDE.md` is a user file.** `update` keeps it, so it still carries the long 10.x scaffold. You can trim
-  it: the Scrum/BMAD guide now lives in `project-management/README.md`.
+- **The root `CLAUDE.md` of your project is never touched by `update`**, so it still carries the long 10.x scaffold
+  (about 6 KB of Scrum/BMAD guide, loaded in every session). You can trim it to the stack, the quality gates and a
+  pointer: the guide now lives in `project-management/README.md`.
 
 ## 2. claude-craft aliases removed
 

@@ -1,6 +1,6 @@
 # RFC-002 : Changement minimal — faire aussi bien que Ponytail (ou mieux)
 
-**Statut** : Draft — en attente de validation
+**Statut** : Implémentée — livrée en 11.0.0 (#310-#312, #317 ; carte du code écartée)
 **Créé** : 2026-11-26
 **Auteur** : The Bearded Bear
 **Branche** : `feat/minimal-change-rfc`
@@ -164,7 +164,7 @@ Le critère 2 repose sur le tri manuel des tâches de Ponytail (« logique qui e
 
 ## Question ouverte
 
-- Version cible : 10.2.0 (phases 1+3) puis 11.0.0 (phase 2, changement de structure des règles) ?
+- ~~Version cible : 10.2.0 (phases 1+3) puis 11.0.0 (phase 2) ?~~ Tranché le 2026-12-01 : **11.0.0** pour l'ensemble (phases 1-3, #310-#312, benchmark #317), avec le retrait des alias claude-craft annoncé en 10.0 (#318).
 
 ---
 
