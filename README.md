@@ -32,6 +32,10 @@ Plus **11 stack-specific reviewers** (@symfony-reviewer, @react-reviewer, @pytho
 
 A comprehensive framework for AI-assisted development with [Claude Code](https://claude.ai/code). Install standardized rules, agents, and commands for your projects across multiple technology stacks — **33 specialized agents (+39 infra agents on-demand), 82 commands across 18 namespaces, 55 skills**, all token-optimized via `context: fork` and sub-agent model routing.
 
+## What's New in v11.0.0
+
+**Règles allégées et retrait des alias claude-craft (2026-12-01, v11.0.0, version majeure) :** les règles chargées à chaque session passent de ~109 Ko à ~6 Ko, et leur texte complet est lu à la demande dans `.claude/references/base/`. Sur un banc de 240 sessions headless, le coût par session est divisé par 2,5 par rapport à la 10.1.2, avec la même qualité de tests. Nouveautés : règle 24 « minimal change » et protocole de revue commun aux reviewers. Les alias `claude-craft`, `CLAUDE_CRAFT_USER` et `claude-craft-skill-*` sont retirés. Lancez `bear-craft update` dans chaque projet. Guide : [MIGRATION-v11](docs/MIGRATION-v11.md) · benchmark : [docs/benchmarks](docs/benchmarks/2026-12-minimal-change.md) · [CHANGELOG](CHANGELOG.md#1100---2026-12-01).
+
 ## What's New in v10.1.2
 
 **Correctifs workflow et Kanban (2026-11-24, v10.1.2) :** `implement` n'invente plus le temps ni les horodatages, vérifie la PR et la CI avant `done` ; `/bear-gate:check story` peut passer après `implement` ; la règle `deny` par défaut n'empêche plus de lire `.env.dist` / `.env.example` ; les tâches transverses ont leur place dans `sprint-status.yaml` ; le Kanban lit les fichiers de tâches et les sprints clos. Détails : [CHANGELOG](CHANGELOG.md#1012---2026-11-24).

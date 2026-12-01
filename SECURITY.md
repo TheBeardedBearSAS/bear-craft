@@ -4,6 +4,7 @@
 
 | Version | Supported          |
 |---------|--------------------|
+| 11.0.x  | :white_check_mark: |
 | 10.1.x  | :white_check_mark: |
 | 10.0.x  | :white_check_mark: |
 | 9.4.x   | :white_check_mark: |

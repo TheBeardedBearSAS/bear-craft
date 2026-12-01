@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.0.0] - 2026-12-01
+
+> **Breaking.** The rules every session loads are now short, with their full text in `.claude/references/base/` (RFC-002), and the claude-craft aliases kept during 10.x are removed. Run `bear-craft update` in each project. Upgrade guide: [`docs/MIGRATION-v11.md`](docs/MIGRATION-v11.md). Benchmark (cost per session ÷ 2.5 against 10.1.2, same test quality): [`docs/benchmarks/2026-12-minimal-change.md`](docs/benchmarks/2026-12-minimal-change.md).
+
 ### Added
 
 - **Rule 24 — minimal change** (RFC-002, 5 languages, ~1.5 KB): build only what the task needs (not asked → skip; reuse the codebase, then the standard library/platform, then installed dependencies; never a new dependency for a few lines), finish everything the change breaks (callers, tests, fixtures), `shortcut:` comments for deliberate limits, a "never cut" list, and a closing line on what was skipped and the risks. SOLID, TDD and the 80% coverage still win. Full text in `.claude/references/base/minimal-change.md`. Adapted from Ponytail (MIT).
