@@ -114,6 +114,8 @@ Détail : `bear-craft-bench/content/2026-11-26-phase4-final.md`.
 Bear Craft candidat **81 %** [60..96], 10.1.2 80 %, Ponytail 43 %, sans config 41 % ; meilleur que Ponytail sur 7/11 tâches, pire sur 0 (p = 0,016).
 La refonte garde la qualité des tests intacte pour un coût par session divisé par 2,5. Détail : `bear-craft-bench/content/2026-11-26-test-quality.md`.
 
+Publication (méthode, tableaux par tâche, limites) : [`docs/benchmarks/2026-12-minimal-change.md`](../benchmarks/2026-12-minimal-change.md).
+
 #### Plan initial
 
 - Rejouer le benchmark **en un seul run** avec 4 bras (`baseline`, `ponytail`, `bearcraft-10`, `bearcraft-next`) pour neutraliser la dérive du modèle.
