@@ -289,7 +289,7 @@ jobs:
             || { echo "::error::Kanban UI (cli/kanban/client/dist) missing from package — kanban:build did not run"; exit 1; }
 
       - name: Smoke test the packed tarball
-        # Install the exact tarball that is about to be published and run both binaries.
+        # Install the exact tarball that is about to be published and run its binary.
         # Done before publishing, on the local file: the registry serves a new tarball long
         # after its metadata (more than 20 min observed on 2026-11-17), so a post-publish
         # install was flaky red although the publish had succeeded.
@@ -299,13 +299,12 @@ jobs:
           PREFIX="$(mktemp -d)"
           npm install --global --prefix "$PREFIX" --ignore-scripts "./${TARBALL}"
           INSTALLED=$("$PREFIX/bin/bear-craft" --version | tail -1)
-          LEGACY=$("$PREFIX/bin/claude-craft" --version 2>/dev/null | tail -1)
           rm -f "$TARBALL"
-          if [[ "$INSTALLED" != "$EXPECTED" || "$LEGACY" != "$EXPECTED" ]]; then
-            echo "::error::Packed tarball reports bear-craft='${INSTALLED}', claude-craft='${LEGACY}', expected '${EXPECTED}'"
+          if [[ "$INSTALLED" != "$EXPECTED" ]]; then
+            echo "::error::Packed tarball reports bear-craft='${INSTALLED}', expected '${EXPECTED}'"
             exit 1
           fi
-          echo "✓ Tarball installs; bear-craft and claude-craft report ${INSTALLED}"
+          echo "✓ Tarball installs; bear-craft reports ${INSTALLED}"
 
       - name: Publish (dry run)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}

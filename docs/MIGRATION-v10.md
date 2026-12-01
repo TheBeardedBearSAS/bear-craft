@@ -79,4 +79,4 @@ The 66 redirect stubs that printed "Obsolète (retirée en 10.0)" since 9.0 are 
 ## Removed in 11.0
 
 The `claude-craft` command, the `CLAUDE_CRAFT_USER` fallback, the `claude-craft-skill-*` prefix, the
-`ClaudeCraftCLI` export (now `BearCraftCLI`) and the old shell-lib path.
+`ClaudeCraftCLI` export (now `BearCraftCLI`) and the old shell-lib path. See [MIGRATION-v11.md](MIGRATION-v11.md).

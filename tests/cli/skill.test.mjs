@@ -23,9 +23,11 @@ describe('validateSkillPackageName', () => {
     expect(validateSkillPackageName('bear-craft-skill-foo@1.2.3').shortName).toBe('foo');
   });
 
-  it('still accepts the legacy claude-craft-skill-* prefix (10.x compatibility)', () => {
-    expect(validateSkillPackageName('claude-craft-skill-foo')).toEqual({ pkg: 'claude-craft-skill-foo', shortName: 'foo' });
-    expect(validateSkillPackageName('@acme/claude-craft-skill-bar').shortName).toBe('bar');
+  it('rejects the legacy claude-craft-skill-* prefix (removed in 11.0)', () => {
+    expect(() => validateSkillPackageName('claude-craft-skill-foo')).toThrow(/must start with "bear-craft-skill-"/);
+    expect(() => validateSkillPackageName('@acme/claude-craft-skill-bar')).toThrow(
+      /must start with "bear-craft-skill-"/
+    );
   });
 
   it('rejects names without the convention prefix', () => {

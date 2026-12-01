@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Command, skill and agent descriptions are capped at 100 characters (listed to the model in every session).
   - New content tests: rules budget, rule → reference pointers, scaffold size, description length.
 
+### Removed
+
+- **Legacy claude-craft aliases** (announced in 10.0.0, see `docs/MIGRATION-v11.md`): the `claude-craft` binary and its completions, the `CLAUDE_CRAFT_USER` fallback of the Kanban author (use `BEAR_CRAFT_USER`), the `claude-craft-skill-*` package prefix of `bear-craft skill add` (use `bear-craft-skill-*`), the `ClaudeCraftCLI` export (use `BearCraftCLI`), the `~/.local/lib/claude-craft/` shell-lib path of `install-rtk.sh` and the `claude_craft_lang` site language key.
+
 ## [10.1.2] - 2026-11-24
 
 ### Fixed

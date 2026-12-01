@@ -53,7 +53,7 @@ A comprehensive framework for AI-assisted development with [Claude Code](https:/
 
 **Claude Craft devient Bear Craft (2026-11-17, v10.0.0) :**
 
-- **Nouveau nom** : paquet `@the-bearded-bear/bear-craft`, commande `bear-craft` (l'alias `claude-craft` reste en 10.x), dépôt `TheBeardedBearSAS/bear-craft`, plugins et marketplace `bear-craft`. Claude Code réserve le préfixe `claude-` aux plugins d'Anthropic.
+- **Nouveau nom** : paquet `@the-bearded-bear/bear-craft`, commande `bear-craft` (l'alias `claude-craft` est retiré en 11.0), dépôt `TheBeardedBearSAS/bear-craft`, plugins et marketplace `bear-craft`. Claude Code réserve le préfixe `claude-` aux plugins d'Anthropic.
 - **Installation par plugins Claude Code** : `bear-craft install` installe dans le projet les plugins de la langue choisie (5 langues, 35 plugins chacune), puis copie les règles. Commandes, agents et skills portent **le même nom quel que soit le canal** : `/bear-react:check`, `/bear-workflow:plan`, `bear-common:tdd-coach`. Infra en plugins (`/bear-docker:architecture`…), hooks en plugins dédiés (`bear-hooks`, `bear-hooks-full`, `bear-hooks-memory`). Nouvelle commande `bear-craft sync` après un clone. Prérequis : Claude Code (`claude`).
 - **Retraits** : les stubs de redirection dépréciés depuis la 9.0 disparaissent (table de correspondance dans le guide de migration) ; `bear-craft update` les nettoie.
 - **Migration** : `bear-craft update` convertit une installation 9.x (fichiers de l'utilisateur conservés). Guide : [MIGRATION-v10](docs/MIGRATION-v10.md). Détails : [CHANGELOG](CHANGELOG.md#1000---2026-11-17).
@@ -64,7 +64,7 @@ A comprehensive framework for AI-assisted development with [Claude Code](https:/
 
 - **Claude Code** : minimum de sécurité relevé à 2.1.325 (contournements de permissions Bash/sandbox corrigés en 2.1.323 et 2.1.325), version recommandée 2.1.326 ; `bear-craft doctor` échoue sous le minimum, et chaque plugin déclare `engines["claude-code"]: ">=2.1.325"`.
 - **Hooks** : les trois gardes de sécurité bloquent l'appel d'outil si leur script manque, plante ou dépasse son timeout (`onFailure: "block"`) ; la réinstallation met à niveau les projets existants.
-- **Annonce** : Claude Craft devient **bear-craft** en 10.0.0 (paquet `@the-bearded-bear/bear-craft`, commande `bear-craft`, alias `claude-craft` conservé en 10.x). Détails : [CHANGELOG](CHANGELOG.md#940---2026-11-17).
+- **Annonce** : Claude Craft devient **bear-craft** en 10.0.0 (paquet `@the-bearded-bear/bear-craft`, commande `bear-craft`, alias `claude-craft` retiré en 11.0). Détails : [CHANGELOG](CHANGELOG.md#940---2026-11-17).
 
 ## What's New in v9.3.0
 

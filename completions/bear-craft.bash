@@ -86,4 +86,4 @@ _bear_craft_completions() {
     fi
 }
 
-complete -F _bear_craft_completions bear-craft claude-craft
+complete -F _bear_craft_completions bear-craft
