@@ -91,7 +91,7 @@
     {
       "name": "bear-flutter",
       "source": "./marketplaces/en/plugins/bear-flutter",
-      "description": "Flutter / Dart 3.47 / Dart 3.13: Mobile Dart with BLoC v9, Riverpod 3, Material 3, Impeller. Audit and generation commands, reviewer agent and stack skills.",
+      "description": "Flutter / Dart 3.50 / Dart 3.14: Mobile Dart with BLoC v9, Riverpod 3, Material 3, Impeller. Audit and generation commands, reviewer agent and stack skills.",
       "version": "11.0.0",
       "category": "technology-stack",
       "keywords": [
@@ -221,7 +221,7 @@
     {
       "name": "bear-paperclip",
       "source": "./marketplaces/en/plugins/bear-paperclip",
-      "description": "Paperclip 2026.1106.0: Governance-first integration platform (control plane + adapters). Audit and generation commands, reviewer agent and stack skills.",
+      "description": "Paperclip 2026.1202.0: Governance-first integration platform (control plane + adapters). Audit and generation commands, reviewer agent and stack skills.",
       "version": "11.0.0",
       "category": "technology-stack",
       "keywords": [
@@ -247,7 +247,7 @@
     {
       "name": "bear-php",
       "source": "./marketplaces/en/plugins/bear-php",
-      "description": "PHP 8.5: Backend PHP 8.5 with PSR-12, PHPStan, Pest PHP. Audit and generation commands, reviewer agent and stack skills.",
+      "description": "PHP 8.6: Backend PHP 8.6 with PSR-12, PHPStan, Pest PHP. Audit and generation commands, reviewer agent and stack skills.",
       "version": "11.0.0",
       "category": "technology-stack",
       "keywords": [
@@ -351,7 +351,7 @@
     {
       "name": "bear-symfony",
       "source": "./marketplaces/en/plugins/bear-symfony",
-      "description": "Symfony / PHP 8.1 / PHP 8.4+: PHP backend with Clean Architecture, DDD, API Platform. Audit and generation commands, reviewer agent and stack skills.",
+      "description": "Symfony / PHP 8.2 / PHP 8.4+: PHP backend with Clean Architecture, DDD, API Platform. Audit and generation commands, reviewer agent and stack skills.",
       "version": "11.0.0",
       "category": "technology-stack",
       "keywords": [
@@ -364,7 +364,7 @@
     {
       "name": "bear-tauri",
       "source": "./marketplaces/en/plugins/bear-tauri",
-      "description": "Tauri 2.12: Desktop & mobile apps: Rust core + web frontend, capabilities/permissions, plugins, signed updater. Audit and generation commands, reviewer agent and stack skills.",
+      "description": "Tauri 2.13: Desktop & mobile apps: Rust core + web frontend, capabilities/permissions, plugins, signed updater. Audit and generation commands, reviewer agent and stack skills.",
       "version": "11.0.0",
       "category": "technology-stack",
       "keywords": [
@@ -403,7 +403,7 @@
     {
       "name": "bear-vercel",
       "source": "./marketplaces/en/plugins/bear-vercel",
-      "description": "Vercel 65.14.0: Framework-agnostic deployment platform: vercel.json, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage. Audit and generation commands, reviewer agent and stack skills.",
+      "description": "Vercel 68.4.0: Framework-agnostic deployment platform: vercel.json, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage. Audit and generation commands, reviewer agent and stack skills.",
       "version": "11.0.0",
       "category": "technology-stack",
       "keywords": [
@@ -416,7 +416,7 @@
     {
       "name": "bear-vite",
       "source": "./marketplaces/en/plugins/bear-vite",
-      "description": "Vite 8.3: Framework-agnostic build tool: vanilla JS/TS, library authoring, multi-page apps. Audit and generation commands, reviewer agent and stack skills.",
+      "description": "Vite 8.4: Framework-agnostic build tool: vanilla JS/TS, library authoring, multi-page apps. Audit and generation commands, reviewer agent and stack skills.",
       "version": "11.0.0",
       "category": "technology-stack",
       "keywords": [

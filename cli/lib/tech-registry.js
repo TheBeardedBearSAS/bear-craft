@@ -147,7 +147,7 @@ const TECH_REGISTRY = {
   php: {
     name: 'php',
     displayName: 'PHP',
-    desc: 'Backend PHP 8.5 with PSR-12, PHPStan, Pest PHP',
+    desc: 'Backend PHP 8.6 with PSR-12, PHPStan, Pest PHP',
     namespace: 'php',
     i18nDir: 'PHP',
     installScript: 'install-php-rules.sh',
