@@ -10,7 +10,7 @@ $ARGUMENTS (optional: path to project to analyze)
 
 ## MISSION
 
-Audit the architecture of a Tauri v2 application (stable line 2.12; Tauri 3 alpha is out of scope). Stance: **a thin, typed IPC boundary between a Rust core (`src-tauri/`) and a frontend-agnostic web UI (`src/`)**. Commands are small adapters over plain Rust modules; the frontend never reaches the OS directly except through declared commands and permissions. UI-framework concerns (React, Vue, Svelte, Vite config) are audited with the matching stack, not here.
+Audit the architecture of a Tauri v2 application (stable line 2.13; Tauri 3 alpha is out of scope). Stance: **a thin, typed IPC boundary between a Rust core (`src-tauri/`) and a frontend-agnostic web UI (`src/`)**. Commands are small adapters over plain Rust modules; the frontend never reaches the OS directly except through declared commands and permissions. UI-framework concerns (React, Vue, Svelte, Vite config) are audited with the matching stack, not here.
 
 All commands run in Docker (`docker compose exec app ...`). Building and running the GUI requires a display and the platform WebView libraries; audit static structure in the container and run the app on the target OS when runtime behavior must be verified.
 
@@ -29,7 +29,7 @@ Checklist:
 - [ ] `src-tauri/src/main.rs` is a stub that only calls `app_lib::run()` (the library name set in `[lib]`); all logic lives in `src/lib.rs`
 - [ ] `lib.rs` exposes `pub fn run()` annotated with `#[cfg_attr(mobile, tauri::mobile_entry_point)]` (required for iOS/Android, harmless on desktop)
 - [ ] `src-tauri/Cargo.toml` declares a `[lib]` section with the crate types Tauri requires and a library name distinct from the package name
-- [ ] `rust-version` (MSRV) declared and compatible with Tauri 2.12 (`1.90`)
+- [ ] `rust-version` (MSRV) declared and compatible with Tauri 2.13 (`1.92`)
 - [ ] Generated schemas (`gen/schemas/`) are not hand-edited; `Cargo.lock` committed
 - [ ] `tauri.conf.json` has a reverse-DNS `identifier` and a `build` section (`frontendDist`, `devUrl`, `beforeDevCommand`, `beforeBuildCommand`) that matches the frontend toolchain
 

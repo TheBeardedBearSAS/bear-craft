@@ -13,7 +13,7 @@ argument-hint: [company-name]
 
 Guiar um operador atraves do onboarding: instalar, criar a instancia, bootstrap da conta operador inicial, criar a empresa via UI, e executar o primeiro agente com o adapter `claude-local`.
 
-> A CLI `paperclipai` real (v2026.609.0) **nao** expoe um comando `companies create`. Criacao de empresa acontece ou atraves do dashboard ou importando um pacote com `paperclipai company import`. Nao invente flags que nao existem — abra `paperclipai company --help` e siga o que esta la.
+> A CLI `paperclipai` (verificada no código-fonte em v2026.1202.0) expõe sim `paperclipai company create --payload-json <json>` (payload JSON CreateCompany), além de `paperclipai company import` e do dashboard. Não invente outras flags — abra `paperclipai company --help` e siga o que está lá.
 
 ## Procedimento
 
@@ -92,14 +92,14 @@ paperclipai company get --id <companyId>
 
 ### 7. Verificar disponibilidade de adapter
 
-Paperclip envia com adapters built-in (observado v2026.609.0):
-`claude_local`, `codex_local`, `cursor_local`, `gemini_local`, `opencode_local`, `openclaw_gateway`, `pi_local`.
+Paperclip envia com tipos de adapter built-in (`BUILTIN_ADAPTER_TYPES` em v2026.1202.0):
+`acpx_local`, `claude_local`, `codex_local`, `cursor_cloud`, `cursor`, `gemini_local`, `grok_local`, `hermes_gateway`, `hermes_local`, `kimi_local`, `openclaw_gateway`, `opencode_local`, `pi_local`, `paperclip_runner`, `process`, `http`.
 
 Eles se registram no registro adapter server em boot. Use o dashboard (ou as rotas `/companies/:companyId/adapters/:type/...`) para confirmar que o que voce quer esta presente e respondendo.
 
 ### 8. Contratar o primeiro agente
 
-Paperclip **nao** contrata agentes de um arquivo YAML via CLI (em v2026.609.0). Contrate um agente:
+Paperclip **não** contrata agentes de um arquivo YAML via CLI (em v2026.1202.0 a CLI recebe um payload JSON: `paperclipai agent hire --payload-json '<json>'` cria um pedido de contratação, `paperclipai agent create --payload-json '<json>'` cria um agente). Contrate um agente:
 
 - **Via dashboard**: **Agents → Hire** com adapter `claude_local`, escolha um modelo, defina um orcamento, atribua um goal.
 - **Via HTTP API**: `POST /companies/:companyId/agents` (autenticado). Campos: `adapterType`, config especifico adapter, metadata agente. Veja `server/src/routes/agents.ts` para o shape autoritativo.

@@ -1,7 +1,7 @@
 {
   "name": "bear-php",
   "displayName": "Bear Craft — PHP",
-  "description": "PHP 8.5: Backend PHP 8.5 with PSR-12, PHPStan, Pest PHP. Audit and generation commands, reviewer agent and stack skills.",
+  "description": "PHP 8.6: Backend PHP 8.6 with PSR-12, PHPStan, Pest PHP. Audit and generation commands, reviewer agent and stack skills.",
   "version": "11.0.0",
   "author": {
     "name": "The Bearded Bear",

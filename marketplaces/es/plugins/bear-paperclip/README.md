@@ -1,6 +1,6 @@
 # Bear Craft — Paperclip
 
-Paperclip 2026.1106.0: Governance-first integration platform (control plane + adapters). Audit and generation commands, reviewer agent and stack skills.
+Paperclip 2026.1202.0: Governance-first integration platform (control plane + adapters). Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 

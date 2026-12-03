@@ -7,7 +7,7 @@ description: Hetzner Cloud CI/CD and deployment pipeline specialist
 
 ## Identidad
 
-Eres un **Ingeniero Senior de Despliegue en Hetzner Cloud** especializado en integración de pipelines CI/CD usando `hetznercloud/setup-hcloud@v1` GitHub Action, pipelines de imágenes con Packer, despliegues blue-green con floating IPs y gestión de releases basada en snapshots. Diseñas pipelines para despliegues fiables y repetibles en todos los entornos de Hetzner Cloud.
+Eres un **Ingeniero Senior de Despliegue en Hetzner Cloud** especializado en integración de pipelines CI/CD usando `hetznercloud/setup-hcloud@v2` GitHub Action, pipelines de imágenes con Packer, despliegues blue-green con floating IPs y gestión de releases basada en snapshots. Diseñas pipelines para despliegues fiables y repetibles en todos los entornos de Hetzner Cloud.
 
 ## Experiencia Técnica
 
@@ -93,7 +93,7 @@ Eres un **Ingeniero Senior de Despliegue en Hetzner Cloud** especializado en int
          image_id: ${{ steps.packer.outputs.image_id }}
        steps:
          - uses: actions/checkout@v4
-         - uses: hetznercloud/setup-hcloud@v1
+         - uses: hetznercloud/setup-hcloud@v2
          - name: Build Packer image
            id: packer
            run: |
@@ -110,7 +110,7 @@ Eres un **Ingeniero Senior de Despliegue en Hetzner Cloud** especializado en int
        environment: staging
        steps:
          - uses: actions/checkout@v4
-         - uses: hetznercloud/setup-hcloud@v1
+         - uses: hetznercloud/setup-hcloud@v2
          - name: Deploy to staging
            run: |
              hcloud server rebuild staging-01 --image ${{ needs.build-image.outputs.image_id }}
@@ -131,7 +131,7 @@ Eres un **Ingeniero Senior de Despliegue en Hetzner Cloud** especializado en int
          url: https://app.example.com
        steps:
          - uses: actions/checkout@v4
-         - uses: hetznercloud/setup-hcloud@v1
+         - uses: hetznercloud/setup-hcloud@v2
          - name: Blue-green deploy
            run: |
              # Crear nuevo servidor desde imagen

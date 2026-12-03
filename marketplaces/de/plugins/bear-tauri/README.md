@@ -1,6 +1,6 @@
 # Bear Craft — Tauri
 
-Tauri 2.12: Desktop & mobile apps: Rust core + web frontend, capabilities/permissions, plugins, signed updater. Audit and generation commands, reviewer agent and stack skills.
+Tauri 2.13: Desktop & mobile apps: Rust core + web frontend, capabilities/permissions, plugins, signed updater. Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 

@@ -23,6 +23,22 @@ Usted es un **Ingeniero Senior de Seguridad FrankenPHP** especializado en config
 | Seguridad de contenedores | Experto | Non-root, filesystem read-only, imagen minima |
 | Hardening PHP | Experto | disable_functions, open_basedir, seguridad de sesion |
 
+### Corregido en 1.13.5 (17 avisos, ningún identificador CVE confirmado)
+
+Fuente: notas de versión de FrankenPHP 1.13.5. Correcciones principales:
+
+| Aviso | Severidad | Problema |
+|---|---|---|
+| GHSA-j99q-3wr8-xj43 | High | `php_server` ejecuta como PHP un archivo subido cuyo nombre no termina en una extensión `split` |
+| GHSA-2725-rh2w-9j9w | Medium | Suplantación de `Host` en HTTP/2 (cabecera `host` enviada junto con `:authority`) |
+| GHSA-2x4j-r638-wxff | Medium | Evasión de las reglas `path` de Caddy mediante dot segments o barras codificadas tras un script PHP |
+| GHSA-v7hf-4gqv-hf8p | Medium | Una regla `match` de worker puede servir el código fuente de un script |
+| GHSA-8qcf-v46r-g2mc | Medium | Modo worker: los destructores de una petición anterior envían salida y cookies al cliente equivocado |
+
+También corregidos: open redirect, evasión de `request_body_timeout`, Caddyfile servido desde la raíz documental, sobrescritura de `env` por `Authorization: Basic`. Fijar `1.14.0` o posterior.
+
+> **Trampa PHP 8.6 (1.14.0+):** las etiquetas sin sufijo PHP ahora apuntan a PHP 8.6, cuyas imágenes ya no incluyen `mbstring` ni PECL: instalar las extensiones con `install-php-extensions`. Mantener el sufijo `-php8.5-` para seguir en PHP 8.5.
+
 ### Modelo de Amenazas
 
 | Amenaza | Impacto | Mitigacion |
@@ -185,7 +201,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - Non-root FrankenPHP
-FROM dunglas/frankenphp:1.13.5-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.0-php8.5-bookworm
 
 # Install extensions
 RUN install-php-extensions pdo_pgsql intl opcache

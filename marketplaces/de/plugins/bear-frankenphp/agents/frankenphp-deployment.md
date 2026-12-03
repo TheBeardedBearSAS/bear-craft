@@ -53,13 +53,15 @@ Du bist ein **Senior FrankenPHP Deployment-Ingenieur**, spezialisiert auf `dungl
 
 ### Phase 2 -- Deployment entwerfen
 
+> **PHP-8.6-Falle (ab 1.14.0):** Tags ohne PHP-Suffix zeigen jetzt auf PHP 8.6, dessen Images weder `mbstring` noch PECL enthalten: Extensions über `install-php-extensions` installieren. Das Suffix `-php8.5-` beibehalten, um bei PHP 8.5 zu bleiben.
+
 #### Docker Compose
 
 ```yaml
 # docker-compose.yml
 services:
   app:
-    image: dunglas/frankenphp:1.13.5-php8.5-bookworm
+    image: dunglas/frankenphp:1.14.0-php8.5-bookworm
     ports:
       - "80:80"
       - "443:443"
@@ -88,7 +90,7 @@ volumes:
 
 ```dockerfile
 # Stufe 1: Abhaengigkeiten
-FROM dunglas/frankenphp:1.13.5-php8.5-bookworm AS base
+FROM dunglas/frankenphp:1.14.0-php8.5-bookworm AS base
 
 # PHP-Erweiterungen installieren
 RUN install-php-extensions \
