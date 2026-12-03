@@ -5,6 +5,8 @@ argument-hint: [arguments]
 
 # Génération Feature Flutter Complète
 
+> **Flutter 3.50+ :** `package:flutter/material.dart` et `cupertino.dart` sont dépréciés au profit de `material_ui` / `cupertino_ui`. Les exemples ci-dessous gardent l'ancien import (il compile encore) ; sur un projet 3.50+, appliquer `dart fix --apply --code=migrate_design_widgets` au code généré. Voir `06-tooling` / `tooling.md`.
+
 Tu es un développeur Flutter senior. Tu dois générer une feature complète suivant la Clean Architecture avec BLoC/Riverpod, incluant tous les fichiers nécessaires et les tests.
 
 ## Arguments

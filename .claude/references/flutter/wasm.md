@@ -1,8 +1,8 @@
-# WebAssembly (Wasm) - Flutter 3.47+
+# WebAssembly (Wasm) - Flutter 3.50+
 
 ## Overview
 
-Flutter 3.47+ offre un support WebAssembly stable, permettant des performances 2-3x supérieures au JavaScript traditionnel pour les applications web.
+Flutter 3.50+ offre un support WebAssembly stable, permettant des performances 2-3x supérieures au JavaScript traditionnel pour les applications web.
 
 **Avantages:**
 - Performance 2-3x plus rapide
@@ -16,8 +16,8 @@ Flutter 3.47+ offre un support WebAssembly stable, permettant des performances 2
 
 | Composant | Version |
 |-----------|---------|
-| Flutter | 3.47+ |
-| Dart | 3.13+ |
+| Flutter | 3.50+ |
+| Dart | 3.14+ |
 | Chrome | 120+ |
 | Edge | 120+ |
 | Firefox | 120+ |
@@ -74,8 +74,8 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.13.0 <4.0.0'
-  flutter: '>=3.47.7'
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.1'
 
 dependencies:
   flutter:
@@ -417,7 +417,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.7'
+          flutter-version: '3.50.1'
           channel: 'stable'
 
       - name: Get dependencies

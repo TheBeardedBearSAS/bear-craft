@@ -1,6 +1,6 @@
 # Flutter Performance (2026)
 
-**Versions :** Flutter 3.47+ | Impeller par défaut | Dart 3.13
+**Versions :** Flutter 3.50+ | Impeller par défaut | Dart 3.14
 
 ## Impeller: Moteur de rendu par défaut
 

@@ -537,11 +537,11 @@ make build-apk
 
 ---
 
-## Pontos de atenção Flutter 3.47 (2026)
+## Pontos de atenção Flutter 3.50 (2026)
 
 ### SwiftPM padrão no iOS
 
-Flutter 3.47+ usa **Swift Package Manager (SwiftPM)** como gerenciador de plugins iOS padrão, substituindo o CocoaPods (ainda suportado, mas deprecado para novos projetos).
+Flutter 3.50+ usa **Swift Package Manager (SwiftPM)** como gerenciador de plugins iOS padrão, substituindo o CocoaPods (ainda suportado, mas deprecado para novos projetos).
 
 ```bash
 # Verificar migração SwiftPM
@@ -610,11 +610,55 @@ MaterialButton(onPressed: () {}, child: Text('OK'));
 
 Executar `dart fix --apply` para migrar automaticamente as deprecações detectáveis.
 
-### Breaking changes do Flutter 3.44 e 3.47
+### Migração para `material_ui` / `cupertino_ui` (Flutter 3.50)
+
+`package:flutter/material.dart` e `package:flutter/cupertino.dart` estão **formalmente depreciados no Flutter 3.50**; as contribuições a eles estão congeladas desde a 3.44. Os substitutos são os pacotes independentes `material_ui` e `cupertino_ui` (a 1.0.0 corresponde ao código congelado do framework; adoção possível desde a 3.47).
+
+```bash
+# Automático: reescreve os imports (adicionar os pacotes ao pubspec.yaml se faltarem) e executar dart fix novamente
+dart fix --apply --code=migrate_design_widgets
+dart fix --apply
+
+# Manual
+flutter pub add material_ui
+flutter pub add cupertino_ui
+```
+
+```dart
+// Antes
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+// Depois
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
+```
+
+- **Localizações**: substituir `[GlobalCupertinoLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate]` por `GlobalMaterialLocalizations.delegates` (ou `GlobalCupertinoLocalizations.delegates` para um `CupertinoApp` exclusivamente Cupertino). `flutter_localizations` ainda exporta as classes depreciadas: remover seu import se desnecessário ou usar `show GlobalWidgetsLocalizations` para evitar `ambiguous_import`.
+- **`MaterialUiCompatibilityBridge`** (e `CupertinoUiCompatibilityBridge`): ferramenta temporária, depreciada por design; envolver o aplicativo em `MaterialApp.builder` (`// ignore: deprecated_member_use`) enquanto dependências de terceiros ainda importarem as bibliotecas antigas. Ela não corrige incompatibilidades de tipos nas APIs públicas (ex.: `ColorScheme`, `TextTheme`): migrar primeiro essas dependências.
+- **Autores de pacotes**: a migração é um breaking change para os consumidores, portanto exige um aumento de versão major.
+- **Exemplos deste framework**: os exemplos de código ainda usam `package:flutter/material.dart` (que ainda compila na 3.50, com avisos de depreciação). Em um projeto com Flutter 3.50+, executar o comando `dart fix` acima no código gerado em vez de editar cada exemplo.
+
+**Fonte:** https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
+
+### Breaking changes do Flutter 3.44, 3.47 e 3.50
 
 - **3.44**: ordem de fechamento do `RawMenuAnchor` alterada; `onReorder` obsoleto; `TextInputConnection.setStyle` obsoleto; `cacheExtent` / `cacheExtentStyle` obsoletos; `IconData` passa a ser `final`; o Android 17 ignora restrições de orientação e redimensionamento em telas grandes; `ListTile` relata um erro em debug quando envolvido por um widget colorido; projetos Android migram para Kotlin integrado; reorganização dos page transition builders.
 - **3.47**: o conteúdo OpenGL ES render-to-texture é armazenado de cima para baixo; comportamento de `Semantics` header / `headingLevel` atualizado no iOS e no Android; `describeEnum` removido (usar `Enum.name`).
-- **Anunciado, ainda não em stable**: migração para os pacotes independentes `material_ui` / `cupertino_ui`.
+- **3.50**: Material e Cupertino formalmente depreciados em favor de `material_ui` / `cupertino_ui` (ver acima); `DropdownButtonFormField` ganha `enabled` e `onChanged` passa a ser opcional; versões mínimas das ferramentas de build do Android elevadas; flags do engine restritos no modo release do Android; verificação de `Intent` mais rigorosa para os pontos de entrada do Android; hifens suaves (soft hyphens) exibidos nas quebras de linha; ordem de `WidgetSpan` alterada em texto da direita para a esquerda; `SafeArea` suporta `viewport-fit=cover` na web. Detalhes: https://docs.flutter.dev/release/breaking-changes
+
+### Web, Wasm, interop nativa e flavors (documentação Flutter 3.50)
+
+Segundo a documentação do Flutter 3.50 (https://docs.flutter.dev/release/whats-new):
+
+- **Web**: novo flag de build `--web-content-hash` para cache-busting de assets web com hash (https://docs.flutter.dev/deployment/web); um flag `--no-deprecated-js-interop` também é mencionado (consultar a documentação web para sua semântica antes de usar).
+- **Wasm em produção**: guia ampliado sobre cabeçalhos do servidor, pré-compressão, latência de cold start e carregamento de assets via CDN (https://docs.flutter.dev/deployment/web#deploy-webassembly-in-production), além da compatibilidade de navegadores.
+- **Interop nativa**: nova seção https://docs.flutter.dev/interop cobrindo Pigeon, `package:ffigen` (C / Objective-C), `package:jnigen` (Java / Kotlin) e a inclusão de código nativo via build hooks.
+- **Flavors**: novos guias para flavors de desktop no Windows e no Linux (https://docs.flutter.dev/deployment/flavors-windows, https://docs.flutter.dev/deployment/flavors-linux).
+- **Plataformas Apple**: preparação para iOS 27 / macOS 27 / Xcode 27 e guia ampliado de migração para o Swift Package Manager.
+- **Ferramentas de IA**: `package:skills_lint` e regras agênticas (https://docs.flutter.dev/ai/tools).
+
+**Fonte:** https://docs.flutter.dev/release/whats-new
 
 **Fonte:** https://docs.flutter.dev/release/breaking-changes
 
