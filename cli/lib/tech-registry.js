@@ -31,7 +31,7 @@ const TECH_REGISTRY = {
     namespace: 'symfony',
     i18nDir: 'Symfony',
     installScript: 'install-symfony-rules.sh',
-    version: '8.1 / PHP 8.4+',
+    version: '8.2 / PHP 8.4+',
     tier: 1,
   },
   flutter: {
@@ -41,7 +41,7 @@ const TECH_REGISTRY = {
     namespace: 'flutter',
     i18nDir: 'Flutter',
     installScript: 'install-flutter-rules.sh',
-    version: '3.47 / Dart 3.13',
+    version: '3.50 / Dart 3.14',
     tier: 1,
   },
   react: {
@@ -111,7 +111,7 @@ const TECH_REGISTRY = {
     namespace: 'vite',
     i18nDir: 'Vite',
     installScript: 'install-vite-rules.sh',
-    version: '8.3',
+    version: '8.4',
     tier: 3,
   },
   vercel: {
@@ -121,7 +121,7 @@ const TECH_REGISTRY = {
     namespace: 'vercel',
     i18nDir: 'Vercel',
     installScript: 'install-vercel-rules.sh',
-    version: '65.14.0',
+    version: '68.4.0',
     tier: 3,
   },
   tauri: {
@@ -131,7 +131,7 @@ const TECH_REGISTRY = {
     namespace: 'tauri',
     i18nDir: 'Tauri',
     installScript: 'install-tauri-rules.sh',
-    version: '2.12',
+    version: '2.13',
     tier: 3,
   },
   wordpress: {
@@ -151,7 +151,7 @@ const TECH_REGISTRY = {
     namespace: 'php',
     i18nDir: 'PHP',
     installScript: 'install-php-rules.sh',
-    version: '8.5',
+    version: '8.6',
     tier: 2,
     // Base layer: not offered standalone in the menu; auto-included when a PHP
     // framework (Symfony/Laravel) is selected. Avoids triple PHP coverage (audit DA-PM-03).
@@ -195,7 +195,7 @@ const TECH_REGISTRY = {
     namespace: 'paperclip',
     i18nDir: 'Paperclip',
     installScript: 'install-paperclip-rules.sh',
-    version: '2026.1106.0',
+    version: '2026.1202.0',
     tier: 2,
   },
   docker: {
@@ -205,7 +205,7 @@ const TECH_REGISTRY = {
     namespace: 'docker',
     i18nDir: 'Docker',
     installScript: 'install-docker-rules.sh',
-    version: '29.9.3',
+    version: '29.10.1',
     tier: null,
   },
   coolify: {

@@ -9,6 +9,7 @@
 # PROCÉDURE DE BUMP : modifier ICI, puis propager dans les fichiers listés, puis
 # `npm run lint:versions` pour garantir l'absence de dérive.
 #
+# 2026-12-03 (audit de fraîcheur) : Symfony 8.2 (PHP 8.4+ inchangé), Flutter 3.50 / Dart 3.14 (3.50.1), Vite 8.4, Vercel CLI 68.4.0, Tauri 2.13 (tauri 2.13.0, CLI 2.13.0, MSRV 1.92), PHP 8.6, Paperclip 2026.1202.0, Docker 29.10.1, hcloud 1.72.0, FrankenPHP 1.14.0 ; C# inchangé (.NET 11 est STS, 10 LTS reste la cible).
 # 2026-12-01 (release 11.0.0) : RFC-002 (règles courtes + texte complet dans references/base, règle 24 minimal-change, hook SubagentStart du sous-agent Plan, protocole de revue ; PRs #310-#312, benchmark #317) et retrait des alias claude-craft annoncés en 10.0 (PR #318). Aucun changement de modèles ni de versions Claude Code.
 # 2026-11-24 (release 10.1.2) : correctifs du dogfooding workflow (issues #291-#299, PRs #300-#304) : implement, gate story, règle deny .env.*, tâches transverses, Kanban. Aucun changement de modèles ni de versions Claude Code.
 # 2026-11-23 (release 10.1.1) : correctifs `bear-craft update` (issues #283 et #284, PR #285) et mises à jour Dependabot (PRs #253-#256). Aucun changement de modèles.
@@ -33,7 +34,7 @@
 # permissions Bash / OAuth MCP, Fable 5.2 par défaut ; changelog 2.1.320–2.1.322 relu) ; Fable 5.1 → 5.2 ($8/$40).
 # 2026-11-09 (release 9.2.0) : Claude Code recommandé/testé 2.1.317 → 2.1.319 (changelog 2.1.318–2.1.319 relu).
 # 2026-11-10 : ajout du stack WordPress (tier 3, plugins + thèmes blocs) — WordPress 7.1.4 (api.wordpress.org version-check), PHP min 7.4 / recommandé 8.3+, WooCommerce 11.2.2 du 2026-11-04 (module optionnel = skill woocommerce), @wordpress/scripts 37.1.0, @wordpress/env 12.1.0, WPCS 3.4.1.
-# 2026-11-09 : ajout du stack Tauri v2 (tier 3, desktop) — tauri 2.12.5 du 2026-10-21, tauri-cli / @tauri-apps/cli 2.12.4 du 2026-10-21, MSRV 1.90 ; Tauri 3.0.0-alpha.6 (2026-11-06) hors périmètre.
+# 2026-11-09 : ajout du stack Tauri v2 (tier 3, desktop) — tauri 2.12.5 du 2026-10-21, tauri-cli / @tauri-apps/cli 2.12.4 du 2026-10-21, MSRV 1.90 (relevé : tauri 2.13.0, CLI 2.13.0, MSRV 1.92 le 2026-12-03) ; Tauri 3.0.0-alpha.6 (2026-11-06) hors périmètre.
 # 2026-11-08 : ajout du stack Rust / Axum (Rust 1.99.1, édition 2024, Axum 0.8.9 du 2026-04-14, Tokio 1.54.1 du 2026-10-21, SQLx 0.9.0 du 2026-05-21).
 # 2026-11-03 (release 9.1.1) : Claude Code recommandé/testé 2.1.316 → 2.1.317 (changelog 2.1.317 relu).
 # 2026-11-01 (release 9.1.0) : Claude Code recommandé/testé 2.1.312 → 2.1.316 (changelog 2.1.313–2.1.316 relu).
@@ -41,7 +42,7 @@
 # 2026-10-28 (release 8.27.0) : Claude Code recommandé/testé 2.1.296 → 2.1.312 (changelog 2.1.297–2.1.312 relu).
 
 meta:
-  lastUpdated: '2026-11-17'
+  lastUpdated: '2026-12-03'
 
 claudeCode:
   # minimum : plancher sécurité — couvre GHSA-5j29 (2.1.129), GHSA-7835 (2.1.163),
@@ -108,23 +109,23 @@ claimScan:
 # stacks.<key>.registry DOIT être strictement égal à TECH_REGISTRY[<key>].version
 stacks:
   csharp: { registry: '10 LTS / C# 14' }
-  symfony: { registry: '8.1 / PHP 8.4+' }
-  flutter: { registry: '3.47 / Dart 3.13' }
+  symfony: { registry: '8.2 / PHP 8.4+' }
+  flutter: { registry: '3.50 / Dart 3.14' }
   react: { registry: '19.3 + Compiler 1.0' }
   reactnative: { registry: '0.88' }
   angular: { registry: '22' }
   laravel: { registry: '13.x / PHP 8.3+' }
   vuejs: { registry: '3.5+' }
-  vite: { registry: '8.3' }
-  vercel: { registry: '65.14.0' }
-  tauri: { registry: '2.12' }
+  vite: { registry: '8.4' }
+  vercel: { registry: '68.4.0' }
+  tauri: { registry: '2.13' }
   wordpress: { registry: '7.1' }
-  php: { registry: '8.5' }
+  php: { registry: '8.6' }
   python: { registry: '3.15 / 3.14+' }
   ruby: { registry: '8.1 / Ruby 4.0' }
   rust: { registry: '0.8 / Rust 1.99' }
-  paperclip: { registry: '2026.1106.0' }
-  docker: { registry: '29.9.3' }
+  paperclip: { registry: '2026.1202.0' }
+  docker: { registry: '29.10.1' }
   coolify: { registry: '4.7.5' }
 
 # Versions infra non portées par tech-registry (documentées dans devops-engineer.md / CLAUDE.md)
@@ -132,8 +133,8 @@ infra:
   kubernetes: '1.37.2'
   opentofu: '1.13.9'
   ansible: '2.22.0'
-  hcloud: '1.70.2'
-  frankenphp: '1.13.5'
+  hcloud: '1.72.0'
+  frankenphp: '1.14.0'
   pgbouncer: '1.26.1'
   helm: '4.3.1'
   node: '26.x (Active LTS) — 24.x et 22.x Maintenance LTS'
