@@ -208,7 +208,7 @@ Does any Function declare export const config = { runtime: 'edge' } (or
           untouched code)?
           YES --> MAJOR: Edge Runtime is not recommended by Vercel — migrate to Fluid
                   Compute on the Node.js runtime (default) for full Node API access,
-                  bytecode-cached cold starts (Node 22+), and Active CPU pricing
+                  bytecode-cached cold starts (Node 20+), and Active CPU pricing
           NO  --> MINOR: flag as legacy-migration debt, do not block unmodified code
   NO  --> Function runs on the Node.js/Fluid Compute default --> continue to Node
           version check
@@ -220,7 +220,7 @@ Does any Function declare export const config = { runtime: 'edge' } (or
 Is the Node.js version pinned (package.json "engines.node", or the Vercel project's
 Node.js Version setting) to 20.x or newer?
   NO  --> MINOR: unpinned/old Node version forfeits Fluid Compute's bytecode-caching
-          cold-start improvement (Node 22+ specific) and risks silent runtime drift
+          cold-start improvement (Node 20+ specific) and risks silent runtime drift
           across redeploys
   YES --> OK
 ```
@@ -251,7 +251,7 @@ export default function handler(req: Request) {
 }
 
 // CORRECT — Node.js/Fluid Compute default, full Node API access, faster cold starts
-// on Node 22+ via bytecode caching
+// on Node 20+ via bytecode caching
 export const config = { maxDuration: 10 };
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
@@ -329,7 +329,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 |---------|----------|--------------|
 | Runtime | Node.js/Fluid Compute default | `runtime: 'edge'` on new/modified code |
 | Legacy Edge Runtime | Ticketed migration marker (TODO + issue ref) | Silent, un-flagged Edge Runtime left in place |
-| Node version | Pinned to 22.x or 24.x (Node 20 is deprecated on Vercel since 2026-10-01) (`engines.node` or project setting) | Unpinned, drifting default |
+| Node version | Pinned to an available major (26.x, 24.x or 22.x; Node 20 is not in Vercel's available-versions list) (`engines.node` or project setting) | Unpinned, drifting default |
 | Handler input | Validated/parsed (zod, manual guard) before use | Raw `req.body`/`req.query` used unchecked |
 | Handler output | Explicit status + typed body on every path | Implicit 200, inconsistent error shape |
 | Cold-start awareness | Heavy imports lazy-loaded/deferred when not always needed | Every dependency imported eagerly at module top |
@@ -809,7 +809,7 @@ describe('api/cron/daily', () => {
 
 - **vercel.json is a build-time contract**: validate it against the schema, never let it silently diverge from the deployed shape
 - **Functions default to Node.js/Fluid Compute**: Edge Runtime is a migration-recognition concern, not a target for new code
-- **Cron Jobs are legacy → Schedules**: `crons[]` still works but Vercel is migrating it to Schedules (`schedules` in vercel.json, keyed by name, IANA timezone, `requestMethod` defaults to `POST`); report new `crons[]` usage as a migration note, never as a defect
+- **Cron Jobs are legacy → Schedules**: `crons[]` still works but Vercel is migrating it to Schedules (`schedules` in vercel.json, keyed by name, IANA timezone, `requestMethod` defaults to `POST`); report new `crons[]` usage as a migration note, never as a defect. When migrating, add `"requestMethod": "GET"` (a `path` schedule sends `POST` by default, `crons[]` sends `GET`) and remove the `crons` entry in the same change: keeping both runs the route twice. A schedule is `"schedules": { "<name>": { "schedule", "path", "requestMethod", "timezone", "jitter" } }` (jitter 1-15 min on Pro/Enterprise). Source: vercel.com/docs/schedules/migrate-from-cron-jobs
 - **Cron endpoints are public URLs until proven otherwise**: always verify a shared secret before executing any side effect
 - **Cache-Control has exactly one owner per route**: vercel.json headers or the framework's own ISR primitive, never both
 - **Storage**: native `@vercel/kv`/`@vercel/postgres` are dead ends — Marketplace (Neon/Upstash) is the only supported path forward

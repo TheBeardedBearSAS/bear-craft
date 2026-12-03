@@ -213,7 +213,7 @@ Deklariert irgendeine Function export const config = { runtime: 'edge' } (oder
           legacy, unangetasteter Code)?
           JA --> SCHWERWIEGEND: die Edge Runtime wird von Vercel nicht empfohlen — Migration
                   zu Fluid Compute auf der Node.js-Laufzeit (Standard) für vollen
-                  Node-API-Zugriff, Bytecode-gecachte Cold Starts (Node 22+) und
+                  Node-API-Zugriff, Bytecode-gecachte Cold Starts (Node 20+) und
                   Active-CPU-Pricing
           NEIN --> GERINGFÜGIG: als Legacy-Migrationsschuld markieren, unmodifizierten
                   Code nicht blockieren
@@ -228,7 +228,7 @@ Ist die Node.js-Version gepinnt (package.json "engines.node", oder die "Node.js
 Version"-Einstellung des Vercel-Projekts) auf 20.x oder neuer?
   NEIN --> GERINGFÜGIG: eine ungepinnte/alte Node-Version verzichtet auf die
           Cold-Start-Verbesserung durch Fluid Computes Bytecode-Caching
-          (spezifisch für Node 22+) und riskiert stillschweigende Laufzeit-Drift
+          (spezifisch für Node 20+) und riskiert stillschweigende Laufzeit-Drift
           über Redeploys hinweg
   JA --> OK
 ```
@@ -260,7 +260,7 @@ export default function handler(req: Request) {
 }
 
 // KORREKT — Node.js-/Fluid-Compute-Vorgabe, voller Node-API-Zugriff, schnellere
-// Cold Starts auf Node 22+ via Bytecode-Caching
+// Cold Starts auf Node 20+ via Bytecode-Caching
 export const config = { maxDuration: 10 };
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
@@ -339,7 +339,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 |---------|----------|--------------|
 | Laufzeit | Node.js-/Fluid-Compute-Vorgabe | `runtime: 'edge'` bei neuem/geändertem Code |
 | Legacy Edge Runtime | Tickettierter Migrations-Marker (TODO + Issue-Referenz) | Stillschweigende, unmarkierte Edge Runtime belassen |
-| Node-Version | Auf 22.x oder 24.x gepinnt (Node 20 ist bei Vercel seit 2026-10-01 deprecated) (`engines.node` oder Projekteinstellung) | Ungepinnt, driftende Vorgabe |
+| Node-Version | Auf eine verfügbare Major gepinnt (26.x, 24.x oder 22.x; Node 20 steht nicht in der Liste der verfügbaren Versionen von Vercel) (`engines.node` oder Projekteinstellung) | Ungepinnt, driftende Vorgabe |
 | Handler-Input | Validiert/geparst (zod, manueller Guard) vor Verwendung | Rohes `req.body`/`req.query` ungeprüft verwendet |
 | Handler-Output | Expliziter Status + typisierter Body auf jedem Pfad | Implizites 200, inkonsistente Fehlerform |
 | Cold-Start-Bewusstsein | Schwere Imports lazy geladen/verzögert, wenn nicht immer benötigt | Jede Abhängigkeit eager am Modul-Top importiert |
@@ -829,7 +829,7 @@ describe('api/cron/daily', () => {
 
 - **vercel.json ist ein Build-Time-Vertrag**: gegen das Schema validieren, niemals stillschweigend von der deployten Form abweichen lassen
 - **Functions laufen standardmäßig auf Node.js/Fluid Compute**: die Edge Runtime ist ein Anliegen der Migrationserkennung, kein Ziel für neuen Code
-- **Cron Jobs sind Legacy → Schedules**: `crons[]` funktioniert weiter, Vercel migriert es aber zu Schedules (`schedules` in vercel.json, nach Name indiziert, IANA-Zeitzone, `requestMethod` ist standardmäßig `POST`); neue `crons[]`-Nutzung als Migrationshinweis melden, nie als Mangel
+- **Cron Jobs sind Legacy → Schedules**: `crons[]` funktioniert weiter, Vercel migriert es aber zu Schedules (`schedules` in vercel.json, nach Name indiziert, IANA-Zeitzone, `requestMethod` ist standardmäßig `POST`); neue `crons[]`-Nutzung als Migrationshinweis melden, nie als Mangel. Bei der Migration `"requestMethod": "GET"` ergänzen (ein `path`-Schedule sendet standardmäßig `POST`, `crons[]` sendet `GET`) und den `crons`-Eintrag in derselben Änderung entfernen: Beides zu behalten führt die Route zweimal aus. Ein Schedule lautet `"schedules": { "<name>": { "schedule", "path", "requestMethod", "timezone", "jitter" } }` (Jitter 1-15 Min. bei Pro/Enterprise). Quelle: vercel.com/docs/schedules/migrate-from-cron-jobs
 - **Cron-Endpunkte sind öffentliche URLs, bis das Gegenteil bewiesen ist**: immer ein geteiltes Secret verifizieren, bevor irgendein Seiteneffekt ausgeführt wird
 - **Cache-Control hat genau einen Eigentümer pro Route**: vercel.json-Headers oder die eigene ISR-Primitive des Frameworks, niemals beide
 - **Storage**: native `@vercel/kv`/`@vercel/postgres` sind Sackgassen — der Marketplace (Neon/Upstash) ist der einzig unterstützte Weg nach vorn
