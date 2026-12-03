@@ -6,11 +6,13 @@ context: fork
 
 # Docker & Hadolint (2026)
 
-## Versions (octobre 2026)
+## Versions (décembre 2026)
 
-- **Docker Engine** : 29.9.3 (correctifs CVE-2026-116587, CVE-2026-116591 ; 29.9.2 : chaînes eMudhra révoquées, TLS des registres concernés)  
+- **Docker Engine** : 29.10.1 (correctifs CVE-2026-135844 : lectures non bornées des fichiers user/group/ID mapping ; CVE-2026-135124 : un processus du conteneur pouvait rendre inscriptible un bind mount en lecture seule pendant un `docker cp`)  
   Source : https://docs.docker.com/engine/release-notes/29/
-- **Docker Compose** : 5.7.0 (champ `version:` obsolète, à ne plus écrire)  
+- **Rupture 29.10.0** : si `insecure-registries` est configuré explicitement, les registres de boucle locale (loopback) ne sont plus traités comme non sécurisés ; ajouter `localhost:5000` à la liste ou configurer TLS. `"insecure-registries": []` désactive tous les registres non sécurisés par défaut.
+- **API Engine 1.57** : spécification désormais en OpenAPI 3.2 (copie Swagger 2.0 `api/docs/v1.57-swagger.yaml` pour la transition). Nouveautés 29.10 : `/etc/docker/containerd.d/` (personnalisation de containerd embarqué), jobs expérimentaux (`--enable-extension org.mobyproject.jobs.v0`). Option `default-stop-timeout` (daemon) ; fonctionnalité `lazy-pull` (containerd image store).
+- **Docker Compose** : 5.8.1 (champ `version:` obsolète, à ne plus écrire)  
   Source : https://github.com/docker/compose/releases
 - **Hadolint** : v2.15.1 (version stable pinnée)  
   Source : https://github.com/hadolint/hadolint/releases/tag/v2.15.1
