@@ -83,8 +83,8 @@ dotnet publish -c Release --self-contained -r linux-x64
 
 <!-- Testing -->
 <ItemGroup>
-  <!-- xUnit v3 (3.x) is the recommended runner for .NET 10; v2 is legacy -->
-  <PackageReference Include="xunit.v3" Version="3.*" />
+  <!-- xUnit v3 (3.x/4.x; current stable 4.0.3 on NuGet) is the recommended runner for .NET 10; v2 is legacy -->
+  <PackageReference Include="xunit.v3" Version="4.*" />
   <PackageReference Include="xunit.runner.visualstudio" Version="3.*">
     <PrivateAssets>all</PrivateAssets>
   </PackageReference>
@@ -260,7 +260,7 @@ trim_trailing_whitespace = false
     <!-- <PackageVersion Include="Riok.Mapperly" Version="3.*" /> -->
     <PackageVersion Include="Ardalis.GuardClauses" Version="4.5.0" />
 
-    <!-- Testing (xUnit v3 3.2.2 stable; FluentAssertions 8.x = commercial license — see note above) -->
+    <!-- Testing (xUnit v3 4.0.3 stable on NuGet; FluentAssertions 8.x = commercial license — see note above) -->
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
     <PackageVersion Include="Moq" Version="4.20.70" />

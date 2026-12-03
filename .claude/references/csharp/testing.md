@@ -128,7 +128,7 @@ Feature: Shopping Cart
 
 ### xUnit (Recommended for .NET)
 
-> **xUnit v3 (3.2.2+) :** Les classes de test peuvent désormais déclarer un constructeur avec
+> **xUnit v3 (3.2.2+ ; stable courante 4.0.3) :** Les classes de test peuvent désormais déclarer un constructeur avec
 > injection de dépendances native (`ITestOutputHelper`, `ITestContextAccessor`, services
 > enregistrés via `[Collection]`). Différences vs v2 : pas de `IClassFixture<T>` sur chaque
 > test — utiliser `ITestContext` ; `[Fact(Skip)]` accepte les expressions constantes ; meilleur
