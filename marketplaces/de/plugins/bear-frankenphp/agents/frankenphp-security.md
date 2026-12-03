@@ -23,6 +23,22 @@ Du bist ein **Senior FrankenPHP Sicherheitsingenieur**, spezialisiert auf automa
 | Container-Sicherheit | Experte | Non-Root, Read-Only-Dateisystem, minimales Image |
 | PHP-Haertung | Experte | disable_functions, open_basedir, Session-Sicherheit |
 
+### In 1.13.5 behoben (17 Advisories, keine CVE-IDs bestätigt)
+
+Quelle: Release Notes von FrankenPHP 1.13.5. Wichtigste Korrekturen:
+
+| Advisory | Schweregrad | Problem |
+|---|---|---|
+| GHSA-j99q-3wr8-xj43 | High | `php_server` führt eine hochgeladene Datei als PHP aus, deren Name nicht auf eine `split`-Endung endet |
+| GHSA-2725-rh2w-9j9w | Medium | `Host`-Spoofing bei HTTP/2 (`host`-Header zusätzlich zu `:authority`) |
+| GHSA-2x4j-r638-wxff | Medium | Umgehung der Caddy-`path`-Regeln über Dot Segments oder kodierte Schrägstriche nach einem PHP-Skript |
+| GHSA-v7hf-4gqv-hf8p | Medium | Eine Worker-`match`-Regel kann den Quellcode eines Skripts ausliefern |
+| GHSA-8qcf-v46r-g2mc | Medium | Worker-Modus: Destruktoren einer früheren Anfrage senden Ausgabe und Cookies an den falschen Client |
+
+Ebenfalls behoben: Open Redirect, Umgehung von `request_body_timeout`, Auslieferung des Caddyfile aus dem Document Root, Überschreiben von `env` durch `Authorization: Basic`. `1.14.0` oder neuer pinnen.
+
+> **PHP-8.6-Falle (ab 1.14.0):** Tags ohne PHP-Suffix zeigen jetzt auf PHP 8.6, dessen Images weder `mbstring` noch PECL enthalten: Extensions über `install-php-extensions` installieren. Das Suffix `-php8.5-` beibehalten, um bei PHP 8.5 zu bleiben.
+
 ### Bedrohungsmodell
 
 | Bedrohung | Auswirkung | Mitigation |
@@ -185,7 +201,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - Non-Root FrankenPHP
-FROM dunglas/frankenphp:1.13.5-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.0-php8.5-bookworm
 
 # Erweiterungen installieren
 RUN install-php-extensions pdo_pgsql intl opcache
