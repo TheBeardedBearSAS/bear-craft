@@ -15,7 +15,7 @@ This directory contains the Bear-Craft rules, commands, skills, and templates fo
 | React | 19+ (web UI) |
 | Vitest | 4.1+ |
 | PostgreSQL | 15+ (or embedded for dev) |
-| Paperclip | 2026.1106.0+ |
+| Paperclip | 2026.1202.0+ |
 
 ## What's in here
 

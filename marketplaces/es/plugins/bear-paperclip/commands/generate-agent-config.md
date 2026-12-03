@@ -11,7 +11,7 @@ argument-hint: [nombre-agente]
 
 ## MISIÓN
 
-Producir un payload bien formado para contratar un agente Paperclip. Paperclip (v2026.609.0) **no** contrata agentes desde un archivo `.yaml` vía CLI — la contratación ocurre a través del dashboard o `POST /companies/:companyId/agents`. Este comando redacta el payload JSON y guía al operador a llenarlo.
+Producir un payload bien formado para contratar un agente Paperclip. Paperclip **no** contrata agentes desde un archivo `.yaml` vía CLI (verificado en el código del CLI en v2026.1202.0) — la contratación ocurre a través del dashboard, `paperclipai agent hire --payload-json '<json>'` o `POST /companies/:companyId/agents`. Este comando redacta el payload JSON y guía al operador a llenarlo.
 
 ## Procedimiento
 

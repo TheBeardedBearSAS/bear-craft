@@ -13,7 +13,7 @@ argument-hint: [nombre-compañía]
 
 Guiar a un operador a través del onboarding: instalar, crear la instancia, bootstrapear la cuenta de operador inicial, crear la compañía vía la UI, y ejecutar el primer agente con el adaptador `claude-local`.
 
-> El CLI `paperclipai` real (v2026.609.0) **no** expone un comando `companies create`. La creación de compañía ocurre a través del dashboard o importando un paquete con `paperclipai company import`. No inventar flags que no existen — abrir `paperclipai company --help` y seguir lo que hay ahí.
+> El CLI `paperclipai` (verificado en su código fuente en v2026.1202.0) sí expone `paperclipai company create --payload-json <json>` (payload JSON CreateCompany), además de `paperclipai company import` y el dashboard. No inventar otros flags — abrir `paperclipai company --help` y seguir lo que aparece allí.
 
 ## Procedimiento
 
@@ -92,14 +92,14 @@ paperclipai company get --id <companyId>
 
 ### 7. Verificar disponibilidad de adaptador
 
-Paperclip envía con adaptadores built-in (observado v2026.609.0):
-`claude_local`, `codex_local`, `cursor_local`, `gemini_local`, `opencode_local`, `openclaw_gateway`, `pi_local`.
+Paperclip envía con tipos de adaptador built-in (`BUILTIN_ADAPTER_TYPES` en v2026.1202.0):
+`acpx_local`, `claude_local`, `codex_local`, `cursor_cloud`, `cursor`, `gemini_local`, `grok_local`, `hermes_gateway`, `hermes_local`, `kimi_local`, `openclaw_gateway`, `opencode_local`, `pi_local`, `paperclip_runner`, `process`, `http`.
 
 Se registran a sí mismos en el registro de adaptadores del servidor al arranque. Usar el dashboard (o las rutas `/companies/:companyId/adapters/:type/...`) para confirmar que el que quieres está presente y respondiendo.
 
 ### 8. Contratar el primer agente
 
-Paperclip **no** contrata agentes desde un archivo YAML vía CLI (en v2026.609.0). Contratar un agente:
+Paperclip **no** contrata agentes desde un archivo YAML vía CLI (en v2026.1202.0 el CLI recibe un payload JSON: `paperclipai agent hire --payload-json '<json>'` crea una solicitud de contratación, `paperclipai agent create --payload-json '<json>'` crea un agente). Contratar un agente:
 
 - **Vía el dashboard**: **Agents → Hire** con adaptador `claude_local`, elegir un modelo, establecer un presupuesto, asignar un goal.
 - **Vía la API HTTP**: `POST /companies/:companyId/agents` (autenticado). Campos: `adapterType`, config específico del adaptador, metadatos del agente. Ver `server/src/routes/agents.ts` para la forma autoritativa.

@@ -11,7 +11,7 @@ argument-hint: [nom-agent]
 
 ## MISSION
 
-Produire un payload bien formé pour embaucher un agent Paperclip. Paperclip (v2026.609.0) n'embauche **pas** d'agents depuis un fichier `.yaml` via CLI — l'embauche se fait via le tableau de bord ou `POST /companies/:companyId/agents`. Cette commande rédige le payload JSON et guide l'opérateur pour le remplir.
+Produire un payload bien formé pour embaucher un agent Paperclip. Paperclip n'embauche **pas** d'agents depuis un fichier `.yaml` via CLI (vérifié dans le code du CLI à la v2026.1202.0) — l'embauche se fait via le tableau de bord, `paperclipai agent hire --payload-json '<json>'` ou `POST /companies/:companyId/agents`. Cette commande rédige le payload JSON et guide l'opérateur pour le remplir.
 
 ## Procédure
 

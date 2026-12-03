@@ -11,7 +11,7 @@ argument-hint: [agent-name]
 
 ## MISSION
 
-Einen wohlgeformten Payload für das Einstellen eines Paperclip-Agents produzieren. Paperclip (v2026.609.0) stellt Agents **nicht** aus einer `.yaml`-Datei via CLI ein — Hiring geschieht über das Dashboard oder `POST /companies/:companyId/agents`. Dieser Befehl entwirft den JSON-Payload und führt den Operator durch das Ausfüllen.
+Einen wohlgeformten Payload für das Einstellen eines Paperclip-Agents produzieren. Paperclip stellt Agents **nicht** aus einer `.yaml`-Datei via CLI ein (im CLI-Quellcode bei v2026.1202.0 verifiziert) — Hiring geschieht über das Dashboard, `paperclipai agent hire --payload-json '<json>'` oder `POST /companies/:companyId/agents`. Dieser Befehl entwirft den JSON-Payload und führt den Operator durch das Ausfüllen.
 
 ## Vorgehen
 
