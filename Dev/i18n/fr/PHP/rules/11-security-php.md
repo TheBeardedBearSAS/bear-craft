@@ -382,6 +382,7 @@ final class JwtTokenGenerator
 
 // ✅ BON: Stockage sécurisé des sessions
 // php.ini ou configuration Symfony
+// PHP 8.6 : use_strict_mode et cookie_httponly valent 1 par défaut, cookie_samesite vaut Lax ; garder ces réglages explicites
 // session.cookie_httponly = 1
 // session.cookie_secure = 1
 // session.cookie_samesite = Strict

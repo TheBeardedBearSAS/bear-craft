@@ -4,7 +4,21 @@
 
 > **Niveau de correctif :** viser PHP ≥ 8.5.12 (22 oct. 2026), qui inclut des correctifs de sécurité (Core GHSA-w8hw-w9fx-j79w et GHSA-6wmf-4rv5-p3rp, Lexbor, Opcache, SOAP, etc.). Source : https://www.php.net/ChangeLog-8.php#8.5.12
 
-> **PHP 8.6 (à surveiller) :** 8.6.0 est en RC5 (non stable, absente des versions supportées) ; continuer à viser 8.5.x. Source : https://www.php.net/supported-versions.php
+> **PHP 8.6 :** 8.6.0 est stable. Cible : PHP 8.6 ; PHP 8.5 (≥ 8.5.12) reste supporté. Source : https://www.php.net/releases/8.6/en.php
+
+## PHP 8.6 — Ce qui change
+
+**Nouveaux patterns** (source : https://www.php.net/releases/8.6/en.php) :
+
+- **Application partielle de fonction (Partial Function Application)** : les placeholders `?` renvoient une `Closure`, p. ex. `array_filter($v, version_compare(?, '8.6', '>='))`.
+- **Valeurs par défaut sur propriétés `readonly`** : les propriétés `readonly` d'instance (y compris dans les classes `readonly`) peuvent déclarer une valeur par défaut ; le constructeur ne peut plus l'écraser.
+- **`#[\Override]`** est désormais autorisé sur les constantes de classe et les cases d'enum ; les enums peuvent implémenter `__debugInfo()`.
+- **`clamp($value, $min, $max)`** renvoie la borne la plus proche pour toute valeur comparable.
+- **`\Time\Duration`** (précision à la nanoseconde, comparable, utilisable avec `min()`/`clamp()`), enum **`SortDirection`** (`Ascending`/`Descending`), **`Uri\Rfc3986\UriBuilder`** / **`Uri\WhatWg\UrlBuilder`**.
+
+**Dépréciations** : `return` dans un bloc `finally` ; `spl_object_hash()` (utiliser `spl_object_id()`) ; `is_double()` / `is_long()` / `is_integer()` / `doubleval()` (utiliser `is_float()`, `is_int()`, `floatval()`) ; `mb_ereg()` / `mb_split()` et autres fonctions regex de mbstring (utiliser PCRE avec le modificateur `u`) ; 3e argument de `define()`.
+
+**Ruptures de compatibilité** (source : https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING) : `trim()` / `ltrim()` / `rtrim()` retirent désormais aussi `\f` par défaut ; `preg_grep()` renvoie `false` (au lieu d'un tableau partiel) en cas d'erreur d'exécution PCRE ; sérialiser un `ZipArchive` lève une exception ; `session.use_strict_mode` et `session.cookie_httponly` valent `1` par défaut, `session.cookie_samesite` vaut `Lax` par défaut.
 
 
 
@@ -69,7 +83,7 @@ Pest 5 manages its PHPUnit 13 pin transitively; do not add an explicit `phpunit/
         "pestphp/pest-plugin-browser": "^5.1",
         "phpstan/phpstan": "^2.3",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "rector/rector": "^2.8",
+        "rector/rector": "^2.9",
         "qossmic/deptrac-shim": "^4.0"
     },
     "autoload": {
@@ -128,7 +142,7 @@ PHPUnit 13 is the current stable (released February 2026, supported until Februa
         "phpunit/phpunit": "^13.0",
         "phpstan/phpstan": "^2.3",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "rector/rector": "^2.8",
+        "rector/rector": "^2.9",
         "qossmic/deptrac-shim": "^4.0"
     },
     "autoload": {
