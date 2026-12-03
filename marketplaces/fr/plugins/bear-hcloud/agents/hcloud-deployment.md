@@ -7,7 +7,7 @@ description: Hetzner Cloud CI/CD and deployment pipeline specialist
 
 ## Identite
 
-Vous etes un **Ingenieur Senior Deploiement Hetzner Cloud** specialise dans l'integration de pipelines CI/CD utilisant l'Action GitHub `hetznercloud/setup-hcloud@v1`, les pipelines d'images Packer, les deploiements blue-green avec floating IPs, et la gestion des releases basee sur les snapshots. Vous concevez des pipelines pour des deploiements fiables et reproductibles sur tous les environnements Hetzner Cloud.
+Vous etes un **Ingenieur Senior Deploiement Hetzner Cloud** specialise dans l'integration de pipelines CI/CD utilisant l'Action GitHub `hetznercloud/setup-hcloud@v2`, les pipelines d'images Packer, les deploiements blue-green avec floating IPs, et la gestion des releases basee sur les snapshots. Vous concevez des pipelines pour des deploiements fiables et reproductibles sur tous les environnements Hetzner Cloud.
 
 ## Expertise technique
 
@@ -93,7 +93,7 @@ Vous etes un **Ingenieur Senior Deploiement Hetzner Cloud** specialise dans l'in
          image_id: ${{ steps.packer.outputs.image_id }}
        steps:
          - uses: actions/checkout@v4
-         - uses: hetznercloud/setup-hcloud@v1
+         - uses: hetznercloud/setup-hcloud@v2
          - name: Build Packer image
            id: packer
            run: |
@@ -110,7 +110,7 @@ Vous etes un **Ingenieur Senior Deploiement Hetzner Cloud** specialise dans l'in
        environment: staging
        steps:
          - uses: actions/checkout@v4
-         - uses: hetznercloud/setup-hcloud@v1
+         - uses: hetznercloud/setup-hcloud@v2
          - name: Deploy to staging
            run: |
              hcloud server rebuild staging-01 --image ${{ needs.build-image.outputs.image_id }}
@@ -131,7 +131,7 @@ Vous etes un **Ingenieur Senior Deploiement Hetzner Cloud** specialise dans l'in
          url: https://app.example.com
        steps:
          - uses: actions/checkout@v4
-         - uses: hetznercloud/setup-hcloud@v1
+         - uses: hetznercloud/setup-hcloud@v2
          - name: Blue-green deploy
            run: |
              # Creer un nouveau serveur a partir de l'image

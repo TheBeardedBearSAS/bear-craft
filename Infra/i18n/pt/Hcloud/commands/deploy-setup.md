@@ -83,7 +83,7 @@ STRATEGY SELECTION
 Gerar o arquivo de configuracao CI/CD:
 
 Para **GitHub Actions** (`.github/workflows/hcloud-deploy.yml`):
-- Instalar hcloud CLI via `hetznercloud/setup-hcloud@v1`
+- Instalar hcloud CLI via `hetznercloud/setup-hcloud@v2`
 - Construir imagem Packer (opcional) ou usar cloud-init
 - Deploy no staging ao fazer merge para main
 - Executar health checks contra o staging
