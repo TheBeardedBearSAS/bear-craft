@@ -7,8 +7,8 @@ L'utilisation des outils de qualité est **OBLIGATOIRE** pour garantir un code m
 **Versions 2026:**
 - PHP 8.4+ (Symfony 8.1 requiert PHP 8.4+, recommandé pour Property Hooks et Lazy Objects)
 - Symfony 8.1.x stable 8.1 (mai 2026, recommandée) ou 7.4 LTS — https://symfony.com/releases/8.1
-- PHPStan 2.2.x
-- Rector 2.8.x
+- PHPStan 2.3.x
+- Rector 2.9.x
 - Deptrac v4.x
 
 **Objectifs:**
@@ -424,8 +424,7 @@ return RectorConfig::configure()
         DoctrineSetList::DOCTRINE_CODE_QUALITY,
         DoctrineSetList::DOCTRINE_ORM_30,
 
-        // ✅ PHPUnit 12 (Pest 4.7 requiert PHPUnit ^12.5)
-        PHPUnitSetList::PHPUNIT_120,
+        // ✅ PHPUnit 13 (Pest 5.x requiert PHPUnit ^13.4 ; sets de version déduits via withComposerBased)
         PHPUnitSetList::PHPUNIT_CODE_QUALITY,
 
         // ✅ PHP 8.5 (stable depuis nov. 2025)
@@ -1034,7 +1033,7 @@ make ci
 |-------|-----------------|----------------------|
 | PHP | 8.5.x | - |
 | PHPStan | 2.3.x | `composer require --dev phpstan/phpstan:^2.3` |
-| Rector | 2.8.x | `composer require --dev rector/rector:^2.8` |
+| Rector | 2.9.x | `composer require --dev rector/rector:^2.9` |
 | Deptrac | 4.x | `composer require --dev qossmic/deptrac-shim:^4.0` |
 | PHP-CS-Fixer | 3.x | `composer require --dev friendsofphp/php-cs-fixer:^3.95` |
 | Infection | 0.35.x | `composer require --dev infection/infection:^0.35` |

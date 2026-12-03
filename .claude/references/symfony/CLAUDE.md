@@ -1,14 +1,14 @@
-# Symfony 8.1 / PHP 8.5 (8.4+ min) - Quick Reference
+# Symfony 8.2 / PHP 8.5 (8.4+ min) - Quick Reference
 
 ## Versions Requises (2026)
 
 | Composant | Version | Notes |
 |-----------|---------|-------|
-| PHP | 8.4+ (8.5 recommandé) | Symfony 8.1 requiert PHP 8.4+ minimum ; PHP 8.5 recommandé (stable nov. 2025 — pipe operator, clone with, #[\NoDiscard]) |
-| Symfony | 8.1.x (ou 7.4 LTS) | Stable 8.1 (mai 2026, recommandée) — https://symfony.com/releases/8.1 |
+| PHP | 8.4+ (8.5 recommandé) | Symfony 8.x requiert PHP 8.4+ minimum ; PHP 8.5 recommandé (stable nov. 2025 — pipe operator, clone with, #[\NoDiscard]) |
+| Symfony | 8.2.x (ou 7.4 LTS) | Stable 8.2 (recommandée) — https://symfony.com/releases/8.2 |
 | Doctrine ORM | 3.x | |
-| PHPStan | 2.2.x | |
-| Rector | 2.4.x | |
+| PHPStan | 2.3.x | |
+| Rector | 2.9.x | |
 | Deptrac | v4.x | |
 
 ## Support Timeline Symfony
@@ -18,11 +18,11 @@
 | **6.4** | LTS | Nov. 2026 | Nov. 2027 | ⚠️ Fin des correctifs de bugs en nov. 2026 — migrer vers 7.4 LTS |
 | **7.4** | LTS | Nov. 2028 | Nov. 2029 | ✅ Recommandée (LTS) |
 | **8.0** | Standard | Juil. 2026 | Juil. 2026 | ❌ EOL (juil. 2026) — ne pas utiliser |
-| **8.1** | Standard | Jan. 2027 | Jan. 2027 | ✅ Recommandée (dernière stable) — non LTS, fin de support jan. 2027 |
-| **8.2** | Standard | Juil. 2027 | Juil. 2027 | ⏳ Sortie prévue nov. 2026 |
+| **8.1** | Standard | Jan. 2027 | Jan. 2027 | ✅ Supportée — non LTS, fin de support jan. 2027 |
+| **8.2** | Standard | Juil. 2027 | Juil. 2027 | ✅ Recommandée (dernière stable, 8.2.0) |
 | **8.4** | LTS (attendue) | ~Nov. 2030 | ~Nov. 2031 | ⏳ Sortie prévue nov. 2027 |
 
-**Règle :** démarrer un nouveau projet sur **7.4 LTS** (support jusqu'à 2029) ou **8.1** (dernière stable). Ne jamais choisir **8.0** (EOL juillet 2026) ; la **6.4 LTS** n'a plus de correctifs de bugs à partir de nov. 2026.
+**Règle :** démarrer un nouveau projet sur **7.4 LTS** (support jusqu'à 2029) ou **8.2** (dernière stable). Ne jamais choisir **8.0** (EOL juillet 2026) ; la **6.4 LTS** n'a plus de correctifs de bugs à partir de nov. 2026.
 
 **Source:** https://symfony.com/releases
 
@@ -289,7 +289,7 @@ framework:
 
 ## Checklist Rapide
 
-- [ ] PHP 8.4+, Symfony 8.1.x
+- [ ] PHP 8.4+, Symfony 8.2.x
 - [ ] Domain sans dépendances framework
 - [ ] PHPStan niveau max, 0 erreur
 - [ ] Deptrac v4 passe

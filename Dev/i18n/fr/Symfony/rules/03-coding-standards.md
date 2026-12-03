@@ -1,6 +1,6 @@
 # Standards de Code
 
-> **Référence stack :** Symfony 8.1 / PHP 8.5+ | API Platform 4.3 | JsonStreamer (Symfony 8.1, stable) | PHPStan Level 10 | Pest 4.7+
+> **Référence stack :** Symfony 8.1 / PHP 8.5+ | API Platform 5.0 | JsonStreamer (Symfony 8.1, stable) | PHPStan Level 10 | Pest 5.x
 
 ## Principes Généraux
 
@@ -360,7 +360,7 @@ $message = 'Bonjour ' . $participant->getFirstName() . ' !';
 $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
 // ✅ Commenter les hacks temporaires avec TODO
-// TODO: Remove this workaround when Doctrine 3.0 is released
+// TODO: Remove this workaround once the upstream fix is released
 $query->setHint('knp_paginator.count', $countQuery);
 
 // ✅ Commenter la logique metier complexe
@@ -417,3 +417,19 @@ Voir `.claude/checklists/pre-commit.md` pour checklist complete.
 | HttpFoundation | `ParameterBag::getInt()`/`getBoolean()` lèvent `UnexpectedValueException` si la valeur n'est pas convertible (retournaient `0`/`false`) | Valider l'entrée ou capturer l'exception |
 
 Source : https://github.com/symfony/symfony/blob/8.1/UPGRADE-8.1.md
+
+## Dépréciations et ruptures Symfony 8.2
+
+| Composant | Changement 8.2 | Action |
+|-----------|----------------|--------|
+| Messenger | `AsMessageHandler::$priority` devient `?int` (défaut `null`, rupture BC) | Lire `$attribute->priority ?? 0` |
+| Messenger | `RedispatchMessageHandler` déprécié (`RedispatchMessage` reste utilisable dans les schedules) | `$bus->dispatch($message, [new TransportNamesStamp('async')])` |
+| DependencyInjection | `#[AutowireCallable]` / `#[AutowireMethodOf]` instancient désormais la cible au premier appel (rupture BC) | Passer `lazy: false` pour conserver l'instanciation à l'injection |
+| Routing | `RouteLoaderInterface` dépréciée ; l'attribut n'est pas hérité par les sous-classes | Utiliser `#[AsRouteLoader]` (aussi sur les sous-classes) |
+| Scheduler | `Schedule::with()` déprécié (retourne un schedule vide, verrou/état perdus) | `clone $schedule` puis `->add($message)`, ou `(new Schedule())->add($message)` |
+| SecurityBundle | Option `remember_me` des authenticators `form_login`, `json_login`, `login_link`, `access_token` dépréciée (sans effet) | Retirer l'option |
+| ErrorHandler | `SerializerErrorRenderer` sert les documents RFC 9457 en `application/problem+json` | Adapter les clients/tests qui attendent `application/json` |
+| HttpClient | Les redirections https vers http ne sont plus suivies (la réponse 3xx est retournée) | Requêter soi-même l'info `redirect_url` si nécessaire |
+| JsonStreamer | Alias d'autowiring `JsonStreamWriter` / `JsonStreamReader` dépréciés | Typer avec `StreamWriterInterface` / `StreamReaderInterface` |
+
+Source : https://github.com/symfony/symfony/blob/8.2/UPGRADE-8.2.md

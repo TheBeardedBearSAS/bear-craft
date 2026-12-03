@@ -14,7 +14,7 @@ Un test unitario:
 
 ---
 
-## Plantilla PHPUnit 10+
+## Plantilla PHPUnit 13
 
 ```php
 <?php

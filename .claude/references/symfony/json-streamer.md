@@ -1,4 +1,4 @@
-# JSON Streamer + JsonPath Components - Symfony 7.3+
+# JSON Streamer + JsonPath Components - Symfony 8.x (7.3+)
 
 ## Overview
 
