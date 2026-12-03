@@ -14,7 +14,7 @@ Un test d'intégration:
 
 ---
 
-## Template PHPUnit 10+ (Symfony WebTestCase)
+## Template PHPUnit 13 (Symfony WebTestCase)
 
 ```php
 <?php

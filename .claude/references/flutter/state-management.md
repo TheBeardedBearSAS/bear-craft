@@ -183,6 +183,7 @@ dev_dependencies:
   riverpod_generator: ^3.0.0
 
 // Provider
+// Riverpod 3 : StateProvider / StateNotifierProvider sont « legacy » → import 'package:flutter_riverpod/legacy.dart';
 final counterProvider = StateProvider<int>((ref) => 0);
 
 // App setup

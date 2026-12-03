@@ -204,7 +204,7 @@ export default defineConfig({
     modules: {
       localsConvention: 'camelCaseOnly',
     },
-    devSourcemap: true,
+    devSourcemap: true, // Vite 8.4.0 migrates to `dev.sourcemap.css` (changelog) — check the 8.4 docs before relying on this key
   },
 })
 ```

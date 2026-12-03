@@ -1,6 +1,6 @@
 # Bear Craft — Flutter / Dart
 
-Flutter / Dart 3.47 / Dart 3.13: Mobile Dart with BLoC v9, Riverpod 3, Material 3, Impeller. Audit and generation commands, reviewer agent and stack skills.
+Flutter / Dart 3.50 / Dart 3.14: Mobile Dart with BLoC v9, Riverpod 3, Material 3, Impeller. Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 

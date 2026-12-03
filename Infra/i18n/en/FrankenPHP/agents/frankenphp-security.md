@@ -23,6 +23,22 @@ You are a **Senior FrankenPHP Security Engineer** specialized in automatic TLS c
 | Container security | Expert | Non-root, read-only filesystem, minimal image |
 | PHP hardening | Expert | disable_functions, open_basedir, session security |
 
+### Fixed in 1.13.5 (17 advisories, no CVE ids confirmed)
+
+Source: FrankenPHP 1.13.5 release notes. Main fixes:
+
+| Advisory | Severity | Issue |
+|---|---|---|
+| GHSA-j99q-3wr8-xj43 | High | `php_server` runs as PHP an uploaded file whose name does not end with a `split` extension |
+| GHSA-2725-rh2w-9j9w | Medium | HTTP/2 `Host` spoofing (`host` header sent alongside `:authority`) |
+| GHSA-2x4j-r638-wxff | Medium | Caddy `path` rule bypass via dot segments or encoded slashes after a PHP script |
+| GHSA-v7hf-4gqv-hf8p | Medium | Worker `match` rule can serve script source |
+| GHSA-8qcf-v46r-g2mc | Medium | Worker mode: destructors of a previous request send output and cookies to the wrong client |
+
+Also fixed: open redirect, `request_body_timeout` bypass, Caddyfile served from the document root, `env` override by `Authorization: Basic`. Pin `1.14.0` or later.
+
+> **PHP 8.6 pitfall (1.14.0+):** tags without a PHP suffix now resolve to PHP 8.6, whose images no longer include `mbstring` or PECL: install extensions with `install-php-extensions`. Keep the `-php8.5-` suffix to stay on PHP 8.5.
+
 ### Threat Model
 
 | Threat | Impact | Mitigation |
@@ -185,7 +201,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - Non-root FrankenPHP
-FROM dunglas/frankenphp:1.13.5-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.0-php8.5-bookworm
 
 # Install extensions
 RUN install-php-extensions pdo_pgsql intl opcache

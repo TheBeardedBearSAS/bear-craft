@@ -1,6 +1,6 @@
 # Tauri v2 Security Guidelines
 
-> Scope: Tauri v2 (stable 2.12). Tauri 3 (alpha) is out of scope. General rules (OWASP Top 10:2025, secrets, supply chain) are in the project-wide security rule; Rust-specific hardening in the `rust` stack. This document covers what Tauri adds.
+> Scope: Tauri v2 (stable 2.13). Tauri 3 (alpha) is out of scope. General rules (OWASP Top 10:2025, secrets, supply chain) are in the project-wide security rule; Rust-specific hardening in the `rust` stack. This document covers what Tauri adds.
 
 ## Trust Model
 

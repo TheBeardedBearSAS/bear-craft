@@ -1,6 +1,6 @@
 # Tauri v2 Testing Guidelines
 
-> Scope: Tauri v2 (stable 2.12). Component-level UI testing follows the React / Vue / Svelte / Vite stacks; general Rust testing (nextest, proptest, cargo-llvm-cov) follows the `rust` stack. This document covers the Tauri-specific test surfaces.
+> Scope: Tauri v2 (stable 2.13). Component-level UI testing follows the React / Vue / Svelte / Vite stacks; general Rust testing (nextest, proptest, cargo-llvm-cov) follows the `rust` stack. This document covers the Tauri-specific test surfaces.
 
 TDD (Red, Green, Refactor) is mandatory; coverage >= 80%; pyramid 70% unit / 20% integration / 10% E2E. Bug fix = regression test first.
 

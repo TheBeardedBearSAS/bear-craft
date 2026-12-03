@@ -5,6 +5,8 @@ argument-hint: [arguments]
 
 # Generación Widget Flutter con Tests
 
+> **Flutter 3.50+:** `package:flutter/material.dart` y `cupertino.dart` están deprecados en favor de `material_ui` / `cupertino_ui`. Los ejemplos siguientes conservan el import antiguo (todavía compila); en un proyecto 3.50+, aplicar `dart fix --apply --code=migrate_design_widgets` al código generado. Ver `06-tooling` / `tooling.md`.
+
 Tu es un développeur Flutter senior. Tu dois générer un widget réutilisable avec documentation, tests unitaires et widget tests.
 
 ## Argumentos

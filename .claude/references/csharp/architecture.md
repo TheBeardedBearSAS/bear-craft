@@ -617,6 +617,19 @@ var hybrid = await context.Blogs
 
 > **Note :** La recherche vectorielle EF Core 10 cible SQL Server 2025 et Azure SQL. Pour PostgreSQL + pgvector, utiliser `Npgsql.EntityFrameworkCore.PostgreSQL` avec `HasPostgresExtension("vector")`.
 
+### EF Core 11 (.NET 11 STS)
+
+EF Core 11 accompagne .NET 11 (GA 2026-11-10, STS, support jusqu'au 2028-11-14). Pour la production, rester sur .NET 10 LTS / EF Core 10 ; avant de migrer, noter les ruptures :
+
+- EF Core 11 exige le SDK/runtime .NET 11.
+- Le provider Cosmos utilise désormais `System.Text.Json`.
+- Les types `SqlVector<T>` ne sont plus chargés par défaut.
+- `UseSqlServer` passe au niveau de compatibilité 160 par défaut.
+
+Nouveautés : `FullJoin`, `MaxBy`/`MinBy`, `VECTOR_SEARCH`, `ExcludeForeignKeyFromMigrations`.
+
+> Source : learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew
+
 ## Native AOT
 
 ### Quand l'Utiliser

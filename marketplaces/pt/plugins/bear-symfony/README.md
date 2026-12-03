@@ -1,6 +1,6 @@
 # Bear Craft — Symfony / PHP
 
-Symfony / PHP 8.1 / PHP 8.4+: PHP backend with Clean Architecture, DDD, API Platform. Audit and generation commands, reviewer agent and stack skills.
+Symfony / PHP 8.2 / PHP 8.4+: PHP backend with Clean Architecture, DDD, API Platform. Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 

@@ -2,7 +2,7 @@
 
 > Version: stof/doctrine-extensions-bundle v1.15.3
 > Gedmo: doctrine-extensions v3.22.2
-> Kompatibilität: Symfony ^6.4 || ^7.0 || ^8.0, PHP ^8.1
+> Kompatibilität: Symfony ^7.4 || ^8.0, PHP ^8.4 (gedmo 3.22.2 : PHP ^7.4 || ^8.0, symfony/cache et symfony/string ^5.4 || ^6.4 || ^7.3 || ^8.0)
 
 ## Installation
 

@@ -14,7 +14,7 @@ Un test de integración:
 
 ---
 
-## Plantilla PHPUnit 10+ (Symfony WebTestCase)
+## Plantilla PHPUnit 13 (Symfony WebTestCase)
 
 ```php
 <?php

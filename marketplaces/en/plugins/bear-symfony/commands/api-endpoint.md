@@ -313,7 +313,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
+use ApiPlatform\Test\ApiTestCase; // API Platform 5: package api-platform/test (old ApiPlatform\Symfony\Bundle\Test namespace is deprecated)
 use App\Entity\{Entity};
 use App\Factory\{Entity}Factory;
 use App\Factory\UserFactory;

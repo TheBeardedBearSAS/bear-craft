@@ -5,7 +5,7 @@
 > - Adapter-Pakete bei `packages/adapters/*` — z.B. `@paperclipai/adapter-claude-local`
 > - Docs: https://docs.paperclip.ing/
 >
-> **Beobachtet im Repo unter** https://github.com/paperclipai/paperclip **(v2026.609.0).** APIs entwickeln sich — im Zweifel das Paket `.d.ts` und die offiziellen Docs öffnen.
+> **Beobachtet im Repo unter** https://github.com/paperclipai/paperclip **(ursprünglich bei v2026.609.0 beobachtet; aktuelles Release: v2026.1202.0).** APIs entwickeln sich — im Zweifel das Paket `.d.ts` und die offiziellen Docs öffnen.
 
 Paperclip bietet **zwei Erweiterungspunkte**. Verwechseln Sie sie nicht.
 

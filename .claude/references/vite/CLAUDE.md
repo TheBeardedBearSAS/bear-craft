@@ -1,4 +1,4 @@
-# Vite 8.3 (framework-agnostic) - Quick Reference
+# Vite 8.4 (framework-agnostic) - Quick Reference
 
 > ⚠️ **Tier-3 / Community** — This stack is community-maintained and scoped strictly to **framework-agnostic** Vite usage. It does **not** cover React/Vue/Angular/Svelte's own Vite dev-server integration — those are documented in each stack's own `tooling.md` (`@.claude/references/react/`, `@.claude/references/vuejs/`, `@.claude/references/angular/`, `@.claude/references/svelte/`).
 
@@ -8,9 +8,9 @@
 
 | Composant | Version | Notes |
 |-----------|---------|-------|
-| Vite | 8.3.x | Rolldown bundler par défaut (voir `rolldown.md`) |
+| Vite | 8.4.x | Rolldown bundler par défaut (voir `rolldown.md`) |
 | TypeScript | 5.6+ | Strict mode obligatoire |
-| Vitest | 4.1+ | Browser Mode stable pour workers/WASM |
+| Vitest | 5.x | Browser Mode stable pour workers/WASM |
 | Node.js | `^20.19.0` ou `>=22.12.0` | Prérequis de Vite 8 (`engines`) |
 | vite-plugin-dts | 5.x | Génération `.d.ts` pour `build.lib` |
 
@@ -112,7 +112,7 @@ console.log(compute(42));
 
 ## Checklist Rapide
 
-- [ ] Vite 8.3.x avec Rolldown (défaut) — pas de `manualChunks` objet
+- [ ] Vite 8.4.x avec Rolldown (défaut) — pas de `manualChunks` objet
 - [ ] Project shape unique et non ambigu (vanilla SPA / library / MPA / workers-wasm)
 - [ ] TypeScript strict mode + `vite-env.d.ts` référencé
 - [ ] Vitest >= 80% coverage, Browser Mode pour workers/WASM

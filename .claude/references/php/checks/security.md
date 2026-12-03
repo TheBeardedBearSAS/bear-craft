@@ -179,6 +179,7 @@ $options = [
 $hash = password_hash($password, PASSWORD_BCRYPT, $options);
 
 // ✅ Secure - Session configuration
+// PHP 8.6 : use_strict_mode et cookie_httponly valent 1 par défaut, cookie_samesite vaut Lax (source : UPGRADING PHP-8.6) ; garder ces réglages explicites (Strict > Lax par défaut).
 ini_set('session.cookie_httponly', '1');
 ini_set('session.cookie_secure', '1');
 ini_set('session.cookie_samesite', 'Strict');
@@ -304,6 +305,7 @@ log_errors = On
 error_log = /var/log/php_errors.log
 
 ; Session security
+; PHP 8.6 : use_strict_mode et cookie_httponly = 1 et cookie_samesite = Lax par défaut ; les garder explicites
 session.cookie_httponly = 1
 session.cookie_secure = 1
 session.cookie_samesite = Strict

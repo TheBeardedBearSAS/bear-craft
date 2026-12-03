@@ -289,8 +289,8 @@ return RectorConfig::configure()
 
 | Composant | Version | Usage Laravel |
 |-----------|---------|---------------|
-| Docker Engine | 29.9.3 | BuildKit par défaut, SBOM natif |
-| FrankenPHP | 1.13.5 | Alternative moderne à PHP-FPM (Worker mode Octane) |
+| Docker Engine | 29.10.1 | BuildKit par défaut, SBOM natif |
+| FrankenPHP | 1.14.0 | Alternative moderne à PHP-FPM (Worker mode Octane) |
 | PgBouncer | 1.26.1 | Transaction pooling + prepared statements natifs (CVE-2026-107350 patchée en 1.26.1) |
 
 **FrankenPHP + Laravel Octane** : 2-3× gains performance (Worker mode, HTTP/3, max_requests anti-leak).  

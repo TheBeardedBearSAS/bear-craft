@@ -1,6 +1,6 @@
 # Tauri v2 Coding Standards
 
-> Scope: Tauri v2 (stable 2.12). Rust rules defer to the `rust` stack (`.claude/rules/` of that stack: edition 2024, Clippy, `thiserror`, ownership); UI rules defer to the React / Vue / Svelte / Vite stacks. This document adds the Tauri-specific standards on both sides of the IPC boundary.
+> Scope: Tauri v2 (stable 2.13). Rust rules defer to the `rust` stack (`.claude/rules/` of that stack: edition 2024, Clippy, `thiserror`, ownership); UI rules defer to the React / Vue / Svelte / Vite stacks. This document adds the Tauri-specific standards on both sides of the IPC boundary.
 
 ## Principles
 

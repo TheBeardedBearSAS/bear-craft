@@ -173,9 +173,10 @@ Selector<Counter, int>(
 ```dart
 // pubspec.yaml
 dependencies:
-  flutter_riverpod: ^2.4.0
+  flutter_riverpod: ^3.0.0
 
 // Provider
+// Riverpod 3: StateProvider / StateNotifierProvider são «legacy» -> import 'package:flutter_riverpod/legacy.dart';
 final counterProvider = StateProvider<int>((ref) => 0);
 
 // Configuração do app
@@ -232,7 +233,7 @@ ref.read(counterNotifierProvider.notifier).increment();
 ```dart
 // pubspec.yaml
 dependencies:
-  flutter_bloc: ^8.1.0
+  flutter_bloc: ^9.0.0
 
 // Events
 abstract class CounterEvent {}

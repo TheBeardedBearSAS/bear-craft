@@ -224,7 +224,7 @@ Une Function déclare-t-elle export const config = { runtime: 'edge' } (ou
           OUI --> MAJEUR : l'Edge Runtime n'est pas recommandé par Vercel — migrer vers le
                   Fluid Compute sur le runtime Node.js (par défaut) pour un accès
                   complet aux API Node, des cold starts avec cache de bytecode
-                  (Node 22+), et une tarification Active CPU
+                  (Node 20+), et une tarification Active CPU
           NON --> MINEUR : marquer comme dette de migration legacy, ne pas bloquer
                   du code non modifié
   NON --> La Function s'exécute sur le défaut Node.js/Fluid Compute --> passer à la
@@ -237,7 +237,7 @@ Une Function déclare-t-elle export const config = { runtime: 'edge' } (ou
 La version Node.js est-elle épinglée (package.json "engines.node", ou le réglage
 Node.js Version du projet Vercel) sur 20.x ou plus récent ?
   NON --> MINEUR : une version Node non épinglée/ancienne renonce à l'amélioration
-          de cold-start du cache de bytecode de Fluid Compute (spécifique à Node 22+)
+          de cold-start du cache de bytecode de Fluid Compute (spécifique à Node 20+)
           et risque une dérive silencieuse de runtime entre les redéploiements
   OUI --> OK
 ```
@@ -269,7 +269,7 @@ export default function handler(req: Request) {
 }
 
 // CORRECT — défaut Node.js/Fluid Compute, accès complet aux API Node, cold starts
-// plus rapides sur Node 22+ via le cache de bytecode
+// plus rapides sur Node 20+ via le cache de bytecode
 export const config = { maxDuration: 10 };
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
@@ -350,7 +350,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 |---------|----------|--------------|
 | Runtime | Défaut Node.js/Fluid Compute | `runtime: 'edge'` sur du code nouveau/modifié |
 | Edge Runtime legacy | Marqueur de migration ticketé (TODO + référence d'issue) | Edge Runtime silencieux, non signalé, laissé en place |
-| Version Node | Épinglée sur 22.x ou 24.x (Node 20 est déprécié sur Vercel depuis le 2026-10-01) (`engines.node` ou réglage du projet) | Non épinglée, dérive du défaut |
+| Version Node | Épinglée sur une majeure disponible (26.x, 24.x ou 22.x ; Node 20 ne figure pas dans la liste des versions disponibles de Vercel) (`engines.node` ou réglage du projet) | Non épinglée, dérive du défaut |
 | Input du handler | Validé/parsé (zod, garde manuelle) avant utilisation | `req.body`/`req.query` brut utilisé sans vérification |
 | Sortie du handler | Status explicite + body typé sur chaque chemin | 200 implicite, forme d'erreur incohérente |
 | Vigilance cold-start | Imports lourds chargés paresseusement/différés quand non toujours nécessaires | Chaque dépendance importée avec empressement en haut du module |
@@ -849,7 +849,7 @@ describe('api/cron/daily', () => {
 
 - **vercel.json est un contrat de build-time** : le valider contre le schéma, ne jamais le laisser diverger silencieusement de la forme déployée
 - **Les Functions passent par défaut en Node.js/Fluid Compute** : l'Edge Runtime est un enjeu de reconnaissance de migration, pas une cible pour du nouveau code
-- **Les Cron Jobs sont legacy → Schedules** : `crons[]` fonctionne encore mais Vercel le migre vers Schedules (`schedules` dans vercel.json, indexé par nom, fuseau IANA, `requestMethod` vaut `POST` par défaut) ; signaler tout nouvel usage de `crons[]` comme note de migration, jamais comme défaut
+- **Les Cron Jobs sont legacy → Schedules** : `crons[]` fonctionne encore mais Vercel le migre vers Schedules (`schedules` dans vercel.json, indexé par nom, fuseau IANA, `requestMethod` vaut `POST` par défaut) ; signaler tout nouvel usage de `crons[]` comme note de migration, jamais comme défaut. À la migration, ajouter `"requestMethod": "GET"` (un schedule en `path` envoie `POST` par défaut, `crons[]` envoie `GET`) et retirer l'entrée `crons` dans le même changement : garder les deux exécute la route deux fois. Un schedule s'écrit `"schedules": { "<nom>": { "schedule", "path", "requestMethod", "timezone", "jitter" } }` (jitter 1 à 15 min sur Pro/Enterprise). Source : vercel.com/docs/schedules/migrate-from-cron-jobs
 - **Les endpoints Cron sont des URL publiques jusqu'à preuve du contraire** : toujours vérifier un secret partagé avant d'exécuter tout effet de bord
 - **Cache-Control a exactement un propriétaire par route** : les headers de vercel.json ou la propre primitive ISR du framework, jamais les deux
 - **Storage** : les `@vercel/kv`/`@vercel/postgres` natifs sont des impasses — le Marketplace (Neon/Upstash) est la seule voie supportée à l'avenir

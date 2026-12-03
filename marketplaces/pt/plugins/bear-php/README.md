@@ -1,6 +1,6 @@
 # Bear Craft — PHP
 
-PHP 8.5: Backend PHP 8.5 with PSR-12, PHPStan, Pest PHP. Audit and generation commands, reviewer agent and stack skills.
+PHP 8.6: Backend PHP 8.6 with PSR-12, PHPStan, Pest PHP. Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 

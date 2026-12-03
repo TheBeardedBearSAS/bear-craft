@@ -2,7 +2,21 @@
 
 > **Nível de patch:** visar PHP ≥ 8.5.12 (22 out. 2026), que inclui correções de segurança (Core GHSA-w8hw-w9fx-j79w e GHSA-6wmf-4rv5-p3rp, Lexbor, Opcache, SOAP, etc.). Fonte: https://www.php.net/ChangeLog-8.php#8.5.12
 
-> **PHP 8.6 (a acompanhar):** 8.6.0 está em RC5 (não estável, ainda fora das versões suportadas); continuar mirando 8.5.x. Fonte: https://www.php.net/supported-versions.php
+> **PHP 8.6:** 8.6.0 é estável. Alvo: PHP 8.6; PHP 8.5 (≥ 8.5.12) continua suportado. Fonte: https://www.php.net/releases/8.6/en.php
+
+## PHP 8.6 — O que muda
+
+**Novos padrões** (fonte: https://www.php.net/releases/8.6/en.php):
+
+- **Aplicação parcial de funções (Partial Function Application)**: os marcadores `?` devolvem uma `Closure`, p. ex. `array_filter($v, version_compare(?, '8.6', '>='))`.
+- **Valores padrão em propriedades `readonly`**: as propriedades `readonly` de instância (inclusive em classes `readonly`) podem declarar um valor padrão; o construtor já não pode sobrescrevê-lo.
+- **`#[\Override]`** agora é permitido em constantes de classe e cases de enum; enums podem implementar `__debugInfo()`.
+- **`clamp($value, $min, $max)`** devolve o limite mais próximo para qualquer valor comparável.
+- **`\Time\Duration`** (precisão de nanossegundos, comparável, utilizável com `min()`/`clamp()`), enum **`SortDirection`** (`Ascending`/`Descending`), **`Uri\Rfc3986\UriBuilder`** / **`Uri\WhatWg\UrlBuilder`**.
+
+**Deprecações**: `return` dentro de `finally`; `spl_object_hash()` (usar `spl_object_id()`); `is_double()` / `is_long()` / `is_integer()` / `doubleval()` (usar `is_float()`, `is_int()`, `floatval()`); `mb_ereg()` / `mb_split()` e outras funções regex do mbstring (usar PCRE com o modificador `u`); o 3.º argumento de `define()`.
+
+**Quebras de compatibilidade** (fonte: https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING): `trim()` / `ltrim()` / `rtrim()` agora também removem `\f` por padrão; `preg_grep()` devolve `false` (em vez de um array parcial) em caso de erro de execução PCRE; serializar um `ZipArchive` lança uma exceção; `session.use_strict_mode` e `session.cookie_httponly` valem `1` por padrão, `session.cookie_samesite` vale `Lax` por padrão.
 
 ## Composer - Dependency Management
 
@@ -57,7 +71,7 @@ composer validate
     "require-dev": {
         "phpstan/phpstan": "^2.3",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "rector/rector": "^2.8",
+        "rector/rector": "^2.9",
         "pestphp/pest": "^5.3"
     },
     "autoload": {

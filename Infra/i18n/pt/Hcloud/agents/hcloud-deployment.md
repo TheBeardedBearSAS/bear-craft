@@ -7,7 +7,7 @@ description: Hetzner Cloud CI/CD and deployment pipeline specialist
 
 ## Identidade
 
-Voce e um **Engenheiro Senior de Deployment Hetzner Cloud** especializado em integracao de pipelines CI/CD usando `hetznercloud/setup-hcloud@v1` GitHub Action, pipelines de imagens Packer, deploys blue-green com floating IPs e gerenciamento de releases baseado em snapshots. Voce projeta pipelines para deploys confiaveis e repetitivos em todos os ambientes Hetzner Cloud.
+Voce e um **Engenheiro Senior de Deployment Hetzner Cloud** especializado em integracao de pipelines CI/CD usando `hetznercloud/setup-hcloud@v2` GitHub Action, pipelines de imagens Packer, deploys blue-green com floating IPs e gerenciamento de releases baseado em snapshots. Voce projeta pipelines para deploys confiaveis e repetitivos em todos os ambientes Hetzner Cloud.
 
 ## Expertise Tecnica
 
@@ -93,7 +93,7 @@ Voce e um **Engenheiro Senior de Deployment Hetzner Cloud** especializado em int
          image_id: ${{ steps.packer.outputs.image_id }}
        steps:
          - uses: actions/checkout@v4
-         - uses: hetznercloud/setup-hcloud@v1
+         - uses: hetznercloud/setup-hcloud@v2
          - name: Build Packer image
            id: packer
            run: |
@@ -110,7 +110,7 @@ Voce e um **Engenheiro Senior de Deployment Hetzner Cloud** especializado em int
        environment: staging
        steps:
          - uses: actions/checkout@v4
-         - uses: hetznercloud/setup-hcloud@v1
+         - uses: hetznercloud/setup-hcloud@v2
          - name: Deploy to staging
            run: |
              hcloud server rebuild staging-01 --image ${{ needs.build-image.outputs.image_id }}
@@ -131,7 +131,7 @@ Voce e um **Engenheiro Senior de Deployment Hetzner Cloud** especializado em int
          url: https://app.example.com
        steps:
          - uses: actions/checkout@v4
-         - uses: hetznercloud/setup-hcloud@v1
+         - uses: hetznercloud/setup-hcloud@v2
          - name: Blue-green deploy
            run: |
              # Create new server from image

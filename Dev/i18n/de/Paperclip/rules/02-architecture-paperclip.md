@@ -1,7 +1,7 @@
 # Paperclip-Architektur — Prinzipien und Organisation
 
 > Quelle der Wahrheit: https://docs.paperclip.ing/ und das Repo unter https://github.com/paperclipai/paperclip.
-> Beobachtete Version: v2026.609.0 (MIT, April 2026).
+> Zuletzt geprüfte Version: v2026.1202.0 (MIT-Lizenz laut GitHub-Lizenzmetadaten des Repositorys). Das untenstehende Monorepo-Layout wurde in früheren Releases beobachtet: im Repo gegenprüfen.
 
 ## Monorepo-Form (im Repo beobachtet)
 

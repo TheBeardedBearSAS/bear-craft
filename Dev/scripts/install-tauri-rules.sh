@@ -12,7 +12,7 @@ I18N_DIR="$(dirname "$SCRIPT_DIR")/i18n"
 TECH_NAME="Tauri"
 TECH_DISPLAY_NAME="Tauri"
 TECH_NAMESPACE="tauri"
-DEFAULT_STACK="Tauri 2.12 (Rust core, MSRV 1.90), @tauri-apps/api 2.12, Vite frontend (framework-agnostic), desktop + iOS/Android"
+DEFAULT_STACK="Tauri 2.13 (Rust core, MSRV 1.92), @tauri-apps/api 2.13, Vite frontend (framework-agnostic), desktop + iOS/Android"
 
 # --- TCL version ---
 source "${SCRIPT_DIR}/tcl-common.sh"

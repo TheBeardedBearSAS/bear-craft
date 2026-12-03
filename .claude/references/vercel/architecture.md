@@ -116,6 +116,25 @@ project-root/
 
 **Cron Jobs are a legacy feature**: Vercel documents that they will be migrated to **Schedules** (timezones, private function and queue targets, schedules created at runtime). For new work, evaluate Schedules (`vercel schedules`, beta CLI command; https://vercel.com/docs/schedules) before adding `crons[]`; keep `crons[]` for existing projects until migrated.
 
+**Schedules (successor to `crons[]`)** — same route code, named entries, per-schedule timezone and jitter. Migration example (source: vercel.com/docs/schedules/migrate-from-cron-jobs, updated 2026-10-09):
+```json
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "send-digest": {
+      "schedule": "0 8 * * *",
+      "path": "/api/cron/send-digest",
+      "requestMethod": "GET",
+      "timezone": "Europe/Paris",
+      "jitter": 5
+    }
+  }
+}
+```
+**Rule**: a schedule with a `path` target sends `POST` by default while `crons[]` sends `GET`: set `"requestMethod": "GET"` when migrating so the handler does not change. Remove the `crons` entry in the same change — keeping both runs the route twice per occurrence. `timezone` defaults to UTC (if you set one, adjust the cron expression); `jitter` (1-15 min, default 1 on Pro/Enterprise) is configurable on Pro/Enterprise only; Hobby runs at most every 15 minutes within a 15-minute jitter window. The `CRON_SECRET` / `Authorization: Bearer` guard keeps working unchanged. Test a schedule with `vercel schedules invoke <name>`, pause it with `vercel schedules disable <name>`.
+
+**Fluid compute** (source: vercel.com/docs/fluid-compute): enabled by default on new projects since 2025-04-23; `"fluid": true` in `vercel.json` enables it for a specific environment or deployment. Use `waitUntil` (`@vercel/functions`) to keep working after the response is sent (logging, analytics). Failover: Vercel fails over to another availability zone, then to the next closest region; multi-region failover is Enterprise only.
+
 ---
 
 ## `vercel.json` Schema Reference
@@ -190,7 +209,7 @@ Choosing a runtime for an api/** handler or middleware:
 ├─ New code, no prior runtime pinned?
 │   → Default to the Node.js runtime with Fluid Compute.
 │     Full Node API access, bytecode caching gives fast cold
-│     starts on Node 22+, Active CPU pricing (billed for actual
+│     starts on Node 20+, Active CPU pricing (billed for actual
 │     CPU work, not idle wall-clock time).
 │
 ├─ Existing code has `export const runtime = 'edge'`?

@@ -14,7 +14,7 @@ Un test unitaire:
 
 ---
 
-## Template PHPUnit 10+
+## Template PHPUnit 13
 
 ```php
 <?php

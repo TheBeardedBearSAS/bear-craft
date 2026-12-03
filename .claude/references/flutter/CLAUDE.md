@@ -1,18 +1,20 @@
-# Flutter 3.47+ / Dart 3.13+ - Quick Reference
+# Flutter 3.50+ / Dart 3.14+ - Quick Reference
 
 ## Versions Requises (2026)
 
 | Composant | Version |
 |-----------|---------|
-| Flutter | 3.47+ |
-| Dart | 3.13+ |
+| Flutter | 3.50+ |
+| Dart | 3.14+ |
 | DevTools | 2.42+ |
 | Android (compileSdk/targetSdk) | 36 (minSdk 24, Java 17) |
 | iOS / macOS | 15.0+ / 12.0+ |
 | Xcode | 27 supporté (UIScene obligatoire) |
 | Patch sécurité | Flutter ≥ 3.47.8 (CA eMudhra, GHSA-frr6-h895-5pxp) |
 
-**Sources :** [Flutter 3.44 Blog](https://blog.flutter.dev/whats-new-in-flutter-3-44-b0cc1ad3c527), [Dart 3.12 Blog](https://dart.dev/blog/announcing-dart-3-12)
+**Sources :** [What's new in Flutter](https://docs.flutter.dev/release/whats-new), [Flutter 3.44 Blog](https://blog.flutter.dev/whats-new-in-flutter-3-44-b0cc1ad3c527), [Dart 3.12 Blog](https://dart.dev/blog/announcing-dart-3-12)
+
+**Material / Cupertino (3.50) :** `package:flutter/material.dart` et `cupertino.dart` sont dépréciés au profit des packages `material_ui` / `cupertino_ui` (1.0.0). Migration : `dart fix --apply --code=migrate_design_widgets` ; pont temporaire `MaterialUiCompatibilityBridge`. Les exemples de ces références gardent l'ancien import (compile encore). Détails : `tooling.md`. Source : https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
 
 ## Architecture Clean
 
@@ -176,14 +178,14 @@ dart run build_runner build -d
 ## Documentation Complète
 
 - `project-context.md` - Contexte projet
-- `coding-standards.md` - Standards Dart 3.13+
+- `coding-standards.md` - Standards Dart 3.14+
 - `wasm.md` - WebAssembly
 - `mcp-integration.md` - Model Context Protocol
 - `web-performance-2026.md` - Performance web
 
 ## Checklist Rapide
 
-- [ ] Flutter 3.47+, Dart 3.13+
+- [ ] Flutter 3.50+, Dart 3.14+
 - [ ] Dot shorthands utilisés (Dart 3.10)
 - [ ] Impeller activé (par défaut)
 - [ ] dart:js_interop pour Wasm (pas dart:js_util)

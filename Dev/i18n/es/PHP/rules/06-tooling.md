@@ -2,7 +2,21 @@
 
 > **Nivel de parche:** apuntar a PHP ≥ 8.5.12 (22 oct. 2026), que incluye correcciones de seguridad (Core GHSA-w8hw-w9fx-j79w y GHSA-6wmf-4rv5-p3rp, Lexbor, Opcache, SOAP, etc.). Fuente: https://www.php.net/ChangeLog-8.php#8.5.12
 
-> **PHP 8.6 (a vigilar):** 8.6.0 está en RC5 (no estable, aún fuera de las versiones soportadas); seguir apuntando a 8.5.x. Fuente: https://www.php.net/supported-versions.php
+> **PHP 8.6:** 8.6.0 es estable. Objetivo: PHP 8.6; PHP 8.5 (≥ 8.5.12) sigue soportado. Fuente: https://www.php.net/releases/8.6/en.php
+
+## PHP 8.6 — Qué cambia
+
+**Nuevos patrones** (fuente: https://www.php.net/releases/8.6/en.php):
+
+- **Aplicación parcial de funciones (Partial Function Application)**: los marcadores `?` devuelven una `Closure`, p. ej. `array_filter($v, version_compare(?, '8.6', '>='))`.
+- **Valores por defecto en propiedades `readonly`**: las propiedades `readonly` de instancia (incluidas las de clases `readonly`) pueden declarar un valor por defecto; el constructor ya no puede sobrescribirlo.
+- **`#[\Override]`** ahora se permite en constantes de clase y casos de enum; los enums pueden implementar `__debugInfo()`.
+- **`clamp($value, $min, $max)`** devuelve el límite más cercano para cualquier valor comparable.
+- **`\Time\Duration`** (precisión de nanosegundos, comparable, utilizable con `min()`/`clamp()`), enum **`SortDirection`** (`Ascending`/`Descending`), **`Uri\Rfc3986\UriBuilder`** / **`Uri\WhatWg\UrlBuilder`**.
+
+**Deprecaciones**: `return` dentro de `finally`; `spl_object_hash()` (usar `spl_object_id()`); `is_double()` / `is_long()` / `is_integer()` / `doubleval()` (usar `is_float()`, `is_int()`, `floatval()`); `mb_ereg()` / `mb_split()` y otras funciones regex de mbstring (usar PCRE con el modificador `u`); el 3.er argumento de `define()`.
+
+**Rupturas de compatibilidad** (fuente: https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING): `trim()` / `ltrim()` / `rtrim()` ahora también eliminan `\f` por defecto; `preg_grep()` devuelve `false` (en lugar de un array parcial) ante un error de ejecución PCRE; serializar un `ZipArchive` lanza una excepción; `session.use_strict_mode` y `session.cookie_httponly` valen `1` por defecto, `session.cookie_samesite` vale `Lax` por defecto.
 
 ## Composer - Dependency Management
 
@@ -57,7 +71,7 @@ composer validate
     "require-dev": {
         "phpstan/phpstan": "^2.3",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "rector/rector": "^2.8",
+        "rector/rector": "^2.9",
         "pestphp/pest": "^5.3"
     },
     "autoload": {

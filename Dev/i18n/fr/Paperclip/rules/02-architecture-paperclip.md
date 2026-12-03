@@ -1,7 +1,7 @@
 # Architecture Paperclip — Principes et Organisation
 
 > Source de référence : https://docs.paperclip.ing/ et le dépôt https://github.com/paperclipai/paperclip.
-> Version observée : v2026.609.0 (MIT, avril 2026).
+> Dernière version vérifiée : v2026.1202.0 (licence MIT, d'après les métadonnées de licence GitHub du dépôt). L'organisation du monorepo ci-dessous a été observée sur des versions antérieures : la confirmer dans le dépôt.
 
 ## Structure du Monorepo (observée dans le dépôt)
 

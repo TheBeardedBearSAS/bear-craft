@@ -10,7 +10,7 @@ $ARGUMENTS (optional: path to project to analyze)
 
 ## MISSION
 
-Perform a complete compliance audit of the Tauri v2 project (stable line 2.12; Tauri 3 alpha is out of scope) by orchestrating the 4 major checks: Architecture, Code Quality, Tests, and Security. Produce a consolidated report with an overall score out of 100 points.
+Perform a complete compliance audit of the Tauri v2 project (stable line 2.13; Tauri 3 alpha is out of scope) by orchestrating the 4 major checks: Architecture, Code Quality, Tests, and Security. Produce a consolidated report with an overall score out of 100 points.
 
 ### Step 1: Audit Preparation
 
@@ -106,9 +106,9 @@ Execute security check: `/bear-tauri:check security` or follow `.claude/referenc
 - [ ] Suggest quick wins (high impact/effort ratio)
 
 **Version health** (reported in the executive summary, not scored):
-- Tauri 2.12 is the reference stable line (`tauri` 2.12.x, `@tauri-apps/cli` and `@tauri-apps/api` 2.12.x); flag older minor lines, mismatched crate/npm versions and any yanked crate in `Cargo.lock`.
+- Tauri 2.13 is the reference stable line (`tauri` 2.13.x, `@tauri-apps/cli` and `@tauri-apps/api` 2.13.x); flag older minor lines, mismatched crate/npm versions and any yanked crate in `Cargo.lock`.
 - Tauri v1 projects: report and recommend migration to v2. Tauri 3 alpha and other pre-releases are not for production.
-- MSRV: Tauri 2.12 requires Rust 1.90; the `rust` stack targets current stable with edition 2024.
+- MSRV: Tauri 2.13 requires Rust 1.92; the `rust` stack targets current stable with edition 2024.
 - Official plugins should track their latest 2.x releases (updater, shell, http, sql, single-instance, ...).
 
 ## OUTPUT FORMAT

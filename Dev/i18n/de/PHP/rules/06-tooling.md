@@ -2,7 +2,21 @@
 
 > **Patch-Stand:** PHP ≥ 8.5.12 (22. Okt. 2026) anstreben; enthält Sicherheitskorrekturen (Core GHSA-w8hw-w9fx-j79w und GHSA-6wmf-4rv5-p3rp, Lexbor, Opcache, SOAP usw.). Quelle: https://www.php.net/ChangeLog-8.php#8.5.12
 
-> **PHP 8.6 (beobachten):** 8.6.0 ist bei RC5 (nicht stabil, noch nicht in den unterstützten Versionen); weiter 8.5.x anpeilen. Quelle: https://www.php.net/supported-versions.php
+> **PHP 8.6:** 8.6.0 ist stabil. Ziel: PHP 8.6; PHP 8.5 (≥ 8.5.12) bleibt unterstützt. Quelle: https://www.php.net/releases/8.6/en.php
+
+## PHP 8.6 — Was sich ändert
+
+**Neue Patterns** (Quelle: https://www.php.net/releases/8.6/en.php):
+
+- **Partielle Funktionsanwendung (Partial Function Application)**: `?`-Platzhalter liefern eine `Closure`, z. B. `array_filter($v, version_compare(?, '8.6', '>='))`.
+- **Standardwerte für `readonly`-Eigenschaften**: Instanz-`readonly`-Eigenschaften (auch in `readonly`-Klassen) dürfen einen Standardwert deklarieren; der Konstruktor kann ihn nicht mehr überschreiben.
+- **`#[\Override]`** ist jetzt auf Klassenkonstanten und Enum-Cases erlaubt; Enums können `__debugInfo()` implementieren.
+- **`clamp($value, $min, $max)`** liefert die nächstgelegene Grenze für jeden vergleichbaren Wert.
+- **`\Time\Duration`** (Nanosekunden-Genauigkeit, vergleichbar, nutzbar mit `min()`/`clamp()`), Enum **`SortDirection`** (`Ascending`/`Descending`), **`Uri\Rfc3986\UriBuilder`** / **`Uri\WhatWg\UrlBuilder`**.
+
+**Deprecations**: `return` innerhalb von `finally`; `spl_object_hash()` (stattdessen `spl_object_id()`); `is_double()` / `is_long()` / `is_integer()` / `doubleval()` (stattdessen `is_float()`, `is_int()`, `floatval()`); `mb_ereg()` / `mb_split()` und weitere mbstring-Regex-Funktionen (stattdessen PCRE mit dem Modifikator `u`); das 3. Argument von `define()`.
+
+**Abwärtskompatibilitätsbrüche** (Quelle: https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING): `trim()` / `ltrim()` / `rtrim()` entfernen standardmäßig jetzt auch `\f`; `preg_grep()` liefert bei einem PCRE-Ausführungsfehler `false` (statt eines Teil-Arrays); das Serialisieren einer `ZipArchive` wirft eine Exception; `session.use_strict_mode` und `session.cookie_httponly` sind standardmäßig `1`, `session.cookie_samesite` ist standardmäßig `Lax`.
 
 ## Composer - Dependency Management
 
@@ -57,7 +71,7 @@ composer validate
     "require-dev": {
         "phpstan/phpstan": "^2.3",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "rector/rector": "^2.8",
+        "rector/rector": "^2.9",
         "pestphp/pest": "^5.3"
     },
     "autoload": {

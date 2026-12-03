@@ -475,6 +475,7 @@ final class SessionManager
             return;
         }
 
+        // PHP 8.6 : use_strict_mode et cookie_httponly valent 1 par défaut, cookie_samesite vaut Lax ; garder ces réglages explicites
         ini_set('session.cookie_httponly', '1');
         ini_set('session.cookie_secure', '1');
         ini_set('session.cookie_samesite', 'Strict');

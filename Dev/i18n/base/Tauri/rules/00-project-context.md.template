@@ -6,9 +6,9 @@
 
 **Tech stack** : {{TECH_STACK}}
 
-**Tauri** : v2 (stable line 2.12). Tauri 3 (alpha) is out of scope for this project.
+**Tauri** : v2 (stable line 2.13). Tauri 3 (alpha) is out of scope for this project.
 
-**Rust toolchain** : {{RUST_VERSION}} (edition {{RUST_EDITION}}, MSRV {{MSRV}}; Tauri 2.12 requires Rust 1.90)
+**Rust toolchain** : {{RUST_VERSION}} (edition {{RUST_EDITION}}, MSRV {{MSRV}}; Tauri 2.13 requires Rust 1.92)
 
 **Frontend** : {{FRONTEND_FRAMEWORK}} bundled with {{BUNDLER}}
 

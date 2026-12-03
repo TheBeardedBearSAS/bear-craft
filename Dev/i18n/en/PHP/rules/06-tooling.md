@@ -2,7 +2,21 @@
 
 > **Patch level:** target PHP ≥ 8.5.12 (22 Oct 2026), which includes security fixes (Core GHSA-w8hw-w9fx-j79w and GHSA-6wmf-4rv5-p3rp, Lexbor, Opcache, SOAP, etc.). Source: https://www.php.net/ChangeLog-8.php#8.5.12
 
-> **PHP 8.6 (to watch):** 8.6.0 is at RC5 (not stable, not yet listed in supported versions); keep targeting 8.5.x. Source: https://www.php.net/supported-versions.php
+> **PHP 8.6:** 8.6.0 is stable. Target PHP 8.6; PHP 8.5 (≥ 8.5.12) remains supported. Source: https://www.php.net/releases/8.6/en.php
+
+## PHP 8.6 — What Changes
+
+**New patterns** (source: https://www.php.net/releases/8.6/en.php):
+
+- **Partial Function Application**: `?` placeholders return a `Closure`, e.g. `array_filter($v, version_compare(?, '8.6', '>='))`.
+- **`readonly` property defaults**: instance `readonly` properties (including in `readonly` classes) may declare a default; the constructor can no longer overwrite it.
+- **`#[\Override]`** is now allowed on class constants and enum cases; enums may implement `__debugInfo()`.
+- **`clamp($value, $min, $max)`** returns the nearest boundary for any comparable value.
+- **`\Time\Duration`** (nanosecond precision, comparable, usable with `min()`/`clamp()`), **`SortDirection`** enum (`Ascending`/`Descending`), **`Uri\Rfc3986\UriBuilder`** / **`Uri\WhatWg\UrlBuilder`**.
+
+**Deprecations**: `return` inside `finally`; `spl_object_hash()` (use `spl_object_id()`); `is_double()` / `is_long()` / `is_integer()` / `doubleval()` (use `is_float()`, `is_int()`, `floatval()`); `mb_ereg()` / `mb_split()` and other mbstring regex functions (use PCRE with the `u` modifier); the 3rd argument of `define()`.
+
+**Backward-compatibility breaks** (source: https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING): `trim()` / `ltrim()` / `rtrim()` now also strip `\f` by default; `preg_grep()` returns `false` (instead of a partial array) on a PCRE execution error; serializing a `ZipArchive` throws an exception; `session.use_strict_mode` and `session.cookie_httponly` default to `1`, `session.cookie_samesite` defaults to `Lax`.
 
 ## Composer - Dependency Management
 
@@ -57,7 +71,7 @@ composer validate
     "require-dev": {
         "phpstan/phpstan": "^2.3",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "rector/rector": "^2.8",
+        "rector/rector": "^2.9",
         "pestphp/pest": "^5.3"
     },
     "autoload": {

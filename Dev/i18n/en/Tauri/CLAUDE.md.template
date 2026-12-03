@@ -4,7 +4,7 @@
 
 ## What (Stack & Structure)
 
-**Stack**: Tauri {{TAURI_VERSION}} (Rust core, `rust-version` >= 1.90), web frontend bundled by Vite (framework of your choice), `@tauri-apps/api` {{TAURI_VERSION}}
+**Stack**: Tauri {{TAURI_VERSION}} (Rust core, `rust-version` >= 1.92), web frontend bundled by Vite (framework of your choice), `@tauri-apps/api` {{TAURI_VERSION}}
 
 ### Project Structure
 ```

@@ -10,7 +10,7 @@ $ARGUMENTS (optional: path to project to analyze)
 
 ## MISSION
 
-Security audit of a Tauri v2 application (stable line 2.12), aligned with OWASP Top 10:2025. Tauri's trust model: the WebView is untrusted code that can only reach the Rust core through IPC, and **capabilities** (permissions plus scopes, bound to windows) decide what it may call. The audit therefore centers on least privilege: capabilities, scopes, CSP, the Isolation pattern, updater signing and secrets. Rust removes memory-safety bugs in safe code, not authorization, path-traversal, injection or supply-chain flaws. Security findings are ALWAYS top priority in the consolidated report.
+Security audit of a Tauri v2 application (stable line 2.13), aligned with OWASP Top 10:2025. Tauri's trust model: the WebView is untrusted code that can only reach the Rust core through IPC, and **capabilities** (permissions plus scopes, bound to windows) decide what it may call. The audit therefore centers on least privilege: capabilities, scopes, CSP, the Isolation pattern, updater signing and secrets. Rust removes memory-safety bugs in safe code, not authorization, path-traversal, injection or supply-chain flaws. Security findings are ALWAYS top priority in the consolidated report.
 
 All commands run in Docker (`docker compose exec app ...`).
 

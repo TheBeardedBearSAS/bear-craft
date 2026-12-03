@@ -12,6 +12,14 @@
 
 Référence : https://vite.dev/blog/
 
+### Vite 8.3 → 8.4 (CHANGELOG)
+
+- **8.3.0** : option top-level `tsconfig` ; hooks `closeServer` et `closePreviewServer` ; `--profile [name]` pour nommer le profil CPU.
+- **8.4.0** : `server.fs.strict: 'extended'` ; `--configLoader` stabilisé (`--configLoader=runner` déprécié) ; manifest de build exposé sur l'environnement de build (workers inclus dans le manifest) ; migration de `css.devSourcemap` vers `dev.sourcemap.css` ; `optimizeDeps.rollupOptions` supprimé (utiliser `optimizeDeps.rolldownOptions`).
+
+Source : https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md (8.3.0, 8.4.0). Les formes exactes de ces options ne sont pas détaillées dans le CHANGELOG : vérifier la doc 8.4 avant usage.
+
+
 ## Build Tool: Vite
 
 ### Configuration de base
@@ -305,7 +313,7 @@ npm run test
     "eslint": "^9.0.0",
     "prettier": "^3.0.0",
     "typescript": "^5.6.0",
-    "vite": "^8.3.0",
+    "vite": "^8.4.0",
     "vitest": "^5.1.0"
   }
 }
@@ -336,7 +344,7 @@ npm run test
     "test:dist": "npm run build && vitest run tests/dist.smoke.test.ts"
   },
   "devDependencies": {
-    "vite": "^8.3.0",
+    "vite": "^8.4.0",
     "vite-plugin-dts": "^5.1.0",
     "vitest": "^5.1.0"
   }

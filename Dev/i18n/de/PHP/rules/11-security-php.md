@@ -379,6 +379,7 @@ final class LoginController
 // error_log = /var/log/php/error.log
 
 // ✅ Session security
+// PHP 8.6: use_strict_mode und cookie_httponly sind standardmäßig 1, cookie_samesite ist standardmäßig Lax; diese Einstellungen explizit beibehalten
 // session.cookie_httponly = 1
 // session.cookie_secure = 1
 // session.cookie_samesite = Strict
@@ -474,6 +475,7 @@ final class SessionManager
             return;
         }
 
+        // PHP 8.6: use_strict_mode und cookie_httponly sind standardmäßig 1, cookie_samesite ist standardmäßig Lax; diese Einstellungen explizit beibehalten
         ini_set('session.cookie_httponly', '1');
         ini_set('session.cookie_secure', '1');
         ini_set('session.cookie_samesite', 'Strict');

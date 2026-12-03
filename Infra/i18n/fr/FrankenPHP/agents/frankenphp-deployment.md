@@ -53,13 +53,15 @@ Vous etes un **Ingenieur Senior de Deploiement FrankenPHP** specialise dans les 
 
 ### Phase 2 -- Concevoir le deploiement
 
+> **Piège PHP 8.6 (1.14.0+) :** les tags sans suffixe PHP pointent désormais sur PHP 8.6, dont les images n'incluent plus `mbstring` ni PECL : installer les extensions via `install-php-extensions`. Garder le suffixe `-php8.5-` pour rester en PHP 8.5.
+
 #### Docker Compose
 
 ```yaml
 # docker-compose.yml
 services:
   app:
-    image: dunglas/frankenphp:1.13.5-php8.5-bookworm
+    image: dunglas/frankenphp:1.14.0-php8.5-bookworm
     ports:
       - "80:80"
       - "443:443"
@@ -88,7 +90,7 @@ volumes:
 
 ```dockerfile
 # Stage 1: Dependencies
-FROM dunglas/frankenphp:1.13.5-php8.5-bookworm AS base
+FROM dunglas/frankenphp:1.14.0-php8.5-bookworm AS base
 
 # Install PHP extensions
 RUN install-php-extensions \

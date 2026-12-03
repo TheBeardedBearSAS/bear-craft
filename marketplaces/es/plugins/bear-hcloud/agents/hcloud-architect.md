@@ -212,7 +212,8 @@ hcloud server create --name app-hel-01 --type cpx32 --image ubuntu-24.04 \
 - Las Primary IP y Floating IP deben desasignarse antes de eliminarse: la API devuelve `must_be_unassigned` (desde 2026-05-01)
 - `dns_ptr` es obligatorio en las peticiones de modificación (Primary IPs, Floating IPs, Servers, Load Balancers) desde 2026-09-30; `null` restablece el puntero
 - El campo `deprecated` de los server types se elimina el 2026-11-02: leer `locations[].deprecation` en su lugar (`null` = no obsoleto)
-- El provider Terraform 1.69 abandona Terraform 1.14 (se añade 1.16); mantener el provider hcloud en `>= 1.70.0`, CLI hcloud 1.70.2
+- El provider Terraform 1.69 abandona Terraform 1.14 (se añade 1.16); mantener el provider hcloud en `>= 1.70.0` (último provider 1.71.0), CLI hcloud 1.72.0
+- CLI hcloud 1.71.0: `hcloud server screenshot` y reenvío local del puerto VNC; 1.72.0: soporte experimental de la API Inference (tokens Inference, modelos). El provider 1.70.2 marca el `tsig_key` de las zonas DNS como sensible (GHSA-jx87-47g9-rmx3): actualizar para evitar que la clave aparezca en la salida de `terraform plan`/`apply`
 - Los server types cx22/cx32/cx42/cx52 y cpx11-cpx51 ya no se pueden pedir desde 2026-01-01: usar cx23/cx33/cx43/cx53 y cpx12/cpx22/cpx32/cpx42/cpx52/cpx62
 - Ansible: usar la colección `hetzner.hcloud` (7.2.0, requiere un ansible-core reciente, p. ej. 2.22.0) y fijar su versión en `requirements.yml`
 - hcloud CLI >= 1.70.0: `hcloud load-balancer create --primary-ipv4 <primary-ip> --primary-ipv6 <primary-ip>` asigna Primary IPs existentes (si se omite, se asigna una nueva). Los endpoints de Volumes exponen una propiedad generalizada `assignee` junto a `server` (changelog 2026-10-27)

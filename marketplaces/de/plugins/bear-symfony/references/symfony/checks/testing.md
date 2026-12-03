@@ -354,7 +354,7 @@ Konfiguration:
 
 Installation der Tools:
 ```bash
-composer require --dev phpunit/phpunit ^10.0
+composer require --dev phpunit/phpunit ^13.0
 composer require --dev infection/infection
 composer require --dev symfony/test-pack
 composer require --dev behat/behat

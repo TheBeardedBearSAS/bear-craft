@@ -413,12 +413,11 @@ return RectorConfig::configure()
         SymfonySetList::SYMFONY_CODE_QUALITY,
         SymfonySetList::SYMFONY_CONSTRUCTOR_INJECTION,
 
-        // ✅ Doctrine 2.17
+        // ✅ Doctrine ORM 3.x
         DoctrineSetList::DOCTRINE_CODE_QUALITY,
-        DoctrineSetList::DOCTRINE_ORM_214,
+        DoctrineSetList::DOCTRINE_ORM_30,
 
-        // ✅ PHPUnit 10
-        PHPUnitSetList::PHPUNIT_100,
+        // ✅ PHPUnit 13 (version-specific sets are inferred via withComposerBased)
         PHPUnitSetList::PHPUNIT_CODE_QUALITY,
 
         // ✅ PHP 8.2
