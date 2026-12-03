@@ -1,6 +1,6 @@
 # Bear Craft — Vite
 
-Vite 8.3: Framework-agnostic build tool: vanilla JS/TS, library authoring, multi-page apps. Audit and generation commands, reviewer agent and stack skills.
+Vite 8.4: Framework-agnostic build tool: vanilla JS/TS, library authoring, multi-page apps. Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 

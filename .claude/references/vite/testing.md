@@ -48,7 +48,7 @@ export default defineConfig({
 
 ## Vitest Browser Mode — Workers & WASM
 
-`jsdom` does not implement real `Worker` or `WebAssembly.instantiateStreaming` semantics. Since Vitest 4, **Browser Mode** (Chromium/Firefox/WebKit via Playwright) is stable and is the recommended way to test worker and WASM entries with real browser behavior instead of mocking them away.
+`jsdom` does not implement real `Worker` or `WebAssembly.instantiateStreaming` semantics. Since Vitest 4 (current stable: 5.x), **Browser Mode** (Chromium/Firefox/WebKit via Playwright) is stable and is the recommended way to test worker and WASM entries with real browser behavior instead of mocking them away.
 
 ### Installation
 
