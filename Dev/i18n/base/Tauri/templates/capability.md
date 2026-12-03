@@ -1,6 +1,6 @@
 # Template: Tauri Capability and Scoped Permissions
 
-A capability binds a set of permissions (with optional scopes) to windows or webviews. Without a capability, a window cannot call plugin or core commands. Targets Tauri v2 (stable 2.12). Capability files live in `src-tauri/capabilities/*.json` (JSON; the configuration schema also validates them via `gen/schemas/`).
+A capability binds a set of permissions (with optional scopes) to windows or webviews. Without a capability, a window cannot call plugin or core commands. Targets Tauri v2 (stable 2.13). Capability files live in `src-tauri/capabilities/*.json` (JSON; the configuration schema also validates them via `gen/schemas/`).
 
 ## Conventions
 

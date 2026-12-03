@@ -1,6 +1,6 @@
 # Template: IPC Tests (Rust Mock Runtime and Vitest `mockIPC`)
 
-Two fast test layers cover the IPC boundary without launching a real window: Rust tests on the `tauri::test` mock runtime, and frontend tests with `mockIPC`. Targets Tauri v2 (stable 2.12). Real-app coverage is the job of the small WebDriver E2E suite (see `07-testing-tauri.md`).
+Two fast test layers cover the IPC boundary without launching a real window: Rust tests on the `tauri::test` mock runtime, and frontend tests with `mockIPC`. Targets Tauri v2 (stable 2.13). Real-app coverage is the job of the small WebDriver E2E suite (see `07-testing-tauri.md`).
 
 ## Conventions
 

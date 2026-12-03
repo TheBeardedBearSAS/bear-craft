@@ -30,7 +30,7 @@ Checklist:
 - [ ] `#![forbid(unsafe_code)]` (or equivalent lint) on the app crate unless a documented platform integration needs `unsafe`
 - [ ] Each `#[allow(...)]` is scoped to one item and justified (prefer `#[expect(..., reason = "...")]`)
 - [ ] No `dbg!`, `println!`, `todo!` left behind; logging goes through `log` / `tracing` (via the log plugin or a subscriber), not `println!`
-- [ ] Edition 2024 for new code (the `rust` stack baseline); `rust-version` set and >= Tauri's own MSRV (1.90 for Tauri 2.12)
+- [ ] Edition 2024 for new code (the `rust` stack baseline); `rust-version` set and >= Tauri's own MSRV (1.92 for Tauri 2.13)
 
 **Scoring**: 6 pts (2 fmt, 2 clippy, 1 allow/unsafe hygiene, 1 logging and leftovers).
 

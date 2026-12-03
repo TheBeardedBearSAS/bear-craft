@@ -1,6 +1,6 @@
 # Template: Tauri Command, Error, State and Typed Wrapper
 
-A command is a thin adapter: deserialize arguments, call plain Rust, map the result. Business rules live in a module that does not import `tauri`. Targets Tauri v2 (stable 2.12).
+A command is a thin adapter: deserialize arguments, call plain Rust, map the result. Business rules live in a module that does not import `tauri`. Targets Tauri v2 (stable 2.13).
 
 ## Conventions
 

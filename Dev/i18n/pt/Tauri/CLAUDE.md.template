@@ -4,7 +4,7 @@
 
 ## O Quê (Stack e Estrutura)
 
-**Stack**: Tauri {{TAURI_VERSION}} (núcleo Rust, `rust-version` >= 1.90), frontend web empacotado pelo Vite (framework à sua escolha), `@tauri-apps/api` {{TAURI_VERSION}}
+**Stack**: Tauri {{TAURI_VERSION}} (núcleo Rust, `rust-version` >= 1.92), frontend web empacotado pelo Vite (framework à sua escolha), `@tauri-apps/api` {{TAURI_VERSION}}
 
 ### Estrutura do projeto
 ```

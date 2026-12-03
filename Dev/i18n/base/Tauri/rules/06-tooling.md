@@ -1,17 +1,17 @@
 # Tauri v2 Tooling
 
-> Scope: Tauri v2, stable line 2.12 (`tauri-cli` / `@tauri-apps/cli` 2.12.x). Tauri 3 (alpha) is out of scope. Frontend bundler details (Vite config, plugins) live in the Vite / React / Vue / Svelte stacks.
+> Scope: Tauri v2, stable line 2.13 (`tauri-cli` / `@tauri-apps/cli` 2.13.x). Tauri 3 (alpha) is out of scope. Frontend bundler details (Vite config, plugins) live in the Vite / React / Vue / Svelte stacks.
 
 ## Version Alignment
 
 | Component | Reference line |
 |-----------|----------------|
-| `tauri` crate | 2.12.x |
-| `tauri-build` | 2.7.x (build-dependency) |
-| `tauri-cli` (cargo) / `@tauri-apps/cli` (npm) | 2.12.x |
-| `@tauri-apps/api` | 2.12.x |
+| `tauri` crate | 2.13.x |
+| `tauri-build` | 2.8.x (build-dependency) |
+| `tauri-cli` (cargo) / `@tauri-apps/cli` (npm) | 2.13.x |
+| `@tauri-apps/api` | 2.13.x |
 | Official plugins (`tauri-plugin-*` and `@tauri-apps/plugin-*`) | Latest 2.x of each; versions are independent of the core |
-| Rust (MSRV of Tauri 2.12) | 1.90 |
+| Rust (MSRV of Tauri 2.13) | 1.92 |
 | CI action | `tauri-apps/tauri-action` v1 |
 
 Keep the Rust crate and the npm package of the same component on the same minor line; mismatches between `@tauri-apps/api` and the `tauri` crate produce IPC or permission errors. Exact versions are pinned in lockfiles (`Cargo.lock`, JS lockfile), and `rust-toolchain.toml` pins the Rust channel.

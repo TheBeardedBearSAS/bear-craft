@@ -1,6 +1,6 @@
 # Tauri v2 Architecture
 
-> Scope: **Tauri v2, stable line 2.12** (`tauri` 2.12.x, MSRV Rust 1.90). Tauri 3 (alpha) is out of scope. This stack is **frontend-agnostic**: UI code follows the React / Vue / Svelte / Vite stacks; general Rust rules (workspace, Clippy, `thiserror`) follow the `rust` stack. This document covers what is specific to Tauri.
+> Scope: **Tauri v2, stable line 2.13** (`tauri` 2.13.x, MSRV Rust 1.92). Tauri 3 (alpha) is out of scope. This stack is **frontend-agnostic**: UI code follows the React / Vue / Svelte / Vite stacks; general Rust rules (workspace, Clippy, `thiserror`) follow the `rust` stack. This document covers what is specific to Tauri.
 
 ## Mental Model
 

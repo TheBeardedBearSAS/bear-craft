@@ -1,6 +1,6 @@
 # Tauri v2 Quality Tools
 
-> Scope: Tauri v2 (stable 2.12). Two toolchains, one gate: the Rust core (`src-tauri/`) and the TypeScript frontend (`src/`). General Rust tooling is detailed in the `rust` stack; frontend linting in the React / Vue / Svelte / Vite stacks. All commands run in Docker (`docker compose exec app ...`).
+> Scope: Tauri v2 (stable 2.13). Two toolchains, one gate: the Rust core (`src-tauri/`) and the TypeScript frontend (`src/`). General Rust tooling is detailed in the `rust` stack; frontend linting in the React / Vue / Svelte / Vite stacks. All commands run in Docker (`docker compose exec app ...`).
 
 ## Tool Matrix
 
@@ -27,7 +27,7 @@ components = ["clippy", "rustfmt"]
 # src-tauri/Cargo.toml
 [package]
 edition = "2024"
-rust-version = "1.90"        # Tauri 2.12 MSRV; raise if your own code needs more
+rust-version = "1.92"        # Tauri 2.13 MSRV; raise if your own code needs more
 
 [lints.rust]
 unsafe_code = "forbid"
