@@ -212,7 +212,7 @@ jobs:
     # apt during the run (that step hung for more than an hour when the runners could not resolve the Ubuntu
     # mirrors). The tag must match the @playwright/test version of website/package-lock.json (checked below).
     container:
-      image: mcr.microsoft.com/playwright:v1.65.0-noble@sha256:6e3fb709361521eb27161606e6da6d2674e5e89fa16516cb37d6fdd91372273d
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
       # --ipc=host: the default 64 MB of shared memory of a container makes a browser page crash now and then.
       options: --user 1001 --ipc=host
     # One job per engine (parallel) rather than one job three times longer. `projects` is what runs
@@ -249,7 +249,7 @@ jobs:
         run: cd website && npm ci --ignore-scripts
 
       - name: Check the image matches the installed Playwright
-        run: test "$(node -p "require('./website/node_modules/@playwright/test/package.json').version")" = "1.65.0"
+        run: test "$(node -p "require('./website/node_modules/@playwright/test/package.json').version")" = "1.65.2"
 
       - name: Run Kanban browser tests
         run: cd website && npm run test:kanban -- ${{ matrix.projects }}
