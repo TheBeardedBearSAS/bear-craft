@@ -115,7 +115,7 @@ EARLY HINTS Y RED
 | HTTP/2 | {habilitado/deshabilitado} | {accion} |
 | HTTP/3 | {habilitado/deshabilitado} | {accion} |
 | Compresion | {habilitado/deshabilitado} | {accion} |
-| Directiva push | {configurado/faltante} | {accion} |
+| `headers_send(103)` | {configurado/faltante} | {accion} |
 ```
 
 ### Paso 6: Informe Final

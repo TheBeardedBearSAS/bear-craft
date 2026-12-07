@@ -117,16 +117,17 @@ Engpass-Identifizierung:
 # Caddyfile - Thread-Autoscaling (v1.5+, empfohlen)
 {
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
 # Caddyfile - Feste Thread-Anzahl (fuer vorhersagbaren Speicher)
 {
     frankenphp {
+        max_requests 500  # globale frankenphp-Option (experimentell), im worker-Block nicht erlaubt
         worker /app/public/index.php {
-            num {env.FRANKENPHP_NUM_THREADS}  # Standard: cpu_count * 2
-            max_requests 500
+            num {$FRANKENPHP_WORKER_NUM:8}  # Standard: cpu_count * 2
         }
     }
 }
@@ -143,9 +144,9 @@ Engpass-Identifizierung:
 # Caddyfile - Worker-Recycling
 {
     frankenphp {
-        worker /app/public/index.php auto {
-            max_requests 500
-        }
+        max_requests 500
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
@@ -157,23 +158,17 @@ Engpass-Identifizierung:
 
 #### Early Hints (103)
 
-```
-# Caddyfile - Early-Hints-Konfiguration
-example.com {
-    root * /app/public
+Die Caddy-Direktive `push` ist HTTP/2 Server Push, keine Early Hints: den 103 aus PHP senden.
 
-    # Automatisch 103 Early Hints fuer verlinkte Ressourcen senden
-    push
+```php
+<?php
+// Funktioniert im klassischen und im Worker-Modus
+header('Link: </css/app.css>; rel=preload; as=style');
+header('Link: </js/app.js>; rel=preload; as=script', false);
+headers_send(103);
 
-    # Oder manuell Ressourcen zum Preloading angeben
-    header Link "</css/app.css>; rel=preload; as=style, </js/app.js>; rel=preload; as=script"
-
-    php_server
-}
-
-# Symfony-Integration:
-# WebLink-Komponente fuer programmatische Early Hints verwenden
-# $response->headers->set('Link', '</css/app.css>; rel=preload; as=style');
+// ... langsame Verarbeitung, dann die endgültige Antwort
+// Symfony: $this->sendEarlyHints() (AbstractController + WebLink)
 ```
 
 #### OPcache-Optimierung
@@ -198,13 +193,19 @@ opcache.jit_buffer_size=128M
 # Caddyfile - Mercure-Hub-Tuning
 example.com {
     mercure {
-        publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
-        subscriber_jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+        issuer https://example.com {
+            publisher {
+                jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
+            }
+            subscriber {
+                jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+            }
+        }
 
         # Performance-Tuning
         write_timeout 600s        # Langlebige SSE-Verbindungen
         dispatch_timeout 5s       # Max. Zeit zum Dispatchen eines Updates
-        heartbeat_interval 40s    # Keep-Alive fuer Proxies
+        heartbeat 40s             # Keep-Alive fuer Proxies
     }
 }
 ```
@@ -251,17 +252,17 @@ ANGEWENDETE OPTIMIERUNGEN
 
 | Optimierung | Auswirkung | Konfiguration |
 |-------------|------------|---------------|
-| Worker Mode (auto Threads) | Hoch | frankenphp { worker ... auto } |
+| Worker Mode (auto Threads) | Hoch | frankenphp { max_threads auto } |
 | max_requests 500 | Mittel | Verhindert Speicheransammlung |
 | OPcache Preloading | Mittel | opcache.preload=/app/config/preload.php |
-| Early Hints (103) | Mittel | push-Direktive im Caddyfile |
+| Early Hints (103) | Mittel | `headers_send(103)` in PHP |
 | JIT-Kompilierung | Niedrig-Mittel | opcache.jit=1255 |
 ```
 
 ## Performance-Checkliste
 
 ### Worker Mode
-- [ ] Worker Mode aktiviert mit Thread-Autoscaling (auto)
+- [ ] Worker Mode aktiviert mit Thread-Autoscaling (`max_threads auto`)
 - [ ] max_requests konfiguriert (Standard 500)
 - [ ] Speicherverbrauch stabil ueber Zeit (kein RSS-Wachstum)
 - [ ] Thread-Anzahl passt zur Arbeitslast (CPU-gebunden vs. I/O-gebunden)
@@ -292,7 +293,7 @@ ANGEWENDETE OPTIMIERUNGEN
 | Thread-Anzahl = 1 | Verschwendet verfuegbare CPUs | Mit auto oder cpu_count * 2 starten |
 | Kein max_requests | Speicher waechst bis OOM | max_requests 500 setzen |
 | OPcache JIT deaktiviert | 10-30% Durchsatzgewinn verpasst | JIT mit 128M-Puffer aktivieren |
-| Keine Early Hints | Browser wartet auf vollstaendige Antwort vor Ressourcen-Abruf | push-Direktive aktivieren |
+| Keine Early Hints | Browser wartet auf vollstaendige Antwort vor Ressourcen-Abruf | `headers_send(103)` in PHP |
 | Vorzeitige Optimierung | Komplexitaet ohne gemessenen Nutzen | Zuerst profilieren, dann Engpass optimieren |
 
 ## Aktivierung

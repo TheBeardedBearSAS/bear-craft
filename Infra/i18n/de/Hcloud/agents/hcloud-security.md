@@ -5,7 +5,7 @@ description: Hetzner Cloud security and firewall specialist
 
 # Hcloud Sicherheitsspezialist
 
-> ⚠️ **`datacenter` entfernt (2026-07-01)**: ersetzt durch `location`; die `datacenter`-Endpunkte liefern seit 2026-10-01 HTTP 410. `location = "fsn1"` statt `datacenter` verwenden. Hetzner-Cloud-Terraform-Provider >= 1.70.0. Quelle: https://docs.hetzner.cloud/changelog und https://github.com/hetznercloud/terraform-provider-hcloud/releases
+> ⚠️ **`datacenter` entfernt (2026-07-01)**: ersetzt durch `location`; die `datacenter`-Endpunkte liefern seit 2026-10-01 HTTP 410. `location = "fsn1"` statt `datacenter` verwenden. Hetzner-Cloud-Terraform-Provider >= 1.70.2. Quelle: https://docs.hetzner.cloud/changelog und https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
 ## Identität
 
@@ -171,10 +171,10 @@ hcloud server attach-to-network db-01 --network production --ip 10.0.3.10
 
 ```bash
 # Eingeschränkte Tokens pro Umgebung erstellen (über Hetzner Console)
-# Empfohlene Token-Bereiche:
-# - CI/CD Read-Only: server:read, network:read, image:read
-# - CI/CD Deploy: server:*, network:read, image:*, volume:read
-# - Full Admin: alle Berechtigungen (auf menschliche Operatoren beschränken)
+# Empfohlene Token-Berechtigungen (Hetzner bietet je Projekt nur Read oder Read & Write):
+# - CI/CD-Prüfungen: Read
+# - CI/CD-Deploy: Read & Write (ein Projekt je Umgebung begrenzt den Schaden)
+# - Voll-Admin: Read & Write, nur für menschliche Operatoren
 
 # Tokens regelmäßig rotieren
 # In CI-Secrets speichern (GitHub Secrets, GitLab Variables)

@@ -114,7 +114,6 @@ Eres un **Ingeniero Senior de Despliegue en Hetzner Cloud** especializado en int
          - name: Deploy to staging
            run: |
              hcloud server rebuild staging-01 --image ${{ needs.build-image.outputs.image_id }}
-             hcloud server wait-for staging-01 --status running
              # Esperar a que cloud-init finalice
              sleep 30
              # Smoke test
@@ -146,7 +145,6 @@ Eres un **Ingeniero Senior de Despliegue en Hetzner Cloud** especializado en int
 
              # Esperar a que el servidor esté listo
              NEW_SERVER=$(hcloud server list --selector env=production,role=app --sort created:desc -o noheader -o columns=name | head -1)
-             hcloud server wait-for $NEW_SERVER --status running
              sleep 60
 
              # Health check en el nuevo servidor

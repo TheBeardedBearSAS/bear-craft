@@ -68,7 +68,7 @@ L'application utilise des temp tables entre requetes ? {oui/non}
 Decision : mode {transaction / session}
 Justification : {explication}
 
-server_reset_query : {DISCARD ALL / vide}
+server_reset_query : {DISCARD ALL en mode session / non exécuté en mode transaction}
 ```
 
 ### Etape 3 : Conception de la topologie

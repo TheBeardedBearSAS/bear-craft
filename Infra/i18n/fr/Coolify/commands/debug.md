@@ -138,7 +138,7 @@ openssl s_client -connect {domain}:443 -servername {domain} 2>/dev/null | \
 docker logs coolify-proxy 2>&1 | grep -i "acme\|certificate\|letsencrypt"
 
 # Stockage ACME
-docker exec coolify-proxy cat /data/acme.json 2>/dev/null | jq '.[] | keys'
+docker exec coolify-proxy cat /traefik/acme.json 2>/dev/null | jq '.[] | keys'
 
 # Verification du DNS challenge (si wildcard)
 dig TXT _acme-challenge.{domain}

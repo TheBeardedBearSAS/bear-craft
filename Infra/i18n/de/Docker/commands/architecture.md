@@ -99,7 +99,7 @@ Beschreibung: {beschreibung}
 |----------|----------|---------|
 | frontend | traefik | Öffentlich (80, 443) |
 | backend | app, workers | Intern |
-| data | db, redis, queue | Isoliert intern |
+| data | db, redis, queue, app, workers | Isoliert intern |
 ```
 
 ### Schritt 3: Dateistruktur
@@ -147,7 +147,7 @@ services:
   # REVERSE PROXY
   # ═══════════════════════════════════════════════════════════
   traefik:
-    image: traefik:v3.0
+    image: traefik:v3.8
     command:
       - "--api.insecure=true"
       - "--providers.docker=true"
@@ -172,6 +172,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.app.rule=Host(`app.localhost`)"
+      - "traefik.docker.network=${COMPOSE_PROJECT_NAME}_frontend"
       - "traefik.http.services.app.loadbalancer.server.port=3000"
     environment:
       - NODE_ENV=production
@@ -186,6 +187,7 @@ services:
     networks:
       - frontend
       - backend
+      - data
 
   # ═══════════════════════════════════════════════════════════
   # WORKERS
@@ -218,6 +220,7 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: app
     volumes:
+      # PostgreSQL 18+: stattdessen /var/lib/postgresql mounten (Upgrade vorhandener Daten erfordert pg_upgrade)
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U user -d app"]
@@ -247,7 +250,7 @@ services:
   # MESSAGE QUEUE
   # ═══════════════════════════════════════════════════════════
   rabbitmq:
-    image: rabbitmq:3-management-alpine
+    image: rabbitmq:4-management-alpine
     environment:
       RABBITMQ_DEFAULT_USER: user
       RABBITMQ_DEFAULT_PASS: password

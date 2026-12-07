@@ -90,11 +90,11 @@ VARIABLES DE ENTORNO
 
 ### Conexion de Base de Datos
 DATABASE_URL=postgresql://{user}:{password}@{host}:5432/{database}
-→ Usar referencia de servicio Coolify: $SERVICE_URL_POSTGRES
+→ Copiar la «URL (internal)» del recurso de base de datos (no $SERVICE_URL_*)
 
 ### Conexion de Cache
 REDIS_URL=redis://{host}:6379
-→ Usar referencia de servicio Coolify: $SERVICE_URL_REDIS
+→ Copiar la «URL (internal)» del recurso de base de datos (no $SERVICE_URL_*)
 
 ### Secrets
 {SECRET_NAME}={instruccion para generar}

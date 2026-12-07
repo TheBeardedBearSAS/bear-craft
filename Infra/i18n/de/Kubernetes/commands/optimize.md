@@ -70,8 +70,8 @@ AUTOSCALING-EMPFEHLUNGEN
 
 | Workload | Aktuell | Empfohlener HPA | VPA-Vorschlag |
 |----------|---------|-----------------|---------------|
-| api | 3 fest | 2-10, CPU 70% | mode: Auto |
-| worker | 2 fest | 1-5, Warteschlangenlange | mode: Auto |
+| api | 3 fest | 2-10, CPU 70% | mode: Recreate |
+| worker | 2 fest | 1-5, Warteschlangenlange | mode: Recreate |
 ```
 
 HPA-Manifeste generieren:

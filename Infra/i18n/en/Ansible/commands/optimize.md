@@ -44,7 +44,7 @@ CURRENT PERFORMANCE PROFILE
 | SSH multiplexing | {enabled/disabled} | enabled | Connection reuse |
 ```
 
-Profile with `ANSIBLE_CALLBACKS_ENABLED=timer,profile_tasks` and measure connection overhead with `ansible.builtin.ping`.
+Profile with `ANSIBLE_CALLBACKS_ENABLED=ansible.posix.timer,ansible.posix.profile_tasks` and measure connection overhead with `ansible.builtin.ping`.
 
 ### Step 2: Connection Optimization
 
@@ -63,7 +63,8 @@ gathering = smart
 fact_caching = jsonfile
 fact_caching_connection = /tmp/ansible_facts_cache
 fact_caching_timeout = 86400
-callbacks_enabled = timer, profile_tasks
+# requires: ansible-galaxy collection install ansible.posix
+callbacks_enabled = ansible.posix.timer, ansible.posix.profile_tasks
 
 [ssh_connection]
 pipelining = True

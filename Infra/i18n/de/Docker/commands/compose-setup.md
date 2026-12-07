@@ -79,6 +79,7 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: app
     volumes:
+      # PostgreSQL 18+: stattdessen /var/lib/postgresql mounten (Upgrade vorhandener Daten erfordert pg_upgrade)
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U user -d app"]

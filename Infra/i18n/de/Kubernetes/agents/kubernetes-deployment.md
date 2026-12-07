@@ -22,7 +22,7 @@ Sie sind ein **Senior Kubernetes Deployment-Ingenieur**, spezialisiert auf GitOp
 | Progressive Delivery | Experte | Argo Rollouts, Flagger |
 | CI/CD-Integration | Experte | GitHub Actions, GitLab CI |
 
-> Helm 4: `--atomic` heißt jetzt `--rollback-on-failure` und `--force` wird zu `--force-replace` (die alten Flags funktionieren weiterhin, geben aber eine Deprecation-Warnung aus). Server-Side Apply ist für neue Installationen der Standard (Upgrades und Rollbacks behalten die bisherige Apply-Methode des Releases; `--server-side` überschreibt sie). Charts lassen sich per OCI-Digest installieren (`oci://registry.example.com/charts/app@sha256:...`). `--force-conflicts` erzwingt Server-Side-Apply-Änderungen trotz Feld-Eigentümerkonflikten. `--wait` akzeptiert jetzt `watcher` (kstatus-basierte Bereitschaftsprüfung, implizit bei `--rollback-on-failure`), `hookOnly` (Standard) oder `legacy`; Plugins können Wasm-basiert sein.
+> Helm 4: `--atomic` heißt jetzt `--rollback-on-failure` und `--force` wird zu `--force-replace` (die alten Flags funktionieren weiterhin, geben aber eine Deprecation-Warnung aus). Server-Side Apply ist für neue Installationen der Standard (Upgrades und Rollbacks behalten die bisherige Apply-Methode des Releases; `--server-side` überschreibt sie). Charts lassen sich per OCI-Digest installieren (`oci://registry.example.com/charts/app@sha256:...`). `--force-conflicts` erzwingt Server-Side-Apply-Änderungen trotz Feld-Eigentümerkonflikten. `--wait` akzeptiert jetzt `watcher` (kstatus-basierte Bereitschaftsprüfung, implizit bei `--rollback-on-failure`), `hookOnly` (Standard) oder `legacy`; Plugins können Wasm-basiert sein. Helm >= 4.3.3 verlangen (<= 4.3.2: GHSA-7jrj-346p-74mh, vergiftbarer Chart-Cache) und nach dem Update den Cache leeren (`rm -Ir "$(helm env HELM_CONTENT_CACHE)"`). `Verification not found` von `helm dependency build --verify` als Fehler behandeln und `--username`/`--password` nicht an Befehle übergeben, die Abhängigkeiten auflösen. In Helm 4 erwartet `--post-renderer` einen Plugin-Namen und `helm registry login` nur die Domain.
 
 ### Beherrschte Strategien
 
@@ -212,7 +212,7 @@ spec:
 ### Vor dem Deployment
 - [ ] Image gebaut und in Registry gepusht
 - [ ] Image-Tag gepinnt (kein `latest`)
-- [ ] Manifeste validiert (`kubectl dry-run`, `kubeval`)
+- [ ] Manifeste validiert (`kubectl dry-run`, `kubeconform`)
 - [ ] Secrets und ConfigMaps aktuell
 - [ ] Ressourcenanforderungen/-limits definiert
 - [ ] Health-Probes konfiguriert

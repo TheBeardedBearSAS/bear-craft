@@ -131,7 +131,7 @@ SHOW STATS;
 
 -- Sofortige Entlastung: Pool-Groesse erhoehen
 SET default_pool_size = 30;
-RELOAD;
+-- Hier kein RELOAD: es stellt den Wert aus pgbouncer.ini wieder her
 
 -- Oder idle-in-transaction-Connections auf PG-Seite beenden
 -- Auf PostgreSQL:
@@ -168,17 +168,16 @@ psql -h localhost -p 6432 -U app_user -d app_production
 -- "prepared statement X does not exist"
 
 -- Fix 0: Prepared Statements auf Protokollebene benötigen max_prepared_statements > 0 (Standard 200 seit 1.24)
--- Fix 1: DEALLOCATE ALL zu server_reset_query hinzufuegen
--- In pgbouncer.ini:
--- server_reset_query = DISCARD ALL
+-- Fix 1: SQL-PREPARE wird im Transaction-Modus nicht unterstützt: Session-Modus verwenden
+-- server_reset_query (DISCARD ALL) wird im Transaction-Modus nicht ausgeführt
 
 -- Fix 2: Falls App-Framework es unterstuetzt, Prepared Statements deaktivieren
 -- Django: OPTIONS: {'OPTIONS': {'options': '-c statement_timeout=30000'}}
 -- Rails: prepared_statements: false
 
--- Aktuelle Reset-Query pruefen
+-- Einstellungen für Prepared Statements prüfen
 SHOW CONFIG;
--- Achte auf: server_reset_query
+-- Achte auf: max_prepared_statements, pool_mode
 ```
 
 #### Server-Verbindungsprobleme
@@ -221,7 +220,7 @@ SHOW POOLS;
 
 -- 2. Sofort: Pool-Groesse erhoehen
 SET default_pool_size = 30;
-RELOAD;
+-- Hier kein RELOAD: es stellt den Wert aus pgbouncer.ini wieder her
 
 -- 3. Pruefen, ob PG damit umgehen kann
 -- Auf PostgreSQL: SHOW max_connections;
@@ -261,8 +260,8 @@ psql -p 6432 pgbouncer -c "RELOAD;"
 -- Symptom: "prepared statement X does not exist"
 -- Ursache: Transaction-Modus weist pro Transaktion eine andere Server-Connection zu
 
--- Fix 1: server_reset_query setzen (empfohlen)
--- pgbouncer.ini: server_reset_query = DISCARD ALL
+-- Fix 1: Prepared Statements auf Protokollebene (empfohlen)
+-- pgbouncer.ini: max_prepared_statements = 200
 
 -- Fix 2: Prepared Statements im ORM deaktivieren
 -- Django settings.py: DATABASES['default']['OPTIONS']['options'] = '-c plan_cache_mode=force_custom_plan'
@@ -292,7 +291,7 @@ psql -p 6432 pgbouncer -c "RELOAD;"
 | Anti-Pattern | Problem | Loesung |
 |--------------|---------|---------|
 | cl_waiting ignorieren | Clients laufen stillschweigend in Timeouts | Alert auf cl_waiting > 0 |
-| Kein server_reset_query | Session-Zustand leckt | DISCARD ALL fuer Transaction-Modus |
+| Session-Zustand (SET) im Transaction-Modus | Leckt zwischen Clients, server_reset_query läuft nicht | SET LOCAL oder Session-Modus |
 | Ueberdimensionierte Pools | Erschoepft PG max_connections | Pools auf PG-Kapazitaet dimensionieren |
 | Kein query_wait_timeout | Clients haengen endlos | Sinnvollen Timeout setzen (30-120s) |
 | Debugging ohne SHOW-Befehle | Blindes Troubleshooting | Immer mit SHOW POOLS beginnen |

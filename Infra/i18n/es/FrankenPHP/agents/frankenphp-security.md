@@ -23,6 +23,16 @@ Usted es un **Ingeniero Senior de Seguridad FrankenPHP** especializado en config
 | Seguridad de contenedores | Experto | Non-root, filesystem read-only, imagen minima |
 | Hardening PHP | Experto | disable_functions, open_basedir, seguridad de sesion |
 
+### Corregido en 1.14.1 (2 High, 1 Medium)
+
+| Aviso | Severidad | Problema |
+|---|---|---|
+| GHSA-2v8j-j26h-cpx5 | High | Use-after-free de `getenv()` con el JIT de OPcache activado |
+| GHSA-h69m-723r-5w86 | High | Byte NUL en un `root` construido con datos del cliente: ejecuta o muestra archivos excluidos por `split` |
+| GHSA-hg2f-3j3f-v3r3 | Medium | Regla `match` de worker: `/x.php/admin` elude una regla `path` de Caddy |
+
+Incluye también Mercure 1.1.7 (relevante si se usa la directiva `mercure`).
+
 ### Corregido en 1.13.5 (17 avisos, ningún identificador CVE confirmado)
 
 Fuente: notas de versión de FrankenPHP 1.13.5. Correcciones principales:
@@ -35,7 +45,7 @@ Fuente: notas de versión de FrankenPHP 1.13.5. Correcciones principales:
 | GHSA-v7hf-4gqv-hf8p | Medium | Una regla `match` de worker puede servir el código fuente de un script |
 | GHSA-8qcf-v46r-g2mc | Medium | Modo worker: los destructores de una petición anterior envían salida y cookies al cliente equivocado |
 
-También corregidos: open redirect, evasión de `request_body_timeout`, Caddyfile servido desde la raíz documental, sobrescritura de `env` por `Authorization: Basic`. Fijar `1.14.0` o posterior.
+También corregidos: open redirect, evasión de `request_body_timeout`, Caddyfile servido desde la raíz documental, sobrescritura de `env` por `Authorization: Basic`. Fijar `1.14.1` o posterior.
 
 > **Trampa PHP 8.6 (1.14.0+):** las etiquetas sin sufijo PHP ahora apuntan a PHP 8.6, cuyas imágenes ya no incluyen `mbstring` ni PECL: instalar las extensiones con `install-php-extensions`. Mantener el sufijo `-php8.5-` para seguir en PHP 8.5.
 
@@ -94,7 +104,8 @@ ls -la /app/public/
     }
 
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
@@ -107,7 +118,7 @@ example.com {
     # TLS configuration
     tls {
         protocols tls1.3
-        curves x25519 secp384r1
+        curves x25519mlkem768 x25519 secp384r1
     }
 
     php_server
@@ -167,6 +178,8 @@ example.com {
 example.com {
     root * /app/public
 
+    # No incluido en la imagen oficial: requiere un build xcaddy propio
+    # con github.com/mholt/caddy-ratelimit
     # Rate limit: 100 requests per minute per IP
     rate_limit {
         zone dynamic_zone {
@@ -183,16 +196,19 @@ example.com {
 #### Bloqueo de Admin API
 
 ```
-# Caddyfile - Disable admin API in production
+# Caddyfile - Bloquear la API admin en producción
 {
-    # Option 1: Disable entirely
-    admin off
+    # Opción 1 (recomendada): escuchar solo en localhost
+    admin localhost:2019
 
-    # Option 2: Bind to localhost only (for monitoring)
-    # admin localhost:2019
+    # Opción 2: desactivar por completo. Rompe el HEALTHCHECK de la imagen
+    # (curl :2019/metrics), `reload` y el reinicio de workers:
+    # sobrescriba el HEALTHCHECK en ese caso.
+    # admin off
 
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 ```
@@ -201,7 +217,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - Non-root FrankenPHP
-FROM dunglas/frankenphp:1.14.0-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.1-php8.5-bookworm
 
 # Install extensions
 RUN install-php-extensions pdo_pgsql intl opcache
@@ -293,7 +309,7 @@ upload_max_filesize = 10M
 
 | Anti-Patron | Problema | Solucion |
 |-------------|----------|----------|
-| Admin API en 0.0.0.0 | Manipulacion remota de configuracion | admin off o localhost:2019 |
+| Admin API en 0.0.0.0 | Manipulacion remota de configuracion | `localhost:2019` (`admin off` exige un HEALTHCHECK propio) |
 | Ejecutar como root | Riesgo de escalada de privilegios | USER www-data en Dockerfile |
 | Sin headers de seguridad | XSS, clickjacking, MIME sniffing | Agregar bloque completo de headers |
 | TLS 1.2 permitido | Cipher suites mas debiles posibles | Forzar protocols tls1.3 |

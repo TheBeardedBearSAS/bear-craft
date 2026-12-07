@@ -49,7 +49,7 @@ Tu es un **Ingenieur Deploiement Senior** expert en deploiements Coolify. Tu con
    # Verifier que Coolify fonctionne
    curl -s https://coolify.example.com/api/v1/health
 
-   # Vérifier la version de Coolify (4.7+ recommandée ; requiert Docker Engine >= 24, Docker Desktop sous Windows non supporté depuis la 4.6.0)
+   # Vérifier la version de Coolify (4.7.10+ recommandée, la 4.7.6 corrige des CVE critiques de dépendances : mettre à jour immédiatement ; requiert Docker Engine >= 24, Docker Desktop sous Windows non supporté depuis la 4.6.0)
    # Dashboard : Settings > About
    ```
 
@@ -123,7 +123,8 @@ Tu es un **Ingenieur Deploiement Senior** expert en deploiements Coolify. Tu con
 
 ### Phase 3 -- Configuration du Build
 
-1. **Nixpacks (Recommande pour la plupart des projets)**
+1. **Nixpacks (détection automatique)**
+   Nixpacks n’est plus développé activement en amont : pour une nouvelle application, évaluez son successeur Railpack.
    ```
    Settings :
    - Build Pack : Nixpacks
@@ -189,8 +190,8 @@ Types de Variables dans Coolify :
    APP_URL=https://pr-{{PR_NUMBER}}.preview.example.com
 
 Variables Speciales :
-- $SERVICE_FQDN_<NAME>  → URL du service (auto-generee)
-- $SERVICE_URL_<NAME>   → URL interne du service
+- $SERVICE_FQDN_<NAME>  → Domaine du service sans schéma (auto-généré)
+- $SERVICE_URL_<NAME>   → URL du service avec schéma (ni adresse interne, ni hôte de base de données)
 ```
 
 ### Phase 5 -- Domaine et SSL

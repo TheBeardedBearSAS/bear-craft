@@ -95,9 +95,10 @@ auth_file = /etc/pgbouncer/userlist.txt
 
 ;; Or use auth_query for dynamic authentication (recommended for production)
 auth_type = scram-sha-256
-auth_query = SELECT usename, passwd FROM pg_shadow WHERE usename=$1
+auth_query = SELECT uname, phash FROM pgbouncer.user_lookup($1)
 auth_dbname = app_production
 auth_user = pgbouncer_auth
+;; Its password must be in auth_file in plain text (a SCRAM verifier cannot log it in)
 ```
 
 ```bash
@@ -116,24 +117,31 @@ chown pgbouncer:pgbouncer /etc/pgbouncer/userlist.txt
 #### auth_query Setup (Dynamic Auth)
 
 ```sql
--- On PostgreSQL: Create a dedicated auth lookup user
+-- Run in the auth_dbname database. Dedicated lookup role:
 CREATE ROLE pgbouncer_auth LOGIN PASSWORD 'secure_password';
-GRANT SELECT ON pg_shadow TO pgbouncer_auth;
 
--- Or use a security definer function (more secure):
-CREATE OR REPLACE FUNCTION pgbouncer_get_auth(p_usename TEXT)
-RETURNS TABLE(usename name, passwd text) AS
-$$
-BEGIN
-  RETURN QUERY
-  SELECT pg_authid.rolname::name, pg_authid.rolpassword::text
-  FROM pg_authid
-  WHERE pg_authid.rolname = p_usename;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+-- SECURITY DEFINER function: no hash once VALID UNTIL has passed (CVE-2025-2291)
+CREATE SCHEMA pgbouncer;
+CREATE OR REPLACE FUNCTION pgbouncer.user_lookup(IN i_username text, OUT uname text, OUT phash text)
+RETURNS record
+LANGUAGE sql SECURITY DEFINER
+SET search_path = pg_catalog, pg_temp
+AS $$
+  SELECT rolname::text,
+         CASE WHEN rolvaliduntil < now() THEN NULL ELSE rolpassword END
+  FROM pg_catalog.pg_authid
+  WHERE rolname = i_username AND rolcanlogin
+$$;
+
+-- Functions are executable by PUBLIC by default: revoke, or any role can read hashes
+REVOKE ALL ON FUNCTION pgbouncer.user_lookup(text) FROM PUBLIC;
+GRANT USAGE ON SCHEMA pgbouncer TO pgbouncer_auth;
+GRANT EXECUTE ON FUNCTION pgbouncer.user_lookup(text) TO pgbouncer_auth;
+
+-- Replacing an older setup: DROP FUNCTION pgbouncer_get_auth(text); REVOKE SELECT ON pg_shadow FROM pgbouncer_auth;
 
 -- Then in pgbouncer.ini:
--- auth_query = SELECT * FROM pgbouncer_get_auth($1)
+-- auth_query = SELECT uname, phash FROM pgbouncer.user_lookup($1)
 ```
 
 #### TLS Configuration
@@ -155,7 +163,8 @@ server_tls_ca_file = /etc/pgbouncer/tls/pg-ca.crt
 
 ;; TLS protocol settings
 client_tls_protocols = tlsv1.3
-client_tls_ciphers = HIGH:!aNULL:!MD5
+;; TLS 1.3 suites (client_tls_ciphers only covers TLS 1.2 and older)
+client_tls13_ciphers = TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
 ```
 
 #### HBA-Style Access Rules
@@ -213,6 +222,8 @@ unix_socket_group = app
 max_client_conn = 200
 max_db_connections = 50
 max_user_connections = 50
+max_db_client_connections = 150
+max_user_client_connections = 150
 ```
 
 ## Security Checklist
@@ -220,6 +231,7 @@ max_user_connections = 50
 ### Authentication
 - [ ] auth_type = scram-sha-256 (not md5 or trust)
 - [ ] auth_query used for dynamic user management (not static userlist.txt)
+- [ ] auth_query returns no hash for expired passwords (VALID UNTIL, CVE-2025-2291)
 - [ ] userlist.txt has 0600 permissions, owned by pgbouncer user
 - [ ] auth_hba_file configured to restrict access by IP/user/database
 - [ ] No default or weak passwords

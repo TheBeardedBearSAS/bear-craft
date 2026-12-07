@@ -70,8 +70,8 @@ RECOMENDAÇÕES DE AUTOSCALING
 
 | Workload | Atual | HPA Recomendado | Sugestão VPA |
 |----------|-------|----------------|--------------|
-| api | 3 fixo | 2-10, CPU 70% | mode: Auto |
-| worker | 2 fixo | 1-5, comprimento de fila | mode: Auto |
+| api | 3 fixo | 2-10, CPU 70% | mode: Recreate |
+| worker | 2 fixo | 1-5, comprimento de fila | mode: Recreate |
 ```
 
 Gerar manifests HPA:

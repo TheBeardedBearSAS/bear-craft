@@ -73,19 +73,19 @@ docker inspect <container-name> --format='{{json .State}}'
 docker network ls
 docker network inspect <network-name>
 
-# Traefik routing configuration
-docker exec coolify-proxy cat /etc/traefik/traefik.yml
+# Traefik static configuration: command-line flags (no traefik.yml)
+cat /data/coolify/proxy/docker-compose.yml
 docker logs coolify-proxy 2>&1 | grep -i error
 
 # Check Coolify internal database
-docker exec coolify psql -U coolify -c "SELECT * FROM applications WHERE name='my-app';"
+docker exec coolify-db psql -U coolify -d coolify -c "SELECT * FROM applications WHERE name='my-app';"
 ```
 
 ### Level 3 -- Advanced Analysis
 
 ```bash
-# Traefik dashboard (if enabled)
-# http://<server-ip>:8080/dashboard/
+# Traefik API/dashboard: --api.insecure=false in production,
+# so it is not served on :8080
 
 # Let's Encrypt certificate details
 openssl s_client -connect app.example.com:443 -servername app.example.com 2>/dev/null | openssl x509 -noout -dates -subject
@@ -106,9 +106,9 @@ docker info --format '{{json .DockerRootDir}}'
 dmesg | grep -i oom | tail -10
 journalctl -k | grep -i "killed process" | tail -10
 
-# Coolify proxy (Traefik) live config
-curl -s http://localhost:8080/api/rawdata/routers | jq .
-curl -s http://localhost:8080/api/rawdata/services | jq .
+# Coolify proxy (Traefik) effective flags and dynamic configuration
+docker inspect coolify-proxy --format='{{json .Config.Cmd}}' | jq .
+ls -la /data/coolify/proxy/dynamic/
 ```
 
 ## Decision Trees
@@ -226,7 +226,7 @@ curl -s http://localhost:8080/api/rawdata/services | jq .
        → Test: dig TXT _acme-challenge.example.com
 
 4. Certificate renewal failing?
-   → Check Traefik ACME storage: docker exec coolify-proxy cat /data/acme.json
+   → Check Traefik ACME storage: docker exec coolify-proxy cat /traefik/acme.json
    → Verify port 80 is accessible (HTTP challenge)
    → Check if another service blocks port 80/443
 ```
@@ -346,7 +346,8 @@ docker system prune -af
 docker volume prune -f
 
 # Reset Coolify proxy certificates
-docker exec coolify-proxy rm /data/acme.json
+docker exec coolify-proxy cp /traefik/acme.json /traefik/acme.json.bak
+docker exec coolify-proxy rm /traefik/acme.json
 docker restart coolify-proxy
 
 # Check all container health

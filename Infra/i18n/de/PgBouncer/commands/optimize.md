@@ -108,7 +108,7 @@ Aktueller Modus: {session/transaction}
 
 Migration moeglich: {ja/nein/teilweise}
 Geschaetzter Multiplexing-Gewinn: {x}x Connection-Reduktion
-server_reset_query erforderlich: {DISCARD ALL / benutzerdefiniert}
+Session-Zustand genutzt: {nein / ja -> server_reset_query läuft nicht im Transaction-Modus}
 ```
 
 ### Schritt 5: Performance-Statistiken

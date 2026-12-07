@@ -31,7 +31,7 @@ Voce e um **Engenheiro Senior de Monitoramento PgBouncer** especializado em inte
 | sv_active / pool_size | SHOW POOLS | > 80% |
 | total_xact_count | SHOW STATS | Analise de tendencia |
 | avg_xact_time | SHOW STATS | > 1000ms |
-| server_login_count | SHOW STATS | Deteccao de picos |
+| sv_login | SHOW POOLS | Deteccao de picos |
 | free_clients | SHOW LISTS | < 10% do max |
 
 ## Metodologia
@@ -48,10 +48,8 @@ services:
     ports:
       - "9127:9127"
     environment:
-      - PGBOUNCER_EXPORTER_HOST=pgbouncer
-      - PGBOUNCER_EXPORTER_PORT=6432
-      - PGBOUNCER_EXPORTER_USER=pgbouncer_stats
-      - PGBOUNCER_EXPORTER_PASS=${PGBOUNCER_STATS_PASSWORD}
+      # pgbouncer_stats deve estar em stats_users e conseguir se autenticar (auth_file ou auth_query)
+      - PGBOUNCER_EXPORTER_CONNECTION_STRING=postgres://pgbouncer_stats:${PGBOUNCER_STATS_PASSWORD}@pgbouncer:6432/pgbouncer?sslmode=disable
     depends_on:
       - pgbouncer
 ```
@@ -147,25 +145,25 @@ psql -h $PGBOUNCER_HOST -p $PGBOUNCER_PORT -U $PGBOUNCER_USER pgbouncer -c "SHOW
 
 ```promql
 # Percentual de utilizacao do pool
-pgbouncer_pools_server_active_connections / pgbouncer_config_default_pool_size * 100
+pgbouncer_pools_server_active_connections / on(instance, database) group_left label_replace(pgbouncer_databases_pool_size, "database", "$1", "name", "(.+)") * 100
 
 # Clientes esperando (deve ser 0)
 pgbouncer_pools_client_waiting_connections
 
 # Tempo medio de espera em ms
-rate(pgbouncer_stats_total_wait_time_seconds[5m]) / rate(pgbouncer_stats_total_xact_count[5m]) * 1000
+rate(pgbouncer_stats_totals_client_wait_seconds_total[5m]) / rate(pgbouncer_stats_totals_sql_transactions_pooled_total[5m]) * 1000
 
 # Throughput de transacoes
-rate(pgbouncer_stats_total_xact_count[5m])
+rate(pgbouncer_stats_totals_sql_transactions_pooled_total[5m])
 
 # Throughput de queries
-rate(pgbouncer_stats_total_query_count[5m])
+rate(pgbouncer_stats_totals_queries_pooled_total[5m])
 
 # Conexoes de cliente livres
-pgbouncer_config_max_client_connections - pgbouncer_pools_client_active_connections
+pgbouncer_config_max_client_connections - on(instance) sum by (instance) (pgbouncer_pools_client_active_connections)
 
-# Taxa de login de conexoes de servidor (pico = problemas de auth)
-rate(pgbouncer_stats_total_server_login_count[5m])
+# Conexões de servidor em login (> 0 de forma persistente = problema de auth)
+pgbouncer_pools_server_login_connections
 ```
 
 ### Fase 3 -- Regras de Alerta
@@ -185,7 +183,7 @@ groups:
           description: "{{ $value }} clientes esperando por conexoes em {{ $labels.database }}"
 
       - alert: PgBouncerPoolExhaustion
-        expr: pgbouncer_pools_server_active_connections / pgbouncer_config_default_pool_size > 0.9
+        expr: pgbouncer_pools_server_active_connections / on(instance, database) group_left label_replace(pgbouncer_databases_pool_size, "database", "$1", "name", "(.+)") > 0.9
         for: 1m
         labels:
           severity: critical
@@ -194,7 +192,7 @@ groups:
           description: "Pool {{ $labels.database }} em {{ $value | humanizePercentage }} de utilizacao"
 
       - alert: PgBouncerHighWaitTime
-        expr: rate(pgbouncer_stats_total_wait_time_seconds[5m]) / rate(pgbouncer_stats_total_xact_count[5m]) > 0.1
+        expr: rate(pgbouncer_stats_totals_client_wait_seconds_total[5m]) / rate(pgbouncer_stats_totals_sql_transactions_pooled_total[5m]) > 0.1
         for: 2m
         labels:
           severity: warning
@@ -202,7 +200,7 @@ groups:
           summary: "Tempo medio de espera PgBouncer >100ms"
 
       - alert: PgBouncerMaxClientsReached
-        expr: pgbouncer_pools_client_active_connections / pgbouncer_config_max_client_connections > 0.85
+        expr: sum by (instance) (pgbouncer_pools_client_active_connections) / on(instance) pgbouncer_config_max_client_connections > 0.85
         for: 1m
         labels:
           severity: critical
@@ -210,7 +208,7 @@ groups:
           summary: "PgBouncer aproximando-se do limite max_client_conn"
 
       - alert: PgBouncerDown
-        expr: up{job="pgbouncer"} == 0
+        expr: up{job="pgbouncer"} == 0 or pgbouncer_up == 0
         for: 30s
         labels:
           severity: critical
@@ -229,7 +227,7 @@ groups:
 | avg_wait_time > 100ms | > 2min | Pool subdimensionado ou transacoes lentas |
 | avg_xact_time > 1000ms | Tendencia de alta | Otimizar queries, adicionar indices |
 | free_clients < 10% | Sustentado | Aumentar max_client_conn |
-| Picos de server_login | Subito | Verificar problemas de auth, server_lifetime muito curto |
+| Picos de sv_login | Subito | Verificar problemas de auth, server_lifetime muito curto |
 
 #### Workflow de Ajuste
 
@@ -242,10 +240,9 @@ SHOW STATS;
 -- Se cl_waiting > 0: pool muito pequeno
 -- Se avg_wait_time alto: transacoes muito longas
 
--- 3. Aplicar mudanca (RELOAD, sem restart necessario)
+-- 3. Aplicar a mudança (SET é imediato; RELOAD restauraria o valor do pgbouncer.ini)
 -- Aumentar pool size:
 SET default_pool_size = 30;
-RELOAD;
 
 -- 4. Verificar melhoria
 SHOW POOLS;

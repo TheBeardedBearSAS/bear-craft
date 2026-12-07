@@ -157,7 +157,7 @@ provider "aws" {
 # policy/cost_limits.rego
 package opentofu.cost
 
-deny[msg] {
+deny contains msg if {
   resource := input.planned_values.root_module.resources[_]
   resource.type == "aws_instance"
   expensive := {"m5.4xlarge", "m5.8xlarge", "m5.12xlarge", "m5.16xlarge", "m5.24xlarge"}
@@ -166,7 +166,7 @@ deny[msg] {
     [resource.values.instance_type, resource.name])
 }
 
-deny[msg] {
+deny contains msg if {
   resource := input.planned_values.root_module.resources[_]
   resource.type == "aws_db_instance"
   not resource.values.tags.CostCenter
@@ -178,6 +178,7 @@ deny[msg] {
 
 ```yaml
 # GitHub Actions Kostenuberprufung
+# setup@v3 ist die Legacy-Action; neue Integrationen: infracost/actions/diff@v5 und scan@v5
 - name: Infracost
   uses: infracost/actions/setup@v3
   with:
