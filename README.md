@@ -285,7 +285,7 @@ Claude Code is powerful on its own. Bear Craft makes it **consistent and team-re
 | **Angular** | 22 | `--tech=angular` |
 | **Vue.js** | 3.5+ (3.6 RC Vapor) | `--tech=vuejs` |
 | **Vite** _(community)_ | 8.4 | `--tech=vite` |
-| **Vercel** _(community)_ | 68.4.0 | `--tech=vercel` |
+| **Vercel** _(community)_ | 68.7.0 | `--tech=vercel` |
 | **Tauri** _(community)_ | 2.13 (desktop + mobile) | `--tech=tauri` |
 | **WordPress** _(community)_ | 7.1 (plugins + block themes, WooCommerce opt-in) | `--tech=wordpress` |
 | **React Native** | 0.88 (New Architecture) | `--tech=reactnative` |
@@ -297,13 +297,13 @@ Claude Code is powerful on its own. Bear Craft makes it **consistent and team-re
 | **Paperclip** | 2026.1202.0 | `--tech=paperclip` |
 
 | **Docker** | 29.10.1 | `--tech=docker` |
-| **Coolify** | v4.7.5 | `--tech=coolify` |
-| **Kubernetes** | 1.37.2 | `--tech=kubernetes` |
-| **OpenTofu** | 1.13.9 | `--tech=opentofu` |
-| **Ansible** | 2.22.0 | `--tech=ansible` |
-| **Hcloud** | provider 1.70+ / CLI 1.72.0 | `--tech=hcloud` |
+| **Coolify** | v4.7.10 | `--tech=coolify` |
+| **Kubernetes** | 1.37.3 | `--tech=kubernetes` |
+| **OpenTofu** | 1.13.11 | `--tech=opentofu` |
+| **Ansible** | 2.22.1 | `--tech=ansible` |
+| **Hcloud** | provider 1.70+ / CLI 1.72.1 | `--tech=hcloud` |
 | **PgBouncer** | 1.26.1 (security fixes over 1.26.0) | `--tech=pgbouncer` |
-| **FrankenPHP** | 1.14.0 (PHP2Shell and later security fixes) | `--tech=frankenphp` |
+| **FrankenPHP** | 1.14.1 (PHP2Shell and later security fixes) | `--tech=frankenphp` |
 
 See [Technologies](docs/TECHNOLOGIES.md) for full details.
 
