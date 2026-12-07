@@ -7,4 +7,4 @@ description: "Regla 09: Internacionalización (i18n). Use when implementing inte
 
 This skill provides guidelines and best practices.
 
-See ../../rules/16-i18n.md for detailed documentation.
+See ../../references/symfony/i18n.md for detailed documentation.

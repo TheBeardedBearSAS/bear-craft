@@ -266,17 +266,14 @@ Si **NO** a alguna de estas preguntas → **YAGNI: No implementar**
 **Buen equilibrio:** Codigo simple PERO extensible
 
 ```
-✅ Interfaz simple, extensible si es necesario
+✅ Primero una clase concreta
 ┌─────────────────────────────────────────────┐
-│ interface ExportPolicy:                     │
+│ class CsvExporter:                          │
 │   export(data): bytes                       │
+│     // Implementación CSV                   │
 │                                             │
-│ class CsvExporter implements ExportPolicy:  │
-│   export(data): bytes                       │
-│     // Implementacion CSV                   │
-│                                             │
-│ // Si se necesita en el futuro: PdfExporter │
-│ // Sin modificar CsvExporter (OCP)          │
+│ // Extraer interfaz con el 2.º formato      │
+│ // (excepción: puerto del dominio, DIP)     │
 └─────────────────────────────────────────────┘
 ```
 
@@ -370,6 +367,7 @@ class ConcreteRepository         // Infrastructure
 
 #### KISS
 - [ ] Metodos < 10 lineas (limite 20)
+- [ ] Complejidad cognitiva < 10 (métrica principal)
 - [ ] Complejidad ciclomatica < 10
 - [ ] Indentacion max 3 niveles
 - [ ] Parametros max 4 por metodo
@@ -377,7 +375,7 @@ class ConcreteRepository         // Infrastructure
 - [ ] Nombrado explicito (sin comentarios necesarios)
 
 #### DRY
-- [ ] Sin codigo duplicado (> 3 lineas identicas)
+- [ ] Sin código duplicado 3 veces o más (regla de 3)
 - [ ] Validacion centralizada (Value Objects)
 - [ ] Reglas de negocio en un solo lugar
 - [ ] Sin duplicacion de conocimiento
@@ -398,10 +396,10 @@ class ConcreteRepository         // Infrastructure
 | Complejidad cognitiva | < 7 | < 10 |
 | Lineas por clase | < 150 | < 200 |
 | Duplicacion | 0% | < 3% |
-| Cobertura de tests | > 80% | > 70% |
+| Cobertura de tests | > 80% | ≥ 80% |
 | Dependencias por clase | < 5 | < 7 |
 
-> Los umbrales de Cognitive Complexity (SonarQube S3776) < 7 / < 10 son una eleccion interna, deliberadamente mas estricta que el valor por defecto de Sonar (15 por funcion); relajarlos si el contexto del equipo lo requiere.
+> Los umbrales de Cognitive Complexity (SonarQube S3776) < 7 / < 10 son una eleccion interna, deliberadamente mas estricta que el valor por defecto de Sonar (15 por funcion); relajarlos si el contexto del equipo lo requiere. Para C, C++ y Objective-C, el valor por defecto de Sonar es 25 ([fuente](https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103)).
 
 ---
 

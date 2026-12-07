@@ -108,7 +108,7 @@ Current mode: {session/transaction}
 
 Migration possible: {yes/no/partial}
 Estimated multiplexing gain: {x}× connection reduction
-server_reset_query needed: {DISCARD ALL / custom}
+Session state used: {none / yes -> server_reset_query is not run in transaction mode}
 ```
 
 ### Step 5: Performance Statistics

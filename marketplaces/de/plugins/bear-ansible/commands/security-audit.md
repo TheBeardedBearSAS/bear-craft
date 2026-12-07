@@ -134,7 +134,7 @@ LINT-SICHERHEIT
 | Dateiberechtigungen | {explizit/Standard} | {Tasks ohne mode} |
 ```
 
-`ansible-lint -p safety` ausfuhren und nach Shell/Command-Tasks ohne `changed_when` prufen.
+`ansible-lint --profile safety` ausfuhren und nach Shell/Command-Tasks ohne `changed_when` prufen.
 
 ### Schritt 7: Abschlussbericht
 

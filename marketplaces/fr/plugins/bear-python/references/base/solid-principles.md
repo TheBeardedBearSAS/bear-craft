@@ -386,7 +386,6 @@ Il vaut mieux plusieurs interfaces spécifiques qu'une interface générale.
 ## Ressources
 
 - **Livre:** *Clean Architecture* - Robert C. Martin
-- **Livre:** *SOLID Principles* - Uncle Bob
 - **Article:** [The Relevance of SOLID — Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html)
 
 ---

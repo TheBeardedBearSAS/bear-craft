@@ -67,7 +67,7 @@ Checklist:
 - [ ] `unsafe-inline` appears only where a framework requires it and is documented; `devCsp` differences do not leak into production
 - [ ] The Isolation pattern (`app.security.pattern: { "use": "isolation", "options": { "dir": "..." } }`) is enabled when the frontend loads many third-party dependencies, so IPC messages are intercepted and validated before reaching the core; the isolation application is minimal
 - [ ] `app.withGlobalTauri` is `false` (the default); the global `window.__TAURI__` is exposed only when no bundler is used and the need is documented, since it widens the reach of any injected script
-- [ ] The asset protocol, if enabled, has a narrow scope
+- [ ] The asset protocol, if enabled, has a narrow scope; on Linux, `asset://` audio and video playback ignores that scope, so media paths never come from untrusted input
 - [ ] The frontend avoids raw HTML injection (`innerHTML`, `v-html`, `dangerouslySetInnerHTML`, `{@html}`) on untrusted data; XSS in a WebView with permissions equals privileged code execution
 - [ ] Navigation and new-window handling restrict where the WebView can go (no loading arbitrary remote content in a privileged window)
 
@@ -127,6 +127,7 @@ Checklist:
 - [ ] `cargo audit` and `cargo deny check` pass in CI; ignored advisories are documented with a mitigation and expiry
 - [ ] `npm audit --omit=dev --audit-level=moderate` (or the package manager equivalent) passes; lockfiles committed
 - [ ] `tauri`, `@tauri-apps/cli`, `@tauri-apps/api` and official plugins are on supported 2.x releases; no known-vulnerable or yanked versions in `Cargo.lock`
+- [ ] Security floors met: `tauri` >= 2.11.1 (>= 2.11.6 for multi-webview apps), `tauri-plugin-fs` >= 2.5.2, `tauri-plugin-shell` >= 2.2.1 (npm packages of both plugins included)
 - [ ] Community plugins and third-party crates are reviewed (maintainer, activity, requested permissions) before adoption; git dependencies are pinned to a `rev`
 - [ ] Dependabot or Renovate covers `cargo`, `npm` and `github-actions`; CI actions are pinned
 - [ ] An SBOM (CycloneDX) is generated per release build; signing artifacts with Sigstore is recommended

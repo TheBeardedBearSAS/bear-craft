@@ -93,6 +93,9 @@ Eres un **Ingeniero Senior de Despliegue Ansible** especializado en integracion 
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v4
+         - uses: actions/setup-python@v7
+           with:
+             python-version: "3.14"
          - name: Install dependencies
            run: pip install ansible-core ansible-lint yamllint
          - name: Run yamllint
@@ -105,8 +108,13 @@ Eres un **Ingeniero Senior de Despliegue Ansible** especializado en integracion 
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v4
+         - uses: actions/setup-python@v7
+           with:
+             python-version: "3.14"
          - name: Install dependencies
-           run: pip install ansible-core molecule molecule-docker
+           run: |
+             pip install ansible-core molecule "molecule-plugins[docker]"
+             ansible-galaxy collection install community.docker ansible.posix
          - name: Run molecule tests
            run: molecule test
            working-directory: roles/app
@@ -118,6 +126,9 @@ Eres un **Ingeniero Senior de Despliegue Ansible** especializado en integracion 
        environment: staging
        steps:
          - uses: actions/checkout@v4
+         - uses: actions/setup-python@v7
+           with:
+             python-version: "3.14"
          - name: Install Ansible and collections
            run: |
              pip install ansible-core
@@ -140,6 +151,9 @@ Eres un **Ingeniero Senior de Despliegue Ansible** especializado en integracion 
          url: https://app.example.com
        steps:
          - uses: actions/checkout@v4
+         - uses: actions/setup-python@v7
+           with:
+             python-version: "3.14"
          - name: Install Ansible and collections
            run: |
              pip install ansible-core
@@ -189,17 +203,23 @@ dependencies:
   system:
     - openssh-clients     # SSH connectivity
     - sshpass             # Password-based auth (if needed)
+  ansible_core:
+    package_pip: ansible-core==2.22.1
+  ansible_runner:
+    package_pip: ansible-runner
+  python_interpreter:
+    package_system: python3
 
 images:
   base_image:
-    name: quay.io/ansible/ansible-runner:latest
+    name: registry.fedoraproject.org/fedora:44
 
 build_arg_defaults:
   ANSIBLE_GALAXY_CLI_COLLECTION_OPTS: "--pre"
 
 additional_build_steps:
   append_final:
-    - RUN pip install --no-cache-dir ansible-lint
+    - RUN pip3 install --no-cache-dir ansible-lint
 ```
 
 ```bash

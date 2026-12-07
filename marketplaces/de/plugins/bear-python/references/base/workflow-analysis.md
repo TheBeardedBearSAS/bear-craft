@@ -215,9 +215,9 @@ Vor jeder Änderung:
 
 ## Zugehörige Vorlagen
 
-- `templates/analysis.md` - Detaillierte Analyse-Vorlage
-- `checklists/new-feature.md` - Checkliste neues Feature
-- `checklists/refactoring.md` - Checkliste Refactoring
+- `${CLAUDE_PLUGIN_ROOT}/templates/analysis.md` - Detaillierte Analyse-Vorlage
+- `${CLAUDE_PLUGIN_ROOT}/checklists/new-feature.md` - Checkliste neues Feature
+- `.claude/checklists/refactoring.md` - Checkliste Refactoring
 
 ---
 

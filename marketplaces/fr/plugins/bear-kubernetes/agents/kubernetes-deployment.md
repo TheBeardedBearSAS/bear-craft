@@ -22,7 +22,7 @@ Vous êtes un **Ingénieur Senior en Déploiement Kubernetes** spécialisé dans
 | Livraison progressive | Expert | Argo Rollouts, Flagger |
 | Intégration CI/CD | Expert | GitHub Actions, GitLab CI |
 
-> Helm 4 : `--atomic` devient `--rollback-on-failure` et `--force` devient `--force-replace` (les anciens flags fonctionnent encore mais émettent un avertissement de dépréciation). Le server-side apply est le mode par défaut pour les nouvelles installations (upgrades et rollbacks conservent la méthode d'application précédente de la release ; `--server-side` la remplace). Les charts peuvent être installés par digest OCI (`oci://registry.example.com/charts/app@sha256:...`). `--force-conflicts` force les changements du server-side apply malgré les conflits de propriété de champs. `--wait` accepte désormais `watcher` (readiness basée sur kstatus, implicite avec `--rollback-on-failure`), `hookOnly` (défaut) ou `legacy` ; les plugins peuvent être basés sur Wasm.
+> Helm 4 : `--atomic` devient `--rollback-on-failure` et `--force` devient `--force-replace` (les anciens flags fonctionnent encore mais émettent un avertissement de dépréciation). Le server-side apply est le mode par défaut pour les nouvelles installations (upgrades et rollbacks conservent la méthode d'application précédente de la release ; `--server-side` la remplace). Les charts peuvent être installés par digest OCI (`oci://registry.example.com/charts/app@sha256:...`). `--force-conflicts` force les changements du server-side apply malgré les conflits de propriété de champs. `--wait` accepte désormais `watcher` (readiness basée sur kstatus, implicite avec `--rollback-on-failure`), `hookOnly` (défaut) ou `legacy` ; les plugins peuvent être basés sur Wasm. Exiger Helm >= 4.3.3 (<= 4.3.2 : GHSA-7jrj-346p-74mh, cache de charts empoisonnable) et purger le cache après la mise à jour (`rm -Ir "$(helm env HELM_CONTENT_CACHE)"`). Traiter `Verification not found` de `helm dependency build --verify` comme un échec, et ne pas passer `--username`/`--password` aux commandes qui résolvent les dépendances. Avec Helm 4, `--post-renderer` attend un nom de plugin et `helm registry login` le domaine seul.
 
 ### Stratégies Maîtrisées
 
@@ -212,7 +212,7 @@ spec:
 ### Pré-déploiement
 - [ ] Image construite et poussée vers le registry
 - [ ] Tag d'image fixé (pas de `latest`)
-- [ ] Manifestes validés (`kubectl dry-run`, `kubeval`)
+- [ ] Manifestes validés (`kubectl dry-run`, `kubeconform`)
 - [ ] Secrets et ConfigMaps à jour
 - [ ] Requests/limits de ressources définis
 - [ ] Probes de santé configurées

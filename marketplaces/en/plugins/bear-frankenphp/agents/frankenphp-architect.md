@@ -70,7 +70,7 @@ Extract and clarify:
    ```
    Application framework?
    ├── Symfony 7.4+?
-   │   └── Yes → Native worker (Runtime\FrankenPhp\Kernel)
+   │   └── Yes → Native worker (symfony/runtime)
    ├── Laravel with Octane?
    │   └── Yes → octane:frankenphp worker
    ├── Plain PHP?
@@ -116,16 +116,17 @@ Extract and clarify:
    ```
 
 3. **Thread Sizing Formula**
-   - Start: `cpu_count * 2` (or `auto` for autoscaling v1.5+)
-   - `max_requests = 500` to prevent memory accumulation
+   - Start: `cpu_count * 2` (or `max_threads auto` for autoscaling v1.5+)
+   - `max_requests = 500` to prevent memory accumulation — global `frankenphp` option (experimental), not allowed inside `worker`
    - Benchmark with `wrk` or `k6`, adjust up/down
    - Monitor: RSS memory per worker, response time p99
-   - Run FrankenPHP 1.13.5+: 1.12.4 is vulnerable (security fixes in 1.12.5: phpinfo in the default image, session ID leak in worker mode, request body timeout; 5 advisories including 2 high in 1.13.0)
-   - Security floor 1.13.5: PHP2Shell (CVE-2026-109618, CVE-2026-109619, unauthenticated RCE) is fixed in 1.13.2; 1.13.4 fixes a worker-mode crash, env leaks and a `putenv()` use-after-free (Brotli CVE-2026-111497 patched in images); 1.13.5 fixes a `php_server` flaw running a non-PHP upload as PHP (High) plus 16 other issues. Pull images regularly or pin `1.13.5` or later. 1.13.2 and 1.13.3 can crash on a single request in worker mode (fixed in 1.13.4, so do not run these two versions)
+   - Run FrankenPHP 1.14.1+: 1.12.4 is vulnerable (security fixes in 1.12.5: phpinfo in the default image, session ID leak in worker mode, request body timeout; 5 advisories including 2 high in 1.13.0)
+   - Security floor 1.13.5: PHP2Shell (CVE-2026-109618, CVE-2026-109619, unauthenticated RCE) is fixed in 1.13.2; 1.13.4 fixes a worker-mode crash, env leaks and a `putenv()` use-after-free (Brotli CVE-2026-111497 patched in images); 1.13.5 fixes a `php_server` flaw running a non-PHP upload as PHP (High) plus 16 other issues. Pull images regularly or pin `1.14.1` or later. 1.13.2 and 1.13.3 can crash on a single request in worker mode (fixed in 1.13.4, so do not run these two versions)
+   - Security floor 1.14.1: fixes GHSA-2v8j-j26h-cpx5 (High, `getenv()` use-after-free with JIT), GHSA-h69m-723r-5w86 (High, NUL byte in a placeholder `root`) and GHSA-hg2f-3j3f-v3r3 (Medium, worker `match` bypassing `path` rules); Mercure 1.1.7. `PATH_INFO` is now empty for requests routed to a worker by `match`
    - Worker mode (1.13.5): FrankenPHP resets only request-derived state between requests; `strtok()` state, `http_get_last_response_headers()`, `error_get_last()` and libxml errors persist again. For a clean state call `error_clear_last()`, `libxml_clear_errors()` or `http_clear_last_response_headers()` at the end of each request
    - FrankenPHP 1.14.0: Docker tags without a PHP suffix, static binaries and Windows builds move to PHP 8.6 (keep `php8.5` in the tag to stay on 8.5); PHP 8.6 images no longer ship `mbstring` or PECL (use `install-php-extensions`); `php_server` accepts a `file_server` block (e.g. precompressed assets, `root` excluded)
    - FrankenPHP 1.13+: `num_threads` only counts threads for requests no worker serves; worker threads come on top, and startup fails if `max_threads` < `num_threads` + worker threads
-   - Development hot reload goes through Mercure 1.1.6 (Caddy 2.11.9): `$_SERVER['FRANKENPHP_HOT_RELOAD']` now advertises `/.well-known/mercure?match=<topic>` (do not hardcode `?topic=`)
+   - Development hot reload goes through Mercure 1.1.7 (Caddy 2.11.9): `$_SERVER['FRANKENPHP_HOT_RELOAD']` now advertises `/.well-known/mercure?match=<topic>` (do not hardcode `?topic=`)
 
 ### Phase 3 -- Implementation Blueprint
 
@@ -139,7 +140,8 @@ Produce the complete Caddyfile:
 	# Global options
 	frankenphp {
 		# Worker mode with autoscaling (v1.5+)
-		worker /app/public/index.php auto
+		max_threads auto
+		worker /app/public/index.php
 		# Or fixed thread count:
 		# worker /app/public/index.php 4
 	}
@@ -153,13 +155,19 @@ Produce the complete Caddyfile:
 	# Document root
 	root * /app/public
 
-	# Enable Early Hints (103)
-	push
+	# Early Hints (103): call headers_send(103) from PHP.
+	# The `push` directive is HTTP/2 Server Push, not Early Hints.
 
-	# Mercure hub (optional)
+	# Mercure 1.x tokens: `typ: at+jwt` header, `iss` matching the issuer, `aud`, `exp`, `authorization_details`
 	# mercure {
-	#     publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
-	#     subscriber_jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+	#     issuer https://example.com {
+	#         publisher {
+	#             jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
+	#         }
+	#         subscriber {
+	#             jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+	#         }
+	#     }
 	# }
 
 	# PHP server (file server + PHP handler)
@@ -188,7 +196,8 @@ Produce the complete Caddyfile:
 ```
 {
 	frankenphp {
-		worker /app/public/index.php auto
+		max_threads auto
+		worker /app/public/index.php
 	}
 }
 
@@ -198,30 +207,15 @@ Produce the complete Caddyfile:
 }
 ```
 
-Symfony requires the FrankenPHP Runtime component:
-```bash
-composer require runtime/frankenphp-symfony
-```
+Since Symfony 7.4, FrankenPHP worker mode is native: no extra package. Only older versions need `composer require runtime/frankenphp-symfony`.
 
 ### Laravel Octane Worker Mode
 
-```
-{
-	frankenphp {
-		worker /app/public/index.php auto
-	}
-}
-
-{$SERVER_NAME:localhost} {
-	root * /app/public
-	php_server
-}
-```
-
-Laravel requires Octane with FrankenPHP:
+Laravel runs through Octane, which ships its own worker script and Caddyfile (do not point a worker at `public/index.php`):
 ```bash
 composer require laravel/octane
 php artisan octane:install --server=frankenphp
+php artisan octane:frankenphp --workers=auto --max-requests=500
 ```
 
 ### Behind Reverse Proxy (Production)
@@ -229,18 +223,21 @@ php artisan octane:install --server=frankenphp
 ```
 {
 	frankenphp {
-		worker /app/public/index.php auto
+		max_threads auto
+		worker /app/public/index.php
 	}
 	# Disable auto-HTTPS when behind proxy
 	auto_https off
+
+	# Trust proxy headers
+	servers {
+		trusted_proxies static 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+	}
 }
 
 :8080 {
 	root * /app/public
 	php_server
-
-	# Trust proxy headers
-	trusted_proxies 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
 }
 ```
 
@@ -249,7 +246,8 @@ php artisan octane:install --server=frankenphp
 ```
 {
 	frankenphp {
-		worker /app/public/index.php auto
+		max_threads auto
+		worker /app/public/index.php
 	}
 }
 
@@ -257,8 +255,15 @@ php artisan octane:install --server=frankenphp
 	root * /app/public
 
 	mercure {
-		publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
-		subscriber_jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+		# Mercure 1.x tokens: `typ: at+jwt` header, `iss` matching the issuer, `aud`, `exp`, `authorization_details`
+		issuer https://example.com {
+			publisher {
+				jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
+			}
+			subscriber {
+				jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+			}
+		}
 		anonymous
 		cors_origins *
 	}
@@ -291,7 +296,7 @@ php artisan octane:install --server=frankenphp
 
 ### Operations
 - [ ] Health check endpoint configured (/healthz or similar)
-- [ ] Graceful reload procedure documented (SIGUSR1 or caddy reload)
+- [ ] Graceful reload procedure documented (SIGUSR1 or frankenphp reload); workers only: `curl -X POST http://localhost:2019/frankenphp/workers/restart`
 - [ ] Log format configured (JSON for production)
 - [ ] Monitoring integrated (Prometheus via Caddy metrics)
 
@@ -330,7 +335,7 @@ php artisan octane:install --server=frankenphp
 | Auto-TLS | yes/no | Let's Encrypt / custom / behind proxy |
 | HTTP/2 | yes | Default |
 | HTTP/3 | yes | Default |
-| Early Hints (103) | yes/no | push directive |
+| Early Hints (103) | yes/no | `headers_send(103)` in PHP |
 | Mercure | yes/no | Hub config |
 
 ## Performance Baseline

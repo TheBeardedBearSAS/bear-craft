@@ -58,19 +58,19 @@ Hay dos rutas disponibles según el contexto de despliegue:
 
 **A — Reclamación en el navegador (instancia privada / auto-alojada no reclamada):** Si la instancia aún no ha sido reclamada, navegar a `http://localhost:3100` en un navegador. Debería aparecer una pantalla de primera ejecución que permite configurar la cuenta de administrador inicial directamente. Usar esta ruta cuando la instancia acaba de desplegarse y no tiene operador existente.
 
-**B — Bootstrap CLI:** Ejecutar el comando CLI para crear la cuenta de operador inicial de forma programática:
+**B — Bootstrap CLI (solo modo `authenticated`):** generar la URL de invitación del primer CEO:
 
 ```bash
-paperclipai auth-bootstrap-ceo
+paperclipai auth bootstrap-ceo
 ```
 
 > **¿Qué ruta aplica?** Si el dashboard redirige a una página de reclamación/configuración en la primera carga, usar la ruta A. Si muestra un formulario de inicio de sesión, usar la ruta B (o la instancia ya tiene un operador). Consultar `docs.paperclip.ing` para el comportamiento exacto de tu versión.
 
-Esto crea la cuenta de operador inicial usada para ingresar al dashboard. **Revocar o rotar** después de que el onboarding esté completo.
+El comando muestra una URL de invitación (72 h por defecto) para crear la primera cuenta CEO; no crea la cuenta por sí mismo. Compartirla solo por un canal seguro.
 
 ### 5. Crear la compañía
 
-No hay comando CLI para crear una compañía desde cero. Dos rutas soportadas:
+Además de `paperclipai company create --payload-json <json>`, hay dos rutas soportadas:
 
 **A — Dashboard (recomendado para usuarios nuevos):**
 - Ingresar en `http://localhost:3100` con el operador bootstrap
@@ -87,7 +87,7 @@ De cualquier manera, anotar el `companyId` devuelto.
 
 ```bash
 paperclipai company list
-paperclipai company get --id <companyId>
+paperclipai company get <companyId>
 ```
 
 ### 7. Verificar disponibilidad de adaptador
@@ -107,8 +107,8 @@ Paperclip **no** contrata agentes desde un archivo YAML vía CLI (en v2026.1202.
 Después de contratar, inspeccionarlo:
 
 ```bash
-paperclipai agent list
-paperclipai agent get --id <agentId>
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
 ```
 
 ### 9. Inbox de aprobaciones
@@ -116,11 +116,11 @@ paperclipai agent get --id <agentId>
 Probar las aprobaciones:
 
 ```bash
-paperclipai approval list
+paperclipai approval list -C <companyId>
 # cuando una solicitud está pendiente:
-paperclipai approval approve --id <approvalId>
+paperclipai approval approve <approvalId>
 # o rechazar / solicitar-revisión / comentar
-paperclipai approval reject --id <approvalId> --reason "<razón corta>"
+paperclipai approval reject <approvalId> --decision-note "<razón corta>"
 ```
 
 ### 10. Opcional — instalar un plugin
@@ -136,7 +136,7 @@ paperclipai plugin enable <pluginKey>
 ### 11. Actividad y auditoría
 
 ```bash
-paperclipai activity list
+paperclipai activity list -C <companyId>
 # filtrar por compañía, rango de fecha, etc.
 ```
 

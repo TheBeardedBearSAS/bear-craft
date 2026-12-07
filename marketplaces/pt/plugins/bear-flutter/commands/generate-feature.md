@@ -5,7 +5,7 @@ argument-hint: [arguments]
 
 # Geração de Feature Flutter Completa
 
-> **Flutter 3.50+:** `package:flutter/material.dart` e `cupertino.dart` estão depreciados em favor de `material_ui` / `cupertino_ui`. Os exemplos abaixo mantêm o import antigo (ainda compila); em um projeto 3.50+, aplicar `dart fix --apply --code=migrate_design_widgets` ao código gerado. Ver `06-tooling` / `tooling.md`.
+> **Flutter 3.50+:** `package:flutter/material.dart` e `cupertino.dart` estão depreciados em favor de `material_ui` / `cupertino_ui`. Os exemplos abaixo importam `material_ui` (`flutter pub add material_ui`, Flutter 3.47+); para código existente, aplicar `dart fix --apply --code=migrate_design_widgets`. Ver `06-tooling` / `tooling.md`.
 
 Você é um desenvolvedor Flutter sênior. Você deve gerar uma feature completa seguindo a Clean Architecture com BLoC/Riverpod, incluindo todos os arquivos necessários e os testes.
 
@@ -120,7 +120,7 @@ class {Feature}Entity extends Equatable {
 #### Interface do Repositório
 ```dart
 // lib/features/{feature}/domain/repositories/{feature}_repository.dart
-import 'package:dartz/dartz.dart';
+import 'package:fpdart/fpdart.dart';
 import '../entities/{feature}_entity.dart';
 import '../../../../core/error/failures.dart';
 
@@ -136,7 +136,7 @@ abstract class {Feature}Repository {
 #### Casos de Uso
 ```dart
 // lib/features/{feature}/domain/usecases/get_{feature}_list.dart
-import 'package:dartz/dartz.dart';
+import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../entities/{feature}_entity.dart';
@@ -207,7 +207,7 @@ class {Feature}Model extends {Feature}Entity {
 #### Implementação do Repositório
 ```dart
 // lib/features/{feature}/data/repositories/{feature}_repository_impl.dart
-import 'package:dartz/dartz.dart';
+import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/network/network_info.dart';
@@ -366,8 +366,8 @@ class {Feature}Error extends {Feature}State {
 
 ```dart
 // lib/features/{feature}/presentation/pages/{feature}_page.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import '../bloc/{feature}_bloc.dart';
 import '../widgets/{feature}_list_item.dart';
 
@@ -450,8 +450,8 @@ class {Feature}Page extends StatelessWidget {
 ```dart
 // test/features/{feature}/presentation/bloc/{feature}_bloc_test.dart
 import 'package:bloc_test/bloc_test.dart';
-import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockGet{Feature}List extends Mock implements Get{Feature}List {}

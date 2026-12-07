@@ -207,7 +207,8 @@ export const useCartStore = defineStore('cart', () => {
     items.value = items.value.filter(i => i.productId !== productId);
   }
 
-  return { items: readonly(items), loading: readonly(loading), total, itemCount, addItem, removeItem };
+  // Pinia: return all state, no readonly() (breaks SSR and devtools)
+  return { items, loading, total, itemCount, addItem, removeItem };
 });
 ```
 
@@ -227,7 +228,7 @@ export const useCartStore = defineStore('cart', () => {
 |-----------|--------|
 | script setup used, defineProps<T>() / defineEmits<T>() typed | 8 |
 | Composables well extracted, use* convention, cleanup handled | 7 |
-| Pinia setup stores with derived computed, readonly exposed | 8 |
+| Pinia setup stores with derived computed, all state returned (no readonly) | 8 |
 | defineModel for v-model, consistent component structure | 7 |
 
 ---
@@ -688,7 +689,7 @@ Does the element frequently change visibility?
 
 - **Composition API by default**: script setup mandatory, Options API only for legacy
 - **Composables for reuse**: extract shared logic into well-typed use* functions
-- **Pinia setup stores**: structured state management, derived computed, readonly exposed
+- **Pinia setup stores**: structured state management, derived computed, all state returned (no readonly)
 - **Type safety end-to-end**: from API schema (Zod) to component props (defineProps<T>)
 - **Fine-grained reactivity**: shallowRef for large collections, computed for derivations
 - **Lazy-first**: routes and heavy components loaded on demand

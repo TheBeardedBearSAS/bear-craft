@@ -94,7 +94,7 @@ class OrdersController < ApplicationController
       OrderMailer.receipt(@order).deliver_now
       redirect_to @order
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 end
@@ -108,7 +108,7 @@ class OrdersController < ApplicationController
       redirect_to result.order, notice: "Order placed"
     else
       @order = result.order
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -230,7 +230,7 @@ Ist die Ruby-Version festgelegt (.ruby-version) und unterstützt (4.0.x, oder 3.
 
 | Thema | Leitlinie |
 |-------|-----------|
-| Ruby-Version | 4.0 (4.0.9 aktueller Patch, veröffentlicht am 23.10.2026; 4.0.0 veröffentlicht am 25.12.2025). In `.ruby-version` und im `Dockerfile` festlegen |
+| Ruby-Version | 4.0 (4.0.10 aktueller Patch, veröffentlicht am 18.11.2026, Sicherheitskorrekturen; 4.0.0 veröffentlicht am 25.12.2025). In `.ruby-version` und im `Dockerfile` festlegen |
 | JIT | YJIT bleibt verfügbar und ist in Produktions-Images aktiviert; ZJIT ist der neue Compiler, vor dem Einsatz evaluieren |
 | `Ruby::Box` | Experimentell: NICHT in Produktionscode verwenden |
 | `Data.define` | Bevorzugt für unveränderliche Value Objects und Service-Ergebnisse |

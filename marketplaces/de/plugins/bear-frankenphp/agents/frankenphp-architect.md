@@ -70,7 +70,7 @@ Ermitteln und klaeren:
    ```
    Anwendungsframework?
    ├── Symfony 7.4+?
-   │   └── Ja → Nativer Worker (Runtime\FrankenPhp\Kernel)
+   │   └── Ja → Nativer Worker (symfony/runtime)
    ├── Laravel mit Octane?
    │   └── Ja → octane:frankenphp Worker
    ├── Plain PHP?
@@ -116,16 +116,17 @@ Ermitteln und klaeren:
    ```
 
 3. **Thread-Dimensionierungsformel**
-   - Start: `cpu_count * 2` (oder `auto` fuer Autoscaling v1.5+)
-   - `max_requests = 500` um Speicheransammlung zu verhindern
+   - Start: `cpu_count * 2` (oder `max_threads auto` fuer Autoscaling v1.5+)
+   - `max_requests = 500` um Speicheransammlung zu verhindern — globale `frankenphp`-Option (experimentell), im `worker`-Block nicht erlaubt
    - Benchmark mit `wrk` oder `k6`, nach oben/unten anpassen
    - Ueberwachen: RSS-Speicher pro Worker, Antwortzeit p99
-   - FrankenPHP 1.13.5+ verwenden: 1.12.4 ist verwundbar (Sicherheitskorrekturen in 1.12.5: phpinfo im Standard-Image, Session-ID-Leak im Worker-Modus, Timeout beim Lesen des Request-Bodys; 5 Advisories, davon 2 high, in 1.13.0)
-   - Sicherheits-Untergrenze 1.13.5: PHP2Shell (CVE-2026-109618, CVE-2026-109619, unauthentifizierte RCE) ist in 1.13.2 behoben; 1.13.4 behebt einen Worker-Modus-Absturz, Env-Leaks und einen Use-after-free bei `putenv()` (Brotli CVE-2026-111497 in den Images gepatcht); 1.13.5 behebt eine `php_server`-Schwachstelle, die einen Nicht-PHP-Upload als PHP ausführte (High), und 16 weitere Probleme. Images regelmäßig neu ziehen oder `1.13.5` oder neuer pinnen. 1.13.2 und 1.13.3 können im Worker-Modus durch eine einzelne Anfrage abstürzen (in 1.13.4 behoben, diese beiden Versionen nicht verwenden)
+   - FrankenPHP 1.14.1+ verwenden: 1.12.4 ist verwundbar (Sicherheitskorrekturen in 1.12.5: phpinfo im Standard-Image, Session-ID-Leak im Worker-Modus, Timeout beim Lesen des Request-Bodys; 5 Advisories, davon 2 high, in 1.13.0)
+   - Sicherheits-Untergrenze 1.13.5: PHP2Shell (CVE-2026-109618, CVE-2026-109619, unauthentifizierte RCE) ist in 1.13.2 behoben; 1.13.4 behebt einen Worker-Modus-Absturz, Env-Leaks und einen Use-after-free bei `putenv()` (Brotli CVE-2026-111497 in den Images gepatcht); 1.13.5 behebt eine `php_server`-Schwachstelle, die einen Nicht-PHP-Upload als PHP ausführte (High), und 16 weitere Probleme. Images regelmäßig neu ziehen oder `1.14.1` oder neuer pinnen. 1.13.2 und 1.13.3 können im Worker-Modus durch eine einzelne Anfrage abstürzen (in 1.13.4 behoben, diese beiden Versionen nicht verwenden)
+   - Sicherheits-Mindestversion 1.14.1: behebt GHSA-2v8j-j26h-cpx5 (High, Use-after-free in `getenv()` mit JIT), GHSA-h69m-723r-5w86 (High, NUL-Byte in einem `root` mit Platzhalter) und GHSA-hg2f-3j3f-v3r3 (Medium, Worker-`match` umgeht `path`-Regeln); Mercure 1.1.7. `PATH_INFO` ist für per `match` an einen Worker geleitete Anfragen nun leer
    - Worker-Modus (1.13.5): FrankenPHP setzt zwischen Requests nur den requestabhängigen Zustand zurück; `strtok()`-Zustand, `http_get_last_response_headers()`, `error_get_last()` und libxml-Fehler bleiben wieder erhalten. Für einen sauberen Zustand am Ende jedes Requests `error_clear_last()`, `libxml_clear_errors()` oder `http_clear_last_response_headers()` aufrufen
    - FrankenPHP 1.14.0: Docker-Tags ohne PHP-Suffix, statische Binaries und Windows-Builds wechseln zu PHP 8.6 (`php8.5` im Tag beibehalten, um bei 8.5 zu bleiben); PHP-8.6-Images enthalten weder `mbstring` noch PECL mehr (`install-php-extensions` verwenden); `php_server` akzeptiert einen `file_server`-Block (z. B. vorkomprimierte Assets, `root` ausgenommen)
    - FrankenPHP 1.13+: `num_threads` zählt nur Threads für Requests, die kein Worker bedient; Worker-Threads kommen hinzu, und der Start schlägt fehl, wenn `max_threads` < `num_threads` + Worker-Threads
-   - Hot Reload in der Entwicklung läuft über Mercure 1.1.6 (Caddy 2.11.9): `$_SERVER['FRANKENPHP_HOT_RELOAD']` liefert jetzt `/.well-known/mercure?match=<topic>` (`?topic=` nicht fest codieren)
+   - Hot Reload in der Entwicklung läuft über Mercure 1.1.7 (Caddy 2.11.9): `$_SERVER['FRANKENPHP_HOT_RELOAD']` liefert jetzt `/.well-known/mercure?match=<topic>` (`?topic=` nicht fest codieren)
 
 ### Phase 3 -- Implementierungsblaupause
 
@@ -139,7 +140,8 @@ Erstelle das vollstaendige Caddyfile:
 	# Globale Optionen
 	frankenphp {
 		# Worker Mode mit Autoscaling (v1.5+)
-		worker /app/public/index.php auto
+		max_threads auto
+		worker /app/public/index.php
 		# Oder feste Thread-Anzahl:
 		# worker /app/public/index.php 4
 	}
@@ -153,13 +155,19 @@ Erstelle das vollstaendige Caddyfile:
 	# Document Root
 	root * /app/public
 
-	# Early Hints (103) aktivieren
-	push
+	# Early Hints (103): headers_send(103) in PHP aufrufen.
+	# Die Direktive `push` ist HTTP/2 Server Push, keine Early Hints.
 
-	# Mercure Hub (optional)
+	# Mercure-1.x-Token: Header `typ: at+jwt`, `iss` passend zum Issuer, `aud`, `exp`, `authorization_details`
 	# mercure {
-	#     publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
-	#     subscriber_jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+	#     issuer https://example.com {
+	#         publisher {
+	#             jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
+	#         }
+	#         subscriber {
+	#             jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+	#         }
+	#     }
 	# }
 
 	# PHP-Server (File-Server + PHP-Handler)
@@ -188,7 +196,8 @@ Erstelle das vollstaendige Caddyfile:
 ```
 {
 	frankenphp {
-		worker /app/public/index.php auto
+		max_threads auto
+		worker /app/public/index.php
 	}
 }
 
@@ -198,30 +207,15 @@ Erstelle das vollstaendige Caddyfile:
 }
 ```
 
-Symfony erfordert die FrankenPHP Runtime-Komponente:
-```bash
-composer require runtime/frankenphp-symfony
-```
+Seit Symfony 7.4 ist der FrankenPHP-Worker-Modus nativ: kein zusätzliches Paket nötig. Nur ältere Versionen brauchen `composer require runtime/frankenphp-symfony`.
 
 ### Laravel Octane Worker Mode
 
-```
-{
-	frankenphp {
-		worker /app/public/index.php auto
-	}
-}
-
-{$SERVER_NAME:localhost} {
-	root * /app/public
-	php_server
-}
-```
-
-Laravel erfordert Octane mit FrankenPHP:
+Laravel läuft über Octane, das eigenes Worker-Skript und Caddyfile mitbringt (keinen Worker auf `public/index.php` zeigen lassen):
 ```bash
 composer require laravel/octane
 php artisan octane:install --server=frankenphp
+php artisan octane:frankenphp --workers=auto --max-requests=500
 ```
 
 ### Hinter Reverse Proxy (Produktion)
@@ -229,18 +223,21 @@ php artisan octane:install --server=frankenphp
 ```
 {
 	frankenphp {
-		worker /app/public/index.php auto
+		max_threads auto
+		worker /app/public/index.php
 	}
 	# Auto-HTTPS hinter Proxy deaktivieren
 	auto_https off
+
+	# Proxy-Headern vertrauen
+	servers {
+		trusted_proxies static 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+	}
 }
 
 :8080 {
 	root * /app/public
 	php_server
-
-	# Proxy-Headern vertrauen
-	trusted_proxies 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
 }
 ```
 
@@ -249,7 +246,8 @@ php artisan octane:install --server=frankenphp
 ```
 {
 	frankenphp {
-		worker /app/public/index.php auto
+		max_threads auto
+		worker /app/public/index.php
 	}
 }
 
@@ -257,8 +255,15 @@ php artisan octane:install --server=frankenphp
 	root * /app/public
 
 	mercure {
-		publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
-		subscriber_jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+		# Mercure-1.x-Token: Header `typ: at+jwt`, `iss` passend zum Issuer, `aud`, `exp`, `authorization_details`
+		issuer https://example.com {
+			publisher {
+				jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
+			}
+			subscriber {
+				jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+			}
+		}
 		anonymous
 		cors_origins *
 	}
@@ -291,7 +296,7 @@ php artisan octane:install --server=frankenphp
 
 ### Betrieb
 - [ ] Health-Check-Endpunkt konfiguriert (/healthz oder aehnlich)
-- [ ] Graceful-Reload-Verfahren dokumentiert (SIGUSR1 oder caddy reload)
+- [ ] Graceful-Reload-Verfahren dokumentiert (SIGUSR1 oder frankenphp reload); nur Worker: `curl -X POST http://localhost:2019/frankenphp/workers/restart`
 - [ ] Log-Format konfiguriert (JSON fuer Produktion)
 - [ ] Monitoring integriert (Prometheus via Caddy Metrics)
 
@@ -330,7 +335,7 @@ php artisan octane:install --server=frankenphp
 | Auto-TLS | ja/nein | Let's Encrypt / Custom / hinter Proxy |
 | HTTP/2 | ja | Standard |
 | HTTP/3 | ja | Standard |
-| Early Hints (103) | ja/nein | push-Direktive |
+| Early Hints (103) | ja/nein | `headers_send(103)` in PHP |
 | Mercure | ja/nein | Hub-Konfiguration |
 
 ## Performance-Baseline

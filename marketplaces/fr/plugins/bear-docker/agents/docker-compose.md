@@ -175,7 +175,7 @@ services:
 # docker-compose.yml
 services:
   traefik:
-    image: traefik:v3.0
+    image: traefik:v3.8
     command:
       - "--api.insecure=true"
       - "--providers.docker=true"
@@ -192,6 +192,7 @@ services:
     build: .
     labels:
       - "traefik.http.routers.app.rule=Host(`app.localhost`)"
+      - "traefik.docker.network=${COMPOSE_PROJECT_NAME}_frontend"
     depends_on:
       db:
         condition: service_healthy
@@ -207,6 +208,7 @@ services:
   db:
     image: postgres:16-alpine
     volumes:
+      # PostgreSQL 18+ : monter /var/lib/postgresql à la place (la montée de version des données existantes exige pg_upgrade)
       - postgres_data:/var/lib/postgresql/data
     environment:
       - POSTGRES_USER=user

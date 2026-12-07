@@ -205,7 +205,7 @@ export const Disabled: Story = {
 ```typescript
 // UserCard.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import { action } from 'storybook/actions';
 import { UserCard } from './UserCard';
 
 const meta: Meta<typeof UserCard> = {
@@ -504,7 +504,7 @@ const meta: Meta<typeof Component> = {
 
 ```mdx
 <!-- Button.stories.mdx -->
-import { Canvas, Meta, Story } from '@storybook/blocks';
+import { Canvas, Meta, Story } from '@storybook/addon-docs/blocks';
 import * as ButtonStories from './Button.stories';
 
 <Meta of={ButtonStories} />
@@ -554,8 +554,7 @@ import { Button } from '@/components/Button';
 
 ```typescript
 // Button.stories.tsx
-import { expect } from '@storybook/jest';
-import { userEvent, within } from '@storybook/testing-library';
+import { expect, userEvent, within } from 'storybook/test';
 
 export const ClickTest: Story = {
   args: {
@@ -608,8 +607,7 @@ generateStory(name, pathArg || `src/components/${name}`);
 Zu installierende wesentliche Addons:
 
 ```bash
-npm install -D @storybook/addon-essentials
-npm install -D @storybook/addon-interactions
+npm install -D @storybook/addon-docs
 npm install -D @storybook/addon-a11y
 npm install -D msw-storybook-addon
 ```

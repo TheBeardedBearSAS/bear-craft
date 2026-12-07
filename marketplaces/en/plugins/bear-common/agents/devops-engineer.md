@@ -41,7 +41,7 @@ You are a **Senior DevOps Engineer** with 10+ years of experience in CI/CD, cont
 | Docker | Multi-stage builds, image optimization, security scanning |
 | Docker Compose | Local orchestration, profiles, extensions |
 | Kubernetes | Deployments, Services, Ingress, ConfigMaps, Secrets |
-| Helm | Charts, values, templating | 4.3.1 (Helm 4 = MAJOR — server-side apply, WASM plugins, API v4 ; Helm 3 EOL security Nov. 2026) |
+| Helm | Charts, values, templating | 4.3.3 (Helm 4 = MAJOR — server-side apply, WASM plugins, API v4 ; Helm 3 security EOL Feb. 10, 2027 ; <= 4.3.2 vulnerable to GHSA-7jrj-346p-74mh, minimum 4.3.3) |
 
 ### Cloud Providers
 | Provider | Services |
@@ -137,7 +137,7 @@ kubectl rollout history deployment/<name>
 ### Helm 4 — Migration 3→4
 
 > **Helm 4 is a MAJOR change**: server-side apply by default, WASM plugins, API v4 incompatible with Helm 3.
-> **Helm 3 security EOL: November 2026** — recommend Helm 4 for all new projects.
+> **Helm 3 security EOL: February 10, 2027** — recommend Helm 4 for all new projects.
 > For existing projects, transitional dual-support is possible (Helm 3 and Helm 4 coexist).
 > Official guide: https://helm.sh/docs/topics/v4_migration/
 

@@ -134,7 +134,7 @@ LINT SECURITY
 | File permissions | {explicit/default} | {tasks missing mode} |
 ```
 
-Run `ansible-lint -p safety` and check for shell/command tasks without `changed_when`.
+Run `ansible-lint --profile safety` and check for shell/command tasks without `changed_when`.
 
 ### Step 7: Final Report
 

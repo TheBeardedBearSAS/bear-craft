@@ -73,19 +73,19 @@ docker inspect <container-name> --format='{{json .State}}'
 docker network ls
 docker network inspect <network-name>
 
-# Traefik-Routing-Konfiguration
-docker exec coolify-proxy cat /etc/traefik/traefik.yml
+# Statische Traefik-Konfiguration: Kommandozeilen-Flags (keine traefik.yml)
+cat /data/coolify/proxy/docker-compose.yml
 docker logs coolify-proxy 2>&1 | grep -i error
 
 # Coolify interne Datenbank prufen
-docker exec coolify psql -U coolify -c "SELECT * FROM applications WHERE name='my-app';"
+docker exec coolify-db psql -U coolify -d coolify -c "SELECT * FROM applications WHERE name='my-app';"
 ```
 
 ### Level 3 -- Erweiterte Analyse
 
 ```bash
-# Traefik-Dashboard (falls aktiviert)
-# http://<server-ip>:8080/dashboard/
+# Traefik-API/Dashboard: --api.insecure=false in Produktion,
+# daher nicht über :8080 erreichbar
 
 # Let's Encrypt Zertifikatsdetails
 openssl s_client -connect app.example.com:443 -servername app.example.com 2>/dev/null | openssl x509 -noout -dates -subject
@@ -106,9 +106,9 @@ docker info --format '{{json .DockerRootDir}}'
 dmesg | grep -i oom | tail -10
 journalctl -k | grep -i "killed process" | tail -10
 
-# Coolify Proxy (Traefik) Live-Konfiguration
-curl -s http://localhost:8080/api/rawdata/routers | jq .
-curl -s http://localhost:8080/api/rawdata/services | jq .
+# Coolify-Proxy (Traefik): effektive Flags und dynamische Konfiguration
+docker inspect coolify-proxy --format='{{json .Config.Cmd}}' | jq .
+ls -la /data/coolify/proxy/dynamic/
 ```
 
 ## Entscheidungsbaume
@@ -226,7 +226,7 @@ curl -s http://localhost:8080/api/rawdata/services | jq .
        → Testen: dig TXT _acme-challenge.example.com
 
 4. Zertifikatserneuerung fehlschlagt?
-   → Traefik ACME-Speicher prufen: docker exec coolify-proxy cat /data/acme.json
+   → Traefik ACME-Speicher prufen: docker exec coolify-proxy cat /traefik/acme.json
    → Verifizieren, dass Port 80 erreichbar ist (HTTP-Challenge)
    → Prufen ob ein anderer Service Port 80/443 blockiert
 ```
@@ -346,7 +346,8 @@ docker system prune -af
 docker volume prune -f
 
 # Coolify Proxy-Zertifikate zurucksetzen
-docker exec coolify-proxy rm /data/acme.json
+docker exec coolify-proxy cp /traefik/acme.json /traefik/acme.json.bak
+docker exec coolify-proxy rm /traefik/acme.json
 docker restart coolify-proxy
 
 # Gesundheitsstatus aller Container prufen

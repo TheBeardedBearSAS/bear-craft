@@ -137,11 +137,11 @@ NODE_ENV=production
 APP_URL=https://{tu-dominio}
 PORT=3000
 
-# Base de datos (usar PostgreSQL gestionado por Coolify)
-DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${SERVICE_URL_POSTGRES}:5432/${POSTGRES_DB}
+# Base de datos: copiar la «URL (internal)» del recurso PostgreSQL gestionado por Coolify
+DATABASE_URL={postgres-internal-url}
 
-# Cache (usar Redis gestionado por Coolify)
-REDIS_URL=redis://${SERVICE_URL_REDIS}:6379
+# Caché: copiar la «URL (internal)» del recurso Redis gestionado por Coolify
+REDIS_URL={redis-internal-url}
 
 # Secrets (generar valores unicos)
 SECRET_KEY={generar-con: openssl rand -hex 32}

@@ -266,17 +266,14 @@ Se **NAO** a alguma dessas perguntas -> **YAGNI: Nao implementar**
 **Bom equilibrio:** Codigo simples MAS extensivel
 
 ```
-BOM - Interface simples, extensivel se necessario
+BOM - Classe concreta primeiro
 +---------------------------------------------+
-| interface ExportPolicy:                     |
+| class CsvExporter:                          |
 |   export(data): bytes                       |
+|     // Implementação CSV                    |
 |                                             |
-| class CsvExporter implements ExportPolicy:  |
-|   export(data): bytes                       |
-|     // Implementacao CSV                    |
-|                                             |
-| // Se necessidade futura: PdfExporter       |
-| // Sem modificar CsvExporter (OCP)          |
+| // Extrair interface no 2.º formato real    |
+| // (exceção: porta do domínio, DIP)         |
 +---------------------------------------------+
 ```
 
@@ -370,6 +367,7 @@ class ConcreteRepository         // Infrastructure
 
 #### KISS
 - [ ] Metodos < 10 linhas (limite 20)
+- [ ] Complexidade cognitiva < 10 (métrica principal)
 - [ ] Complexidade ciclomatica < 10
 - [ ] Indentacao max 3 niveis
 - [ ] Parametros max 4 por metodo
@@ -377,7 +375,7 @@ class ConcreteRepository         // Infrastructure
 - [ ] Nomenclatura explicita (sem comentarios necessarios)
 
 #### DRY
-- [ ] Sem codigo duplicado (> 3 linhas identicas)
+- [ ] Sem código duplicado 3 vezes ou mais (regra dos 3)
 - [ ] Validacao centralizada (Value Objects)
 - [ ] Regras de negocio em um unico lugar
 - [ ] Sem duplicacao de conhecimento
@@ -398,10 +396,10 @@ class ConcreteRepository         // Infrastructure
 | Complexidade cognitiva | < 7 | < 10 |
 | Linhas por classe | < 150 | < 200 |
 | Duplicacao | 0% | < 3% |
-| Cobertura de testes | > 80% | > 70% |
+| Cobertura de testes | > 80% | ≥ 80% |
 | Dependencias por classe | < 5 | < 7 |
 
-> Os limites de Cognitive Complexity (SonarQube S3776) < 7 / < 10 sao uma escolha interna, deliberadamente mais estrita que o padrao do Sonar (15 por funcao); relaxe-os se o contexto da equipe exigir.
+> Os limites de Cognitive Complexity (SonarQube S3776) < 7 / < 10 sao uma escolha interna, deliberadamente mais estrita que o padrao do Sonar (15 por funcao); relaxe-os se o contexto da equipe exigir. Para C, C++ e Objective-C, o padrão do Sonar é 25 ([fonte](https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103)).
 
 ---
 

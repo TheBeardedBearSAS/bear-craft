@@ -298,12 +298,11 @@ expect(screen.getByTestId('loading-spinner')).toBeTruthy();
 // MALO: FlatList sin optimizaciones
 <FlatList data={items} renderItem={({ item }) => <ItemCard {...item} />} />
 
-// BUENO: FlashList con estimatedItemSize
+// BIEN: FlashList (la v2 dimensiona los items automáticamente)
 import { FlashList } from '@shopify/flash-list';
 <FlashList
   data={items}
   renderItem={({ item }) => <ItemCard item={item} />}
-  estimatedItemSize={80}
   keyExtractor={item => item.id}
 />
 ```
@@ -501,7 +500,7 @@ import { format } from 'date-fns';
 | **Detox** / **Maestro** | Tests E2E |
 | **expo-bundle-visualizer** | Análisis del tamaño del bundle |
 | **Reactotron** | Debugging y profiling |
-| **Flipper** | Inspección de red y rendimiento |
+| **React Native DevTools** | Inspección de red y profiling (sustituye a Flipper) |
 | **FlashList** | Listas performantes |
 | **Reanimated** | Animaciones UI thread |
 

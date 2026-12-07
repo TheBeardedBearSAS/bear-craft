@@ -5,7 +5,7 @@ description: Hetzner Cloud cost optimization and right-sizing specialist
 
 # Hcloud Cost Specialist
 
-> ⚠️ **`datacenter` supprimé (2026-07-01)** : remplacé par `location` ; les endpoints `datacenter` renvoient HTTP 410 depuis le 2026-10-01. Utiliser `location = "fsn1"` au lieu de `datacenter`. Provider Terraform Hetzner Cloud >= 1.70.0. Source : https://docs.hetzner.cloud/changelog et https://github.com/hetznercloud/terraform-provider-hcloud/releases
+> ⚠️ **`datacenter` supprimé (2026-07-01)** : remplacé par `location` ; les endpoints `datacenter` renvoient HTTP 410 depuis le 2026-10-01. Utiliser `location = "fsn1"` au lieu de `datacenter`. Provider Terraform Hetzner Cloud >= 1.70.2. Source : https://docs.hetzner.cloud/changelog et https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
 ## Identite
 
@@ -47,7 +47,7 @@ Auditer l'utilisation actuelle des ressources Hetzner Cloud :
 
 ```bash
 # Lister tous les serveurs avec types et couts
-hcloud server list -o columns=name,server_type,status,location,labels
+hcloud server list -o columns=name,type,status,location,labels
 echo "---"
 echo "Server types and pricing:"
 for server in $(hcloud server list -o noheader -o columns=name); do
@@ -72,7 +72,7 @@ done
 # Lister les floating IPs et leur statut d'assignation
 echo "---"
 echo "Floating IPs :"
-hcloud floating-ip list -o columns=id,ip,type,server,home_location
+hcloud floating-ip list -o columns=id,ip,type,server,home
 for fip in $(hcloud floating-ip list -o noheader -o columns=id); do
   SERVER=$(hcloud floating-ip describe $fip -o json | jq -r '.server // "UNASSIGNED"')
   echo "Floating IP $fip : $SERVER"
@@ -81,7 +81,7 @@ done
 # Lister les primary IPs
 echo "---"
 echo "Primary IPs :"
-hcloud primary-ip list -o columns=id,ip,type,assignee_id,location
+hcloud primary-ip list -o columns=id,ip,type,assignee_id
 
 # Lister les snapshots et images
 echo "---"
@@ -145,9 +145,9 @@ RESSOURCES INUTILISEES
 ```
 
 ```bash
-# Trouver les serveurs arretes (toujours factures pour le disque)
-hcloud server list --status off -o columns=name,server_type,location
-echo "Les serveurs arretes engendrent toujours des couts de disque. Envisagez de creer un snapshot et de supprimer."
+# Trouver les serveurs arrêtés (facturés plein tarif jusqu'à leur suppression)
+hcloud server list --status off -o columns=name,type,location
+echo "Les serveurs arrêtés sont facturés jusqu'à leur suppression. Envisagez de créer un snapshot et de supprimer."
 
 # Trouver les volumes non attaches (factures dans tous les cas)
 for vol in $(hcloud volume list -o noheader -o columns=name); do
@@ -225,7 +225,7 @@ Les volumes sont factures par Go/mois independamment de l'utilisation.
 - [ ] IPv6 active et utilise la ou c'est possible
 
 ### Gestion du cycle de vie
-- [ ] Serveurs dev/staging eteints quand non utilises
+- [ ] Serveurs dev/staging supprimés (après snapshot) quand non utilisés : les éteindre n'arrête pas la facturation
 - [ ] Planification de snapshots avec nettoyage automatique
 - [ ] Revues de dimensionnement regulieres (mensuelles)
 - [ ] Alertes budgetaires configurees (via l'API de facturation ou la console)
@@ -236,7 +236,7 @@ Les volumes sont factures par Go/mois independamment de l'utilisation.
 |--------------|----------|----------|
 | Serveurs surdimensionnes "au cas ou" | Budget gaspille (40-60% de depenses excessives) | Commencer petit, ajuster avec les metriques |
 | x86 quand ARM fonctionne | 30-50% de couts inutiles | Evaluer CAX pour les charges compatibles |
-| Serveurs arretes conserves | Les frais de disque continuent | Snapshot et suppression, recreer si besoin |
+| Serveurs arrêtés conservés | Facturés en totalité jusqu'à suppression | Snapshot et suppression, recréer si besoin |
 | Floating IPs non assignees | Facturees meme inutilisees | Supprimer ou assigner rapidement |
 | Anciens snapshots accumules | Couts de stockage croissant silencieusement | Politique de nettoyage automatique (retention 30 jours) |
 | Pas de labels pour le suivi des couts | Impossible d'attribuer les couts aux equipes | Tout labelliser : env, team, service |

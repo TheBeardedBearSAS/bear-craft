@@ -7,4 +7,4 @@ description: Performance & Optimisation - Atoll Tourisme. Use when optimizing pe
 
 This skill provides guidelines and best practices.
 
-See ../../rules/12-performance.md for detailed documentation.
+See ../../references/symfony/performance.md for detailed documentation.

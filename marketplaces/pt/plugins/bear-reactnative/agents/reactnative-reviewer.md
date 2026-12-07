@@ -298,12 +298,11 @@ Os componentes nativos usam Fabric?
 // RUIM: FlatList sem otimizacoes
 <FlatList data={items} renderItem={({ item }) => <ItemCard {...item} />} />
 
-// BOM: FlashList com estimatedItemSize
+// BOM: FlashList (a v2 dimensiona os itens automaticamente)
 import { FlashList } from '@shopify/flash-list';
 <FlashList
   data={items}
   renderItem={({ item }) => <ItemCard item={item} />}
-  estimatedItemSize={80}
   keyExtractor={item => item.id}
 />
 ```
@@ -501,7 +500,7 @@ import { format } from 'date-fns';
 | **Detox** / **Maestro** | Testes E2E |
 | **expo-bundle-visualizer** | Analise do tamanho do bundle |
 | **Reactotron** | Debugging e profiling |
-| **Flipper** | Inspecao de rede e performance |
+| **React Native DevTools** | Inspeção de rede e profiling (substitui o Flipper) |
 | **FlashList** | Listas performantes |
 | **Reanimated** | Animacoes UI thread |
 

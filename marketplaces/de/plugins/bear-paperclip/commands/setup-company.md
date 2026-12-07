@@ -58,19 +58,19 @@ Zwei Pfade stehen je nach Deployment-Kontext zur Verfügung:
 
 **A — Browser-Claim (private / self-hosted, nicht beanspruchte Instanz):** Wenn die Instanz noch nicht beansprucht wurde, navigieren Sie zu `http://localhost:3100` im Browser. Ein Erststart-Bildschirm sollte erscheinen, der die direkte Einrichtung des initialen Admin-Kontos ermöglicht. Verwenden Sie diesen Pfad bei einer frisch deployten Instanz ohne bestehenden Operator.
 
-**B — CLI-Bootstrap:** Führen Sie den CLI-Befehl aus, um das initiale Operator-Konto programmatisch zu erstellen:
+**B — CLI-Bootstrap (nur Modus `authenticated`):** Einladungs-URL für den ersten CEO erzeugen:
 
 ```bash
-paperclipai auth-bootstrap-ceo
+paperclipai auth bootstrap-ceo
 ```
 
 > **Welcher Pfad gilt?** Leitet das Dashboard beim ersten Laden auf eine Claim-/Setup-Seite weiter, verwenden Sie Pfad A. Zeigt es ein Login-Formular, verwenden Sie Pfad B (oder die Instanz hat bereits einen Operator). Konsultieren Sie `docs.paperclip.ing` für das genaue Verhalten Ihrer Version.
 
-Dies erstellt das initiale Operator-Konto, das zum Anmelden im Dashboard verwendet wird. **Widerrufen oder rotieren** Sie es nach Abschluss des Onboardings.
+Der Befehl gibt eine Einladungs-URL aus (standardmäßig 72 h gültig), über die das erste CEO-Konto angelegt wird; er erstellt das Konto nicht selbst. Nur über einen sicheren Kanal weitergeben.
 
 ### 5. Company erstellen
 
-Es gibt keinen CLI-Befehl, um eine Company von Grund auf neu zu erstellen. Zwei unterstützte Pfade:
+Neben `paperclipai company create --payload-json <json>` werden zwei Pfade unterstützt:
 
 **A — Dashboard (empfohlen für Erstnutzer):**
 - Melden Sie sich unter `http://localhost:3100` mit dem Bootstrap-Operator an
@@ -87,7 +87,7 @@ Notieren Sie sich in jedem Fall die zurückgegebene `companyId`.
 
 ```bash
 paperclipai company list
-paperclipai company get --id <companyId>
+paperclipai company get <companyId>
 ```
 
 ### 7. Adapter-Verfügbarkeit prüfen
@@ -107,8 +107,8 @@ Paperclip stellt Agents **nicht** aus einer YAML-Datei via CLI ein (bei v2026.12
 Nach dem Einstellen inspizieren Sie ihn:
 
 ```bash
-paperclipai agent list
-paperclipai agent get --id <agentId>
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
 ```
 
 ### 9. Approvals-Inbox
@@ -116,11 +116,11 @@ paperclipai agent get --id <agentId>
 Testen Sie Approvals:
 
 ```bash
-paperclipai approval list
+paperclipai approval list -C <companyId>
 # wenn eine Anfrage aussteht:
-paperclipai approval approve --id <approvalId>
+paperclipai approval approve <approvalId>
 # oder reject / request-revision / comment
-paperclipai approval reject --id <approvalId> --reason "<kurze Begründung>"
+paperclipai approval reject <approvalId> --decision-note "<kurze Begründung>"
 ```
 
 ### 10. Optional — Plugin installieren
@@ -136,7 +136,7 @@ paperclipai plugin enable <pluginKey>
 ### 11. Activity & Audit
 
 ```bash
-paperclipai activity list
+paperclipai activity list -C <companyId>
 # filtern nach Company, Datumsbereich, etc.
 ```
 

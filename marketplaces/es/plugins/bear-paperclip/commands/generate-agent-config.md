@@ -19,10 +19,10 @@ Producir un payload bien formado para contratar un agente Paperclip. Paperclip *
 
 Preguntar en orden:
 - `companyId` objetivo (debe existir — ver `/bear-paperclip:setup-company` o `paperclipai company list`)
-- `adapterType` — uno de los tipos registrados (ej. `claude_local`, `codex_local`, `gemini_local`, `cursor_local`, `opencode_local`, `pi_local`). El `agentConfigurationDoc` del adaptador elegido te dice qué sub-campos son aceptados.
+- `adapterType` — uno de los tipos registrados (ej. `claude_local`, `codex_local`, `gemini_local`, `cursor`, `opencode_local`, `pi_local`). El `agentConfigurationDoc` del adaptador elegido te dice qué sub-campos son aceptados.
 - Nombre de visualización del agente (`$1`)
 - Rol / título (ej. "Ingeniero senior TypeScript")
-- Goal a asociar (opcional; obtener de `paperclipai company get --id <companyId>`)
+- Goal a asociar (opcional; obtener de `paperclipai company get <companyId>`)
 - Id de modelo (debe estar en la lista `models` del adaptador)
 - Presupuesto (tokens, opcional; establecer un límite **duro** si quieres aplicación)
 - Configuración específica del adaptador: `cwd`, `model`, `extraArgs`, `env`, `workspaceStrategy`, `timeoutSec`, `graceSec`, y cualquier flag específico del adaptador (ej. `dangerouslySkipPermissions` para `claude_local`)
@@ -62,7 +62,7 @@ Preguntar en orden:
 
 **B — API:**
 ```bash
-paperclipai agent list                      # confirmar que la compañía es alcanzable
+paperclipai agent list -C <companyId>                      # confirmar que la compañía es alcanzable
 curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
   -H "Content-Type: application/json" \
   -H "Cookie: <cookie de sesión desde el dashboard>" \
@@ -74,9 +74,9 @@ curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
 ### 4. Verificar
 
 ```bash
-paperclipai agent list
-paperclipai agent get --id <agentId>
-paperclipai activity list       # buscar 'agent.hired'
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
+paperclipai activity list -C <companyId>       # buscar 'agent.hired'
 ```
 
 ## Checklist post-redacción

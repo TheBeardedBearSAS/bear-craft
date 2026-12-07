@@ -386,7 +386,6 @@ Die Geschäftslogik ist von technischen Details isoliert
 ## Ressourcen
 
 - **Buch:** *Clean Architecture* - Robert C. Martin
-- **Buch:** *SOLID Principles* - Uncle Bob
 - **Article:** [The Relevance of SOLID — Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html)
 
 ---

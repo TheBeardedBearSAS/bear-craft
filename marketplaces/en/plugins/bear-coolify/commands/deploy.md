@@ -90,11 +90,11 @@ ENVIRONMENT VARIABLES
 
 ### Database Connection
 DATABASE_URL=postgresql://{user}:{password}@{host}:5432/{database}
-→ Use Coolify service reference: $SERVICE_URL_POSTGRES
+→ Copy the "URL (internal)" of the database resource (not $SERVICE_URL_*)
 
 ### Cache Connection
 REDIS_URL=redis://{host}:6379
-→ Use Coolify service reference: $SERVICE_URL_REDIS
+→ Copy the "URL (internal)" of the database resource (not $SERVICE_URL_*)
 
 ### Secrets
 {SECRET_NAME}={instruction to generate}

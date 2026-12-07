@@ -84,11 +84,11 @@ Analizar entre 5 y 10 archivos de prueba:
 **Ejemplo de buena prueba:**
 ```typescript
 describe('LoginButton', () => {
-  it('should call onPress when pressed', () => {
+  it('should call onPress when pressed', async () => {
     const onPress = jest.fn();
-    const { getByText } = render(<LoginButton onPress={onPress} />);
+    const { getByText } = await render(<LoginButton onPress={onPress} />);
 
-    fireEvent.press(getByText('Login'));
+    await fireEvent.press(getByText('Login'));
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });

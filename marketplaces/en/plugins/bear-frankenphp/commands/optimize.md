@@ -115,7 +115,7 @@ EARLY HINTS & NETWORK
 | HTTP/2 | {enabled/disabled} | {action} |
 | HTTP/3 | {enabled/disabled} | {action} |
 | Compression | {enabled/disabled} | {action} |
-| Push directive | {configured/missing} | {action} |
+| `headers_send(103)` | {configured/missing} | {action} |
 ```
 
 ### Step 6: Final Report

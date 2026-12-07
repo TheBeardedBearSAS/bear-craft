@@ -71,7 +71,7 @@ Pipeline :
 ### Etape 3 : Generer le Pipeline CI/CD
 
 Generer la configuration complete du pipeline avec :
-- Etape de setup OpenTofu (`opentofu/setup-opentofu@v1`)
+- Etape de setup OpenTofu (`opentofu/setup-opentofu@v2`)
 - Stages init, plan, apply
 - Artefact du plan pour des applies securises
 - Commentaire PR avec la sortie du plan

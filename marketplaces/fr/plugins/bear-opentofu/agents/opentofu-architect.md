@@ -140,7 +140,7 @@ Extraire et clarifier :
 
 Produire toutes les configurations necessaires :
 
-> Notes de compatibilité OpenTofu 1.13 : WinRM n'est plus pris en charge pour les provisioners ; la sortie de `base64gzip` est équivalente mais plus identique octet pour octet ; macOS 13 minimum ; 1.13 est la dernière série avec des builds 32 bits officiels. Utiliser 1.13.9 (les versions 1.13.2 et 1.13.8 contiennent des correctifs de sécurité).
+> Notes de compatibilité OpenTofu 1.13 : WinRM n'est plus pris en charge pour les provisioners ; la sortie de `base64gzip` est équivalente mais plus identique octet pour octet ; macOS 13 minimum ; 1.13 est la dernière série avec des builds 32 bits officiels. Utiliser 1.13.11 : les connexions `ssh` des provisioners respectent désormais `bastion_host_key` (GHSA-fcgm-g35j-h6rw, High ; corrigé en 1.13.11 et 1.12.13). Rupture : `host_key` servait auparavant à vérifier le bastion ; si vous combinez `host_key` et un bastion, définissez `bastion_host_key`.
 
 ```hcl
 # versions.tf
@@ -157,6 +157,10 @@ terraform {
 # backend.tf (with state encryption)
 terraform {
   encryption {
+    key_provider "pbkdf2" "default" {
+      passphrase = var.state_passphrase
+    }
+
     method "aes_gcm" "default" {
       keys = key_provider.pbkdf2.default
     }

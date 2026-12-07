@@ -115,7 +115,7 @@ EARLY HINTS UND NETZWERK
 | HTTP/2 | {aktiviert/deaktiviert} | {Aktion} |
 | HTTP/3 | {aktiviert/deaktiviert} | {Aktion} |
 | Komprimierung | {aktiviert/deaktiviert} | {Aktion} |
-| push-Direktive | {konfiguriert/fehlt} | {Aktion} |
+| `headers_send(103)` | {konfiguriert/fehlt} | {Aktion} |
 ```
 
 ### Schritt 6: Abschlussbericht

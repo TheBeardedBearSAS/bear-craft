@@ -74,6 +74,21 @@ Este comando o guia pela implementação de deep linking, permitindo que URLs ab
 https://myapp.com/.well-known/apple-app-site-association
 ```
 
+#### SceneDelegate
+
+Se o `Info.plist` declarar `UIApplicationSceneManifest` (SDK do iOS 27; gerado pelo prebuild do Expo SDK 58), o `RCTLinkingManager` ignora os métodos de linking do `AppDelegate`. Em um projeto com código nativo mantido à mão, encaminhar os links a partir do `SceneDelegate` e passar `connectionOptions` ao `startReactNative` no arranque a frio (caso contrário, `getInitialURL()` retorna `null`).
+
+```swift
+// SceneDelegate.swift
+func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+  RCTLinkingManager.scene(scene, openURLContexts: URLContexts)
+}
+
+func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+  RCTLinkingManager.scene(scene, continue: userActivity)
+}
+```
+
 ### 3. App Links (Android)
 
 **Criar assetlinks.json:**

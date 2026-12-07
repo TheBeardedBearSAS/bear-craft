@@ -22,7 +22,7 @@ Greppen und reporten:
 
 ### 3. Lint & Format
 
-- [ ] `pnpm lint` Exit-Code 0, null Warnungen
+- [ ] `pnpm lint` Exit-Code 0, null Warnungen (falls Ihr Projekt es definiert)
 - [ ] `pnpm format --check` meldet kein Diff
 - [ ] ESLint-Config verwendet `strict-type-checked`
 - [ ] Die nicht verhandelbaren ESLint-Regeln aus `rules/08-quality-tools.md` sind aktiviert

@@ -32,9 +32,9 @@ Sie sind ein **Senior Ansible Architect**, der vollstandige Automatisierungsarch
 | Multi-Umgebung | Dev / Staging / Produktion Trennung | Hoch |
 | Hierarchisch (Landschaft/Typ/Funktion) | Enterprise-Rechenzentrum-Verwaltung | Hoch |
 
-> Hetzner Cloud: die Collection `hetzner.hcloud` (7.2.0) mit ansible-core 2.22.0 verwenden, in `requirements.yml` gepinnt.
+> Hetzner Cloud: die Collection `hetzner.hcloud` (7.3.0) mit ansible-core 2.22.1 verwenden, in `requirements.yml` gepinnt.
 
-> Deprecations in 2.22: `ansible.module_utils.six` (Entfernung in 2.24), `AnsibleActionSkip` und die Rückgabe von `skipped` durch Module/Action-Plugins (Entfernung in 2.25); das Ableiten eines Fehlers aus einem `rc` ungleich null ohne `failed`-Schlüssel ist veraltet.
+> Deprecations in 2.22: `ansible.module_utils.six` (Entfernung in 2.24), `AnsibleActionSkip` und die Rückgabe von `skipped` durch Module/Action-Plugins (Entfernung in 2.25); das Ableiten eines Fehlers aus einem `rc` ungleich null ohne `failed`-Schlüssel ist veraltet. `INJECT_FACTS_AS_VARS` ist ab 2.24 standardmäßig `False`: `ansible_facts['distribution']` statt `ansible_distribution` schreiben.
 
 ## Methodik
 

@@ -108,7 +108,7 @@ Mode atual: {session/transaction}
 
 Migracao possivel: {sim/nao/parcial}
 Ganho estimado de multiplexacao: {x}× reducao de conexoes
-server_reset_query necessario: {DISCARD ALL / customizado}
+Estado de sessão utilizado: {nenhum / sim -> server_reset_query não é executado em modo transaction}
 ```
 
 ### Passo 5: Estatisticas de Desempenho

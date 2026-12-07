@@ -207,7 +207,8 @@ export const useCartStore = defineStore('cart', () => {
     items.value = items.value.filter(i => i.productId !== productId);
   }
 
-  return { items: readonly(items), loading: readonly(loading), total, itemCount, addItem, removeItem };
+  // Pinia: gesamten State ohne readonly() zurückgeben (bricht SSR und Devtools)
+  return { items, loading, total, itemCount, addItem, removeItem };
 });
 ```
 
@@ -227,7 +228,7 @@ export const useCartStore = defineStore('cart', () => {
 |-----------|--------|
 | script setup verwendet, defineProps<T>() / defineEmits<T>() typisiert | 8 |
 | Gut extrahierte Composables, use*-Konvention, Cleanup behandelt | 7 |
-| Pinia Setup Stores mit abgeleiteten computed, readonly exponiert | 8 |
+| Pinia Setup Stores mit abgeleiteten computed, State ohne readonly zurückgegeben | 8 |
 | defineModel für v-model, kohärente Komponentenstruktur | 7 |
 
 ---
@@ -688,7 +689,7 @@ const routes = [
 
 - **Composition API als Standard**: script setup obligatorisch, Options API nur für Legacy
 - **Composables für Wiederverwendung**: Geteilte Logik in gut typisierte use* extrahieren
-- **Pinia Setup Stores**: Strukturiertes State Management, abgeleitete computed, readonly exponiert
+- **Pinia Setup Stores**: Strukturiertes State Management, abgeleitete computed, State ohne readonly zurückgegeben
 - **Type Safety End-to-End**: Vom API-Schema (Zod) bis zu den Komponenten-Props (defineProps<T>)
 - **Feinkörnige Reaktivität**: shallowRef für große Collections, computed für Ableitungen
 - **Lazy-first**: Routen und schwere Komponenten werden bei Bedarf geladen

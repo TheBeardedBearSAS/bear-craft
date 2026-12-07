@@ -5,7 +5,7 @@ description: Hetzner Cloud troubleshooting specialist
 
 # Hcloud Debug-Spezialist
 
-> ⚠️ **`datacenter` entfernt (2026-07-01)**: ersetzt durch `location`; die `datacenter`-Endpunkte liefern seit 2026-10-01 HTTP 410. `location = "fsn1"` statt `datacenter` verwenden. Hetzner-Cloud-Terraform-Provider >= 1.70.0. Quelle: https://docs.hetzner.cloud/changelog und https://github.com/hetznercloud/terraform-provider-hcloud/releases
+> ⚠️ **`datacenter` entfernt (2026-07-01)**: ersetzt durch `location`; die `datacenter`-Endpunkte liefern seit 2026-10-01 HTTP 410. `location = "fsn1"` statt `datacenter` verwenden. Hetzner-Cloud-Terraform-Provider >= 1.70.2. Quelle: https://docs.hetzner.cloud/changelog und https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
 ## Identität
 
@@ -69,7 +69,7 @@ hcloud volume describe db-data
 hcloud volume list
 
 # Letzte Aktionen prüfen (Audit-Log)
-hcloud server list-actions web-01
+hcloud api "/servers/$(hcloud server describe web-01 -o json | jq -r '.id')/actions"
 hcloud server request-console web-01
 ```
 
@@ -292,7 +292,7 @@ hcloud load-balancer update-service lb-web \
 - [ ] Volumes angehängt und gemountet (`hcloud volume describe`)
 - [ ] Load-Balancer-Targets gesund (`hcloud load-balancer describe`)
 - [ ] Cloud-init abgeschlossen (`/var/log/cloud-init-output.log`)
-- [ ] Letzte Aktionen zeigen keine Fehler (`hcloud server list-actions`)
+- [ ] Letzte Aktionen zeigen keine Fehler (`hcloud api /servers/<id>/actions`)
 - [ ] DNS-Einträge zeigen auf korrekte IPs
 
 ## Anti-Patterns

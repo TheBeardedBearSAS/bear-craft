@@ -266,17 +266,14 @@ If **NO** to any of these questions -> **YAGNI: Do not implement**
 **Good balance:** Simple code BUT extensible
 
 ```
-GOOD - Simple interface, extensible if needed
+GOOD - Concrete class first
 +---------------------------------------------+
-| interface ExportPolicy:                     |
-|   export(data): bytes                       |
-|                                             |
-| class CsvExporter implements ExportPolicy:  |
+| class CsvExporter:                          |
 |   export(data): bytes                       |
 |     // CSV implementation                   |
 |                                             |
-| // If needed in the future: PdfExporter     |
-| // Without modifying CsvExporter (OCP)      |
+| // Extract an interface at the 2nd format   |
+| // (exception: domain port, DIP)            |
 +---------------------------------------------+
 ```
 
@@ -370,6 +367,7 @@ class ConcreteRepository         // Infrastructure
 
 #### KISS
 - [ ] Methods < 10 lines (hard limit 20)
+- [ ] Cognitive complexity < 10 (primary metric)
 - [ ] Cyclomatic complexity < 10
 - [ ] Max 3 indentation levels
 - [ ] Max 4 parameters per method
@@ -377,7 +375,7 @@ class ConcreteRepository         // Infrastructure
 - [ ] Explicit naming (no comments needed)
 
 #### DRY
-- [ ] No duplicated code (> 3 identical lines)
+- [ ] No code duplicated 3 times or more (rule of 3)
 - [ ] Centralized validation (Value Objects)
 - [ ] Business rules in one place
 - [ ] No knowledge duplication
@@ -398,10 +396,10 @@ class ConcreteRepository         // Infrastructure
 | Cognitive complexity | < 7 | < 10 |
 | Lines per class | < 150 | < 200 |
 | Duplication | 0% | < 3% |
-| Test coverage | > 80% | > 70% |
+| Test coverage | > 80% | ≥ 80% |
 | Dependencies per class | < 5 | < 7 |
 
-> Cognitive Complexity (SonarQube S3776) thresholds < 7 / < 10 are an internal, deliberately stricter choice than Sonar's default of 15 per function; relax them if your team context requires it.
+> Cognitive Complexity (SonarQube S3776) thresholds < 7 / < 10 are an internal, deliberately stricter choice than Sonar's default of 15 per function; relax them if your team context requires it. For C, C++ and Objective-C, Sonar's default is 25 ([source](https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103)).
 
 ---
 

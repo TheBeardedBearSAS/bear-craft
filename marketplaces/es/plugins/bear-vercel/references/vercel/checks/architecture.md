@@ -45,7 +45,7 @@ Validate `vercel.json` schema correctness, classify the project's deployment sha
 ### 4. regions / functions Configuration
 
 ```
-[ ] functions{} block scopes memory/duration per-function-glob, not globally overbroad
+[ ] functions{} block scopes maxDuration per-function-glob, not globally overbroad; no memory key (dashboard setting)
 [ ] regions[] declared explicitly if data locality matters (default is auto/global)
 [ ] maxDuration set deliberately per function tier (not left at platform default for long-running jobs)
 [ ] Node.js runtime used by default; Edge Runtime only present with an explicit migration flag/comment
@@ -84,7 +84,7 @@ Status: ✅ Consistent with conventions | ⚠️ Partial drift | ❌ Non-conform
 
 Issues:
 - api/ directory present but no corresponding functions{} scoping in vercel.json
-  → Add explicit memory/duration bounds per function glob
+  → Add explicit maxDuration bounds per function glob
 
 ⚙️ VERCEL.JSON SCHEMA
 ──────────────────────────────────────────────────────────────
