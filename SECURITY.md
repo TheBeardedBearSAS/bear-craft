@@ -64,13 +64,12 @@ Claude Code v2.1.325+ (bear-craft security minimum) includes critical security f
 |-----|----------|----------|-------------|
 | CVE-2025-59536 | 8.7/10 CVSS | v1.0.111 | Command execution before the startup trust dialog |
 | CVE-2026-21852 | 5.3/10 CVSS | v2.0.65 | Data leak via repo environment configuration used before trust confirmation |
-| CVE-2026-35020 | High | v2.1.97 | Compound command bypass in Bash tool |
-| CVE-2026-35021 | High | v2.1.97 | Network redirect bypass in Bash tool |
-| CVE-2026-35022 | High | v2.1.98 | Env-var prefix injection in Bash tool |
 | N/A | High | v2.1.101 | Command injection via POSIX `which` fallback |
 | CVE-2026-40068 | High | v2.1.84 | Trust dialog bypass via git worktree spoofing (GHSA-q5hj-mxqh-vv77) |
+| CVE-2026-46406 | Medium | v2.1.128 | Insecure temporary file in `/copy`: response disclosure and symlink-based file write (GHSA-4vp2-6q8c-pvq2) |
 | CVE-2026-103435 | High | v2.1.129 | Arbitrary file write via symlink following, TOCTOU (GHSA-5j29-h97v-84ch) |
 | CVE-2026-55607 | High | v2.1.163 | Sandbox escape via git worktree path confusion (GHSA-7835-87q9-rgvv) |
+| CVE-2026-54316 | Medium | v2.1.163 | Out-of-band data exfiltration via a pre-approved HuggingFace domain in WebFetch (GHSA-fg94-h982-f3mm) |
 | CVE-2026-86063 | High | v2.1.179 | Plugin commit SHA pin bypass installs attacker code (GHSA-pq7j-f95f-qfcv) |
 | CVE-2026-88968 | High | v2.1.251 | Edit tool TOCTOU (GHSA-5xjx-9qx6-jcrv) |
 | CVE-2026-103012 | Low | v2.1.260 | Managed settings not applied with a stored API key (GHSA-gfvf-j8jh-jxxw) |

@@ -602,7 +602,7 @@ Adapters **never** hold governance state. They execute, heartbeat, report cost, 
 
 - `02-architecture-paperclip.md` — Two-layer control plane + adapters, modular monolith, append-only activity log
 - `03-coding-standards.md` — TypeScript strict, kebab files, no `any`, structured logs
-- `06-tooling.md` — pnpm 9.15+, tsx, Vitest, Node 20+, `paperclipai` CLI
+- `06-tooling.md` — pnpm 9.15+, tsx, Vitest, Node 24.11+, `paperclipai` CLI
 - `07-testing-paperclip.md` — Vitest + adapter contract tests + cross-tenant isolation
 - `08-quality-tools.md` — ESLint flat config strict-type-checked, complexity limits, coverage thresholds
 - `11-security-paperclip.md` — Tenancy, secrets, approval gates, signed adapter channel (ed25519 + TLS 1.3)

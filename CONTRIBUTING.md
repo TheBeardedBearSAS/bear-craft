@@ -605,8 +605,8 @@ When updating dependencies:
 ```
 
 Required:
-- Node.js 20+
-- npm 9+
+- Node.js 22+
+- npm 10+
 - yq v4 (Mike Farah's version)
 - Git 2+
 - Bash

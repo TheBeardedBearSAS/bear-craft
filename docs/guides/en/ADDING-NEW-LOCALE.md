@@ -6,7 +6,7 @@ This guide walks you through adding a new language to Bear Craft's i18n system. 
 
 ## Prerequisites
 
-- Node.js 20+ with access to the Bear Craft repository
+- Node.js 22+ with access to the Bear Craft repository
 - Familiarity with the project structure (see `docs/guides/en/01-getting-started.md`)
 - A translation approach: human translators, an agent (`@research-assistant`), or a combination
 

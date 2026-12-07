@@ -6,7 +6,7 @@ Diese Anleitung erklärt, wie Sie eine neue Sprache zum i18n-System von Bear Cra
 
 ## Voraussetzungen
 
-- Node.js 20+ mit Zugriff auf das Bear Craft Repository
+- Node.js 22+ mit Zugriff auf das Bear Craft Repository
 - Vertrautheit mit der Projektstruktur (siehe `docs/guides/de/01-getting-started.md`)
 - Ein Übersetzungsansatz: menschliche Übersetzer, ein Agent (`@research-assistant`) oder eine Kombination
 

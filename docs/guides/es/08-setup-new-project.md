@@ -31,7 +31,7 @@ Antes de comenzar, asegúrate de tener lo siguiente instalado:
 ### Requerido
 
 - [ ] **Terminal/Línea de Comandos** - Cualquier aplicación de terminal
-- [ ] **Node.js 20+** - Requerido para instalación NPX
+- [ ] **Node.js 22+** - Requerido para instalación NPX
 - [ ] **Git** - Para control de versiones
 - [ ] **Claude Code** - El asistente de codificación con IA
 

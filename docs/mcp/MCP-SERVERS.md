@@ -316,7 +316,7 @@ npx @bear-craft/mcp-servers kanban --test
 
 ### Stack
 
-- **Runtime** : Node.js 20+
+- **Runtime** : Node.js 22+
 - **Framework MCP** : `@modelcontextprotocol/sdk` (TypeScript)
 - **Storage** : SQLite (Kanban), filesystem (Ralph logs, RTK history)
 - **IPC** : stdio (MCP standard)

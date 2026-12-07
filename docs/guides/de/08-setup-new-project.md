@@ -31,7 +31,7 @@ Stellen Sie vor dem Start sicher, dass Folgendes installiert ist:
 ### Erforderlich
 
 - [ ] **Terminal/Kommandozeile** - Beliebige Terminal-Anwendung
-- [ ] **Node.js 20+** - Erforderlich für NPX-Installation
+- [ ] **Node.js 22+** - Erforderlich für NPX-Installation
 - [ ] **Git** - Für Versionskontrolle
 - [ ] **Claude Code** - Der KI-Coding-Assistent
 

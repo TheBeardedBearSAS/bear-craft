@@ -6,7 +6,7 @@ Ce guide vous explique comment ajouter une nouvelle langue au système i18n de B
 
 ## Prérequis
 
-- Node.js 20+ avec accès au dépôt Bear Craft
+- Node.js 22+ avec accès au dépôt Bear Craft
 - Familiarité avec la structure du projet (voir `docs/guides/fr/01-getting-started.md`)
 - Une approche de traduction : traducteurs humains, un agent (`@research-assistant`), ou une combinaison
 
