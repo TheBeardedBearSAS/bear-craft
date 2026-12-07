@@ -64,7 +64,8 @@ module.exports = {
 ### jest.setup.js
 
 ```javascript
-import '@testing-library/jest-native/extend-expect';
+// Jest matchers are built into @testing-library/react-native (v12.4+): no extra import.
+// @testing-library/jest-native is deprecated.
 
 // Mock expo modules
 jest.mock('expo-font');
@@ -135,8 +136,10 @@ describe('UsersService', () => {
 ### Testing Library Setup
 
 ```bash
-npm install --save-dev @testing-library/react-native @testing-library/jest-native
+npm install --save-dev @testing-library/react-native test-renderer
 ```
+
+> **RNTL 14:** `render`, `renderHook`, `fireEvent` and `act` are async, always `await` them. `react-test-renderer` is replaced by the `test-renderer` peer dependency (React 19+).
 
 ### Testing Presentational Components
 
@@ -146,29 +149,29 @@ import { render, fireEvent } from '@testing-library/react-native';
 import { Button } from './Button';
 
 describe('Button', () => {
-  it('should render correctly', () => {
-    const { getByText } = render(<Button onPress={() => {}}>Click me</Button>);
+  it('should render correctly', async () => {
+    const { getByText } = await render(<Button onPress={() => {}}>Click me</Button>);
     expect(getByText('Click me')).toBeTruthy();
   });
 
-  it('should call onPress when pressed', () => {
+  it('should call onPress when pressed', async () => {
     const onPress = jest.fn();
-    const { getByText } = render(<Button onPress={onPress}>Click me</Button>);
+    const { getByText } = await render(<Button onPress={onPress}>Click me</Button>);
 
-    fireEvent.press(getByText('Click me'));
+    await fireEvent.press(getByText('Click me'));
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
-  it('should be disabled when disabled prop is true', () => {
+  it('should be disabled when disabled prop is true', async () => {
     const onPress = jest.fn();
-    const { getByText } = render(
+    const { getByText } = await render(
       <Button onPress={onPress} disabled>
         Click me
       </Button>
     );
 
-    fireEvent.press(getByText('Click me'));
+    await fireEvent.press(getByText('Click me'));
 
     expect(onPress).not.toHaveBeenCalled();
   });
@@ -183,25 +186,25 @@ import { renderHook, act } from '@testing-library/react-native';
 import { useCounter } from './useCounter';
 
 describe('useCounter', () => {
-  it('should initialize with default value', () => {
-    const { result } = renderHook(() => useCounter());
+  it('should initialize with default value', async () => {
+    const { result } = await renderHook(() => useCounter());
     expect(result.current.count).toBe(0);
   });
 
-  it('should increment count', () => {
-    const { result } = renderHook(() => useCounter());
+  it('should increment count', async () => {
+    const { result } = await renderHook(() => useCounter());
 
-    act(() => {
+    await act(() => {
       result.current.increment();
     });
 
     expect(result.current.count).toBe(1);
   });
 
-  it('should decrement count', () => {
-    const { result } = renderHook(() => useCounter(5));
+  it('should decrement count', async () => {
+    const { result } = await renderHook(() => useCounter(5));
 
-    act(() => {
+    await act(() => {
       result.current.decrement();
     });
 
@@ -238,7 +241,7 @@ describe('useUsers', () => {
     const mockUsers = [{ id: '1', name: 'John' }];
     (usersService.getAll as jest.Mock).mockResolvedValue(mockUsers);
 
-    const { result } = renderHook(() => useUsers(), {
+    const { result } = await renderHook(() => useUsers(), {
       wrapper: createWrapper(),
     });
 

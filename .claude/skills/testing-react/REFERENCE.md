@@ -1,6 +1,6 @@
 # Stratégie de Tests React 19 + Compiler 1.0 — Référence Complète
 
-**Versions :** React 19.2+ | React Compiler 1.0 | Vitest 5 | Playwright
+**Versions :** React 19.3 | React Compiler 1.0 | Vitest 5 | Playwright
 
 ## Compatibilité React Compiler 1.0
 
@@ -45,7 +45,7 @@ import { Button } from './Button';
 
 test('handles click events', async () => {
   const handleClick = vi.fn();
-  const screen = render(<Button onClick={handleClick}>Click me</Button>);
+  const screen = await render(<Button onClick={handleClick}>Click me</Button>);
 
   await screen.getByText('Click me').click();
 
@@ -57,30 +57,38 @@ test('handles click events', async () => {
 
 ## Playwright Component Testing
 
-Alternative à React Testing Library — browser réel, debugging visuel (RTL 16 reste maintenu et valide pour les suites JSDOM).
+Les paquets `@playwright/experimental-ct-*` sont supprimés (rester en Playwright 1.62 tant que la migration n'est pas faite). Les tests composants sont des tests `@playwright/test` ordinaires, contre une page « galerie de stories » servie par votre serveur de dev (à mettre en place, voir la doc).
+
+```tsx
+// src/components/Counter.story.tsx
+import { useState } from 'react';
+import { Counter } from './Counter';
+
+export const Default = () => {
+  const [count, setCount] = useState(0);
+  return <>
+    <Counter onIncrement={() => setCount(c => c + 1)} />
+    <form hidden><input data-testid='count' readOnly value={String(count)} /></form>
+  </>;
+};
+```
 
 ```typescript
-// Button.test.tsx
-import { test, expect } from '@playwright/experimental-ct-react';
-import { Button } from './Button';
+// tests/components/counter.spec.ts
+import { test, expect } from '@playwright/test';
 
-test('handles click events', async ({ mount }) => {
-  let clicked = false;
-  
-  const component = await mount(
-    <Button onClick={() => { clicked = true; }}>
-      Click me
-    </Button>
-  );
-  
-  await component.click();
-  expect(clicked).toBe(true);
+test('increments the count', async ({ mount }) => {
+  const component = await mount('components/Counter/Default');
+  await component.getByRole('button').click();
+  await expect(component.getByTestId('count')).toHaveValue('1');
 });
 ```
 
 **Source :** [vitest-browser-react](https://github.com/vitest-community/vitest-browser-react), [Playwright Component Testing](https://playwright.dev/docs/test-components)
 
 ## Mutation Testing avec Stryker
+
+Le runner Vitest de Stryker **ne supporte pas le Browser Mode** et ignore `coverageAnalysis` (toujours `perTest`). Lui donner une config Vitest sans navigateur (`vitest.stryker.config.ts`, environnement `node` ou `jsdom`).
 
 ```bash
 # Installation
@@ -89,7 +97,7 @@ npm install -D @stryker-mutator/core @stryker-mutator/vitest-runner
 # stryker.config.json
 {
   "testRunner": "vitest",
-  "coverageAnalysis": "perTest",
+  "vitest": { "configFile": "vitest.stryker.config.ts" },
   "mutate": ["src/**/*.ts", "src/**/*.tsx"],
   "thresholds": { "high": 80, "low": 60, "break": 50 }
 }
@@ -100,22 +108,26 @@ npx stryker run
 
 **Philosophie :** "Coverage = quantité de code testé. Mutation score = qualité des tests."
 
-**Source :** [Stryker Mutator](https://stryker-mutator.io/)
+**Source :** [Stryker — Vitest runner](https://stryker-mutator.io/docs/stryker-js/vitest-runner/)
 
 ## React Server Components — Tests
+
+Un Server Component async retourne des éléments React, pas du HTML. Hors navigateur (environnement `node`) :
 
 ```typescript
 // ProductList.test.tsx (RSC)
 import { test, expect } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { ProductList } from './ProductList';
 
 test('renders product list server component', async () => {
-  const html = await ProductList({ category: 'books' });
-  
+  const html = renderToStaticMarkup(await ProductList({ category: 'books' }));
+
   expect(html).toContain('Books');
-  // RSC retourne du HTML, pas de DOM
 });
 ```
+
+`renderToStaticMarkup` n'attend pas les composants suspendus (il rend le fallback) : pour des composants async imbriqués, tester en E2E.
 
 ## Vitest Projects — Monorepo
 

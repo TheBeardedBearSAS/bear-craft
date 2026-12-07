@@ -7,4 +7,4 @@ description: Stratégie de tests Flutter. Use when writing tests, reviewing test
 
 This skill provides guidelines and best practices.
 
-See ../../rules/07-testing-flutter.md for detailed documentation.
+See ../../references/flutter/testing.md for detailed documentation.

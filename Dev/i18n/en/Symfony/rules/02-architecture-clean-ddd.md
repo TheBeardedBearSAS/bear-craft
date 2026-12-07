@@ -633,7 +633,7 @@ use App\Application\Reservation\UseCase\ConfirmReservation\ConfirmReservationCom
 use App\Application\Reservation\UseCase\ConfirmReservation\ConfirmReservationUseCase;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 // ✅ Controller: délègue au use case
 final class ReservationController extends AbstractController
@@ -970,7 +970,7 @@ Utiliser un Value Object `Money` avec stockage en centimes (int).
 - **Livre:** *Domain-Driven Design* - Eric Evans
 - **Livre:** *Implementing Domain-Driven Design* - Vaughn Vernon
 - **Article:** [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
-- **Outil:** [Deptrac](https://github.com/qossmic/deptrac)
+- **Outil:** [Deptrac](https://github.com/deptrac/deptrac)
 
 ---
 

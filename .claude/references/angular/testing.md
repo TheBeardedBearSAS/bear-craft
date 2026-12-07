@@ -32,7 +32,7 @@
 ### Setup
 
 ```bash
-npm install -D vitest @analogjs/vitest-angular jsdom
+npm install -D vitest @analogjs/vitest-angular jsdom @vitest/coverage-v8
 ```
 
 **vite.config.ts**

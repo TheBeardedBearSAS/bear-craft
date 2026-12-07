@@ -251,14 +251,14 @@ pre-commit install
 ```yaml
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.0
+    rev: v0.17.6
     hooks:
       - id: ruff
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.13.0
+    rev: v2.4.1
     hooks:
       - id: mypy
         additional_dependencies:
@@ -266,7 +266,7 @@ repos:
           - pydantic
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -280,7 +280,7 @@ repos:
         args: ['--branch', 'main', '--branch', 'master']
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.1.0
+    rev: v4.20.1
     hooks:
       - id: commitizen
         stages: [commit-msg]

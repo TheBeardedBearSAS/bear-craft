@@ -3,7 +3,7 @@
 ## Interfaz (Capa Domain)
 
 ```dart
-import 'package:dartz/dartz.dart';
+import 'package:fpdart/fpdart.dart';
 import '../../../../core/errors/failures.dart';
 import '../entities/my_entity.dart';
 
@@ -19,7 +19,7 @@ abstract class MyRepository {
 ## Implementación (Capa Data)
 
 ```dart
-import 'package:dartz/dartz.dart';
+import 'package:fpdart/fpdart.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/network/network_info.dart';

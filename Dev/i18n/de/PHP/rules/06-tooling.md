@@ -1,8 +1,10 @@
 # PHP Development Tools
 
-> **Patch-Stand:** PHP ≥ 8.5.12 (22. Okt. 2026) anstreben; enthält Sicherheitskorrekturen (Core GHSA-w8hw-w9fx-j79w und GHSA-6wmf-4rv5-p3rp, Lexbor, Opcache, SOAP usw.). Quelle: https://www.php.net/ChangeLog-8.php#8.5.12
+> **Patch-Stand:** PHP ≥ 8.5.13 (19. Nov. 2026) anstreben; Sicherheitsrelease (Core, FPM, Session, Phar, SOAP usw.). Quelle: https://www.php.net/ChangeLog-8.php#8.5.13
 
-> **PHP 8.6:** 8.6.0 ist stabil. Ziel: PHP 8.6; PHP 8.5 (≥ 8.5.12) bleibt unterstützt. Quelle: https://www.php.net/releases/8.6/en.php
+> **PHP 8.6:** 8.6.0 ist stabil. Ziel: PHP 8.6; PHP 8.5 (≥ 8.5.13) bleibt unterstützt. Quelle: https://www.php.net/releases/8.6/en.php
+
+> **Docker-/CI-Beispiele bleiben bei 8.5** (geprüft im Dez. 2026): PHP-CS-Fixer 3.95.33 läuft unter 8.6 nicht ohne `setUnsupportedPhpVersionAllowed(true)`, und die offiziellen `php:8.6`-Images aktivieren `mbstring` nicht (von PHPUnit benötigt).
 
 ## PHP 8.6 — Was sich ändert
 
@@ -14,9 +16,9 @@
 - **`clamp($value, $min, $max)`** liefert die nächstgelegene Grenze für jeden vergleichbaren Wert.
 - **`\Time\Duration`** (Nanosekunden-Genauigkeit, vergleichbar, nutzbar mit `min()`/`clamp()`), Enum **`SortDirection`** (`Ascending`/`Descending`), **`Uri\Rfc3986\UriBuilder`** / **`Uri\WhatWg\UrlBuilder`**.
 
-**Deprecations**: `return` innerhalb von `finally`; `spl_object_hash()` (stattdessen `spl_object_id()`); `is_double()` / `is_long()` / `is_integer()` / `doubleval()` (stattdessen `is_float()`, `is_int()`, `floatval()`); `mb_ereg()` / `mb_split()` und weitere mbstring-Regex-Funktionen (stattdessen PCRE mit dem Modifikator `u`); das 3. Argument von `define()`.
+**Deprecations**: `return` innerhalb von `finally`; `spl_object_hash()` (stattdessen `spl_object_id()`); `is_double()` / `is_long()` / `is_integer()` / `doubleval()` (stattdessen `is_float()`, `is_int()`, `floatval()`); `mb_ereg()` / `mb_split()` und weitere mbstring-Regex-Funktionen (stattdessen PCRE mit dem Modifikator `u`); das 3. Argument von `define()`; Session-Handler-Objekte, die `create_sid()` und `validateId()` nicht implementieren.
 
-**Abwärtskompatibilitätsbrüche** (Quelle: https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING): `trim()` / `ltrim()` / `rtrim()` entfernen standardmäßig jetzt auch `\f`; `preg_grep()` liefert bei einem PCRE-Ausführungsfehler `false` (statt eines Teil-Arrays); das Serialisieren einer `ZipArchive` wirft eine Exception; `session.use_strict_mode` und `session.cookie_httponly` sind standardmäßig `1`, `session.cookie_samesite` ist standardmäßig `Lax`.
+**Abwärtskompatibilitätsbrüche** (Quelle: https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING): `trim()` / `ltrim()` / `rtrim()` entfernen standardmäßig jetzt auch `\f`; `preg_grep()` liefert bei einem PCRE-Ausführungsfehler `false` (statt eines Teil-Arrays); das Serialisieren einer `ZipArchive` wirft eine Exception; `session.use_strict_mode` und `session.cookie_httponly` sind standardmäßig `1`, `session.cookie_samesite` ist standardmäßig `Lax`; `fclose()`, `file_put_contents()` und `copy()` liefern `false`, wenn das Leeren oder Schließen des Streams fehlschlägt; viele Funktionen werfen jetzt einen `ValueError` bei Werten außerhalb des Bereichs, ungültigen Flags oder NUL-Bytes.
 
 ## Composer - Dependency Management
 
@@ -61,7 +63,7 @@ composer validate
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.5",
         "ext-pdo": "*",
         "ext-json": "*",
         "ramsey/uuid": "^4.7",
@@ -125,7 +127,7 @@ return (new PhpCsFixer\Config())
     ->setRiskyAllowed(true)
     ->setRules([
         '@PER-CS3x0' => true,
-        '@PHP85Migration' => true,
+        '@PHP8x5Migration' => true,
         '@Symfony' => true,
         '@Symfony:risky' => true,
 
@@ -204,7 +206,7 @@ includes:
     - vendor/phpstan/phpstan-strict-rules/rules.neon
 
 parameters:
-    phpVersion: 80400
+    phpVersion: 80500
     level: 10
 
     paths:
@@ -215,8 +217,6 @@ parameters:
         - src/Kernel.php
         - tests/bootstrap.php
 
-    checkMissingIterableValueType: true
-    checkGenericClassInNonGenericObjectType: true
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
 
     ignoreErrors:
@@ -277,7 +277,7 @@ return RectorConfig::configure()
         __DIR__ . '/src',
         __DIR__ . '/tests',
     ])
-    ->withPhpSets(php84: true)
+    ->withPhpSets(php85: true)
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
@@ -390,10 +390,6 @@ vendor/bin/phpunit -v
 
 declare(strict_types=1);
 
-pest()
-    ->parallel()
-    ->in('Unit', 'Integration', 'Functional');
-
 uses()
     ->group('unit')
     ->in('Unit');
@@ -414,9 +410,6 @@ vendor/bin/pest --coverage
 
 # Run in parallel
 vendor/bin/pest --parallel
-
-# Watch mode
-vendor/bin/pest --watch
 ```
 
 ## Development Workflow
@@ -496,7 +489,7 @@ FROM php:8.5-fpm-alpine
 # Install extensions
 RUN apk add --no-cache \
     postgresql-dev \
-    && docker-php-ext-install pdo pdo_pgsql opcache
+    && docker-php-ext-install pdo pdo_pgsql
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

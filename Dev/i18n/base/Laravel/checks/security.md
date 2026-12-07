@@ -24,7 +24,7 @@ class OrderPolicy
 // CHECK: Controller uses authorization
 public function show(Order $order)
 {
-    $this->authorize('view', $order);  // ✅ Required
+    \Illuminate\Support\Facades\Gate::authorize('view', $order);  // ✅ Required
     return OrderResource::make($order);
 }
 ```
@@ -146,6 +146,7 @@ composer outdated --direct
 
 **Verify:**
 - [ ] composer audit passes
+- [ ] laravel/framework >= 13.45.0 (12.x: >= 12.75.0), including CVE-2026-142610
 - [ ] Dependencies are up to date
 - [ ] No known vulnerabilities in packages
 

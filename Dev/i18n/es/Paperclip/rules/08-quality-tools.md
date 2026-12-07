@@ -71,7 +71,7 @@ rules: {
 ```yaml
 - pnpm install --frozen-lockfile
 - pnpm format --check           # Prettier
-- pnpm lint                     # ESLint
+- pnpm lint                     # ESLint (si tu proyecto lo define)
 - pnpm typecheck                # tsc --noEmit
 - pnpm test --coverage          # Vitest
 - pnpm build                    # Asegura que no haya rompimientos solo de build

@@ -7,4 +7,4 @@ description: Clean + DDD + Hexagonal architecture - Atoll Tourisme. Use when des
 
 This skill provides guidelines and best practices.
 
-See ../../rules/02-architecture-clean-ddd.md for detailed documentation.
+See ../../references/symfony/architecture.md for detailed documentation.

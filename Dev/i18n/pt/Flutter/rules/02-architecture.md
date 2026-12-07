@@ -325,14 +325,14 @@ class Product with _$Product {
 
 **Características**:
 - Classe abstrata ou interface pura
-- Retorna `Either<Failure, Success>` (com dartz) ou `Result<T>`
+- Retorna `Either<Failure, Success>` (com fpdart) ou `Result<T>`
 - Assíncrono com `Future`
 - Nomenclatura: `[Entity]Repository`
 
 ```dart
 // lib/features/products/domain/repositories/product_repository.dart
 
-import 'package:dartz/dartz.dart';
+import 'package:fpdart/fpdart.dart';
 import '../../../../core/errors/failures.dart';
 import '../entities/product.dart';
 
@@ -374,7 +374,7 @@ abstract class ProductRepository {
 }
 ```
 
-**Alternativa com Result<T>** (sem dartz):
+**Alternativa com Result<T>** (sem fpdart):
 
 ```dart
 // lib/core/utils/result.dart
@@ -410,7 +410,7 @@ abstract class ProductRepository {
 ```dart
 // lib/features/products/domain/usecases/get_products.dart
 
-import 'package:dartz/dartz.dart';
+import 'package:fpdart/fpdart.dart';
 import '../../../../core/errors/failures.dart';
 import '../entities/product.dart';
 import '../repositories/product_repository.dart';

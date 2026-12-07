@@ -38,7 +38,7 @@ Señalar: cualquier ruta que lea la DB directamente, cualquier servicio que cons
 
 ### 3b. Plugins (`@paperclipai/plugin-sdk`)
 
-- [ ] Scaffoldeado vía `create-paperclip-plugin` (o estructuralmente equivalente)
+- [ ] Scaffoldeado vía `@paperclipai/create-paperclip-plugin` (o estructuralmente equivalente)
 - [ ] `definePlugin({ setup, onHealth })` en la entrada del worker
 - [ ] Manifiesto declara solo capacidades necesarias
 - [ ] Sin secretos leídos desde disco; siempre vía `ctx.secrets.resolve(ref)`
@@ -62,7 +62,7 @@ Grep para cada mutación DB (`INSERT`, `UPDATE`, `DELETE` no en migrations/seeds
 
 - [ ] `server/src/api/openapi.yaml` (o generado) está commiteado
 - [ ] Cada ruta tiene una operación coincidente
-- [ ] Cliente web generado está actualizado (`pnpm generate:api` produce sin diff)
+- [ ] Cliente API sincronizado con las rutas del servidor (tipos compartidos vía `@paperclipai/shared`)
 
 ## Output
 

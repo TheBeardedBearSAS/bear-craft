@@ -307,8 +307,8 @@ import 'dart:convert';
 
 // 2. Packages externes
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 // 3. Imports internes (relatifs)
 import '../../core/utils/validators.dart';
@@ -316,7 +316,7 @@ import '../domain/entities/user.dart';
 import 'widgets/user_card.dart';
 
 ❌ MAUVAIS
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../domain/entities/user.dart';
 import 'dart:async';
 import 'package:dio/dio.dart';
@@ -817,7 +817,7 @@ try {
 
 ```dart
 ✅ BON
-import 'package:dartz/dartz.dart';
+import 'package:fpdart/fpdart.dart';
 
 // Définir Failures
 abstract class Failure {

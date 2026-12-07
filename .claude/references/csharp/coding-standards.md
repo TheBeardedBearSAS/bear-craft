@@ -374,7 +374,7 @@ public async Task<OrderDto?> GetOrderAsync(Guid id, CancellationToken cancellati
     if (order is null)
         return null;
 
-    return _mapper.Map<OrderDto>(order);
+    return order.ToDto(); // Riok.Mapperly or hand-written mapping
 }
 
 // DO: Always pass CancellationToken
@@ -386,7 +386,7 @@ public async Task<IReadOnlyList<OrderDto>> GetOrdersAsync(
         .Where(o => o.CreatedAt >= filter.StartDate.ToDateTime(TimeOnly.MinValue))
         .ToListAsync(cancellationToken);
 
-    return _mapper.Map<List<OrderDto>>(orders);
+    return orders.Select(o => o.ToDto()).ToList();
 }
 
 // DON'T: Block on async code

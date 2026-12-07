@@ -44,7 +44,7 @@ pnpm install
 pnpm dev                # Server + Web im Watch-Modus
 pnpm test               # Vitest
 pnpm test --coverage
-pnpm lint
+pnpm lint               # falls Ihr Projekt es definiert
 pnpm typecheck
 pnpm build
 ```
@@ -53,8 +53,8 @@ pnpm build
 
 ```bash
 pnpm db:migrate
-pnpm db:seed
-pnpm db:reset           # Nur dev
+pnpm db:generate
+pnpm db:backup
 ```
 
 ### Paperclip CLI
@@ -62,9 +62,9 @@ pnpm db:reset           # Nur dev
 ```bash
 npx paperclipai onboard --yes
 paperclipai plugin list
-paperclipai agent list
+paperclipai agent list -C <companyId>
 paperclipai company list
-paperclipai approval list
+paperclipai approval list -C <companyId>
 ```
 
 ### Workflow

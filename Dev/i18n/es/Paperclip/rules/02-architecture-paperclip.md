@@ -61,7 +61,7 @@ El `package.json` raíz / `pnpm-workspace.yaml` define los workspaces. Cada paqu
 4. **Packages** — Bibliotecas reutilizables: `shared` (tipos), `db` (schema), `adapter-utils`, `mcp-server`, y dos familias de extensión.
 5. **Puntos de extensión** — Ver `12-adapter-protocol.md`:
    - **Adapters** (`packages/adapters/*`) — qué runtime de IA alimenta un agente
-   - **Plugins** (`@paperclipai/plugin-sdk`, generados por `create-paperclip-plugin`) — características, integraciones, trabajos, slots de UI
+   - **Plugins** (`@paperclipai/plugin-sdk`, generados por `@paperclipai/create-paperclip-plugin`) — características, integraciones, trabajos, slots de UI
 
 ## Dominios Centrales (rutas del servidor observadas)
 

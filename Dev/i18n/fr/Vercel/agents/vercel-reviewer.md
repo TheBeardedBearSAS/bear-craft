@@ -60,9 +60,9 @@ Le bloc "functions" déclare-t-il plus d'un pattern de glob ?
           "api/admin/*.ts" correspondant tous deux à "api/admin/hello.ts") ?
           NON --> OK
           OUI --> Les patterns qui se chevauchent assignent-ils le même
-                  runtime/memory/maxDuration ?
+                  runtime/maxDuration ?
                   OUI --> MINEUR (déclaration redondante, aucune ambiguïté de runtime)
-                  NON --> MAJEUR : résolution ambiguë de runtime/memory/maxDuration —
+                  NON --> MAJEUR : résolution ambiguë de runtime/maxDuration —
                           Vercel résout les globs qui se chevauchent en donnant la
                           priorité au pattern le plus spécifique, ce qui est facile à
                           mal évaluer et difficile à vérifier par simple inspection
@@ -105,7 +105,7 @@ Cron activé / hybride
 // INTERDIT — rewrites + functions + crons sans schema, sans version épinglée
 {
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 
@@ -114,20 +114,20 @@ Cron activé / hybride
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024, "maxDuration": 10 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 ```
 
 **Chevauchement ambigu des globs functions :**
 ```json
-// INTERDIT — api/admin/hello.ts correspond aux deux patterns avec des memory
+// INTERDIT — api/admin/hello.ts correspond aux deux patterns avec des maxDuration
 // différentes ; l'ordre de résolution est facile à mal évaluer et impossible
 // à tester en lisant seulement le fichier
 {
   "functions": {
-    "api/*.ts": { "memory": 128 },
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 }
+    "api/*.ts": { "maxDuration": 10 },
+    "api/admin/*.ts": { "maxDuration": 30 }
   }
 }
 
@@ -135,8 +135,8 @@ Cron activé / hybride
 // aucune ambiguïté de catch-all
 {
   "functions": {
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 },
-    "api/public/*.ts": { "memory": 128, "maxDuration": 10 }
+    "api/admin/*.ts": { "maxDuration": 30 },
+    "api/public/*.ts": { "maxDuration": 10 }
   }
 }
 ```
@@ -196,10 +196,11 @@ Cron activé / hybride
 |---------|----------|--------------|
 | Présence de vercel.json | Présent dès que rewrites/headers/functions/crons sont nécessaires | S'appuyer sur le zero-config pour un projet non trivial |
 | $schema | Référencé sur toute configuration non triviale | Schéma manquant sur une configuration multi-clés |
-| Globs functions | Non chevauchants, ou chevauchants uniquement avec runtime/memory identiques | Globs chevauchants avec memory/maxDuration en conflit |
+| Globs functions | Non chevauchants, ou chevauchants uniquement avec runtime/maxDuration identiques | Globs chevauchants avec maxDuration en conflit |
 | Changement d'URL permanent | "redirect" avec "permanent": true (308) | "rewrite" masquant un déplacement permanent |
 | Headers de sécurité | Un seul propriétaire (vercel.json OU middleware, jamais les deux pour le même header/route) | Même header défini aux deux endroits, précédence non déterministe |
 | regions | Épinglé uniquement quand des Functions/ISR sont présentes et sensibles à la latence | Regions épinglées sur un projet purement statique |
+| memory | Réglée dans le dashboard du projet (Fluid Compute) | `memory` dans `vercel.json` (non appliquée, avertissement au build) |
 
 ### Notation
 
@@ -207,7 +208,7 @@ Cron activé / hybride
 |-----------|--------|
 | vercel.json correct au schéma ($schema, version, clés de premier niveau valides) | 8 |
 | Correction des rewrites/redirects/headers (redirect vs rewrite, pas de duplication de header) | 6 |
-| regions & bloc functions (pas de chevauchement ambigu de glob, memory/maxDuration justifiés) | 8 |
+| regions & bloc functions (pas de chevauchement ambigu de glob, maxDuration justifiés) | 8 |
 | Adéquation à la forme du projet (la configuration correspond à la forme déclarée statique/Functions/ISR/Cron) | 8 |
 
 ---
@@ -235,10 +236,9 @@ Une Function déclare-t-elle export const config = { runtime: 'edge' } (ou
 
 ```
 La version Node.js est-elle épinglée (package.json "engines.node", ou le réglage
-Node.js Version du projet Vercel) sur 20.x ou plus récent ?
-  NON --> MINEUR : une version Node non épinglée/ancienne renonce à l'amélioration
-          de cold-start du cache de bytecode de Fluid Compute (spécifique à Node 20+)
-          et risque une dérive silencieuse de runtime entre les redéploiements
+Node.js Version du projet Vercel) sur une majeure disponible (26.x, 24.x ou 22.x) ?
+  NON --> MINEUR : une version Node non épinglée ou indisponible (20.x n'est plus
+          proposée) risque une dérive silencieuse de runtime entre les redéploiements
   OUI --> OK
 ```
 
@@ -309,7 +309,7 @@ export const config = { runtime: 'edge' };
   "name": "my-app"
 }
 
-// CORRECT — épinglé sur une version Node éligible au Fluid Compute (20+)
+// CORRECT — épinglé sur une version majeure de Node disponible (22.x, 24.x ou 26.x)
 {
   "name": "my-app",
   "engines": { "node": "22.x" }
@@ -360,7 +360,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 | Critère | Points |
 |-----------|--------|
 | Pas de `runtime: 'edge'` non signalé sur du code nouveau/modifié (défaut Node.js/Fluid Compute respecté) | 8 |
-| Version Node.js épinglée sur 20+ pour le bénéfice du cache de bytecode Fluid Compute | 6 |
+| Version Node.js épinglée sur une majeure disponible (26.x, 24.x ou 22.x) | 6 |
 | Qualité de la signature des handlers (input validé, réponses typées explicites, imports conscients du cold-start) | 6 |
 
 ---
@@ -705,7 +705,7 @@ describe('api/cron/daily', () => {
 
 ### Phase 2 : Audit approfondi de vercel.json (10 min)
 
-1. Vérifier les chevauchements de globs `functions` et la cohérence runtime/memory/maxDuration
+1. Vérifier les chevauchements de globs `functions` et la cohérence runtime/maxDuration
 2. Vérifier l'usage rewrites vs redirects, la duplication de headers avec le middleware
 3. Vérifier la justification de l'épinglage `regions`
 4. Vérifier le format de planification `crons` et leur nombre par rapport au palier de plan utilisé

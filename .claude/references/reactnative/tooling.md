@@ -8,17 +8,17 @@ Ce document couvre les outils essentiels pour le développement React Native ave
 
 ## Prérequis système
 
-### Node.js >= 22 LTS (obligatoire pour RN 0.88 : Node 22.13+)
+### Node.js >= 22.13 (obligatoire pour RN 0.88)
 
-React Native 0.88 requiert **Node.js 22.13+** (22.x LTS) minimum (RN 0.85 nécessitait Node 20). La version recommandée est Node.js **22.x LTS actif**.
+React Native 0.88 requiert **Node.js 22.13+** (ou 24.3+, 26+). Version recommandée : **Node.js 26** (Active LTS) ; 24 et 22 sont en Maintenance LTS.
 
 ```bash
 # Vérifier la version
 node --version  # Doit être >= 22.0.0
 
 # Installer via nvm (recommandé)
-nvm install 22
-nvm use 22
+nvm install 26
+nvm use 26
 nvm alias default 22
 ```
 
@@ -60,10 +60,7 @@ export default function App() {
 ### Installation
 
 ```bash
-# Global
-npm install -g expo-cli
-
-# Ou utiliser npx (recommandé)
+# Pas d'installation globale (expo-cli est déprécié) : utiliser npx
 npx expo
 ```
 
@@ -430,7 +427,7 @@ npm install -g @vtsls/language-server typescript
 
 ## Checklist Tooling
 
-- [ ] Node.js >= 22.x LTS installé (RN 0.85+)
+- [ ] Node.js >= 22.13 installé
 - [ ] Expo CLI installé
 - [ ] EAS CLI configuré
 - [ ] Metro config optimisé

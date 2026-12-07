@@ -156,8 +156,8 @@ import { renderHook, act, waitFor } from '@testing-library/react-native';
 import { use{{HOOK_NAME}} } from './use{{HOOK_NAME}}';
 
 describe('use{{HOOK_NAME}}', () => {
-  it('initializes with default values', () => {
-    const { result } = renderHook(() => use{{HOOK_NAME}}());
+  it('initializes with default values', async () => {
+    const { result } = await renderHook(() => use{{HOOK_NAME}}());
 
     expect(result.current.data).toBeNull();
     expect(result.current.isLoading).toBe(false);
@@ -165,7 +165,7 @@ describe('use{{HOOK_NAME}}', () => {
   });
 
   it('fetches data successfully', async () => {
-    const { result } = renderHook(() => use{{HOOK_NAME}}('param'));
+    const { result } = await renderHook(() => use{{HOOK_NAME}}('param'));
 
     await waitFor(() => {
       expect(result.current.isLoading).toBe(false);
@@ -177,7 +177,7 @@ describe('use{{HOOK_NAME}}', () => {
 
   it('handles errors', async () => {
     // Mock API to throw error
-    const { result } = renderHook(() => use{{HOOK_NAME}}('invalid'));
+    const { result } = await renderHook(() => use{{HOOK_NAME}}('invalid'));
 
     await waitFor(() => {
       expect(result.current.isLoading).toBe(false);
@@ -188,7 +188,7 @@ describe('use{{HOOK_NAME}}', () => {
   });
 
   it('refetches data', async () => {
-    const { result } = renderHook(() => use{{HOOK_NAME}}());
+    const { result } = await renderHook(() => use{{HOOK_NAME}}());
 
     await act(async () => {
       result.current.refetch();

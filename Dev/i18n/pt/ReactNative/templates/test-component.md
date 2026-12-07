@@ -33,18 +33,18 @@ describe('{{COMPONENT_NAME}}', () => {
   });
 
   describe('Renderização', () => {
-    it('renderiza corretamente', () => {
-      const { getByText } = renderComponent();
+    it('renderiza corretamente', async () => {
+      const { getByText } = await renderComponent();
       expect(getByText('valor de teste')).toBeTruthy();
     });
 
-    it('renderiza com props personalizadas', () => {
-      const { getByText } = renderComponent({ prop1: 'valor personalizado' });
+    it('renderiza com props personalizadas', async () => {
+      const { getByText } = await renderComponent({ prop1: 'valor personalizado' });
       expect(getByText('valor personalizado')).toBeTruthy();
     });
 
-    it('renderiza children', () => {
-      const { getByText } = render(
+    it('renderiza children', async () => {
+      const { getByText } = await render(
         <{{COMPONENT_NAME}} {...defaultProps}>
           <Text>Conteúdo filho</Text>
         </{{COMPONENT_NAME}}>
@@ -54,46 +54,46 @@ describe('{{COMPONENT_NAME}}', () => {
   });
 
   describe('Interações', () => {
-    it('chama onAction quando pressionado', () => {
+    it('chama onAction quando pressionado', async () => {
       const onAction = jest.fn();
-      const { getByText } = renderComponent({ onAction });
+      const { getByText } = await renderComponent({ onAction });
 
-      fireEvent.press(getByText('valor de teste'));
+      await fireEvent.press(getByText('valor de teste'));
 
       expect(onAction).toHaveBeenCalledTimes(1);
     });
 
-    it('não chama onAction quando desabilitado', () => {
+    it('não chama onAction quando desabilitado', async () => {
       const onAction = jest.fn();
-      const { getByText } = renderComponent({ onAction, disabled: true });
+      const { getByText } = await renderComponent({ onAction, disabled: true });
 
-      fireEvent.press(getByText('valor de teste'));
+      await fireEvent.press(getByText('valor de teste'));
 
       expect(onAction).not.toHaveBeenCalled();
     });
   });
 
   describe('Estados', () => {
-    it('mostra estado de carregamento', () => {
-      const { getByTestId } = renderComponent({ isLoading: true });
+    it('mostra estado de carregamento', async () => {
+      const { getByTestId } = await renderComponent({ isLoading: true });
       expect(getByTestId('loading-spinner')).toBeTruthy();
     });
 
-    it('mostra estado de erro', () => {
+    it('mostra estado de erro', async () => {
       const error = new Error('Erro de teste');
-      const { getByText } = renderComponent({ error });
+      const { getByText } = await renderComponent({ error });
       expect(getByText('Erro de teste')).toBeTruthy();
     });
 
-    it('mostra estado vazio', () => {
-      const { getByText } = renderComponent({ data: [] });
+    it('mostra estado vazio', async () => {
+      const { getByText } = await renderComponent({ data: [] });
       expect(getByText('Nenhum dado disponível')).toBeTruthy();
     });
   });
 
   describe('Comportamento Assíncrono', () => {
     it('carrega dados assincronamente', async () => {
-      const { getByText, queryByTestId } = renderComponent();
+      const { getByText, queryByTestId } = await renderComponent();
 
       // Inicialmente carregando
       expect(queryByTestId('loading-spinner')).toBeTruthy();
@@ -109,7 +109,7 @@ describe('{{COMPONENT_NAME}}', () => {
 
     it('trata erros assíncronos', async () => {
       // Mock API para lançar erro
-      const { getByText } = renderComponent();
+      const { getByText } = await renderComponent();
 
       await waitFor(() => {
         expect(getByText('Erro ocorreu')).toBeTruthy();
@@ -118,21 +118,21 @@ describe('{{COMPONENT_NAME}}', () => {
   });
 
   describe('Acessibilidade', () => {
-    it('tem labels de acessibilidade corretos', () => {
-      const { getByLabelText } = renderComponent();
+    it('tem labels de acessibilidade corretos', async () => {
+      const { getByLabelText } = await renderComponent();
       expect(getByLabelText('{{COMPONENT_NAME}}')).toBeTruthy();
     });
 
-    it('é acessível', () => {
-      const { getByRole } = renderComponent();
+    it('é acessível', async () => {
+      const { getByRole } = await renderComponent();
       expect(getByRole('button')).toBeTruthy();
     });
   });
 
   describe('Estilização', () => {
-    it('aplica estilo personalizado', () => {
+    it('aplica estilo personalizado', async () => {
       const customStyle = { backgroundColor: 'red' };
-      const { getByTestId } = renderComponent({ style: customStyle });
+      const { getByTestId } = await renderComponent({ style: customStyle });
 
       const component = getByTestId('{{COMPONENT_NAME}}');
       expect(component.props.style).toContainEqual(customStyle);
@@ -140,19 +140,19 @@ describe('{{COMPONENT_NAME}}', () => {
   });
 
   describe('Casos Extremos', () => {
-    it('trata dados nulos', () => {
-      const { getByText } = renderComponent({ data: null });
+    it('trata dados nulos', async () => {
+      const { getByText } = await renderComponent({ data: null });
       expect(getByText('Sem dados')).toBeTruthy();
     });
 
-    it('trata props indefinidas', () => {
-      const { getByText } = renderComponent({ prop1: undefined });
+    it('trata props indefinidas', async () => {
+      const { getByText } = await renderComponent({ prop1: undefined });
       expect(getByText('Valor padrão')).toBeTruthy();
     });
 
-    it('trata strings muito longas', () => {
+    it('trata strings muito longas', async () => {
       const longString = 'a'.repeat(1000);
-      const { getByText } = renderComponent({ prop1: longString });
+      const { getByText } = await renderComponent({ prop1: longString });
       expect(getByText(longString)).toBeTruthy();
     });
   });
@@ -164,28 +164,24 @@ describe('{{COMPONENT_NAME}}', () => {
 ```typescript
 // components/{{CATEGORY}}/{{COMPONENT_NAME}}/{{COMPONENT_NAME}}.snapshot.test.tsx
 import React from 'react';
-import renderer from 'react-test-renderer';
+import { render, screen } from '@testing-library/react-native';
 import { {{COMPONENT_NAME}} } from './{{COMPONENT_NAME}}';
 
 describe('Snapshots {{COMPONENT_NAME}}', () => {
-  it('corresponde ao snapshot', () => {
-    const tree = renderer
-      .create(
-        <{{COMPONENT_NAME}} prop1="test" onAction={() => {}} />
-      )
-      .toJSON();
-    expect(tree).toMatchSnapshot();
+  it('corresponde ao snapshot', async () => {
+    await render(
+      <{{COMPONENT_NAME}} prop1="test" onAction={() => {}} />
+    );
+    expect(screen.toJSON()).toMatchSnapshot();
   });
 
-  it('corresponde ao snapshot com children', () => {
-    const tree = renderer
-      .create(
-        <{{COMPONENT_NAME}} prop1="test" onAction={() => {}}>
-          <Text>Child</Text>
-        </{{COMPONENT_NAME}}>
-      )
-      .toJSON();
-    expect(tree).toMatchSnapshot();
+  it('corresponde ao snapshot com children', async () => {
+    await render(
+      <{{COMPONENT_NAME}} prop1="test" onAction={() => {}}>
+        <Text>Child</Text>
+      </{{COMPONENT_NAME}}>
+    );
+    expect(screen.toJSON()).toMatchSnapshot();
   });
 });
 ```
@@ -212,7 +208,7 @@ const createWrapper = () => {
 
 describe('Integração {{COMPONENT_NAME}}', () => {
   it('integra com API', async () => {
-    const { getByText } = render(
+    const { getByText } = await render(
       <{{COMPONENT_NAME}} prop1="test" onAction={() => {}} />,
       { wrapper: createWrapper() }
     );

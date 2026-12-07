@@ -94,20 +94,24 @@ Registered once with `app.manage(Mutex::new(Settings::default()))` (see the entr
 
 ```rust
 // src-tauri/src/commands/notes.rs
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, Manager, Runtime, State};
 
 use crate::{error::Error, notes, state::SettingsState};
 
 #[tauri::command]
-pub fn read_note(app: AppHandle, name: String) -> Result<String, Error> {
+pub async fn read_note<R: Runtime>(app: AppHandle<R>, name: String) -> Result<String, Error> {
     let dir = app.path().app_data_dir()?;
-    notes::read(&dir, &name)
+    tauri::async_runtime::spawn_blocking(move || notes::read(&dir, &name)).await?
 }
 
 #[tauri::command]
-pub fn save_note(app: AppHandle, name: String, body: String) -> Result<(), Error> {
+pub async fn save_note<R: Runtime>(
+    app: AppHandle<R>,
+    name: String,
+    body: String,
+) -> Result<(), Error> {
     let dir = app.path().app_data_dir()?;
-    notes::save(&dir, &name, &body)
+    tauri::async_runtime::spawn_blocking(move || notes::save(&dir, &name, &body)).await?
 }
 
 #[tauri::command]
@@ -116,7 +120,7 @@ pub fn set_theme(state: State<'_, SettingsState>, theme: String) {
 }
 ```
 
-If a command must block (heavy IO or CPU), make it `async` and move the work with `tauri::async_runtime::spawn_blocking`; with borrowed arguments the return type stays `Result`.
+Commands that block (file IO, heavy CPU) are `async` and move the work with `tauri::async_runtime::spawn_blocking`; with borrowed arguments the return type stays `Result`. Commands that take an `AppHandle` are generic over `R: Runtime`, so they also register on the mock runtime used in tests.
 
 ## Registration (`lib.rs`)
 
@@ -177,6 +181,7 @@ pub async fn export_all(on_event: Channel<ExportEvent>) -> Result<(), Error> {
 ```typescript
 // src/lib/ipc.ts
 import { Channel, invoke } from '@tauri-apps/api/core'
+import { listen, type UnlistenFn } from '@tauri-apps/api/event'
 
 export function readNote(name: string): Promise<string> {
   return invoke<string>('read_note', { name })
@@ -198,6 +203,12 @@ export async function exportAll(onEvent: (e: ExportEvent) => void): Promise<void
   const channel = new Channel<ExportEvent>()
   channel.onmessage = onEvent
   await invoke<void>('export_all', { onEvent: channel })
+}
+
+export const DOWNLOAD_PROGRESS = 'download://progress' as const
+
+export function onProgress(cb: (pct: number) => void): Promise<UnlistenFn> {
+  return listen<number>(DOWNLOAD_PROGRESS, (e) => cb(e.payload))
 }
 ```
 

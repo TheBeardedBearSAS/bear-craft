@@ -9,7 +9,7 @@
 | Pure PHP logic | PHPUnit, optionally Brain Monkey or Mockery for a few WordPress functions | Plain PHP container, no WordPress |
 | WordPress integration | PHPUnit + `WP_UnitTestCase`, `yoast/phpunit-polyfills` 4.0.0 | `wp-env` tests site (`tests-cli`) |
 | JavaScript / blocks | Jest through `wp-scripts test-unit-js` | Node container |
-| End-to-end | Playwright 1.65.0 + `@wordpress/e2e-test-utils-playwright` 3.2.0 | Against the `wp-env` tests site |
+| End-to-end | Playwright 1.65.2 + `@wordpress/e2e-test-utils-playwright` 3.4.0 | Against the `wp-env` tests site |
 
 Keep domain logic free of WordPress calls so most tests are fast unit tests; use integration tests for hooks, REST routes, database access, capabilities and rendering.
 

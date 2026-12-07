@@ -1321,8 +1321,8 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
 ```dart
 // lib/features/products/presentation/pages/product_list_page.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../dependency_injection.dart';
 import '../bloc/product_list/product_list_bloc.dart';
 import '../bloc/product_list/product_list_event.dart';
@@ -1463,8 +1463,8 @@ class _ProductListViewState extends State<ProductListView> {
 ```dart
 // lib/features/products/presentation/widgets/product_card.dart
 
-import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../domain/entities/product.dart';
 
 class ProductCard extends StatelessWidget {

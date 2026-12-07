@@ -9,8 +9,8 @@
 |-----------|---------|-------|
 | Paperclip | 2026.1202.0+ | Self-hosted orchestration platform (MIT) |
 | Node.js | 24.11+ LTS | Required by Paperclip server and CLI (`paperclipai` `engines`: `>=24.11.0`) |
-| TypeScript | 5.7+ | Strict mode — for plugin/adapter development |
-| Vitest | 4.1+ | Tests plugins and adapters |
+| TypeScript | 7.0+ | Strict mode — upstream monorepo; scaffolded plugins pin ^5.7.3 |
+| Vitest | 5.0+ | Upstream monorepo; scaffolded plugins pin ^3.0.5 |
 | PostgreSQL | 15+ | Paperclip server persistence |
 | pnpm | 9.15+ | Package manager (Paperclip monorepo) |
 
@@ -59,11 +59,12 @@ The `adapterType` field on an agent hire payload selects which AI runtime powers
 |---|---|---|
 | `claude_local` | Claude Code (local) | `cwd`, `model`, `timeoutSec`, `graceSec`, `extraArgs`, `env` |
 | `codex_local` | OpenAI Codex CLI (local) | `cwd`, `model`, `timeoutSec`, `graceSec`, `extraArgs`, `env` |
-| `cursor_local` | Cursor (local) | `cwd`, `model`, `timeoutSec`, `graceSec`, `extraArgs`, `env` |
+| `cursor` | Cursor (local) | `cwd`, `model`, `timeoutSec`, `graceSec`, `extraArgs`, `env` |
 | `gemini_local` | Gemini CLI (local) | `cwd`, `model`, `timeoutSec`, `graceSec`, `extraArgs`, `env` |
 | `opencode_local` | OpenCode (local) | `cwd`, `model`, `timeoutSec`, `graceSec`, `extraArgs`, `env` |
-| `openclaw_gateway` | OpenClaw gateway | `endpoint`, `apiKey`, `model`, `timeoutSec` |
+| `openclaw_gateway` | OpenClaw gateway | `url`, `authToken`, `headers`, `timeoutSec` |
 | `pi_local` | Pi (local) | `cwd`, `model`, `timeoutSec`, `graceSec`, `extraArgs`, `env` |
+| `acpx_local`, `grok_local`, `kimi_local`, `hermes_local`, `hermes_gateway`, `cursor_cloud`, `paperclip_runner`, `process`, `http` | Other built-ins (`BUILTIN_ADAPTER_TYPES`) | See each adapter's `agentConfigurationDoc` |
 
 > The `agentConfigurationDoc` of each adapter (returned by the server) lists every accepted field and its constraints. Always consult it before hiring.
 
@@ -72,13 +73,13 @@ The `adapterType` field on an agent hire payload selects which AI runtime powers
 ```bash
 # Operator CLI — run after onboarding
 paperclipai company list
-paperclipai company get --id <companyId>
+paperclipai company get <companyId>
 
-paperclipai agent list
-paperclipai agent get --id <agentId>
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
 
-paperclipai approval list
-paperclipai activity list
+paperclipai approval list -C <companyId>
+paperclipai activity list -C <companyId>
 ```
 
 Hiring an agent is done via the dashboard (**Agents → Hire**) or `POST /companies/:companyId/agents`. See `/bear-paperclip:generate-agent-config` for a guided payload builder.
@@ -95,13 +96,15 @@ Paperclip enforces governance as server-side invariants — they cannot be bypas
 | Tenant isolation | `companyId` extracted from the authenticated session, never from the client payload |
 | Adapter sandboxing | Adapters select the AI runtime; they cannot modify governance state |
 
+**DNS rebinding** ([GHSA-x8hx-rhr2-9rf7](https://github.com/paperclipai/paperclip/security/advisories/GHSA-x8hx-rhr2-9rf7), critique, versions `< 0.3.1`) : `local_trusted` ne demande aucune connexion au navigateur. Garder l'exposition `private` (la vérification de l'en-tête Host s'y applique), n'ajouter des noms d'hôte qu'avec `paperclipai allowed-hostname <host>`, ne jamais publier une telle instance.
+
 ## Extension via `@paperclipai/plugin-sdk`
 
 Plugins are the extension mechanism for Paperclip. They add features, UI slots, background jobs, or custom adapter logic.
 
 ```bash
 # Scaffold a new plugin
-npx create-paperclip-plugin my-plugin
+npx @paperclipai/create-paperclip-plugin my-plugin
 
 # Manage plugins on a running instance
 paperclipai plugin list
@@ -111,14 +114,16 @@ paperclipai plugin install ./my-plugin
 A minimal plugin entry point:
 
 ```typescript
-import { definePlugin } from '@paperclipai/plugin-sdk';
+import { definePlugin, runWorker } from '@paperclipai/plugin-sdk';
 
-export default definePlugin({
-  name: 'my-plugin',
-  setup(ctx) {
-    // register routes, jobs, UI slots, ...
+const plugin = definePlugin({
+  async setup(ctx) {
+    // register events, jobs, data, actions, tools, ...
   },
 });
+
+export default plugin;
+runWorker(plugin, import.meta.url);
 ```
 
 ## Checklist rapide
@@ -128,7 +133,7 @@ export default definePlugin({
 - [ ] `adapterType` vérifié contre les adapters enregistrés sur l'instance
 - [ ] Budget défini (entier positif en tokens) si enforcement souhaité
 - [ ] `workMode` choisi parmi les valeurs listées dans `agentConfigurationDoc` de l'adapter
-- [ ] Activity log consulté après chaque mutation (`paperclipai activity list`)
+- [ ] Activity log consulté après chaque mutation (`paperclipai activity list -C <companyId>`)
 - [ ] Plugins audités avant installation (licence, version pinée)
 - [ ] OpenTelemetry activé si observabilité requise
 

@@ -61,7 +61,7 @@ Die Root-Dateien `package.json` / `pnpm-workspace.yaml` definieren die Workspace
 4. **Packages** — Wiederverwendbare Bibliotheken: `shared` (Typen), `db` (Schema), `adapter-utils`, `mcp-server` und zwei Extension-Familien.
 5. **Extension-Points** — Siehe `12-adapter-protocol.md`:
    - **Adapter** (`packages/adapters/*`) — welche AI-Runtime einen Agent antreibt
-   - **Plugins** (`@paperclipai/plugin-sdk`, generiert von `create-paperclip-plugin`) — Features, Integrationen, Jobs, UI-Slots
+   - **Plugins** (`@paperclipai/plugin-sdk`, generiert von `@paperclipai/create-paperclip-plugin`) — Features, Integrationen, Jobs, UI-Slots
 
 ## Kern-Domänen (im Server beobachtete Routen)
 

@@ -25,37 +25,33 @@ corepack prepare pnpm@9.15.0 --activate
 Inspeccionados desde el repo de Paperclip (adaptar si tu proyecto difiere):
 
 ```bash
-# Instalar
+# Instalación
 pnpm install
 
 # Dev
-pnpm dev               # Ejecuta server + web en modo watch
+pnpm dev               # Dev (server + UI)
+pnpm dev:server        # Solo servidor
+pnpm dev:ui            # Solo UI
 
 # Build
-pnpm build             # Build server + web + shared
-pnpm build:server
-pnpm build:web
+pnpm build             # Build de todos los workspaces
+pnpm typecheck         # Verificación de tipos
 
-# Test
-pnpm test              # Vitest, todos los paquetes
+# Tests
+pnpm test              # Tests (Vitest)
 pnpm test:watch
-pnpm test:coverage
+pnpm test:e2e          # E2E con Playwright
 
-# Calidad
-pnpm lint              # ESLint
-pnpm lint:fix
-pnpm typecheck         # tsc --noEmit a través de workspaces
-pnpm format            # Prettier --write
+# Base de datos
+pnpm db:generate       # Generar una migración
+pnpm db:migrate        # Ejecutar migraciones
+pnpm db:backup         # Respaldar la base de datos
 
-# Base de Datos
-pnpm db:migrate        # Ejecutar migrations
-pnpm db:rollback
-pnpm db:seed           # Datos seed de dev
-pnpm db:reset          # Drop + migrate + seed (solo dev)
-
-# Onboarding / setup (flujo project-owner)
-pnpm paperclip:onboard # Equivalente de `npx paperclipai onboard`
+# Onboarding
+pnpm paperclipai onboard   # Equivalente de `npx paperclipai onboard`
 ```
+
+> El monorepo original no tiene scripts `lint` ni `format`: los comandos `pnpm lint` / `pnpm format` de estas reglas solo valen si tu proyecto los define.
 
 ---
 
@@ -68,10 +64,12 @@ De los docs: https://docs.paperclip.ing/cli
 npx paperclipai onboard --yes
 
 # Ciclo de vida del plano de control
-paperclipai start                  # Iniciar plano de control (server + web)
-paperclipai stop
-paperclipai status
-paperclipai logs --tail
+paperclipai run                    # Onboarding + doctor y arranque
+paperclipai service install        # Servicio en segundo plano
+paperclipai service start
+paperclipai service stop
+paperclipai service status
+paperclipai service logs --follow
 
 # Registro de adapter
 paperclipai plugin list
@@ -82,13 +80,13 @@ paperclipai plugin inspect <pluginKey>
 paperclipai plugin examples
 
 # Operaciones de agent / company / approval (subcomandos por módulo)
-paperclipai agent list
-paperclipai agent get --id <agentId>
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
 paperclipai company list
-paperclipai company get --id <companyId>
+paperclipai company get <companyId>
 paperclipai company export|import|delete
 paperclipai approval list|approve|reject|request-revision|comment
-paperclipai activity list
+paperclipai activity list -C <companyId>
 paperclipai worktree ...
 ```
 

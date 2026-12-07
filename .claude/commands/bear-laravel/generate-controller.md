@@ -43,14 +43,15 @@ use App\Http\Resources\{ModelName}Resource;
 use App\Models\{ModelName};
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 
+#[Authorize('viewAny', {ModelName}::class, only: ['index'])]
+#[Authorize('create', {ModelName}::class, only: ['store'])]
+#[Authorize('view', '{modelName}', only: ['show'])]
+#[Authorize('update', '{modelName}', only: ['update'])]
+#[Authorize('delete', '{modelName}', only: ['destroy'])]
 final class {ModelName}Controller extends Controller
 {
-    public function __construct()
-    {
-        $this->authorizeResource({ModelName}::class, '{modelName}');
-    }
-
     /**
      * Display a listing of the resource.
      */
@@ -124,6 +125,7 @@ use App\Http\Requests\{ActionName}Request;
 use App\Http\Resources\{ModelName}Resource;
 use App\Models\{ModelName};
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Gate;
 
 final class {ActionName}Controller extends Controller
 {
@@ -131,7 +133,7 @@ final class {ActionName}Controller extends Controller
         {ActionName}Request $request,
         {ModelName} ${modelName}
     ): JsonResponse {
-        $this->authorize('{action}', ${modelName});
+        Gate::authorize('{action}', ${modelName});
 
         // Perform action
         ${modelName}->{action}();

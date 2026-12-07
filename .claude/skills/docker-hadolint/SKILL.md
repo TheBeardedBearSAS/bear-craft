@@ -14,16 +14,18 @@ context: fork
 - **API Engine 1.57** : spécification désormais en OpenAPI 3.2 (copie Swagger 2.0 `api/docs/v1.57-swagger.yaml` pour la transition). Nouveautés 29.10 : `/etc/docker/containerd.d/` (personnalisation de containerd embarqué), jobs expérimentaux (`--enable-extension org.mobyproject.jobs.v0`). Option `default-stop-timeout` (daemon) ; fonctionnalité `lazy-pull` (containerd image store).
 - **Docker Compose** : 5.8.1 (champ `version:` obsolète, à ne plus écrire)  
   Source : https://github.com/docker/compose/releases
-- **Hadolint** : v2.15.1 (version stable pinnée)  
-  Source : https://github.com/hadolint/hadolint/releases/tag/v2.15.1
+- **Buildx** : >= 0.38.1 (CVE-2026-121541 / CVE-2026-121542 / CVE-2026-93325 : contournement du consentement aux entitlements Bake)  
+  Source : https://github.com/docker/buildx/security/advisories
+- **Hadolint** : v2.16.1 (version stable pinnée)  
+  Source : https://github.com/hadolint/hadolint/releases/tag/v2.16.1
 
 ## Validation Hadolint
 
-**TOUJOURS utiliser la version pinnée `v2.15.1`** (jamais `latest` ou sans tag).
+**TOUJOURS utiliser la version pinnée `v2.16.1`** (jamais `latest` ou sans tag).
 
 ```bash
 # Validation Dockerfile
-docker run --rm -i hadolint/hadolint:v2.15.1 < Dockerfile
+docker run --rm -i hadolint/hadolint:v2.16.1 < Dockerfile
 
 # Validation via Makefile (recommandé)
 make hadolint
@@ -59,11 +61,13 @@ COPY --from=builder /app /app
 **Source** : https://docs.docker.com/build/building/multi-stage/
 
 ### Images Distroless
+Distroless ne fournit **aucune image PHP** (uniquement `static`, `base`, `cc`, Java, Node.js, Python 3) : pour PHP, garder l'image officielle en multi-stage. Exemple pour un binaire statique :
 ```dockerfile
-FROM gcr.io/distroless/php8.4-fpm
-COPY --from=builder /app /app
+FROM gcr.io/distroless/static-debian13:nonroot
+COPY --from=builder /app/server /server
+ENTRYPOINT ["/server"]
 ```
-**Bénéfice** : Surface d'attaque minimale, CVE réduites de 90%  
+**Bénéfice** : Surface d'attaque minimale (ni shell ni gestionnaire de paquets)  
 **Source** : https://github.com/GoogleContainerTools/distroless
 
 ## Documentation Complète

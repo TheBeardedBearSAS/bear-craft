@@ -36,7 +36,8 @@
 
 - User-facing auth is handled by [Better Auth](https://better-auth.com). Configure a strong `BETTER_AUTH_SECRET` (at least 32 bytes of entropy) per environment. **Never** reuse secrets across environments.
 - Sessions: HTTP-only cookies, `Secure`, `SameSite=Strict` in production. Idle + absolute expiration per Better Auth defaults — tighten if needed.
-- CEO bootstrap: `paperclipai auth-bootstrap-ceo` creates the initial operator. Revoke after onboarding.
+- CEO bootstrap: `paperclipai auth bootstrap-ceo` (`authenticated` mode) prints a time-limited invite URL for the first admin. Treat the URL as a secret.
+- DNS rebinding ([GHSA-x8hx-rhr2-9rf7](https://github.com/paperclipai/paperclip/security/advisories/GHSA-x8hx-rhr2-9rf7), critical, affected `< 0.3.1`): `local_trusted` asks the browser for no login. Keep the exposure `private` (the Host guard applies there), add hostnames only with `paperclipai allowed-hostname <host>`, never publish such an instance.
 
 ---
 

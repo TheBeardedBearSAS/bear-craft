@@ -52,8 +52,6 @@ parameters:
         - src/*/Migrations/*
         - var/*
 
-    checkMissingIterableValueType: true
-    checkGenericClassInNonGenericObjectType: true
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
     checkUninitializedProperties: true
     treatPhpDocTypesAsCertain: false
@@ -88,7 +86,7 @@ return (new PhpCsFixer\Config())
     ->setRiskyAllowed(true)
     ->setRules([
         '@PER-CS3x0' => true,
-        '@PHP84Migration' => true,
+        '@PHP8x5Migration' => true,
         '@Symfony' => true,
         '@Symfony:risky' => true,
 

@@ -20,7 +20,7 @@ Solution/
 │   │   │   ├── Behaviors/         # MediatR pipeline behaviors
 │   │   │   ├── Exceptions/        # Application exceptions
 │   │   │   ├── Interfaces/        # Service interfaces
-│   │   │   ├── Mappings/          # AutoMapper profiles
+│   │   │   ├── Mappings/          # Mapperly mappers
 │   │   │   └── Models/            # DTOs
 │   │   ├── Features/              # CQRS commands & queries
 │   │   │   └── {Feature}/
@@ -245,6 +245,13 @@ public class CreateOrderCommandValidator : AbstractValidator<CreateOrderCommand>
 ### Query Pattern
 
 ```csharp
+// Application/Common/Mappings: Riok.Mapperly source generator
+[Mapper]
+public static partial class OrderMapper
+{
+    public static partial IQueryable<OrderDto> ProjectToDto(this IQueryable<Order> query);
+}
+
 // Application/Features/Orders/Queries/GetOrderById/GetOrderByIdQuery.cs
 public record GetOrderByIdQuery(Guid OrderId) : IRequest<OrderDto?>;
 
@@ -252,12 +259,10 @@ public record GetOrderByIdQuery(Guid OrderId) : IRequest<OrderDto?>;
 public class GetOrderByIdQueryHandler : IRequestHandler<GetOrderByIdQuery, OrderDto?>
 {
     private readonly IApplicationDbContext _context;
-    private readonly IMapper _mapper;
 
-    public GetOrderByIdQueryHandler(IApplicationDbContext context, IMapper mapper)
+    public GetOrderByIdQueryHandler(IApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<OrderDto?> Handle(GetOrderByIdQuery request, CancellationToken cancellationToken)
@@ -265,7 +270,7 @@ public class GetOrderByIdQueryHandler : IRequestHandler<GetOrderByIdQuery, Order
         return await _context.Orders
             .AsNoTracking()
             .Where(o => o.Id == request.OrderId)
-            .ProjectTo<OrderDto>(_mapper.ConfigurationProvider)
+            .ProjectToDto()
             .FirstOrDefaultAsync(cancellationToken);
     }
 }
@@ -404,7 +409,7 @@ public class OrderRepository : IOrderRepository
 
 ## WebAPI Layer
 
-### Minimal API Endpoints (Preferred in .NET 9)
+### Minimal API Endpoints (Preferred in .NET 10)
 
 ```csharp
 // WebAPI/Endpoints/OrderEndpoints.cs

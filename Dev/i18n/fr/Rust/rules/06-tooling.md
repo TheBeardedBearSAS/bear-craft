@@ -15,6 +15,11 @@ FROM docker.io/library/rust:${RUST_VERSION}-slim-bookworm AS chef
 RUN cargo install cargo-chef --locked
 WORKDIR /app
 
+# Image de développement utilisée par compose.yaml, jamais livrée
+FROM chef AS dev
+RUN cargo install bacon --locked
+RUN cargo install sqlx-cli --locked --no-default-features --features rustls,postgres
+
 FROM chef AS planner
 COPY . .
 RUN cargo chef prepare --recipe-path recipe.json
@@ -54,8 +59,8 @@ services:
   app:
     build:
       context: .
-      target: chef
-    command: cargo watch -x "run -p api"
+      target: dev
+    command: bacon --headless run-long -- -p api
     environment:
       DATABASE_URL: postgres://postgres:postgres@db:5432/app_development
       RUST_LOG: info,tower_http=debug
@@ -87,7 +92,7 @@ volumes:
   pgdata:
 ```
 
-Les volumes nommés pour le registry et `target/` gardent les rebuilds incrémentaux dans le conteneur. Adaptez l'image et la version de la base de données au choix réel du projet. L'image de développement doit avoir `cargo-watch` (ou `bacon`) et `sqlx-cli` installés.
+Les volumes nommés pour le registry et `target/` gardent les rebuilds incrémentaux dans le conteneur. Adaptez l'image et la version de la base de données au choix réel du projet. L'image de développement (étape `dev`) fournit `bacon` et `sqlx-cli`.
 
 ---
 
@@ -172,15 +177,15 @@ Les exigences ont été vérifiées sur crates.io (tower 0.5.3, thiserror 2.0.21
 
 ---
 
-## Boucle de développement : cargo-watch et bacon
+## Boucle de développement : bacon
 
 ```bash
-docker compose exec app cargo watch -x check -x "nextest run" -x "run -p api"
-docker compose exec app bacon              # TUI: clippy / test / run jobs, configured in bacon.toml
+docker compose exec app bacon                          # TUI : jobs clippy / test / run, configurés dans bacon.toml
+docker compose exec app bacon run-long -- -p api       # Redémarre le serveur à chaque changement
 ```
 
-- `cargo-watch` redémarre le serveur à chaque changement ; `bacon` offre une boucle de retour plus rapide sur les diagnostics
-- Les deux sont des outils de développement, jamais installés dans l'image de production
+- `bacon run-long` redémarre le serveur à chaque changement ; la TUI donne un retour rapide sur les diagnostics. `cargo-watch` est archivé : ne l'utilisez pas dans un nouveau projet
+- C'est un outil de développement, jamais installé dans l'image de production
 - `cargo check` est beaucoup plus rapide que `cargo build` ; lancez-le en permanence, lancez clippy avant les commits
 
 ---
@@ -279,7 +284,7 @@ Voir `rules/08-quality-tools.md` pour le pipeline complet (couverture, audit, te
 - Releases Rust : https://releases.rs/ et https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/
 - cargo-chef : https://github.com/LukeMathWalker/cargo-chef
 - sqlx-cli (mode hors ligne) : https://github.com/launchbadge/sqlx/blob/main/sqlx-cli/README.md
-- Versions crates.io (axum 0.8.9, tokio 1.54.1, sqlx 0.9.0, tower-http 0.7.1, cargo-nextest 0.9.151, cargo-deny 0.20.2)
+- Versions crates.io (axum 0.8.9, tokio 1.54.1, sqlx 0.9.1, tower-http 0.7.1, cargo-nextest 0.9.152, cargo-deny 0.22.3)
 
 ## Checklist
 
@@ -290,4 +295,4 @@ Voir `rules/08-quality-tools.md` pour le pipeline complet (couverture, audit, te
 - [ ] `.sqlx/` versionné et vérifié avec `cargo sqlx prepare --check`
 - [ ] `.env` ignoré, `.env.example` versionné
 - [ ] rustfmt, clippy, nextest et cargo-deny exécutés en CI
-- [ ] `cargo-watch` / `bacon` uniquement dans l'image de développement
+- [ ] `bacon` uniquement dans l'image de développement

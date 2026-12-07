@@ -12,7 +12,7 @@ I18N_DIR="$(dirname "$SCRIPT_DIR")/i18n"
 TECH_NAME="CSharp"
 TECH_DISPLAY_NAME="C#/.NET"
 TECH_NAMESPACE="csharp"
-DEFAULT_STACK=".NET 9, C# 13, Clean Architecture, CQRS, MediatR, Entity Framework Core, xUnit"
+DEFAULT_STACK=".NET 10, C# 14, Clean Architecture, CQRS, MediatR, Entity Framework Core, xUnit"
 
 # --- TCL version ---
 source "${SCRIPT_DIR}/tcl-common.sh"
@@ -40,12 +40,12 @@ TECH_RULES=(
 )
 
 # --- C# extra sed for project-context.md ---
-TECH_EXTRA_SED_ARGS=(-e "s/{{DOTNET_VERSION}}/9/g")
+TECH_EXTRA_SED_ARGS=(-e "s/{{DOTNET_VERSION}}/10/g")
 
 # --- Help description ---
 HELP_DESCRIPTION="    TCL-optimized installation covering:
     - Clean Architecture, CQRS, DDD
-    - .NET 9, C# 13, Modern Patterns
+    - .NET 10, C# 14, Modern Patterns
     - Entity Framework Core, MediatR
     - xUnit, FluentAssertions, Testcontainers
     - OWASP Security, .NET Aspire

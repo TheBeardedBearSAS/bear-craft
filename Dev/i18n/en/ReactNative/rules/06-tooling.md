@@ -8,17 +8,17 @@ Ce document couvre les outils essentiels pour le développement React Native ave
 
 ## System Requirements
 
-### Node.js >= 22 LTS (required for RN 0.88)
+### Node.js >= 22.13 (required for RN 0.88)
 
-React Native 0.88 requires **Node.js 22.x LTS** minimum (RN 0.85 required Node 20). The recommended version is **Node.js 22.x active LTS**.
+React Native 0.88 requires **Node.js 22.13+** (or 24.3+, 26+). Recommended: **Node.js 26** (Active LTS); 24 and 22 are in Maintenance LTS.
 
 ```bash
 # Check version
 node --version  # Must be >= 22.0.0
 
 # Install via nvm (recommended)
-nvm install 22
-nvm use 22
+nvm install 26
+nvm use 26
 nvm alias default 22
 ```
 
@@ -53,10 +53,7 @@ export default function App() {
 ### Installation
 
 ```bash
-# Global
-npm install -g expo-cli
-
-# Ou utiliser npx (recommandé)
+# No global install (expo-cli is deprecated): use npx
 npx expo
 ```
 
@@ -389,7 +386,7 @@ npx expo install expo-camera@latest
 
 ## Checklist Tooling
 
-- [ ] Node.js >= 20.19.4 LTS installed
+- [ ] Node.js >= 22.13 installed
 - [ ] Expo CLI installé
 - [ ] EAS CLI configuré
 - [ ] Metro config optimisé
@@ -411,6 +408,7 @@ npx expo install expo-camera@latest
 - RN 0.88 highlights: web-based event dispatching by default; `fontVariationSettings` (variable fonts) on `Text` and `TextInput`; SceneDelegate lifecycle support on iOS; `ArrayBuffer` support in Java TurboModules; experimental Swift Package Manager support; React 19.3.0 and Metro 0.87. No user-facing breaking changes
 - Strict TypeScript API is the default in SDK 58: the `tsconfig.json` opt-out is slated for removal after RN 0.89
 - Reanimated 4.7.x supports RN 0.86-0.88 (with `react-native-worklets` 0.13.x); Expo SDK 58 bundles Reanimated 4.7.1 and `expo-router` ~58.0.30
+- `expo-file-system` (SDK 58): `File.write()` is now async (returns a promise, `await` it); `File.writeSync()` keeps the previous behavior
 - Worklets bundle mode is experimental and unsupported: **do not use it in production**
 - Prefer **development builds** over Expo Go when targeting the stores
 - `expo prebuild` cleans and regenerates `android/` and `ios/` by default (`--no-clean` to keep them)

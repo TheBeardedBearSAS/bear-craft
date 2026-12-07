@@ -11,7 +11,7 @@ Security is a top priority. References: **OWASP Top 10:2025**, OWASP ASVS 5.0, R
 | A01 | Broken Access Control (incl. SSRF) | Scope every query by the authenticated principal, typed auth extractor, deny by default, allow-list outbound hosts |
 | A02 | Security Misconfiguration | Security headers layer, explicit CORS origins, TLS at the edge, generic error bodies, no debug endpoints |
 | A03 | Software Supply Chain Failures | `Cargo.lock` committed, cargo-deny, cargo-audit, cargo-vet, SBOM (cargo-cyclonedx), pinned CI actions |
-| A04 | Cryptographic Failures | Argon2id, EdDSA JWT, `rustls`, `secrecy`, OS CSPRNG (`OsRng`), no home-made crypto |
+| A04 | Cryptographic Failures | Argon2id, EdDSA JWT, `rustls`, `secrecy`, OS CSPRNG (`SysRng`), no home-made crypto |
 | A05 | Injection | SQLx bind parameters, typed deserialization, validation (validator / garde), no shell interpolation |
 | A06 | Insecure Design | Threat modelling, rate limiting, body limits, timeouts, least privilege |
 | A07 | Authentication Failures | Argon2id, MFA, brute-force limits (tower_governor), short-lived tokens, session invalidation |
@@ -197,7 +197,7 @@ pub fn hasher() -> Result<Argon2<'static>, argon2::Error> {
 
 ### Randomness
 
-Use the operating system CSPRNG (`rand::rngs::OsRng` / `getrandom`) for tokens, salts and API keys; never `rand::thread_rng` seeded by time, never `fastrand` for secrets. Generate at least 128 bits for session or reset tokens and store only their hash.
+Use the operating system CSPRNG (`rand::rngs::SysRng`, named `OsRng` before rand 0.10, or `getrandom`) for tokens, salts and API keys; never `rand::thread_rng` seeded by time, never `fastrand` for secrets. Generate at least 128 bits for session or reset tokens and store only their hash.
 
 ### TLS
 
@@ -232,7 +232,7 @@ pub fn verify(token: &str, public_pem: &[u8]) -> Result<Claims, jsonwebtoken::er
 - `Validation::new(Algorithm::EdDSA)` restricts accepted algorithms: never read `alg` from the token header to choose the key or algorithm (algorithm confusion)
 - Short expiry (15 minutes), refresh tokens rotated and stored hashed; DPoP (RFC 9449) for sensitive tokens
 - Validate `iss`, `aud`, `exp`; keep leeway small
-- jsonwebtoken 11 requires exactly one crypto-provider feature (`rust_crypto` or `aws_lc_rs`) to be enabled, otherwise `encode` / `decode` panic at runtime: enable one in `Cargo.toml` and cover it with a test (version 11.1.0 on crates.io; confirm feature names in its documentation)
+- Use jsonwebtoken 12 or later: 12.0.0 fixes the remaining type confusion on `sub` / `iss` / `aud`, rejects unknown critical header extensions and refuses empty HMAC keys. Exactly one crypto-provider feature (`rust_crypto` or `aws_lc_rs`) must be enabled, otherwise `encode` / `decode` panic at runtime: enable one in `Cargo.toml` and cover it with a test
 - Private keys come from the secret store, never the repository; rotate with a `kid` and a JWKS endpoint
 
 ### Sessions and Cookies
@@ -401,7 +401,7 @@ let app = Router::new()
 - RFC 9457 (Problem Details), RFC 9449 (DPoP): https://www.rfc-editor.org/rfc/rfc9457
 - RustSec: https://rustsec.org/ ; cargo-deny: https://embarkstudios.github.io/cargo-deny/
 - sqlx 0.9.0 changelog (`SqlSafeStr` / `AssertSqlSafe`): https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md
-- Crate versions (crates.io): argon2 0.6.0, jsonwebtoken 11.1.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
+- Crate versions (crates.io): argon2 0.6.0, jsonwebtoken 12.0.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
 
 ## Checklist
 

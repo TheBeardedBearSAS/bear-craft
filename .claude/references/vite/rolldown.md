@@ -100,35 +100,15 @@ export default defineConfig({
 })
 ```
 
-## Désactiver Rolldown (legacy, Rollup classique)
+## Plugin incompatible avec Rolldown
 
-Pour un projet nécessitant temporairement la compatibilité stricte avec un plugin Rollup non encore porté :
+Rolldown est l'unique bundler de Vite 8. Pour isoler les problèmes propres à Rolldown, la voie progressive officielle consiste à passer d'abord de `vite` à `rolldown-vite` sur Vite 7, puis à monter en Vite 8 ([annonce Vite 8](https://vite.dev/blog/announcing-vite8)). Ne pas exposer ce serveur intermédiaire au réseau (voir `security.md`).
 
-```bash
-npm install -D rollup vite@npm:rollup-vite@latest
-```
-
-```typescript
-// vite.config.ts — legacy Rollup (uniquement si Rolldown cause une régression avérée)
-export default defineConfig({
-  build: {
-    // Only if Rolldown is explicitly disabled
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'vendor': ['lodash'],
-        },
-      },
-    },
-  },
-})
-```
-
-**Règle** : ne désactiver Rolldown qu'après avoir confirmé qu'un plugin critique est réellement incompatible — la majorité des plugins Rollup tiers fonctionnent sans modification sous Rolldown grâce à l'API `Plugin` partagée.
+**Règle** : confirmer l'incompatibilité avant de différer la migration — Rolldown supporte la même API de plugins que Rollup.
 
 ## Impact sur `vite-plugin-dts` et les libraries
 
-`vite-plugin-dts` génère les `.d.ts` via une passe TypeScript indépendante du bundler (Rollup ou Rolldown) — aucun changement de configuration requis lors de la migration vers Vite 8. Vérifier uniquement que `rollupTypes: true` continue de produire un `.d.ts` unique cohérent avec la sortie JS bundlée par Rolldown (voir `check-library-build.md`).
+`vite-plugin-dts` génère les `.d.ts` via une passe TypeScript indépendante du bundler (Rollup ou Rolldown) — aucun changement de configuration requis lors de la migration vers Vite 8. Vérifier uniquement que `bundleTypes: true` (ex-`rollupTypes`) continue de produire un `.d.ts` unique cohérent avec la sortie JS bundlée par Rolldown (voir `check-library-build.md`).
 
 ## Impact sur les Workers / WASM
 
@@ -144,7 +124,7 @@ Le bundling des entrées `?worker` et `?init` (WASM) traverse le même pipeline 
 - [ ] Vérifier que chaque plugin Rollup tiers custom fonctionne sans avertissement (`vite-plugin-inspect` pour visualiser les transforms)
 - [ ] Mesurer le temps de build avant/après (`time npm run build`) — un gain nul ou négatif signale une régression à investiguer
 - [ ] Confirmer que `vite-plugin-dts` produit toujours un `.d.ts` correct (`arethetypeswrong --pack .`)
-- [ ] Ne pas désactiver Rolldown "par précaution" — seulement en cas d'incompatibilité de plugin avérée et documentée
+- [ ] Toute incompatibilité de plugin avec Rolldown est avérée et documentée
 
 ## Ressources
 

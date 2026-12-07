@@ -16,6 +16,7 @@ use App\Http\Resources\{ModelName}Resource;
 use App\Models\{ModelName};
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 
 /**
  * {ModelName} API Controller
@@ -23,15 +24,18 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  * Handles HTTP requests for {ModelName} resources.
  * Follows thin controller pattern - delegates logic to Actions.
  */
+#[Authorize('viewAny', {ModelName}::class, only: ['index'])]
+#[Authorize('create', {ModelName}::class, only: ['store'])]
+#[Authorize('view', '{modelName}', only: ['show'])]
+#[Authorize('update', '{modelName}', only: ['update'])]
+#[Authorize('delete', '{modelName}', only: ['destroy'])]
 final class {ModelName}Controller extends Controller
 {
     public function __construct(
         private readonly {ModelName}RepositoryInterface $repository,
         private readonly Create{ModelName}Action $createAction,
         private readonly Update{ModelName}Action $updateAction,
-    ) {
-        $this->authorizeResource({ModelName}::class, '{modelName}');
-    }
+    ) {}
 
     /**
      * Display a listing of {modelNames}.

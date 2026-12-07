@@ -38,7 +38,7 @@ docker compose exec app cat coverage/.last_run.json
 ```
 
 Checklist:
-- [ ] SimpleCov configured with `minimum_coverage 80` (and ideally `minimum_coverage_by_file 60`)
+- [ ] SimpleCov configured with `minimum_coverage 80` (and ideally `coverage(:line) { minimum 60, per: :file }`)
 - [ ] Branch coverage enabled (`enable_coverage :branch`)
 - [ ] Parallel runs merged (`SimpleCov.collate` or `use_merging`)
 - [ ] Coverage enforced in CI

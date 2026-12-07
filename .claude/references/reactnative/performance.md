@@ -196,27 +196,14 @@ npx expo install @shopify/flash-list
 ```typescript
 import { FlashList } from '@shopify/flash-list';
 
-// estimatedItemSize est OBLIGATOIRE — valeur en pixels de la hauteur estimée d'un item
+// v2 : dimensionnement automatique, `estimatedItemSize` est déprécié (à retirer).
+// FlashList v2 exige la New Architecture.
 // keyExtractor améliore la stabilité du recycling
 <FlashList
   data={items}
   renderItem={({ item }) => <ItemCard item={item} />}
-  estimatedItemSize={80}
   keyExtractor={(item) => item.id}
 />
-```
-
-### estimatedItemSize — bonne valeur
-
-```typescript
-// Obtenir la bonne valeur : mesurer la hauteur réelle d'un item
-// FlashList loggue un avertissement si la valeur est trop éloignée de la réalité
-
-// Items à hauteur fixe connue
-estimatedItemSize={ITEM_HEIGHT}  // valeur exacte
-
-// Items à hauteur variable (ex: texte multiligne)
-estimatedItemSize={120}  // hauteur médiane estimée — ajuster selon les warnings
 ```
 
 ### FlatList vs FlashList — quand utiliser quoi
@@ -226,9 +213,9 @@ estimatedItemSize={120}  // hauteur médiane estimée — ajuster selon les warn
 | < 50 items | `FlatList` suffit |
 | > 50 items | **`FlashList`** recommandé |
 | Scroll infini (infinite query) | **`FlashList`** obligatoire |
-| Heights variables complexes | `FlashList` avec `overrideItemLayout` |
+| Heights variables complexes | `FlashList` (dimensionnement automatique) |
 
-> **Note :** `FlashList` ne supporte pas `getItemLayout` ; utiliser `overrideItemLayout` à la place.
+> **Note :** en v2, `overrideItemLayout` ne sert plus qu'à définir le `span` (plus la taille).
 
 ---
 
@@ -407,7 +394,8 @@ Animated.timing(fadeAnim, {
 npx expo install react-native-reanimated  # installe ^4.0.0 pour RN 0.85+
 
 # Bare React Native — installer les deux packages + mettre à jour babel.config.js
-npm install react-native-reanimated@^4.0.0 react-native-worklets@^2.0.0
+# Aligner les versions : Reanimated 4.7.x -> worklets 0.13.x, 4.8.x -> 0.14.x
+npm install react-native-reanimated react-native-worklets
 # babel.config.js : remplacer 'react-native-reanimated/plugin' par 'react-native-worklets/plugin'
 ```
 
@@ -768,7 +756,7 @@ if (__DEV__ && Platform.OS !== 'web') {
 
 ### Lists
 - [ ] FlatList optimisé (windowSize, etc.) pour < 50 items
-- [ ] **FlashList** (`@shopify/flash-list`) pour > 50 items — `estimatedItemSize` + `keyExtractor`
+- [ ] **FlashList** (`@shopify/flash-list`) pour > 50 items — `keyExtractor`
 - [ ] getItemLayout si hauteur fixe (FlatList uniquement)
 - [ ] renderItem memoized
 - [ ] Pagination pour grandes listes

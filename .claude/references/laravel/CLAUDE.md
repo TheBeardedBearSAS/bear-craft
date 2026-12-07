@@ -1,7 +1,8 @@
 # Laravel 13 — Framework Reference
 
-**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.42.0 au 2026-11-11)
+**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.45.0 au 2026-12-07)
 **PHP :** 8.3+ (8.5 recommandé)
+**Plancher de sécurité :** `laravel/framework` >= 13.45.0 (12.x : >= 12.75.0), dont CVE-2026-142610 — détail dans `security.md`
 **Sources :** https://laravel.com/docs/13.x/releases
 
 ---
@@ -31,12 +32,12 @@
 ### Vector Search Natif
 - Support pgvector pour PostgreSQL
 - Recherche sémantique, RAG (Retrieval-Augmented Generation)
-- https://laravel.com/docs/13.x/vector-search
+- https://laravel.com/docs/13.x/search#semantic-vector-search
 
 ### Passkey Authentication
-- WebAuthn intégré dans Breeze, Jetstream, Fortify
+- WebAuthn fourni par Fortify (`Features::passkeys()`)
 - Authentification sans mot de passe
-- https://laravel.com/docs/13.x/passkey
+- https://laravel.com/docs/13.x/fortify#passkeys
 
 ### Pest 5 Mutation Testing
 - Mutation Testing natif pour garantir la qualité des tests
@@ -44,11 +45,11 @@
 
 ### Arch Presets
 - Tests d'architecture préconfigurés pour Laravel
-- https://laravel.com/docs/13.x/testing#architecture-presets
+- https://pestphp.com/docs/arch-testing
 
 ### Team Management Amélioré
-- Rôles et permissions plus granulaires dans Jetstream
-- https://laravel.com/docs/13.x/teams
+- Support des équipes dans les starter kits officiels
+- https://laravel.com/docs/13.x/starter-kits#teams
 
 ---
 
@@ -169,9 +170,7 @@ php artisan test --coverage --min=80
 ### Architecture Tests avec Presets
 
 ```php
-use Pest\Arch\Preset;
-
-uses(Preset::laravel());
+arch()->preset()->laravel();
 
 arch('Actions are final')->expect('App\Actions')->toBeFinal();
 ```

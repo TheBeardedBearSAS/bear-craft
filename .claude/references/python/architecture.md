@@ -1,7 +1,7 @@
 # Python Architecture - Clean Architecture & Hexagonal
 
-> **Version de référence :** Python **3.15 (stable, 3.15.0 — 9 oct. 2026)** — socle minimal 3.14+ (3.14.8).
-> FastAPI **~0.143.x** — Python **3.10+ minimum**, Pydantic v2 obligatoire (v1 dépréciée, incompatible Python 3.14).
+> **Version de référence :** Python **3.15 (stable, 3.15.2 — correctif de sécurité du 25 oct. 2026)** — socle minimal 3.14+ (3.14.10).
+> FastAPI **~0.165.x** — Python **3.11+ minimum**, Pydantic v2 obligatoire (v1 dépréciée, incompatible Python 3.14).
 > Pydantic **>=2.9, 2.14.x recommandé** — Pydantic v1 non supportée avec Python 3.14.
 
 ## Fundamental Principles

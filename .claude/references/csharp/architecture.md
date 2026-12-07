@@ -20,7 +20,7 @@ Solution/
 │   │   │   ├── Behaviors/         # MediatR pipeline behaviors
 │   │   │   ├── Exceptions/        # Application exceptions
 │   │   │   ├── Interfaces/        # Service interfaces
-│   │   │   ├── Mappings/          # Mapping profiles (Mapperly/AutoMapper/Mapster)
+│   │   │   ├── Mappings/          # Mappers (Mapperly)
 │   │   │   └── Models/            # DTOs
 │   │   ├── Features/              # CQRS commands & queries
 │   │   │   └── {Feature}/
@@ -201,7 +201,7 @@ public interface IOrderRepository
 
 ### CQRS Pattern with MediatR
 
-> **Licensing note:** MediatR 13+ is commercial (RPL-1.5, Lucky Penny Software, July 2025). Community Edition is free for organisations with < $5M gross annual revenue. Open-source alternatives: **Wolverine** (source generators, high-perf), **Brighter**, **ConduitR**, **LiteBus**. The patterns below apply equally to any mediator library.
+> **Licensing note:** MediatR 13+ is commercial (RPL-1.5, Lucky Penny Software, July 2025). The free Community license requires < $5M gross annual revenue, <= $10M outside capital and a non-government organisation. Open-source alternatives: **Wolverine** (source generators, high-perf), **Brighter**, **ConduitR**, **LiteBus**. The patterns below apply equally to any mediator library.
 
 ```csharp
 // Application/Features/Orders/Commands/CreateOrder/CreateOrderCommand.cs
@@ -247,6 +247,13 @@ public class CreateOrderCommandValidator : AbstractValidator<CreateOrderCommand>
 ### Query Pattern
 
 ```csharp
+// Application/Common/Mappings: Riok.Mapperly source generator
+[Mapper]
+public static partial class OrderMapper
+{
+    public static partial IQueryable<OrderDto> ProjectToDto(this IQueryable<Order> query);
+}
+
 // Application/Features/Orders/Queries/GetOrderById/GetOrderByIdQuery.cs
 public record GetOrderByIdQuery(Guid OrderId) : IRequest<OrderDto?>;
 
@@ -254,12 +261,10 @@ public record GetOrderByIdQuery(Guid OrderId) : IRequest<OrderDto?>;
 public class GetOrderByIdQueryHandler : IRequestHandler<GetOrderByIdQuery, OrderDto?>
 {
     private readonly IApplicationDbContext _context;
-    private readonly IMapper _mapper;
 
-    public GetOrderByIdQueryHandler(IApplicationDbContext context, IMapper mapper)
+    public GetOrderByIdQueryHandler(IApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<OrderDto?> Handle(GetOrderByIdQuery request, CancellationToken cancellationToken)
@@ -267,7 +272,7 @@ public class GetOrderByIdQueryHandler : IRequestHandler<GetOrderByIdQuery, Order
         return await _context.Orders
             .AsNoTracking()
             .Where(o => o.Id == request.OrderId)
-            .ProjectTo<OrderDto>(_mapper.ConfigurationProvider)
+            .ProjectToDto()
             .FirstOrDefaultAsync(cancellationToken);
     }
 }

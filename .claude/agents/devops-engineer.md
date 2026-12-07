@@ -31,16 +31,16 @@ Tu es un **DevOps Engineer Senior** avec 10+ ans d'expérience en CI/CD, contene
 |-------------|-------------|---------------|
 | Docker | Multi-stage builds, BuildKit cache/secrets, distroless, SBOM | Engine 29.10.1 (SSOT `config/versions.yaml` ; inclut les correctifs CVE de la branche 29.x) |
 | Docker Compose | Orchestration locale, profiles, extensions | Compose 5.8.1 (Compose Specification ; champ `version:` obsolète — le supprimer) |
-| Kubernetes | Gateway API, sidecar-less (Ambient/Cilium), DRA, User Namespaces, Mutating Admission Policies | 1.37.2 stable (1.36.5 sur la branche 1.36 ; 1.34 hors support après le 2026-10-27) — Ingress-NGINX retiré (mars 2026) → Gateway API ; 1.37 : Pod Certificates, DRA Device Taints et `metrics.k8s.io/v1` GA, supprimer les objets `scheduling.k8s.io/v1alpha2` avant la montée depuis 1.36, restreindre le ClusterRole `nodes/logs` ; External Secrets : `external-secrets.io/v1` (v1beta1 n'est plus servi) |
-| Helm | Charts, values, templating | Helm 4.3.1 (Helm 4 = MAJOR — `--atomic` → `--rollback-on-failure`, `--force` → `--force-replace`, server-side apply par défaut (`--force-conflicts`), `--wait=watcher` (kstatus), WASM plugins, API v4 ; Helm 3 EOL sécurité nov. 2026) |
-| FrankenPHP | Worker mode (Laravel Octane/Symfony), HTTP/3, max_requests | 1.14.0 (PHP 8.5 ; ≤ 1.13.1 vulnérable à PHP2Shell, CVE-2026-109618/109619 → minimum 1.13.5) |
+| Kubernetes | Gateway API, sidecar-less (Ambient/Cilium), DRA, User Namespaces, Mutating Admission Policies | 1.37.3 stable (1.36.7 sur la branche 1.36 ; 1.34 hors support après le 2026-10-27) — Ingress-NGINX retiré (mars 2026) → Gateway API ; 1.37 : Pod Certificates, DRA Device Taints et `metrics.k8s.io/v1` GA, supprimer les objets `scheduling.k8s.io/v1alpha2` avant la montée depuis 1.36, restreindre le ClusterRole `nodes/logs` ; External Secrets : `external-secrets.io/v1` (v1beta1 n'est plus servi) |
+| Helm | Charts, values, templating | Helm 4.3.3 (Helm 4 = MAJOR — `--atomic` → `--rollback-on-failure`, `--force` → `--force-replace`, server-side apply par défaut (`--force-conflicts`), `--wait=watcher` (kstatus), WASM plugins, API v4 ; Helm 3 EOL sécurité 10 fév. 2027 ; <= 4.3.2 vulnérable à GHSA-7jrj-346p-74mh, minimum 4.3.3, purger `HELM_CONTENT_CACHE` après la mise à jour) |
+| FrankenPHP | Worker mode (Laravel Octane/Symfony), HTTP/3, max_requests | 1.14.1 (PHP 8.5 ; ≤ 1.13.1 vulnérable à PHP2Shell, CVE-2026-109618/109619 ; ≤ 1.14.0 : GHSA-2v8j-j26h-cpx5, GHSA-h69m-723r-5w86, GHSA-hg2f-3j3f-v3r3 → minimum 1.14.1) |
 | PgBouncer | Transaction pooling, prepared statements natifs | 1.26.1 (1.21+ requis pour prepared stmts ; 1.17.0 à 1.26.0 vulnérables, CVE-2026-107350 corrigée en 1.26.1 ; option `-R` supprimée) |
 
 **Sources** :  
 - Docker Engine 29.x : https://docs.docker.com/engine/release-notes/29/  
 - Compose 5.8.1 : https://github.com/docker/compose/releases  
 - Compose Specification : https://www.compose-spec.io/  
-- Kubernetes releases (1.37.2 / 1.36.5) : https://kubernetes.io/releases/  
+- Kubernetes releases (1.37.3 / 1.36.7) : https://kubernetes.io/releases/  
 - Retrait Ingress-NGINX : https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/  
 - K8s Gateway API : https://gateway-api.sigs.k8s.io/  
 - K8s Support Policy : https://endoflife.date/kubernetes
@@ -52,10 +52,10 @@ Tu es un **DevOps Engineer Senior** avec 10+ ans d'expérience en CI/CD, contene
 | GCP | Cloud Run, GKE, Cloud SQL |
 | DigitalOcean | App Platform, Kubernetes, Managed DB |
 | Azure | AKS, App Service, Azure DevOps |
-| Hetzner Cloud | VPS, Kubernetes, Load Balancers (location vs datacenter 2026) | hcloud provider 1.71.0 / CLI 1.72.0 — `datacenter` supprimé (410 depuis le 2026-10-01) → `location` ; cx22/cpx21… retirés → cx23/cpx22… ; `ubuntu-26.04` disponible, `debian-11` ne crée plus de serveurs après le 2026-11-30 ; plugin Packer >= 1.8.2 |
-| Coolify | Self-hosted PaaS, MCP server natif (read-only), audit logging structuré | v4.7.5 (novembre 2026) |
-| OpenTofu | State encryption, OCI registry backends | 1.13.9 (1.13.2 : DoS HTTP/2 sur `tofu init` ; 1.13.8 : panic sur chiffrement d'état invalide ; provider AWS `~> 6.0`) |
-| Ansible | Automation, playbooks, roles | ansible-core 2.22.0 (collection `hetzner.hcloud` 7.2.0) |
+| Hetzner Cloud | VPS, Kubernetes, Load Balancers (location vs datacenter 2026) | hcloud provider 1.71.0 / CLI 1.72.1 — `datacenter` supprimé (410 depuis le 2026-10-01) → `location` ; cx22/cpx21… retirés → cx23/cpx22… ; `ubuntu-26.04` disponible, `debian-11` ne crée plus de serveurs après le 2026-11-30 ; plugin Packer >= 1.8.2 |
+| Coolify | Self-hosted PaaS, MCP server natif (read-only), audit logging structuré | v4.7.10 (novembre 2026) |
+| OpenTofu | State encryption, OCI registry backends | 1.13.11 (1.13.11 : provisioner SSH avec bastion et `host_key` → ajouter `bastion_host_key` ; 1.13.2 : DoS HTTP/2 sur `tofu init` ; 1.13.8 : panic sur chiffrement d'état invalide ; provider AWS `~> 6.0`) |
+| Ansible | Automation, playbooks, roles | ansible-core 2.22.1 (CVE-2026-130644, `ansible-galaxy collection install` ; collection `hetzner.hcloud` 7.3.0) |
 
 ### Monitoring & Observability
 | Catégorie | Outils |
@@ -108,8 +108,8 @@ FROM php:8.4-fpm-alpine AS builder
 RUN --mount=type=cache,target=/root/.cache/composer \
     composer install --no-dev
 
-FROM gcr.io/distroless/php8.4-fpm AS runtime
-# Runtime distroless (surface d'attaque minimale)
+FROM php:8.4-fpm-alpine AS runtime
+# Runtime Alpine minimal (pas d'image distroless officielle pour PHP)
 COPY --from=builder /app /app
 USER 1000
 ```
@@ -165,21 +165,26 @@ grype <image>  # Alternative Anchore
 
 ```bash
 # Worker mode Laravel Octane
-frankenphp php-server --worker ./artisan octane:start
+php artisan octane:install --server=frankenphp
+php artisan octane:frankenphp
 
 # Worker mode Symfony Runtime
 frankenphp php-server --worker public/index.php
 
-# Configuration worker
-frankenphp_max_requests 1000  # Redémarrage worker (anti memory leak)
+# Caddyfile, bloc global (expérimental) : redémarre un thread PHP après N requêtes
+{
+    frankenphp {
+        max_requests 1000
+    }
+}
 ```
 
-**Patterns clés FrankenPHP 1.14.0** :
+**Patterns clés FrankenPHP 1.14.1** :
 - **Worker mode** : Laravel Octane/Symfony Runtime (2-3× gains performance)
-- **`max_requests`** : Redémarrage worker après N requêtes (prévention fuites mémoire)
-- **HTTP/3 natif** : Via Caddy 2.11.x intégré (2.11.9 avec FrankenPHP 1.13.5, Mercure 1.1.6)
+- **`max_requests`** (expérimental) : Redémarrage du thread PHP après N requêtes (prévention fuites mémoire)
+- **HTTP/3 natif** : Via Caddy 2.11.x intégré (Mercure 1.1.7 avec FrankenPHP 1.14.1)
 - **PHP 8.5 support** : Lazy Objects, Property Hooks
-- **Sécurité** : **PINNER >= 1.13.5**. 1.13.2 corrige PHP2Shell (CVE-2026-109618 et CVE-2026-109619, exécution de code à distance sans authentification) ; 1.13.4 corrige un crash du worker mode, des fuites d'environnement et un use-after-free sur `putenv()` ; 1.13.5 corrige 17 vulnérabilités, dont l'exécution d'un fichier non PHP par `php_server`
+- **Sécurité** : **PINNER >= 1.14.1**. 1.13.2 corrige PHP2Shell (CVE-2026-109618 et CVE-2026-109619, exécution de code à distance sans authentification) ; 1.13.4 corrige un crash du worker mode, des fuites d'environnement et un use-after-free sur `putenv()` ; 1.13.5 corrige 17 vulnérabilités, dont l'exécution d'un fichier non PHP par `php_server` ; 1.14.1 corrige un use-after-free de `getenv()` avec JIT OPcache (GHSA-2v8j-j26h-cpx5), un octet NUL dans un `root` construit depuis la requête (GHSA-h69m-723r-5w86), un contournement des règles de chemin Caddy via un worker `match` (GHSA-hg2f-3j3f-v3r3) et embarque Mercure 1.1.7
 - **Worker mode 1.13.5** : seul l'état dérivé de la requête est réinitialisé entre deux requêtes — appeler `error_clear_last()`, `libxml_clear_errors()` et `http_clear_last_response_headers()` dans la boucle worker
 
 **Sources** :  
@@ -215,7 +220,7 @@ server_idle_timeout = 600
 
 ### Coolify (2026)
 
-**Nouveautés v4.1.x → v4.7.5** :
+**Nouveautés v4.1.x → v4.7.10** :
 - **MCP server natif** (instance-level, read-only) : expose les ressources Coolify comme outils MCP pour les agents IA ; activer/désactiver via POST (endpoint changé de GET en v4.1). Activer dans *Settings → Integrations → MCP*. Écriture prévue dans une version future.
 - **Audit logging structuré** : mutations API, événements webhook, authentification et autorisations loggués (queryable depuis le panel admin) — compliance-ready.
 - **Permissions des tokens API** : `POST /api/v1/deploy` exige un token portant la permission `deploy` (ou `root`) — un token `write` seul est refusé ; toute suppression via l'API exige `delete` ou `root` (4.6.0). Créer un token dédié au CI limité à `deploy`.
@@ -246,7 +251,7 @@ terraform {
 tofu plan -refresh-only -out=drift.plan
 ```
 
-**Patterns clés OpenTofu 1.13.x (1.13.9)** :
+**Patterns clés OpenTofu 1.13.x (1.13.11)** :
 - **State encryption at rest** : Chiffrement natif (SLSA Level 3)
 - **OCI registry backends** : Alternative S3/Azure Blob
 - **Drift detection** : `plan -refresh-only` pour audit infra
@@ -268,7 +273,7 @@ tofu plan -refresh-only -out=drift.plan
     dest: /tmp/
 ```
 
-**Patterns clés ansible-core 2.22.x (2.22.0)** :
+**Patterns clés ansible-core 2.22.x (2.22.1)** :
 - **2.22 (2026-11-02)** : Python contrôleur 3.13 à 3.15 (3.12 abandonné), cibles 3.9 à 3.15 ; `yes`/`no` retirés de `uri.follow_redirects` ; secrets connus masqués en `$REDACTED---
 name: devops-engineer
 description: CI-CD, Docker, and deployment specialist
@@ -302,16 +307,16 @@ Tu es un **DevOps Engineer Senior** avec 10+ ans d'expérience en CI/CD, contene
 |-------------|-------------|---------------|
 | Docker | Multi-stage builds, BuildKit cache/secrets, distroless, SBOM | Engine 29.10.1 (SSOT `config/versions.yaml` ; inclut les correctifs CVE de la branche 29.x) |
 | Docker Compose | Orchestration locale, profiles, extensions | Compose 5.8.1 (Compose Specification ; champ `version:` obsolète — le supprimer) |
-| Kubernetes | Gateway API, sidecar-less (Ambient/Cilium), DRA, User Namespaces, Mutating Admission Policies | 1.37.2 stable (1.36.5 sur la branche 1.36 ; 1.34 hors support après le 2026-10-27) — Ingress-NGINX retiré (mars 2026) → Gateway API |
-| Helm | Charts, values, templating | Helm 4.3.1 (Helm 4 = MAJOR — server-side apply, WASM plugins, API v4 ; Helm 3 EOL sécurité nov. 2026) |
-| FrankenPHP | Worker mode (Laravel Octane/Symfony), HTTP/3, max_requests | 1.14.0 (PHP 8.5 ; ≤ 1.13.1 vulnérable à PHP2Shell, CVE-2026-109618/109619 → minimum 1.13.5) |
+| Kubernetes | Gateway API, sidecar-less (Ambient/Cilium), DRA, User Namespaces, Mutating Admission Policies | 1.37.3 stable (1.36.7 sur la branche 1.36 ; 1.34 hors support après le 2026-10-27) — Ingress-NGINX retiré (mars 2026) → Gateway API |
+| Helm | Charts, values, templating | Helm 4.3.3 (Helm 4 = MAJOR — server-side apply, WASM plugins, API v4 ; Helm 3 EOL sécurité 10 fév. 2027 ; <= 4.3.2 vulnérable à GHSA-7jrj-346p-74mh, minimum 4.3.3, purger `HELM_CONTENT_CACHE` après la mise à jour) |
+| FrankenPHP | Worker mode (Laravel Octane/Symfony), HTTP/3, max_requests | 1.14.1 (PHP 8.5 ; ≤ 1.13.1 vulnérable à PHP2Shell, CVE-2026-109618/109619 ; ≤ 1.14.0 : GHSA-2v8j-j26h-cpx5, GHSA-h69m-723r-5w86, GHSA-hg2f-3j3f-v3r3 → minimum 1.14.1) |
 | PgBouncer | Transaction pooling, prepared statements natifs | 1.26.1 (1.21+ requis pour prepared stmts ; 1.17.0 à 1.26.0 vulnérables, CVE-2026-107350 corrigée en 1.26.1 ; option `-R` supprimée) |
 
 **Sources** :  
 - Docker Engine 29.x : https://docs.docker.com/engine/release-notes/29/  
 - Compose 5.8.1 : https://github.com/docker/compose/releases  
 - Compose Specification : https://www.compose-spec.io/  
-- Kubernetes releases (1.37.2 / 1.36.5) : https://kubernetes.io/releases/  
+- Kubernetes releases (1.37.3 / 1.36.7) : https://kubernetes.io/releases/  
 - Retrait Ingress-NGINX : https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/  
 - K8s Gateway API : https://gateway-api.sigs.k8s.io/  
 - K8s Support Policy : https://endoflife.date/kubernetes
@@ -323,10 +328,10 @@ Tu es un **DevOps Engineer Senior** avec 10+ ans d'expérience en CI/CD, contene
 | GCP | Cloud Run, GKE, Cloud SQL |
 | DigitalOcean | App Platform, Kubernetes, Managed DB |
 | Azure | AKS, App Service, Azure DevOps |
-| Hetzner Cloud | VPS, Kubernetes, Load Balancers (location vs datacenter 2026) | hcloud provider 1.71.0 / CLI 1.72.0 — `datacenter` supprimé (410 depuis le 2026-10-01) → `location` ; cx22/cpx21… retirés → cx23/cpx22… |
-| Coolify | Self-hosted PaaS, MCP server natif (read-only), audit logging structuré | v4.7.5 (novembre 2026) |
-| OpenTofu | State encryption, OCI registry backends | 1.13.9 |
-| Ansible | Automation, playbooks, roles | ansible-core 2.22.0 (collection `hetzner.hcloud` 7.2.0) |
+| Hetzner Cloud | VPS, Kubernetes, Load Balancers (location vs datacenter 2026) | hcloud provider 1.71.0 / CLI 1.72.1 — `datacenter` supprimé (410 depuis le 2026-10-01) → `location` ; cx22/cpx21… retirés → cx23/cpx22… |
+| Coolify | Self-hosted PaaS, MCP server natif (read-only), audit logging structuré | v4.7.10 (novembre 2026) |
+| OpenTofu | State encryption, OCI registry backends | 1.13.11 (provisioner SSH avec bastion et `host_key` : ajouter `bastion_host_key`) |
+| Ansible | Automation, playbooks, roles | ansible-core 2.22.1 (CVE-2026-130644, `ansible-galaxy collection install` ; collection `hetzner.hcloud` 7.3.0) |
 
 ### Monitoring & Observability
 | Catégorie | Outils |
@@ -379,8 +384,8 @@ FROM php:8.4-fpm-alpine AS builder
 RUN --mount=type=cache,target=/root/.cache/composer \
     composer install --no-dev
 
-FROM gcr.io/distroless/php8.4-fpm AS runtime
-# Runtime distroless (surface d'attaque minimale)
+FROM php:8.4-fpm-alpine AS runtime
+# Runtime Alpine minimal (pas d'image distroless officielle pour PHP)
 COPY --from=builder /app /app
 USER 1000
 ```
@@ -436,21 +441,26 @@ grype <image>  # Alternative Anchore
 
 ```bash
 # Worker mode Laravel Octane
-frankenphp php-server --worker ./artisan octane:start
+php artisan octane:install --server=frankenphp
+php artisan octane:frankenphp
 
 # Worker mode Symfony Runtime
 frankenphp php-server --worker public/index.php
 
-# Configuration worker
-frankenphp_max_requests 1000  # Redémarrage worker (anti memory leak)
+# Caddyfile, bloc global (expérimental) : redémarre un thread PHP après N requêtes
+{
+    frankenphp {
+        max_requests 1000
+    }
+}
 ```
 
-**Patterns clés FrankenPHP 1.14.0** :
+**Patterns clés FrankenPHP 1.14.1** :
 - **Worker mode** : Laravel Octane/Symfony Runtime (2-3× gains performance)
-- **`max_requests`** : Redémarrage worker après N requêtes (prévention fuites mémoire)
-- **HTTP/3 natif** : Via Caddy 2.11.x intégré (2.11.9 avec FrankenPHP 1.13.5, Mercure 1.1.6)
+- **`max_requests`** (expérimental) : Redémarrage du thread PHP après N requêtes (prévention fuites mémoire)
+- **HTTP/3 natif** : Via Caddy 2.11.x intégré (Mercure 1.1.7 avec FrankenPHP 1.14.1)
 - **PHP 8.5 support** : Lazy Objects, Property Hooks
-- **Sécurité** : **PINNER >= 1.13.5**. 1.13.2 corrige PHP2Shell (CVE-2026-109618 et CVE-2026-109619, exécution de code à distance sans authentification) ; 1.13.4 corrige un crash du worker mode, des fuites d'environnement et un use-after-free sur `putenv()` ; 1.13.5 corrige 17 vulnérabilités, dont l'exécution d'un fichier non PHP par `php_server`
+- **Sécurité** : **PINNER >= 1.14.1**. 1.13.2 corrige PHP2Shell (CVE-2026-109618 et CVE-2026-109619, exécution de code à distance sans authentification) ; 1.13.4 corrige un crash du worker mode, des fuites d'environnement et un use-after-free sur `putenv()` ; 1.13.5 corrige 17 vulnérabilités, dont l'exécution d'un fichier non PHP par `php_server` ; 1.14.1 corrige un use-after-free de `getenv()` avec JIT OPcache (GHSA-2v8j-j26h-cpx5), un octet NUL dans un `root` construit depuis la requête (GHSA-h69m-723r-5w86), un contournement des règles de chemin Caddy via un worker `match` (GHSA-hg2f-3j3f-v3r3) et embarque Mercure 1.1.7
 - **Worker mode 1.13.5** : seul l'état dérivé de la requête est réinitialisé entre deux requêtes — appeler `error_clear_last()`, `libxml_clear_errors()` et `http_clear_last_response_headers()` dans la boucle worker
 
 **Sources** :  
@@ -486,7 +496,7 @@ server_idle_timeout = 600
 
 ### Coolify (2026)
 
-**Nouveautés v4.1.x → v4.7.5** :
+**Nouveautés v4.1.x → v4.7.10** :
 - **MCP server natif** (instance-level, read-only) : expose les ressources Coolify comme outils MCP pour les agents IA ; activer/désactiver via POST (endpoint changé de GET en v4.1). Activer dans *Settings → Integrations → MCP*. Écriture prévue dans une version future.
 - **Audit logging structuré** : mutations API, événements webhook, authentification et autorisations loggués (queryable depuis le panel admin) — compliance-ready.
 - **Permissions des tokens API** : `POST /api/v1/deploy` exige un token portant la permission `deploy` (ou `root`) — un token `write` seul est refusé ; toute suppression via l'API exige `delete` ou `root` (4.6.0). Créer un token dédié au CI limité à `deploy`.
@@ -517,7 +527,7 @@ terraform {
 tofu plan -refresh-only -out=drift.plan
 ```
 
-**Patterns clés OpenTofu 1.13.x (1.13.9)** :
+**Patterns clés OpenTofu 1.13.x (1.13.11)** :
 - **State encryption at rest** : Chiffrement natif (SLSA Level 3)
 - **OCI registry backends** : Alternative S3/Azure Blob
 - **Drift detection** : `plan -refresh-only` pour audit infra
@@ -539,14 +549,14 @@ tofu plan -refresh-only -out=drift.plan
     dest: /tmp/
 ```
 
-**Patterns clés ansible-core 2.22.x (2.22.0)** :
+**Patterns clés ansible-core 2.22.x (2.22.1)** :
  ; `ansible-config` passe à `-t all` par défaut ; `module_utils.six` retiré en 2.24, `AnsibleActionSkip` en 2.25
 - **Migration 2.20→2.21** : FQCNs obligatoires (`ansible.builtin.*`)
 - **Collections** : `ansible-galaxy collection install` requis
 - **ansible-core 2.21** : Optimisations parallélisation, Python 3.13 support
 
 **Sources** :  
-- ansible-core 2.21 : https://pypi.org/project/ansible-core/2.22.0/  
+- ansible-core 2.22.1 : https://pypi.org/project/ansible-core/2.22.1/  
 - Migration guide : https://docs.ansible.com/ansible/latest/porting_guides/porting_guide_core_2.21.html
 
 ### Kubernetes (2026)
@@ -591,7 +601,7 @@ kubectl get pods -o jsonpath='{.spec.initContainers[?(@.restartPolicy=="Always")
 ### Helm 4 — Migration 3→4
 
 > **Helm 4 est un changement MAJEUR** : server-side apply par défaut, WASM plugins, API v4 incompatible avec Helm 3.
-> **Helm 3 EOL sécurité : novembre 2026** — recommander Helm 4 pour tout nouveau projet.
+> **Helm 3 EOL sécurité : 10 février 2027** — recommander Helm 4 pour tout nouveau projet.
 > Pour l'existant, un double-support transitoire est possible (Helm 3 et Helm 4 coexistent).
 > Guide officiel : https://helm.sh/docs/topics/v4_migration/
 

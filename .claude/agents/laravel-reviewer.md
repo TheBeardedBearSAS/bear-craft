@@ -531,7 +531,7 @@ class PostController extends Controller
 {
     public function destroy(Post $post): JsonResponse
     {
-        $this->authorize('delete', $post);
+        Gate::authorize('delete', $post);
         // ...
     }
 }
@@ -760,9 +760,10 @@ class OrderController extends Controller
 - **Policies sur tout endpoint mutatif** : autorisation declarative, pas de verification ad-hoc
 - **Eager loading systematique** : preventLazyLoading() en dev, zero N+1 en prod
 - **Queue pour les operations longues** : emails, PDF, notifications via ShouldQueue
+- **Plancher de sécurité** : laravel/framework >= 13.45.0 (12.x : >= 12.75.0), dont CVE-2026-142610
 - **AI SDK pour LLM** : API unifiee OpenAI/Anthropic/Gemini (https://laravel.com/docs/13.x/ai-sdk)
-- **Vector Search pour RAG** : pgvector pour recherche semantique (https://laravel.com/docs/13.x/vector-search)
-- **Passkey pour auth** : WebAuthn integre dans Breeze/Jetstream/Fortify (https://laravel.com/docs/13.x/passkey)
+- **Vector Search pour RAG** : pgvector pour recherche semantique (https://laravel.com/docs/13.x/search#semantic-vector-search)
+- **Passkey pour auth** : WebAuthn fourni par Fortify (https://laravel.com/docs/13.x/fortify#passkeys)
 
 ---
 

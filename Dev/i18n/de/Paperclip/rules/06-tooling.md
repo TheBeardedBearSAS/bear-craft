@@ -28,34 +28,30 @@ Aus dem Paperclip-Repo inspiziert (anpassen, falls Ihr Projekt abweicht):
 # Installation
 pnpm install
 
-# Entwicklung
-pnpm dev               # Startet Server + Web im Watch-Modus
+# Dev
+pnpm dev               # Dev (Server + UI)
+pnpm dev:server        # Nur Server
+pnpm dev:ui            # Nur UI
 
 # Build
-pnpm build             # Baut Server + Web + Shared
-pnpm build:server
-pnpm build:web
+pnpm build             # Alle Workspaces bauen
+pnpm typecheck         # Typprüfung
 
-# Test
-pnpm test              # Vitest, alle Pakete
+# Tests
+pnpm test              # Tests (Vitest)
 pnpm test:watch
-pnpm test:coverage
-
-# Qualität
-pnpm lint              # ESLint
-pnpm lint:fix
-pnpm typecheck         # tsc --noEmit über Workspaces
-pnpm format            # Prettier --write
+pnpm test:e2e          # Playwright-E2E
 
 # Datenbank
+pnpm db:generate       # Migration erzeugen
 pnpm db:migrate        # Migrationen ausführen
-pnpm db:rollback
-pnpm db:seed           # Dev-Seed-Daten
-pnpm db:reset          # Drop + Migrate + Seed (nur Dev)
+pnpm db:backup         # Datenbank sichern
 
-# Onboarding / Setup (Project-Owner-Flow)
-pnpm paperclip:onboard # Entspricht `npx paperclipai onboard`
+# Onboarding
+pnpm paperclipai onboard   # Entspricht `npx paperclipai onboard`
 ```
+
+> Das Upstream-Monorepo hat weder ein `lint`- noch ein `format`-Skript: Die Befehle `pnpm lint` / `pnpm format` dieser Regeln gelten nur, wenn Ihr Projekt sie definiert.
 
 ---
 
@@ -68,10 +64,12 @@ Aus der Dokumentation: https://docs.paperclip.ing/cli
 npx paperclipai onboard --yes
 
 # Control-Plane-Lebenszyklus
-paperclipai start                  # Startet Control-Plane (Server + Web)
-paperclipai stop
-paperclipai status
-paperclipai logs --tail
+paperclipai run                    # Onboarding + doctor, dann Start
+paperclipai service install        # Hintergrunddienst
+paperclipai service start
+paperclipai service stop
+paperclipai service status
+paperclipai service logs --follow
 
 # Adapter-Registrierung
 paperclipai plugin list
@@ -82,13 +80,13 @@ paperclipai plugin inspect <pluginKey>
 paperclipai plugin examples
 
 # Agent / Company / Approval-Operationen (Subcommands pro Modul)
-paperclipai agent list
-paperclipai agent get --id <agentId>
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
 paperclipai company list
-paperclipai company get --id <companyId>
+paperclipai company get <companyId>
 paperclipai company export|import|delete
 paperclipai approval list|approve|reject|request-revision|comment
-paperclipai activity list
+paperclipai activity list -C <companyId>
 paperclipai worktree ...
 ```
 

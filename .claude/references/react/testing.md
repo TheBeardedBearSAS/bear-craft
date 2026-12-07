@@ -699,12 +699,12 @@ describe('UserManagement Integration', () => {
 
 ## Playwright - E2E Tests
 
-> **Version courante : Playwright 1.60.0** — Nouvelles fonctionnalités : composable fixtures, `toMatchAriaSnapshot()` pour assertions d'accessibilité, MCP server pour intégration Claude Code.
+> **Version courante : Playwright 1.65.2** — Fonctionnalités notables : composable fixtures, `toMatchAriaSnapshot()` pour assertions d'accessibilité, MCP server pour intégration Claude Code.
 
 ### Installation
 
 ```bash
-npm install -D @playwright/test   # @1.60.0
+npm install -D @playwright/test   # @1.65.2
 npx playwright install
 ```
 
@@ -828,7 +828,7 @@ test.describe('Authentication', () => {
 // src/test/utils/customRender.tsx
 import { render, RenderOptions } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-// React Router v7: use 'react-router' — react-router-dom is a compat shim only
+// React Router: import from 'react-router' — react-router-dom is removed in v8
 import { BrowserRouter } from 'react-router';
 
 const AllTheProviders = ({ children }: { children: React.ReactNode }) => {

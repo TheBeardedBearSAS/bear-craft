@@ -64,8 +64,8 @@ module.exports = {
 ### jest.setup.js
 
 ```javascript
-// @testing-library/jest-native/extend-expect est re-exporté par @testing-library/react-native v12+
-// — import séparé non nécessaire.
+// Les matchers Jest sont intégrés à @testing-library/react-native (v12.4+) : aucun import.
+// @testing-library/jest-native est déprécié.
 
 // Mock expo modules
 jest.mock('expo-font');
@@ -91,9 +91,10 @@ afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 ```
 
-**React Native Testing Library 12+ :**
+**React Native Testing Library 14 :**
 
-- Utiliser `userEvent` (async) au lieu de `fireEvent` (sync) pour simuler les interactions réelles.
+- Préférer `userEvent` à `fireEvent` pour simuler les interactions réelles.
+- `render`, `renderHook`, `fireEvent` et `act` sont asynchrones : toujours les `await`. `react-test-renderer` est remplacé par la peer dependency `test-renderer` (React 19+).
 - `screen` queries remplacent les queries destructurées depuis `render()`.
 
 ```typescript
@@ -101,7 +102,7 @@ import { render, screen, userEvent } from '@testing-library/react-native';
 
 it('should submit form', async () => {
   const user = userEvent.setup();
-  render(<LoginForm />);
+  await render(<LoginForm />);
   await user.type(screen.getByLabelText('Email'), 'user@example.com');
   await user.press(screen.getByRole('button', { name: 'Login' }));
   expect(screen.getByText('Welcome')).toBeVisible();
@@ -169,8 +170,8 @@ describe('UsersService', () => {
 ### Testing Library Setup
 
 ```bash
-# @testing-library/react-native v12+ inclut renderHook et act — pas besoin de @testing-library/react-hooks
-npm install --save-dev @testing-library/react-native @testing-library/jest-native
+# @testing-library/react-native inclut renderHook et act — pas besoin de @testing-library/react-hooks
+npm install --save-dev @testing-library/react-native test-renderer
 ```
 
 ### Testing Presentational Components
@@ -181,15 +182,15 @@ import { render, screen, userEvent } from '@testing-library/react-native';
 import { Button } from './Button';
 
 describe('Button', () => {
-  it('should render correctly', () => {
-    render(<Button onPress={() => {}}>Click me</Button>);
+  it('should render correctly', async () => {
+    await render(<Button onPress={() => {}}>Click me</Button>);
     expect(screen.getByText('Click me')).toBeTruthy();
   });
 
   it('should call onPress when pressed', async () => {
     const onPress = jest.fn();
     const user = userEvent.setup();
-    render(<Button onPress={onPress}>Click me</Button>);
+    await render(<Button onPress={onPress}>Click me</Button>);
 
     await user.press(screen.getByRole('button', { name: 'Click me' }));
 
@@ -199,7 +200,7 @@ describe('Button', () => {
   it('should be disabled when disabled prop is true', async () => {
     const onPress = jest.fn();
     const user = userEvent.setup();
-    render(
+    await render(
       <Button onPress={onPress} disabled>
         Click me
       </Button>
@@ -214,35 +215,35 @@ describe('Button', () => {
 
 ### Testing Hooks
 
-> **Depuis `@testing-library/react-native` v12+**, `renderHook` et `act` sont directement exportés par `@testing-library/react-native`. Le package `@testing-library/react-hooks` est **obsolète** et ne doit plus être installé.
+> **`@testing-library/react-native`** : `renderHook` et `act` y sont directement exportés. Le package `@testing-library/react-hooks` est **obsolète** et ne doit plus être installé.
 
 ```typescript
 // hooks/useCounter.test.ts
-// ✅ Utiliser @testing-library/react-native v12+ (renderHook intégré)
+// ✅ Utiliser @testing-library/react-native (renderHook intégré)
 import { renderHook, act } from '@testing-library/react-native';
 // ❌ Ne plus utiliser : import { renderHook, act } from '@testing-library/react-hooks';
 import { useCounter } from './useCounter';
 
 describe('useCounter', () => {
-  it('should initialize with default value', () => {
-    const { result } = renderHook(() => useCounter());
+  it('should initialize with default value', async () => {
+    const { result } = await renderHook(() => useCounter());
     expect(result.current.count).toBe(0);
   });
 
-  it('should increment count', () => {
-    const { result } = renderHook(() => useCounter());
+  it('should increment count', async () => {
+    const { result } = await renderHook(() => useCounter());
 
-    act(() => {
+    await act(() => {
       result.current.increment();
     });
 
     expect(result.current.count).toBe(1);
   });
 
-  it('should decrement count', () => {
-    const { result } = renderHook(() => useCounter(5));
+  it('should decrement count', async () => {
+    const { result } = await renderHook(() => useCounter(5));
 
-    act(() => {
+    await act(() => {
       result.current.decrement();
     });
 
@@ -279,7 +280,7 @@ describe('useUsers', () => {
     const mockUsers = [{ id: '1', name: 'John' }];
     (usersService.getAll as jest.Mock).mockResolvedValue(mockUsers);
 
-    const { result } = renderHook(() => useUsers(), {
+    const { result } = await renderHook(() => useUsers(), {
       wrapper: createWrapper(),
     });
 

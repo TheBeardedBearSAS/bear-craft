@@ -95,7 +95,7 @@ Deptrac ausführen, um Abhängigkeiten zwischen Schichten zu überprüfen:
 docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/deptrac.yaml && echo "✅ deptrac.yaml gefunden" || echo "❌ deptrac.yaml fehlt"
 
 # Deptrac ausführen
-docker run --rm -v $(pwd):/app qossmic/deptrac analyse
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli vendor/bin/deptrac analyse
 ```
 
 Erwartete Deptrac-Konfiguration:
@@ -205,7 +205,7 @@ Hexagonal:
 - Dependency Injection verwenden, um Ports und Adapter zu verbinden
 
 Tools:
-- Deptrac installieren und konfigurieren: composer require --dev qossmic/deptrac-shim
+- Deptrac installieren und konfigurieren: composer require --dev deptrac/deptrac
 - deptrac.yaml mit Abhängigkeitsregeln erstellen
 - Deptrac in CI/CD integrieren
 
@@ -219,7 +219,7 @@ Tools:
 docker run --rm -v $(pwd):/app php:8.5-cli find /app/src -type d -maxdepth 2
 
 # Abhängigkeiten mit Deptrac überprüfen
-docker run --rm -v $(pwd):/app qossmic/deptrac analyse --no-progress
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli vendor/bin/deptrac analyse --no-progress
 
 # Klassen nach Namespace auflisten
 docker run --rm -v $(pwd):/app php:8.5-cli find /app/src -name "*.php" -exec grep -l "namespace" {} \;

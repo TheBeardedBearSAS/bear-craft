@@ -617,7 +617,7 @@ export class SearchComponent {
     "build": "ng build",
     "build:prod": "ng build --configuration=production",
     "test": "ng test",
-    "test:ci": "ng test --no-watch --code-coverage",
+    "test:ci": "ng test --no-watch --coverage",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
     "e2e": "ng e2e",

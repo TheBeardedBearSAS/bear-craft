@@ -5,6 +5,8 @@
 ## Que (Stack y Estructura)
 
 **Stack**: Laravel {{LARAVEL_VERSION}} + PHP {{PHP_VERSION}}
+
+**Versión mínima de seguridad**: `laravel/framework` >= 13.45.0 (12.x: >= 12.75.0), CVE-2026-142610. Ejecutar `composer audit`.
 **Database**: {{DATABASE_TYPE}}
 **Arquitectura**: {{ARCHITECTURE_PATTERN}}
 

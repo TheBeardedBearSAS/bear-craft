@@ -16,7 +16,7 @@ npx eslint . && tsc --noEmit && npx vitest run && npm run lint:vercel-config
 
 - [ ] **Validated against the platform schema** - `npx ajv validate -s schemas/vercel.schema.json -d vercel.json --strict=false`
 - [ ] **No key duplicated from a framework's own config** - check the decision tree in `02-architecture-vercel.md` before adding `headers`/`regions`/`functions`
-- [ ] **No invented `regions` or `functions.maxDuration`/`memory` value** - every non-default value has a concrete, documented reason (YAGNI, rule 05)
+- [ ] **No invented `regions` or `functions.maxDuration` value** - every non-default value has a concrete, documented reason (YAGNI, rule 05); no `memory` key (dashboard setting)
 - [ ] **Existing `vercel.json` never silently overwritten** - a regenerated file was diffed and confirmed against the previous version, not blindly replaced
 
 ### Handler Code

@@ -298,12 +298,11 @@ Verwenden die nativen Komponenten Fabric?
 // SCHLECHT: FlatList ohne Optimierungen
 <FlatList data={items} renderItem={({ item }) => <ItemCard {...item} />} />
 
-// GUT: FlashList mit estimatedItemSize
+// GUT: FlashList (v2 berechnet die Item-Größen automatisch)
 import { FlashList } from '@shopify/flash-list';
 <FlashList
   data={items}
   renderItem={({ item }) => <ItemCard item={item} />}
-  estimatedItemSize={80}
   keyExtractor={item => item.id}
 />
 ```
@@ -501,7 +500,7 @@ import { format } from 'date-fns';
 | **Detox** / **Maestro** | E2E-Tests |
 | **expo-bundle-visualizer** | Analyse der Bundle-Größe |
 | **Reactotron** | Debugging und Profiling |
-| **Flipper** | Netzwerk-Inspektion und Performance |
+| **React Native DevTools** | Netzwerk-Inspektion und Profiling (ersetzt Flipper) |
 | **FlashList** | Performante Listen |
 | **Reanimated** | UI-Thread-Animationen |
 

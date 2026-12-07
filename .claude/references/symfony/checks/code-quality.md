@@ -79,8 +79,6 @@ parameters:
         - src
     excludePaths:
         - src/Kernel.php
-    checkMissingIterableValueType: true
-    checkGenericClassInNonGenericObjectType: true
     reportUnmatchedIgnoredErrors: true
 ```
 

@@ -88,7 +88,7 @@ Voir `security.md` pour le modèle de menace complet sur `envPrefix` et `define(
 ## Library Tooling: `vite-plugin-dts`
 
 ```bash
-npm install -D vite-plugin-dts
+npm install -D vite-plugin-dts @microsoft/api-extractor # api-extractor: required by bundleTypes
 ```
 
 ```typescript
@@ -101,7 +101,7 @@ export default defineConfig({
     dts({
       include: ['src'],
       exclude: ['src/**/*.test.ts'],
-      rollupTypes: true, // Bundles all .d.ts into a single file
+      bundleTypes: true, // Bundles all .d.ts into a single file
       insertTypesEntry: true,
     }),
   ],
@@ -116,7 +116,7 @@ export default defineConfig({
 
 | Option | Effect |
 |--------|--------|
-| `rollupTypes: true` | Bundles every `.d.ts` into a single `dist/my-lib.d.ts` (recommended for public libraries) |
+| `bundleTypes: true` (was `rollupTypes` before v5) | Bundles every `.d.ts` into a single `dist/my-lib.d.ts` (recommended for public libraries) |
 | `insertTypesEntry: true` | Ensures `package.json` `types`/`exports.types` points to a valid entry file |
 | `include` / `exclude` | Must match the actual `src/` tree — a stale glob silently drops declarations (see `check-library-build.md`) |
 
@@ -276,7 +276,7 @@ npm install
 npm install some-runtime-dep
 
 # Add dev dependency
-npm install -D vitest vite-plugin-dts
+npm install -D vitest vite-plugin-dts @microsoft/api-extractor
 
 # Update dependencies
 npm update
@@ -345,6 +345,7 @@ npm run test
   },
   "devDependencies": {
     "vite": "^8.4.0",
+    "@microsoft/api-extractor": "^7.0.0",
     "vite-plugin-dts": "^5.1.0",
     "vitest": "^5.1.0"
   }

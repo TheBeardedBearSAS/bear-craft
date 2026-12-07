@@ -1,5 +1,5 @@
 // Template : Entrée de worker de plugin Paperclip
-// Généré par `npm create paperclip-plugin@latest` ou /bear-paperclip:generate-adapter <nom> plugin.
+// Généré par `npx @paperclipai/create-paperclip-plugin <name>` ou /bear-paperclip:generate-adapter <nom> plugin.
 // Docs : https://docs.paperclip.ing/  SDK : @paperclipai/plugin-sdk
 
 import { definePlugin, runWorker, z } from "@paperclipai/plugin-sdk";
@@ -23,7 +23,7 @@ const plugin = definePlugin({
     // Réagir aux événements de la plateforme
     ctx.events.on("issue.created", async (event) => {
       const cfg = await ctx.config.get();
-      const apiKey = await ctx.secrets.resolve(cfg.apiKeyRef);
+      const apiKey = await ctx.secrets.resolve(cfg.apiKeyRef as string);
 
       const res = await ctx.http.fetch(`${cfg.baseUrl}/issues`, {
         method: "POST",

@@ -16,7 +16,7 @@ Paperclip bietet **zwei Erweiterungspunkte**. Verwechseln Sie sie nicht.
 | SDK | keines für Built-ins erforderlich; kann `@paperclipai/adapter-utils` verwenden | `@paperclipai/plugin-sdk` |
 | Entry-Shape | `export const type, label, models, agentConfigurationDoc` + `./server`, `./ui`, `./cli` Subpaths | `definePlugin({ setup(ctx) })` + `runWorker(...)` |
 | Transport | In-process + gespawnte Child-Prozesse pro Run | JSON-RPC 2.0 über stdio zwischen Host und Worker |
-| Scaffolded via | Kopieren Sie einen existierenden Adapter (`claude-local`, `pi-local`) als Template | `npm create paperclip-plugin@latest` |
+| Scaffolded via | Kopieren Sie einen existierenden Adapter (`claude-local`, `pi-local`) als Template | `npx @paperclipai/create-paperclip-plugin <name>` |
 
 ---
 
@@ -88,9 +88,9 @@ Plugins fügen **Features** hinzu — Integrationen, Sync-Jobs, Dashboards, Laun
 ### Scaffolding
 
 ```bash
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin my-plugin
 # oder
-pnpm create paperclip-plugin
+paperclipai plugin init my-plugin
 ```
 
 ### Entry
@@ -173,10 +173,13 @@ Deklarieren Sie nur die Capabilities, die Sie tatsächlich benötigen — der Ho
 
 ```ts
 import { createTestHarness } from "@paperclipai/plugin-sdk/testing";
+import manifest from "../src/manifest.js";
+import plugin from "../src/worker.js";
 
-const harness = createTestHarness(plugin, { /* options */ });
-await harness.emit({ type: "issue.created", /* ... */ });
-// assertieren auf harness.logs, harness.jobs, ctx calls
+const harness = createTestHarness({ manifest });
+await plugin.definition.setup(harness.ctx);
+await harness.emit("issue.created", { issueId: "iss-1" }, { entityId: "iss-1", entityType: "issue" });
+// assertieren auf harness.logs, harness.activity, harness.metrics
 ```
 
 ### Goldene Regeln
@@ -225,7 +228,7 @@ Der Adapter-/Plugin-Autor **DARF NICHT** versuchen, diese lokal durchzusetzen. N
 
 ## Checklist — Neues Plugin
 
-- [ ] Scaffolded mit `npm create paperclip-plugin@latest`
+- [ ] Scaffolded mit `npx @paperclipai/create-paperclip-plugin <name>`
 - [ ] Manifest deklariert Jobs / Webhooks / Tools / Launcher
 - [ ] Nur die Capabilities, die Sie benötigen, sind deklariert
 - [ ] `setup(ctx)` registriert Handler, abonniert Events, kehrt synchron zurück

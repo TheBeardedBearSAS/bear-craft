@@ -14,6 +14,12 @@
 | Rust (MSRV of Tauri 2.13) | 1.92 |
 | CI action | `tauri-apps/tauri-action` v1 |
 
+**Security floors** (crate, and npm package for the plugins; check `Cargo.lock` and the JS lockfile):
+
+- `tauri` >= 2.11.1: CVE-2026-42184 ([GHSA-7gmj-67g7-phm9](https://github.com/tauri-apps/tauri/security/advisories/GHSA-7gmj-67g7-phm9)), on Windows and Android a remote page could pass as a local origin and invoke commands. Multi-webview apps need >= 2.11.6 ([GHSA-w28w-mhc8-qvjv](https://github.com/tauri-apps/tauri/security/advisories/GHSA-w28w-mhc8-qvjv))
+- `tauri-plugin-fs` / `@tauri-apps/plugin-fs` >= 2.5.2: [GHSA-9g54-6x48-9vpw](https://github.com/tauri-apps/plugins-workspace/security/advisories/GHSA-9g54-6x48-9vpw), WebView data folders reachable when `$APPLOCALDATA` is granted
+- `tauri-plugin-shell` / `@tauri-apps/plugin-shell` >= 2.2.1: CVE-2025-31477 ([GHSA-c9pr-q8gx-3mgp](https://github.com/tauri-apps/plugins-workspace/security/advisories/GHSA-c9pr-q8gx-3mgp)), `open` accepted `file://`, `smb://` or `nfs://`
+
 Keep the Rust crate and the npm package of the same component on the same minor line; mismatches between `@tauri-apps/api` and the `tauri` crate produce IPC or permission errors. Exact versions are pinned in lockfiles (`Cargo.lock`, JS lockfile), and `rust-toolchain.toml` pins the Rust channel.
 
 ## Creating a Project

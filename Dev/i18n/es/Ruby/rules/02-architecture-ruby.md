@@ -86,7 +86,7 @@ class ArticlesController < ApplicationController
     if @article.save
       redirect_to @article, notice: "Article created."
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -94,7 +94,7 @@ class ArticlesController < ApplicationController
     if @article.update(article_params)
       redirect_to @article, notice: "Article updated."
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -118,7 +118,7 @@ end
 Directrices:
 - Solo acciones RESTful (`index show new create edit update destroy`); modela cualquier otro comportamiento como un nuevo recurso (`resource :publication`) en lugar de acciones personalizadas
 - Usa `params.expect` (Rails 8) para los strong parameters
-- Devuelve `status: :unprocessable_entity` cuando falla el renderizado de un formulario y `status: :see_other` tras un `destroy` para que Turbo gestione la respuesta
+- Devuelve `status: :unprocessable_content` cuando falla el renderizado de un formulario y `status: :see_other` tras un `destroy` para que Turbo gestione la respuesta
 - Menos de 10 líneas por acción; delega a partir de ahí
 
 ### Concerns de controlador

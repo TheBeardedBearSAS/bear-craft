@@ -17,7 +17,7 @@ Apply multiple layers of security:
 ### Pydantic for Data Validation
 
 ```python
-from pydantic import BaseModel, Field, EmailStr, SecretStr, validator
+from pydantic import BaseModel, Field, EmailStr, SecretStr, field_validator
 from typing import Annotated
 import re
 
@@ -31,7 +31,8 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: SecretStr = Field(min_length=8, max_length=128)
 
-    @validator("password")
+    @field_validator("password")
+    @classmethod
     def validate_password_strength(cls, v: SecretStr) -> SecretStr:
         password = v.get_secret_value()
         if not re.search(r"[A-Z]", password):
@@ -52,7 +53,8 @@ class SearchQuery(BaseModel):
     page: Annotated[int, Field(ge=1, le=1000)] = 1
     limit: Annotated[int, Field(ge=1, le=100)] = 20
 
-    @validator("query")
+    @field_validator("query")
+    @classmethod
     def sanitize_query(cls, v: str) -> str:
         # Remove potentially dangerous characters
         return re.sub(r"[<>\"';]", "", v).strip()
@@ -526,7 +528,7 @@ pip-audit
 
 # Audit with safety
 pip install safety
-safety check
+safety scan  # account required
 
 # Update vulnerable packages
 pip-audit --fix
@@ -538,11 +540,15 @@ pip-audit --fix
 # pyproject.toml - Pin versions for security
 [project]
 dependencies = [
-    "fastapi>=0.143.0,<1.0.0",
+    "fastapi>=0.165.0,<1.0.0",
     "pydantic>=2.10.0,<3.0.0",
-    "sqlalchemy>=2.0.0,<3.0.0",
+    "sqlalchemy[asyncio]>=2.1.0,<3.0.0",
 ]
 ```
+
+- **Runtime patch level:** require Python **3.15.2+** (or **3.14.10+**): CVE-2026-115557 (distrust compromised eMudhra intermediate CA keys) and CVE-2026-114583 (links replacing the destination in `tarfile.tar_filter`).
+- **FastAPI:** `strict_content_type=True` is the default since 0.132 (CSRF protection): do not disable it without a need. Breaking changes: 0.137 `app.routes` no longer flattens included routers; 0.143 OpenTelemetry exporter setup is opt-in; 0.162.6 drops Python 3.10.
+- **SQLAlchemy 2.1:** `greenlet` is no longer installed by default, hence the `asyncio` extra.
 
 ### Dependabot Configuration
 
@@ -564,7 +570,7 @@ updates:
 
 ### Before Each Release
 
-- [ ] Audit dependencies (`pip-audit`, `safety check`)
+- [ ] Audit dependencies (`pip-audit`, `safety scan`)
 - [ ] No hardcoded secrets in code
 - [ ] All endpoints have proper authentication
 - [ ] Input validation on all user inputs

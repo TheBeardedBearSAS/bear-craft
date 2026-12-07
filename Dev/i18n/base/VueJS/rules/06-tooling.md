@@ -232,7 +232,6 @@ pnpm-lock.yaml
 {
   "recommendations": [
     "Vue.volar",
-    "Vue.vscode-typescript-vue-plugin",
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
@@ -254,8 +253,7 @@ pnpm-lock.yaml
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "vue.server.hybridMode": true
+  "typescript.tsdk": "node_modules/typescript/lib"
 }
 ```
 
@@ -293,15 +291,11 @@ pnpm test
 
 ## Vue Router 5 — File-Based Routing (optional)
 
-Vue Router 5 introduces optional **file-based routing** via `@vue-router/auto` (based on unplugin-vue-router):
-
-```bash
-npm install -D @vue-router/auto unplugin-vue-router
-```
+Vue Router 5 introduces optional **file-based routing** via the `vue-router/vite` plugin, shipped with `vue-router` (`unplugin-vue-router` was merged into it: no extra dependency):
 
 ```typescript
 // vite.config.ts
-import VueRouter from 'unplugin-vue-router/vite';
+import VueRouter from 'vue-router/vite';
 
 export default defineConfig({
   plugins: [
@@ -312,13 +306,14 @@ export default defineConfig({
 ```
 
 ```typescript
-// src/main.ts — use auto-generated router
-import { createRouter, createWebHistory } from 'vue-router/auto';
+// src/main.ts — routes generated from src/pages
+import { createRouter, createWebHistory } from 'vue-router';
+import { routes } from 'vue-router/auto-routes';
 
-const router = createRouter({ history: createWebHistory() });
+const router = createRouter({ history: createWebHistory(), routes });
 ```
 
-> Files in `src/pages/` are automatically mapped to routes. `createRouter` from `vue-router/auto` replaces the manual route array.
+> Files in `src/pages/` are automatically mapped to routes. `routes` from `vue-router/auto-routes` replaces the manual route array.
 
 ## Project Scripts
 
@@ -353,16 +348,16 @@ const router = createRouter({ history: createWebHistory() });
     "@vue/devtools-api": "^8.0.0"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
+    "@types/node": "^22.12.0",
     "@vitejs/plugin-vue": "^6.0.0",
     "@vue/test-utils": "^2.5.1",
     "eslint": "^10.0.0",
     "eslint-plugin-vue": "^10.0.0",
     "prettier": "^3.0.0",
-    "typescript": "~5.4.0",
+    "typescript": "~6.0.0",
     "vite": "^8.0.0",
     "vitest": "^5.1.0",
-    "vue-tsc": "^2.0.0"
+    "vue-tsc": "^3.4.0"
   }
 }
 ```
@@ -405,14 +400,6 @@ pnpm test:unit
 ```
 
 ## Volar Configuration
-
-### Take Over Mode (Recommended)
-
-For best performance, enable Volar's Take Over Mode:
-
-1. Disable built-in TypeScript extension
-2. Enable Vue - Official extension
-3. Reload VS Code window
 
 ### Explicit Component Types
 

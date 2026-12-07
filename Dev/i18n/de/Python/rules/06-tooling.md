@@ -1,7 +1,7 @@
 # Regel 06: Tooling
 
-> **Referenzversion:** Python **3.14 (stabil, 3.14.8+)** — Ruff 0.17+, pytest 9.x (Python 3.9 wird nicht mehr unterstützt).
-> **⚠ JIT (PEP 744):** experimentell in Python 3.14, **standardmäßig deaktiviert**, vor Python 3.15 (Okt. 2026) durch das Python Steering Council erneut zu bewerten. Nicht in Produktion einsetzen.
+> **Referenzversion:** Python **3.15 (stabil, 3.15.2+)**, Mindeststand 3.14.10 — Ruff 0.17+, pytest 9.x (Python 3.9 wird nicht mehr unterstützt).
+> **⚠ JIT (PEP 744):** in Python 3.15 weiterhin experimentell, **standardmäßig deaktiviert**. Nicht in Produktion einsetzen.
 
 Python-Tooling für Codequalität, Testing und Entwicklungs-Workflow.
 
@@ -225,10 +225,10 @@ bandit -r src/ -ll
 pip install safety
 
 # Abhängigkeiten prüfen
-safety check
+safety scan  # Konto erforderlich
 
-# Gegen Requirements-Datei
-safety check -r requirements.txt
+# In der CI, mit API-Schlüssel
+safety --key "$SAFETY_API_KEY" scan
 ```
 
 ## Pre-commit Hooks
@@ -237,7 +237,7 @@ safety check -r requirements.txt
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -245,21 +245,21 @@ repos:
       - id: check-added-large-files
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.1.9
+    rev: v0.17.6
     hooks:
       - id: ruff
         args: [--fix]
 
   - repo: https://github.com/psf/black
-    rev: 23.12.1
+    rev: 26.12.0
     hooks:
       - id: black
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.8.0
+    rev: v2.4.1
     hooks:
       - id: mypy
-        additional_dependencies: [types-all]
+        additional_dependencies: [types-requests, pydantic]
 ```
 
 Installieren:
@@ -311,7 +311,7 @@ type-check:
 
 security-check:
 	bandit -r src/ -ll
-	safety check
+	safety scan
 
 test:
 	pytest tests/

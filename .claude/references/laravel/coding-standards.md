@@ -360,13 +360,15 @@ use App\Http\Requests\StoreOrderRequest;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
+use Illuminate\Support\Facades\Gate;
 
 // Single-action controller (preferred for complex actions)
 class ShipOrderController extends Controller
 {
     public function __invoke(Order $order): JsonResponse
     {
-        $this->authorize('ship', $order);
+        Gate::authorize('ship', $order);
 
         $order->ship();
 
@@ -378,13 +380,13 @@ class ShipOrderController extends Controller
 }
 
 // Resource controller (standard CRUD)
+#[Authorize('viewAny', Order::class, only: ['index'])]
+#[Authorize('create', Order::class, only: ['store'])]
+#[Authorize('view', 'order', only: ['show'])]
+#[Authorize('update', 'order', only: ['update'])]
+#[Authorize('delete', 'order', only: ['destroy'])]
 class OrderController extends Controller
 {
-    public function __construct()
-    {
-        $this->authorizeResource(Order::class, 'order');
-    }
-
     public function index(): JsonResponse
     {
         $orders = Order::query()

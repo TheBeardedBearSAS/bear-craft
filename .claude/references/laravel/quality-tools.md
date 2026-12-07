@@ -24,13 +24,13 @@ parameters:
     ignoreErrors:
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder#'
         - '#Call to an undefined method Illuminate\\Database\\Query\\Builder#'
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
 
     excludePaths:
         - app/Console/Kernel.php
         - app/Http/Kernel.php
 
-    checkMissingIterableValueType: false
-    checkGenericClassInNonGenericObjectType: false
     treatPhpDocTypesAsCertain: false
     reportUnmatchedIgnoredErrors: false
 

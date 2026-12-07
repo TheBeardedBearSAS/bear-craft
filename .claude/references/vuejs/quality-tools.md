@@ -209,7 +209,7 @@ stages:
   - deploy
 
 variables:
-  NODE_VERSION: '20'
+  NODE_VERSION: '22'
 
 .node_template: &node_template
   image: node:${NODE_VERSION}
@@ -219,6 +219,7 @@ variables:
       - node_modules/
       - .pnpm-store/
   before_script:
+    - npm install -g corepack # no longer shipped with Node 25+
     - corepack enable
     - corepack prepare pnpm@latest --activate
     - pnpm config set store-dir .pnpm-store

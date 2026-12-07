@@ -287,7 +287,7 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 
 # Instalar pnpm y dependencias
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN npm install -g pnpm@latest
 RUN pnpm install --frozen-lockfile
 
 # Etapa 2: Builder
@@ -303,7 +303,7 @@ ARG VITE_API_BASE_URL
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 
 # Construir la aplicación
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN npm install -g pnpm@latest
 RUN pnpm build
 
 # Etapa 3: Runner (Producción)

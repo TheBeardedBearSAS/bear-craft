@@ -175,12 +175,12 @@ Selector<Counter, int>(
 ```dart
 // pubspec.yaml
 dependencies:
-  flutter_riverpod: ^3.0.0
-  riverpod_annotation: ^3.0.0
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
 
 dev_dependencies:
   build_runner: ^2.4.0
-  riverpod_generator: ^3.0.0
+  riverpod_generator: ^4.0.10
 
 // Provider
 // Riverpod 3 : StateProvider / StateNotifierProvider sont « legacy » → import 'package:flutter_riverpod/legacy.dart';
@@ -216,6 +216,7 @@ class CounterPage extends ConsumerWidget {
 }
 
 // Riverpod 3.0 Mutations API pour opérations async
+// Expérimentale : l'API peut casser sans version majeure (https://riverpod.dev/docs/concepts2/mutations)
 // Les Mutations sont des objets top-level, pas des méthodes sur state
 final updateOrderMutation = Mutation<Order>();
 
@@ -437,7 +438,7 @@ SIMPLE APP (< 10 screens):
 ✅ Provider ou Riverpod 3.0
 
 MEDIUM APP (10-50 screens):
-✅ Riverpod 3.0 (Mutations API pour async)
+✅ Riverpod 3.0 (Mutations API expérimentale pour async)
 
 COMPLEX APP (> 50 screens):
 ✅ BLoC v9 + Clean Architecture
@@ -446,7 +447,7 @@ EXPERIENCED TEAM:
 ✅ BLoC v9 + Riverpod 3.0 (BLoC pour logique, Riverpod pour DI)
 
 BEGINNER TEAM:
-✅ Riverpod 3.0 seul (Mutations API simplifie async)
+✅ Riverpod 3.0 seul (Mutations API expérimentale simplifie async)
 ```
 
 ---

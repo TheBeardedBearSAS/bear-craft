@@ -116,18 +116,18 @@ describe('agents module (integration)', () => {
 **Plugins** utilisent le harness first-party :
 
 ```ts
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { createTestHarness } from "@paperclipai/plugin-sdk/testing";
-import plugin from "../src/worker";
+import manifest from "../src/manifest.js";
+import plugin from "../src/worker.js";
 
 describe("my plugin", () => {
   it("gère issue.created", async () => {
-    const harness = createTestHarness(plugin, {
-      config: { apiKeyRef: "demo" },
-    });
-    await harness.setup();
-    await harness.emit({ type: "issue.created", entityId: "iss-1" });
-    expect(harness.http.calls).toHaveLength(1);
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(null));
+    const harness = createTestHarness({ manifest, config: { apiKeyRef: "demo" } });
+    await plugin.definition.setup(harness.ctx);
+    await harness.emit("issue.created", { issueId: "iss-1" }, { entityId: "iss-1", entityType: "issue" });
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 });
 ```

@@ -264,7 +264,6 @@ Queue::after(function (JobProcessed $event) {
     // Loguer succès
     Log::info('Job completed', [
         'job' => $event->job->getName(),
-        'duration' => microtime(true) - $event->job->getReservedTime(),
     ]);
 });
 
@@ -337,10 +336,10 @@ composer require ecotone/symfony-bundle
 
 ```php
 // Message
-#[CommandHandler]
 class SendEmailHandler
 {
     #[Asynchronous('async')]
+    #[CommandHandler(endpointId: 'send_email_endpoint')]
     public function handle(SendEmail $command, Mailer $mailer): void
     {
         $mailer->send($command->to, $command->subject, $command->body);

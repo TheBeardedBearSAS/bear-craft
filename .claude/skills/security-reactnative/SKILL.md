@@ -29,4 +29,4 @@ Ce skill fournit les bonnes pratiques de sécurité pour React Native 0.88 avec 
 - ❌ Deep links non validés (injection de navigation)
 - ❌ WebView sans validation de l'origine
 
-**Sources :** [OWASP Mobile Top 10](https://owasp.org/www-project-mobile-top-10/), [RN Security Best Practices](https://reactnative.dev/docs/security)
+**Sources :** [OWASP Mobile Top 10 2024](https://owasp.org/www-project-mobile-top-10/), [RN Security Best Practices](https://reactnative.dev/docs/security)

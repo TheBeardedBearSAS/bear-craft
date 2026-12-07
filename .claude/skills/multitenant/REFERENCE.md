@@ -106,6 +106,17 @@ protected static function booted()
 
 **Validation obligatoire :** Chaque requête SQL DOIT inclure `WHERE tenant_id = :current_tenant`.
 
+**Filet de sécurité (PostgreSQL RLS)** : les filtres applicatifs ne couvrent pas le SQL brut.
+
+```sql
+ALTER TABLE documents ENABLE ROW LEVEL SECURITY;
+ALTER TABLE documents FORCE ROW LEVEL SECURITY; -- s'applique aussi au propriétaire
+CREATE POLICY tenant_isolation ON documents
+  USING (tenant_id = current_setting('app.tenant_id')::uuid);
+-- Dans chaque transaction, avec un rôle ni superuser ni BYPASSRLS :
+SELECT set_config('app.tenant_id', :tenant_id, true);
+```
+
 ---
 
 ## Tier 2 : Dedicated Schema
@@ -144,12 +155,19 @@ class TenantSchemaMiddleware
 {
     public function process(Request $request, RequestHandler $handler): Response
     {
-        $tenantId = $this->resolveTenant($request);
-        $schemaName = "tenant_{$tenantId}";
+        // Tenant issu de l'identité authentifiée, puis lu dans un registre serveur
+        // (liste blanche) : un tenant inconnu lève une exception.
+        $tenant = $this->tenantRegistry->get($this->authenticatedTenantId($request));
 
-        $this->connection->executeStatement("SET search_path TO {$schemaName}");
+        return $this->connection->transactional(function (Connection $conn) use ($tenant, $request, $handler) {
+            // Paramètre lié + quote_ident, limité à la transaction (sûr avec un pool)
+            $conn->executeQuery(
+                "SELECT set_config('search_path', quote_ident(:schema), true)",
+                ['schema' => $tenant->schemaName],
+            );
 
-        return $handler->handle($request);
+            return $handler->handle($request);
+        });
     }
 }
 ```
@@ -157,9 +175,9 @@ class TenantSchemaMiddleware
 **Laravel :**
 
 ```php
-// Dynamic connection
+// Dynamic connection — $tenant vient du registre serveur, jamais de la requête brute
 DB::purge('tenant');
-Config::set('database.connections.tenant.schema', "tenant_{$tenantId}");
+Config::set('database.connections.tenant.schema', $tenant->schemaName);
 DB::reconnect('tenant');
 ```
 
@@ -200,6 +218,7 @@ class TenantConnectionFactory
 {
     public function getConnection(string $tenantId): Connection
     {
+        // $tenantId : validé au préalable contre le registre des tenants
         $config = [
             'dbname' => "tenant_{$tenantId}_prod",
             'user' => 'app_user',
@@ -215,7 +234,7 @@ class TenantConnectionFactory
 **Laravel :**
 
 ```php
-// Multi-database config
+// Multi-database config — $tenantId validé contre le registre des tenants
 Config::set("database.connections.tenant_{$tenantId}", [
     'driver' => 'pgsql',
     'host' => "tenant-{$tenantId}.db.example.com",
@@ -268,10 +287,13 @@ class DocumentVoter extends Voter
 **Laravel (Spatie Permission) :**
 
 ```php
-// Permissions scope par tenant
-$user->givePermissionTo('edit-documents', 'tenant', $tenantId);
+// Permissions par tenant : fonction « teams » ('teams' => true dans config/permission.php)
+setPermissionsTeamId($tenantId);
+$user->unsetRelation('roles')->unsetRelation('permissions'); // après un changement de tenant
 
-if ($user->hasPermissionTo('edit-documents', 'tenant', $tenantId)) {
+$user->givePermissionTo('edit-documents');
+
+if ($user->hasPermissionTo('edit-documents')) {
     // Autoriser
 }
 ```
@@ -320,7 +342,7 @@ class EncryptedField
 ```php
 // Model
 protected $casts = [
-    'credit_card' => Encrypted::class,
+    'credit_card' => 'encrypted', // colonne TEXT ou plus grande
 ];
 
 // Automatiquement chiffré/déchiffré
@@ -336,7 +358,8 @@ echo $user->credit_card;  // Déchiffré automatiquement
 
 ### Checklist sécurité multitenant
 
-- [ ] **Résolution tenant** : Valider le tenant à chaque requête (header, sous-domaine, JWT claim)
+- [ ] **Résolution tenant** : en-tête ou sous-domaine = simple sélecteur ; vérifier côté serveur à chaque requête que l'identité authentifiée appartient au tenant
+- [ ] **RLS** : `ENABLE` + `FORCE`, rôle applicatif ni superuser ni `BYPASSRLS`, contexte posé par transaction
 - [ ] **Isolation SQL** : Tous les SELECT incluent `tenant_id` ou schéma dédié
 - [ ] **Tests d'isolation** : Test unitaire vérifiant qu'un tenant ne peut pas accéder aux données d'un autre
 - [ ] **Audit logs** : Logger tous les accès inter-tenants suspects
@@ -372,7 +395,7 @@ public function testTenantIsolation(): void
 ### Nouveau projet multitenant
 
 - [ ] Choisir le tier d'isolation par défaut (Tier 1 pour MVP)
-- [ ] Configurer résolution tenant (header `X-Tenant-ID`, sous-domaine, JWT)
+- [ ] Configurer la résolution tenant (claim d'un JWT vérifié ; `X-Tenant-ID` ou sous-domaine seulement après contrôle d'appartenance)
 - [ ] Implémenter filtre global SQL (`tenant_id`)
 - [ ] Tests d'isolation (un tenant ne voit pas les données d'un autre)
 - [ ] RBAC/ABAC par tenant
@@ -391,7 +414,7 @@ public function testTenantIsolation(): void
 ## Ressources
 
 - **Multi-Tenant Architecture Guide :** [gainhq.com/blog/multi-tenant-architecture](https://gainhq.com/blog/multi-tenant-architecture/)
-- **OWASP Multitenant :** [owasp.org/www-project-web-security-testing-guide](https://owasp.org/www-project-web-security-testing-guide/)
+- **OWASP Multi-Tenant Security :** [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html)
 - **Symfony Multi-Tenancy :** [symfony.com/doc/current/doctrine.html#multiple-entity-managers](https://symfony.com/doc/current/doctrine.html#multiple-entity-managers)
 - **Laravel Multi-Tenancy :** [tenancyforlaravel.com](https://tenancyforlaravel.com/)
 

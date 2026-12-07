@@ -156,8 +156,8 @@ import { renderHook, act, waitFor } from '@testing-library/react-native';
 import { use{{HOOK_NAME}} } from './use{{HOOK_NAME}}';
 
 describe('use{{HOOK_NAME}}', () => {
-  it('inicializa com valores padrão', () => {
-    const { result } = renderHook(() => use{{HOOK_NAME}}());
+  it('inicializa com valores padrão', async () => {
+    const { result } = await renderHook(() => use{{HOOK_NAME}}());
 
     expect(result.current.data).toBeNull();
     expect(result.current.isLoading).toBe(false);
@@ -165,7 +165,7 @@ describe('use{{HOOK_NAME}}', () => {
   });
 
   it('busca dados com sucesso', async () => {
-    const { result } = renderHook(() => use{{HOOK_NAME}}('param'));
+    const { result } = await renderHook(() => use{{HOOK_NAME}}('param'));
 
     await waitFor(() => {
       expect(result.current.isLoading).toBe(false);
@@ -177,7 +177,7 @@ describe('use{{HOOK_NAME}}', () => {
 
   it('trata erros', async () => {
     // Mock API para lançar erro
-    const { result } = renderHook(() => use{{HOOK_NAME}}('invalid'));
+    const { result } = await renderHook(() => use{{HOOK_NAME}}('invalid'));
 
     await waitFor(() => {
       expect(result.current.isLoading).toBe(false);
@@ -188,7 +188,7 @@ describe('use{{HOOK_NAME}}', () => {
   });
 
   it('refaz fetch de dados', async () => {
-    const { result } = renderHook(() => use{{HOOK_NAME}}());
+    const { result } = await renderHook(() => use{{HOOK_NAME}}());
 
     await act(async () => {
       result.current.refetch();

@@ -95,7 +95,7 @@ fn export(path: String, name: String) -> String {
 ```rust
 // ✅ SAFE: validated name, resolved against an allowed root, no shell
 #[tauri::command]
-fn export(app: tauri::AppHandle, name: String) -> Result<(), Error> {
+async fn export(app: tauri::AppHandle, name: String) -> Result<(), Error> {
     use tauri::Manager;
     let name = validate_file_name(&name)?;            // letters, digits, '-', '_', bounded length
     let dir = app.path().app_data_dir().map_err(Error::from)?;
@@ -138,7 +138,7 @@ Rules:
 - Keep `devCsp` differences out of production
 - **Isolation pattern** (`app.security.pattern` set to `isolation` with a `dir`): an isolation application intercepts and can validate/modify IPC messages before they reach the core. Enable it for apps with many frontend dependencies; keep the isolation script tiny and dependency-free
 - **`app.withGlobalTauri` stays `false`**: it exposes the Tauri API on `window.__TAURI__` for any script (including injected ones). Use `@tauri-apps/api` imports through the bundler instead; enable only for no-bundler setups with a documented reason
-- Restrict the asset protocol scope if enabled; never serve arbitrary local paths
+- Restrict the asset protocol scope if enabled; never serve arbitrary local paths. On Linux (Tauri 2.13), audio and video playback of `asset://` URLs is **not** restricted by `assetProtocol > scope`: enable the protocol only if needed and never build media URLs from untrusted paths ([release 2.13.0](https://github.com/tauri-apps/tauri/releases/tag/tauri-v2.13.0))
 - Do not load remote content in a privileged window; restrict navigation to expected origins
 - Release configuration has no devtools, no debug-only plugins (WebDriver, test helpers) and no verbose logging
 
@@ -153,6 +153,7 @@ Rules:
 ### A08:2025 - Software or Data Integrity Failures: Updater and Code Signing
 
 - **Updater signatures are mandatory and cannot be disabled**: the app verifies every update against the public key in `tauri.conf.json`
+- Set `plugins.updater.pubkey` to the public key content (**not** a file path) and `bundle.createUpdaterArtifacts` to `true` so the bundler produces signed update artifacts (`"v1Compatible"` only while migrating v1 users) ([updater docs](https://v2.tauri.app/plugin/updater/))
 - Generate the keypair once: `tauri signer generate -w ~/.tauri/myapp.key`
 - **The private key is never committed**: keep it in a secret manager and the CI secret store (for example `TAURI_SIGNING_PRIVATE_KEY`), with a secure offline backup. **Losing it means no further updates can ever be delivered** to installed apps
 - Updater endpoints use HTTPS only

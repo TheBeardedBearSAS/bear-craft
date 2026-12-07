@@ -6,6 +6,8 @@
 
 **Stack**: Laravel {{LARAVEL_VERSION}}, PHP {{PHP_VERSION}}, {{DATABASE_TYPE}}
 
+**Security floor**: `laravel/framework` >= 13.45.0 (12.x: >= 12.75.0), CVE-2026-142610. Run `composer audit`.
+
 ### Project Structure
 ```
 app/

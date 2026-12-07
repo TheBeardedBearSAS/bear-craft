@@ -138,19 +138,19 @@ import { render, waitFor } from '@testing-library/react-native';
 import {{SCREEN_NAME}}Screen from '../{{SCREEN_NAME}}Screen';
 
 describe('{{SCREEN_NAME}}Screen', () => {
-  it('renderiza corretamente', () => {
-    const { getByText } = render(<{{SCREEN_NAME}}Screen />);
+  it('renderiza corretamente', async () => {
+    const { getByText } = await render(<{{SCREEN_NAME}}Screen />);
     expect(getByText('{{TITLE}}')).toBeTruthy();
   });
 
   it('trata estado de carregamento', async () => {
-    const { getByTestId } = render(<{{SCREEN_NAME}}Screen />);
+    const { getByTestId } = await render(<{{SCREEN_NAME}}Screen />);
     expect(getByTestId('loading-spinner')).toBeTruthy();
   });
 
   it('trata estado de erro', async () => {
     // Mock erro
-    const { getByText } = render(<{{SCREEN_NAME}}Screen />);
+    const { getByText } = await render(<{{SCREEN_NAME}}Screen />);
     await waitFor(() => {
       expect(getByText('Erro')).toBeTruthy();
     });

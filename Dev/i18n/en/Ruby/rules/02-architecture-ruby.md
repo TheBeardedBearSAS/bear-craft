@@ -86,7 +86,7 @@ class ArticlesController < ApplicationController
     if @article.save
       redirect_to @article, notice: "Article created."
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -94,7 +94,7 @@ class ArticlesController < ApplicationController
     if @article.update(article_params)
       redirect_to @article, notice: "Article updated."
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -118,7 +118,7 @@ end
 Guidelines:
 - RESTful actions only (`index show new create edit update destroy`); model other behaviour as a new resource (`resource :publication`) instead of custom actions
 - Use `params.expect` (Rails 8) for strong parameters
-- Return `status: :unprocessable_entity` on failed form render and `status: :see_other` after `destroy` so Turbo handles the response
+- Return `status: :unprocessable_content` on failed form render and `status: :see_other` after `destroy` so Turbo handles the response
 - Fewer than 10 lines per action; delegate beyond that
 
 ### Controller concerns

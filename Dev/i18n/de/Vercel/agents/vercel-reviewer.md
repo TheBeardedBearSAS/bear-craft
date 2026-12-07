@@ -59,9 +59,9 @@ Deklariert der "functions"-Block mehr als ein Glob-Muster?
   JA --> Treffen zwei Muster auf dieselbe Datei zu (z. B. "api/*.ts" und "api/admin/*.ts",
           beide passend auf "api/admin/hello.ts")?
           NEIN --> OK
-          JA --> Weisen die überlappenden Muster dieselbe runtime/memory/maxDuration zu?
+          JA --> Weisen die überlappenden Muster dieselbe runtime/maxDuration zu?
                   JA --> GERINGFÜGIG (redundante Deklaration, keine Laufzeit-Mehrdeutigkeit)
-                  NEIN --> SCHWERWIEGEND: mehrdeutige Auflösung von runtime/memory/
+                  NEIN --> SCHWERWIEGEND: mehrdeutige Auflösung von runtime/
                           maxDuration — Vercel löst überlappende Globs nach dem Prinzip
                           "spezifischstes Muster gewinnt" auf, was leicht falsch verstanden
                           und durch bloße Inspektion schwer zu verifizieren ist
@@ -101,7 +101,7 @@ Projekt klassifizieren: nur-statisch / nur-Functions / ISR-aktiviert / Cron-akti
 // VERBOTEN — Rewrites + Functions + Crons ohne Schema, ohne Versions-Pin
 {
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 
@@ -110,27 +110,27 @@ Projekt klassifizieren: nur-statisch / nur-Functions / ISR-aktiviert / Cron-akti
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024, "maxDuration": 10 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 ```
 
 **Mehrdeutige Überlappung von Functions-Globs:**
 ```json
-// VERBOTEN — api/admin/hello.ts trifft auf beide Muster mit unterschiedlichem memory zu;
+// VERBOTEN — api/admin/hello.ts trifft auf beide Muster mit unterschiedlichem maxDuration zu;
 // die Auflösungsreihenfolge ist leicht falsch einzuschätzen und allein durch Lesen nicht testbar
 {
   "functions": {
-    "api/*.ts": { "memory": 128 },
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 }
+    "api/*.ts": { "maxDuration": 10 },
+    "api/admin/*.ts": { "maxDuration": 30 }
   }
 }
 
 // KORREKT — nicht überlappende Muster, spezifischster Pfad explizit, keine Catch-all-Mehrdeutigkeit
 {
   "functions": {
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 },
-    "api/public/*.ts": { "memory": 128, "maxDuration": 10 }
+    "api/admin/*.ts": { "maxDuration": 30 },
+    "api/public/*.ts": { "maxDuration": 10 }
   }
 }
 ```
@@ -186,10 +186,11 @@ Projekt klassifizieren: nur-statisch / nur-Functions / ISR-aktiviert / Cron-akti
 |---------|----------|--------------|
 | Vorhandensein von vercel.json | Vorhanden, sobald Rewrites/Headers/Functions/Crons benötigt werden | Sich bei einem nicht-trivialen Projekt auf Zero-Config verlassen |
 | $schema | Referenziert bei jeder nicht-trivialen Konfiguration | Fehlendes Schema bei einer Multi-Key-Konfiguration |
-| Functions-Globs | Nicht überlappend, oder überlappend nur mit identischer Laufzeit/Memory | Überlappende Globs mit widersprüchlichem memory/maxDuration |
+| Functions-Globs | Nicht überlappend, oder überlappend nur mit identischer Laufzeit/maxDuration | Überlappende Globs mit widersprüchlichem maxDuration |
 | Permanente URL-Änderung | "redirect" mit "permanent": true (308) | "rewrite", das eine permanente Verschiebung maskiert |
 | Sicherheitsheader | Genau ein Eigentümer (vercel.json ODER Middleware, niemals beide für denselben Header/Route) | Derselbe Header in beiden gesetzt, nicht-deterministische Priorität |
 | regions | Nur gepinnt, wenn Functions/ISR vorhanden und latenzsensitiv | Gepinnte Regionen bei einem rein statischen Projekt |
+| memory | Im Projekt-Dashboard eingestellt (Fluid Compute) | `memory` in `vercel.json` (nicht angewendet, Build-Warnung) |
 
 ### Bewertung
 
@@ -197,7 +198,7 @@ Projekt klassifizieren: nur-statisch / nur-Functions / ISR-aktiviert / Cron-akti
 |-----------|--------|
 | vercel.json schema-korrekt ($schema, version, gültige Top-Level-Schlüssel) | 8 |
 | Korrektheit von Rewrites/Redirects/Headers (Redirect vs. Rewrite, keine Header-Duplizierung) | 6 |
-| Regions & Functions-Block (keine mehrdeutige Glob-Überlappung, memory/maxDuration begründet) | 8 |
+| Regions & Functions-Block (keine mehrdeutige Glob-Überlappung, maxDuration begründet) | 8 |
 | Passung zur Projektform (Konfiguration entspricht der deklarierten statisch/Functions/ISR/Cron-Form) | 8 |
 
 ---
@@ -225,11 +226,9 @@ Deklariert irgendeine Function export const config = { runtime: 'edge' } (oder
 
 ```
 Ist die Node.js-Version gepinnt (package.json "engines.node", oder die "Node.js
-Version"-Einstellung des Vercel-Projekts) auf 20.x oder neuer?
-  NEIN --> GERINGFÜGIG: eine ungepinnte/alte Node-Version verzichtet auf die
-          Cold-Start-Verbesserung durch Fluid Computes Bytecode-Caching
-          (spezifisch für Node 20+) und riskiert stillschweigende Laufzeit-Drift
-          über Redeploys hinweg
+Version"-Einstellung des Vercel-Projekts) auf eine verfügbare Major (26.x, 24.x oder 22.x)?
+  NEIN --> GERINGFÜGIG: eine ungepinnte oder nicht verfügbare Node-Version (20.x wird
+          nicht mehr angeboten) riskiert stillschweigende Laufzeit-Drift über Redeploys hinweg
   JA --> OK
 ```
 
@@ -298,7 +297,7 @@ export const config = { runtime: 'edge' };
   "name": "my-app"
 }
 
-// KORREKT — auf eine Fluid-Compute-fähige Node-Version (20+) gepinnt
+// KORREKT — auf eine verfügbare Node-Major (22.x, 24.x oder 26.x) gepinnt
 {
   "name": "my-app",
   "engines": { "node": "22.x" }
@@ -349,7 +348,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 | Kriterium | Punkte |
 |-----------|--------|
 | Kein unmarkiertes `runtime: 'edge'` bei neuem/geändertem Code (Node.js-/Fluid-Compute-Vorgabe respektiert) | 8 |
-| Node.js-Version auf 20+ gepinnt für den Bytecode-Caching-Vorteil von Fluid Compute | 6 |
+| Node.js-Version auf eine verfügbare Major gepinnt (26.x, 24.x oder 22.x) | 6 |
 | Qualität der Handler-Signatur (Input validiert, explizite typisierte Antworten, cold-start-bewusste Imports) | 6 |
 
 ---
@@ -685,7 +684,7 @@ describe('api/cron/daily', () => {
 
 ### Phase 2: Tiefenaudit der vercel.json (10 Min.)
 
-1. Überlappungen der `functions`-Globs und Kohärenz von runtime/memory/maxDuration prüfen
+1. Überlappungen der `functions`-Globs und Kohärenz von runtime/maxDuration prüfen
 2. Nutzung von Rewrites vs. Redirects, Header-Duplizierung mit Middleware prüfen
 3. Begründung des `regions`-Pinnings prüfen
 4. Format des `crons`-Zeitplans und Anzahl gegen die genutzte Plan-Stufe prüfen

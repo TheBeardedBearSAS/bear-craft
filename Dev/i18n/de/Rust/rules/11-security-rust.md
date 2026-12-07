@@ -11,7 +11,7 @@ Sicherheit hat höchste Priorität. Referenzen: **OWASP Top 10:2025**, OWASP ASV
 | A01 | Broken Access Control (inkl. SSRF) | Jede Abfrage nach dem authentifizierten Principal einschränken, typisierter Auth-Extractor, Deny by Default, ausgehende Hosts per Allow-Liste |
 | A02 | Security Misconfiguration | Layer für Security-Header, explizite CORS-Origins, TLS am Rand, generische Fehler-Bodys, keine Debug-Endpunkte |
 | A03 | Software Supply Chain Failures | `Cargo.lock` eingecheckt, cargo-deny, cargo-audit, cargo-vet, SBOM (cargo-cyclonedx), fixierte CI-Actions |
-| A04 | Cryptographic Failures | Argon2id, EdDSA-JWT, `rustls`, `secrecy`, CSPRNG des Betriebssystems (`OsRng`), keine selbstgebaute Kryptografie |
+| A04 | Cryptographic Failures | Argon2id, EdDSA-JWT, `rustls`, `secrecy`, CSPRNG des Betriebssystems (`SysRng`), keine selbstgebaute Kryptografie |
 | A05 | Injection | SQLx-Bind-Parameter, typisierte Deserialisierung, Validierung (validator / garde), keine Shell-Interpolation |
 | A06 | Insecure Design | Threat Modeling, Rate Limiting, Body-Limits, Timeouts, Least Privilege |
 | A07 | Authentication Failures | Argon2id, MFA, Brute-Force-Limits (tower_governor), kurzlebige Tokens, Invalidierung von Sessions |
@@ -197,7 +197,7 @@ pub fn hasher() -> Result<Argon2<'static>, argon2::Error> {
 
 ### Zufall
 
-Für Tokens, Salts und API-Schlüssel den CSPRNG des Betriebssystems verwenden (`rand::rngs::OsRng` / `getrandom`); niemals `rand::thread_rng`, das mit der Zeit initialisiert wurde, niemals `fastrand` für Secrets. Für Session- oder Reset-Tokens mindestens 128 Bit erzeugen und nur deren Hash speichern.
+Für Tokens, Salts und API-Schlüssel den CSPRNG des Betriebssystems verwenden (`rand::rngs::SysRng`, vor rand 0.10 `OsRng`, oder `getrandom`); niemals `rand::thread_rng`, das mit der Zeit initialisiert wurde, niemals `fastrand` für Secrets. Für Session- oder Reset-Tokens mindestens 128 Bit erzeugen und nur deren Hash speichern.
 
 ### TLS
 
@@ -232,7 +232,7 @@ pub fn verify(token: &str, public_pem: &[u8]) -> Result<Claims, jsonwebtoken::er
 - `Validation::new(Algorithm::EdDSA)` schränkt die akzeptierten Algorithmen ein: niemals `alg` aus dem Token-Header lesen, um Schlüssel oder Algorithmus zu wählen (Algorithm Confusion)
 - Kurze Gültigkeit (15 Minuten), Refresh-Tokens rotiert und gehasht gespeichert; DPoP (RFC 9449) für sensible Tokens
 - `iss`, `aud`, `exp` validieren; das Leeway klein halten
-- jsonwebtoken 11 verlangt, dass genau ein Crypto-Provider-Feature (`rust_crypto` oder `aws_lc_rs`) aktiviert ist, andernfalls geraten `encode` / `decode` zur Laufzeit in Panic: eines in `Cargo.toml` aktivieren und mit einem Test absichern (Version 11.1.0 auf crates.io; Feature-Namen in der Dokumentation bestätigen)
+- jsonwebtoken 12 oder neuer verwenden: 12.0.0 behebt die verbleibende Typverwechslung bei `sub` / `iss` / `aud`, weist unbekannte kritische Header-Erweiterungen zurück und lehnt leere HMAC-Schlüssel ab. Genau ein Crypto-Provider-Feature (`rust_crypto` oder `aws_lc_rs`) muss aktiviert sein, andernfalls geraten `encode` / `decode` zur Laufzeit in Panic: eines in `Cargo.toml` aktivieren und mit einem Test absichern
 - Private Schlüssel stammen aus dem Secret Store, niemals aus dem Repository; mit einer `kid` und einem JWKS-Endpunkt rotieren
 
 ### Sessions und Cookies
@@ -401,7 +401,7 @@ let app = Router::new()
 - RFC 9457 (Problem Details), RFC 9449 (DPoP): https://www.rfc-editor.org/rfc/rfc9457
 - RustSec: https://rustsec.org/ ; cargo-deny: https://embarkstudios.github.io/cargo-deny/
 - sqlx-0.9.0-Changelog (`SqlSafeStr` / `AssertSqlSafe`): https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md
-- Crate-Versionen (crates.io): argon2 0.6.0, jsonwebtoken 11.1.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
+- Crate-Versionen (crates.io): argon2 0.6.0, jsonwebtoken 12.0.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
 
 ## Checkliste
 

@@ -218,8 +218,8 @@ fvm install stable
 fvm use stable
 
 # Specific versions
-fvm install 3.16.0
-fvm use 3.16.0
+fvm install 3.50.2
+fvm use 3.50.2
 
 # List versions
 fvm list
@@ -230,7 +230,7 @@ fvm releases
 
 ```json
 {
-  "flutter": "3.16.0"
+  "flutter": "3.50.2"
 }
 ```
 
@@ -348,7 +348,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.16.0'
+          flutter-version: '3.50.2'
           channel: 'stable'
 
       - name: Get dependencies
@@ -378,7 +378,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.16.0'
+          flutter-version: '3.50.2'
 
       - name: Build APK
         run: flutter build apk --release
@@ -564,20 +564,20 @@ flutter:
 
 ### Android Gradle Plugin (AGP) 9
 
-Flutter 3.44 requires **AGP 9.0+**. Update `android/build.gradle`:
+Flutter 3.50 requires at least **AGP 9.1.1**, Gradle 9.3.1, KGP 2.4.10 and Java 17 (recommended: AGP 9.3.1, Gradle 9.5.0, KGP 2.4.20; AGP 10 is not supported; use Flutter ≥ 3.50.2). Update `android/build.gradle`:
 
 ```groovy
 // android/build.gradle
 buildscript {
   dependencies {
-    classpath 'com.android.tools.build:gradle:9.1.0'  // AGP 9.1 (KGP 2.4.0, Java 17+)
+    classpath 'com.android.tools.build:gradle:9.3.1'  // AGP 9.3.1 (KGP 2.4.20, Java 17+)
   }
 }
 ```
 
 ```properties
 # android/gradle/wrapper/gradle-wrapper.properties
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-bin.zip
 ```
 
 **Breaking AGP 9:** `android.enableR8.fullMode=true` is on by default (more aggressive proguard); check keep rules for reflection.
@@ -645,7 +645,7 @@ import 'package:material_ui/material_ui.dart';
 
 - **3.44**: `RawMenuAnchor` close order changed; `onReorder` deprecated; `TextInputConnection.setStyle` deprecated; `cacheExtent` / `cacheExtentStyle` deprecated; `IconData` is now `final`; Android 17 ignores orientation/resizability restrictions on large screens; `ListTile` reports a debug error when wrapped in a colored widget; Android projects migrate to built-in Kotlin; page transition builders reorganized.
 - **3.47**: OpenGL ES render-to-texture content is stored top-down; `Semantics` header / `headingLevel` behavior updated on iOS and Android; `describeEnum` removed (use `Enum.name`).
-- **3.50**: Material and Cupertino formally deprecated in favor of `material_ui` / `cupertino_ui` (see above); `DropdownButtonFormField` gains `enabled` and `onChanged` becomes optional; minimum Android build tool versions raised; engine flags restricted in Android release mode; stricter `Intent` verification for Android entrypoints; soft hyphens rendered at line breaks; `WidgetSpan` order changed in right-to-left text; `SafeArea` supports `viewport-fit=cover` on web. Details: https://docs.flutter.dev/release/breaking-changes
+- **3.50**: Material and Cupertino formally deprecated in favor of `material_ui` / `cupertino_ui` (see above); `DropdownButtonFormField` gains `enabled` and `onChanged` becomes optional; minimum Android build tool versions raised; engine flags restricted in Android release mode; stricter `Intent` verification for Android entrypoints; soft hyphens rendered at line breaks; `WidgetSpan` order changed in right-to-left text; `SafeArea` supports `viewport-fit=cover` on web. `ignoringSemantics` is removed (`IgnorePointer`, `AbsorbPointer`, `SliverIgnorePointer`); the CocoaPods trunk becomes read-only in December 2026. Details: https://docs.flutter.dev/release/breaking-changes
 
 ### Web, Wasm, native interop and flavors (Flutter 3.50 docs)
 

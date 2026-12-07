@@ -307,11 +307,14 @@ jwt.sign(payload, "secret123", { algorithm: "HS256" })
 // ACCEPTABLE si l'IdP l'impose (Entra ID, Google, Auth0) — non deprecie, mais preferer EdDSA/ES256
 jwt.sign(payload, privateKey, { algorithm: "RS256" })
 
-// BON
-jwt.sign(payload, ed25519PrivateKey, {
-  algorithm: "EdDSA",
-  expiresIn: "15m"
-})
+// BON (jose; jsonwebtoken ne gère pas EdDSA/Ed25519)
+// "Ed25519" : identifiant JOSE (RFC 9864, qui déprécie "EdDSA")
+await new SignJWT(payload)
+  .setProtectedHeader({ alg: "Ed25519" })
+  .setExpirationTime("15m")
+  .sign(ed25519PrivateKey)
+// Vérifieur : épingler la valeur réellement émise par l'émetteur (souvent encore "EdDSA")
+await jwtVerify(token, publicKey, { algorithms: ["Ed25519"] })
 ```
 
 Sources : [RFC 8725 JWT BCP](https://www.rfc-editor.org/rfc/rfc8725), [RFC 9449 DPoP](https://datatracker.ietf.org/doc/html/rfc9449)
@@ -328,7 +331,9 @@ Quand activer MFA:
 Methodes (ordre de securite):
 - Hardware keys (FIDO2/WebAuthn) — le plus sur
 - TOTP (Google Authenticator, Authy)
-- SMS (moins securise — eviter si possible)
+- SMS/PSTN : authentificateur « restricted » (NIST SP 800-63B-4), proposer une alternative
+
+Passkeys synchronisables : résistantes au phishing, mais limitées à AAL2 (interdites en AAL3)
 ```
 
 ---
@@ -518,12 +523,15 @@ Outils : syft, cdxgen, trivy --format cyclonedx
 
 ```
 Signer les artefacts et images Docker :
-cosign sign --key cosign.key ghcr.io/org/image:tag
-cosign verify --key cosign.pub ghcr.io/org/image:tag
+Signer par digest, jamais par tag :
+cosign sign --key cosign.key ghcr.io/org/image@sha256:<digest>
+cosign verify --key cosign.pub ghcr.io/org/image@sha256:<digest>
 
-Keyless signing (recommande en CI/CD) :
-cosign sign --identity-token=$(cat $ACTIONS_ID_TOKEN_REQUEST_TOKEN) \
-  ghcr.io/org/image:tag
+Keyless (recommandé en CI/CD ; GitHub Actions : permission id-token: write) :
+cosign sign --yes ghcr.io/org/image@sha256:<digest>
+cosign verify ghcr.io/org/image@sha256:<digest> \
+  --certificate-identity=https://github.com/org/repo/.github/workflows/release.yml@refs/heads/main \
+  --certificate-oidc-issuer=https://token.actions.githubusercontent.com
 ```
 
 ### Checklist Supply Chain
@@ -593,7 +601,7 @@ Alertes critiques:
 
 ### Risques des serveurs MCP tiers
 
-> **Alerte:** Des recherches de securite (Snyk, 2026) ont identifie 76 payloads malicieux dans les registres publics de serveurs MCP. Les serveurs MCP tiers non verifies representent un risque significatif.
+> **Alerte:** Snyk (février 2026) a analysé 3 984 skills d'agents sur ClawHub et confirmé [76 payloads malveillants](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/). Les skills, plugins et serveurs MCP tiers non vérifiés représentent un risque significatif.
 
 ```
 RISQUES:
@@ -653,13 +661,12 @@ Utiliser les hooks Claude Code pour bloquer les patterns dangereux:
 |-----|----------|-----------------|--------|
 | CVE-2025-59536 | 8.7/10 CVSS | v1.0.111 | Execution de commandes avant le dialogue de confiance au demarrage (GHSA-4fgq-fpq9-mr3g) |
 | CVE-2026-21852 | 5.3/10 CVSS | v2.0.65 | Fuite de donnees via la configuration d'environnement du depot lue avant confirmation de confiance (GHSA-jh7p-qr78-84p7) |
-| CVE-2026-35020 | High | v2.1.97 | Compound command bypass — permissions not checked on compound bash commands |
-| CVE-2026-35021 | High | v2.1.97 | Network redirect bypass in Bash tool |
-| CVE-2026-35022 | High | v2.1.98 | Env-var prefix injection in Bash tool |
 | N/A | High | v2.1.101 | Command injection via POSIX `which` fallback |
 | CVE-2026-40068 | High | v2.1.84 | Contournement du dialogue de confiance via usurpation de git worktree (GHSA-q5hj-mxqh-vv77) |
+| CVE-2026-46406 | Medium | v2.1.128 | Fichier temporaire non sécurisé de `/copy` : divulgation de réponses et écriture de fichier via symlink (GHSA-4vp2-6q8c-pvq2) |
 | CVE-2026-103435 | High | v2.1.129 | Ecriture arbitraire de fichier via suivi de symlink, TOCTOU (GHSA-5j29-h97v-84ch) |
 | CVE-2026-55607 | High | v2.1.163 | Evasion du sandbox via confusion de chemin git worktree (GHSA-7835-87q9-rgvv) |
+| CVE-2026-54316 | Medium | v2.1.163 | Exfiltration de données hors bande via un domaine HuggingFace pré-approuvé dans WebFetch (GHSA-fg94-h982-f3mm) |
 | CVE-2026-86063 | High | v2.1.179 | Contournement du pin SHA des plugins → installation de code attaquant (GHSA-pq7j-f95f-qfcv) |
 | CVE-2026-88968 | High | v2.1.251 | TOCTOU de l'outil Edit (GHSA-5xjx-9qx6-jcrv) |
 | CVE-2026-103012 | Low | v2.1.260 | Managed settings non appliques avec une cle API stockee (GHSA-gfvf-j8jh-jxxw) |

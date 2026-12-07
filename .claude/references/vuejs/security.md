@@ -258,32 +258,33 @@ export function useAuth() {
 
 ```typescript
 // router/guards/auth.guard.ts
-import type { NavigationGuardWithThis } from 'vue-router'
+import type { NavigationGuard } from 'vue-router'
 import { useAuth } from '@/composables/useAuth'
 
-export const authGuard: NavigationGuardWithThis<undefined> = (to, _from, next) => {
+// Return a value: the `next()` callback is deprecated since Vue Router 5.0.3
+export const authGuard: NavigationGuard = (to) => {
   const { user, isTokenExpired } = useAuth()
 
   // Public routes
   if (to.meta.public) {
-    return next()
+    return true
   }
 
   // Check authentication
   if (!user.value || isTokenExpired()) {
-    return next({
+    return {
       name: 'login',
       query: { redirect: to.fullPath },
-    })
+    }
   }
 
   // Check authorization
   const requiredRole = to.meta.role as string | undefined
   if (requiredRole && user.value.role !== requiredRole) {
-    return next({ name: 'forbidden' })
+    return { name: 'forbidden' }
   }
 
-  next()
+  return true
 }
 ```
 
@@ -335,7 +336,7 @@ export const loginSchema = z.object({
 export const registerSchema = loginSchema.extend({
   confirmPassword: z.string(),
   acceptTerms: z.literal(true, {
-    errorMap: () => ({ message: 'You must accept the terms' }),
+    error: () => 'You must accept the terms', // Zod 4
   }),
 }).refine((data) => data.password === data.confirmPassword, {
   message: 'Passwords do not match',
@@ -373,7 +374,7 @@ export function useFormValidation<T extends Record<string, any>>(
       return true
     } catch (e) {
       const zodError = e as ZodError
-      errors.value = zodError.errors.reduce((acc, err) => {
+      errors.value = zodError.issues.reduce((acc, err) => {
         const path = err.path[0] as keyof T
         acc[path] = err.message
         return acc
@@ -386,7 +387,7 @@ export function useFormValidation<T extends Record<string, any>>(
     touched.value[field] = true
     const result = schema.safeParse(values.value)
     if (!result.success) {
-      const fieldError = result.error.errors.find(
+      const fieldError = result.error.issues.find(
         (e) => e.path[0] === field
       )
       errors.value[field] = fieldError?.message

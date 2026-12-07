@@ -36,7 +36,8 @@
 
 - La autenticación de usuario es manejada por [Better Auth](https://better-auth.com). Configurar un `BETTER_AUTH_SECRET` fuerte (al menos 32 bytes de entropía) por entorno. **Nunca** reusar secrets entre entornos.
 - Sesiones: cookies HTTP-only, `Secure`, `SameSite=Strict` en producción. Expiración idle + absoluta según defaults de Better Auth — ajustar si es necesario.
-- Bootstrap de CEO: `paperclipai auth-bootstrap-ceo` crea el operador inicial. Revocar después del onboarding.
+- Bootstrap de CEO: `paperclipai auth bootstrap-ceo` (modo `authenticated`) muestra una URL de invitación temporal para el primer administrador. Tratar la URL como un secreto.
+- DNS rebinding ([GHSA-x8hx-rhr2-9rf7](https://github.com/paperclipai/paperclip/security/advisories/GHSA-x8hx-rhr2-9rf7), crítico, versiones `< 0.3.1`): `local_trusted` no pide inicio de sesión al navegador. Mantener la exposición `private` (ahí se aplica la verificación de la cabecera Host), añadir nombres de host solo con `paperclipai allowed-hostname <host>`, nunca publicar una instancia así.
 
 ---
 

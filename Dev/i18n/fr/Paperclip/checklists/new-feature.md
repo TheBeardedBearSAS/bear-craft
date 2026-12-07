@@ -50,7 +50,7 @@ Une fonctionnalité dans Paperclip touche typiquement un ou plusieurs **modules*
 
 ## 6. UI Web (si applicable)
 
-- [ ] Client API régénéré depuis OpenAPI (`pnpm generate:api`)
+- [ ] Client API synchronisé avec les routes serveur (types partagés via `@paperclipai/shared`)
 - [ ] Nouvelle UI sous `ui/src/` (suivre la convention de routing existante)
 - [ ] Les flags de gouvernance viennent du serveur, pas calculés côté client
 - [ ] États de chargement et d'erreur gérés

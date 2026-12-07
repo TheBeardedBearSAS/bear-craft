@@ -315,12 +315,11 @@ Le code utilise-t-il des bridges legacy ?
 // MAUVAIS : FlatList sans optimisations
 <FlatList data={items} renderItem={({ item }) => <ItemCard {...item} />} />
 
-// BON : FlashList avec estimatedItemSize
+// BON : FlashList (la v2 dimensionne les items automatiquement)
 import { FlashList } from '@shopify/flash-list';
 <FlashList
   data={items}
   renderItem={({ item }) => <ItemCard item={item} />}
-  estimatedItemSize={80}
   keyExtractor={item => item.id}
 />
 ```
@@ -352,7 +351,7 @@ const animatedStyle = useAnimatedStyle(() => ({
 ```
 
 **Migrations obligatoires :**
-- **Reanimated 3.x → 4 (`^4.0.0`)** : migration obligatoire pour la New Architecture ; API remaniée (Worklets 2)
+- **Reanimated 3.x → 4 (`^4.0.0`)** : migration obligatoire pour la New Architecture ; API remaniée (package `react-native-worklets` séparé)
 - **Shared Animation Backend** : un seul moteur depuis RN 0.85 (pas de rendering double)
 
 **Sources :** [Reanimated 4 (NPM)](https://www.npmjs.com/package/react-native-reanimated)

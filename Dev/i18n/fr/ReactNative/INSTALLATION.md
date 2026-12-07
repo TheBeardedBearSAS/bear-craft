@@ -146,7 +146,7 @@ npm install react-native expo
 npx expo install expo-router react-native-safe-area-context react-native-screens expo-linking expo-constants expo-status-bar
 
 # State Management
-npm install @tanstack/react-query zustand react-native-mmkv
+npm install @tanstack/react-query zustand react-native-mmkv react-native-nitro-modules
 
 # Forms & Validation
 npm install react-hook-form zod

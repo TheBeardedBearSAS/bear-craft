@@ -14,6 +14,8 @@ npm install -D @tanstack/eslint-plugin-query
 ```
 
 > **⚠️ ESLint v10 (2026):** Das Legacy-Format `.eslintrc.cjs` ist **entfernt**. `eslint.config.mjs` (Flat Config) verwenden. Migrationsbeispiel im Tooling-Abschnitt.
+>
+> `eslint-plugin-react`, `eslint-plugin-jsx-a11y` und `eslint-plugin-import` führen ESLint 10 nicht in ihren Peer Dependencies auf (Dezember 2026): Mit diesen Plugins bei ESLint 9 mit Flat Config bleiben.
 
 ### .eslintrc.cjs Configuration (ESLint v9 und älter)
 

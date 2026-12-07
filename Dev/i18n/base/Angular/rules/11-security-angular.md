@@ -24,6 +24,8 @@ export class SafeComponent {
 }
 ```
 
+> **Security floor: `@angular/*` >= 22.3.2** (21.2.27, 20.3.36 on maintained lines). 22.3.2 fixes an XSS via AngularJS double compilation in `@angular/upgrade`'s `downgradeComponent()` ([GHSA-xv7p-c2jx-4fj7](https://github.com/angular/angular/security/advisories/GHSA-xv7p-c2jx-4fj7)).
+
 ### Security Contexts
 
 Angular recognizes these security contexts:

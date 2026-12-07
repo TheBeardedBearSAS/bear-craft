@@ -19,10 +19,10 @@ Produzir um payload bem-formado para contratar um agente Paperclip. Paperclip **
 
 Pergunte em ordem:
 - `companyId` alvo (deve existir — veja `/bear-paperclip:setup-company` ou `paperclipai company list`)
-- `adapterType` — um dos tipos registrados (ex. `claude_local`, `codex_local`, `gemini_local`, `cursor_local`, `opencode_local`, `pi_local`). O `agentConfigurationDoc` do adapter escolhido informa quais sub-campos sao aceitos.
+- `adapterType` — um dos tipos registrados (ex. `claude_local`, `codex_local`, `gemini_local`, `cursor`, `opencode_local`, `pi_local`). O `agentConfigurationDoc` do adapter escolhido informa quais sub-campos sao aceitos.
 - Nome exibicao agente (`$1`)
 - Papel / titulo (ex. "Engenheiro TypeScript Senior")
-- Goal para associar (opcional; obtenha de `paperclipai company get --id <companyId>`)
+- Goal para associar (opcional; obtenha de `paperclipai company get <companyId>`)
 - Model id (deve estar na lista `models` do adapter)
 - Orcamento (tokens, opcional; defina um limite **rigido** se voce quer aplicacao)
 - Configuracao especifica adapter: `cwd`, `model`, `extraArgs`, `env`, `workspaceStrategy`, `timeoutSec`, `graceSec`, e quaisquer flags especificos adapter (ex. `dangerouslySkipPermissions` para `claude_local`)
@@ -62,7 +62,7 @@ Pergunte em ordem:
 
 **B — API:**
 ```bash
-paperclipai agent list                      # confirme que a empresa e acessivel
+paperclipai agent list -C <companyId>                      # confirme que a empresa e acessivel
 curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
   -H "Content-Type: application/json" \
   -H "Cookie: <session cookie do dashboard>" \
@@ -74,9 +74,9 @@ curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
 ### 4. Verificar
 
 ```bash
-paperclipai agent list
-paperclipai agent get --id <agentId>
-paperclipai activity list       # procure 'agent.hired'
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
+paperclipai activity list -C <companyId>       # procure 'agent.hired'
 ```
 
 ## Checklist pos-rascunho

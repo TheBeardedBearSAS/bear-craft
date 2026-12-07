@@ -179,7 +179,7 @@ Ferramentas Expo/EAS:
 - EAS (Build, Update, Submit)
 - Configuração eas.json
 - Configuração Metro bundler
-- Ferramentas de desenvolvimento (Debugger, Flipper)
+- Ferramentas de desenvolvimento (React Native DevTools)
 - Extensões VS Code
 - Gestão de pacotes (npm vs yarn)
 
@@ -417,7 +417,7 @@ Objetivo 60 FPS, Hermes, otimizações.
 - **React Native** (latest)
 - **Expo SDK** (latest)
 - **TypeScript** (strict mode)
-- **Node.js** (18+)
+- **Node.js** (22.13+)
 
 ### Navigation
 - **Expo Router** (file-based routing)

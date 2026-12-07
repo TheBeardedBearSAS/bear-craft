@@ -181,10 +181,12 @@ Pratiques de chaîne d'approvisionnement (OWASP A03:2025) : commiter `Gemfile.lo
 # test/test_helper.rb ou spec/rails_helper.rb, premières lignes
 require "simplecov"
 SimpleCov.start "rails" do
-  enable_coverage :branch
-  minimum_coverage line: 80, branch: 70
-  minimum_coverage_by_file 60
-  add_filter %w[/config/ /db/ /test/ /spec/]
+  coverage :line do
+    minimum 80
+    minimum 60, per: :file
+  end
+  coverage :branch, minimum: 70
+  skip %w[/config/ /db/ /test/ /spec/]
 end
 ```
 

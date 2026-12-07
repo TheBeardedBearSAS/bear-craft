@@ -123,7 +123,8 @@ final readonly class CreateOrderCommand
 }
 
 // Handler
-final class CreateOrderCommandHandler implements MessageHandlerInterface
+#[AsMessageHandler]
+final class CreateOrderCommandHandler
 {
     public function __construct(
         private EntityManagerInterface $em,
@@ -143,7 +144,12 @@ final class CreateOrderCommandHandler implements MessageHandlerInterface
         $this->em->flush();
 
         // Émettre event
-        $this->eventBus->dispatch(new OrderCreatedEvent($order->getId()));
+        $this->eventBus->dispatch(new OrderCreatedEvent(
+            orderId: $order->getId(),
+            userId: $command->userId,
+            items: $command->items,
+            totalAmount: $command->totalAmount,
+        ));
     }
 }
 ```
@@ -158,7 +164,8 @@ final readonly class GetOrderQuery
 }
 
 // Handler
-final class GetOrderQueryHandler implements MessageHandlerInterface
+#[AsMessageHandler]
+final class GetOrderQueryHandler
 {
     public function __construct(private OrderReadRepository $repository) {}
 
@@ -173,7 +180,8 @@ final class GetOrderQueryHandler implements MessageHandlerInterface
 **Projection (Event Handler) :**
 
 ```php
-final class OrderProjector implements MessageHandlerInterface
+#[AsMessageHandler]
+final class OrderProjector
 {
     public function __construct(private OrderReadRepository $readRepo) {}
 
@@ -202,19 +210,20 @@ class CreateOrderAction
 {
     public function execute(CreateOrderDTO $dto): Order
     {
-        DB::beginTransaction();
+        // Rollback automatique en cas d'exception
+        return DB::transaction(function () use ($dto): Order {
+            $order = Order::create([
+                'user_id' => $dto->userId,
+                'items' => $dto->items,
+                'total_amount' => $dto->totalAmount,
+            ]);
 
-        $order = Order::create([
-            'user_id' => $dto->userId,
-            'items' => $dto->items,
-            'total_amount' => $dto->totalAmount,
-        ]);
+            // OrderCreated implements ShouldDispatchAfterCommit :
+            // émis après le commit, abandonné si la transaction échoue
+            event(new OrderCreated($order));
 
-        event(new OrderCreated($order));
-
-        DB::commit();
-
-        return $order;
+            return $order;
+        });
     }
 }
 ```

@@ -16,7 +16,7 @@ Paperclip expone **dos puntos de extensión**. No los mezcles.
 | SDK | ninguno requerido para built-ins; puede usar `@paperclipai/adapter-utils` | `@paperclipai/plugin-sdk` |
 | Forma de entrada | `export const type, label, models, agentConfigurationDoc` + subpaths `./server`, `./ui`, `./cli` | `definePlugin({ setup(ctx) })` + `runWorker(...)` |
 | Transporte | In-process + procesos hijos spawneados por ejecución | JSON-RPC 2.0 sobre stdio entre host y worker |
-| Scaffoldeado vía | Copiar un adaptador existente (`claude-local`, `pi-local`) como template | `npm create paperclip-plugin@latest` |
+| Scaffoldeado vía | Copiar un adaptador existente (`claude-local`, `pi-local`) como template | `npx @paperclipai/create-paperclip-plugin <name>` |
 
 ---
 
@@ -88,9 +88,9 @@ Los plugins agregan **funcionalidades** — integraciones, trabajos de sincroniz
 ### Scaffolding
 
 ```bash
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin my-plugin
 # o
-pnpm create paperclip-plugin
+paperclipai plugin init my-plugin
 ```
 
 ### Entrada
@@ -173,10 +173,13 @@ Declara solo las capacidades que realmente necesitas — el host las aplica (`Ca
 
 ```ts
 import { createTestHarness } from "@paperclipai/plugin-sdk/testing";
+import manifest from "../src/manifest.js";
+import plugin from "../src/worker.js";
 
-const harness = createTestHarness(plugin, { /* opciones */ });
-await harness.emit({ type: "issue.created", /* ... */ });
-// assert en harness.logs, harness.jobs, llamadas ctx
+const harness = createTestHarness({ manifest });
+await plugin.definition.setup(harness.ctx);
+await harness.emit("issue.created", { issueId: "iss-1" }, { entityId: "iss-1", entityType: "issue" });
+// assert en harness.logs, harness.activity, harness.metrics
 ```
 
 ### Reglas de Oro
@@ -225,7 +228,7 @@ El autor del adaptador/plugin **NO DEBE** intentar aplicar estos localmente. Nun
 
 ## Checklist — Nuevo Plugin
 
-- [ ] Scaffoldeado con `npm create paperclip-plugin@latest`
+- [ ] Scaffoldeado con `npx @paperclipai/create-paperclip-plugin <name>`
 - [ ] Manifiesto declara jobs / webhooks / tools / launchers
 - [ ] Solo las capacidades que necesitas están declaradas
 - [ ] `setup(ctx)` registra handlers, suscribe eventos, retorna sincrónicamente

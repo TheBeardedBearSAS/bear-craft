@@ -633,9 +633,9 @@ export const useThemeStore = create<ThemeState>()(
 // 5. Estado Persistido (MMKV)
 // Para armazenamento de alto desempenho
 // services/storage/mmkv.storage.ts
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 
-const storage = new MMKV();
+const storage = createMMKV();
 
 export const mmkvStorage = {
   setItem: (key: string, value: string) => {
@@ -645,7 +645,7 @@ export const mmkvStorage = {
     return storage.getString(key) ?? null;
   },
   removeItem: (key: string) => {
-    storage.delete(key);
+    storage.remove(key);
   },
 };
 
@@ -658,7 +658,7 @@ export const createMMKVStorage = () => ({
     storage.set(name, value);
   },
   removeItem: (name: string) => {
-    storage.delete(name);
+    storage.remove(name);
   },
 });
 ```
@@ -987,7 +987,7 @@ if (Platform.Version >= 23) {
 ```typescript
 // src/modules/
 ├── camera/
-│   ├── CameraModule.ts          # Wrapper TypeScript
+│   ├── NativeCameraModule.ts    # Codegen spec (TurboModule)
 │   ├── CameraModule.ios.ts      # Implementação iOS
 │   └── CameraModule.android.ts  # Implementação Android
 └── biometrics/
@@ -996,21 +996,20 @@ if (Platform.Version >= 23) {
     └── BiometricsModule.android.ts
 
 // Exemplo de wrapper
-// modules/camera/CameraModule.ts
-import { NativeModules } from 'react-native';
+// modules/camera/NativeCameraModule.ts (Codegen spec)
+import type { TurboModule } from 'react-native';
+import { TurboModuleRegistry } from 'react-native';
 
-interface CameraInterface {
+export interface Spec extends TurboModule {
   takePicture(): Promise<string>;
   hasPermission(): Promise<boolean>;
   requestPermission(): Promise<boolean>;
 }
 
-const { CameraModule } = NativeModules;
-
-export default CameraModule as CameraInterface;
+export default TurboModuleRegistry.getEnforcing<Spec>('CameraModule');
 
 // Uso
-import CameraModule from '@/modules/camera/CameraModule';
+import CameraModule from '@/modules/camera/NativeCameraModule';
 
 const takePicture = async () => {
   const hasPermission = await CameraModule.hasPermission();

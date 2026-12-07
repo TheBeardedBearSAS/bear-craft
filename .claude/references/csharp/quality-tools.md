@@ -64,7 +64,7 @@
 ### SonarAnalyzer
 
 ```xml
-<!-- Security and code quality — SonarAnalyzer 10.27 (412 nouvelles règles, C# 14) -->
+<!-- Security and code quality — SonarAnalyzer 10.x (C# 14) -->
 <PackageReference Include="SonarAnalyzer.CSharp" Version="10.*">
   <PrivateAssets>all</PrivateAssets>
 </PackageReference>
@@ -199,7 +199,7 @@ dotnet csharpier --check .
 ```xml
 <!-- Test project -->
 <ItemGroup>
-  <PackageReference Include="coverlet.collector" Version="6.*">
+  <PackageReference Include="coverlet.collector" Version="10.*">
     <PrivateAssets>all</PrivateAssets>
     <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
   </PackageReference>
@@ -297,12 +297,13 @@ public class ArchitectureTests
 
 ## Security Scanning
 
-### Security Code Scan
+### .NET Security Analyzers
 
 ```xml
-<PackageReference Include="SecurityCodeScan.VS2019" Version="5.*">
-  <PrivateAssets>all</PrivateAssets>
-</PackageReference>
+<!-- SecurityCodeScan n'est plus maintenu (dernière version 5.6.7, 2022-09) : utiliser les règles de sécurité intégrées à .NET -->
+<PropertyGroup>
+  <AnalysisModeSecurity>All</AnalysisModeSecurity>
+</PropertyGroup>
 ```
 
 ### OWASP Dependency Check

@@ -1,6 +1,6 @@
 # Checklist Nueva Extensión — Paperclip
 
-Una "nueva extensión" es un **adaptador built-in** (runtime de IA bajo `packages/adapters/<name>/`) o un **plugin** (funcionalidad, distribuida vía `@paperclipai/plugin-sdk` y `create-paperclip-plugin`). Elige uno primero.
+Una "nueva extensión" es un **adaptador built-in** (runtime de IA bajo `packages/adapters/<name>/`) o un **plugin** (funcionalidad, distribuida vía `@paperclipai/plugin-sdk` y `@paperclipai/create-paperclip-plugin`). Elige uno primero.
 
 ## 0. Decisión
 
@@ -15,7 +15,7 @@ Una "nueva extensión" es un **adaptador built-in** (runtime de IA bajo `package
 ### 1. Scaffold
 
 ```bash
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin <name>
 ```
 
 - [ ] Directorio de output contiene `src/worker.ts`, `src/manifest.ts`, `tests/`

@@ -157,7 +157,7 @@ Keep top-level keys in this order for diff-friendliness:
   ],
   "regions": ["iad1"],
   "functions": {
-    "api/**/*.ts": { "memory": 1024, "maxDuration": 15 }
+    "api/**/*.ts": { "maxDuration": 15 }
   },
   "crons": [{ "path": "/api/cron/send-digest", "schedule": "0 8 * * *" }]
 }

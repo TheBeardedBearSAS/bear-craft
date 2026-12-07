@@ -33,7 +33,7 @@ Confirm the library builds to ES + CJS + `.d.ts`, peer dependencies are correctl
 
 ```
 [ ] vite-plugin-dts included in the plugins array
-[ ] rollupTypes: true (or equivalent) used to roll up declarations into a single .d.ts, avoiding leaked internal type paths
+[ ] bundleTypes: true (or equivalent) used to roll up declarations into a single .d.ts, avoiding leaked internal type paths
 [ ] tsconfigPath points at the correct tsconfig (declaration-friendly settings)
 [ ] Generated dist/*.d.ts actually matches the runtime public API (no stale/missing exports)
 ```
@@ -88,8 +88,8 @@ Findings:
 Status: ✅ CORRECT | ⚠️ ISSUES FOUND
 
 Findings:
-[⚠️] rollupTypes not enabled — dist/*.d.ts references internal src/ paths
-    Fix: Set rollupTypes: true in the vite-plugin-dts options
+[⚠️] bundleTypes not enabled — dist/*.d.ts references internal src/ paths
+    Fix: Set bundleTypes: true in the vite-plugin-dts options
 
 📤 DEPENDENCY EXTERNALIZATION
 ──────────────────────────────────────────────────────────────
@@ -118,7 +118,7 @@ Findings:
 📋 ACTION ITEMS
 ──────────────────────────────────────────────────────────────
 1. [CRITICAL] Externalize leaked peer dependency
-2. [HIGH] Enable rollupTypes for clean .d.ts output
+2. [HIGH] Enable bundleTypes for clean .d.ts output
 3. [MEDIUM] Complete the exports map (require condition)
 4. [LOW] Add a build-output consumability test
 
@@ -148,10 +148,11 @@ node --input-type=module -e "import('./dist/my-lib.js').then(m => console.log(Ob
 ```typescript
 // vite.config.ts — minimal correct library config
 import { defineConfig } from 'vite'
+// npm install -D vite-plugin-dts @microsoft/api-extractor (required by bundleTypes)
 import dts from 'vite-plugin-dts'
 
 export default defineConfig({
-  plugins: [dts({ rollupTypes: true })],
+  plugins: [dts({ bundleTypes: true })],
   build: {
     lib: {
       entry: 'src/index.ts',

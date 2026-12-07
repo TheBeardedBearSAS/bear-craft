@@ -341,7 +341,7 @@ class [Entity]RepositoryImpl:
 # src/myproject/infrastructure/database/models/[entity]_model.py
 """Modèle ORM pour [Entity]."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 from uuid import uuid4
 
 from sqlalchemy import Boolean, Column, DateTime, String, Integer, Text
@@ -378,8 +378,8 @@ class [Entity]Model(Base):
     [boolean_attribute] = Column(Boolean, default=True, nullable=False)
 
     # Timestamps
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
-    updated_at = Column(DateTime, onupdate=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at = Column(DateTime(timezone=True), onupdate=lambda: datetime.now(timezone.utc))
 
     # Index pour optimisation
     # __table_args__ = (

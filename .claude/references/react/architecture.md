@@ -407,12 +407,10 @@ export default defineConfig({
 });
 ```
 
-**Next.js (next.config.mjs) :**
+**Next.js 16+ (next.config.mjs) :**
 ```javascript
 const nextConfig = {
-  experimental: {
-    reactCompiler: true
-  }
+  reactCompiler: true
 };
 export default nextConfig;
 ```
@@ -468,7 +466,7 @@ Source : [react.dev — React 19](https://react.dev/blog/2024/12/05/react-19)
 Le compilateur n'optimise pas tous les cas. Garder `useMemo` / `useCallback` si :
 1. **Calculs très coûteux** (> 50ms) avec dépendances rares
 2. **Références d'identité critiques** pour des bibliothèques tierces
-3. **Désactivation explicite du compilateur** (voir eslint-plugin-react-compiler)
+3. **Désactivation explicite du compilateur** (voir les règles de `eslint-plugin-react-hooks`)
 
 ### Vérification de l'optimisation
 

@@ -61,7 +61,7 @@ Root `package.json` / `pnpm-workspace.yaml` defines the workspaces. Every packag
 4. **Packages** — Reusable libraries: `shared` (types), `db` (schema), `adapter-utils`, `mcp-server`, and two extension families.
 5. **Extension points** — See `12-adapter-protocol.md`:
    - **Adapters** (`packages/adapters/*`) — which AI runtime powers an agent
-   - **Plugins** (`@paperclipai/plugin-sdk`, scaffolded by `create-paperclip-plugin`) — features, integrations, jobs, UI slots
+   - **Plugins** (`@paperclipai/plugin-sdk`, scaffolded by `@paperclipai/create-paperclip-plugin`) — features, integrations, jobs, UI slots
 
 ## Core Domains (server routes observed)
 

@@ -74,7 +74,9 @@
 | **Node.js 20.x** | Not supported | EOL depuis le 30 avril 2026 |
 | **Node.js 22.x** (Maintenance LTS) | Supported | Version minimale (`engines.node: >=22.0.0`) — EOL le 2027-04-30 |
 | **Node.js 24.x** (Maintenance LTS depuis le 2026-10-20) | Supported | Testée en CI et utilisée pour la publication npm |
-| **Node.js 26.x** (Active LTS depuis le 2026-10-28) | Recommended | Testée en CI depuis le 2026-11-11 (matrice 22 / 24 / 26) — ruptures connues côté projets : `http.Server.writeHeader`, modules `_stream_*` et `--experimental-transform-types` supprimés, `NODE_MODULE_VERSION` 147, `module.register()` déprécié |
+| **Node.js 26.x** (Active LTS depuis le 2026-10-28) | Recommended | Testée en CI depuis le 2026-11-11 (matrice 22 / 24 / 26) — ruptures connues côté projets : `http.Server.writeHeader`, modules `_stream_*` et `--experimental-transform-types` supprimés, `NODE_MODULE_VERSION` 147, `module.register()` déprécié, Corepack non distribué depuis Node 25 (`corepack enable` indisponible sans `npm install -g corepack`) |
+
+> **Plancher de sécurité :** 22.23.5, 24.22.3 ou 26.13.1 minimum ([correctifs Node.js de novembre 2026](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases)).
 
 ---
 
@@ -518,8 +520,8 @@ Avant de mettre à jour, vérifiez chaque point :
 
 #### Node.js
 
-- [ ] Vérifier la version Node : `node --version` → doit être >= 20.0.0
-- [ ] Recommandé : migrer vers Node.js 22 LTS (cible CI Bear Craft depuis v8.2.1)
+- [ ] Vérifier la version Node : `node --version` → doit être >= 22.0.0
+- [ ] Recommandé : migrer vers Node.js 26 LTS (testée en CI, matrice 22 / 24 / 26)
 
 ### Commandes de mise à jour
 

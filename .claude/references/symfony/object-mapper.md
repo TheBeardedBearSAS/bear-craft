@@ -516,7 +516,7 @@ class UpdateOrderCommand { } // Écriture (DTO → Entity)
 
 ## Ressources
 
-- [Symfony ObjectMapper Docs](https://symfony.com/doc/current/components/object_mapper.html)
+- [Symfony ObjectMapper Docs](https://symfony.com/doc/current/object_mapper.html)
 - [Clean Architecture Mapping](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
 
 ---

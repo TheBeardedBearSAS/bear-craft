@@ -19,10 +19,10 @@ Einen wohlgeformten Payload für das Einstellen eines Paperclip-Agents produzier
 
 In Reihenfolge fragen:
 - Ziel-`companyId` (muss existieren — siehe `/bear-paperclip:setup-company` oder `paperclipai company list`)
-- `adapterType` — einer der registrierten Typen (z.B. `claude_local`, `codex_local`, `gemini_local`, `cursor_local`, `opencode_local`, `pi_local`). Das `agentConfigurationDoc` des gewählten Adapters sagt, welche Sub-Felder akzeptiert werden.
+- `adapterType` — einer der registrierten Typen (z.B. `claude_local`, `codex_local`, `gemini_local`, `cursor`, `opencode_local`, `pi_local`). Das `agentConfigurationDoc` des gewählten Adapters sagt, welche Sub-Felder akzeptiert werden.
 - Agent-Display-Name (`$1`)
 - Rolle / Titel (z.B. "Senior TypeScript engineer")
-- Zu assoziierendes Goal (optional; abrufen mit `paperclipai company get --id <companyId>`)
+- Zu assoziierendes Goal (optional; abrufen mit `paperclipai company get <companyId>`)
 - Modell-ID (muss in der `models`-Liste des Adapters sein)
 - Budget (Tokens, optional; eine **harte** Grenze setzen, wenn Enforcement gewünscht)
 - Adapter-spezifische Konfiguration: `cwd`, `model`, `extraArgs`, `env`, `workspaceStrategy`, `timeoutSec`, `graceSec` und adapter-spezifische Flags (z.B. `dangerouslySkipPermissions` für `claude_local`)
@@ -62,7 +62,7 @@ In Reihenfolge fragen:
 
 **B — API:**
 ```bash
-paperclipai agent list                      # Bestätigen, dass die Company erreichbar ist
+paperclipai agent list -C <companyId>                      # Bestätigen, dass die Company erreichbar ist
 curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
   -H "Content-Type: application/json" \
   -H "Cookie: <session cookie from the dashboard>" \
@@ -74,9 +74,9 @@ curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
 ### 4. Verifizieren
 
 ```bash
-paperclipai agent list
-paperclipai agent get --id <agentId>
-paperclipai activity list       # Nach 'agent.hired' suchen
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
+paperclipai activity list -C <companyId>       # Nach 'agent.hired' suchen
 ```
 
 ## Checklist nach dem Entwurf

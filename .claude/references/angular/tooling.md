@@ -6,11 +6,11 @@
 
 | Dépendance | Version requise | Notes |
 |------------|----------------|-------|
-| **Node.js** | **22.x ou 24.x** | Node 20 non supporté depuis Angular 22 (EOL + supprimé) |
-| **npm** | 10.x+ (inclus avec Node 22/24) | — |
+| **Node.js** | **^22.22.3, ^24.15.0 ou ^26.0.0** | Node 20 non supporté depuis Angular 22 (EOL + supprimé) |
+| **npm** | 10.x+ (inclus avec Node 22/24/26) | — |
 | **TypeScript** | **6.x** | TypeScript 5.x non supporté depuis Angular 22 |
 
-> **Note :** `node --version` doit retourner `v22.x.x` ou `v24.x.x`. Si vous utilisez nvm : `nvm install 22 && nvm use 22`.
+> **Note :** `node --version` doit retourner au moins `v22.22.3` (22.x), `v24.15.0` (24.x) ou `v26.0.0`. Si vous utilisez nvm : `nvm install 22 && nvm use 22`.
 
 Source : [Angular version compatibility](https://angular.dev/reference/versions) | [Angular 22 release notes](https://blog.ninja-squad.com/2026/06/03/what-is-new-angular-22.0)
 
@@ -47,7 +47,7 @@ ng g guard core/guards/auth --functional
 
 # Testing
 ng test
-ng test --no-watch --code-coverage
+ng test --no-watch --coverage
 ng e2e
 
 # Linting
@@ -70,7 +70,7 @@ ng update @angular/core @angular/cli
           "options": {
             "outputPath": "dist/my-app",
             "index": "src/index.html",
-            "main": "src/main.ts",
+            "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": ["src/favicon.ico", "src/assets"],
@@ -225,7 +225,7 @@ npm install -D stylelint stylelint-config-standard-scss stylelint-order
 Vitest est l'outil de test recommandé (v21 et v22) grâce à sa rapidité (~10x plus rapide que Karma) et son support natif des ES modules.
 
 ```bash
-npm install -D vitest @analogjs/vitest-angular jsdom
+npm install -D vitest @analogjs/vitest-angular jsdom @vitest/coverage-v8
 ```
 
 **vite.config.ts**

@@ -41,6 +41,8 @@ Check:
 
 ### 5. Dependency Security
 
+- Vite version >= 8.3.7 / 8.2.5 / 8.1.7 / 7.3.8 / 6.4.6 (8.4.x not affected): CVE-2026-140097 (GHSA-p4f5-76q4-ffq7), critical RCE on a network-exposed dev server (`--host` / `server.host`)
+
 Run:
 ```bash
 npm audit

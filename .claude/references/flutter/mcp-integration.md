@@ -20,7 +20,7 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # Client MCP officiel
+  # Client MCP communautaire (makemind.dev) ; paquet Dart : dart_mcp (labs.dart.dev, expérimental)
   mcp_client: ^1.0.0
 
   # Transport WebSocket
@@ -30,7 +30,7 @@ dependencies:
   async: ^2.11.0
 
   # Parsing Markdown
-  flutter_markdown: ^0.6.22
+  flutter_markdown_plus: ^1.0.12  # flutter_markdown est abandonné
 ```
 
 ## Architecture MCP
@@ -177,7 +177,7 @@ class ChatService {
 
 ```dart
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ChatPage extends ConsumerStatefulWidget {

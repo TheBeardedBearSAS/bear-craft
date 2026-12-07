@@ -12,7 +12,7 @@ I18N_DIR="$(dirname "$SCRIPT_DIR")/i18n"
 TECH_NAME="Symfony"
 TECH_DISPLAY_NAME="Symfony"
 TECH_NAMESPACE="symfony"
-DEFAULT_STACK="Symfony 8.1, PHP 8.4+, Doctrine ORM, API Platform, Messenger"
+DEFAULT_STACK="Symfony 8.2, PHP 8.4+, Doctrine ORM, API Platform, Messenger"
 
 # --- TCL version ---
 source "${SCRIPT_DIR}/tcl-common.sh"

@@ -119,7 +119,7 @@ docker compose exec app cargo build --workspace
 ### Development
 ```bash
 docker compose exec app cargo run -p {{BINARY_CRATE}}
-docker compose exec app cargo watch -x "run -p {{BINARY_CRATE}}"
+docker compose exec app bacon run-long -- -p {{BINARY_CRATE}}
 docker compose exec app cargo check --workspace
 ```
 
@@ -223,7 +223,7 @@ Adjust the sqlx runtime, TLS and type features to the project (see the sqlx docu
 {{DEV_DEPENDENCIES}}
 ```
 
-Tools installed in the image: cargo-nextest, cargo-llvm-cov, cargo-deny, cargo-audit, sqlx-cli.
+Tools installed in the image: cargo-nextest, cargo-llvm-cov, cargo-deny, cargo-audit, sqlx-cli, bacon.
 
 ## Resources and Documentation
 

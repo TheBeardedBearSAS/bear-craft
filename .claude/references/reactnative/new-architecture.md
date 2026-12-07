@@ -23,15 +23,8 @@ La New Architecture remplace trois couches historiques :
 | Project type | Activation |
 |--------------|-----------|
 | **New project (Expo SDK 52+)** | New Architecture **on** by default. |
-| **Existing project (bare RN 0.88)** | Set `newArchEnabled=true` in `android/gradle.properties` AND `RCT_NEW_ARCH_ENABLED=1` env on iOS pod install. |
-| **Disable temporarily** | `newArchEnabled=false` + `RCT_NEW_ARCH_ENABLED=0`. Deprecated path — sunset in 0.85. |
-
-```bash
-# Bare React Native 0.85+
-cd ios && RCT_NEW_ARCH_ENABLED=1 pod install
-# Android: edit android/gradle.properties
-echo 'newArchEnabled=true' >> android/gradle.properties
-```
+| **Existing project (bare RN 0.88)** | New Architecture seule disponible depuis RN 0.82. |
+| **Désactiver** | Impossible depuis RN 0.82 : `newArchEnabled=false` et `RCT_NEW_ARCH_ENABLED=0` sont ignorés. |
 
 ## Codegen pour TurboModules
 
@@ -87,7 +80,7 @@ export default codegenNativeComponent<NativeProps>('NativeMap') as HostComponent
 | Library | New Architecture |
 |---------|------------------|
 | React Navigation 7 | ✅ |
-| Reanimated 4 (`^4.0.0`, Worklets 2) | ✅ |
+| Reanimated 4 (`^4.0.0`, `react-native-worklets`) | ✅ |
 | Gesture Handler 3.0+ | ✅ |
 | Expo SDK 52+ | ✅ (default) |
 | react-native-mmkv 4 | ✅ |
@@ -106,7 +99,7 @@ export default codegenNativeComponent<NativeProps>('NativeMap') as HostComponent
 + // TurboModuleRegistry.getEnforcing<Spec>('MyModule')
 ```
 
-Si le module n'a pas de spec TS/Flow, il tombe en bridge legacy : perf dégradée + warning console.
+Si le module n'a pas de spec TS/Flow, il passe par la couche d'interopérabilité legacy : à migrer.
 
 ### 2. View flattening Fabric
 
@@ -141,11 +134,11 @@ Si un de ces logs est rouge, votre Pod install / Gradle build n'a pas activé la
 
 ## Checklist migration 0.74 → 0.85
 
-- [ ] `newArchEnabled=true` (Android) + `RCT_NEW_ARCH_ENABLED=1` (iOS) confirmés en logs au boot.
+- [ ] RN 0.82+ : aucun flag à définir (retirer les anciens `newArchEnabled=false` / `RCT_NEW_ARCH_ENABLED=0`, ignorés).
 - [ ] Toutes les bibliothèques tierces marquées New-Arch-compatible (reactnative.directory).
 - [ ] Modules natifs custom : spec TS ajouté dans `src/specs/`, build Codegen vert.
 - [ ] Tests E2E (Detox) passent — Fabric change parfois la timing des animations.
-- [ ] Reanimated 4 (`^4.0.0`, Worklets 2) installé si Reanimated 3.x — voir [Setup & Migration](#setup--migration-3x--4x) ci-dessous.
+- [ ] Reanimated 4 (`^4.0.0`, `react-native-worklets`) installé si Reanimated 3.x — voir [Setup & Migration](#setup--migration-3x--4x) ci-dessous.
 - [ ] Sentry / Crashlytics : sourcemaps Hermes uploadées avec Sentry CLI 2.20+.
 - [ ] Bundle size mesuré : New Arch gagne souvent 10-20 % sur AAB Android.
 
@@ -160,7 +153,8 @@ React Native 0.85 + Reanimated 4 (`^4.0.0`) introduit un backend d'animation par
 Reanimated 4 extrait le moteur Worklet dans un package séparé. Pour les projets **bare RN**, les deux packages sont nécessaires :
 
 ```bash
-npm install react-native-reanimated@^4.0.0 react-native-worklets@^2.0.0
+# Aligner les versions : Reanimated 4.7.x -> worklets 0.13.x, 4.8.x -> 0.14.x
+npm install react-native-reanimated react-native-worklets
 cd ios && pod install
 ```
 
@@ -210,7 +204,7 @@ Les animations s'exécutent directement sur le **UI thread** via JSI. Il n'y a p
 
 ### Architecture JSI + Shadow Tree synchrone
 
-Reanimated 4 (`^4.0.0`) utilise les **Worklets 2** : des fonctions JS compilées par Hermes et exécutées sur le UI thread via JSI. Elles accèdent au Shadow Tree de Fabric de façon synchrone pour modifier les propriétés de layout et de style sans bloquer le JS thread.
+Reanimated 4 (`^4.0.0`) utilise les **Worklets** (`react-native-worklets`) : des fonctions JS compilées par Hermes et exécutées sur le UI thread via JSI. Elles accèdent au Shadow Tree de Fabric de façon synchrone pour modifier les propriétés de layout et de style sans bloquer le JS thread.
 
 ```typescript
 // Worklet exécuté sur le UI thread — pas de Bridge

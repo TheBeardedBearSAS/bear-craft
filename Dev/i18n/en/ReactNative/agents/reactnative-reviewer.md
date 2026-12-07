@@ -298,12 +298,11 @@ Do native components use Fabric?
 // BAD: FlatList without optimizations
 <FlatList data={items} renderItem={({ item }) => <ItemCard {...item} />} />
 
-// GOOD: FlashList with estimatedItemSize
+// GOOD: FlashList (v2 sizes items automatically)
 import { FlashList } from '@shopify/flash-list';
 <FlashList
   data={items}
   renderItem={({ item }) => <ItemCard item={item} />}
-  estimatedItemSize={80}
   keyExtractor={item => item.id}
 />
 ```
@@ -501,7 +500,7 @@ import { format } from 'date-fns';
 | **Detox** / **Maestro** | E2E tests |
 | **expo-bundle-visualizer** | Bundle size analysis |
 | **Reactotron** | Debugging and profiling |
-| **Flipper** | Network inspection and performance |
+| **React Native DevTools** | Network inspection and profiling (replaces Flipper) |
 | **FlashList** | Performant lists |
 | **Reanimated** | UI thread animations |
 

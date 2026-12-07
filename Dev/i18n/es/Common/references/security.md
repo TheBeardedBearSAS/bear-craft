@@ -301,11 +301,14 @@ Reglas OWASP 2026:
 // ❌ MALO
 jwt.sign(payload, "secret123", { algorithm: "HS256" })
 
-// ✅ BUENO
-jwt.sign(payload, ed25519PrivateKey, {
-  algorithm: "EdDSA",
-  expiresIn: "15m"
-})
+// BIEN (jose; jsonwebtoken no admite EdDSA/Ed25519)
+// "Ed25519": identificador JOSE (RFC 9864, que declara obsoleto "EdDSA")
+await new SignJWT(payload)
+  .setProtectedHeader({ alg: "Ed25519" })
+  .setExpirationTime("15m")
+  .sign(ed25519PrivateKey)
+// Verificador: fijar el valor que el emisor envía realmente (a menudo aún "EdDSA")
+await jwtVerify(token, publicKey, { algorithms: ["Ed25519"] })
 ```
 
 Fuentes: [RFC 8725 JWT BCP](https://www.rfc-editor.org/rfc/rfc8725), [RFC 9449 DPoP](https://datatracker.ietf.org/doc/html/rfc9449)
@@ -322,7 +325,9 @@ Cuando activar MFA:
 Metodos (por nivel de seguridad):
 - Hardware keys (FIDO2/WebAuthn) — el mas seguro
 - TOTP (Google Authenticator, Authy)
-- SMS (menos seguro — evitar si es posible)
+- SMS/PSTN: autenticador «restricted» (NIST SP 800-63B-4), ofrecer una alternativa
+
+Passkeys sincronizables: resistentes al phishing, pero limitadas a AAL2 (no permitidas en AAL3)
 ```
 
 ---
@@ -510,12 +515,15 @@ Herramientas: syft, cdxgen, trivy --format cyclonedx
 
 ```
 Firmar artefactos e imagenes Docker:
-cosign sign --key cosign.key ghcr.io/org/image:tag
-cosign verify --key cosign.pub ghcr.io/org/image:tag
+Firmar por digest, nunca por tag:
+cosign sign --key cosign.key ghcr.io/org/image@sha256:<digest>
+cosign verify --key cosign.pub ghcr.io/org/image@sha256:<digest>
 
-Keyless signing (recomendado en CI/CD):
-cosign sign --identity-token=$(cat $ACTIONS_ID_TOKEN_REQUEST_TOKEN) \
-  ghcr.io/org/image:tag
+Keyless (recomendado en CI/CD; GitHub Actions: permiso id-token: write):
+cosign sign --yes ghcr.io/org/image@sha256:<digest>
+cosign verify ghcr.io/org/image@sha256:<digest> \
+  --certificate-identity=https://github.com/org/repo/.github/workflows/release.yml@refs/heads/main \
+  --certificate-oidc-issuer=https://token.actions.githubusercontent.com
 ```
 
 ### Checklist Supply Chain
@@ -585,7 +593,7 @@ Alertas criticas:
 
 ### Riesgos de servidores MCP de terceros
 
-> **Alerta:** Investigaciones de seguridad (Snyk, 2026) identificaron 76 payloads maliciosos en registros publicos de servidores MCP. Los servidores MCP de terceros no verificados representan un riesgo significativo.
+> **Alerta:** Snyk (febrero de 2026) analizó 3.984 skills de agentes en ClawHub y confirmó [76 payloads maliciosos](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/). Las skills, los plugins y los servidores MCP de terceros no verificados representan un riesgo significativo.
 
 ```
 RIESGOS:

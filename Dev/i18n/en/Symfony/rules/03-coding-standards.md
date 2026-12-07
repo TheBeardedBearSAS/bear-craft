@@ -1,6 +1,6 @@
 # Standards de Code
 
-> **Stack reference:** Symfony 8.1 / PHP 8.5+ | API Platform 5.0 | JsonStreamer (Symfony 8.1, stable) | PHPStan Level 10 | Pest 5.x
+> **Stack reference:** Symfony 8.2 / PHP 8.5+ | API Platform 5.0 | JsonStreamer (Symfony 8.2, stable) | PHPStan Level 10 | Pest 5.x
 
 ## Principes Generaux
 
@@ -10,7 +10,7 @@ Le projet suit strictement :
 1. **PER-CS 3.0** : Standard PHP officiel
 2. **@Symfony** : Conventions Symfony
 3. **@Symfony:risky** : Regles strictes Symfony
-4. **@PHP85Migration** : Modernisation PHP 8.5+ (property hooks, pipe operator, `#[\NoDiscard]`)
+4. **@PHP8x5Migration** : Modernisation PHP 8.5+ (property hooks, pipe operator, `#[\NoDiscard]`)
 
 Configuration : `.php-cs-fixer.dist.php`
 
@@ -431,5 +431,10 @@ Source: https://github.com/symfony/symfony/blob/8.1/UPGRADE-8.1.md
 | ErrorHandler | `SerializerErrorRenderer` serves RFC 9457 documents as `application/problem+json` | Update clients/tests expecting `application/json` |
 | HttpClient | https to http redirects are no longer followed (the 3xx response is returned) | Request the `redirect_url` info yourself if needed |
 | JsonStreamer | `JsonStreamWriter` / `JsonStreamReader` autowiring aliases deprecated | Type-hint `StreamWriterInterface` / `StreamReaderInterface` |
+| DependencyInjection / EventDispatcher | `AsDecorator::$priority` and `AsEventListener::$priority` are now `?int` (default `null`, BC break) | Read `$attribute->priority ?? 0` |
+| DependencyInjection | `ServicesResetter::reset()` gains a `bool $shutdown = false` argument (BC break); extending `ServicesResetter` is deprecated | Implement `ServicesResetterInterface` |
+| SecurityBundle | `access_control` rule with several `roles`, or with both `allow_if` and `roles`: deprecated | Use `allow_if` or the role hierarchy |
+| Scheduler | Not setting `scheduler.use_messenger_routing` is deprecated (defaults to `true` in 9.0) | Set the option explicitly |
+| DoctrineBridge | `DoctrineCloseConnectionMiddleware` and `DoctrineOpenTransactionLoggerMiddleware` deprecated | Use the `DoctrineDbal*` variants (different argument order) |
 
 Source: https://github.com/symfony/symfony/blob/8.2/UPGRADE-8.2.md

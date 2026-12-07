@@ -28,8 +28,8 @@ Os golden tests comparam o renderizado visual de um widget com uma imagem de ref
 
 ```dart
 // test/widgets/my_button_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_app/widgets/my_button.dart';
 
 void main() {
@@ -120,7 +120,7 @@ flutter test --exclude-tags=golden
 ```dart
 // test/flutter_test_config.dart
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // Configuração de fontes para consistência
@@ -185,7 +185,7 @@ test/
 
 ```dart
 // test/helpers/golden_test_wrapper.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget goldenTestWrapper({
   required Widget child,
@@ -266,7 +266,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
+          flutter-version: '3.50.2'
 
       - name: Instalar dependências
         run: flutter pub get

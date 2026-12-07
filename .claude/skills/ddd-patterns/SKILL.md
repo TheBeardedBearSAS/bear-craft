@@ -7,4 +7,4 @@ description: Patterns DDD (vue d'ensemble). Use when structuring a domain layer 
 
 This skill provides guidelines and best practices.
 
-See ../../rules/13-ddd-patterns.md for detailed documentation.
+See ../../references/symfony/ddd-patterns.md for detailed documentation.

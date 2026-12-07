@@ -29,33 +29,29 @@ Inspected from Paperclip repo (adapt if your project differs):
 pnpm install
 
 # Dev
-pnpm dev               # Runs server + web in watch mode
+pnpm dev               # Dev (server + UI)
+pnpm dev:server        # Server only
+pnpm dev:ui            # UI only
 
 # Build
-pnpm build             # Build server + web + shared
-pnpm build:server
-pnpm build:web
+pnpm build             # Build all workspaces
+pnpm typecheck         # Type check
 
 # Test
-pnpm test              # Vitest, all packages
+pnpm test              # Tests (Vitest)
 pnpm test:watch
-pnpm test:coverage
-
-# Quality
-pnpm lint              # ESLint
-pnpm lint:fix
-pnpm typecheck         # tsc --noEmit across workspaces
-pnpm format            # Prettier --write
+pnpm test:e2e          # Playwright E2E
 
 # Database
+pnpm db:generate       # Generate a migration
 pnpm db:migrate        # Run migrations
-pnpm db:rollback
-pnpm db:seed           # Dev seed data
-pnpm db:reset          # Drop + migrate + seed (dev only)
+pnpm db:backup         # Back up the database
 
-# Onboarding / setup (project-owner flow)
-pnpm paperclip:onboard # Equivalent of `npx paperclipai onboard`
+# Onboarding
+pnpm paperclipai onboard   # Same as `npx paperclipai onboard`
 ```
+
+> The upstream monorepo has no `lint` or `format` script: the `pnpm lint` / `pnpm format` commands in these rules apply only if your project defines them.
 
 ---
 
@@ -68,10 +64,12 @@ From docs: https://docs.paperclip.ing/cli
 npx paperclipai onboard --yes
 
 # Control-plane lifecycle
-paperclipai start                  # Start control plane (server + web)
-paperclipai stop
-paperclipai status
-paperclipai logs --tail
+paperclipai run                    # Onboard + doctor, then run
+paperclipai service install        # Background service
+paperclipai service start
+paperclipai service stop
+paperclipai service status
+paperclipai service logs --follow
 
 # Adapter registration
 paperclipai plugin list
@@ -82,13 +80,13 @@ paperclipai plugin inspect <pluginKey>
 paperclipai plugin examples
 
 # Agent / company / approval operations (subcommands per module)
-paperclipai agent list
-paperclipai agent get --id <agentId>
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
 paperclipai company list
-paperclipai company get --id <companyId>
+paperclipai company get <companyId>
 paperclipai company export|import|delete
 paperclipai approval list|approve|reject|request-revision|comment
-paperclipai activity list
+paperclipai activity list -C <companyId>
 paperclipai worktree ...
 ```
 

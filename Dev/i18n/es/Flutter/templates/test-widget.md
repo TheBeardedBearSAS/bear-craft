@@ -1,8 +1,8 @@
 # Plantilla de Test de Widget
 
 ```dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:myapp/features/my_feature/presentation/widgets/my_widget.dart';
 
 void main() {

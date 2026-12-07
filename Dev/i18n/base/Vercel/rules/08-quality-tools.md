@@ -126,6 +126,9 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC exchange, no long-lived token
     steps:
       - uses: actions/checkout@v4
 
@@ -150,11 +153,19 @@ jobs:
       - name: Test with coverage
         run: npm run test:coverage
 
+      # Needs a Vercel CLI OIDC policy: https://vercel.com/docs/cli/oidc
+      - name: Authenticate Vercel CLI (short-lived token)
+        uses: vercel/authenticate-cli-action@v1.0.0
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
+
       - name: Install Vercel CLI
         run: npm install -g vercel@latest
 
       - name: vercel build (pre-merge sanity check)
-        run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel build
+        env:
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
 ```
 
 ## Dependency Audit

@@ -99,6 +99,9 @@ dependencies:
   # State Management
   {{STATE_MANAGEMENT_DEPENDENCIES}}
 
+  # UI (Material, Flutter 3.47+)
+  material_ui: ^1.0.0
+
   # Network
   dio: ^5.4.0
   retrofit: ^4.0.3
@@ -127,12 +130,12 @@ dev_dependencies:
   retrofit_generator: ^8.0.4
 
   # Linting
-  flutter_lints: ^5.0.0
-  very_good_analysis: ^5.1.0
+  flutter_lints: ^6.0.0
+  very_good_analysis: ^11.1.0
 
   # Testing
   mocktail: ^1.0.1
-  bloc_test: ^9.1.5
+  bloc_test: ^10.0.0
 ```
 
 ### Variables d'environnement

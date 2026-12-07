@@ -54,7 +54,7 @@ ng build --configuration=production # Build producao
 ### Pipeline de qualidade
 ```bash
 ng lint                            # ESLint
-ng test --code-coverage            # Testes com cobertura
+ng test --coverage                 # Testes com cobertura
 npm run type-check                 # Verificacao TypeScript
 ```
 

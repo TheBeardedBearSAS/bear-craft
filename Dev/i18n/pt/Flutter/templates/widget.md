@@ -3,7 +3,7 @@
 ## Widget Stateless
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Descrição do widget
 class MyWidget extends StatelessWidget {
@@ -28,7 +28,7 @@ class MyWidget extends StatelessWidget {
 ## Widget Stateful
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Descrição do widget
 class MyStatefulWidget extends StatefulWidget {
@@ -82,8 +82,8 @@ class _MyStatefulWidgetState extends State<MyStatefulWidget> {
 ## Widget Consumer (BLoC)
 
 ```dart
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyBlocWidget extends StatelessWidget {
   const MyBlocWidget({super.key});

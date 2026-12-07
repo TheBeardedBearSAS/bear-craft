@@ -321,12 +321,12 @@ import 'dart:js';  // Deprecated depuis Dart 3.3
 
 ## Dart 3.12+ Features
 
-### 1. Primary Constructors (Expérimental)
+### 1. Primary Constructors (Dart 3.13+)
 
-Dart 3.12 introduit les primary constructors (expérimental) : déclarer les paramètres directement dans l'en-tête de classe, éliminant le corps de constructeur boilerplate.
+Dart 3.13 introduit les primary constructors : déclarer les paramètres directement dans l'en-tête de classe, éliminant le corps de constructeur boilerplate.
 
 ```dart
-✅ GOOD - Primary constructors (expérimental, activer avec --enable-experiment=primary-constructors)
+✅ GOOD - Primary constructors (Dart 3.13+, sans flag)
 class Point(final int x, final int y);
 
 // Équivalent à :
@@ -342,7 +342,7 @@ class Circle(final double radius) {
 }
 ```
 
-> **Note :** Fonctionnalité expérimentale en Dart 3.12. Activer avec le flag `--enable-experiment=primary-constructors`.
+> **Note :** nécessite une version de langage 3.13 ou supérieure. Source : https://dart.dev/language/primary-constructors
 
 ### 2. Private Named Parameters
 

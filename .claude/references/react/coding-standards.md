@@ -161,7 +161,7 @@ const renderState = (state: AsyncState) => {
 
 ```bash
 npm install babel-plugin-react-compiler
-npm install -D eslint-plugin-react-compiler
+npm install -D eslint-plugin-react-hooks@latest  # inclut les règles du Compiler
 ```
 
 **Vite avec `@vitejs/plugin-react` v6+ (Vite 8) :**
@@ -210,18 +210,19 @@ Source : [react.dev/learn/react-compiler/installation](https://react.dev/learn/r
 
 ## ESLint Configuration
 
-### eslint.config.mjs — Configuration Flat Config (ESLint v10+, recommandé)
+### eslint.config.mjs — Configuration Flat Config (ESLint 9+, recommandé)
 
 > **⚠️ ESLint v10 (2026) :** Le format `.eslintrc.cjs` est **supprimé**. Utiliser `eslint.config.mjs` (flat config) pour tout nouveau projet.
+>
+> `eslint-plugin-react`, `eslint-plugin-jsx-a11y` et `eslint-plugin-import` ne déclarent pas ESLint 10 dans leurs peer dependencies (décembre 2026) : avec ces plugins, rester sur ESLint 9 en flat config.
 
 ```javascript
-// eslint.config.mjs (ESLint v10 — flat config)
+// eslint.config.mjs (flat config)
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
-import reactCompiler from 'eslint-plugin-react-compiler';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import importPlugin from 'eslint-plugin-import';
 import tanstackQuery from '@tanstack/eslint-plugin-query';
@@ -250,13 +251,11 @@ export default tseslint.config(
     },
     plugins: {
       'react-hooks': reactHooks,
-      'react-refresh': reactRefresh,
-      'react-compiler': reactCompiler
+      'react-refresh': reactRefresh
     },
     settings: { react: { version: 'detect' } },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      'react-compiler/react-compiler': 'error',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'error',
@@ -279,7 +278,6 @@ export default tseslint.config(
 ```bash
 npm install -D eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin
 npm install -D eslint-plugin-react eslint-plugin-react-hooks
-npm install -D eslint-plugin-react-compiler
 npm install -D eslint-plugin-jsx-a11y eslint-plugin-import
 npm install -D eslint-config-prettier
 ```
@@ -301,7 +299,6 @@ module.exports = {
     'plugin:react/recommended',
     'plugin:react/jsx-runtime',
     'plugin:react-hooks/recommended',
-    'plugin:react-compiler/recommended',
     'plugin:jsx-a11y/recommended',
     'plugin:import/recommended',
     'plugin:import/typescript',
@@ -316,7 +313,7 @@ module.exports = {
       jsx: true
     }
   },
-  plugins: ['react', 'react-hooks', 'react-compiler', '@typescript-eslint', 'jsx-a11y', 'import'],
+  plugins: ['react', 'react-hooks', '@typescript-eslint', 'jsx-a11y', 'import'],
   settings: {
     react: {
       version: 'detect'

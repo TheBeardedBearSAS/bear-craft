@@ -564,6 +564,14 @@ snyk test
 snyk monitor
 ```
 
+### React Server Components — avisos de outubro de 2026 (CVE-2026-126187, CVE-2026-130165)
+
+- **CVE-2026-126187** (crítica, CVSS 9.5): execução remota de código por meio de cargas forjadas, em casos raros, em frameworks que suportam React Server Components.
+- **CVE-2026-130165** (alta): negação de serviço por meio de requisições HTTP forjadas para endpoints de Server Function.
+- Versões corrigidas mínimas de `react-server-dom-webpack`, `-parcel`, `-turbopack`: **19.0.9, 19.1.10, 19.2.9, 19.3.1**. As correções do React2Shell abaixo **não** são suficientes.
+
+Fontes: [GHSA-xqc2-xf4c-x3h3](https://github.com/facebook/react/security/advisories/GHSA-xqc2-xf4c-x3h3), [GHSA-h3gv-c5rc-p453](https://github.com/facebook/react/security/advisories/GHSA-h3gv-c5rc-p453)
+
 ### React Server Components — React2Shell (CVE-2025-55182)
 
 - **CVSS 10.0**: execucao remota de codigo sem autenticacao por meio de uma requisicao HTTP forjada para um endpoint de Server Function; apps que suportam React Server Components sao afetados mesmo sem Server Functions.

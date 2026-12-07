@@ -226,6 +226,13 @@ public class Delete{Feature}CommandHandler : IRequestHandler<Delete{Feature}Comm
 **Get By Id Query:**
 
 ```csharp
+// Application/Common/Mappings: Riok.Mapperly source generator
+[Mapper]
+public static partial class {Feature}Mapper
+{
+    public static partial IQueryable<{Feature}Dto> ProjectToDto(this IQueryable<{Feature}> query);
+}
+
 // Application/Features/{Features}/Queries/Get{Feature}ById/Get{Feature}ByIdQuery.cs
 namespace {Project}.Application.Features.{Features}.Queries.Get{Feature}ById;
 
@@ -234,12 +241,10 @@ public record Get{Feature}ByIdQuery(Guid Id) : IRequest<{Feature}Dto?>;
 public class Get{Feature}ByIdQueryHandler : IRequestHandler<Get{Feature}ByIdQuery, {Feature}Dto?>
 {
     private readonly IApplicationDbContext _context;
-    private readonly IMapper _mapper;
 
-    public Get{Feature}ByIdQueryHandler(IApplicationDbContext context, IMapper mapper)
+    public Get{Feature}ByIdQueryHandler(IApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<{Feature}Dto?> Handle(Get{Feature}ByIdQuery request, CancellationToken cancellationToken)
@@ -247,7 +252,7 @@ public class Get{Feature}ByIdQueryHandler : IRequestHandler<Get{Feature}ByIdQuer
         return await _context.{Features}
             .AsNoTracking()
             .Where(x => x.Id == request.Id)
-            .ProjectTo<{Feature}Dto>(_mapper.ConfigurationProvider)
+            .ProjectToDto()
             .FirstOrDefaultAsync(cancellationToken);
     }
 }
@@ -264,12 +269,10 @@ public record GetAll{Features}Query : IRequest<IReadOnlyList<{Feature}Dto>>;
 public class GetAll{Features}QueryHandler : IRequestHandler<GetAll{Features}Query, IReadOnlyList<{Feature}Dto>>
 {
     private readonly IApplicationDbContext _context;
-    private readonly IMapper _mapper;
 
-    public GetAll{Features}QueryHandler(IApplicationDbContext context, IMapper mapper)
+    public GetAll{Features}QueryHandler(IApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<IReadOnlyList<{Feature}Dto>> Handle(
@@ -279,7 +282,7 @@ public class GetAll{Features}QueryHandler : IRequestHandler<GetAll{Features}Quer
         return await _context.{Features}
             .AsNoTracking()
             .OrderByDescending(x => x.CreatedAt)
-            .ProjectTo<{Feature}Dto>(_mapper.ConfigurationProvider)
+            .ProjectToDto()
             .ToListAsync(cancellationToken);
     }
 }

@@ -29,33 +29,29 @@ Inspectés depuis le dépôt Paperclip (adapter si votre projet diffère) :
 pnpm install
 
 # Dev
-pnpm dev               # Lance server + web en mode watch
+pnpm dev               # Dev (server + UI)
+pnpm dev:server        # Serveur seul
+pnpm dev:ui            # UI seule
 
 # Build
-pnpm build             # Build server + web + shared
-pnpm build:server
-pnpm build:web
+pnpm build             # Build de tous les workspaces
+pnpm typecheck         # Vérification des types
 
-# Test
-pnpm test              # Vitest, tous les packages
+# Tests
+pnpm test              # Tests (Vitest)
 pnpm test:watch
-pnpm test:coverage
-
-# Qualité
-pnpm lint              # ESLint
-pnpm lint:fix
-pnpm typecheck         # tsc --noEmit à travers espaces de travail
-pnpm format            # Prettier --write
+pnpm test:e2e          # E2E Playwright
 
 # Base de données
+pnpm db:generate       # Génère une migration
 pnpm db:migrate        # Exécute les migrations
-pnpm db:rollback
-pnpm db:seed           # Données de seed dev
-pnpm db:reset          # Drop + migrate + seed (dev uniquement)
+pnpm db:backup         # Sauvegarde la base
 
-# Onboarding / setup (flux propriétaire projet)
-pnpm paperclip:onboard # Équivalent de `npx paperclipai onboard`
+# Onboarding
+pnpm paperclipai onboard   # Équivalent de `npx paperclipai onboard`
 ```
+
+> Le monorepo amont n'a pas de script `lint` ni `format` : les commandes `pnpm lint` / `pnpm format` de ces règles ne valent que si votre projet les définit.
 
 ---
 
@@ -68,10 +64,12 @@ D'après la documentation : https://docs.paperclip.ing/cli
 npx paperclipai onboard --yes
 
 # Cycle de vie du control-plane
-paperclipai start                  # Démarre control plane (server + web)
-paperclipai stop
-paperclipai status
-paperclipai logs --tail
+paperclipai run                    # Onboarding + doctor, puis lancement
+paperclipai service install        # Service en arrière-plan
+paperclipai service start
+paperclipai service stop
+paperclipai service status
+paperclipai service logs --follow
 
 # Enregistrement adaptateur
 paperclipai plugin list
@@ -82,13 +80,13 @@ paperclipai plugin inspect <pluginKey>
 paperclipai plugin examples
 
 # Opérations agent / company / approval (sous-commandes par module)
-paperclipai agent list
-paperclipai agent get --id <agentId>
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
 paperclipai company list
-paperclipai company get --id <companyId>
+paperclipai company get <companyId>
 paperclipai company export|import|delete
 paperclipai approval list|approve|reject|request-revision|comment
-paperclipai activity list
+paperclipai activity list -C <companyId>
 paperclipai worktree ...
 ```
 

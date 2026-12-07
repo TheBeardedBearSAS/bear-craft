@@ -8,10 +8,10 @@
 
 | Composant | Version | Notes |
 |-----------|---------|-------|
-| Vite | 8.4.x | Rolldown bundler par défaut (voir `rolldown.md`) |
+| Vite | 8.4.x | Rolldown bundler par défaut (voir `rolldown.md`). Plancher sécurité (CVE-2026-140097) : voir `security.md` |
 | TypeScript | 5.6+ | Strict mode obligatoire |
 | Vitest | 5.x | Browser Mode stable pour workers/WASM |
-| Node.js | `^20.19.0` ou `>=22.12.0` | Prérequis de Vite 8 (`engines`) |
+| Node.js | `>=22.12.0` | Exigé par Vitest 5 ; Vite 8 seul accepte aussi `^20.19.0` (`engines`) |
 | vite-plugin-dts | 5.x | Génération `.d.ts` pour `build.lib` |
 
 **Source :** [Vite 8 blog](https://vite.dev/blog/) | [Rolldown](https://rolldown.rs/)
@@ -66,10 +66,10 @@ Vite traite `index.html` comme un **fichier source**, pas un template statique :
 ```typescript
 // vite.config.ts
 import { defineConfig } from 'vite';
-import dts from 'vite-plugin-dts';
+import dts from 'vite-plugin-dts'; // bundleTypes requiert @microsoft/api-extractor
 
 export default defineConfig({
-  plugins: [dts({ include: ['src'], rollupTypes: true })],
+  plugins: [dts({ include: ['src'], bundleTypes: true })],
   build: {
     lib: {
       entry: 'src/index.ts',
@@ -104,15 +104,17 @@ export default defineConfig({
 // Worker dédié (module worker, pattern supporté nativement par Vite)
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 
-// WASM (import direct, instancié via ?init)
-import init, { compute } from './pkg/compute.wasm?init';
-await init();
+// WASM : ?init exporte par défaut une fonction qui retourne une WebAssembly.Instance
+import init from './pkg/compute.wasm?init';
+const instance = await init();
+const compute = instance.exports.compute as (n: number) => number;
 console.log(compute(42));
 ```
 
 ## Checklist Rapide
 
 - [ ] Vite 8.4.x avec Rolldown (défaut) — pas de `manualChunks` objet
+- [ ] Dev server jamais exposé (`--host`) avec une version antérieure au correctif CVE-2026-140097
 - [ ] Project shape unique et non ambigu (vanilla SPA / library / MPA / workers-wasm)
 - [ ] TypeScript strict mode + `vite-env.d.ts` référencé
 - [ ] Vitest >= 80% coverage, Browser Mode pour workers/WASM

@@ -31,7 +31,7 @@ ng g guard core/guards/auth --functional
 
 # Testing
 ng test
-ng test --no-watch --code-coverage
+ng test --no-watch --coverage
 ng e2e
 
 # Linting
@@ -54,8 +54,7 @@ ng update @angular/core @angular/cli
           "options": {
             "outputPath": "dist/my-app",
             "index": "src/index.html",
-            "main": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": ["src/favicon.ico", "src/assets"],
@@ -206,7 +205,7 @@ npm install -D stylelint stylelint-config-standard-scss stylelint-order
 ### Vitest (Recommended for Angular 22+)
 
 ```bash
-npm install -D vitest @analogjs/vitest-angular jsdom
+npm install -D vitest @analogjs/vitest-angular jsdom @vitest/coverage-v8
 ```
 
 **vite.config.ts**

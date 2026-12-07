@@ -1,6 +1,6 @@
 # Laravel 13 Architecture Standards
 
-**Source :** https://laravel.com/docs/13.x/architecture
+**Source :** https://laravel.com/docs/13.x/structure
 
 ## Clean Architecture Principles
 
@@ -560,7 +560,7 @@ class OrderController extends Controller
     {
         $order = $this->orderRepository->findOrFail($id);
 
-        $this->authorize('view', $order);
+        \Illuminate\Support\Facades\Gate::authorize('view', $order);
 
         return OrderResource::make($order);
     }
@@ -645,5 +645,5 @@ class OrderResource extends JsonResource
 - [ ] Events used for cross-cutting concerns
 - [ ] Service Providers wire up dependencies
 - [ ] AI SDK for LLM integrations (https://laravel.com/docs/13.x/ai-sdk)
-- [ ] Vector Search for semantic search (https://laravel.com/docs/13.x/vector-search)
-- [ ] Passkey for passwordless authentication (https://laravel.com/docs/13.x/passkey) — User model must implement `PasskeyUser` and use `PasskeyAuthenticatable` trait
+- [ ] Vector Search for semantic search (https://laravel.com/docs/13.x/search#semantic-vector-search)
+- [ ] Passkey for passwordless authentication (https://laravel.com/docs/13.x/fortify#passkeys) — User model must implement `PasskeyUser` and use `PasskeyAuthenticatable` trait

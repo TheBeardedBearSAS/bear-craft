@@ -48,10 +48,13 @@ Composant de clonage profond rapide et économe en mémoire pour les graphes d'o
 4× plus rapide sur les graphes typiques, jusqu'à 15× sur les graphes denses en propriétés. Utilisé en interne par DependencyInjection, FrameworkBundle, Form et Cache.
 
 ```php
-use Symfony\Component\DeepClone\DeepCloner;
+use Symfony\Component\VarExporter\DeepCloner;
 
-$cloner = new DeepCloner();
-$copy = $cloner->deepClone($original); // Graphe cloné sans sérialisation
+$copy = DeepCloner::deepClone($original); // Clonage unique
+
+$cloner = new DeepCloner($prototype);     // Clonages répétés
+$first = $cloner->clone();
+// Données non fiables : passer une liste $allowedClasses explicite
 ```
 
 **Source:** https://symfony.com/blog/new-in-symfony-8-1-deep-cloner
@@ -82,11 +85,13 @@ final class ProcessCommand
 Nouveau composant pour construire des interfaces utilisateur interactives dans le terminal : widgets, layouts, gestion des inputs, support de la souris, rendu temps réel. Basé sur PHP Fibers et la boucle d'événements Revolt (pure PHP 8.4+, sans extensions).
 
 ```php
-use Symfony\Component\Tui\Application;
-use Symfony\Component\Tui\Widget\Text;
+use Symfony\Component\Tui\Tui;
+use Symfony\Component\Tui\Widget\TextWidget;
 
-$app = new Application();
-$app->run(fn() => new Text('Hello, TUI!'));
+// Composant expérimental
+$tui = new Tui();
+$tui->add(new TextWidget('Hello, TUI!'));
+$tui->run();
 ```
 
 **Source:** https://symfony.com/blog/introducing-the-symfony-tui-component
@@ -117,30 +122,32 @@ Voir aussi : nouveau composant **TUI** (Terminal UI) en 8.1.
 
 ### JSON Streamer Component (7.3+, amélioré en 8.0/8.1)
 ```php
-use Symfony\Component\JsonStreamer\Read\StreamReaderInterface;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\TypeInfo\Type;
 
 // Streaming haute performance pour gros JSON (>100MB)
 // Injecter StreamReaderInterface par DI (service: json_streamer.stream_reader)
 final readonly class MyImporter {
     public function __construct(private StreamReaderInterface $reader) {}
     public function stream(mixed $stream): iterable {
-        foreach ($this->reader->read($stream) as $item) {
+        $type = Type::iterable(Type::object(ItemDto::class), Type::int());
+        foreach ($this->reader->read($stream, $type) as $item) {
             yield $item; // Consommation mémoire constante
         }
     }
 }
 ```
-**Source:** https://symfony.com/blog/new-in-symfony-8-0-jsonstreamer-component  
+**Source:** https://symfony.com/doc/current/serializer/streaming_json.html  
 Voir: `json-streamer.md`
 
 ### JsonPath Component (8.0+)
 ```php
-use Symfony\Component\JsonPath\JsonPath;
+use Symfony\Component\JsonPath\JsonCrawler;
 
 // Navigation JSON via expressions (RFC 9535)
-$result = JsonPath::select($json, '$.store.book[?@.price<10]');
+$result = (new JsonCrawler($json))->find('$.store.book[?@.price<10]');
 ```
-**Source:** https://symfony.com/blog/new-in-symfony-8-0-jsonpath-component  
+**Source:** https://symfony.com/doc/current/components/json_path.html  
 Voir: Intégrer dans `json-streamer.md`
 
 ### ObjectMapper Component (8.0+)
@@ -150,19 +157,24 @@ use Symfony\Component\ObjectMapper\ObjectMapper;
 // Mapping DTOs type-safe avec validation
 $dto = $mapper->map($entity, OrderDto::class);
 ```
-**Source:** https://symfony.com/blog/new-in-symfony-8-0-objectmapper-component  
+**Source:** https://symfony.com/doc/current/object_mapper.html  
 Voir: `object-mapper.md`
 
-### Wizard Forms Component (8.0+)
+### Form Flows — formulaires multi-étapes (7.4+)
 ```php
-use Symfony\Component\Form\Wizard\FormWizard;
+use Symfony\Component\Form\Flow\AbstractFlowType;
 
-// Formulaires multi-étapes avec state management
-$wizard = $this->createWizard(OrderWizard::class);
-$wizard->handleRequest($request);
+// class OrderFlowType extends AbstractFlowType { buildFormFlow(): addStep(...) }
+$flow = $this->createForm(OrderFlowType::class, new OrderDraft());
+$flow->handleRequest($request);
+
+if ($flow->isSubmitted() && $flow->isValid() && $flow->isFinished()) {
+    // toutes les étapes sont terminées : $flow->getData()
+}
+// sinon : rendre $flow->getStepForm()
 ```
-**Source:** https://symfony.com/blog/new-in-symfony-8-0-wizard-forms  
-Voir: Documentation à créer
+**Source:** https://symfony.com/doc/current/form/form_flow.html  
+Voir: `service-container-2026.md`
 
 ### Service Container 2026
 - Autowiring "Secure by Default"
@@ -274,7 +286,6 @@ framework:
 ### Monitoring Inspector/Profiler
 ```php
 // Profiler activé uniquement en dev/staging
-// Symfony Inspector pour prod (https://inspector.symfony.com/)
 ```
 
 ## Documentation Complète

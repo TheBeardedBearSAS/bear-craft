@@ -275,7 +275,7 @@ Session config:
 
 ```
 Règles:
-- Algorithme: RS256 ou ES256 (pas HS256 avec secret faible)
+- Algorithme: EdDSA (Ed25519) prioritaire > ES256 > RS256 (pas HS256 avec secret faible)
 - Expiration courte (15 min)
 - Refresh token long (7 jours) stocké sécurisé
 - Vérifier signature et claims
@@ -284,11 +284,14 @@ Règles:
 // ❌ MAUVAIS
 jwt.sign(payload, "secret123", { algorithm: "HS256" })
 
-// ✅ BON
-jwt.sign(payload, privateKey, {
-  algorithm: "RS256",
-  expiresIn: "15m"
-})
+// ✅ BON (jose; jsonwebtoken ne gère pas EdDSA/Ed25519)
+// "Ed25519" : identifiant JOSE (RFC 9864, qui déprécie "EdDSA")
+await new SignJWT(payload)
+  .setProtectedHeader({ alg: "Ed25519" })
+  .setExpirationTime("15m")
+  .sign(ed25519PrivateKey)
+// Vérifieur : épingler la valeur réellement émise par l'émetteur (souvent encore "EdDSA")
+await jwtVerify(token, publicKey, { algorithms: ["Ed25519"] })
 ```
 
 ### Multi-Factor Authentication (MFA)
@@ -302,8 +305,10 @@ Quand activer MFA:
 
 Méthodes:
 - TOTP (Google Authenticator)
-- SMS (moins sécurisé)
+- SMS/PSTN : authentificateur « restricted » (NIST SP 800-63B-4), proposer une alternative
 - Hardware keys (FIDO2)
+
+Passkeys synchronisables : résistantes au phishing, mais limitées à AAL2 (interdites en AAL3)
 ```
 
 ---
@@ -542,6 +547,6 @@ Alertes critiques:
 
 ---
 
-**Date de dernière mise à jour:** 2025-01
+**Date de dernière mise à jour:** 2026-12
 **Version:** 1.0.0
 **Auteur:** The Bearded Bear

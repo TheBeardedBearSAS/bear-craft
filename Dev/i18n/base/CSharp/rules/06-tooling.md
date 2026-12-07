@@ -39,16 +39,23 @@ dotnet publish -c Release --self-contained -r linux-x64
 ```xml
 <!-- Clean Architecture essentials -->
 <ItemGroup>
-  <!-- CQRS & Mediator -->
-  <PackageReference Include="MediatR" Version="12.*" />
+  <!-- CQRS & Mediator (MediatR 13+ = RPL-1.5 / commercial, license key) -->
+  <PackageReference Include="MediatR" Version="15.*" />
 
   <!-- Validation -->
   <PackageReference Include="FluentValidation" Version="11.*" />
   <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.*" />
 
-  <!-- Object mapping -->
-  <PackageReference Include="AutoMapper" Version="13.*" />
-  <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.*" />
+  <!-- Object mapping: Riok.Mapperly by default (source generator, Apache-2.0), or hand-written.
+       Security: AutoMapper < 15.1.4 and 16.0.0-16.2.x have High-severity DoS advisories
+       (CVE-2026-32933, CVE-2026-128081, CVE-2026-128082). Patched: 15.1.4 / 16.3.0+.
+       License change: no patched release is MIT (14.0.0 is the last MIT one). 15.0+ is dual-licensed
+       RPL-1.5 / commercial (Lucky Penny Software) and uses a license key; the free Community license
+       requires revenue < $5M, <= $10M outside capital, and a non-government organization.
+       Other open-source alternative: Mapster (MIT).
+       DI registration is built in: do not add AutoMapper.Extensions.Microsoft.DependencyInjection. -->
+  <PackageReference Include="Riok.Mapperly" Version="4.*" />
+  <!-- <PackageReference Include="AutoMapper" Version="16.3.0" /> -->
 
   <!-- Guard clauses -->
   <PackageReference Include="Ardalis.GuardClauses" Version="4.*" />
@@ -67,8 +74,8 @@ dotnet publish -c Release --self-contained -r linux-x64
 
 <!-- Testing -->
 <ItemGroup>
-  <PackageReference Include="xunit" Version="2.*" />
-  <PackageReference Include="xunit.runner.visualstudio" Version="2.*">
+  <PackageReference Include="xunit.v3" Version="4.*" />
+  <PackageReference Include="xunit.runner.visualstudio" Version="4.*">
     <PrivateAssets>all</PrivateAssets>
   </PackageReference>
   <!-- Moq 4.20.0 (Aug 2023) briefly embedded SponsorLink (scraped git emails); reverted in 4.20.2.
@@ -221,41 +228,43 @@ trim_trailing_whitespace = false
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- ASP.NET Core (.NET 10 LTS — 10.0.9 latest patch) -->
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.9" />
+    <!-- ASP.NET Core (.NET 10 LTS — 10.0.15 latest patch) -->
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
 
-    <!-- Entity Framework Core (10.0.9 — aligned with .NET 10 LTS patch cycle) -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.9" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.9" />
-    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.9" />
+    <!-- Entity Framework Core (10.0.15 — aligned with .NET 10 LTS patch cycle) -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
 
     <!-- Application Layer -->
-    <!-- MediatR 13+ = commercial (RPL-1.5). Community Edition free <$5M revenue. -->
-    <PackageVersion Include="MediatR" Version="14.3.0" />
+    <!-- MediatR 13+ = commercial (RPL-1.5). Community license: revenue <$5M and <=$10M outside capital. -->
+    <PackageVersion Include="MediatR" Version="15.0.0" />
     <PackageVersion Include="FluentValidation" Version="11.9.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.9.0" />
-    <PackageVersion Include="AutoMapper" Version="13.0.1" />
+    <PackageVersion Include="Riok.Mapperly" Version="4.3.1" />
+    <!-- If AutoMapper is required: 16.3.0+ (or 15.1.4), older releases are vulnerable; 15+ = RPL-1.5 / commercial. -->
+    <!-- <PackageVersion Include="AutoMapper" Version="16.3.0" /> -->
     <PackageVersion Include="Ardalis.GuardClauses" Version="4.5.0" />
 
     <!-- Testing -->
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="Moq" Version="4.20.70" />
     <PackageVersion Include="FluentAssertions" Version="6.12.0" />
     <PackageVersion Include="Bogus" Version="35.4.0" />
     <PackageVersion Include="Testcontainers" Version="4.16.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.1" />
-    <PackageVersion Include="coverlet.collector" Version="6.0.2" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
 
     <!-- Observability -->
     <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
-    <PackageVersion Include="Polly" Version="8.3.1" />
+    <PackageVersion Include="Polly" Version="8.9.1" />
 
     <!-- Analyzers -->
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.0" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.2.0-beta.556" />
-    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.27.0.0" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
   </ItemGroup>
 </Project>
 ```
@@ -316,7 +325,7 @@ trim_trailing_whitespace = false
 
 ```dockerfile
 # Dockerfile
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copy csproj files and restore
@@ -338,7 +347,7 @@ FROM build AS publish
 RUN dotnet publish "src/WebAPI/WebAPI.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 # Runtime image
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 EXPOSE 8080
 COPY --from=publish /app/publish .
@@ -402,7 +411,7 @@ on:
     branches: [main]
 
 env:
-  DOTNET_VERSION: '9.0.x'
+  DOTNET_VERSION: '10.0.x'
 
 jobs:
   build:

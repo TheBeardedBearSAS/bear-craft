@@ -1,6 +1,6 @@
 # Laravel 13 - Nouvelles Fonctionnalités Majeures
 
-**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.42.0 au 2026-11-11)
+**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.45.0 au 2026-12-07)
 **Source :** https://laravel.com/docs/13.x/releases
 
 ---
@@ -160,7 +160,7 @@ class RandomNumberGenerator implements Tool
 
 ## Vector Search — Recherche Sémantique Native
 
-**Source :** https://laravel.com/docs/13.x/vector-search
+**Source :** https://laravel.com/docs/13.x/search#semantic-vector-search
 
 Laravel 13 intègre le **Vector Search natif** avec support pgvector pour la recherche sémantique et RAG.
 
@@ -282,9 +282,9 @@ class RagController extends Controller
 
 ## Passkey Authentication — WebAuthn Intégré
 
-**Source :** https://laravel.com/docs/13.x/passkey
+**Source :** https://laravel.com/docs/13.x/fortify#passkeys
 
-Laravel 13 intègre **WebAuthn** nativement dans Breeze, Jetstream, et Fortify pour une authentification sans mot de passe.
+**Fortify** fournit l'authentification **WebAuthn** (passkeys), sans mot de passe, en s'appuyant sur le package `laravel/passkeys`.
 
 ### Activation dans Fortify
 
@@ -331,74 +331,16 @@ class User extends Authenticatable implements PasskeyUser
 
 > **Important :** Sans cette implémentation, les endpoints de passkey de Fortify lèvent une erreur de résolution fatale lors de la première tentative WebAuthn réelle.
 
-### Migration
+### Migration et routes
 
-```php
-<?php
+La table `passkeys` est fournie par le package : publier les migrations au lieu de l'écrire à la main.
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration
-{
-    public function up(): void
-    {
-        Schema::create('passkeys', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('name');
-            $table->text('credential_id');
-            $table->text('public_key');
-            $table->unsignedInteger('sign_count')->default(0);
-            $table->timestamp('last_used_at')->nullable();
-            $table->timestamps();
-        });
-    }
-
-    public function down(): void
-    {
-        Schema::dropIfExists('passkeys');
-    }
-};
+```bash
+php artisan vendor:publish --tag=fortify-migrations
+php artisan migrate
 ```
 
-### Controller
-
-```php
-<?php
-
-namespace App\Http\Controllers\Auth;
-
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Laravel\Fortify\Contracts\RegisterPasskeyRequest;
-
-class PasskeyController extends Controller
-{
-    public function register(RegisterPasskeyRequest $request)
-    {
-        $passkey = $request->user()->passkeys()->create([
-            'name' => $request->name,
-            'credential_id' => $request->credentialId,
-            'public_key' => $request->publicKey,
-        ]);
-
-        return response()->json([
-            'message' => 'Passkey registered successfully',
-            'passkey' => $passkey,
-        ]);
-    }
-
-    public function authenticate(Request $request)
-    {
-        // WebAuthn challenge automatiquement géré par Fortify
-        return response()->json([
-            'message' => 'Authentication successful',
-        ]);
-    }
-}
-```
+Aucun contrôleur n'est à écrire : Fortify enregistre les routes (`/passkeys/login`, `/passkeys/confirm`, `/user/passkeys`). Côté navigateur, utiliser le package npm `@laravel/passkeys`.
 
 ---
 
@@ -444,19 +386,17 @@ pest()->mutate(
 
 ## Arch Presets — Architecture Tests Préconfigurés
 
-**Source :** https://laravel.com/docs/13.x/testing#architecture-presets
+**Source :** https://pestphp.com/docs/arch-testing
 
-Laravel 13 fournit des **Arch Presets** pour tester automatiquement l'architecture Laravel.
+Pest fournit des **Arch Presets** pour tester automatiquement l'architecture Laravel.
 
 ### Utilisation
 
 ```php
 <?php
 
-use Pest\Arch\Preset;
-
-// Appliquer les presets Laravel
-uses(Preset::laravel());
+// Appliquer le preset Laravel
+arch()->preset()->laravel();
 
 // Tests personnalisés
 arch('Actions are final')
@@ -468,17 +408,19 @@ arch('Actions are final')
 
 | Preset | Vérifications |
 |--------|--------------|
-| `Preset::laravel()` | Controllers, Models, Requests, Resources, Policies, Jobs |
-| `Preset::strict()` | No debugging, strict types, no unused imports |
-| `Preset::clean()` | Clean Architecture boundaries |
+| `arch()->preset()->php()` | Pas de `die`, `var_dump` ni de fonctions PHP dépréciées |
+| `arch()->preset()->security()` | Fonctions à risque (`eval`, `md5`, etc.) |
+| `arch()->preset()->laravel()` | Conventions Laravel (controllers, models, requests, jobs, policies…) |
+| `arch()->preset()->strict()` | Strict types, classes `final` |
+| `arch()->preset()->relaxed()` | Variante souple, sans `strict_types` ni `final` obligatoires |
 
 ---
 
 ## Team Management Amélioré
 
-**Source :** https://laravel.com/docs/13.x/teams
+**Source :** https://laravel.com/docs/13.x/starter-kits#teams
 
-Laravel 13 améliore la gestion des équipes dans Jetstream avec des rôles et permissions plus granulaires.
+Les starter kits officiels (React, Svelte, Vue, Livewire) proposent le support des équipes. La configuration ci-dessous concerne les applications utilisant Jetstream.
 
 ### Configuration
 
@@ -742,7 +684,7 @@ $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings();
 | Impact | Changement | Action |
 |--------|-----------|--------|
 | Élevé | `VerifyCsrfToken` renommé `PreventRequestForgery` (vérification d'origine via `Sec-Fetch-Site` ; anciens noms conservés comme alias dépréciés) | Mettre à jour les `withoutMiddleware([...])` |
-| Élevé | Dépendances : `laravel/framework ^13.0`, `laravel/boost ^2.0`, `laravel/tinker ^3.0`, `phpunit/phpunit ^12.0`, `pestphp/pest ^4.0` (valeurs du skeleton) | Mettre à jour `composer.json` et l'installer Laravel |
+| Élevé | Dépendances : `laravel/framework ^13.0`, `laravel/boost ^2.0`, `laravel/tinker ^3.0`, `phpunit/phpunit ^12.0`, `pestphp/pest ^4.0` (guide de mise à niveau ; Boost et Pest seulement si le projet les utilise, le skeleton ne les inclut pas) | Mettre à jour `composer.json` et l'installer Laravel |
 | Moyen | Config `cache` : `'serializable_classes' => false` par défaut (bloque `unserialize` d'objets arbitraires) | Lister explicitement les classes mises en cache, ou cacher des tableaux |
 | Moyen | `upsert` MySQL/MariaDB : un `uniqueBy` vide lève `InvalidArgumentException` | Passer des colonnes `uniqueBy` valides |
 | Faible | Préfixes de cache et nom du cookie de session : `_` remplacé par `-` (fallbacks uniquement) | Fixer `CACHE_PREFIX`, `REDIS_PREFIX`, `SESSION_COOKIE` pour conserver les anciennes valeurs |

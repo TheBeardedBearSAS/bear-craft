@@ -398,11 +398,11 @@ docker run --rm -i hadolint/hadolint < Dockerfile
 
 # Obligatorische Metadaten
 # hadolint ignore=DL3006
-FROM php:8.2-fpm-alpine AS base
+FROM php:8.5-fpm-alpine AS base
 
 LABEL author="The Bearded Bear"
 LABEL version="1.0.0"
-LABEL description="Atoll Tourisme - Symfony 8.1 Application"
+LABEL description="Atoll Tourisme - Symfony 8.2 Application"
 
 # ✅ Hadolint Best Practices
 # 1. Spezifische Version verwenden
@@ -425,9 +425,8 @@ RUN apk add --no-cache \
         pdo_pgsql \
         intl \
         zip \
-        opcache \
     # Redis
-    && pecl install redis-6.0.2 \
+    && pecl install redis-6.3.0 \
     && docker-php-ext-enable redis \
     # Bereinigung
     && apk del .build-deps \
@@ -474,7 +473,7 @@ CMD ["php-fpm"]
 ```dockerfile
 # Dockerfile.dev - Entwicklung - Atoll Tourisme
 
-FROM php:8.2-fpm-alpine
+FROM php:8.5-fpm-alpine
 
 LABEL author="The Bearded Bear"
 LABEL version="1.0.0-dev"
@@ -498,12 +497,11 @@ RUN apk add --no-cache \
         pdo_pgsql \
         intl \
         zip \
-        opcache \
     # Redis
-    && pecl install redis-6.0.2 \
+    && pecl install redis-6.3.0 \
     && docker-php-ext-enable redis \
     # Xdebug (nur dev)
-    && pecl install xdebug-3.3.1 \
+    && pecl install xdebug-3.5.0 \
     && docker-php-ext-enable xdebug \
     # Bereinigung
     && apk del .build-deps \
@@ -536,11 +534,11 @@ CMD ["php-fpm"]
 
 | Regel | Beschreibung | Anwendung |
 |-------|-------------|-----------|
-| **DL3006** | Always tag image version | `php:8.2-fpm-alpine` |
+| **DL3006** | Always tag image version | `php:8.5-fpm-alpine` |
 | **DL3008** | Pin apt/apk packages | Versionierte PHP-Extensions |
 | **DL3009** | Delete apt cache | `rm -rf /tmp/pear` |
 | **DL3013** | Pin pip versions | N/A (kein Python) |
-| **DL3018** | Pin apk packages | `redis-6.0.2`, `xdebug-3.3.1` |
+| **DL3018** | Pin apk packages | `redis-6.3.0`, `xdebug-3.5.0` |
 | **DL3020** | Use COPY not ADD | `COPY` überall verwendet |
 | **DL3025** | Use CMD/ENTRYPOINT array | `CMD ["php-fpm"]` |
 | **DL4006** | Set SHELL option | Alpine verwendet sh |

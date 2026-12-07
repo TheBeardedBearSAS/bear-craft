@@ -7,25 +7,25 @@
 ```bash
 npm install -D eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin
 npm install -D eslint-plugin-react eslint-plugin-react-hooks eslint-plugin-react-refresh
-npm install -D eslint-plugin-react-compiler
 npm install -D eslint-plugin-jsx-a11y
 npm install -D eslint-plugin-import eslint-import-resolver-typescript
 npm install -D eslint-config-prettier
 npm install -D @tanstack/eslint-plugin-query
 ```
 
-### eslint.config.mjs — Configuration Flat Config (ESLint v10+, recommandé)
+### eslint.config.mjs — Configuration Flat Config (ESLint 9+, recommandé)
 
 > **⚠️ ESLint v10 (2026) :** Le format legacy `.eslintrc.cjs` est **supprimé**. Utiliser `eslint.config.mjs` (flat config) pour tout nouveau projet.
+>
+> `eslint-plugin-react`, `eslint-plugin-jsx-a11y` et `eslint-plugin-import` ne déclarent pas ESLint 10 dans leurs peer dependencies (décembre 2026) : avec ces plugins, rester sur ESLint 9 en flat config.
 
 ```javascript
-// eslint.config.mjs (ESLint v10 — flat config, format recommandé)
+// eslint.config.mjs (flat config, format recommandé)
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
-import reactCompiler from 'eslint-plugin-react-compiler';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import importPlugin from 'eslint-plugin-import';
 import tanstackQuery from '@tanstack/eslint-plugin-query';
@@ -54,8 +54,7 @@ export default tseslint.config(
     },
     plugins: {
       'react-hooks': reactHooks,
-      'react-refresh': reactRefresh,
-      'react-compiler': reactCompiler
+      'react-refresh': reactRefresh
     },
     settings: {
       react: { version: 'detect' },
@@ -64,10 +63,8 @@ export default tseslint.config(
       }
     },
     rules: {
-      // React Hooks
+      // React Hooks et React Compiler
       ...reactHooks.configs.recommended.rules,
-      // React Compiler
-      'react-compiler/react-compiler': 'error',
       // React Refresh
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       // TypeScript
@@ -119,7 +116,6 @@ module.exports = {
     'plugin:react/recommended',
     'plugin:react/jsx-runtime',
     'plugin:react-hooks/recommended',
-    'plugin:react-compiler/recommended',
     'plugin:jsx-a11y/recommended',
     'plugin:import/recommended',
     'plugin:import/typescript',
@@ -140,7 +136,6 @@ module.exports = {
     'react',
     'react-hooks',
     'react-refresh',
-    'react-compiler',
     '@typescript-eslint',
     'jsx-a11y',
     'import',

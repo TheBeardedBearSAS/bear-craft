@@ -6,20 +6,20 @@
 
 | Component | Reference version | Notes |
 |-----------|-------------------|-------|
-| WordPress core | 7.1.4 (registry line 7.1) | Latest stable at the time of writing |
+| WordPress core | 7.1.5 (registry line 7.1) | Latest stable at the time of writing; security release, do not run an older 7.1.x |
 | PHP | 7.4 minimum, 8.3+ recommended | WordPress minimum and hosting recommendation |
-| WooCommerce (optional) | 11.2.2 | Only when the project extends it; see the `woocommerce` skill |
-| `@wordpress/scripts` | 37.1.0 | Build, lint, unit tests |
-| `@wordpress/env` | 12.1.0 | Docker-based local site and test site |
-| `@wordpress/create-block` | 5.1.0 | Block scaffolding |
-| `@wordpress/eslint-plugin` | 28.1.0 | JS lint rules |
-| `@wordpress/e2e-test-utils-playwright` | 3.2.0 | E2E helpers |
-| `@playwright/test` | 1.65.0 | E2E runner |
+| WooCommerce (optional) | 11.3.1 | Only when the project extends it; see the `woocommerce` skill |
+| `@wordpress/scripts` | 37.3.0 | Build, lint, unit tests |
+| `@wordpress/env` | 12.3.0 | Docker-based local site and test site |
+| `@wordpress/create-block` | 5.3.0 | Block scaffolding |
+| `@wordpress/eslint-plugin` | 29.0.0 | JS lint rules |
+| `@wordpress/e2e-test-utils-playwright` | 3.4.0 | E2E helpers |
+| `@playwright/test` | 1.65.2 | E2E runner |
 | `wp-coding-standards/wpcs` | 3.4.1 | PHPCS ruleset |
 | `szepeviktor/phpstan-wordpress` | 2.0.4 | PHPStan extension |
 | `php-stubs/wordpress-stubs` | 7.1.2 | WordPress function and class stubs |
 | `yoast/phpunit-polyfills` | 4.0.0 | Required by the WordPress test suite |
-| `wp-cli/wp-cli-bundle` | 2.12.0 | WP-CLI |
+| `wp-cli/wp-cli-bundle` | 3.0.1 | WP-CLI |
 
 Pin exact versions in lockfiles (`composer.lock`, `package-lock.json`) and the PHP version in `.wp-env.json`.
 
@@ -31,10 +31,7 @@ Pin exact versions in lockfiles (`composer.lock`, `package-lock.json`) and the P
   "phpVersion": "8.3",
   "plugins": [ "." ],
   "themes": [],
-  "config": { "WP_DEBUG": true, "WP_DEBUG_LOG": true, "SCRIPT_DEBUG": true },
-  "env": {
-    "tests": { "port": 8889 }
-  }
+  "config": { "WP_DEBUG": true, "WP_DEBUG_LOG": true, "SCRIPT_DEBUG": true }
 }
 ```
 
@@ -45,9 +42,9 @@ Pin exact versions in lockfiles (`composer.lock`, `package-lock.json`) and the P
 | `npx wp-env run cli wp <command>` | Run WP-CLI against the development site |
 | `npx wp-env run tests-cli wp <command>` | Run WP-CLI against the tests site |
 | `npx wp-env run tests-cli --env-cwd=wp-content/plugins/<slug> vendor/bin/phpunit` | Run PHPUnit inside the environment |
-| `npx wp-env clean all` | Reset databases |
+| `npx wp-env reset all` | Reset databases (destructive) |
 
-Set `core` to a version, branch or ZIP URL to test other WordPress versions (`null` means latest production release); use `env.development` / `env.tests` to override per site. Commit `.wp-env.json`, put personal overrides in the git-ignored `.wp-env.override.json`.
+Set `core` to a version, branch or ZIP URL to test other WordPress versions (`null` means latest production release); use `env.development` to override the development site. `env.tests` and `testsEnvironment` are deprecated: for a separately configured test site use a second config file with `--config` (12.3.0 still creates `tests-cli` by default). Commit `.wp-env.json`, put personal overrides in the git-ignored `.wp-env.override.json`.
 
 ## Scaffolding
 
@@ -56,7 +53,7 @@ npx @wordpress/create-block@latest my-block                                    #
 npx @wordpress/create-block@latest my-block --template @wordpress/create-block-interactive-template   # Interactivity API block
 ```
 
-Review the generated `block.json`, `render.php` and build scripts and trim what you do not need. Pin `@latest` to the 5.1.0 release in CI scripts if you need reproducibility.
+Review the generated `block.json`, `render.php` and build scripts and trim what you do not need. Pin `@latest` to the 5.3.0 release in CI scripts if you need reproducibility.
 
 ## Build: @wordpress/scripts
 
@@ -114,7 +111,7 @@ For Interactivity API blocks, `viewScriptModule` builds need `--experimental-mod
 
 ## WP-CLI
 
-Install through `wp-cli/wp-cli-bundle` 2.12.0 or use the one inside `wp-env`. Useful commands during development:
+Install through `wp-cli/wp-cli-bundle` 3.0.1 or use the one inside `wp-env`. WP-CLI 3.0 is a breaking major (PHP 7.2.24+; `wp cli update` needs `--major` to cross majors; `wp package` must be required separately in Composer installs; `make-json` lost `--purge` / `--no-purge`; `search-replace` only unserializes `stdClass` by default): check scripts before upgrading. Useful commands during development:
 
 | Command | Purpose |
 |---------|---------|
@@ -143,4 +140,4 @@ Plugin Check (the WordPress.org Plugin Check plugin) validates plugin guidelines
 - https://wordpress.org/plugins/plugin-check/
 - https://make.wordpress.org/cli/handbook/
 - https://api.wordpress.org/core/version-check/1.7/
-- https://registry.npmjs.org/ and https://packagist.org/ (version verification, 2026-11-10)
+- https://registry.npmjs.org/ and https://packagist.org/ (version verification, 2026-12-07)

@@ -8,7 +8,7 @@
 |-----------|---------|-------|
 | Angular | 22 | Stable depuis 03/06/2026 |
 | TypeScript | **6.x** | TS 5.x non supporté depuis Angular 22 (`>=6.0.0 <6.1.0`, angular.dev/reference/versions) |
-| Node.js | **22.x ou 24.x** | Node 20 supprimé depuis Angular 22 |
+| Node.js | **^22.22.3, ^24.15.0 ou ^26.0.0** | Node 20 supprimé depuis Angular 22 |
 | Angular CLI | 22.x | `npm install -g @angular/cli` |
 
 **Source :** [Angular version compatibility](https://angular.dev/reference/versions) | [Angular 22 release](https://blog.ninja-squad.com/2026/06/03/what-is-new-angular-22.0)
@@ -85,7 +85,7 @@ import { httpResource } from '@angular/common/http';
 @Component({ ... })
 export class UsersComponent {
   // Chargement déclaratif avec signal — remplace HttpClient + subscribe
-  usersResource = httpResource<User[]>('/api/users');
+  usersResource = httpResource<User[]>(() => '/api/users');
 
   users = this.usersResource.value;       // Signal<User[] | undefined>
   loading = this.usersResource.isLoading; // Signal<boolean>
@@ -121,7 +121,7 @@ Un composant sans `changeDetection` est `OnPush` : ne rien déclarer. Pour l'anc
 
 ## Checklist Rapide
 
-- [ ] Angular 22, TypeScript 6, Node 22/24
+- [ ] Angular 22, TypeScript 6, Node 22/24/26
 - [ ] Standalone components (défaut — pas de `standalone: true`)
 - [ ] Zoneless par défaut (depuis v21, donc en v22) — aucun provider requis ; `provideZonelessChangeDetection()` seulement en v20
 - [ ] Signals pour l'état réactif (`signal`, `computed`, `effect`)

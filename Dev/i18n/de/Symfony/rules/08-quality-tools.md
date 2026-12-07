@@ -52,13 +52,9 @@ parameters:
         - tests/bootstrap.php
 
     # ✅ Zusätzliche strenge Checks
-    checkAlwaysTrueCheckTypeFunctionCall: true
-    checkAlwaysTrueInstanceof: true
-    checkAlwaysTrueStrictComparison: true
     checkExplicitMixedMissingReturn: true
     checkFunctionNameCase: true
     checkInternalClassCaseSensitivity: true
-    checkMissingIterableValueType: true
     checkMissingVarTagTypehint: true
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
     checkUninitializedProperties: true
@@ -969,7 +965,7 @@ make ci
 - **PHPStan:** [Dokumentation](https://phpstan.org/user-guide/getting-started)
 - **PHP-CS-Fixer:** [Dokumentation](https://cs.symfony.com/)
 - **Rector:** [Dokumentation](https://getrector.org/documentation)
-- **Deptrac:** [Dokumentation](https://qossmic.github.io/deptrac/)
+- **Deptrac:** [Dokumentation](https://deptrac.github.io/deptrac/)
 - **Infection:** [Dokumentation](https://infection.github.io/guide/)
 
 ---

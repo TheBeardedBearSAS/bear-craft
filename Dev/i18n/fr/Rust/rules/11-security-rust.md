@@ -11,7 +11,7 @@ La sécurité est une priorité absolue. Références : **OWASP Top 10:2025**, O
 | A01 | Contrôle d'accès défaillant (SSRF inclus) | Cloisonner chaque requête par le principal authentifié, extractor d'authentification typé, refus par défaut, liste blanche des hôtes sortants |
 | A02 | Mauvaise configuration de sécurité | Couche d'en-têtes de sécurité, origines CORS explicites, TLS en bordure, corps d'erreur génériques, aucun endpoint de debug |
 | A03 | Défaillances de la chaîne d'approvisionnement logicielle | `Cargo.lock` versionné, cargo-deny, cargo-audit, cargo-vet, SBOM (cargo-cyclonedx), actions CI épinglées |
-| A04 | Défaillances cryptographiques | Argon2id, JWT EdDSA, `rustls`, `secrecy`, CSPRNG de l'OS (`OsRng`), aucune cryptographie maison |
+| A04 | Défaillances cryptographiques | Argon2id, JWT EdDSA, `rustls`, `secrecy`, CSPRNG de l'OS (`SysRng`), aucune cryptographie maison |
 | A05 | Injection | Paramètres liés SQLx, désérialisation typée, validation (validator / garde), aucune interpolation dans un shell |
 | A06 | Conception non sécurisée | Modélisation des menaces, rate limiting, limites de corps, timeouts, moindre privilège |
 | A07 | Défaillances d'authentification | Argon2id, MFA, limites anti-brute-force (tower_governor), jetons à courte durée de vie, invalidation de session |
@@ -197,7 +197,7 @@ pub fn hasher() -> Result<Argon2<'static>, argon2::Error> {
 
 ### Aléa
 
-Utilisez le CSPRNG du système d'exploitation (`rand::rngs::OsRng` / `getrandom`) pour les jetons, sels et clés d'API ; jamais `rand::thread_rng` initialisé par l'horloge, jamais `fastrand` pour des secrets. Générez au moins 128 bits pour les jetons de session ou de réinitialisation et ne stockez que leur hachage.
+Utilisez le CSPRNG du système d'exploitation (`rand::rngs::SysRng`, nommé `OsRng` avant rand 0.10, ou `getrandom`) pour les jetons, sels et clés d'API ; jamais `rand::thread_rng` initialisé par l'horloge, jamais `fastrand` pour des secrets. Générez au moins 128 bits pour les jetons de session ou de réinitialisation et ne stockez que leur hachage.
 
 ### TLS
 
@@ -232,7 +232,7 @@ pub fn verify(token: &str, public_pem: &[u8]) -> Result<Claims, jsonwebtoken::er
 - `Validation::new(Algorithm::EdDSA)` restreint les algorithmes acceptés : ne lisez jamais `alg` dans l'en-tête du jeton pour choisir la clé ou l'algorithme (confusion d'algorithme)
 - Expiration courte (15 minutes), refresh tokens en rotation et stockés hachés ; DPoP (RFC 9449) pour les jetons sensibles
 - Validez `iss`, `aud`, `exp` ; gardez un leeway faible
-- jsonwebtoken 11 exige qu'exactement une feature de fournisseur cryptographique (`rust_crypto` ou `aws_lc_rs`) soit activée, faute de quoi `encode` / `decode` paniquent à l'exécution : activez-en une dans `Cargo.toml` et couvrez-la par un test (version 11.1.0 sur crates.io ; confirmez les noms de features dans sa documentation)
+- Utilisez jsonwebtoken 12 ou plus : la 12.0.0 corrige la confusion de types restante sur `sub` / `iss` / `aud`, rejette les extensions d'en-tête critiques inconnues et refuse les clés HMAC vides. Exactement une feature de fournisseur cryptographique (`rust_crypto` ou `aws_lc_rs`) doit être activée, faute de quoi `encode` / `decode` paniquent à l'exécution : activez-en une dans `Cargo.toml` et couvrez-la par un test
 - Les clés privées proviennent du magasin de secrets, jamais du dépôt ; effectuez la rotation avec un `kid` et un endpoint JWKS
 
 ### Sessions et cookies
@@ -401,7 +401,7 @@ let app = Router::new()
 - RFC 9457 (Problem Details), RFC 9449 (DPoP) : https://www.rfc-editor.org/rfc/rfc9457
 - RustSec : https://rustsec.org/ ; cargo-deny : https://embarkstudios.github.io/cargo-deny/
 - Changelog sqlx 0.9.0 (`SqlSafeStr` / `AssertSqlSafe`) : https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md
-- Versions de crates (crates.io) : argon2 0.6.0, jsonwebtoken 11.1.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
+- Versions de crates (crates.io) : argon2 0.6.0, jsonwebtoken 12.0.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
 
 ## Checklist
 

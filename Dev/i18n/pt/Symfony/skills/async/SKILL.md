@@ -7,4 +7,4 @@ description: "Règle 10 : Async-First avec Symfony Messenger. Use when working w
 
 This skill provides guidelines and best practices.
 
-See ../../rules/17-async.md for detailed documentation.
+See ../../references/symfony/async.md for detailed documentation.
