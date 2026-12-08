@@ -215,9 +215,9 @@ Antes de cualquier modificacion:
 
 ## Templates Asociados
 
-- `templates/analysis.md` - Template de analisis detallado
-- `checklists/new-feature.md` - Checklist nueva feature
-- `checklists/refactoring.md` - Checklist refactoring
+- `${CLAUDE_PLUGIN_ROOT}/templates/analysis.md` - Template de analisis detallado
+- `.claude/checklists/new-feature.md` - Checklist nueva feature
+- `.claude/checklists/refactoring.md` - Checklist refactoring
 
 ---
 

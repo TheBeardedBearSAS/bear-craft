@@ -313,7 +313,7 @@ La cobertura miente; el mutation testing dice la verdad. Ejecuta `cargo mutants`
 
 ## Fuentes
 
-- cargo-nextest 0.9.151: https://nexte.st/
+- cargo-nextest 0.9.152: https://nexte.st/
 - sqlx `#[sqlx::test]`: https://docs.rs/sqlx/latest/sqlx/attr.test.html
 - Ejemplo de testing de axum (`oneshot`): https://github.com/tokio-rs/axum/tree/main/examples/testing
 - cargo-llvm-cov: https://github.com/taiki-e/cargo-llvm-cov

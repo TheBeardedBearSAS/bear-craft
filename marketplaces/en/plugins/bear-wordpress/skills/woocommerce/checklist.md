@@ -9,7 +9,7 @@ Severity: C = critical (release blocker), I = important, M = minor.
 - [ ] (C) Plugin header contains `Requires Plugins: woocommerce`; code guards with `class_exists( 'WooCommerce' )` where load order matters
 - [ ] (C) `FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true )` on `before_woocommerce_init`, guarded by `class_exists()`, and only if the plugin is really HPOS-safe
 - [ ] (I) `FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true )` declared when the plugin touches cart or checkout and has been tested with the blocks
-- [ ] (M) `Requires at least` / `Requires PHP` align with the WooCommerce version the plugin supports (WooCommerce 11.2 requires WordPress 7.0 and PHP 7.4)
+- [ ] (M) `Requires at least` / `Requires PHP` align with the WooCommerce version the plugin supports (WooCommerce 11.3 requires WordPress 7.0 and PHP 7.4)
 
 ## HPOS and Data Access
 
@@ -51,6 +51,8 @@ Severity: C = critical (release blocker), I = important, M = minor.
 - [ ] (I) Admin actions on orders carry a nonce and a per-order capability check (`current_user_can( 'edit_shop_order', $order_id )`)
 - [ ] (I) Personal data stored by the plugin has privacy exporters and erasers; order meta is cleaned on uninstall when appropriate
 - [ ] (M) External `wc/v3` clients use API keys over HTTPS or Application Passwords, with least-privilege scopes
+- [ ] (C) WooCommerce is at least 11.3.1 (security release)
+- [ ] (I) MCP clients no longer use `/wp-json/woocommerce/mcp` (removed in 11.3); exposed abilities have a strict `permission_callback` and are public only on purpose
 
 ## Performance
 

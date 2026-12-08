@@ -7,4 +7,4 @@ description: "Regel 05: Aggregates und Aggregate Roots. Use when implementing DD
 
 This skill provides guidelines and best practices.
 
-See ../../rules/19-aggregates.md for detailed documentation.
+See ../../references/symfony/aggregates.md for detailed documentation.

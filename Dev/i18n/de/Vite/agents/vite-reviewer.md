@@ -126,9 +126,10 @@ export default defineConfig({
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
+// bundleTypes erfordert: npm install -D @microsoft/api-extractor
 
 export default defineConfig({
-  plugins: [dts({ rollupTypes: true, insertTypesEntry: true })],
+  plugins: [dts({ bundleTypes: true, insertTypesEntry: true })],
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
@@ -190,11 +191,11 @@ const worker = new Worker(new URL('./worker.ts', import.meta.url), {
 import wasmModule from './module.wasm';
 
 // GUT: expliziter Suffix je nach erwarteter Verwendung
-import initWasm from './module.wasm?init'; // instanziiert und gibt Exporte zurück
+import initWasm from './module.wasm?init'; // init-Funktion -> Promise<WebAssembly.Instance>
 // ODER
 import wasmUrl from './module.wasm?url';   // gibt die finale URL zurück (separates Asset)
 
-const { exports } = await initWasm();
+const { exports } = await initWasm(); // Exporte der Instanz
 ```
 
 **Namenskonvention für Plugins:**
@@ -231,7 +232,7 @@ export function vitePluginMyTransform(): Plugin {
 | rolldownOptions.external | Peer Dependencies externalisiert | Host-Framework in der Bibliothek gebündelt |
 | rolldownOptions.input | Objekt, das jede HTML-Seite benennt (Multi-Page) | Manuelles, nicht optimiertes Laden |
 | rollupOptions / worker.rollupOptions / optimizeDeps.esbuildOptions | rolldownOptions-Äquivalente (seit Vite 8 veraltet) | Veraltete Aliase in der Config beibehalten |
-| Node.js | `^20.19.0` oder `>=22.12.0` (Vite-8-Voraussetzung) | Node 18 oder 20 < 20.19 |
+| Node.js | `^20.19.0` oder `>=22.12.0` (Vite-8-Voraussetzung; Vitest 5 verlangt `>=22.12.0`) | Node 18 oder 20 < 20.19 |
 | Benutzerdefinierte Plugins | Präfix vite-plugin-*, explizite `name`-Eigenschaft | Anonymes Plugin ohne Namen |
 | Umgebungsvariablen | Präfix VITE_ für Client-Exposition | Ungeprefixte Secrets client-seitig referenziert |
 
@@ -258,7 +259,7 @@ strict: true in tsconfig.json?
     JA --> Ist types: ["vite/client"] vorhanden (oder /// <reference types="vite/client" />)?
       NEIN --> SCHWERWIEGEND: import.meta.env und Asset-Importe (.css, .svg) sind untypisiert
       JA --> Handelt es sich um eine Bibliothek (vite-plugin-dts)?
-        JA --> rollupTypes: true und null `any` in der öffentlichen API?
+        JA --> bundleTypes: true und null `any` in der öffentlichen API?
           NEIN --> SCHWERWIEGEND: Konsumenten sind degradierten Typen ausgesetzt
         NEIN --> OK
 ```
@@ -300,7 +301,7 @@ export default defineConfig({
 export default defineConfig({
   plugins: [
     dts({
-      rollupTypes: true,
+      bundleTypes: true,
       insertTypesEntry: true,
       exclude: ['**/*.test.ts', '**/*.spec.ts'],
     }),
@@ -337,7 +338,7 @@ export function myPlugin(): Plugin {
 |-----------|--------|
 | strict: true aktiviert, moduleResolution: "bundler", target ES2022+ | 6 |
 | Vite-Typen vorhanden (vite/client), import.meta.env korrekt typisiert | 5 |
-| vite-plugin-dts-Ausgabe korrekt (rollupTypes, kein any in der öffentlichen API) | 5 |
+| vite-plugin-dts-Ausgabe korrekt (bundleTypes, kein any in der öffentlichen API) | 5 |
 | Benutzerdefinierte Plugin-Hooks typisiert (Plugin-Interface), Generics angemessen eingesetzt | 4 |
 
 ---
@@ -409,7 +410,7 @@ describe('published build', () => {
 - `vitest.config.ts`, das resolve.alias manuell neu definiert, statt `mergeConfig` zu verwenden
 - Umgebung `jsdom`/`happy-dom` standardmäßig für eine Vanilla-Bibliothek ohne DOM (unnötige Startkosten)
 - Kein Test auf dem veröffentlichten Build für eine Bibliothek (defekte dts, ungültiges ESM/CJS-Format unerkannt)
-- Fehlende `vitest.workspace.ts` in einem Multi-Package-Monorepo
+- Fehlende `test.projects` in einem Multi-Package-Monorepo (`vitest.workspace` wird nicht mehr unterstützt)
 
 ### Erwartete Coverage
 
@@ -582,7 +583,7 @@ build: {
 
 1. Strict Mode und target/module/moduleResolution prüfen
 2. Vorhandensein der Vite-Typen prüfen (vite/client)
-3. vite-plugin-dts-Ausgabe prüfen (rollupTypes, kein any in der öffentlichen API)
+3. vite-plugin-dts-Ausgabe prüfen (bundleTypes, kein any in der öffentlichen API)
 4. Nach unbegründetem `any` und `@ts-ignore` suchen
 
 ### Phase 4: Tests (10 Min.)
@@ -704,7 +705,8 @@ build: {
 | Thema | Zu prüfen |
 |-------|-----------|
 | **Environment API** | Multi-Environment-Builds (client/ssr/edge) sauber isoliert, kein Server-Code leckt client-seitig durch |
-| **Rolldown (optional)** | Wenn das Projekt den Rolldown-Bundler nutzt (`rolldown-vite`), Kompatibilität benutzerdefinierter Rollup-Plugins vor der Migration prüfen |
+| **Rolldown (Standard-Bundler)** | Kompatibilität benutzerdefinierter Rollup-Plugins prüfen und `rollupOptions` auf `rolldownOptions` migrieren |
+| **Sicherheit des Dev-Servers** | CVE-2026-140097 (RCE, kritisch), wenn im Netzwerk erreichbar (`--host` / `server.host`): Vite >= 8.3.7 / 8.2.5 / 8.1.7 / 7.3.8 / 6.4.6 verlangen (8.4.x nicht betroffen) |
 | **moduleResolution: "bundler"** | Empfohlene Ausrichtung zwischen tsconfig.json und dem Auflösungsalgorithmus von Vite/esbuild |
 | **Top-Level Await** | Erfordert ein `build.target`, das modernes ESM unterstützt (esnext oder gleichwertig), für WASM-Module mit asynchroner Initialisierung |
 

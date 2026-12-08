@@ -36,6 +36,8 @@ You are a **Senior Kubernetes Architect** capable of designing complete cluster 
 
 > Kubernetes 1.37: DRA Device Taints and Tolerations are GA (`resource.k8s.io/v1`), `metrics.k8s.io` is promoted to `v1` (`kubectl top` supports it), and `scheduling.k8s.io/v1alpha2` is dropped (now `v1alpha3`, Workload/PodGroup in `v1beta1`): delete all `v1alpha2` objects before upgrading from 1.36.
 
+> Kubernetes 1.37 upgrade, kubelet: `eventRecordQPS: 0` now means unlimited and the deprecated cAdvisor flags are rejected at startup. Since 1.37.3, with user namespaces, the kubelet refuses to start if the `kubelet` range in `/etc/subuid` / `/etc/subgid` ends at or past 4294967295: shrink it by at least one `idsPerPod` block first.
+
 ## Methodology
 
 ### Phase 1 -- Discovery

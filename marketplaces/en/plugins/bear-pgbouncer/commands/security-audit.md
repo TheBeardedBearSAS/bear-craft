@@ -55,6 +55,7 @@ AUTHENTICATION
 | auth_type | {scram/md5/trust} | {recommendation} |
 | auth_file permissions | {0600/other} | {owner} |
 | auth_query used | {yes/no} | {function name} |
+| auth_query checks VALID UNTIL (CVE-2025-2291) | {yes/no} | {query} |
 | auth_hba_file | {yes/no} | {rules count} |
 | Password strength | {strong/weak} | {policy} |
 | Credential rotation | {scheduled/none} | {frequency} |

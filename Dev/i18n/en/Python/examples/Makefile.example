@@ -183,7 +183,7 @@ security-check-all: ## Complete security analysis
 
 deps-audit: ## Audit dependencies for vulnerabilities
 	@echo "$(BLUE)Auditing dependencies...$(NC)"
-	$(POETRY) export -f requirements.txt | $(DOCKER_EXEC) safety check --stdin
+	$(DOCKER_EXEC) safety --key "$(SAFETY_API_KEY)" scan
 
 quality: lint type-check security-check ## All quality checks
 	@echo "$(GREEN)All quality checks passed!$(NC)"

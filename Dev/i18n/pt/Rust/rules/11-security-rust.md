@@ -11,7 +11,7 @@ A segurança é uma prioridade máxima. Referências: **OWASP Top 10:2025**, OWA
 | A01 | Broken Access Control (incl. SSRF) | Restrinja toda consulta ao principal autenticado, extractor de autenticação tipado, negar por padrão, allow-list de hosts de saída |
 | A02 | Security Misconfiguration | Layer de headers de segurança, origens CORS explícitas, TLS na borda, corpos de erro genéricos, sem endpoints de debug |
 | A03 | Software Supply Chain Failures | `Cargo.lock` versionado, cargo-deny, cargo-audit, cargo-vet, SBOM (cargo-cyclonedx), actions de CI fixadas |
-| A04 | Cryptographic Failures | Argon2id, JWT EdDSA, `rustls`, `secrecy`, CSPRNG do SO (`OsRng`), sem criptografia caseira |
+| A04 | Cryptographic Failures | Argon2id, JWT EdDSA, `rustls`, `secrecy`, CSPRNG do SO (`SysRng`), sem criptografia caseira |
 | A05 | Injection | Parâmetros bind do SQLx, desserialização tipada, validação (validator / garde), sem interpolação em shell |
 | A06 | Insecure Design | Modelagem de ameaças, rate limiting, limites de corpo, timeouts, privilégio mínimo |
 | A07 | Authentication Failures | Argon2id, MFA, limites contra força bruta (tower_governor), tokens de curta duração, invalidação de sessão |
@@ -197,7 +197,7 @@ pub fn hasher() -> Result<Argon2<'static>, argon2::Error> {
 
 ### Aleatoriedade
 
-Use o CSPRNG do sistema operacional (`rand::rngs::OsRng` / `getrandom`) para tokens, salts e chaves de API; nunca `rand::thread_rng` com seed de tempo, nunca `fastrand` para segredos. Gere pelo menos 128 bits para tokens de sessão ou de redefinição e armazene apenas o hash deles.
+Use o CSPRNG do sistema operacional (`rand::rngs::SysRng`, chamado `OsRng` antes do rand 0.10, ou `getrandom`) para tokens, salts e chaves de API; nunca `rand::thread_rng` com seed de tempo, nunca `fastrand` para segredos. Gere pelo menos 128 bits para tokens de sessão ou de redefinição e armazene apenas o hash deles.
 
 ### TLS
 
@@ -232,7 +232,7 @@ pub fn verify(token: &str, public_pem: &[u8]) -> Result<Claims, jsonwebtoken::er
 - `Validation::new(Algorithm::EdDSA)` restringe os algoritmos aceitos: nunca leia `alg` do header do token para escolher a chave ou o algoritmo (algorithm confusion)
 - Expiração curta (15 minutos), refresh tokens rotacionados e armazenados com hash; DPoP (RFC 9449) para tokens sensíveis
 - Valide `iss`, `aud`, `exp`; mantenha o leeway pequeno
-- O jsonwebtoken 11 exige que exatamente uma feature de provedor de criptografia (`rust_crypto` ou `aws_lc_rs`) esteja habilitada; caso contrário, `encode` / `decode` entram em panic em tempo de execução: habilite uma no `Cargo.toml` e cubra-a com um teste (versão 11.1.0 no crates.io; confirme os nomes das features na documentação)
+- Use jsonwebtoken 12 ou superior: a 12.0.0 corrige a confusão de tipos restante em `sub` / `iss` / `aud`, rejeita extensões de cabeçalho críticas desconhecidas e recusa chaves HMAC vazias. Exatamente uma feature de provedor de criptografia (`rust_crypto` ou `aws_lc_rs`) deve estar habilitada; caso contrário, `encode` / `decode` entram em panic em tempo de execução: habilite uma no `Cargo.toml` e cubra-a com um teste
 - As chaves privadas vêm do secret store, nunca do repositório; faça a rotação com um `kid` e um endpoint JWKS
 
 ### Sessões e Cookies
@@ -401,7 +401,7 @@ let app = Router::new()
 - RFC 9457 (Problem Details), RFC 9449 (DPoP): https://www.rfc-editor.org/rfc/rfc9457
 - RustSec: https://rustsec.org/ ; cargo-deny: https://embarkstudios.github.io/cargo-deny/
 - Changelog do sqlx 0.9.0 (`SqlSafeStr` / `AssertSqlSafe`): https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md
-- Versões dos crates (crates.io): argon2 0.6.0, jsonwebtoken 11.1.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
+- Versões dos crates (crates.io): argon2 0.6.0, jsonwebtoken 12.0.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
 
 ## Checklist
 

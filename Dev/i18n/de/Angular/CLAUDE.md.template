@@ -54,7 +54,7 @@ ng generate component ...   # Komponente generieren
 ```bash
 ng lint              # ESLint
 ng test              # Unit Tests (Vitest/Jest)
-ng e2e               # E2E Tests (Cypress)
+ng e2e               # E2E Tests (Playwright)
 npm run type-check   # TypeScript Pruefung
 ```
 

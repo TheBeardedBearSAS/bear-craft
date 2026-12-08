@@ -1,7 +1,7 @@
 # Code Quality Tools - Python
 
-> **Version de référence :** Python **3.15 (stable, 3.15.0 — 9 oct. 2026)** — socle minimal 3.14+ (3.14.8).
-> FastAPI **~0.143.x** — Python 3.10+ minimum, Pydantic v2 obligatoire.
+> **Version de référence :** Python **3.15 (stable, 3.15.2 — correctif de sécurité du 25 oct. 2026)** — socle minimal 3.14+ (3.14.10).
+> FastAPI **~0.165.x** — Python 3.11+ minimum, Pydantic v2 obligatoire.
 > Pydantic **>=2.9, 2.14.x recommandé**.
 
 ## Ruff - Fast Python Linter & Formatter
@@ -291,14 +291,14 @@ pre-commit install
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # ruff lint (remplace flake8 + isort) + ruff format (remplace black)
-    rev: v0.17.0
+    rev: v0.17.6
     hooks:
       - id: ruff
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.0
+    rev: v2.4.1
     hooks:
       - id: mypy
         additional_dependencies:
@@ -306,7 +306,7 @@ repos:
           - pydantic
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -320,7 +320,7 @@ repos:
         args: ['--branch', 'main', '--branch', 'master']
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.1.0
+    rev: v4.20.1
     hooks:
       - id: commitizen
         stages: [commit-msg]

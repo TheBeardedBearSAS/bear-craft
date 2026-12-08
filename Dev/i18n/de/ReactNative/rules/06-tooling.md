@@ -8,17 +8,17 @@ Dieses Dokument behandelt die wesentlichen Werkzeuge für die React Native Entwi
 
 ## Systemvoraussetzungen
 
-### Node.js >= 22 LTS (erforderlich für RN 0.88)
+### Node.js >= 22.13 (erforderlich für RN 0.88)
 
-React Native 0.88 erfordert **Node.js 22.x LTS** als Minimum (RN 0.85 benötigte Node 20). Die empfohlene Version ist **Node.js 22.x active LTS**.
+React Native 0.88 erfordert **Node.js 22.13+** (oder 24.3+, 26+). Empfohlen: **Node.js 26** (Active LTS); 24 und 22 sind in Maintenance LTS.
 
 ```bash
 # Version prüfen
 node --version  # Muss >= 22.0.0 sein
 
 # Installation via nvm (empfohlen)
-nvm install 22
-nvm use 22
+nvm install 26
+nvm use 26
 nvm alias default 22
 ```
 
@@ -53,10 +53,7 @@ export default function App() {
 ### Installation
 
 ```bash
-# Global
-npm install -g expo-cli
-
-# Oder npx verwenden (empfohlen)
+# Keine globale Installation (expo-cli ist veraltet): npx verwenden
 npx expo
 ```
 
@@ -389,7 +386,7 @@ npx expo install expo-camera@latest
 
 ## Tooling-Checkliste
 
-- [ ] Node.js >= 20.19.4 LTS installiert
+- [ ] Node.js >= 22.13 installiert
 - [ ] Expo CLI installiert
 - [ ] EAS CLI konfiguriert
 - [ ] Metro-Konfiguration optimiert
@@ -411,6 +408,7 @@ npx expo install expo-camera@latest
 - Highlights von RN 0.88: webbasiertes Event-Dispatching standardmäßig; `fontVariationSettings` (variable Schriften) für `Text` und `TextInput`; SceneDelegate-Lifecycle-Unterstützung unter iOS; `ArrayBuffer`-Unterstützung in Java-TurboModules; experimentelle Swift-Package-Manager-Unterstützung; React 19.3.0 und Metro 0.87. Keine Breaking Changes für Nutzer
 - Die strikte TypeScript-API ist in SDK 58 der Standard: Das Opt-out in `tsconfig.json` wird nach RN 0.89 entfernt
 - Reanimated 4.7.x unterstützt RN 0.86-0.88 (mit `react-native-worklets` 0.13.x); Expo SDK 58 enthält Reanimated 4.7.1 und `expo-router` ~58.0.30
+- `expo-file-system` (SDK 58): `File.write()` ist jetzt asynchron (liefert ein Promise, mit `await` aufrufen); `File.writeSync()` behält das bisherige Verhalten
 - Der Worklets-Bundle-Modus ist experimentell und nicht unterstützt: **nicht in Produktion verwenden**
 - **Development Builds** gegenüber Expo Go bevorzugen, wenn die Stores angepeilt werden
 - `expo prebuild` bereinigt und regeneriert `android/` und `ios/` standardmäßig (`--no-clean`, um sie zu behalten)

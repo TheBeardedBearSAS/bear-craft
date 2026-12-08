@@ -28,8 +28,6 @@ parameters:
         - app
         - database
     level: 10
-    checkMissingIterableValueType: false
-    checkGenericClassInNonGenericObjectType: false
 ```
 
 ### 2. Code Style with Laravel Pint

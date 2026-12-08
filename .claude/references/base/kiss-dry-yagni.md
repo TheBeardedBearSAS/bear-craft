@@ -266,17 +266,14 @@ Si **NON** à l'une de ces questions → **YAGNI: Ne pas implémenter**
 **Bon équilibre:** Code simple MAIS extensible
 
 ```
-✅ Interface simple, extensible si besoin
+✅ Classe concrète d'abord
 ┌─────────────────────────────────────────────┐
-│ interface ExportPolicy:                     │
-│   export(data): bytes                       │
-│                                             │
-│ class CsvExporter implements ExportPolicy:  │
+│ class CsvExporter:                          │
 │   export(data): bytes                       │
 │     // Implémentation CSV                   │
 │                                             │
-│ // Si besoin futur: PdfExporter             │
-│ // Sans modifier CsvExporter (OCP)          │
+│ // Interface extraite au 2e format réel     │
+│ // (exception : port du domaine, DIP)       │
 └─────────────────────────────────────────────┘
 ```
 
@@ -370,6 +367,7 @@ class ConcreteRepository         // Infrastructure
 
 #### KISS
 - [ ] Méthodes < 10 lignes (limite 20)
+- [ ] Complexité cognitive < 10 (métrique primaire)
 - [ ] Complexité cyclomatique < 10
 - [ ] Indentation max 3 niveaux
 - [ ] Paramètres max 4 par méthode
@@ -377,7 +375,7 @@ class ConcreteRepository         // Infrastructure
 - [ ] Nommage explicite (pas de commentaires nécessaires)
 
 #### DRY
-- [ ] Pas de code dupliqué (> 3 lignes identiques)
+- [ ] Pas de code dupliqué 3 fois ou plus (règle des 3)
 - [ ] Validation centralisée (Value Objects)
 - [ ] Règles métier en un seul endroit
 - [ ] Pas de duplication de connaissance
@@ -398,7 +396,7 @@ class ConcreteRepository         // Infrastructure
 | Complexité cognitive | < 7 | < 10 |
 | Lignes par classe | < 150 | < 200 |
 | Duplication | 0% | < 3% |
-| Couverture tests | > 80% | > 70% |
+| Couverture tests | > 80% | ≥ 80% |
 | Dépendances par classe | < 5 | < 7 |
 
 > Les seuils de Cognitive Complexity (SonarQube S3776) < 7 / < 10 sont un choix interne, volontairement plus strict que le défaut de Sonar (15 par fonction) ; à relâcher si le contexte de l'équipe l'exige. Précision : le défaut de 15 vaut pour la plupart des langages (ex. `DEFAULT_MAX = 15` dans sonar-java, `DEFAULT_THRESHOLD = 15` dans sonar-python) ; pour C, C++ et Objective-C, Sonar a retenu 25 (Ann Campbell, Sonar, https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103, 2024-10-02 ; les métadonnées RSPEC ne sont pas publiques).

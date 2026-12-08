@@ -12,7 +12,7 @@ I18N_DIR="$(dirname "$SCRIPT_DIR")/i18n"
 TECH_NAME="WordPress"
 TECH_DISPLAY_NAME="WordPress"
 TECH_NAMESPACE="wordpress"
-DEFAULT_STACK="WordPress 7.1 (PHP 7.4+ minimum, 8.3+ recommended), plugins + block themes, @wordpress/scripts 37, wp-env 12; WooCommerce 11.2 via the optional woocommerce skill"
+DEFAULT_STACK="WordPress 7.1 (PHP 7.4+ minimum, 8.3+ recommended), plugins + block themes, @wordpress/scripts 37, wp-env 12; WooCommerce 11.3 via the optional woocommerce skill"
 
 # --- TCL version ---
 source "${SCRIPT_DIR}/tcl-common.sh"

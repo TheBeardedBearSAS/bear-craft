@@ -530,7 +530,7 @@ class PostController extends Controller
 {
     public function destroy(Post $post): JsonResponse
     {
-        $this->authorize('delete', $post);
+        Gate::authorize('delete', $post);
         // ...
     }
 }
@@ -759,6 +759,7 @@ class OrderController extends Controller
 - **Policies en todo endpoint mutativo**: autorización declarativa, sin verificación ad-hoc
 - **Eager loading sistemático**: preventLazyLoading() en dev, cero N+1 en producción
 - **Cola para operaciones largas**: emails, PDF, notificaciones vía ShouldQueue
+- **Versión mínima de seguridad**: laravel/framework >= 13.45.0 (12.x: >= 12.75.0), incluida CVE-2026-142610
 
 
 ## Protocolo de revisión

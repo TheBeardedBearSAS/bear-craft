@@ -4,8 +4,8 @@
 
 | Kategorie | Standard |
 |---|---|
-| Node.js | 20+ (LTS) |
-| TypeScript | 5.7+ |
+| Node.js | 24.11+ (LTS) |
+| TypeScript | 7.0+ (Upstream-Monorepo; generierte Plugins pinnen ^5.7.3) |
 | Package-Manager | pnpm 9.15+ (Workspace-Monorepo) |
 | Modulsystem | Nur ESM (`"type": "module"`) |
 

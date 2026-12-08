@@ -301,11 +301,14 @@ OWASP 2026 Rules:
 // BAD
 jwt.sign(payload, "secret123", { algorithm: "HS256" })
 
-// GOOD
-jwt.sign(payload, ed25519PrivateKey, {
-  algorithm: "EdDSA",
-  expiresIn: "15m"
-})
+// GOOD (jose; jsonwebtoken does not support EdDSA/Ed25519)
+// "Ed25519": JOSE identifier (RFC 9864, which deprecates "EdDSA")
+await new SignJWT(payload)
+  .setProtectedHeader({ alg: "Ed25519" })
+  .setExpirationTime("15m")
+  .sign(ed25519PrivateKey)
+// Verifier: pin the value your issuer actually emits (often still "EdDSA")
+await jwtVerify(token, publicKey, { algorithms: ["Ed25519"] })
 ```
 
 Sources: [RFC 8725 JWT BCP](https://www.rfc-editor.org/rfc/rfc8725), [RFC 9449 DPoP](https://datatracker.ietf.org/doc/html/rfc9449)
@@ -322,7 +325,9 @@ When to enable MFA:
 Methods (by security level):
 - Hardware keys (FIDO2/WebAuthn) — most secure
 - TOTP (Google Authenticator, Authy)
-- SMS (less secure — avoid if possible)
+- SMS/PSTN: "restricted" authenticator (NIST SP 800-63B-4), offer an alternative
+
+Syncable passkeys: phishing-resistant, but limited to AAL2 (not allowed at AAL3)
 ```
 
 ---
@@ -510,12 +515,15 @@ Tools: syft, cdxgen, trivy --format cyclonedx
 
 ```
 Sign artifacts and Docker images:
-cosign sign --key cosign.key ghcr.io/org/image:tag
-cosign verify --key cosign.pub ghcr.io/org/image:tag
+Sign by digest, never by tag:
+cosign sign --key cosign.key ghcr.io/org/image@sha256:<digest>
+cosign verify --key cosign.pub ghcr.io/org/image@sha256:<digest>
 
-Keyless signing (recommended in CI/CD):
-cosign sign --identity-token=$(cat $ACTIONS_ID_TOKEN_REQUEST_TOKEN) \
-  ghcr.io/org/image:tag
+Keyless (recommended in CI/CD; GitHub Actions: id-token: write permission):
+cosign sign --yes ghcr.io/org/image@sha256:<digest>
+cosign verify ghcr.io/org/image@sha256:<digest> \
+  --certificate-identity=https://github.com/org/repo/.github/workflows/release.yml@refs/heads/main \
+  --certificate-oidc-issuer=https://token.actions.githubusercontent.com
 ```
 
 ### Supply Chain Checklist
@@ -585,7 +593,7 @@ Critical alerts:
 
 ### Risks of Third-party MCP Servers
 
-> **Alert:** Security research (Snyk, 2026) identified 76 malicious payloads in public MCP server registries. Unvetted third-party MCP servers represent a significant risk.
+> **Alert:** Snyk (February 2026) scanned 3,984 agent skills on ClawHub and confirmed [76 malicious payloads](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/). Unvetted third-party skills, plugins and MCP servers represent a significant risk.
 
 ```
 RISKS:

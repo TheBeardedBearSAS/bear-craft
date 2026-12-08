@@ -86,7 +86,7 @@ class ArticlesController < ApplicationController
     if @article.save
       redirect_to @article, notice: "Article created."
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -94,7 +94,7 @@ class ArticlesController < ApplicationController
     if @article.update(article_params)
       redirect_to @article, notice: "Article updated."
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -118,7 +118,7 @@ end
 Leitlinien:
 - Nur RESTful Actions (`index show new create edit update destroy`); anderes Verhalten als neue Ressource modellieren (`resource :publication`) statt als Custom Actions
 - `params.expect` (Rails 8) für Strong Parameters verwenden
-- Beim fehlgeschlagenen Rendern eines Formulars `status: :unprocessable_entity` und nach `destroy` `status: :see_other` zurückgeben, damit Turbo die Antwort verarbeitet
+- Beim fehlgeschlagenen Rendern eines Formulars `status: :unprocessable_content` und nach `destroy` `status: :see_other` zurückgeben, damit Turbo die Antwort verarbeitet
 - Weniger als 10 Zeilen pro Action; darüber hinaus delegieren
 
 ### Controller-Concerns

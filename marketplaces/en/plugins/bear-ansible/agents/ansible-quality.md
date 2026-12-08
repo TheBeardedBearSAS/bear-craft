@@ -189,7 +189,8 @@ provisioner:
   name: ansible
   config_options:
     defaults:
-      callbacks_enabled: profile_tasks
+      # requires: ansible-galaxy collection install ansible.posix
+      callbacks_enabled: ansible.posix.profile_tasks
   playbooks:
     converge: converge.yml
     verify: verify.yml
@@ -201,7 +202,6 @@ scenario:
   name: default
   test_sequence:
     - dependency
-    - lint
     - cleanup
     - destroy
     - syntax

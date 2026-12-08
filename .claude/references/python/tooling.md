@@ -1,6 +1,6 @@
 # Rule 06: Tooling
 
-> **Version de référence :** Python **3.15 (stable, 3.15.0 — 9 oct. 2026)**, socle 3.14+ (3.14.8) — Ruff 0.17+, pytest 9.x (fin du support Python 3.9).
+> **Version de référence :** Python **3.15 (stable, 3.15.2 — correctif de sécurité du 25 oct. 2026)**, socle 3.14+ (3.14.10) — Ruff 0.17+, pytest 9.x (fin du support Python 3.9).
 
 Python tooling for code quality, testing, and development workflow.
 
@@ -261,10 +261,10 @@ bandit -r src/ -ll
 pip install safety
 
 # Check dependencies
-safety check
+safety scan  # account required
 
-# Against requirements file
-safety check -r requirements.txt
+# CI, with an API key
+safety --key "$SAFETY_API_KEY" scan
 ```
 
 ## Pre-commit Hooks
@@ -274,7 +274,7 @@ safety check -r requirements.txt
 # Lancer: pre-commit autoupdate pour rafraîchir les versions
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -283,14 +283,14 @@ repos:
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # ruff lint (remplace flake8 + isort) + ruff format (remplace black)
-    rev: v0.17.0
+    rev: v0.17.6
     hooks:
       - id: ruff
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.0
+    rev: v2.4.1
     hooks:
       - id: mypy
         additional_dependencies: [types-requests, pydantic]
@@ -344,7 +344,7 @@ type-check:
 
 security-check:
 	bandit -r src/ -ll
-	safety check
+	safety scan
 
 test:
 	pytest tests/

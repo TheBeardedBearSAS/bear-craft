@@ -35,7 +35,7 @@
 
 - [ ] **Handler created** under `api/` (or the project's existing convention), one default export per file
 - [ ] **Env var validation guard added** at the top of the handler for any newly required variable
-- [ ] **`vercel.json` updated** with only the sections the new feature actually needs (`functions`, `crons`, `headers`) - no invented `regions`/`maxDuration`/`memory` values (YAGNI, rule 05)
+- [ ] **`vercel.json` updated** with only the sections the new feature actually needs (`functions`, `crons`, `headers`) - no invented `regions`/`maxDuration` values (YAGNI, rule 05); `memory` is set in the dashboard, not in `vercel.json`
 - [ ] **No secret hardcoded** - read from `process.env` only
 
 ## Testing

@@ -1,6 +1,6 @@
 # Laravel 13 Security Standards
 
-**Source :** https://laravel.com/docs/13.x/security | https://laravel.com/docs/13.x/passkey
+**Source :** https://laravel.com/docs/13.x/authorization | https://laravel.com/docs/13.x/fortify#passkeys
 
 ## OWASP Top 10 Protection
 
@@ -31,14 +31,16 @@ class OrderPolicy
     }
 }
 
-// Controller usage
+// Controller (attributs Laravel 13 : le Controller de base n'a pas les helpers authorize)
+use Illuminate\Routing\Attributes\Controllers\Authorize;
+
+#[Authorize('viewAny', Order::class, only: ['index'])]
+#[Authorize('create', Order::class, only: ['store'])]
+#[Authorize('view', 'order', only: ['show'])]
+#[Authorize('update', 'order', only: ['update'])]
+#[Authorize('delete', 'order', only: ['destroy'])]
 class OrderController extends Controller
 {
-    public function __construct()
-    {
-        $this->authorizeResource(Order::class, 'order');
-    }
-
     public function show(Order $order)
     {
         // Authorization handled automatically
@@ -166,12 +168,14 @@ composer update --with-all-dependencies
 composer outdated --direct
 ```
 
+> **Plancher de sécurité :** `laravel/framework` >= 13.45.0 (12.x : >= 12.75.0). 13.44.1 / 12.74.0 corrigent CVE-2026-142610 (haute, DoS par la validation numérique) ; 13.45.0 / 12.75.0 corrigent les avis sur la règle `distinct` (GHSA-jrc9-gpx2-4p3r, GHSA-c7rh-m4h3-jw44, GHSA-w89r-9vfr-qfrm) ; 13.45.0 corrige aussi l'usurpation d'IP avec des proxys de confiance en joker (GHSA-hr84-34m6-4g4j). Source : https://github.com/laravel/framework/security/advisories
+
 ```json
 // composer.json - Pin versions and use version constraints
 {
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.0",
+        "laravel/framework": "^13.45",
         "laravel/sanctum": "^4.0"
     }
 }
@@ -324,7 +328,7 @@ public function placeOrder(Order $order): void
 
 ### A07:2025 - Authentication Failures
 
-**Nouveauté Laravel 13 :** Passkey Authentication (WebAuthn) intégré dans Breeze/Jetstream/Fortify (https://laravel.com/docs/13.x/passkey).
+**Nouveauté Laravel 13 :** Passkey Authentication (WebAuthn) fourni par Fortify (https://laravel.com/docs/13.x/fortify#passkeys).
 
 ```php
 <?php
@@ -761,6 +765,8 @@ class UploadDocumentRequest extends FormRequest
 }
 
 // Secure file storage
+use Illuminate\Support\Facades\Gate;
+
 class DocumentController extends Controller
 {
     public function store(UploadDocumentRequest $request): JsonResponse
@@ -792,7 +798,7 @@ class DocumentController extends Controller
 
     public function download(Document $document): Response
     {
-        $this->authorize('view', $document);
+        Gate::authorize('view', $document);
 
         return Storage::disk('s3')->download(
             $document->path,

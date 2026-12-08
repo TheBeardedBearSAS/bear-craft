@@ -21,8 +21,8 @@ L'utilisation de **Docker est OBLIGATOIRE** pour tout le projet Atoll Tourisme. 
 |-----------|---------|-------|
 | Docker Engine | 29.10.1 | BuildKit par défaut, SBOM natif |
 | Docker Compose | 5.7.0 | Champ `version:` obsolète |
-| FrankenPHP | 1.12.4 | PHP 8.5, Caddy 2.11.2, Worker mode (2-3× gains) |
-| PgBouncer | 1.25.2 | Prepared statements natifs (1.21+ requis ; CVE-2026-6664/6667 patchées) |
+| FrankenPHP | 1.14.1 | PHP 8.5, Worker mode (2-3× gains) |
+| PgBouncer | 1.26.1 | Prepared statements natifs (1.21+ requis ; CVE-2026-107348/107349/107350 patchées) |
 
 **FrankenPHP** : Alternative moderne à PHP-FPM pour Symfony (Worker mode, HTTP/3, max_requests anti-leak).  
 **Sources** : https://frankenphp.dev/docs/worker/ | https://www.postgresql.org/about/news/pgbouncer-1210-released-now-with-prepared-statements-2735/
@@ -271,8 +271,8 @@ phpmetrics: ## Génère les métriques
 	docker-compose exec php vendor/bin/phpmetrics --report-html=var/phpmetrics src/
 
 hadolint: ## Valide les Dockerfiles
-	docker run --rm -i hadolint/hadolint:v2.15.1 < Dockerfile
-	docker run --rm -i hadolint/hadolint:v2.15.1 < Dockerfile.dev
+	docker run --rm -i hadolint/hadolint:v2.16.1 < Dockerfile
+	docker run --rm -i hadolint/hadolint:v2.16.1 < Dockerfile.dev
 
 quality: phpstan cs-fixer-dry rector-dry deptrac phpcpd ## Lance toutes les vérifications qualité
 
@@ -387,15 +387,15 @@ label-schema:
 
 ### Validation Hadolint
 
-**Version 2026** : Hadolint v2.15.1 (stable, octobre 2026)  
-**Source** : https://github.com/hadolint/hadolint/releases/tag/v2.15.1
+**Version 2026** : Hadolint v2.16.1 (stable, décembre 2026)  
+**Source** : https://github.com/hadolint/hadolint/releases/tag/v2.16.1
 
 ```bash
 # Via Makefile (OBLIGATOIRE)
 make hadolint
 
 # Direct (pour debug uniquement, version pinnée)
-docker run --rm -i hadolint/hadolint:v2.15.1 < Dockerfile
+docker run --rm -i hadolint/hadolint:v2.16.1 < Dockerfile
 ```
 
 ---
@@ -406,7 +406,7 @@ docker run --rm -i hadolint/hadolint:v2.15.1 < Dockerfile
 
 ```dockerfile
 # Dockerfile - Production - Atoll Tourisme
-# Validé par Hadolint v2.15.1
+# Validé par Hadolint v2.16.1
 # Docker Engine 29.10.1
 # Source: https://www.docker.com/blog/docker-engine-version-29/
 
@@ -441,9 +441,8 @@ RUN --mount=type=cache,target=/var/cache/apk \
         pdo_pgsql \
         intl \
         zip \
-        opcache \
     # Redis
-    && pecl install redis-6.0.2 \
+    && pecl install redis-6.3.0 \
     && docker-php-ext-enable redis \
     # Nettoyage
     && apk del .build-deps \
@@ -515,12 +514,11 @@ RUN apk add --no-cache \
         pdo_pgsql \
         intl \
         zip \
-        opcache \
     # Redis
-    && pecl install redis-6.0.2 \
+    && pecl install redis-6.3.0 \
     && docker-php-ext-enable redis \
     # Xdebug (dev uniquement)
-    && pecl install xdebug-3.3.1 \
+    && pecl install xdebug-3.5.0 \
     && docker-php-ext-enable xdebug \
     # Nettoyage
     && apk del .build-deps \
@@ -555,14 +553,13 @@ CMD ["php-fpm"]
 |---------|-------------|----------|
 | **BuildKit cache mounts** | `RUN --mount=type=cache,target=/var/cache/apk` | Réduction temps build de 40-60% |
 | **Multi-stage builds** | Builder stage séparé du runtime | Réduction taille image de 60-97% |
-| **Images distroless** | Utiliser `gcr.io/distroless/php` pour runtime | Surface d'attaque minimale (CVE réduites de 90%) |
+| **Runtime minimal** | Étape finale `php:8.5-fpm-alpine` sans outils de build (aucune image distroless officielle pour PHP) | Surface d'attaque réduite |
 | **SBOM generation** | `docker buildx build --sbom=true` | Traçabilité dépendances (compliant SLSA Level 2) |
 | **Secrets via BuildKit** | `RUN --mount=type=secret,id=composer_token` | Aucun secret dans l'image finale |
 
 **Sources** :  
 - BuildKit cache mounts : https://docs.docker.com/build/cache/  
 - Multi-stage : https://docs.docker.com/build/building/multi-stage/  
-- Distroless : https://github.com/GoogleContainerTools/distroless  
 - SBOM : https://docs.docker.com/build/sbom/
 
 ### Règles Hadolint Appliquées
@@ -573,7 +570,7 @@ CMD ["php-fpm"]
 | **DL3008** | Pin apt/apk packages | Extensions PHP versionnées |
 | **DL3009** | Delete apt cache | `rm -rf /tmp/pear` |
 | **DL3013** | Pin pip versions | N/A (pas Python) |
-| **DL3018** | Pin apk packages | `redis-6.0.2`, `xdebug-3.3.1` |
+| **DL3018** | Pin apk packages | `redis-6.3.0`, `xdebug-3.5.0` |
 | **DL3020** | Use COPY not ADD | `COPY` utilisé partout |
 | **DL3025** | Use CMD/ENTRYPOINT array | `CMD ["php-fpm"]` |
 | **DL4006** | Set SHELL option | Alpine utilise sh |
@@ -811,11 +808,11 @@ make shell  # puis psql
 |-----------|---------|-------|
 | Docker Engine | 29.10.1 | BuildKit par défaut, SBOM natif |
 | Docker Compose | 5.7.0 | Champ `version:` obsolète depuis v2.40+ |
-| Hadolint | v2.15.1 | Version stable pinnée |
-| Kubernetes | 1.36.1 | Gateway API v1.4+, sidecar-less architectures |
+| Hadolint | v2.16.1 | Version stable pinnée |
+| Kubernetes | 1.37.3 | Gateway API v1.4+, sidecar-less architectures |
 
 **Sources** :  
 https://www.docker.com/blog/docker-engine-version-29/  
 https://www.compose-spec.io/  
-https://github.com/hadolint/hadolint/releases/tag/v2.15.1  
+https://github.com/hadolint/hadolint/releases/tag/v2.16.1  
 https://endoflife.date/kubernetes

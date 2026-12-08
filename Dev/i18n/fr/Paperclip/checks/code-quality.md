@@ -22,7 +22,7 @@ Grep et rapporter :
 
 ### 3. Lint & format
 
-- [ ] `pnpm lint` sort 0, zéro avertissement
+- [ ] `pnpm lint` sort 0, zéro avertissement (si votre projet le définit)
 - [ ] `pnpm format --check` ne rapporte aucun diff
 - [ ] La config ESLint utilise `strict-type-checked`
 - [ ] Les règles ESLint non négociables de `rules/08-quality-tools.md` sont activées

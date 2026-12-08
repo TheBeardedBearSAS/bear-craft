@@ -38,27 +38,27 @@ blocTest<UserBloc, UserState>(
 );
 ```
 
-### Riverpod 3.0 Mutations Tests
+### Riverpod 3.0 Notifier Tests
+
+L'API Mutations de Riverpod est expérimentale (rupture possible sans version majeure) ; l'exemple teste un Notifier classique.
 
 ```dart
-// Test Riverpod 3.0 Mutations API
-test('Mutation updates state correctly', () async {
-  final container = ProviderContainer();
+test('Notifier method updates state correctly', () async {
+  // dispose automatique ; retry (actif par défaut en 3.0) désactivé
+  final container = ProviderContainer.test(retry: (_, _) => null);
   
   // Initial state
   final notifier = container.read(orderNotifierProvider('123').notifier);
   expect(container.read(orderNotifierProvider('123')).value?.id, '123');
   
-  // Mutation
+  // Action
   await notifier.updateOrder(Order(id: '123', name: 'Updated'));
   
-  // Verify state après mutation
+  // Vérifier l'état après l'action
   expect(
     container.read(orderNotifierProvider('123')).value?.name,
     'Updated',
   );
-  
-  container.dispose();
 });
 ```
 
@@ -68,4 +68,4 @@ test('Mutation updates state correctly', () async {
 
 This skill provides guidelines and best practices.
 
-See ../../rules/07-testing-flutter.md for detailed documentation.
+See ../../references/flutter/testing.md for detailed documentation.

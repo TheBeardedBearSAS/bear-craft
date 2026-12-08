@@ -27,6 +27,8 @@ npx playwright install chromium
 
 ### Configuration avec `projects`
 
+> **Défauts Vitest 5 :** `clearMocks` vaut désormais `true` (historique des appels de mocks effacé avant chaque test) et les `projects` déclarés en ligne héritent de la config racine (`extends: true` ; `extends: false` pour désactiver).
+
 ```typescript
 // vitest.config.ts — `projects` séparant browser et node
 import { defineConfig } from 'vitest/config'

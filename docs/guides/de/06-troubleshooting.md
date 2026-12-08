@@ -565,8 +565,6 @@ Bei Verwendung von MCP-Servern mit Hooks sicherstellen, dass Claude Code v2.1.32
 - CVE-2025-59536: Befehlsausführung vor dem Vertrauensdialog beim Start
 - CVE-2026-86063: Umgehung des Plugin-SHA-Pins (behoben in 2.1.179)
 - CVE-2026-103435: Beliebiges Schreiben von Dateien über Symlinks, TOCTOU (behoben in 2.1.129)
-- CVE-2026-35020: Bypass durch zusammengesetzte Befehle
-- CVE-2026-35022: Umgebungsvariablen-Präfix-Injektion
 
 ---
 

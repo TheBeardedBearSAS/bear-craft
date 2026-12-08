@@ -1,6 +1,6 @@
 # WooCommerce Extension Reference
 
-> Scope: extending WooCommerce 11.2 (reference 11.2.2; requires WordPress 7.0 and PHP 7.4) from plugins. Complements the WordPress rules; does not repeat them. Out of scope: store operations, hosting, themes for stores beyond block theme basics.
+> Scope: extending WooCommerce 11.3 (reference 11.3.1, security release; requires WordPress 7.0 and PHP 7.4) from plugins. Complements the WordPress rules; does not repeat them. Out of scope: store operations, hosting, themes for stores beyond block theme basics.
 
 ## 1. Dependency and Bootstrap
 
@@ -144,6 +144,14 @@ The data appears under `extensions.acme_loyalty` in the Cart response. Use `Chec
 - Webhooks: WooCommerce signs delivery with an HMAC-SHA256 base64 signature in `X-WC-Webhook-Signature` computed with the webhook secret over the raw body; as a receiver verify it with `hash_equals()` before processing
 - Respond quickly to incoming gateway webhooks and process asynchronously (Action Scheduler: `as_enqueue_async_action()`, `as_schedule_single_action()`), with idempotency keys so replays are safe
 
+- 11.3.1: cross-origin Store API requests that send credentials need their origin allow-listed with the `allowed_http_origins` filter (never allow every origin); the legacy wc-admin options endpoint now requires `manage_woocommerce`
+
+### MCP (11.3 breaking change)
+
+- The `/wp-json/woocommerce/mcp` endpoint was removed (HTTP 410), together with `X-MCP-API-Key` authentication and the `woocommerce/products-*` / `woocommerce/orders-*` abilities
+- Use the MCP Adapter plugin (`/wp-json/mcp/mcp-adapter-default-server`) with an Application Password for a least-privilege user; revoke the old MCP API keys
+- Extensions register abilities through the Abilities API, each with a strict `permission_callback`; set `meta.mcp.public` only on those meant for MCP clients (without it, `meta.public` applies)
+
 ## 7. Payment Gateways
 
 - Extend `WC_Payment_Gateway`; implement `process_payment( $order_id )` returning `array( 'result' => 'success', 'redirect' => ... )`, `init_form_fields()` and `process_admin_options()`; register on `woocommerce_payment_gateways`
@@ -171,7 +179,7 @@ The data appears under `extensions.acme_loyalty` in the Cart response. Use `Chec
 
 | Surface | Setup |
 |---------|-------|
-| Static analysis | `php-stubs/woocommerce-stubs` 11.2.2 with PHPStan (`szepeviktor/phpstan-wordpress`); add it to `require-dev` and `scanDirectories` or `bootstrapFiles` as needed |
+| Static analysis | `php-stubs/woocommerce-stubs` 11.3.1 with PHPStan (`szepeviktor/phpstan-wordpress`); add it to `require-dev` and `scanDirectories` or `bootstrapFiles` as needed |
 | Integration | `wp-env` with WooCommerce installed; `WP_UnitTestCase`; create fixtures with the CRUD API (`wc_create_order()`, `WC_Product_Simple`) in small helpers of your own |
 | E2E | Playwright against `wp-env`; seed products through the `wc/v3` REST API or WP-CLI (`wp wc product create`), test classic and block checkout |
 
@@ -210,5 +218,7 @@ class Acme_Order_Test extends WP_UnitTestCase {
 - https://developer.woocommerce.com/docs/block-development/reference/slot-fills
 - https://developer.woocommerce.com/docs/wc-cli/wc-cli-commands/wc-hpos
 - https://developer.woocommerce.com/docs/ (REST API, payment gateway API and webhook guides; verify the exact page for your version)
-- https://wordpress.org/plugins/woocommerce/ and https://api.wordpress.org/plugins/info/1.2/ (version 11.2.2, verified 2026-11-10)
+- https://wordpress.org/plugins/woocommerce/ and https://api.wordpress.org/plugins/info/1.2/ (version 11.3.1, verified 2026-12-07)
+- https://developer.woocommerce.com/2026/11/19/woocommerce-11-3-1/
+- https://developer.woocommerce.com/2026/10/21/woocommerce-11-3-mcp/
 - https://packagist.org/packages/php-stubs/woocommerce-stubs

@@ -69,9 +69,9 @@ Extraer y clarificar:
    Application uses prepared statements?
    ├── Yes, cannot disable → Session mode
    ├── Sí, protocolo extendido → Transaction mode + max_prepared_statements (200 por defecto desde 1.24)
-   ├── Sí, PREPARE SQL, puede usar DEALLOCATE ALL → Transaction mode + server_reset_query
+   ├── Sí, PREPARE SQL → Session mode (server_reset_query no se ejecuta en transaction mode)
    └── No
-       ├── Uses SET/session variables? → Session mode (or transaction + reset_query)
+       ├── Uses SET/session variables? → Session mode (o SET LOCAL dentro de las transacciones)
        ├── Uses LISTEN/NOTIFY? → Session mode
        ├── Uses temp tables across queries? → Session mode
        └── None of the above → Transaction mode (recommended)
@@ -137,10 +137,12 @@ unix_socket_dir = /var/run/pgbouncer
 auth_type = scram-sha-256
 auth_file = /etc/pgbouncer/userlist.txt
 ;; Or use auth_query for dynamic auth:
-;; auth_query = SELECT usename, passwd FROM pg_shadow WHERE usename=$1
+;; auth_query = SELECT uname, phash FROM pgbouncer.user_lookup($1)
+;; (función que verifica VALID UNTIL: ver @pgbouncer-security)
 
 ;; Pool mode
 pool_mode = transaction
+;; server_reset_query solo se ejecuta en modo session (server_reset_query_always = 0)
 server_reset_query = DISCARD ALL
 server_reset_query_always = 0
 
@@ -184,7 +186,6 @@ max_client_conn = 200
 default_pool_size = 20
 min_pool_size = 5
 reserve_pool_size = 5
-server_reset_query = DISCARD ALL
 ```
 
 ### SaaS Multi-Tenant
@@ -236,7 +237,7 @@ default_pool_size = 20
 - [ ] Dimensionamiento calculado a partir del conteo real de conexiones y max_connections de PostgreSQL
 - [ ] Enrutamiento multi-base de datos configurado si es necesario
 - [ ] Read/write split configurado si se usan replicas
-- [ ] server_reset_query establecido apropiadamente para el pool mode
+- [ ] Sin dependencia del estado de sesión en transaction mode (server_reset_query no se ejecuta ahí)
 
 ### Redes
 - [ ] Listen address restringido (no 0.0.0.0 en produccion sin firewall)
@@ -260,12 +261,12 @@ default_pool_size = 20
 
 | Anti-Patron | Problema | Solucion |
 |-------------|----------|----------|
-| Session mode para web apps | Sin beneficio de multiplexion de conexiones | Usar transaction mode con DISCARD ALL |
+| Session mode para web apps | Sin beneficio de multiplexion de conexiones | Usar transaction mode |
 | default_pool_size sobredimensionado | Agota las conexiones de PostgreSQL | Dimensionar a PG max_connections / pools x 0.8 |
 | Sin reserve pool | Los picos causan fallos de conexion | Establecer reserve_pool_size = 25% del default |
 | PgBouncer por instancia de app | Pools multiplicados, sin compartir | Instancia(s) compartida(s) de PgBouncer |
-| Sin server_reset_query | El estado de sesion se filtra entre clientes | DISCARD ALL para transaction mode |
-| Ignorar prepared statements | Errores en transaction mode | Probar con la app, usar max_prepared_statements, DEALLOCATE ALL o session mode |
+| SET en transaction mode | El estado de sesión se filtra entre clientes (server_reset_query no se ejecuta) | SET LOCAL, o session mode |
+| Ignorar prepared statements | Errores en transaction mode | Probar con la app, usar max_prepared_statements o session mode |
 
 ## Notas de PgBouncer 1.26
 
@@ -305,7 +306,7 @@ default_pool_size = 20
 | Metodo | Configuracion |
 |--------|---------------|
 | Tipo | scram-sha-256 |
-| Fuente | auth_query desde pg_shadow |
+| Fuente | auth_query desde pgbouncer.user_lookup() |
 
 ## Estrategia HA
 

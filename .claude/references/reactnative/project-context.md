@@ -96,7 +96,7 @@ Ce document définit le contexte et les paramètres spécifiques du projet **{{P
 - **React Native**: 0.88 (Expo SDK 58 and bare)
 - **Expo SDK**: {{EXPO_SDK_VERSION}}
 - **TypeScript**: {{TYPESCRIPT_VERSION}}
-- **Node.js**: {{NODE_VERSION}} (**>= 22.x LTS recommended** — RN 0.88 requires Node 22.13+)
+- **Node.js**: {{NODE_VERSION}} (**26.x Active LTS recommended** — RN 0.88 requires Node 22.13+)
 
 ### Navigation
 

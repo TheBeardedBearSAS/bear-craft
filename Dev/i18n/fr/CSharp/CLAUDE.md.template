@@ -5,7 +5,7 @@
 ## Quoi (Stack & Structure)
 
 **Stack**: {{TECH_STACK}}
-**Framework**: .NET {{DOTNET_VERSION}}, C# 13
+**Framework**: .NET {{DOTNET_VERSION}}, C# 14
 
 ### Structure du projet
 ```

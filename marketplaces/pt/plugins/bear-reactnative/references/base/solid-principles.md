@@ -386,7 +386,6 @@ A logica de negocio e isolada dos detalhes tecnicos
 ## Recursos
 
 - **Livro:** *Clean Architecture* - Robert C. Martin
-- **Livro:** *SOLID Principles* - Uncle Bob
 - **Article:** [The Relevance of SOLID — Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html)
 
 ---

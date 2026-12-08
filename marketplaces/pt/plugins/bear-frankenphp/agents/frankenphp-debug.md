@@ -103,7 +103,7 @@ Problema de startup?
 │   └── HTTP/3 nao funciona → Verificar regra de firewall porta UDP 443
 │
 ├── Problema de framework?
-│   ├── Symfony: "FrankenPHP Runtime not found"
+│   ├── Symfony < 7.4: "FrankenPHP Runtime not found"
 │   │   └── Instalar: composer require runtime/frankenphp-symfony
 │   ├── Laravel: "Octane not using FrankenPHP"
 │   │   └── Executar: php artisan octane:install --server=frankenphp
@@ -112,7 +112,7 @@ Problema de startup?
 │
 └── Problema de performance?
     ├── Tempos de resposta lentos → Profiling do codigo PHP, verificar OPcache
-    ├── Early Hints nao enviados → Verificar diretiva push no Caddyfile
+    ├── Early Hints nao enviados → Verificar a chamada headers_send(103) no PHP
     └── Mercure nao entregando → Verificar configuracao JWT, CORS
 ```
 
@@ -127,11 +127,11 @@ watch -n 5 'ps -o pid,rss,vsz -p $(pidof frankenphp)'
 # Verificar configuracao atual de max_requests
 grep -i max_requests /etc/caddy/Caddyfile
 
-# Correcao temporaria: reiniciar workers gracefully
-kill -USR1 $(pidof frankenphp)
+# Correção temporária: reiniciar os workers (API admin)
+curl -X POST http://localhost:2019/frankenphp/workers/restart
 
 # Correcao de longo prazo: definir max_requests no Caddyfile
-# frankenphp { worker /app/public/index.php auto { max_requests 500 } }
+# frankenphp { max_requests 500 }
 ```
 
 #### Erros de Parse do Caddyfile
@@ -154,7 +154,8 @@ frankenphp adapt --config /etc/caddy/Caddyfile
 
 ```bash
 # Symfony: verificar componente Runtime
-composer show runtime/frankenphp-symfony
+# Symfony 7.4+: modo worker nativo, nenhum pacote necessário
+composer show runtime/frankenphp-symfony  # < 7.4
 
 # Symfony: verificar env APP_RUNTIME
 grep APP_RUNTIME .env
@@ -198,9 +199,9 @@ Para cada problema identificado:
 # Caddyfile: adicionar max_requests para reciclar workers
 {
     frankenphp {
-        worker /app/public/index.php auto {
-            max_requests 500
-        }
+        max_requests 500
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
@@ -221,7 +222,8 @@ opcache.validate_timestamps=0
 {
     auto_https off
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
@@ -234,9 +236,10 @@ opcache.validate_timestamps=0
 SERVER_NAME=:8080
 ```
 
-### Symfony Runtime Nao Encontrado
+### Symfony Runtime Nao Encontrado (Symfony < 7.4)
 
 ```bash
+# Symfony 7.4+: modo worker nativo, nenhum pacote necessário
 # Sintoma: FrankenPHP inicia mas nao em worker mode
 # Causa: Componente Runtime ausente
 

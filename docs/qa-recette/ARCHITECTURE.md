@@ -9,7 +9,7 @@
 2. **Workflow cible** : local-first (aucun backend obligatoire), cloud optionnel pour sync multi-devices et stockage sessions longues.
 3. **Modèle de distribution** : tout open-source MIT — SDK (`@bear-craft/qa-recette-sdk` sur NPM) + extension Chrome (Chrome Web Store) + backend optionnel self-hostable.
 4. **Repo cible** : `github.com/TheBeardedBearSAS/qa-recette` (séparé de bear-craft pour positionnement produit).
-5. **Stack** : Node.js 20+, TypeScript 5.9, Vitest 4 (browser mode), Playwright (tests).
+5. **Stack** : Node.js 22+, TypeScript 5.9, Vitest 4 (browser mode), Playwright (tests).
 6. **Audience** : dev QA, tech leads, PM ayant besoin de tests d'acceptance reproductibles sans Selenium/Cypress setup complexe.
 
 ## Non-goals (YAGNI §2)

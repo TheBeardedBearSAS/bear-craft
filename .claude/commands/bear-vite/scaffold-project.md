@@ -63,7 +63,7 @@ Start from `vanilla-ts`, then add library-mode config:
 npm create vite@latest <project-name> -- --template vanilla-ts
 cd <project-name>
 npm install
-npm install -D vite-plugin-dts
+npm install -D vite-plugin-dts @microsoft/api-extractor
 ```
 
 ```typescript
@@ -75,7 +75,7 @@ export default defineConfig({
   plugins: [
     dts({
       include: ['src'],
-      rollupTypes: true,
+      bundleTypes: true,
     }),
   ],
   build: {
@@ -173,6 +173,6 @@ export default defineConfig({
 1. Parse project name, `--template`, and `--lib` flag
 2. Run `npm create vite@latest <project-name> -- --template <template>`
 3. `cd <project-name> && npm install`
-4. If `--lib`: install `vite-plugin-dts`, rewrite `vite.config.ts` for `build.lib`, adjust `package.json` (`main`/`module`/`types`/`exports`/`sideEffects`)
+4. If `--lib`: install `vite-plugin-dts` and `@microsoft/api-extractor`, rewrite `vite.config.ts` for `build.lib`, adjust `package.json` (`main`/`module`/`types`/`exports`/`sideEffects`)
 5. Add Vitest config and a `test`/`test:coverage` script
 6. Report created files and the next command to run (`npm run dev` or `npm run build`)

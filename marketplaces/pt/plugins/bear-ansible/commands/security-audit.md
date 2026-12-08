@@ -134,7 +134,7 @@ LINT DE SEGURANCA
 | Permissoes de arquivo | {explicito/padrao} | {tasks sem mode} |
 ```
 
-Executar `ansible-lint -p safety` e verificar tasks shell/command sem `changed_when`.
+Executar `ansible-lint --profile safety` e verificar tasks shell/command sem `changed_when`.
 
 ### Passo 7: Relatorio Final
 

@@ -1,21 +1,21 @@
 ---
 name: testing-symfony
-description: Stratégie de Tests Symfony 8.1 / PHP 8.5. Use when writing tests, reviewing test coverage, or setting up testing.
+description: Stratégie de Tests Symfony 8.2 / PHP 8.5. Use when writing tests, reviewing test coverage, or setting up testing.
 context: fork
 ---
 
-# Stratégie de Tests Symfony 8.1 / PHP 8.5
+# Stratégie de Tests Symfony 8.2 / PHP 8.5
 
-**Versions :** Symfony 8.1+ | PHP 8.5 | Pest 5 | PHPUnit 13 | Playwright
+**Versions :** Symfony 8.2+ | PHP 8.5 | Pest 5 | PHPUnit 13 | Playwright
 
-Pest 5 (PHP 8.4+, PHPUnit 13) intègre nativement le test navigateur (Playwright) : plus besoin de Panther pour l'E2E. Behat (4.x, maintenu) reste pertinent pour le BDD Gherkin ; sinon préférer des tests Pest descriptifs.
+Pest 5 (PHP 8.4+, PHPUnit 13) propose le test navigateur via `pestphp/pest-plugin-browser` (Playwright), à installer. Son serveur d'application intégré ne couvre que Laravel (usage Symfony non documenté). Behat (4.x, maintenu) reste pertinent pour le BDD Gherkin ; sinon préférer des tests Pest descriptifs.
 
 ## Stack recommandée 2026
 
 | Type | Outil | Usage |
 |------|-------|-------|
 | **Unit/Integration** | **Pest 5** (PHPUnit 13, PHP 8.4+, arch tests) | Tests backend Symfony |
-| **Browser/E2E** | **Pest 5 Browser Testing** (Playwright natif) | Tests frontend intégrés |
+| **Browser/E2E** | **Pest 5 Browser Testing** (plugin, Playwright) | Tests frontend (voir limite Symfony ci-dessus) |
 | **Mutation** | **Infection** | Qualité des tests (MSI >= 80%) |
 | **Static Analysis** | **PHPStan Level 10** | Vérification statique |
 
@@ -37,8 +37,8 @@ Pest 5 (PHP 8.4+, PHPUnit 13) intègre nativement le test navigateur (Playwright
 |------|-------------|
 | Unit | Isolation totale, pas de DB, mocks Prophecy/Mockery |
 | Integration | `KernelTestCase`, fixtures chargées, DB de test |
-| Browser | Playwright natif Pest 5, assertions sur l'UI réelle |
-| Arch | `pest()->arch()` — namespaces, dépendances, interdictions |
+| Browser | Plugin navigateur Pest 5 (Playwright), assertions sur l'UI réelle |
+| Arch | `arch()` — namespaces, dépendances, interdictions |
 | Mutation | `vendor/bin/infection --threads=4`, MSI >= 80 |
 
 > Détails complets, exemples de code, configs et checklists : voir [REFERENCE.md](./REFERENCE.md)

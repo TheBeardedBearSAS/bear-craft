@@ -137,7 +137,7 @@ project/
 services:
   # Reverse Proxy
   traefik:
-    image: traefik:v3.0
+    image: traefik:v3.8
 
   # Application
   app:
@@ -175,7 +175,7 @@ services:
 
   # Message Broker
   rabbitmq:
-    image: rabbitmq:3-management
+    image: rabbitmq:4-management
 
   # Per-service databases
   users-db:

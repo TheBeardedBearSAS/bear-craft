@@ -71,7 +71,7 @@ Pipeline:
 ### Schritt 3: CI/CD-Pipeline generieren
 
 Vollstandige Pipeline-Konfiguration generieren mit:
-- OpenTofu-Setup-Schritt (`opentofu/setup-opentofu@v1`)
+- OpenTofu-Setup-Schritt (`opentofu/setup-opentofu@v2`)
 - Init-, Plan-, Apply-Stages
 - Plan-Artefakt fur sicheres Apply
 - PR-Kommentar mit Plan-Ausgabe

@@ -50,7 +50,7 @@ A feature in Paperclip typically touches one or more **modules** (`server/src/mo
 
 ## 6. Web UI (if applicable)
 
-- [ ] API client regenerated from OpenAPI (`pnpm generate:api`)
+- [ ] API client in sync with the server routes (types shared via `@paperclipai/shared`)
 - [ ] New UI under `ui/src/` (follow the existing routing convention)
 - [ ] Governance flags come from the server, not client-computed
 - [ ] Loading and error states handled

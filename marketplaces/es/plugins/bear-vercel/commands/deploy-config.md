@@ -26,7 +26,7 @@ $ARGUMENTS
 2. State assumptions explicitly before generating anything (Karpathy principle, rule 23) — never guess silently
 3. Generate or validate `vercel.json` using `templates/vercel.json.template` as the base skeleton, keeping only the sections the detected shape needs
 4. Never overwrite an existing `vercel.json` without explicit confirmation
-5. Never invent a `regions` or `functions.maxDuration`/`memory` value not asked for — omit rather than guess (YAGNI, rule 05)
+5. Never invent a `regions` or `functions.maxDuration` value not asked for — omit rather than guess (YAGNI, rule 05); never emit `functions.memory` (dashboard setting with Fluid Compute)
 
 ## STEP 1: Detect Project Shape
 
@@ -62,10 +62,10 @@ Generate one from `templates/vercel.json.template`, keeping only the sections ma
 |---|---|
 | Static + Rewrites only | `rewrites`, `headers` |
 | Serverless Functions | + `functions` |
-| Cron + Scheduled | + `crons` |
+| Cron + Scheduled | + `crons` (legacy; for new jobs, propose `schedules` (beta) with `"requestMethod": "GET"`, never both for one route) |
 | ISR-enabled (framework-owned) | + `regions` only if a concrete latency/data-residency need is stated by the user |
 
-Do not add `functions.memory`/`maxDuration` values beyond the template's placeholders unless the user specifies a concrete requirement. Do not add `regions` speculatively.
+Never add `functions.memory`. Do not add `maxDuration` values beyond the template's placeholders unless the user specifies a concrete requirement. Do not add `regions` speculatively.
 
 ### If `vercel.json` already exists
 
@@ -107,12 +107,12 @@ Vercel-platform keys added here: functions, crons only
 Status: FOUND — diffing against detected shape
 Drift:
 - Missing `crons` entry for api/cron/send-digest.ts
-- `functions["api/webhooks/*.ts"].memory` unset (recommend confirming a value)
+- `functions["api/webhooks/*.ts"].maxDuration` unset (recommend confirming a value)
 
 ⚠️ ASSUMPTIONS STATED
 ──────────────────────────────────────────────────────────────
-- Assuming api/webhooks/stripe.ts is the only high-memory handler; no
-  other handler showed evidence of needing non-default memory/duration.
+- Assuming api/webhooks/stripe.ts is the only long-running handler; no
+  other handler showed evidence of needing a non-default duration.
 - No regions value added — no latency/data-residency requirement was
   stated; ask before adding one.
 
@@ -130,5 +130,5 @@ Drift:
 3. State all assumptions explicitly (Step 2) in the plan-mode summary
 4. If `vercel.json` exists: diff, report, request confirmation (or stop if `--check`)
 5. If it does not exist: generate from `templates/vercel.json.template`, restricted to the detected shape's sections only
-6. Never add a `regions`/`maxDuration`/`memory` value beyond the template placeholder without an explicit, stated reason
+6. Never add a `regions`/`maxDuration` value beyond the template placeholder without an explicit, stated reason, and never a `memory` key
 7. Report the final state and any follow-up validation command (`npm run lint:vercel-config`)

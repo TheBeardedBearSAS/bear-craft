@@ -377,10 +377,10 @@ describe('{ScreenName}Screen', () => {
   });
 
   describe('Loading state', () => {
-    it('shows loading indicator initially', () => {
+    it('shows loading indicator initially', async () => {
       mockService.getById.mockImplementation(() => new Promise(() => {}));
 
-      renderWithNavigation();
+      await renderWithNavigation();
 
       expect(screen.getByLabelText('Loading in progress')).toBeTruthy();
     });
@@ -399,7 +399,7 @@ describe('{ScreenName}Screen', () => {
     });
 
     it('displays data correctly', async () => {
-      renderWithNavigation();
+      await renderWithNavigation();
 
       await waitFor(() => {
         expect(screen.getByText('Test Title')).toBeTruthy();
@@ -409,14 +409,14 @@ describe('{ScreenName}Screen', () => {
     });
 
     it('supports pull to refresh', async () => {
-      renderWithNavigation();
+      await renderWithNavigation();
 
       await waitFor(() => {
         expect(screen.getByText('Test Title')).toBeTruthy();
       });
 
       const scrollView = screen.getByLabelText('Refresh page');
-      fireEvent(scrollView, 'refresh');
+      await fireEvent(scrollView, 'refresh');
 
       await waitFor(() => {
         expect(mockService.getById).toHaveBeenCalledTimes(2);
@@ -430,7 +430,7 @@ describe('{ScreenName}Screen', () => {
     });
 
     it('displays error message', async () => {
-      renderWithNavigation();
+      await renderWithNavigation();
 
       await waitFor(() => {
         expect(screen.getByText('Network error')).toBeTruthy();
@@ -438,7 +438,7 @@ describe('{ScreenName}Screen', () => {
     });
 
     it('allows retry on error', async () => {
-      renderWithNavigation();
+      await renderWithNavigation();
 
       await waitFor(() => {
         expect(screen.getByText('Network error')).toBeTruthy();
@@ -452,7 +452,7 @@ describe('{ScreenName}Screen', () => {
         createdAt: '2024-01-15',
       });
 
-      fireEvent.press(screen.getByText('Retry'));
+      await fireEvent.press(screen.getByText('Retry'));
 
       await waitFor(() => {
         expect(screen.getByText('Success')).toBeTruthy();
@@ -469,7 +469,7 @@ describe('{ScreenName}Screen', () => {
         createdAt: '2024-01-15',
       });
 
-      renderWithNavigation();
+      await renderWithNavigation();
 
       await waitFor(() => {
         expect(screen.getByRole('header', { name: 'Test' })).toBeTruthy();

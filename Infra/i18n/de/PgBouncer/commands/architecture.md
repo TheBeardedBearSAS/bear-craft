@@ -68,7 +68,7 @@ Anwendung verwendet temp. Tabellen ueber Queries hinweg? {ja/nein}
 Entscheidung: {transaction / session}-Modus
 Begruendung: {erklaerung}
 
-server_reset_query: {DISCARD ALL / leer}
+server_reset_query: {DISCARD ALL im Session-Modus / läuft nicht im Transaction-Modus}
 ```
 
 ### Schritt 3: Topologie-Design

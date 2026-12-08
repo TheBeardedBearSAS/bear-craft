@@ -89,7 +89,7 @@ export interface Spec extends TurboModule {
 export default TurboModuleRegistry.getEnforcing<Spec>('{ModuleName}');
 ```
 
-> **Note historique (legacy bridge):** L'ancien pattern `NativeModules.{ModuleName}` avec un `Proxy` fallback était utilisé avant RN 0.72. Il n'est plus supporté depuis RN 0.85 (bridge supprimé par défaut). Utiliser exclusivement `TurboModuleRegistry.getEnforcing<Spec>('ModuleName')`.
+> **Note historique (legacy bridge) :** l'ancien pattern `NativeModules.{ModuleName}` avec un `Proxy` de repli ne doit plus être utilisé. Depuis RN 0.82, la New Architecture ne peut plus être désactivée ; les modules legacy ne passent plus que par les couches d'interopérabilité. Utiliser `TurboModuleRegistry.getEnforcing<Spec>('ModuleName')`.
 
 ```typescript
 // src/native/{ModuleName}/NativeModule.ts  ← Adaptateur (utilise la spec Codegen)
@@ -500,23 +500,17 @@ RCT_EXTERN__BLOCKING_SYNCHRONOUS_METHOD(getConstant)
 
 ```typescript
 // src/native/{ModuleName}/__tests__/{ModuleName}.test.ts
-import { NativeModules } from 'react-native';
+import NativeSpec from '../../../specs/Native{ModuleName}';
 import { authenticate, isSupported } from '../index';
 
 // Mock du module natif
-jest.mock('react-native', () => ({
-  NativeModules: {
-    {ModuleName}: {
-      isSupported: jest.fn(),
-      authenticate: jest.fn(),
-    },
-  },
-  NativeEventEmitter: jest.fn(() => ({
-    addListener: jest.fn(() => ({ remove: jest.fn() })),
-  })),
-  Platform: {
-    OS: 'ios',
-    select: jest.fn((obj) => obj.ios),
+jest.mock('../../../specs/Native{ModuleName}', () => ({
+  __esModule: true,
+  default: {
+    isSupported: jest.fn(),
+    authenticate: jest.fn(),
+    addListener: jest.fn(),
+    removeListeners: jest.fn(),
   },
 }));
 
@@ -527,7 +521,7 @@ describe('{ModuleName}', () => {
 
   describe('isSupported', () => {
     it('returns true when supported', async () => {
-      (NativeModules.{ModuleName}.isSupported as jest.Mock).mockResolvedValue(true);
+      (NativeSpec.isSupported as jest.Mock).mockResolvedValue(true);
 
       const result = await isSupported();
 
@@ -535,7 +529,7 @@ describe('{ModuleName}', () => {
     });
 
     it('returns false on error', async () => {
-      (NativeModules.{ModuleName}.isSupported as jest.Mock).mockRejectedValue(
+      (NativeSpec.isSupported as jest.Mock).mockRejectedValue(
         new Error('Not available')
       );
 
@@ -548,19 +542,19 @@ describe('{ModuleName}', () => {
   describe('authenticate', () => {
     it('returns success result', async () => {
       const mockResult = { success: true, data: 'authenticated' };
-      (NativeModules.{ModuleName}.authenticate as jest.Mock).mockResolvedValue(mockResult);
+      (NativeSpec.authenticate as jest.Mock).mockResolvedValue(mockResult);
 
       const result = await authenticate({ timeout: 5000 });
 
       expect(result).toEqual(mockResult);
-      expect(NativeModules.{ModuleName}.authenticate).toHaveBeenCalledWith({
+      expect(NativeSpec.authenticate).toHaveBeenCalledWith({
         timeout: 5000,
       });
     });
 
     it('handles authentication failure', async () => {
       const mockResult = { success: false, error: 'User cancelled' };
-      (NativeModules.{ModuleName}.authenticate as jest.Mock).mockResolvedValue(mockResult);
+      (NativeSpec.authenticate as jest.Mock).mockResolvedValue(mockResult);
 
       const result = await authenticate();
 

@@ -1,7 +1,7 @@
 # Python Security
 
-> **Version de référence :** Python **3.15 (stable, 3.15.0 — 9 oct. 2026)** — socle minimal 3.14+ (3.14.8).
-> FastAPI **~0.143.x** — Python **3.10+ minimum**, Pydantic v2 obligatoire.
+> **Version de référence :** Python **3.15 (stable, 3.15.2 — correctif de sécurité du 25 oct. 2026)** — socle minimal 3.14+ (3.14.10).
+> FastAPI **~0.165.x** — Python **3.11+ minimum**, Pydantic v2 obligatoire.
 > Pydantic **>=2.9, 2.14.x recommandé** — Pydantic v1 incompatible avec Python 3.14.
 
 ## Fundamental Security Principles
@@ -553,7 +553,7 @@ pip-audit
 
 # Audit with safety
 pip install safety
-safety check
+safety scan  # account required
 
 # Update vulnerable packages
 pip-audit --fix
@@ -565,11 +565,15 @@ pip-audit --fix
 # pyproject.toml - Pin versions for security
 [project]
 dependencies = [
-    "fastapi>=0.143.0,<1.0.0",       # 0.143.x stable (2026-10) — Python 3.10+ min
+    "fastapi>=0.165.0,<1.0.0",       # 0.165.x stable (2026-12) — Python 3.11+ min
     "pydantic>=2.9.0,<3.0.0",      # v2.14.x recommandé ; v1 incompatible Python 3.14
-    "sqlalchemy>=2.0.0,<3.0.0",
+    "sqlalchemy[asyncio]>=2.1.0,<3.0.0",
 ]
 ```
+
+- **Niveau de correctif :** exiger Python **3.15.2+** (ou **3.14.10+**) : CVE-2026-115557 (clés d'autorités intermédiaires eMudhra compromises, désormais rejetées) et CVE-2026-114583 (liens remplaçant la destination dans `tarfile.tar_filter`).
+- **FastAPI :** `strict_content_type=True` est le défaut depuis la 0.132 (protection CSRF) : ne pas le désactiver sans besoin. Ruptures : 0.137, `app.routes` n'aplatit plus les routeurs inclus ; 0.143, la configuration de l'exportateur OpenTelemetry devient optionnelle (opt-in) ; 0.162.6 abandonne Python 3.10.
+- **SQLAlchemy 2.1 :** `greenlet` n'est plus installé par défaut, d'où l'extra `asyncio`.
 
 ### Dependabot Configuration
 
@@ -591,7 +595,7 @@ updates:
 
 ### Before Each Release
 
-- [ ] Audit dependencies (`pip-audit`, `safety check`)
+- [ ] Audit dependencies (`pip-audit`, `safety scan`)
 - [ ] No hardcoded secrets in code
 - [ ] All endpoints have proper authentication
 - [ ] Input validation on all user inputs

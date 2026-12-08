@@ -7,4 +7,4 @@ description: Sécurité React. Use when reviewing security, implementing auth, o
 
 This skill provides guidelines and best practices.
 
-See ../../rules/11-security-react.md for detailed documentation.
+See ../../references/react/security.md for detailed documentation.

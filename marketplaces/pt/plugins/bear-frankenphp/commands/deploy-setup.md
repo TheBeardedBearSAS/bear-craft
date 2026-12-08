@@ -53,7 +53,7 @@ ESTRATEGIA DE DEPLOYMENT
 ──────────────────────────────────────────────────────────────
 
 Metodo: {Docker Compose / Kubernetes / Binario Standalone}
-Imagem: dunglas/frankenphp:1.14.0-php8.5-bookworm
+Imagem: dunglas/frankenphp:1.14.1-php8.5-bookworm
 Worker mode: {sim/nao}
 
 | Decisao | Escolha | Justificativa |
@@ -87,7 +87,7 @@ Gerar script de reload sem tempo de inatividade:
 ```bash
 #!/bin/bash
 # reload-frankenphp.sh
-# Recarrega workers FrankenPHP sem derrubar conexoes (SIGUSR1)
+# Recarrega workers FrankenPHP sem derrubar conexoes (POST /frankenphp/workers/restart)
 ```
 
 ### Passo 6: Relatorio Final

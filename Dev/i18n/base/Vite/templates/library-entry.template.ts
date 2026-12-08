@@ -17,10 +17,10 @@ export type { {{PublicType}}, {{PublicOptions}} } from './core/{{public-module}}
 //
 // import { resolve } from 'node:path'
 // import { defineConfig } from 'vite'
-// import dts from 'vite-plugin-dts'
+// import dts from 'vite-plugin-dts' // bundleTypes requires @microsoft/api-extractor
 //
 // export default defineConfig({
-//   plugins: [dts({ rollupTypes: true })],
+//   plugins: [dts({ bundleTypes: true })],
 //   build: {
 //     lib: {
 //       entry: resolve(__dirname, 'src/index.ts'),

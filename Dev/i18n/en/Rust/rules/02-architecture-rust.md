@@ -287,6 +287,7 @@ Guidelines:
 
 ```rust
 use std::time::Duration;
+use axum::http::StatusCode;
 use tower::ServiceBuilder;
 use tower_http::{cors::CorsLayer, limit::RequestBodyLimitLayer, timeout::TimeoutLayer, trace::TraceLayer};
 
@@ -295,7 +296,7 @@ let app = Router::new()
     .layer(
         ServiceBuilder::new()
             .layer(TraceLayer::new_for_http())
-            .layer(TimeoutLayer::new(Duration::from_secs(10)))
+            .layer(TimeoutLayer::with_status_code(StatusCode::REQUEST_TIMEOUT, Duration::from_secs(10)))
             .layer(RequestBodyLimitLayer::new(1024 * 1024))
             .layer(CorsLayer::new() /* explicit origins, never "any" with credentials */),
     );
@@ -303,7 +304,7 @@ let app = Router::new()
 
 - `ServiceBuilder` applies layers top to bottom (outermost first); `Router::layer` applies the last added layer outermost, so prefer one `ServiceBuilder` for readability
 - Always set a request timeout and a body size limit
-- Check the `TimeoutLayer` constructor in the installed `tower-http` version, its signature changed across releases
+- `TimeoutLayer::new` is deprecated since tower-http 0.6.7 (it fails `clippy -D warnings`): use `TimeoutLayer::with_status_code`
 - Authentication belongs in an extractor (typed, per-route) or a layer (blanket); avoid duplicating both
 - Use `axum::middleware::from_fn` for small custom middleware
 
@@ -371,7 +372,7 @@ async fn shutdown_signal() {
 - sqlx 0.9.0 changelog: https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md
 - RFC 9457 (Problem Details for HTTP APIs): https://www.rfc-editor.org/rfc/rfc9457
 
-Versions cited: axum 0.8.9, tokio 1.54.1, sqlx 0.9.0, tower-http 0.7.1 (crates.io).
+Versions cited: axum 0.8.9, tokio 1.54.1, sqlx 0.9.1, tower-http 0.7.1 (crates.io).
 
 ## Checklist
 

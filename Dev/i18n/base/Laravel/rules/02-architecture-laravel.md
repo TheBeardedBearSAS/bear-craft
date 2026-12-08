@@ -558,7 +558,7 @@ class OrderController extends Controller
     {
         $order = $this->orderRepository->findOrFail($id);
 
-        $this->authorize('view', $order);
+        \Illuminate\Support\Facades\Gate::authorize('view', $order);
 
         return OrderResource::make($order);
     }

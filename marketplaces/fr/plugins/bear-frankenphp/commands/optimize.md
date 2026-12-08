@@ -115,7 +115,7 @@ EARLY HINTS ET RESEAU
 | HTTP/2 | {active/desactive} | {action} |
 | HTTP/3 | {active/desactive} | {action} |
 | Compression | {active/desactive} | {action} |
-| Directive push | {configuree/manquante} | {action} |
+| `headers_send(103)` | {configuree/manquante} | {action} |
 ```
 
 ### Etape 6 : Rapport final

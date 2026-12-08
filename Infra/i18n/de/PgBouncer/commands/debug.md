@@ -79,8 +79,8 @@ Symptom: {symptom}
   │   ├── Falsche Zugangsdaten → userlist.txt aktualisieren
   │   └── auth_query-Fehler → Lookup-Funktion pruefen
   ├── Transaction-Modus-Fehler?
-  │   ├── Prepared Statement → DISCARD ALL oder im ORM deaktivieren
-  │   ├── SET/Session-Variablen → server_reset_query verwenden
+  │   ├── Prepared Statement → max_prepared_statements, Session-Modus oder im ORM deaktivieren
+  │   ├── SET/Session-Variablen → SET LOCAL oder Session-Modus
   │   └── LISTEN/NOTIFY → Auf Session-Modus wechseln
   └── Server-Konnektivitaet?
       ├── PG max_connections erreicht → pool_size reduzieren

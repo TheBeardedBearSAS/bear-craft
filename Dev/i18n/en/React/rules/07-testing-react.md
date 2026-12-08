@@ -699,12 +699,12 @@ describe('UserManagement Integration', () => {
 
 ## Playwright - E2E Tests
 
-> **Current version: Playwright 1.60.0** — New features: composable fixtures, `toMatchAriaSnapshot()` for accessibility assertions, MCP server for Claude Code integration.
+> **Current version: Playwright 1.65.2** — Notable features: composable fixtures, `toMatchAriaSnapshot()` for accessibility assertions, MCP server for Claude Code integration.
 
 ### Installation
 
 ```bash
-npm install -D @playwright/test   # @1.60.0
+npm install -D @playwright/test   # @1.65.2
 npx playwright install
 ```
 

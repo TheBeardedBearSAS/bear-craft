@@ -95,9 +95,10 @@ auth_file = /etc/pgbouncer/userlist.txt
 
 ;; Ou utiliser auth_query pour l'authentification dynamique (recommande en production)
 auth_type = scram-sha-256
-auth_query = SELECT usename, passwd FROM pg_shadow WHERE usename=$1
+auth_query = SELECT uname, phash FROM pgbouncer.user_lookup($1)
 auth_dbname = app_production
 auth_user = pgbouncer_auth
+;; Son mot de passe doit figurer en clair dans auth_file (un verifier SCRAM ne permet pas sa connexion)
 ```
 
 ```bash
@@ -116,24 +117,31 @@ chown pgbouncer:pgbouncer /etc/pgbouncer/userlist.txt
 #### Configuration auth_query (authentification dynamique)
 
 ```sql
--- Sur PostgreSQL : Creer un utilisateur dedie pour le lookup d'authentification
+-- À exécuter dans la base auth_dbname. Rôle dédié au lookup :
 CREATE ROLE pgbouncer_auth LOGIN PASSWORD 'secure_password';
-GRANT SELECT ON pg_shadow TO pgbouncer_auth;
 
--- Ou utiliser une fonction SECURITY DEFINER (plus securise) :
-CREATE OR REPLACE FUNCTION pgbouncer_get_auth(p_usename TEXT)
-RETURNS TABLE(usename name, passwd text) AS
-$$
-BEGIN
-  RETURN QUERY
-  SELECT pg_authid.rolname::name, pg_authid.rolpassword::text
-  FROM pg_authid
-  WHERE pg_authid.rolname = p_usename;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+-- Fonction SECURITY DEFINER : aucun hash une fois VALID UNTIL dépassé (CVE-2025-2291)
+CREATE SCHEMA pgbouncer;
+CREATE OR REPLACE FUNCTION pgbouncer.user_lookup(IN i_username text, OUT uname text, OUT phash text)
+RETURNS record
+LANGUAGE sql SECURITY DEFINER
+SET search_path = pg_catalog, pg_temp
+AS $$
+  SELECT rolname::text,
+         CASE WHEN rolvaliduntil < now() THEN NULL ELSE rolpassword END
+  FROM pg_catalog.pg_authid
+  WHERE rolname = i_username AND rolcanlogin
+$$;
+
+-- Les fonctions sont exécutables par PUBLIC par défaut : révoquer, sinon tout rôle lit les hash
+REVOKE ALL ON FUNCTION pgbouncer.user_lookup(text) FROM PUBLIC;
+GRANT USAGE ON SCHEMA pgbouncer TO pgbouncer_auth;
+GRANT EXECUTE ON FUNCTION pgbouncer.user_lookup(text) TO pgbouncer_auth;
+
+-- En remplacement d'une ancienne installation : DROP FUNCTION pgbouncer_get_auth(text); REVOKE SELECT ON pg_shadow FROM pgbouncer_auth;
 
 -- Puis dans pgbouncer.ini :
--- auth_query = SELECT * FROM pgbouncer_get_auth($1)
+-- auth_query = SELECT uname, phash FROM pgbouncer.user_lookup($1)
 ```
 
 #### Configuration TLS
@@ -155,7 +163,8 @@ server_tls_ca_file = /etc/pgbouncer/tls/pg-ca.crt
 
 ;; Parametres du protocole TLS
 client_tls_protocols = tlsv1.3
-client_tls_ciphers = HIGH:!aNULL:!MD5
+;; Suites TLS 1.3 (client_tls_ciphers ne couvre que TLS 1.2 et antérieur)
+client_tls13_ciphers = TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
 ```
 
 #### Regles d'acces de type HBA
@@ -213,6 +222,8 @@ unix_socket_group = app
 max_client_conn = 200
 max_db_connections = 50
 max_user_connections = 50
+max_db_client_connections = 150
+max_user_client_connections = 150
 ```
 
 ## Checklist de securite
@@ -220,6 +231,7 @@ max_user_connections = 50
 ### Authentification
 - [ ] auth_type = scram-sha-256 (pas md5 ou trust)
 - [ ] auth_query utilise pour la gestion dynamique des utilisateurs (pas userlist.txt statique)
+- [ ] auth_query ne renvoie aucun hash pour un mot de passe expiré (VALID UNTIL, CVE-2025-2291)
 - [ ] userlist.txt a les permissions 0600, propriete de l'utilisateur pgbouncer
 - [ ] auth_hba_file configure pour restreindre l'acces par IP/utilisateur/base
 - [ ] Pas de mots de passe par defaut ou faibles

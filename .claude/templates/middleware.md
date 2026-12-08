@@ -179,9 +179,10 @@ final readonly class TenantMiddleware implements EventSubscriberInterface
 
         $tenantId = $this->tenantResolver->resolve($event->getRequest());
         
-        // Switch DB schema
-        $this->connection->executeStatement(
-            "SET search_path TO tenant_{$tenantId}"
+        // Switch DB schema : valeur liée et identifiant échappé, jamais d'interpolation SQL
+        $this->connection->executeQuery(
+            "SELECT set_config('search_path', quote_ident(:schema), false)",
+            ['schema' => 'tenant_' . $tenantId],
         );
     }
 }

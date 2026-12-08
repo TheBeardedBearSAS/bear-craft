@@ -53,7 +53,7 @@
 
 - [ ] **DTOs defined**
   - Records for immutability
-  - AutoMapper profile created
+  - Mapping created (Mapperly mapper or hand-written)
 
 - [ ] **Pipeline behaviors**
   - Validation behavior handles validators

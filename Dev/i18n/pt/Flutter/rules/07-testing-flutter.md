@@ -88,8 +88,8 @@ void main() {
 ```dart
 // test/unit/domain/usecases/login_test.dart
 
-import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:myapp/core/errors/failures.dart';
 import 'package:myapp/features/auth/domain/entities/user.dart';
@@ -174,8 +174,8 @@ void main() {
 // test/unit/presentation/bloc/auth_bloc_test.dart
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:myapp/core/errors/failures.dart';
 import 'package:myapp/features/auth/domain/entities/user.dart';
@@ -261,8 +261,8 @@ void main() {
 ```dart
 // test/widget/presentation/widgets/user_card_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:myapp/features/user/domain/entities/user.dart';
 import 'package:myapp/features/user/presentation/widgets/user_card.dart';
 
@@ -342,9 +342,9 @@ void main() {
 ```dart
 // test/widget/presentation/pages/login_page_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:myapp/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:myapp/features/auth/presentation/pages/login_page.dart';
@@ -440,9 +440,9 @@ void main() {
 ```dart
 // integration_test/app_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:myapp/main.dart' as app;
 
 void main() {
@@ -520,8 +520,8 @@ void main() {
 ```dart
 // test/golden/widgets/user_card_golden_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:myapp/features/user/domain/entities/user.dart';
 import 'package:myapp/features/user/presentation/widgets/user_card.dart';
 

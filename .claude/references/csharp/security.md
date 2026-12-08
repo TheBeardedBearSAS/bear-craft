@@ -385,6 +385,8 @@ builder.Services.Configure<IdentityOptions>(options =>
 
 ### A08: Software or Data Integrity Failures
 
+> **ASP.NET Core 11** ajoute une protection CSRF automatique (activée par défaut, basée sur `Sec-Fetch-Site`/`Origin`) : un POST de formulaire cross-origin reçoit un 400, sauf origine approuvée par CORS avec credentials ou opt-out. Elle ne couvre pas les endpoints qui ne lisent aucun formulaire. Sur .NET 10, conserver les jetons antiforgery.
+
 ```csharp
 // DO: Use anti-forgery tokens
 [ValidateAntiForgeryToken]

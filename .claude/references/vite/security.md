@@ -80,20 +80,19 @@ Each HTML entry registered in top-level `input` produces an independent page; CS
 <!-- Every HTML entry (index.html, admin/index.html, docs/index.html, ...) -->
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
-  script-src 'self';
+  script-src 'self' 'wasm-unsafe-eval';
   style-src 'self' 'unsafe-inline';
   img-src 'self' data:;
   connect-src 'self' https://api.example.com;
   frame-ancestors 'none';
   base-uri 'self';
   worker-src 'self';
-  wasm-unsafe-eval 'self';
 ">
 ```
 
 **Rules:**
 - `worker-src` must explicitly allow `'self'` (or the actual origin) for module workers created via `new Worker(new URL(...))` — the default `script-src` fallback does not always cover worker script loading in every browser
-- `wasm-unsafe-eval` (or `'unsafe-eval'` on older CSP levels) is required for WebAssembly compilation in some browsers — audit whether the target browser matrix actually needs it before adding it broadly
+- `'wasm-unsafe-eval'` (a `script-src` value, not a directive; `'unsafe-eval'` on older CSP levels) is required for WebAssembly compilation in some browsers — audit whether the target browser matrix actually needs it before adding it broadly
 - Prefer setting CSP as an HTTP response header (server/CDN level) over a `<meta>` tag when possible — headers apply before any HTML parsing and support `Report-To`/`report-uri` for violation monitoring
 - If entries share a CSP, generate the `<meta>` tag from a single template at build time (a small `vite-plugin-html`-style transform) rather than hand-copying it into every HTML file, to prevent drift
 
@@ -144,8 +143,9 @@ Workers run in a separate global scope but share the page's origin — a comprom
 
 ```typescript
 // ✅ Same-origin WASM, bundled by Vite — integrity guaranteed by the build pipeline
-import init, { compute } from './pkg/compute.wasm?init'
-await init()
+import init from './pkg/compute.wasm?init'
+const instance = await init() // WebAssembly.Instance
+const compute = instance.exports.compute as (n: number) => number
 
 // ⚠️ Remote WASM — verify integrity explicitly, Vite cannot hash a runtime fetch
 const resp = await fetch('https://cdn.example.com/compute.wasm', {
@@ -160,6 +160,10 @@ const { instance } = await WebAssembly.instantiateStreaming(resp, imports)
 - If `SharedArrayBuffer` is used (e.g. threaded WASM), document the required `Cross-Origin-Opener-Policy: same-origin` + `Cross-Origin-Embedder-Policy: require-corp` headers — `crossOriginIsolated` must be `true` at runtime or the feature silently fails
 
 ## Dependency Security
+
+### Minimum Vite Version
+
+CVE-2026-140097 (critical, [GHSA-p4f5-76q4-ffq7](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7)): remote code execution through the dev server when it is exposed to the network (`--host` or `server.host`). Require Vite >= 8.3.7 / 8.2.5 / 8.1.7 / 7.3.8 / 6.4.6 (8.4.x not affected); never expose the dev server to an untrusted network.
 
 ### Audit Commands
 

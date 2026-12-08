@@ -91,7 +91,7 @@ Test-Performance analysieren:
 - [ ] Pytest-Konfiguration in pyproject.toml
 - [ ] CI/CD mit automatischer Testausführung
 
-**Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install pytest && pytest /app -v --duration=10"`
+**Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install pytest && pytest /app -v --durations=10"`
 
 **Referenz**: `.claude/references/base/testing.md` Abschnitt "Test Performance"
 

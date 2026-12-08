@@ -134,7 +134,7 @@ LINT SECURITE
 | Permissions de fichiers | {explicite/defaut} | {taches sans mode} |
 ```
 
-Executer `ansible-lint -p safety` et verifier les taches shell/command sans `changed_when`.
+Executer `ansible-lint --profile safety` et verifier les taches shell/command sans `changed_when`.
 
 ### Etape 7 : Rapport Final
 

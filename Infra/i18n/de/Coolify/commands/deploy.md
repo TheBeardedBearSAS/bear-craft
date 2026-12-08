@@ -90,11 +90,11 @@ UMGEBUNGSVARIABLEN
 
 ### Datenbankverbindung
 DATABASE_URL=postgresql://{user}:{password}@{host}:5432/{database}
-→ Coolify-Service-Referenz verwenden: $SERVICE_URL_POSTGRES
+→ Die „URL (internal)“ der Datenbank-Ressource kopieren (nicht $SERVICE_URL_*)
 
 ### Cache-Verbindung
 REDIS_URL=redis://{host}:6379
-→ Coolify-Service-Referenz verwenden: $SERVICE_URL_REDIS
+→ Die „URL (internal)“ der Datenbank-Ressource kopieren (nicht $SERVICE_URL_*)
 
 ### Secrets
 {SECRET_NAME}={Anweisung zur Generierung}

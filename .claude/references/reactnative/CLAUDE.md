@@ -6,10 +6,10 @@
 |-----------|---------|-------|
 | React Native | 0.88 (bare et Expo SDK 58) | New Architecture activée par défaut |
 | Expo SDK | 58+ (embarque RN 0.88) | New Architecture on by default |
-| Node.js | **22.x LTS** | RN 0.88 requiert Node 22.13+ (ou 24.3+, 26+) minimum |
+| Node.js | **26.x** (Active LTS) | RN 0.88 requiert Node 22.13+ (ou 24.3+, 26+) minimum |
 | TypeScript | 5.x+ | Strict mode obligatoire |
 | React Navigation | 7.x (7.5 courant ; v8 en alpha, à surveiller) | Via Expo Router ou standalone |
-| Reanimated | 4 (`^4.0.0`) | Worklets 2 + JSI backend partagé |
+| Reanimated | 4 (`^4.0.0`) | `react-native-worklets` (version selon la matrice de compatibilité) + JSI |
 | Gesture Handler | **3.0+** | Breaking changes vs 2.x — API Gesture.* |
 | TanStack Query | 5.x | `gcTime` remplace `cacheTime` |
 | Zustand | 5.x | `useShallow`, API création modifiée vs 4.x |
@@ -46,13 +46,7 @@ src/
 | UI Manager | Fabric : rendu concurrent C++ |
 | Hermes optionnel | Hermes V1 par défaut |
 
-**Activation bare RN 0.85 :**
-```bash
-# Android
-echo 'newArchEnabled=true' >> android/gradle.properties
-# iOS
-cd ios && RCT_NEW_ARCH_ENABLED=1 pod install
-```
+Depuis RN 0.82, la New Architecture est la seule disponible : aucun flag à définir (`newArchEnabled=false` et `RCT_NEW_ARCH_ENABLED=0` sont ignorés).
 
 > Expo SDK 52+ active la New Architecture par défaut — aucune config requise.
 
@@ -110,7 +104,7 @@ export function AppNavigator() {
 
 ## Reanimated 4 + Bridgeless Mode
 
-Reanimated 4 (`^4.0.0`) utilise **Worklets 2** — animations sur le UI thread via JSI, zéro Bridge, 60 fps garanti.
+Reanimated 4 (`^4.0.0`) utilise **`react-native-worklets`** — animations sur le UI thread via JSI, zéro Bridge, 60 fps garanti.
 
 ```typescript
 const animatedStyle = useAnimatedStyle(() => {
@@ -140,6 +134,7 @@ bridgelessEnabled=true
 | TypeScript strict | l'opt-out via `tsconfig.json` sera retiré après RN 0.89 |
 | Reanimated | Reanimated 4.7.x supporte RN 0.86-0.88 (avec `react-native-worklets` 0.13.x ; matrice : docs.swmansion.com/react-native-reanimated/docs/guides/compatibility). Expo SDK 58 embarque Reanimated 4.7.1 et `expo-router` ~58.0.30 (`bundledNativeModules.json` d'`expo@58.0.23`) |
 | Worklets bundle mode | Le bundle mode de Worklets est expérimental et non supporté : **ne pas l'utiliser en production** |
+| `expo-file-system` | SDK 58 : `File.write()` est désormais asynchrone (à `await`) ; `File.writeSync()` conserve l'ancien comportement |
 | Builds | Préférer les **development builds** à Expo Go dès que l'on vise les stores |
 | `expo prebuild` | `expo prebuild` nettoie et régénère `android/` et `ios/` par défaut (`--no-clean` pour les conserver) |
 | Navigation | React Navigation 8 est en alpha : à surveiller, rester sur 7.x en production |

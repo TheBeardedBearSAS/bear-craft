@@ -6,21 +6,21 @@ Vollständige Anleitung zu allen erforderlichen Abhängigkeiten für Bear Craft.
 
 ## Erforderliche Abhängigkeiten
 
-### 1. Node.js (20+)
+### 1. Node.js (22+)
 
-Erforderlich für NPX-Installation und CLI-Tools.
+Erforderlich für NPX-Installation und CLI-Tools. Sicherheits-Mindestversion: 22.23.5, 24.22.3 oder 26.13.1 ([Sicherheitsupdates vom November 2026](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases)).
 
 | OS | Installationsbefehl |
 |----|---------------------|
 | **macOS** | `brew install node` |
-| **Ubuntu/Debian** | `curl -fsSL https://deb.nodesource.com/setup_22.x \| sudo -E bash - && sudo apt-get install -y nodejs` |
+| **Ubuntu/Debian** | `curl -fsSL https://deb.nodesource.com/setup_26.x \| sudo -E bash - && sudo apt-get install -y nodejs` |
 | **Windows WSL** | Wie Ubuntu |
 | **Arch Linux** | `sudo pacman -S nodejs npm` |
 
 **Überprüfen:**
 ```bash
-node --version   # Sollte v20.x oder höher sein
-npm --version    # Sollte v9.x oder höher sein
+node --version   # Sollte v22.x oder höher sein
+npm --version    # Sollte v10.x oder höher sein
 ```
 
 ---
@@ -101,8 +101,8 @@ Erforderlich für StatusLine und erweiterte Funktionen.
 
 | Tool | Mindestversion |
 |------|----------------|
-| Node.js | 20.0 |
-| npm | 9.0 |
+| Node.js | 22.0 |
+| npm | 10.0 |
 | yq | 4.0 |
 | Git | 2.0 |
 | Docker | 20.0 |

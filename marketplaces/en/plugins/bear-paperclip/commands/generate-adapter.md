@@ -27,12 +27,12 @@ Paperclip ships a first-party scaffolder.
 
 ```bash
 # In an empty directory (or monorepo root)
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin my-plugin
 # or
-pnpm create paperclip-plugin
+paperclipai plugin init my-plugin
 ```
 
-Follow the prompts. Output:
+Output (default template):
 
 ```
 <plugin-name>/
@@ -43,7 +43,7 @@ Follow the prompts. Output:
 │   ├── manifest.ts        # PaperclipPluginManifestV1
 │   └── ui/                # optional — React pieces for UI slots
 ├── tests/
-│   └── worker.test.ts     # createTestHarness from @paperclipai/plugin-sdk/testing
+│   └── plugin.spec.ts     # createTestHarness from @paperclipai/plugin-sdk/testing
 └── README.md
 ```
 
@@ -58,7 +58,7 @@ const configSchema = z.object({
 
 const plugin = definePlugin({
   async setup(ctx) {
-    ctx.logger.info(`${ctx.manifest.name} starting`);
+    ctx.logger.info(`${ctx.manifest.displayName} starting`);
 
     ctx.events.on("issue.created", async (event) => {
       ctx.logger.info("issue.created", { entityId: event.entityId });
@@ -85,17 +85,22 @@ Declare **only** the capabilities you need:
 ```ts
 import type { PaperclipPluginManifestV1 } from "@paperclipai/plugin-sdk";
 
-export const manifest: PaperclipPluginManifestV1 = {
+const manifest: PaperclipPluginManifestV1 = {
   apiVersion: 1,
   id: "acme-linear-sync",
-  name: "Acme Linear Sync",
+  displayName: "Acme Linear Sync",
+  description: "Sync issues with Linear",
+  author: "Acme",
+  entrypoints: { worker: "./dist/worker.js" },
   version: "0.1.0",
-  categories: ["integration"],
-  capabilities: ["network.http", "events.subscribe"],  // narrow scope!
+  categories: ["connector"],
+  capabilities: ["http.outbound", "events.subscribe", "jobs.schedule", "secrets.read-ref"],  // narrow scope!
   instanceConfigSchema: { /* JSON Schema from zod */ },
-  jobs: [{ key: "full-sync", title: "Full sync" }],
+  jobs: [{ jobKey: "hello", displayName: "Hello" }],
   // webhooks, launchers, ui slots, tools — add only what you ship
 };
+
+export default manifest;
 ```
 
 ### Tests
@@ -103,13 +108,14 @@ export const manifest: PaperclipPluginManifestV1 = {
 ```ts
 import { describe, it, expect } from "vitest";
 import { createTestHarness } from "@paperclipai/plugin-sdk/testing";
-import plugin from "../src/worker";
+import manifest from "../src/manifest.js";
+import plugin from "../src/worker.js";
 
 describe("hello plugin", () => {
   it("logs on startup", async () => {
-    const harness = createTestHarness(plugin, { config: { apiKey: "secret-ref" } });
-    await harness.setup();
-    expect(harness.logs.some((l) => l.msg.includes("starting"))).toBe(true);
+    const harness = createTestHarness({ manifest, config: { apiKey: "secret-ref" } });
+    await plugin.definition.setup(harness.ctx);
+    expect(harness.logs.some((l) => l.message.includes("starting"))).toBe(true);
   });
 });
 ```

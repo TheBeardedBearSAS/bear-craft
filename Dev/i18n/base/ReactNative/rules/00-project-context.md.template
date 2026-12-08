@@ -147,7 +147,7 @@ Ce document définit le contexte et les paramètres spécifiques du projet **{{P
 
 - **Expo CLI**: {{EXPO_CLI_VERSION}}
 - **EAS CLI**: {{EAS_CLI_VERSION}}
-- **React Native Debugger** / **Flipper**
+- **React Native DevTools**
 
 ---
 

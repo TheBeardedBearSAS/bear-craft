@@ -287,6 +287,7 @@ Directives :
 
 ```rust
 use std::time::Duration;
+use axum::http::StatusCode;
 use tower::ServiceBuilder;
 use tower_http::{cors::CorsLayer, limit::RequestBodyLimitLayer, timeout::TimeoutLayer, trace::TraceLayer};
 
@@ -295,7 +296,7 @@ let app = Router::new()
     .layer(
         ServiceBuilder::new()
             .layer(TraceLayer::new_for_http())
-            .layer(TimeoutLayer::new(Duration::from_secs(10)))
+            .layer(TimeoutLayer::with_status_code(StatusCode::REQUEST_TIMEOUT, Duration::from_secs(10)))
             .layer(RequestBodyLimitLayer::new(1024 * 1024))
             .layer(CorsLayer::new() /* explicit origins, never "any" with credentials */),
     );
@@ -303,7 +304,7 @@ let app = Router::new()
 
 - `ServiceBuilder` applique les couches de haut en bas (la plus externe en premier) ; `Router::layer` place la dernière couche ajoutée la plus externe, donc préférez un seul `ServiceBuilder` pour la lisibilité
 - Définissez toujours un timeout de requête et une limite de taille de corps
-- Vérifiez le constructeur de `TimeoutLayer` dans la version installée de `tower-http`, sa signature a changé selon les versions
+- `TimeoutLayer::new` est déprécié depuis tower-http 0.6.7 (il fait échouer `clippy -D warnings`) : utilisez `TimeoutLayer::with_status_code`
 - L'authentification relève d'un extractor (typé, par route) ou d'une couche (globale) ; évitez de dupliquer les deux
 - Utilisez `axum::middleware::from_fn` pour les petits middleware personnalisés
 
@@ -371,7 +372,7 @@ async fn shutdown_signal() {
 - Changelog sqlx 0.9.0 : https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md
 - RFC 9457 (Problem Details for HTTP APIs) : https://www.rfc-editor.org/rfc/rfc9457
 
-Versions citées : axum 0.8.9, tokio 1.54.1, sqlx 0.9.0, tower-http 0.7.1 (crates.io).
+Versions citées : axum 0.8.9, tokio 1.54.1, sqlx 0.9.1, tower-http 0.7.1 (crates.io).
 
 ## Checklist
 

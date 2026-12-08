@@ -4,18 +4,19 @@ description: Testing React Native 0.88+. Use when writing tests, reviewing test 
 context: fork
 ---
 
-# Testing React Native 0.85+
+# Testing React Native 0.88+
 
-Ce skill fournit les bonnes pratiques de test pour React Native 0.85+ avec la New Architecture.
+Ce skill fournit les bonnes pratiques de test pour React Native 0.88+ avec la New Architecture.
 
 ## Principes clés
 
 - **React Native Testing Library (RNTL 14)** : tester le comportement utilisateur, pas l'implémentation
+- **RNTL 14 est asynchrone** : `await` sur `render`, `fireEvent`, `renderHook`, `act`, `rerender` et `unmount`
 - **Jest** : runner de tests avec mocks natifs
 - **Maestro** (flows YAML, 2.x) ou **Detox** : tests E2E pour flows critiques
 - **Couverture >= 80%** pour la logique métier
 
-## Spécificités React Native 0.85+
+## Spécificités React Native 0.88+
 
 - **TurboModules** : mocker les modules natifs JSI synchrones (pas de bridge)
 - **Fabric** : tester les composants natifs avec la nouvelle architecture de rendu

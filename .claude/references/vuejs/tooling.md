@@ -9,15 +9,11 @@ Vue Router 5 n'introduit **aucun breaking change** pour qui vient de la v4 sans 
 
 #### Vue Router 5 — File-Based Routing (nouveau)
 
-Vue Router 5 introduit le **file-based routing** optionnel via le plugin `@vue-router/auto` (basé sur unplugin-vue-router) :
-
-```bash
-npm install -D @vue-router/auto unplugin-vue-router
-```
+Vue Router 5 introduit le **file-based routing** optionnel via le plugin `vue-router/vite`, inclus dans `vue-router` (`unplugin-vue-router` y a été fusionné : aucune dépendance à ajouter) :
 
 ```typescript
 // vite.config.ts
-import VueRouter from 'unplugin-vue-router/vite';
+import VueRouter from 'vue-router/vite';
 
 export default defineConfig({
   plugins: [
@@ -40,15 +36,16 @@ src/pages/
 ```
 
 ```typescript
-// main.ts — router auto-généré
-import { createRouter, createWebHistory } from 'vue-router/auto';
+// main.ts — routes générées depuis src/pages
+import { createRouter, createWebHistory } from 'vue-router';
+import { routes } from 'vue-router/auto-routes';
 
-const router = createRouter({ history: createWebHistory() });
+const router = createRouter({ history: createWebHistory(), routes });
 ```
 
-**Avantages :** routes type-safe (`useRoute()` retourne le type précis), zéro configuration manuelle, hot reload des routes. Compatible avec `definePageMeta()` pour les meta-données.
+**Avantages :** routes type-safe (`useRoute()` retourne le type précis), zéro configuration manuelle, hot reload des routes. Compatible avec `definePage()` pour les meta-données.
 
-Référence : https://router.vuejs.org/guide/migration/ | https://uvr.esm.is/
+Référence : https://router.vuejs.org/guide/migration/ | https://router.vuejs.org/file-based-routing/
 
 ### Vite 5 → 8
 
@@ -178,7 +175,6 @@ export default [
       'vue/define-props-declaration': ['error', 'type-based'],
       // eslint-plugin-vue v10 — nouvelles règles pertinentes
       'vue/no-deprecated-model-definition': 'error',     // enforce defineModel (Vue 3.4+)
-      'vue/vapor-component': 'off',                       // Vapor Mode (beta, opt-in seulement)
 
       // TypeScript
       '@typescript-eslint/explicit-function-return-type': 'off',
@@ -309,8 +305,7 @@ pnpm-lock.yaml
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "vue.server.hybridMode": true
+  "typescript.tsdk": "node_modules/typescript/lib"
 }
 ```
 
@@ -379,16 +374,16 @@ pnpm test
     "@vue/devtools-api": "^8.0.0"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
+    "@types/node": "^22.12.0",
     "@vitejs/plugin-vue": "^6.0.0",
     "@vue/test-utils": "^2.5.1",
     "eslint": "^9.0.0",
     "eslint-plugin-vue": "^10.0.0",
     "prettier": "^3.0.0",
-    "typescript": "~5.4.0",
+    "typescript": "~6.0.0",
     "vite": "^8.0.0",
     "vitest": "^5.1.0",
-    "vue-tsc": "^2.2.0"
+    "vue-tsc": "^3.4.0"
   }
 }
 ```

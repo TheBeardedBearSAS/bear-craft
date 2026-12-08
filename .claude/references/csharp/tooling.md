@@ -41,25 +41,25 @@ dotnet publish -c Release --self-contained -r linux-x64
 <ItemGroup>
   <!-- CQRS & Mediator
        MediatR 13+ is commercial (RPL-1.5, Lucky Penny Software, July 2025).
-       Community Edition free for <$5M revenue; commercial license required otherwise.
+       Free Community license: <$5M revenue, <=$10M outside capital, non-government; commercial license otherwise.
        Open-source alternatives: Wolverine (source generators, high-perf), Brighter, ConduitR, LiteBus.
-       Current stable: MediatR 14.x -->
-  <PackageReference Include="MediatR" Version="14.*" />
+       Current stable: MediatR 15.x -->
+  <PackageReference Include="MediatR" Version="15.*" />
 
   <!-- Validation (FluentValidation 12.x requires .NET 8+, drops netstandard2.0) -->
   <PackageReference Include="FluentValidation" Version="12.*" />
   <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.*" />
 
-  <!-- Object mapping
-       AutoMapper v15+ is commercial (RPL-1.5, Lucky Penny Software, July 2025). Current: 16.1.1.
-       v13.0.1 is the last MIT-licensed release — pin to 13.* only if you require MIT compatibility.
-       Recommended open-source alternatives: Riok.Mapperly (source generator, Apache-2.0, adopted by ABP)
-       or Mapster (MIT). Mapperly generates zero-reflection code at build time with superior performance.
-       Pin below uses v13 for MIT compatibility; replace with Riok.Mapperly for new projects. -->
-  <PackageReference Include="AutoMapper" Version="13.*" />
-  <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.*" />
-  <!-- Preferred open-source alternative (uncomment to use instead of AutoMapper): -->
-  <!-- <PackageReference Include="Riok.Mapperly" Version="3.*" /> -->
+  <!-- Object mapping: Riok.Mapperly by default (source generator, Apache-2.0), or hand-written.
+       Security: AutoMapper < 15.1.4 and 16.0.0-16.2.x have High-severity DoS advisories
+       (CVE-2026-32933, CVE-2026-128081, CVE-2026-128082). Patched: 15.1.4 / 16.3.0+.
+       License change: no patched release is MIT (14.0.0 is the last MIT one). 15.0+ is dual-licensed
+       RPL-1.5 / commercial (Lucky Penny Software) and uses a license key; the free Community license
+       requires revenue < $5M, <= $10M outside capital, and a non-government organization.
+       Other open-source alternative: Mapster (MIT).
+       DI registration is built in: do not add AutoMapper.Extensions.Microsoft.DependencyInjection. -->
+  <PackageReference Include="Riok.Mapperly" Version="4.*" />
+  <!-- <PackageReference Include="AutoMapper" Version="16.3.0" /> -->
 
   <!-- Guard clauses -->
   <PackageReference Include="Ardalis.GuardClauses" Version="4.*" />
@@ -83,9 +83,9 @@ dotnet publish -c Release --self-contained -r linux-x64
 
 <!-- Testing -->
 <ItemGroup>
-  <!-- xUnit v3 (3.x/4.x; current stable 4.0.3 on NuGet) is the recommended runner for .NET 10; v2 is legacy -->
+  <!-- xUnit v3 (3.x/4.x; current stable 4.0.4 on NuGet) is the recommended runner for .NET 10; v2 is legacy -->
   <PackageReference Include="xunit.v3" Version="4.*" />
-  <PackageReference Include="xunit.runner.visualstudio" Version="3.*">
+  <PackageReference Include="xunit.runner.visualstudio" Version="4.*">
     <PrivateAssets>all</PrivateAssets>
   </PackageReference>
   <!-- Moq 4.20.0 (août 2023) a brièvement embarqué SponsorLink (scan git emails) ; revert en 4.20.2.
@@ -241,46 +241,46 @@ trim_trailing_whitespace = false
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- ASP.NET Core (.NET 10 LTS — 10.0.12 latest patch) -->
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+    <!-- ASP.NET Core (.NET 10 LTS — 10.0.15 latest patch) -->
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
 
-    <!-- Entity Framework Core (10.0.12 — aligned with .NET 10 LTS patch cycle) -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.12" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.12" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.12" />
-    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <!-- Entity Framework Core (10.0.15 — aligned with .NET 10 LTS patch cycle) -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
 
     <!-- Application Layer -->
-    <!-- MediatR 13+ = commercial (RPL-1.5). Community Edition free <$5M revenue. -->
-    <PackageVersion Include="MediatR" Version="14.3.0" />
+    <!-- MediatR 13+ = commercial (RPL-1.5). Community license: revenue <$5M and <=$10M outside capital. -->
+    <PackageVersion Include="MediatR" Version="15.0.0" />
     <PackageVersion Include="FluentValidation" Version="12.1.1" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
-    <!-- AutoMapper 15+ = commercial (RPL-1.5). v13.0.1 = last MIT release. Prefer Riok.Mapperly for new projects. -->
-    <PackageVersion Include="AutoMapper" Version="13.0.1" />
-    <!-- <PackageVersion Include="Riok.Mapperly" Version="3.*" /> -->
+    <PackageVersion Include="Riok.Mapperly" Version="4.3.1" />
+    <!-- If AutoMapper is required: 16.3.0+ (or 15.1.4), older releases are vulnerable; 15+ = RPL-1.5 / commercial. -->
+    <!-- <PackageVersion Include="AutoMapper" Version="16.3.0" /> -->
     <PackageVersion Include="Ardalis.GuardClauses" Version="4.5.0" />
 
-    <!-- Testing (xUnit v3 4.0.3 stable on NuGet; FluentAssertions 8.x = commercial license — see note above) -->
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <!-- Testing (xUnit v3 4.0.4 stable on NuGet; FluentAssertions 8.x = commercial license — see note above) -->
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="Moq" Version="4.20.70" />
     <PackageVersion Include="FluentAssertions" Version="8.10.0" />
     <PackageVersion Include="Bogus" Version="35.4.0" />
     <!-- Testcontainers 4.x (4.16.0 latest stable). 4.0 drops default image versions: always specify .WithImage(). -->
     <PackageVersion Include="Testcontainers" Version="4.16.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.1" />
-    <PackageVersion Include="coverlet.collector" Version="6.0.2" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
 
     <!-- Observability -->
     <!-- Serilog.AspNetCore 10.x — aligné sur .NET 10 LTS (breaking: namespace Serilog.AspNetCore.RequestLogging supprimé, utiliser UseSerilogRequestLogging()) -->
     <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
-    <PackageVersion Include="Polly" Version="8.3.1" />
+    <PackageVersion Include="Polly" Version="8.9.1" />
 
     <!-- Analyzers -->
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.300" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.2.0-beta.556" />
-    <!-- SonarAnalyzer 10.27 — 412 nouvelles règles, support C# 14, suppression faux positifs -->
-    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.27.0.98514" />
+    <!-- SonarAnalyzer 10.x — support C# 14 -->
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
   </ItemGroup>
 </Project>
 ```

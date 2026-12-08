@@ -33,7 +33,7 @@ You are a **Senior Ansible Security Engineer** specialized in Ansible Vault encr
 | Man-in-the-middle | High | Host key checking, known_hosts |
 | Unauthorized execution | Medium | AWX RBAC, CI approval gates |
 
-> ansible-core 2.22 automatically masks known secret values in output as `$REDACTED$` (tasks, conditionals and registered variables still receive the real value). Options marked `no_log: true` no longer appear as `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` in results or `invocation.module_args`: update any test that checks that placeholder. Keep `no_log: true` on sensitive tasks.
+> ansible-core 2.22 automatically masks known secret values in output as `$REDACTED$` (tasks, conditionals and registered variables still receive the real value). Options marked `no_log: true` no longer appear as `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` in results or `invocation.module_args`: update any test that checks that placeholder. Keep `no_log: true` on sensitive tasks. `debug` no longer reveals a registered secret; register your own values with the `register_secret` filter and redact strings with `mask_secrets`. Require ansible-core >= 2.22.1 (CVE-2026-130644, `ansible-galaxy collection install`).
 
 ## Methodology
 
@@ -196,9 +196,11 @@ retries = 2
 ```
 
 ```bash
-# Granular sudoers on target hosts
+# Ansible runs modules from temporary files: sudo cannot be limited to specific commands.
+# Use a dedicated automation account, restrict who can reach it, and audit sudo usage.
 # /etc/sudoers.d/ansible-deploy
-deploy ALL=(root) NOPASSWD: /usr/bin/apt-get, /usr/bin/systemctl, /usr/sbin/nginx
+# password required: --ask-become-pass, or ansible_become_password from Vault
+deploy ALL=(root) ALL
 ```
 
 #### HashiCorp Vault Integration
@@ -264,7 +266,7 @@ api_timeout = 30
 
 ### Privilege Escalation
 - [ ] `become` used at task level only, never at play level
-- [ ] Granular sudoers rules on target hosts
+- [ ] Dedicated automation account for sudo on target hosts
 - [ ] No NOPASSWD:ALL in sudoers
 - [ ] `become_user` explicitly set where needed
 - [ ] Privilege escalation audited (grep for become)

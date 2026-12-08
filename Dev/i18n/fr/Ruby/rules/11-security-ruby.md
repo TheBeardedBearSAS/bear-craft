@@ -448,10 +448,15 @@ end
 ### Authentification d'API
 
 - Bearer tokens à courte durée de vie, refresh tokens avec rotation
-- JWT : épingler explicitement l'algorithme à la vérification (EdDSA préféré, puis ES256 ; RS256 acceptable lorsque l'IdP l'impose) ; ne jamais se fier à l'en-tête `alg` du token
+- JWT : épingler explicitement l'algorithme à la vérification (EdDSA avec Ed25519 préféré, puis ES256 ; RS256 acceptable lorsque l'IdP l'impose) ; ne jamais se fier à l'en-tête `alg` du token
 
 ```ruby
-JWT.decode(token, public_key, true, algorithms: ["EdDSA"])
+# Gemfile : gem "jwt-eddsa", "~> 2.0" (ruby-jwt 3 n'inclut plus EdDSA)
+require "jwt/eddsa"
+
+# public_key : Ed25519::VerifyKey. "EdDSA" est déprécié (RFC 9864) ;
+# ne l'ajouter que si votre émetteur l'envoie encore.
+JWT.decode(token, public_key, true, algorithms: ["Ed25519"])
 ```
 
 ---

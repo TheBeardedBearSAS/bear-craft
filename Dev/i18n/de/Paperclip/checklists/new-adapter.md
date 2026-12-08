@@ -1,6 +1,6 @@
 # Neue Extension Checklist — Paperclip
 
-Eine "neue Extension" ist entweder ein **built-in Adapter** (AI-Runtime unter `packages/adapters/<name>/`) oder ein **Plugin** (Feature, verteilt via `@paperclipai/plugin-sdk` und `create-paperclip-plugin`). Zuerst einen auswählen.
+Eine "neue Extension" ist entweder ein **built-in Adapter** (AI-Runtime unter `packages/adapters/<name>/`) oder ein **Plugin** (Feature, verteilt via `@paperclipai/plugin-sdk` und `@paperclipai/create-paperclip-plugin`). Zuerst einen auswählen.
 
 ## 0. Entscheidung
 
@@ -15,7 +15,7 @@ Eine "neue Extension" ist entweder ein **built-in Adapter** (AI-Runtime unter `p
 ### 1. Scaffold
 
 ```bash
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin <name>
 ```
 
 - [ ] Output-Verzeichnis enthält `src/worker.ts`, `src/manifest.ts`, `tests/`

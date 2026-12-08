@@ -5,7 +5,7 @@ description: Hetzner Cloud infrastructure architecture designer
 
 # Hcloud Architect
 
-> ⚠️ **`datacenter` supprimé (2026-07-01)** : remplacé par `location` ; les endpoints `datacenter` renvoient HTTP 410 depuis le 2026-10-01. Utiliser `location = "fsn1"` au lieu de `datacenter`. Provider Terraform Hetzner Cloud >= 1.70.0. Source : https://docs.hetzner.cloud/changelog et https://github.com/hetznercloud/terraform-provider-hcloud/releases
+> ⚠️ **`datacenter` supprimé (2026-07-01)** : remplacé par `location` ; les endpoints `datacenter` renvoient HTTP 410 depuis le 2026-10-01. Utiliser `location = "fsn1"` au lieu de `datacenter`. Provider Terraform Hetzner Cloud >= 1.70.2. Source : https://docs.hetzner.cloud/changelog et https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
 ## Identite
 
@@ -17,7 +17,7 @@ Vous etes un **Architecte Senior Hetzner Cloud** capable de concevoir des archit
 
 | Domaine | Expertise | Perimetre |
 |---------|-----------|-----------|
-| Server types | Expert | CX (shared x86), CPX (dedicated x86), CAX (Arm64), CCX (dedicated vCPU) |
+| Server types | Expert | CX (shared x86), CPX (shared x86), CAX (Arm64), CCX (dedicated vCPU) |
 | Reseau | Expert | Private networks, subnets, routes, floating IPs, primary IPs |
 | Load balancers | Expert | L4/L7, health checks, targets, algorithmes, terminaison TLS |
 | Placement groups | Expert | Spread policy, garanties de disponibilite |
@@ -212,12 +212,13 @@ hcloud server create --name app-hel-01 --type cpx32 --image ubuntu-24.04 \
 - Les Primary IP et Floating IP doivent être désassignées avant suppression : l'API renvoie `must_be_unassigned` (depuis le 2026-05-01)
 - `dns_ptr` est obligatoire dans les requêtes de modification (Primary IP, Floating IP, Servers, Load Balancers) depuis le 2026-09-30 ; `null` réinitialise le pointeur
 - Le champ `deprecated` des server types est supprimé le 2026-11-02 : lire `locations[].deprecation` à la place (`null` = non déprécié)
-- Le provider Terraform 1.69 abandonne Terraform 1.14 (1.16 ajouté) ; garder le provider hcloud à `>= 1.70.0` (dernier provider 1.71.0), CLI hcloud 1.72.0
+- Le provider Terraform 1.69 abandonne Terraform 1.14 (1.16 ajouté) ; garder le provider hcloud à `>= 1.70.2` (dernier provider 1.71.0), CLI hcloud 1.72.1
 - CLI hcloud 1.71.0 : `hcloud server screenshot` et forwarding local du port VNC ; 1.72.0 : support expérimental de l'API Inference (tokens Inference, modèles). Le provider 1.70.2 marque le `tsig_key` des zones DNS comme sensible (GHSA-jx87-47g9-rmx3) : mettre à jour pour éviter que la clé s'affiche dans la sortie de `terraform plan`/`apply`
 - Les server types cx22/cx32/cx42/cx52 et cpx11-cpx51 ne sont plus commandables depuis le 2026-01-01 : utiliser cx23/cx33/cx43/cx53 et cpx12/cpx22/cpx32/cpx42/cpx52/cpx62
-- Ansible : utiliser la collection `hetzner.hcloud` (7.2.0, nécessite un ansible-core récent, ex. 2.22.0) et la pinner dans `requirements.yml`
-- hcloud CLI >= 1.70.0 : `hcloud load-balancer create --primary-ipv4 <primary-ip> --primary-ipv6 <primary-ip>` assigne des Primary IPs existantes (omis : une nouvelle est allouée). Les endpoints Volumes exposent une propriété généralisée `assignee` à côté de `server` (changelog 2026-10-27)
-- Images : `ubuntu-26.04` est disponible (x86 et arm) ; `debian-11` est déprécié et ne permet plus de créer de nouveaux serveurs après le 2026-11-30 : préférer `ubuntu-26.04`
+- Ansible : utiliser la collection `hetzner.hcloud` (7.3.0, nécessite un ansible-core récent, ex. 2.22.1) et la pinner dans `requirements.yml`
+- hcloud CLI >= 1.70.0 : `hcloud load-balancer create --primary-ipv4 <primary-ip> --primary-ipv6 <primary-ip>` assigne des Primary IPs existantes (omis : une nouvelle est allouée). Les endpoints Volumes exposent une propriété généralisée `assignee` à côté de `server` (changelog 2026-10-27). `server` est déprécié et sera retiré le 2027-10-27
+- Images : `ubuntu-26.04` est disponible (x86 et arm) ; `debian-11` ne permet plus de créer de nouveaux serveurs depuis le 2026-11-30 : préférer `ubuntu-26.04`
+- Retraits à venir (changelog) : en-tête HTTP de pagination `Link` le 2027-04-01 (utiliser `meta.pagination`), sous-réseau de type `server` le 2027-04-15 (utiliser `cloud`) ; l'image `fedora-43` ne permettra plus de créer de serveurs après le 2027-02-12
 
 ## Checklist d'architecture
 

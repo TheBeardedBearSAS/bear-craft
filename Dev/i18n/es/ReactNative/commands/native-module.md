@@ -68,44 +68,55 @@ export interface {ModuleName}Event {
 ```
 
 ```typescript
-// src/native/{ModuleName}/NativeModule.ts
-import { NativeModules, NativeEventEmitter, Platform } from 'react-native';
+// src/specs/Native{ModuleName}.ts  ← Codegen spec (New Architecture RN 0.85+)
+import type { TurboModule } from 'react-native';
+import { TurboModuleRegistry } from 'react-native';
 
-const LINKING_ERROR =
-  `El paquete '{ModuleName}' no parece estar enlazado. Asegúrate de: \n\n` +
-  Platform.select({ ios: "- Haber ejecutado 'pod install'\n", default: '' }) +
-  '- Haber reconstruido la app después de instalar el paquete\n' +
-  '- No estar usando Expo Go\n';
-
-// Tipo del módulo nativo
-interface {ModuleName}NativeModule {
-  // Métodos síncronos
+// Codegen genera los bindings C++/ObjC/Java a partir de esta spec TypeScript.
+// Ejecutar `pod install` (iOS) o `./gradlew generateCodegenArtifacts` (Android)
+// tras cualquier cambio en esta interfaz.
+export interface Spec extends TurboModule {
+  // Método síncrono vía JSI (solo para operaciones < 1 ms)
   getConstant(): string;
 
   // Métodos asíncronos
-  authenticate(options: {ModuleName}Options): Promise<{ModuleName}Result>;
+  authenticate(options: {[key: string]: unknown}): Promise<{[key: string]: unknown}>;
   isSupported(): Promise<boolean>;
 
-  // Para eventos
+  // Eventos
   addListener(eventType: string): void;
   removeListeners(count: number): void;
 }
 
-const Native{ModuleName} = NativeModules.{ModuleName}
-  ? (NativeModules.{ModuleName} as {ModuleName}NativeModule)
-  : new Proxy(
-      {} as {ModuleName}NativeModule,
-      {
-        get() {
-          throw new Error(LINKING_ERROR);
-        },
-      }
-    );
+// TurboModuleRegistry.getEnforcing lanza un error claro si el módulo
+// no está enlazado: sustituye el antiguo patrón NativeModules.{ModuleName} + Proxy.
+export default TurboModuleRegistry.getEnforcing<Spec>('{ModuleName}');
+```
 
-export { Native{ModuleName} };
-export const {ModuleName}EventEmitter = new NativeEventEmitter(
-  NativeModules.{ModuleName}
-);
+> **Nota sobre el legacy bridge:** no usar ya el antiguo patrón `NativeModules.{ModuleName}` con `Proxy`. Desde RN 0.82 la New Architecture no se puede desactivar; los módulos legacy solo funcionan mediante las capas de interoperabilidad. Usar `TurboModuleRegistry.getEnforcing<Spec>('ModuleName')`.
+
+```typescript
+// src/native/{ModuleName}/NativeModule.ts  ← Adaptador (usa la spec de Codegen)
+import { NativeEventEmitter } from 'react-native';
+import NativeSpec from '../../specs/Native{ModuleName}';
+
+// TurboModuleRegistry devuelve directamente el módulo tipado
+export const Native{ModuleName} = NativeSpec;
+
+// EventEmitter: pasar el objeto TurboModule (no NativeModules.X)
+export const {ModuleName}EventEmitter = new NativeEventEmitter(NativeSpec as any);
+```
+
+Añadir la configuración de Codegen en `package.json`:
+
+```json
+{
+  "codegenConfig": {
+    "name": "{ModuleName}Specs",
+    "type": "modules",
+    "jsSrcsDir": "src/specs"
+  }
+}
 ```
 
 ```typescript
@@ -493,23 +504,17 @@ RCT_EXTERN__BLOCKING_SYNCHRONOUS_METHOD(getConstant)
 
 ```typescript
 // src/native/{ModuleName}/__tests__/{ModuleName}.test.ts
-import { NativeModules } from 'react-native';
+import NativeSpec from '../../../specs/Native{ModuleName}';
 import { authenticate, isSupported } from '../index';
 
 // Mock del módulo nativo
-jest.mock('react-native', () => ({
-  NativeModules: {
-    {ModuleName}: {
-      isSupported: jest.fn(),
-      authenticate: jest.fn(),
-    },
-  },
-  NativeEventEmitter: jest.fn(() => ({
-    addListener: jest.fn(() => ({ remove: jest.fn() })),
-  })),
-  Platform: {
-    OS: 'ios',
-    select: jest.fn((obj) => obj.ios),
+jest.mock('../../../specs/Native{ModuleName}', () => ({
+  __esModule: true,
+  default: {
+    isSupported: jest.fn(),
+    authenticate: jest.fn(),
+    addListener: jest.fn(),
+    removeListeners: jest.fn(),
   },
 }));
 
@@ -520,7 +525,7 @@ describe('{ModuleName}', () => {
 
   describe('isSupported', () => {
     it('devuelve true cuando está soportado', async () => {
-      (NativeModules.{ModuleName}.isSupported as jest.Mock).mockResolvedValue(true);
+      (NativeSpec.isSupported as jest.Mock).mockResolvedValue(true);
 
       const result = await isSupported();
 
@@ -528,7 +533,7 @@ describe('{ModuleName}', () => {
     });
 
     it('devuelve false en caso de error', async () => {
-      (NativeModules.{ModuleName}.isSupported as jest.Mock).mockRejectedValue(
+      (NativeSpec.isSupported as jest.Mock).mockRejectedValue(
         new Error('No disponible')
       );
 
@@ -541,19 +546,19 @@ describe('{ModuleName}', () => {
   describe('authenticate', () => {
     it('devuelve resultado de éxito', async () => {
       const mockResult = { success: true, data: 'authenticated' };
-      (NativeModules.{ModuleName}.authenticate as jest.Mock).mockResolvedValue(mockResult);
+      (NativeSpec.authenticate as jest.Mock).mockResolvedValue(mockResult);
 
       const result = await authenticate({ timeout: 5000 });
 
       expect(result).toEqual(mockResult);
-      expect(NativeModules.{ModuleName}.authenticate).toHaveBeenCalledWith({
+      expect(NativeSpec.authenticate).toHaveBeenCalledWith({
         timeout: 5000,
       });
     });
 
     it('maneja fallo de autenticación', async () => {
       const mockResult = { success: false, error: 'Usuario canceló' };
-      (NativeModules.{ModuleName}.authenticate as jest.Mock).mockResolvedValue(mockResult);
+      (NativeSpec.authenticate as jest.Mock).mockResolvedValue(mockResult);
 
       const result = await authenticate();
 

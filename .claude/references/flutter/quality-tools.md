@@ -132,7 +132,7 @@ dart_code_metrics:
 ```yaml
 # pubspec.yaml
 dev_dependencies:
-  very_good_analysis: ^5.1.0
+  very_good_analysis: ^11.1.0
 ```
 
 ```yaml
@@ -146,7 +146,7 @@ include: package:very_good_analysis/analysis_options.yaml
 
 ```yaml
 dev_dependencies:
-  flutter_lints: ^5.0.0  # Flutter 3.50 / Dart 3.14+ (v3.x ne couvre pas les sealed classes et dot shorthands)
+  flutter_lints: ^6.0.0  # Flutter 3.50 / Dart 3.14+ (v3.x ne couvre pas les sealed classes et dot shorthands)
 ```
 
 ---
@@ -206,7 +206,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.50.1'
+          flutter-version: '3.50.2'
 
       - name: Get dependencies
         run: flutter pub get

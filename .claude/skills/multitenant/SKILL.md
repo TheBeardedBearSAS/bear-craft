@@ -2,7 +2,6 @@
 name: multitenant
 description: "Architecture multitenant avec approche tiered (Shared/Dedicated Schema/DB), RBAC/ABAC, field-level encryption. Use when working with multitenant applications, tenant isolation, data segregation."
 context: fork
-files: ["**/TenantFilter.php", "**/TenantScope.php", "**/middleware/Tenant*"]
 ---
 
 # Multitenant — Quick Reference
@@ -22,7 +21,7 @@ Servir plusieurs clients (tenants) sur la même base de code avec **isolation st
 ## Cinq invariants non-négociables
 
 1. **`tenant_id` propagé à chaque requête** (AsyncLocalStorage / SecurityContext / middleware).
-2. **PostgreSQL Row-Level Security (RLS) activé sur TOUTES les tables.** Filet de sécurité contre un oubli applicatif.
+2. **PostgreSQL Row-Level Security (RLS) activée et forcée (`FORCE`) sur TOUTES les tables.** Filet de sécurité contre un oubli applicatif.
 3. **Tests d'isolation obligatoires.** Tenant A ne doit jamais lire/écrire les données de B — y compris via tri, requête nuée, agrégat.
 4. **Audit trail isolé par tenant.** Pas de log multi-tenant cross-référencé sans permission explicite.
 5. **Field-level encryption** sur PII / secrets sensibles (Halite PHP, Eloquent Casts, libsodium).
@@ -32,17 +31,23 @@ Servir plusieurs clients (tenants) sur la même base de code avec **isolation st
 ```sql
 ALTER TABLE invoices ADD COLUMN tenant_id UUID NOT NULL;
 ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE invoices FORCE ROW LEVEL SECURITY; -- sinon le propriétaire de la table contourne la policy
 CREATE POLICY tenant_isolation ON invoices
   USING (tenant_id = current_setting('app.tenant_id')::uuid);
 ```
 
 ```php
-// Symfony — middleware qui set la variable session pour RLS
-$conn->executeStatement(
-    'SET LOCAL app.tenant_id = :tid',
-    ['tid' => $tenantId]
-);
+// Symfony — contexte RLS limité à la transaction
+$conn->transactional(function (Connection $conn) use ($tenantId, $work) {
+    // set_config(..., true) accepte un paramètre lié, contrairement à SET LOCAL
+    $conn->executeQuery("SELECT set_config('app.tenant_id', :tid, true)", ['tid' => $tenantId]);
+
+    return $work($conn);
+});
 ```
+
+- Le rôle applicatif ne doit être ni superuser ni `BYPASSRLS` : ils contournent la RLS, même avec `FORCE`.
+- `$tenantId` provient de l'identité authentifiée, jamais d'un en-tête client seul.
 
 ## Anti-patterns critiques
 

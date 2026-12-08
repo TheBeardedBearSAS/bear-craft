@@ -496,7 +496,7 @@ await context.Orders.Where(o => o.Id == id)
 | **FluentValidation** | Validation des Commands/Queries |
 | **MediatR** | CQRS et pipeline de behaviors |
 
-> ⚠️ **Licence** : MediatR et AutoMapper sont passés sous licence commerciale à partir de la v13 (annoncé 2024/2025 par Jimmy Bogard). Usage gratuit limité (RPL) ; licence payante requise au-delà de certains seuils (grande équipe / forts revenus). Vérifier le modèle de licence avant d'utiliser dans un nouveau projet. Alternatives MIT : **Wolverine**, **Cortex.Mediator**, **ConduitR**.
+> ⚠️ **Licence** : MediatR est sous double licence RPL-1.5 / commerciale depuis la v13, AutoMapper depuis la v15 (Lucky Penny Software). La licence Community gratuite exige un revenu < 5 M$, ≤ 10 M$ de capitaux externes et une organisation non gouvernementale. AutoMapper < 15.1.4 et 16.0.0–16.2.x sont vulnérables (CVE-2026-32933, CVE-2026-128081, CVE-2026-128082) : exiger 15.1.4 ou 16.3.0+, même si la licence change. Alternatives MIT : **Wolverine**, **Cortex.Mediator**, **ConduitR**. Mapping d’objets par défaut : **Riok.Mapperly** (Apache-2.0) ou écrit à la main.
 
 | **WebApplicationFactory** | Tests d'intégration ASP.NET Core |
 | **Testcontainers** | Tests d'intégration avec vraie DB |

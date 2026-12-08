@@ -73,13 +73,7 @@ flutter analyze --no-pub --fatal-infos
 
 ## DCM (Dart Code Metrics)
 
-### Installation
-
-```yaml
-# pubspec.yaml
-dev_dependencies:
-  dart_code_metrics: ^5.7.0
-```
+> `dart_code_metrics` en pub.dev está abandonado: no añadirlo al `pubspec.yaml`. DCM es ahora un binario comercial independiente (requiere licencia, https://dcm.dev/). La base gratuita es `flutter analyze` con `flutter_lints` o `very_good_analysis`.
 
 ### Configuration
 
@@ -109,13 +103,13 @@ dart_code_metrics:
 
 ```bash
 # Analyze
-dart run dart_code_metrics:metrics analyze lib
+dcm analyze lib
 
 # Check unused files
-dart run dart_code_metrics:metrics check-unused-files lib
+dcm check-unused-files lib
 
 # Check unused code
-dart run dart_code_metrics:metrics check-unused-code lib
+dcm check-unused-code lib
 ```
 
 ---
@@ -125,7 +119,7 @@ dart run dart_code_metrics:metrics check-unused-code lib
 ```yaml
 # pubspec.yaml
 dev_dependencies:
-  very_good_analysis: ^5.1.0
+  very_good_analysis: ^11.1.0
 ```
 
 ```yaml
@@ -139,7 +133,7 @@ include: package:very_good_analysis/analysis_options.yaml
 
 ```yaml
 dev_dependencies:
-  flutter_lints: ^5.0.0  # Flutter 3.50 / Dart 3.14+ (v3.x no cubre sealed classes ni dot shorthands)
+  flutter_lints: ^6.0.0  # Flutter 3.50 / Dart 3.14+ (v3.x no cubre sealed classes ni dot shorthands)
 ```
 
 ---
@@ -199,16 +193,13 @@ jobs:
       - uses: actions/checkout@v3
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.16.0'
+          flutter-version: '3.50.2'
 
       - name: Get dependencies
         run: flutter pub get
 
       - name: Analyze
         run: flutter analyze --fatal-infos
-
-      - name: DCM
-        run: dart run dart_code_metrics:metrics analyze lib
 
       - name: Format check
         run: dart format --output=none --set-exit-if-changed .
@@ -219,13 +210,10 @@ jobs:
 ## Makefile
 
 ```makefile
-quality: analyze format-check dcm ## All quality checks
+quality: analyze format-check ## All quality checks
 
 analyze: ## Analyze code
 	flutter analyze --fatal-infos
-
-dcm: ## Dart Code Metrics
-	dart run dart_code_metrics:metrics analyze lib
 
 format-check: ## Check formatting
 	dart format --output=none --set-exit-if-changed lib/ test/

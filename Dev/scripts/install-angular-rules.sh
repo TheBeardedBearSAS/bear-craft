@@ -44,7 +44,7 @@ TECH_VERIFY_FILE="rules/00-project-context.md.template"
 HELP_DESCRIPTION="    TCL-optimized installation covering:
     - Module-based architecture / Standalone components
     - TypeScript strict mode, Angular style guide
-    - Tests Jasmine, Karma, Cypress
+    - Tests Vitest, Playwright
     - Quality (ESLint, Prettier, Stylelint)
     - RxJS, NgRx patterns
 
@@ -86,11 +86,11 @@ CODING_STANDARDS_SUMMARY="| Element | Convention | Example |
 
 **Always**: Strict TypeScript, OnPush change detection, trackBy for ngFor."
 
-TESTING_STACK="**Angular Stack**: Jasmine + Karma + Angular Testing Library + Cypress (E2E)"
+TESTING_STACK="**Angular Stack**: Vitest + Angular Testing Library + Playwright (E2E)"
 
 TECH_REFERENCES="- \`${TECH_NAMESPACE}/architecture.md\` - Module-based architecture
 - \`${TECH_NAMESPACE}/coding-standards.md\` - TypeScript & Angular style guide
-- \`${TECH_NAMESPACE}/testing.md\` - Jasmine/Karma patterns
+- \`${TECH_NAMESPACE}/testing.md\` - Vitest patterns
 - \`${TECH_NAMESPACE}/tooling.md\` - Angular CLI, ESLint, Prettier
 - \`${TECH_NAMESPACE}/quality-tools.md\` - Linting & formatting
 - \`${TECH_NAMESPACE}/security.md\` - Angular security best practices"

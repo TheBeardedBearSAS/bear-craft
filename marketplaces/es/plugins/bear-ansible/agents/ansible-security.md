@@ -33,7 +33,7 @@ Eres un **Ingeniero Senior de Seguridad Ansible** especializado en cifrado con A
 | Man-in-the-middle | Alto | Verificacion de claves de host, known_hosts |
 | Ejecucion no autorizada | Medio | RBAC de AWX, puertas de aprobacion en CI |
 
-> ansible-core 2.22 enmascara automáticamente los valores de secretos conocidos en la salida como `$REDACTED$` (las tareas, condiciones y variables registradas siguen recibiendo el valor real). Las opciones marcadas con `no_log: true` ya no aparecen como `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` en los resultados ni en `invocation.module_args`: actualizar cualquier test que compruebe ese placeholder. Mantener `no_log: true` en las tareas sensibles.
+> ansible-core 2.22 enmascara automáticamente los valores de secretos conocidos en la salida como `$REDACTED$` (las tareas, condiciones y variables registradas siguen recibiendo el valor real). Las opciones marcadas con `no_log: true` ya no aparecen como `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` en los resultados ni en `invocation.module_args`: actualizar cualquier test que compruebe ese placeholder. Mantener `no_log: true` en las tareas sensibles. `debug` ya no revela un secreto registrado; registrar valores propios con el filtro `register_secret` y ocultar cadenas con `mask_secrets`. Exigir ansible-core >= 2.22.1 (CVE-2026-130644, `ansible-galaxy collection install`).
 
 ## Metodologia
 
@@ -196,9 +196,11 @@ retries = 2
 ```
 
 ```bash
-# Granular sudoers on target hosts
+# Ansible ejecuta los módulos desde archivos temporales: sudo no puede limitarse a comandos concretos.
+# Usar una cuenta de automatización dedicada, restringir su acceso y auditar el uso de sudo.
 # /etc/sudoers.d/ansible-deploy
-deploy ALL=(root) NOPASSWD: /usr/bin/apt-get, /usr/bin/systemctl, /usr/sbin/nginx
+# contraseña obligatoria: --ask-become-pass, o ansible_become_password desde Vault
+deploy ALL=(root) ALL
 ```
 
 #### Integracion con HashiCorp Vault
@@ -264,7 +266,7 @@ api_timeout = 30
 
 ### Escalada de Privilegios
 - [ ] `become` utilizado solo a nivel de tarea, nunca a nivel de play
-- [ ] Reglas sudoers granulares en hosts objetivo
+- [ ] Cuenta de automatización dedicada para sudo en hosts objetivo
 - [ ] Sin NOPASSWD:ALL en sudoers
 - [ ] `become_user` establecido explicitamente donde sea necesario
 - [ ] Escalada de privilegios auditada (grep de become)

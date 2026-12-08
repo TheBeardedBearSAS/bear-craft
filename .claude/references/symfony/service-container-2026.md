@@ -1,4 +1,4 @@
-# Service Container 2026 - Symfony 8.1
+# Service Container 2026 - Symfony 8.2
 
 ## Overview
 
@@ -11,8 +11,8 @@ Le Service Container de Symfony 8.1 apporte des améliorations majeures pour 202
 - **Console Invokables** (attributs PHP)
 
 **Sources:**
-- https://symfony.com/releases/8.1
-- https://symfony.com/blog/new-in-symfony-8-0-wizard-forms
+- https://symfony.com/releases/8.2
+- https://symfony.com/doc/current/form/form_flow.html
 
 ## Autowiring Secure by Default
 
@@ -559,89 +559,71 @@ final readonly class ImportOrdersCommand
 - Testable sans framework
 - Configuration via attributs
 
-## Wizard Forms Component (Symfony 8.0+)
+## Form Flows (Symfony 7.4+)
 
-### Formulaires Multi-Étapes avec State Management
+### Formulaires multi-étapes
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-namespace App\Application\Wizard;
+namespace App\Presentation\Form;
 
-use Symfony\Component\Form\Wizard\FormWizard;
-use Symfony\Component\Form\Wizard\Step;
+use Symfony\Component\Form\Flow\AbstractFlowType;
+use Symfony\Component\Form\Flow\FormFlowBuilderInterface;
+use Symfony\Component\Form\Flow\Type\NavigatorFlowType;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 
-final class OrderWizard extends FormWizard
+final class OrderFlowType extends AbstractFlowType
 {
-    protected function configure(): void
+    public function buildFormFlow(FormFlowBuilderInterface $builder, array $options): void
     {
-        $this
-            ->addStep('customer', new Step(
-                formType: CustomerType::class,
-                label: 'Informations Client',
-            ))
-            ->addStep('products', new Step(
-                formType: ProductSelectionType::class,
-                label: 'Sélection Produits',
-            ))
-            ->addStep('payment', new Step(
-                formType: PaymentType::class,
-                label: 'Paiement',
-            ))
-            ->onComplete(function (array $data) {
-                // Logique finale après toutes les étapes
-                $this->orderService->createOrder($data);
-            });
+        $builder->addStep('customer', CustomerType::class);
+        $builder->addStep('products', ProductSelectionType::class);
+        $builder->addStep('payment', PaymentType::class);
+
+        $builder->add('navigator', NavigatorFlowType::class);
     }
-}
-```
 
-### Controller Wizard
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Presentation\Controller;
-
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
-
-final class OrderController extends AbstractController
-{
-    #[Route('/order/wizard', name: 'order_wizard')]
-    public function wizard(Request $request): Response
+    public function configureOptions(OptionsResolver $resolver): void
     {
-        $wizard = $this->createWizard(OrderWizard::class);
-        
-        $wizard->handleRequest($request);
-        
-        if ($wizard->isCompleted()) {
-            $this->addFlash('success', 'Commande créée avec succès');
-            return $this->redirectToRoute('order_confirmation');
-        }
-        
-        return $this->render('order/wizard.html.twig', [
-            'wizard' => $wizard,
-            'current_step' => $wizard->getCurrentStep(),
-            'progress' => $wizard->getProgress(), // 0-100%
+        $resolver->setDefaults([
+            'data_class' => OrderDraft::class,
+            'step_property_path' => 'currentStep',
         ]);
     }
 }
 ```
 
-**Source:** https://symfony.com/blog/new-in-symfony-8-0-wizard-forms
+Le nom de l'étape courante sert de groupe de validation.
+
+### Controller
+
+```php
+#[Route('/order/new', name: 'order_new')]
+public function new(Request $request): Response
+{
+    $flow = $this->createForm(OrderFlowType::class, new OrderDraft());
+    $flow->handleRequest($request);
+
+    if ($flow->isSubmitted() && $flow->isValid() && $flow->isFinished()) {
+        $this->orderService->createOrder($flow->getData());
+
+        return $this->redirectToRoute('order_confirmation');
+    }
+
+    return $this->render('order/new.html.twig', ['form' => $flow->getStepForm()]);
+}
+```
+
+**Source:** https://symfony.com/doc/current/form/form_flow.html
 
 ## Ressources
 
 - [Symfony DI Component](https://symfony.com/doc/current/components/dependency_injection.html)
 - [PHP 8.4 Lazy Objects](https://wiki.php.net/rfc/lazy-objects)
-- [Symfony 8.0 Wizard Forms](https://symfony.com/blog/new-in-symfony-8-0-wizard-forms)
+- [Symfony Form Flows](https://symfony.com/doc/current/form/form_flow.html)
 - [Decorator Pattern](https://refactoring.guru/design-patterns/decorator)
 
 ---

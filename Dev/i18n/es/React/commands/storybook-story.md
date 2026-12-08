@@ -26,7 +26,7 @@ Storybook es una herramienta para desarrollar componentes de UI de forma aislada
 npx storybook@latest init
 
 # Instalar addons utiles
-npm install -D @storybook/addon-a11y @storybook/addon-interactions
+npm install -D @storybook/addon-a11y @storybook/addon-docs
 ```
 
 ## Estructura Basica
@@ -126,8 +126,7 @@ export const WithIcon: Story = {
 ### Interacciones
 
 ```typescript
-import { userEvent, within } from '@storybook/testing-library';
-import { expect } from '@storybook/jest';
+import { expect, userEvent, within } from 'storybook/test';
 
 export const Clickable: Story = {
   args: {
@@ -315,17 +314,17 @@ export const Accessible: Story = {
 
 ```typescript
 export const Mobile: Story = {
-  parameters: {
+  globals: {
     viewport: {
-      defaultViewport: 'mobile1'
+      value: 'mobile1'
     }
   }
 };
 
 export const Tablet: Story = {
-  parameters: {
+  globals: {
     viewport: {
-      defaultViewport: 'tablet'
+      value: 'tablet'
     }
   }
 };
@@ -388,8 +387,7 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
   addons: [
     '@storybook/addon-links',
-    '@storybook/addon-essentials',
-    '@storybook/addon-interactions',
+    '@storybook/addon-docs',
     '@storybook/addon-a11y'
   ],
   framework: {

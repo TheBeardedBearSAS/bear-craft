@@ -57,9 +57,9 @@ O bloco "functions" declara mais de um padrão de glob?
   SIM --> Dois padrões quaisquer correspondem ao mesmo arquivo (ex.: "api/*.ts" e "api/admin/*.ts"
           ambos correspondendo a "api/admin/hello.ts")?
           NÃO --> OK
-          SIM --> Os padrões sobrepostos atribuem o mesmo runtime/memory/maxDuration?
+          SIM --> Os padrões sobrepostos atribuem o mesmo runtime/maxDuration?
                   SIM --> MENOR (declaração redundante, sem ambiguidade de runtime)
-                  NÃO --> MAIOR: resolução ambígua de runtime/memory/maxDuration — a Vercel
+                  NÃO --> MAIOR: resolução ambígua de runtime/maxDuration — a Vercel
                           resolve globs sobrepostos pelo padrão mais específico vence, o que
                           é fácil de errar e difícil de verificar por inspeção
 ```
@@ -98,7 +98,7 @@ Classifique o projeto: apenas-estático / apenas-Functions / com ISR / com Cron 
 // PROIBIDO — rewrites + functions + crons sem schema, sem version fixada
 {
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 
@@ -107,27 +107,27 @@ Classifique o projeto: apenas-estático / apenas-Functions / com ISR / com Cron 
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024, "maxDuration": 10 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 ```
 
 **Sobreposição ambígua de globs em functions:**
 ```json
-// PROIBIDO — api/admin/hello.ts corresponde a ambos os padrões com memory diferente;
+// PROIBIDO — api/admin/hello.ts corresponde a ambos os padrões com maxDuration diferente;
 // a ordem de resolução é fácil de julgar mal e não é testável apenas lendo o arquivo
 {
   "functions": {
-    "api/*.ts": { "memory": 128 },
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 }
+    "api/*.ts": { "maxDuration": 10 },
+    "api/admin/*.ts": { "maxDuration": 30 }
   }
 }
 
 // CORRETO — padrões não sobrepostos, caminho mais específico explícito, sem ambiguidade catch-all
 {
   "functions": {
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 },
-    "api/public/*.ts": { "memory": 128, "maxDuration": 10 }
+    "api/admin/*.ts": { "maxDuration": 30 },
+    "api/public/*.ts": { "maxDuration": 10 }
   }
 }
 ```
@@ -183,10 +183,11 @@ Classifique o projeto: apenas-estático / apenas-Functions / com ISR / com Cron 
 |---------|----------|--------------|
 | Presença do vercel.json | Presente assim que rewrites/headers/functions/crons forem necessários | Confiar no zero-config para um projeto não-trivial |
 | $schema | Referenciado em qualquer config não-trivial | Schema ausente em uma config com múltiplas chaves |
-| Globs de functions | Não sobrepostos, ou sobrepostos apenas com runtime/memory idênticos | Globs sobrepostos com memory/maxDuration conflitantes |
+| Globs de functions | Não sobrepostos, ou sobrepostos apenas com runtime/maxDuration idênticos | Globs sobrepostos com maxDuration conflitantes |
 | Mudança permanente de URL | "redirect" com "permanent": true (308) | "rewrite" mascarando uma mudança permanente |
 | Headers de segurança | Um único dono (vercel.json OU middleware, nunca ambos para o mesmo header/rota) | Mesmo header definido em ambos, precedência não determinística |
 | regions | Fixadas apenas quando há Functions/ISR presentes e sensibilidade à latência | Regions fixadas em um projeto apenas-estático |
+| memory | Configurada no dashboard do projeto (Fluid Compute) | `memory` em `vercel.json` (não aplicada, aviso no build) |
 
 ### Pontuação
 
@@ -194,7 +195,7 @@ Classifique o projeto: apenas-estático / apenas-Functions / com ISR / com Cron 
 |-----------|--------|
 | vercel.json com schema correto ($schema, version, chaves de nível superior válidas) | 8 |
 | Correção de rewrites/redirects/headers (redirect vs rewrite, sem duplicação de header) | 6 |
-| Regions & bloco functions (sem sobreposição ambígua de glob, memory/maxDuration justificados) | 8 |
+| Regions & bloco functions (sem sobreposição ambígua de glob, maxDuration justificados) | 8 |
 | Adequação ao formato do projeto (a config corresponde ao formato estático/Functions/ISR/Cron declarado) | 8 |
 
 ---
@@ -220,10 +221,9 @@ Alguma Function declara export const config = { runtime: 'edge' } (ou
 
 ```
 A versão do Node.js está fixada (package.json "engines.node", ou a configuração
-Node.js Version do projeto na Vercel) para 20.x ou mais recente?
-  NÃO --> MENOR: uma versão do Node não fixada/antiga abre mão da melhoria de cold-start
-          por cache de bytecode do Fluid Compute (específica do Node 20+) e arrisca uma
-          deriva silenciosa de runtime entre redeploys
+Node.js Version do projeto na Vercel) para uma major disponível (26.x, 24.x ou 22.x)?
+  NÃO --> MENOR: uma versão do Node não fixada ou indisponível (o 20.x não é mais oferecido)
+          arrisca uma deriva silenciosa de runtime entre redeploys
   SIM --> OK
 ```
 
@@ -291,7 +291,7 @@ export const config = { runtime: 'edge' };
   "name": "my-app"
 }
 
-// CORRETO — fixada em uma versão do Node elegível para Fluid Compute (20+)
+// CORRETO — fixada em uma versão major do Node disponível (22.x, 24.x ou 26.x)
 {
   "name": "my-app",
   "engines": { "node": "22.x" }
@@ -342,7 +342,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 | Critério | Pontos |
 |-----------|--------|
 | Nenhum `runtime: 'edge'` não sinalizado em código novo/modificado (padrão Node.js/Fluid Compute respeitado) | 8 |
-| Versão do Node.js fixada em 20+ para o benefício de cache de bytecode do Fluid Compute | 6 |
+| Versão do Node.js fixada em uma major disponível (26.x, 24.x ou 22.x) | 6 |
 | Qualidade da assinatura do handler (input validado, respostas tipadas explícitas, imports conscientes de cold-start) | 6 |
 
 ---
@@ -671,7 +671,7 @@ describe('api/cron/daily', () => {
 
 ### Fase 2: Auditoria aprofundada do vercel.json (10 min)
 
-1. Verificar sobreposições de glob em `functions` e coerência de runtime/memory/maxDuration
+1. Verificar sobreposições de glob em `functions` e coerência de runtime/maxDuration
 2. Verificar o uso de rewrites vs redirects, duplicação de headers com o middleware
 3. Verificar a justificativa da fixação de `regions`
 4. Verificar o formato do schedule dos `crons` e a contagem em relação ao plano em uso

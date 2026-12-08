@@ -70,8 +70,8 @@ RECOMENDACIONES DE AUTOESCALADO
 
 | Carga de trabajo | Actual | HPA recomendado | Sugerencia VPA |
 |------------------|--------|-----------------|----------------|
-| api | 3 fijo | 2-10, CPU 70% | mode: Auto |
-| worker | 2 fijo | 1-5, longitud de cola | mode: Auto |
+| api | 3 fijo | 2-10, CPU 70% | mode: Recreate |
+| worker | 2 fijo | 1-5, longitud de cola | mode: Recreate |
 ```
 
 Generar manifiestos HPA:

@@ -633,9 +633,9 @@ export const useThemeStore = create<ThemeState>()(
 // 5. Persistent State (MMKV)
 // For performant storage
 // services/storage/mmkv.storage.ts
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 
-const storage = new MMKV();
+const storage = createMMKV();
 
 export const mmkvStorage = {
   setItem: (key: string, value: string) => {
@@ -645,7 +645,7 @@ export const mmkvStorage = {
     return storage.getString(key) ?? null;
   },
   removeItem: (key: string) => {
-    storage.delete(key);
+    storage.remove(key);
   },
 };
 
@@ -658,7 +658,7 @@ export const createMMKVStorage = () => ({
     storage.set(name, value);
   },
   removeItem: (name: string) => {
-    storage.delete(name);
+    storage.remove(name);
   },
 });
 ```
@@ -987,7 +987,7 @@ if (Platform.Version >= 23) {
 ```typescript
 // src/modules/
 ├── camera/
-│   ├── CameraModule.ts          # TypeScript wrapper
+│   ├── NativeCameraModule.ts    # Codegen spec (TurboModule)
 │   ├── CameraModule.ios.ts      # iOS implementation
 │   └── CameraModule.android.ts  # Android implementation
 └── biometrics/
@@ -996,21 +996,20 @@ if (Platform.Version >= 23) {
     └── BiometricsModule.android.ts
 
 // Example wrapper
-// modules/camera/CameraModule.ts
-import { NativeModules } from 'react-native';
+// modules/camera/NativeCameraModule.ts (Codegen spec)
+import type { TurboModule } from 'react-native';
+import { TurboModuleRegistry } from 'react-native';
 
-interface CameraInterface {
+export interface Spec extends TurboModule {
   takePicture(): Promise<string>;
   hasPermission(): Promise<boolean>;
   requestPermission(): Promise<boolean>;
 }
 
-const { CameraModule } = NativeModules;
-
-export default CameraModule as CameraInterface;
+export default TurboModuleRegistry.getEnforcing<Spec>('CameraModule');
 
 // Usage
-import CameraModule from '@/modules/camera/CameraModule';
+import CameraModule from '@/modules/camera/NativeCameraModule';
 
 const takePicture = async () => {
   const hasPermission = await CameraModule.hasPermission();
@@ -1259,6 +1258,6 @@ export default function ArticlesScreen() {
 | Project type | Activation |
 |--------------|-----------|
 | **New project (Expo SDK 52+)** | New Architecture **on** by default. |
-| **Existing project (bare RN 0.88)** | Set `newArchEnabled=true` in `android/gradle.properties` AND `RCT_NEW_ARCH_ENABLED=1` on iOS pod install. |
+| **Existing project (bare RN 0.88)** | New Architecture is the only one since RN 0.82: `newArchEnabled=false` / `RCT_NEW_ARCH_ENABLED=0` are ignored. |
 
 > Expo SDK 52+ ships with New Architecture enabled by default. `npx create-expo-app` generates projects with JSI, TurboModules, and Fabric active out of the box.

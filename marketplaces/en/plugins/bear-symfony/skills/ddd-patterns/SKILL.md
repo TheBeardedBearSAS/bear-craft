@@ -7,4 +7,4 @@ description: Patterns DDD - Atoll Tourisme. Use when implementing DDD patterns.
 
 This skill provides guidelines and best practices.
 
-See ../../rules/13-ddd-patterns.md for detailed documentation.
+See ../../references/symfony/ddd-patterns.md for detailed documentation.

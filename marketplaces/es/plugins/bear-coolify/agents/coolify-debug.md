@@ -73,19 +73,19 @@ docker inspect <container-name> --format='{{json .State}}'
 docker network ls
 docker network inspect <network-name>
 
-# Configuracion de enrutamiento Traefik
-docker exec coolify-proxy cat /etc/traefik/traefik.yml
+# Configuración estática de Traefik: flags de línea de comandos (sin traefik.yml)
+cat /data/coolify/proxy/docker-compose.yml
 docker logs coolify-proxy 2>&1 | grep -i error
 
 # Verificar base de datos interna de Coolify
-docker exec coolify psql -U coolify -c "SELECT * FROM applications WHERE name='my-app';"
+docker exec coolify-db psql -U coolify -d coolify -c "SELECT * FROM applications WHERE name='my-app';"
 ```
 
 ### Nivel 3 -- Analisis Avanzado
 
 ```bash
-# Dashboard Traefik (si esta habilitado)
-# http://<server-ip>:8080/dashboard/
+# API/dashboard de Traefik: --api.insecure=false en producción,
+# por lo que no se sirven en :8080
 
 # Detalles del certificado Let's Encrypt
 openssl s_client -connect app.example.com:443 -servername app.example.com 2>/dev/null | openssl x509 -noout -dates -subject
@@ -106,9 +106,9 @@ docker info --format '{{json .DockerRootDir}}'
 dmesg | grep -i oom | tail -10
 journalctl -k | grep -i "killed process" | tail -10
 
-# Configuracion en vivo del proxy Coolify (Traefik)
-curl -s http://localhost:8080/api/rawdata/routers | jq .
-curl -s http://localhost:8080/api/rawdata/services | jq .
+# Proxy de Coolify (Traefik): flags efectivos y configuración dinámica
+docker inspect coolify-proxy --format='{{json .Config.Cmd}}' | jq .
+ls -la /data/coolify/proxy/dynamic/
 ```
 
 ## Arboles de Decision
@@ -226,7 +226,7 @@ curl -s http://localhost:8080/api/rawdata/services | jq .
        → Probar: dig TXT _acme-challenge.example.com
 
 4. Renovacion de certificado fallando?
-   → Verificar almacenamiento ACME de Traefik: docker exec coolify-proxy cat /data/acme.json
+   → Verificar almacenamiento ACME de Traefik: docker exec coolify-proxy cat /traefik/acme.json
    → Verificar que el puerto 80 es accesible (HTTP challenge)
    → Verificar si otro servicio bloquea los puertos 80/443
 ```
@@ -346,7 +346,8 @@ docker system prune -af
 docker volume prune -f
 
 # Resetear certificados del proxy Coolify
-docker exec coolify-proxy rm /data/acme.json
+docker exec coolify-proxy cp /traefik/acme.json /traefik/acme.json.bak
+docker exec coolify-proxy rm /traefik/acme.json
 docker restart coolify-proxy
 
 # Verificar salud de todos los contenedores

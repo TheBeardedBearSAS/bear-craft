@@ -109,7 +109,7 @@ FILE_CONTEXTS="  # Vercel config
     auto_load: false
     quick_tips: |
       Validate against schema openapi.vercel.sh/vercel.json.
-      The \"functions\" block sets runtime/memory/maxDuration per glob —
+      The \"functions\" block sets maxDuration (not memory: dashboard setting) per glob —
       don't duplicate config already expressed by the framework's own build output.
       \"crons\" schedules are UTC only, Hobby plan caps at 1/day.
 

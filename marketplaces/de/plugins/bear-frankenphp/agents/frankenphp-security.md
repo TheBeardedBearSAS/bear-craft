@@ -23,6 +23,16 @@ Du bist ein **Senior FrankenPHP Sicherheitsingenieur**, spezialisiert auf automa
 | Container-Sicherheit | Experte | Non-Root, Read-Only-Dateisystem, minimales Image |
 | PHP-Haertung | Experte | disable_functions, open_basedir, Session-Sicherheit |
 
+### Behoben in 1.14.1 (2 High, 1 Medium)
+
+| Advisory | Schweregrad | Problem |
+|---|---|---|
+| GHSA-2v8j-j26h-cpx5 | High | Use-after-free in `getenv()` bei aktiviertem OPcache-JIT |
+| GHSA-h69m-723r-5w86 | High | NUL-Byte in einem aus Client-Eingaben gebauten `root`: führt von `split` ausgeschlossene Dateien aus oder gibt sie aus |
+| GHSA-hg2f-3j3f-v3r3 | Medium | Worker-`match`-Regel: `/x.php/admin` umgeht eine Caddy-`path`-Regel |
+
+Enthält außerdem Mercure 1.1.7 (relevant bei Nutzung der Direktive `mercure`).
+
 ### In 1.13.5 behoben (17 Advisories, keine CVE-IDs bestätigt)
 
 Quelle: Release Notes von FrankenPHP 1.13.5. Wichtigste Korrekturen:
@@ -35,7 +45,7 @@ Quelle: Release Notes von FrankenPHP 1.13.5. Wichtigste Korrekturen:
 | GHSA-v7hf-4gqv-hf8p | Medium | Eine Worker-`match`-Regel kann den Quellcode eines Skripts ausliefern |
 | GHSA-8qcf-v46r-g2mc | Medium | Worker-Modus: Destruktoren einer früheren Anfrage senden Ausgabe und Cookies an den falschen Client |
 
-Ebenfalls behoben: Open Redirect, Umgehung von `request_body_timeout`, Auslieferung des Caddyfile aus dem Document Root, Überschreiben von `env` durch `Authorization: Basic`. `1.14.0` oder neuer pinnen.
+Ebenfalls behoben: Open Redirect, Umgehung von `request_body_timeout`, Auslieferung des Caddyfile aus dem Document Root, Überschreiben von `env` durch `Authorization: Basic`. `1.14.1` oder neuer pinnen.
 
 > **PHP-8.6-Falle (ab 1.14.0):** Tags ohne PHP-Suffix zeigen jetzt auf PHP 8.6, dessen Images weder `mbstring` noch PECL enthalten: Extensions über `install-php-extensions` installieren. Das Suffix `-php8.5-` beibehalten, um bei PHP 8.5 zu bleiben.
 
@@ -94,7 +104,8 @@ ls -la /app/public/
     }
 
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
@@ -107,7 +118,7 @@ example.com {
     # TLS-Konfiguration
     tls {
         protocols tls1.3
-        curves x25519 secp384r1
+        curves x25519mlkem768 x25519 secp384r1
     }
 
     php_server
@@ -167,6 +178,8 @@ example.com {
 example.com {
     root * /app/public
 
+    # Nicht im offiziellen Image: erfordert einen eigenen xcaddy-Build
+    # mit github.com/mholt/caddy-ratelimit
     # Rate Limit: 100 Anfragen pro Minute pro IP
     rate_limit {
         zone dynamic_zone {
@@ -183,16 +196,19 @@ example.com {
 #### Admin-API-Absicherung
 
 ```
-# Caddyfile - Admin API in Produktion deaktivieren
+# Caddyfile - Admin-API in Produktion absichern
 {
-    # Option 1: Vollstaendig deaktivieren
-    admin off
+    # Option 1 (empfohlen): nur an localhost binden
+    admin localhost:2019
 
-    # Option 2: Nur an localhost binden (fuer Monitoring)
-    # admin localhost:2019
+    # Option 2: komplett deaktivieren. Bricht den HEALTHCHECK des Images
+    # (curl :2019/metrics), `reload` und den Worker-Neustart:
+    # dann den HEALTHCHECK überschreiben.
+    # admin off
 
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 ```
@@ -201,7 +217,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - Non-Root FrankenPHP
-FROM dunglas/frankenphp:1.14.0-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.1-php8.5-bookworm
 
 # Erweiterungen installieren
 RUN install-php-extensions pdo_pgsql intl opcache
@@ -293,7 +309,7 @@ upload_max_filesize = 10M
 
 | Anti-Pattern | Problem | Loesung |
 |--------------|---------|---------|
-| Admin API auf 0.0.0.0 | Remote-Konfigurationsmanipulation | admin off oder localhost:2019 |
+| Admin API auf 0.0.0.0 | Remote-Konfigurationsmanipulation | `localhost:2019` (`admin off` braucht einen eigenen HEALTHCHECK) |
 | Als Root laufen | Privilege-Escalation-Risiko | USER www-data im Dockerfile |
 | Keine Sicherheitsheader | XSS, Clickjacking, MIME-Sniffing | Umfassenden Header-Block hinzufuegen |
 | TLS 1.2 erlaubt | Schwaechere Cipher Suites moeglich | protocols tls1.3 erzwingen |

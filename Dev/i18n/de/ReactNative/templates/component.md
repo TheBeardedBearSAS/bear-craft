@@ -132,26 +132,26 @@ import { render, fireEvent } from '@testing-library/react-native';
 import { {{COMPONENT_NAME}} } from './{{COMPONENT_NAME}}';
 
 describe('{{COMPONENT_NAME}}', () => {
-  it('renders correctly', () => {
-    const { getByText } = render(
+  it('renders correctly', async () => {
+    const { getByText } = await render(
       <{{COMPONENT_NAME}} prop1="test" onAction={() => {}} />
     );
     expect(getByText('test')).toBeTruthy();
   });
 
-  it('calls onAction when pressed', () => {
+  it('calls onAction when pressed', async () => {
     const onAction = jest.fn();
-    const { getByText } = render(
+    const { getByText } = await render(
       <{{COMPONENT_NAME}} prop1="test" onAction={onAction} />
     );
 
-    fireEvent.press(getByText('test'));
+    await fireEvent.press(getByText('test'));
 
     expect(onAction).toHaveBeenCalledTimes(1);
   });
 
-  it('renders children', () => {
-    const { getByText } = render(
+  it('renders children', async () => {
+    const { getByText } = await render(
       <{{COMPONENT_NAME}} prop1="test" onAction={() => {}}>
         <Text>Child</Text>
       </{{COMPONENT_NAME}}>

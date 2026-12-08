@@ -93,7 +93,7 @@ Para **GitHub Actions** (`.github/workflows/hcloud-deploy.yml`):
 
 Para **GitLab CI** (`.gitlab-ci.yml`):
 - Usar stages: build, deploy-staging, test, deploy-prod
-- Instalar hcloud CLI via curl/pip
+- Instalar o hcloud CLI a partir do arquivo oficial das releases (ou usar a imagem Docker `hetznercloud/cli`)
 - Usar variaveis protegidas para HCLOUD_TOKEN
 
 ### Passo 4: Gerar Scripts de Deployment

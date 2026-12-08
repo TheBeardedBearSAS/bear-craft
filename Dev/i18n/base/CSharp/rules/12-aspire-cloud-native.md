@@ -441,27 +441,37 @@ _logger.LogInformation(
 // - Service connections
 ```
 
-### Kubernetes with Aspirate
+### Kubernetes (Aspire CLI)
 
 ```bash
-# Install aspirate
-dotnet tool install -g aspirate
-
-# Generate Kubernetes manifests
-aspirate generate
-
-# Apply to cluster
-kubectl apply -f ./aspirate-output/
+# Add the Aspire.Hosting.Kubernetes integration (Helm 4+ required on PATH)
+aspire add kubernetes
 ```
 
-### Docker Compose (Development)
+```csharp
+// AppHost
+builder.AddKubernetesEnvironment("k8s");
+```
 
 ```bash
-# Generate docker-compose from Aspire manifest
-aspirate generate --output-format compose
+# Generate a Helm chart without deploying (use `aspire deploy` to apply it)
+aspire publish -o k8s-artifacts
+```
 
-# Run
-docker-compose up
+### Docker Compose
+
+```bash
+aspire add docker
+```
+
+```csharp
+// AppHost
+builder.AddDockerComposeEnvironment("compose");
+```
+
+```bash
+# Writes docker-compose.yaml and an unfilled .env to aspire-output/
+aspire publish
 ```
 
 ## Best Practices

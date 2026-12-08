@@ -10,8 +10,8 @@
 | PHPCompatibilityWP | current stable (verify on Packagist) | PHP version compatibility (`testVersion`) | Zero errors |
 | PHPStan + `szepeviktor/phpstan-wordpress` | 2.0.4 | Static analysis with WordPress awareness | Level 6 minimum, target 8+ |
 | `php-stubs/wordpress-stubs` | 7.1.2 | WordPress symbols for analysis | Required by PHPStan setup |
-| `@wordpress/eslint-plugin` via `wp-scripts lint-js` | 28.1.0 | JS and block editor lint | Zero warnings |
-| Stylelint via `wp-scripts lint-style` | bundled with `@wordpress/scripts` 37.1.0 | CSS / SCSS lint | Zero errors |
+| `@wordpress/eslint-plugin` via `wp-scripts lint-js` | 29.0.0 | JS and block editor lint | Zero warnings |
+| Stylelint via `wp-scripts lint-style` | bundled with `@wordpress/scripts` 37.3.0 | CSS / SCSS lint | Zero errors |
 | Plugin Check (PCP) | WordPress.org plugin | Guidelines, security, i18n, performance checks | No errors before release |
 | `composer audit`, `npm audit` | n/a | Dependency vulnerabilities | No moderate or higher |
 
@@ -88,7 +88,14 @@ docker compose exec app npx wp-scripts format --check   # Prettier via @wordpres
 docker compose exec app npx tsc --noEmit                # when TypeScript is used
 ```
 
-`wp-scripts lint-js` uses `@wordpress/eslint-plugin` recommended rules; keep `.eslintrc.js` (or `eslint.config.js`) minimal and extend `plugin:@wordpress/eslint-plugin/recommended`.
+`wp-scripts lint-js` uses the `@wordpress/eslint-plugin` recommended rules. `@wordpress/scripts` 37.3.0 ships ESLint 10, which does not support `.eslintrc.*` files: keep a minimal flat config.
+
+```js
+// eslint.config.mjs
+import wordpress from '@wordpress/eslint-plugin';
+
+export default [ ...wordpress.configs.recommended ];
+```
 
 ## Plugin Check (PCP)
 
@@ -158,4 +165,4 @@ Use Lefthook or Husky to run `phpcs` and `wp-scripts lint-js` on staged files an
 - https://wordpress.org/plugins/plugin-check/
 - https://developer.wordpress.org/block-editor/reference-guides/packages/packages-scripts/
 - https://developer.wordpress.org/block-editor/reference-guides/packages/packages-eslint-plugin/
-- https://packagist.org/ (versions verified 2026-11-10)
+- https://packagist.org/ (versions verified 2026-12-07)

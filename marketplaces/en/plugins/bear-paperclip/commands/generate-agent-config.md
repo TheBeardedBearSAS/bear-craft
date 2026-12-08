@@ -19,10 +19,10 @@ Produce a well-formed payload for hiring a Paperclip agent. Paperclip does **not
 
 Ask in order:
 - Target `companyId` (must exist — see `/bear-paperclip:setup-company` or `paperclipai company list`)
-- `adapterType` — one of the registered types (e.g. `claude_local`, `codex_local`, `gemini_local`, `cursor_local`, `opencode_local`, `pi_local`). The `agentConfigurationDoc` of the chosen adapter tells you which sub-fields are accepted.
+- `adapterType` — one of the registered types (e.g. `claude_local`, `codex_local`, `gemini_local`, `cursor`, `opencode_local`, `pi_local`). The `agentConfigurationDoc` of the chosen adapter tells you which sub-fields are accepted.
 - Agent display name (`$1`)
 - Role / title (e.g. "Senior TypeScript engineer")
-- Goal to associate (optional; get from `paperclipai company get --id <companyId>`)
+- Goal to associate (optional; get from `paperclipai company get <companyId>`)
 - Model id (must be in the adapter's `models` list)
 - Budget (tokens, optional; set a **hard** limit if you want enforcement)
 - Adapter-specific configuration: `cwd`, `model`, `extraArgs`, `env`, `workspaceStrategy`, `timeoutSec`, `graceSec`, and any adapter-specific flags (e.g. `dangerouslySkipPermissions` for `claude_local`)
@@ -63,7 +63,7 @@ Ask in order:
 
 **B — API:**
 ```bash
-paperclipai agent list                      # confirm the company is reachable
+paperclipai agent list -C <companyId>                      # confirm the company is reachable
 curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
   -H "Content-Type: application/json" \
   -H "Cookie: <session cookie from the dashboard>" \
@@ -75,9 +75,9 @@ curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
 ### 4. Verify
 
 ```bash
-paperclipai agent list
-paperclipai agent get --id <agentId>
-paperclipai activity list       # look for 'agent.hired'
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
+paperclipai activity list -C <companyId>       # look for 'agent.hired'
 ```
 
 ## Post-draft checklist

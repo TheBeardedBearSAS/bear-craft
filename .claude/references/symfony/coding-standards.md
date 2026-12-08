@@ -8,16 +8,16 @@ Le projet suit strictement :
 1. **PER-CS 3.0** : Standard PHP officiel
 2. **@Symfony** : Conventions Symfony
 3. **@Symfony:risky** : Regles strictes Symfony
-4. **@PHP84Migration** + **@PHP85Migration** : Modernisation PHP 8.4+ / 8.5+
+4. **@PHP8x5Migration** : Modernisation PHP 8.4+ / 8.5+
 
 Configuration : `.php-cs-fixer.dist.php`
 
 ### Versions Requises (2026)
 
-- **PHP**: 8.4+ minimum (Symfony 8.1 requiert PHP 8.4+) — **8.5 recommandé** (pipe operator, clone with, #[\NoDiscard], stable depuis nov. 2025)
-- **Symfony**: 8.1.x (stable 8.1 (mai 2026, recommandée)) ou 7.4 LTS
+- **PHP**: 8.4+ minimum (Symfony 8.2 requiert PHP 8.4+) — **8.5 recommandé** (pipe operator, clone with, #[\NoDiscard], stable depuis nov. 2025)
+- **Symfony**: 8.2.x (stable, recommandée) ou 7.4 LTS
 
-**Source:** https://symfony.com/releases/8.1
+**Source:** https://symfony.com/releases/8.2
 
 ### Support Timeline Symfony
 
@@ -26,11 +26,11 @@ Configuration : `.php-cs-fixer.dist.php`
 | **6.4** | LTS | Nov. 2026 | Nov. 2027 | ⚠️ Fin des correctifs de bugs en nov. 2026 — migrer vers 7.4 LTS |
 | **7.4** | LTS | Nov. 2028 | Nov. 2029 | ✅ Recommandée (LTS) |
 | **8.0** | Standard | Juil. 2026 | Juil. 2026 | ❌ EOL (juil. 2026) — ne pas utiliser |
-| **8.1** | Standard | Jan. 2027 | Jan. 2027 | ✅ Recommandée (dernière stable) — non LTS, fin de support jan. 2027 |
-| **8.2** | Standard | Juil. 2027 | Juil. 2027 | ⏳ Sortie prévue nov. 2026 |
+| **8.1** | Standard | Jan. 2027 | Jan. 2027 | ✅ Supportée — non LTS, fin de support jan. 2027 |
+| **8.2** | Standard | Juil. 2027 | Juil. 2027 | ✅ Recommandée (dernière stable, 8.2.0) |
 | **8.4** | LTS (attendue) | ~Nov. 2030 | ~Nov. 2031 | ⏳ Sortie prévue nov. 2027 |
 
-**Règle :** démarrer un nouveau projet sur **7.4 LTS** (support jusqu'à 2029) ou **8.1** (dernière stable). Ne jamais choisir **8.0** (EOL juillet 2026) ; la **6.4 LTS** n'a plus de correctifs de bugs à partir de nov. 2026.
+**Règle :** démarrer un nouveau projet sur **7.4 LTS** (support jusqu'à 2029) ou **8.2** (dernière stable). Ne jamais choisir **8.0** (EOL juillet 2026) ; la **6.4 LTS** n'a plus de correctifs de bugs à partir de nov. 2026.
 
 **Source:** https://symfony.com/releases
 
@@ -550,5 +550,10 @@ Source : https://github.com/symfony/symfony/blob/8.1/UPGRADE-8.1.md
 | ErrorHandler | `SerializerErrorRenderer` sert les documents RFC 9457 en `application/problem+json` | Adapter les clients/tests qui attendent `application/json` |
 | HttpClient | Les redirections https vers http ne sont plus suivies (la réponse 3xx est retournée) | Requêter soi-même l'info `redirect_url` si nécessaire |
 | JsonStreamer | Alias d'autowiring `JsonStreamWriter` / `JsonStreamReader` dépréciés | Typer avec `StreamWriterInterface` / `StreamReaderInterface` |
+| DependencyInjection / EventDispatcher | `AsDecorator::$priority` et `AsEventListener::$priority` deviennent `?int` (défaut `null`, rupture BC) | Lire `$attribute->priority ?? 0` |
+| DependencyInjection | `ServicesResetter::reset()` gagne l'argument `bool $shutdown = false` (rupture BC) ; étendre `ServicesResetter` est déprécié | Implémenter `ServicesResetterInterface` |
+| SecurityBundle | Règle `access_control` avec plusieurs `roles`, ou avec `allow_if` et `roles` : dépréciée | Utiliser `allow_if` ou la hiérarchie de rôles |
+| Scheduler | Ne pas définir `scheduler.use_messenger_routing` est déprécié (défaut `true` en 9.0) | Définir l'option explicitement |
+| DoctrineBridge | `DoctrineCloseConnectionMiddleware` et `DoctrineOpenTransactionLoggerMiddleware` dépréciés | Utiliser les variantes `DoctrineDbal*` (ordre des arguments différent) |
 
 Source : https://github.com/symfony/symfony/blob/8.2/UPGRADE-8.2.md

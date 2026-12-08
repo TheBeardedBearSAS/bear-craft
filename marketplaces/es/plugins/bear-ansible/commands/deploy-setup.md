@@ -121,9 +121,15 @@ dependencies:
   galaxy: requirements.yml
   python: requirements.txt
   system: bindep.txt
+  ansible_core:
+    package_pip: ansible-core==2.22.1
+  ansible_runner:
+    package_pip: ansible-runner
+  python_interpreter:
+    package_system: python3
 images:
   base_image:
-    name: quay.io/ansible/ansible-runner:latest
+    name: registry.fedoraproject.org/fedora:44
 additional_build_steps:
   append_final:
     - RUN pip3 install --upgrade pip

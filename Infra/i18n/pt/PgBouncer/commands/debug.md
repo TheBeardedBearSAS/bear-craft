@@ -79,8 +79,8 @@ Sintoma: {sintoma}
   │   ├── Credenciais erradas → Atualizar userlist.txt
   │   └── Erro auth_query → Verificar funcao de lookup
   ├── Erro de transaction mode?
-  │   ├── Prepared statement → DISCARD ALL ou desabilitar no ORM
-  │   ├── SET/variaveis de sessao → Usar server_reset_query
+  │   ├── Prepared statement → max_prepared_statements, modo session ou desabilitar no ORM
+  │   ├── SET/variaveis de sessao → SET LOCAL ou modo session
   │   └── LISTEN/NOTIFY → Mudar para session mode
   └── Conectividade com servidor?
       ├── PG max_connections atingido → Reduzir pool_size

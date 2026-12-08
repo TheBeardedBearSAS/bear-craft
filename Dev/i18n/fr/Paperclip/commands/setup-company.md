@@ -58,19 +58,19 @@ Deux chemins sont possibles selon le contexte de déploiement :
 
 **A — Revendication via navigateur (instance privée / auto-hébergée non revendiquée) :** Si l'instance n'a pas encore été revendiquée, ouvrir `http://localhost:3100` dans un navigateur. Un écran de premier démarrage devrait apparaître, permettant de configurer le compte administrateur initial directement. Utiliser ce chemin si l'instance vient d'être déployée et n'a pas d'opérateur existant.
 
-**B — Bootstrap CLI :** Exécuter la commande CLI pour créer le compte opérateur initial de façon programmatique :
+**B — Bootstrap CLI (mode `authenticated` uniquement) :** générer l'URL d'invitation du premier CEO :
 
 ```bash
-paperclipai auth-bootstrap-ceo
+paperclipai auth bootstrap-ceo
 ```
 
 > **Quel chemin utiliser ?** Si le tableau de bord redirige vers une page de revendication/configuration au premier chargement, utiliser le chemin A. S'il affiche un formulaire de connexion, utiliser le chemin B (ou l'instance possède déjà un opérateur). Consulter `docs.paperclip.ing` pour le comportement exact de votre version.
 
-Cela crée le compte opérateur initial utilisé pour se connecter au tableau de bord. **Révoquer ou faire tourner** après que l'onboarding soit terminé.
+La commande affiche une URL d'invitation (72 h par défaut) servant à créer le premier compte CEO ; elle ne crée pas le compte elle-même. Ne la transmettre que par un canal sûr.
 
 ### 5. Créer l'entreprise
 
-Il n'y a pas de commande CLI pour créer une entreprise de zéro. Deux chemins supportés :
+Outre `paperclipai company create --payload-json <json>`, deux chemins sont supportés :
 
 **A — Tableau de bord (recommandé pour les utilisateurs novices) :**
 - Se connecter à `http://localhost:3100` avec l'opérateur bootstrap
@@ -87,7 +87,7 @@ Dans tous les cas, noter le `companyId` retourné.
 
 ```bash
 paperclipai company list
-paperclipai company get --id <companyId>
+paperclipai company get <companyId>
 ```
 
 ### 7. Vérifier la disponibilité de l'adaptateur
@@ -107,8 +107,8 @@ Paperclip n'embauche **pas** d'agents depuis un fichier YAML via CLI (à la v202
 Après l'embauche, l'inspecter :
 
 ```bash
-paperclipai agent list
-paperclipai agent get --id <agentId>
+paperclipai agent list -C <companyId>
+paperclipai agent get <agentId>
 ```
 
 ### 9. Boîte de réception des approbations
@@ -116,11 +116,11 @@ paperclipai agent get --id <agentId>
 Tester les approbations :
 
 ```bash
-paperclipai approval list
+paperclipai approval list -C <companyId>
 # quand une requête est en attente :
-paperclipai approval approve --id <approvalId>
+paperclipai approval approve <approvalId>
 # ou rejeter / demander-révision / commenter
-paperclipai approval reject --id <approvalId> --reason "<raison courte>"
+paperclipai approval reject <approvalId> --decision-note "<raison courte>"
 ```
 
 ### 10. Optionnel — installer un plugin
@@ -136,7 +136,7 @@ paperclipai plugin enable <pluginKey>
 ### 11. Activité & audit
 
 ```bash
-paperclipai activity list
+paperclipai activity list -C <companyId>
 # filtrer par entreprise, plage de dates, etc.
 ```
 

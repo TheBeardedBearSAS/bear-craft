@@ -41,10 +41,10 @@ pip-audit
 
 # Or safety (alternative)
 pip install safety
-safety check -r requirements.txt
+safety scan  # account required
 
-# Or with native pip (Python 3.12+)
-pip audit
+# Or with uv (experimental)
+uv audit
 ```
 
 ### Step 3: Check for Updates

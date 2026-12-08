@@ -8,12 +8,12 @@ Complete guide to all dependencies required for Bear Craft.
 
 ### 1. Node.js (22+)
 
-Required for NPX installation and CLI tools. Node 20 reached EOL on April 30, 2026 — use Node 26 (Active LTS since 2026-10-28), Node 24 or Node 22 (both Maintenance LTS; Node 22 reaches EOL on 2027-04-30).
+Required for NPX installation and CLI tools. Node 20 reached EOL on April 30, 2026 — use Node 26 (Active LTS since 2026-10-28), Node 24 or Node 22 (both Maintenance LTS; Node 22 reaches EOL on 2027-04-30). Security floor: at least 22.23.5, 24.22.3 or 26.13.1 ([November 2026 security releases](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases)).
 
 | OS | Installation Command |
 |----|----------------------|
 | **macOS** | `brew install node` |
-| **Ubuntu/Debian** | `curl -fsSL https://deb.nodesource.com/setup_22.x \| sudo -E bash - && sudo apt-get install -y nodejs` |
+| **Ubuntu/Debian** | `curl -fsSL https://deb.nodesource.com/setup_26.x \| sudo -E bash - && sudo apt-get install -y nodejs` |
 | **Windows WSL** | Same as Ubuntu |
 | **Arch Linux** | `sudo pacman -S nodejs npm` |
 
@@ -270,8 +270,8 @@ Then install the Claude Code plugin:
 
 | Tool | Minimum Version | Recommended |
 |------|-----------------|-------------|
-| Node.js | 22.0 | 22.x LTS (24.x LTS recommandé) |
-| npm | 9.0 | 10.x |
+| Node.js | 22.0 | 26.x (Active LTS) |
+| npm | 10.0 | 11.x |
 | yq | 4.0 | 4.40+ |
 | Git | 2.0 | 2.40+ |
 | Docker | 20.0 | 24.x |
@@ -338,8 +338,8 @@ newgrp docker
 # Use nvm to manage Node versions
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
 source ~/.bashrc
-nvm install 22
-nvm use 22
+nvm install 26
+nvm use 26
 ```
 
 > ⚠️ **Security Note:** The NVM installation above uses the official method from nvm-sh. Consider reviewing the script before installation or using alternative methods like package managers.

@@ -9,11 +9,11 @@ Este directorio contiene las reglas, comandos, skills y plantillas de Bear-Craft
 
 | Herramienta | Versión |
 |---|---|
-| Node.js | 22+ LTS |
-| TypeScript | 5.x (strict) |
+| Node.js | 24.11+ LTS |
+| TypeScript | 7.0+ (monorepo original; los plugins generados fijan ^5.7.3) |
 | pnpm | 9.15+ |
 | React | 19+ (web UI) |
-| Vitest | 4.1+ |
+| Vitest | 5.0+ (original; los plugins generados fijan ^3.0.5) |
 | PostgreSQL | 15+ (o embebido para dev) |
 | Paperclip | 2026.1202.0+ |
 

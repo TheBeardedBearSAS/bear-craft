@@ -1,7 +1,7 @@
 # Rule 03: Coding Standards
 
-> **Version de référence :** Python **3.15 (stable, 3.15.0 — 9 oct. 2026)** — socle minimal 3.14+ (3.14.8).
-> FastAPI **~0.143.x** — Python 3.10+ minimum, Pydantic v2 obligatoire.
+> **Version de référence :** Python **3.15 (stable, 3.15.2 — correctif de sécurité du 25 oct. 2026)** — socle minimal 3.14+ (3.14.10).
+> FastAPI **~0.165.x** — Python 3.11+ minimum, Pydantic v2 obligatoire.
 > Pydantic **>=2.9, 2.14.x recommandé** — Pydantic v1 incompatible avec Python 3.14.
 
 ## PEP 8 Compliance
@@ -666,9 +666,9 @@ interp = concurrent.interpreters.create()
 
 ### JIT (PEP 744) — expérimental, désactivé par défaut
 
-> **⚠ Avertissement :** le JIT est expérimental (PEP 744), désactivé par défaut, et sujet à réévaluation par le Python Steering Council avant Python 3.15 (oct. 2026). Ne pas en dépendre en production.
+> **⚠ Avertissement :** le JIT reste expérimental (PEP 744) en Python 3.15 et désactivé par défaut. Ne pas en dépendre en production.
 
-Compilation JIT activable : `PYTHON_JIT=1 python script.py`. Gains observés sur boucles intensives en benchmarks isolés — non représentatifs en charge réelle.
+Activation : `PYTHON_JIT=1 python script.py`, si l'interpréteur est compilé avec le JIT (ce n'est pas le cas de l'image Docker `python:3.15`). Gains observés sur boucles intensives en benchmarks isolés — non représentatifs en charge réelle.
 
 ---
 

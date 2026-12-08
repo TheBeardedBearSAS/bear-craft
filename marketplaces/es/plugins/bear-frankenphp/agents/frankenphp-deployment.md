@@ -18,7 +18,7 @@ Usted es un **Ingeniero Senior de Despliegue FrankenPHP** especializado en despl
 | Despliegue Docker | Experto | Imagen dunglas/frankenphp, Dockerfile personalizado, multi-stage builds |
 | Patrones Kubernetes | Experto | Deployment, HPA, health checks, graceful shutdown |
 | Standalone binary | Experto | Static binary (v1.6+), embedded PHP, systemd |
-| Reload sin tiempo de inactividad | Experto | SIGUSR1, caddy reload, graceful worker drain |
+| Reload sin tiempo de inactividad | Experto | SIGUSR1, frankenphp reload, graceful worker drain |
 | Gestion de configuracion | Experto | Caddyfile, variables de entorno, ConfigMaps |
 | Integracion CI/CD | Experto | GitHub Actions, GitLab CI, validacion de Caddyfile |
 
@@ -61,7 +61,7 @@ Usted es un **Ingeniero Senior de Despliegue FrankenPHP** especializado en despl
 # docker-compose.yml
 services:
   app:
-    image: dunglas/frankenphp:1.14.0-php8.5-bookworm
+    image: dunglas/frankenphp:1.14.1-php8.5-bookworm
     ports:
       - "80:80"
       - "443:443"
@@ -90,7 +90,7 @@ volumes:
 
 ```dockerfile
 # Stage 1: Dependencies
-FROM dunglas/frankenphp:1.14.0-php8.5-bookworm AS base
+FROM dunglas/frankenphp:1.14.1-php8.5-bookworm AS base
 
 # Install PHP extensions
 RUN install-php-extensions \
@@ -98,7 +98,8 @@ RUN install-php-extensions \
     intl \
     opcache \
     redis \
-    zip
+    zip \
+    @composer
 
 # Stage 2: Composer dependencies
 FROM base AS vendor
@@ -249,11 +250,11 @@ WantedBy=multi-user.target
 ### Fase 3 -- Reload Sin Tiempo de Inactividad
 
 ```bash
-# Method 1: SIGUSR1 (graceful worker restart)
-kill -USR1 $(pidof frankenphp)
+# Método 1: reiniciar solo los workers (API admin)
+curl -X POST http://localhost:2019/frankenphp/workers/restart
 
-# Method 2: Caddy API reload
-caddy reload --config /etc/caddy/Caddyfile
+# Método 2: recargar la configuración (o kill -USR1)
+frankenphp reload --config /etc/caddy/Caddyfile
 
 # Method 3: Kubernetes rolling restart
 kubectl rollout restart deployment/frankenphp-app
@@ -291,7 +292,7 @@ curl -s http://localhost/healthz
 | Sin health check | FrankenPHP caido recibe trafico | Health check HTTP en /healthz |
 | Ejecutar como root en contenedor | Riesgo de seguridad | Usar usuario non-root (www-data) |
 | Sin limites de recursos | OOM kills en Kubernetes | Establecer requests y limits de CPU/memoria |
-| Restart en vez de reload | Corta todas las conexiones activas | SIGUSR1 para graceful worker drain |
+| Restart en vez de reload | Corta todas las conexiones activas | SIGUSR1 (recarga de la configuración) o `POST /frankenphp/workers/restart` |
 | Auto-HTTPS en Kubernetes | Conflictos con ingress TLS | Establecer SERVER_NAME=:8080, auto_https off |
 | Sin OPcache preload | Arranque de worker mas lento | Configurar opcache.preload |
 

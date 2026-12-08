@@ -4,8 +4,8 @@
 
 | Ítem | Estándar |
 |---|---|
-| Node.js | 20+ (LTS) |
-| TypeScript | 5.7+ |
+| Node.js | 24.11+ (LTS) |
+| TypeScript | 7.0+ (monorepo original; los plugins generados fijan ^5.7.3) |
 | Gestor de paquetes | pnpm 9.15+ (monorepo workspace) |
 | Sistema de módulos | Solo ESM (`"type": "module"`) |
 

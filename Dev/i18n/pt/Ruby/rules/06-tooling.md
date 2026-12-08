@@ -10,7 +10,7 @@ O Rails 8 gera um `Dockerfile` pronto para produção. Fixe a versão do Ruby po
 
 ```dockerfile
 # syntax=docker/dockerfile:1
-ARG RUBY_VERSION=4.0.9
+ARG RUBY_VERSION=4.0.10
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
 WORKDIR /rails
@@ -19,23 +19,32 @@ RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
-ENV RAILS_ENV="production" \
-    BUNDLE_DEPLOYMENT="1" \
+ENV BUNDLE_DEPLOYMENT="1" \
     BUNDLE_PATH="/usr/local/bundle" \
     BUNDLE_WITHOUT="development"
 
 FROM base AS build
+ENV RAILS_ENV="production"
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential git libpq-dev libyaml-dev pkg-config
 
-COPY Gemfile Gemfile.lock ./
+COPY Gemfile Gemfile.lock .ruby-version ./
 RUN bundle install && rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache
 
 COPY . .
 RUN bundle exec bootsnap precompile app/ lib/
 RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
 
+FROM base AS dev
+ENV BUNDLE_DEPLOYMENT="0" \
+    BUNDLE_WITHOUT=""
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y build-essential git libpq-dev libyaml-dev pkg-config vim-tiny
+COPY Gemfile Gemfile.lock .ruby-version ./
+RUN bundle install
+
 FROM base
+ENV RAILS_ENV="production"
 COPY --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --from=build /rails /rails
 
@@ -58,11 +67,12 @@ services:
   app:
     build:
       context: .
-      target: base
+      target: dev
     command: bin/rails server -b 0.0.0.0
     environment:
-      RAILS_ENV: development
-      DATABASE_URL: postgres://postgres:postgres@db:5432/app_development
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: postgres
     volumes:
       - .:/rails
       - bundle:/usr/local/bundle
@@ -89,6 +99,8 @@ volumes:
   pgdata:
 ```
 
+O estágio `dev` adiciona as ferramentas de compilação e instala todos os grupos de gems. O compose não define `RAILS_ENV` nem `DATABASE_URL`: qualquer uma delas pode apontar a suíte de testes para o banco de desenvolvimento. Execute `docker compose exec app bin/rails db:prepare` na primeira inicialização.
+
 Ajuste a imagem e a versão do banco de dados para a escolha real do projeto (PostgreSQL, MySQL ou SQLite).
 
 ---
@@ -97,10 +109,12 @@ Ajuste a imagem e a versão do banco de dados para a escolha real do projeto (Po
 
 | Item | Prática |
 |------|---------|
-| `.ruby-version` | Fonte única da verdade (por exemplo `4.0.9`) |
+| `.ruby-version` | Fonte única da verdade (por exemplo `4.0.10`) |
 | `Gemfile` | `ruby file: ".ruby-version"` |
 | Docker | `ARG RUBY_VERSION` corresponde a `.ruby-version` |
 | Gerenciadores locais | mise, rbenv ou asdf são opcionais; o Docker é a referência |
+
+Ruby 4.0.10 ou posterior: corrige sete falhas de segurança de memória em `Regexp` e na conversão de maiúsculas e minúsculas de `String` (aviso de 18/11/2026).
 
 ```ruby
 # Gemfile

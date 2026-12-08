@@ -45,7 +45,7 @@ project-root/
 │   ├── auth/
 │   │   └── callback.ts           # GET /api/auth/callback
 │   └── health.ts                 # GET /api/health
-├── vercel.json                   # functions block: memory, maxDuration, regions
+├── vercel.json                   # functions block: maxDuration, regions
 └── package.json
 ```
 
@@ -54,7 +54,6 @@ project-root/
 {
   "functions": {
     "api/webhook.ts": {
-      "memory": 1024,
       "maxDuration": 30
     }
   }
@@ -145,7 +144,7 @@ project-root/
 | `redirects` | HTTP redirect, changes the URL | Array of `{ source, destination, permanent }` |
 | `headers` | Attach response headers by path pattern | Array of `{ source, headers: [{ key, value }] }` — security headers (rule 11) belong here for static routes |
 | `regions` | Pin Serverless Function execution region(s) | Array of region codes (e.g. `["iad1"]`); co-locate with the primary database |
-| `functions` | Per-function runtime config | Keyed by glob path; `memory`, `maxDuration`, `runtime` |
+| `functions` | Per-function runtime config | Keyed by glob path; `maxDuration`, `regions`, `runtime` (npm package of a Runtime, with version); `memory` is set in the dashboard |
 | `crons` | Scheduled invocations (legacy Cron Jobs, superseded by Schedules) | Array of `{ path, schedule }`; standard 5-field cron syntax, UTC; max 100 per project |
 
 Example combining several sections:
@@ -164,7 +163,7 @@ Example combining several sections:
     }
   ],
   "functions": {
-    "api/**/*.ts": { "memory": 1024, "maxDuration": 15 }
+    "api/**/*.ts": { "maxDuration": 15 }
   },
   "regions": ["iad1"],
   "crons": [

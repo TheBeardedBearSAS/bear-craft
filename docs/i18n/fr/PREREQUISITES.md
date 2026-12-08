@@ -6,21 +6,21 @@ Guide complet de toutes les dépendances requises pour Bear Craft.
 
 ## Dépendances Obligatoires
 
-### 1. Node.js (20+)
+### 1. Node.js (22+)
 
-Requis pour l'installation NPX et les outils CLI.
+Requis pour l'installation NPX et les outils CLI. Version minimale de sécurité : 22.23.5, 24.22.3 ou 26.13.1 ([correctifs de novembre 2026](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases)).
 
 | OS | Commande d'Installation |
 |----|-------------------------|
 | **macOS** | `brew install node` |
-| **Ubuntu/Debian** | `curl -fsSL https://deb.nodesource.com/setup_22.x \| sudo -E bash - && sudo apt-get install -y nodejs` |
+| **Ubuntu/Debian** | `curl -fsSL https://deb.nodesource.com/setup_26.x \| sudo -E bash - && sudo apt-get install -y nodejs` |
 | **Windows WSL** | Identique à Ubuntu |
 | **Arch Linux** | `sudo pacman -S nodejs npm` |
 
 **Vérification :**
 ```bash
-node --version   # Doit être v20.x ou supérieur
-npm --version    # Doit être v9.x ou supérieur
+node --version   # Doit être v22.x ou supérieur
+npm --version    # Doit être v10.x ou supérieur
 ```
 
 ---
@@ -236,8 +236,8 @@ fi
 
 | Outil | Version Minimum | Recommandée |
 |-------|-----------------|-------------|
-| Node.js | 20.0 | 20.x LTS |
-| npm | 9.0 | 10.x |
+| Node.js | 22.0 | 26.x (Active LTS) |
+| npm | 10.0 | 11.x |
 | yq | 4.0 | 4.40+ |
 | Git | 2.0 | 2.40+ |
 | Docker | 20.0 | 24.x |
@@ -304,8 +304,8 @@ newgrp docker
 # Utiliser nvm pour gérer les versions de Node
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
 source ~/.bashrc
-nvm install 22
-nvm use 22
+nvm install 26
+nvm use 26
 ```
 
 ---

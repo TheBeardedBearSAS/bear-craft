@@ -174,12 +174,11 @@ parameters:
 
     ignoreErrors:
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder#'
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
 
     excludePaths:
         - app/Console/Kernel.php
-
-    checkMissingIterableValueType: false
-    checkGenericClassInNonGenericObjectType: false
 
     treatPhpDocTypesAsCertain: false
 
@@ -260,7 +259,7 @@ return RectorConfig::configure()
 }
 ```
 
-> **Pest 5 vs 4:** Pest 5 requires PHP ^8.4 and PHPUnit 13 (`pest-plugin-laravel` 5.x requires Laravel ^13.23). On PHP 8.3, stay on `pestphp/pest ^4.0` + `pest-plugin-laravel ^4.0` (the Laravel 13 skeleton values, PHPUnit ^12.0) — never mix majors. Larastan 3.x (`^3.14`) supports Laravel 11/12/13 and PHPStan ^2.3; Larastan 2.x is no longer suitable. Sources: https://laravel.com/docs/13.x/upgrade, https://packagist.org/packages/pestphp/pest
+> **Pest 5 vs 4:** Pest 5 requires PHP ^8.4 and PHPUnit 13 (`pest-plugin-laravel` 5.x requires Laravel ^13.23). On PHP 8.3, stay on `pestphp/pest ^4.0` + `pest-plugin-laravel ^4.0` (the Laravel 13 upgrade guide values, PHPUnit ^12.0; the skeleton ships PHPUnit, not Pest) — never mix majors. Larastan 3.x (`^3.14`) supports Laravel 11/12/13 and PHPStan ^2.3; Larastan 2.x is no longer suitable. Sources: https://laravel.com/docs/13.x/upgrade, https://packagist.org/packages/pestphp/pest
 
 ### Production
 
@@ -268,7 +267,7 @@ return RectorConfig::configure()
 {
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.0",
+        "laravel/framework": "^13.45",
         "laravel/sanctum": "^4.0",
         "laravel/horizon": "^5.24",
         "laravel/telescope": "^5.0",

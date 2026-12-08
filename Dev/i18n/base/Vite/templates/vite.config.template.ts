@@ -11,7 +11,7 @@ import { defineConfig } from 'vite'
 export default defineConfig(({ mode, command }) => ({
   plugins: [
     // {{CUSTOM_PLUGINS}} — import from ./vite-plugins/vite-plugin-{{purpose}}.ts, one per concern
-    // {{IF_SHAPE_LIBRARY}} dts({ rollupTypes: true }),
+    // {{IF_SHAPE_LIBRARY}} dts({ bundleTypes: true }), // requires @microsoft/api-extractor
   ],
 
   resolve: {

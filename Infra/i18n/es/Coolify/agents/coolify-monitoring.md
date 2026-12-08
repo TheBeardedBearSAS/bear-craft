@@ -328,6 +328,9 @@ Tiempo estimado: 15-30 minutos
 1. Aprovisionar nuevo VPS (mismas especificaciones)
 2. Instalar Coolify: curl -fsSL https://cdn.coolify.io/install.sh | bash
 3. Restaurar base de datos de Coolify desde backup
+   Antes de restaurar la base de Coolify (misma versión de Coolify): reponer la APP_KEY guardada
+   en /data/coolify/source/.env (conservar una copia fuera del servidor); si no, los secretos son ilegibles.
+   En un servidor de reemplazo, restaurar también las claves de /data/coolify/ssh/keys/.
 4. Reconectar fuentes Git
 5. Restaurar bases de datos de aplicaciones desde S3
 6. Restaurar volumenes desde S3

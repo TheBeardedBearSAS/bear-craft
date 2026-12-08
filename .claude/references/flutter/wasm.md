@@ -18,10 +18,11 @@ Flutter 3.50+ offre un support WebAssembly stable, permettant des performances 2
 |-----------|---------|
 | Flutter | 3.50+ |
 | Dart | 3.14+ |
-| Chrome | 120+ |
-| Edge | 120+ |
-| Firefox | 120+ |
-| Safari | 18+ |
+| Chrome / Edge | 137+ |
+| Firefox | 147+ (opt-in) |
+| Safari | 26.2+ (opt-in) |
+
+Firefox et Safari retombent par défaut sur JavaScript ; activer Wasm à l'initialisation web avec `wasmAllowList: { gecko: true, webkit: true }`. Source : https://docs.flutter.dev/platform-integration/web/wasm
 
 ### Vérification
 
@@ -75,7 +76,7 @@ version: 1.0.0+1
 
 environment:
   sdk: '>=3.14.0 <4.0.0'
-  flutter: '>=3.50.1'
+  flutter: '>=3.50.2'
 
 dependencies:
   flutter:
@@ -380,7 +381,7 @@ void measurePerformance() {
 | Feature | Statut | Alternative |
 |---------|--------|-------------|
 | dart:mirrors | Non supporté | build_runner |
-| dart:io | Non supporté | dart:html, package:http |
+| dart:io | Non supporté | package:web, package:http (`dart:html` est déprécié et incompatible Wasm) |
 | Isolates | Limité | Web Workers |
 | FFI | Non supporté | dart:js_interop |
 
@@ -417,7 +418,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.50.1'
+          flutter-version: '3.50.2'
           channel: 'stable'
 
       - name: Get dependencies

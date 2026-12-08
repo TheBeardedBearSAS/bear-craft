@@ -176,12 +176,11 @@ parameters:
 
     ignoreErrors:
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder#'
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
 
     excludePaths:
         - app/Console/Kernel.php
-
-    checkMissingIterableValueType: false
-    checkGenericClassInNonGenericObjectType: false
 
     treatPhpDocTypesAsCertain: false
 
@@ -262,7 +261,7 @@ return RectorConfig::configure()
 }
 ```
 
-> **Pest 5 vs 4 :** Pest 5 exige PHP ^8.4 et PHPUnit 13 (`pest-plugin-laravel` 5.x requiert Laravel ^13.23). Sur PHP 8.3, rester sur `pestphp/pest ^4.0` + `pest-plugin-laravel ^4.0` (valeurs du skeleton Laravel 13, PHPUnit ^12.0) — ne jamais mélanger les majeures. Larastan 3.x (`^3.14`) supporte Laravel 11/12/13 et PHPStan ^2.3 ; Larastan 2.x ne convient plus. Sources : https://laravel.com/docs/13.x/upgrade, https://packagist.org/packages/pestphp/pest
+> **Pest 5 vs 4 :** Pest 5 exige PHP ^8.4 et PHPUnit 13 (`pest-plugin-laravel` 5.x requiert Laravel ^13.23). Sur PHP 8.3, rester sur `pestphp/pest ^4.0` + `pest-plugin-laravel ^4.0` (valeurs du guide de mise à niveau Laravel 13, PHPUnit ^12.0 ; le skeleton fournit PHPUnit, pas Pest) — ne jamais mélanger les majeures. Larastan 3.x (`^3.14`) supporte Laravel 11/12/13 et PHPStan ^2.3 ; Larastan 2.x ne convient plus. Sources : https://laravel.com/docs/13.x/upgrade, https://packagist.org/packages/pestphp/pest
 
 ### Production
 
@@ -270,7 +269,7 @@ return RectorConfig::configure()
 {
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.0",
+        "laravel/framework": "^13.45",
         "laravel/sanctum": "^4.0",
         "laravel/horizon": "^5.24",
         "laravel/telescope": "^5.0",
@@ -290,7 +289,7 @@ return RectorConfig::configure()
 | Composant | Version | Usage Laravel |
 |-----------|---------|---------------|
 | Docker Engine | 29.10.1 | BuildKit par défaut, SBOM natif |
-| FrankenPHP | 1.14.0 | Alternative moderne à PHP-FPM (Worker mode Octane) |
+| FrankenPHP | 1.14.1 | Alternative moderne à PHP-FPM (Worker mode Octane) |
 | PgBouncer | 1.26.1 | Transaction pooling + prepared statements natifs (CVE-2026-107350 patchée en 1.26.1) |
 
 **FrankenPHP + Laravel Octane** : 2-3× gains performance (Worker mode, HTTP/3, max_requests anti-leak).  

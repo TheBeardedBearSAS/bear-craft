@@ -9,6 +9,7 @@
 # PROCÉDURE DE BUMP : modifier ICI, puis propager dans les fichiers listés, puis
 # `npm run lint:versions` pour garantir l'absence de dérive.
 #
+# 2026-12-07 (audit de fraîcheur --full) : Vercel CLI 68.7.0, Coolify 4.7.10, Kubernetes 1.37.3, OpenTofu 1.13.11, ansible-core 2.22.1, hcloud 1.72.1, FrankenPHP 1.14.1, Helm 4.3.3 (patchs de sécurité).
 # 2026-12-03 (audit de fraîcheur) : Symfony 8.2 (PHP 8.4+ inchangé), Flutter 3.50 / Dart 3.14 (3.50.1), Vite 8.4, Vercel CLI 68.4.0, Tauri 2.13 (tauri 2.13.0, CLI 2.13.0, MSRV 1.92), PHP 8.6, Paperclip 2026.1202.0, Docker 29.10.1, hcloud 1.72.0, FrankenPHP 1.14.0 ; C# inchangé (.NET 11 est STS, 10 LTS reste la cible).
 # 2026-12-01 (release 11.0.0) : RFC-002 (règles courtes + texte complet dans references/base, règle 24 minimal-change, hook SubagentStart du sous-agent Plan, protocole de revue ; PRs #310-#312, benchmark #317) et retrait des alias claude-craft annoncés en 10.0 (PR #318). Aucun changement de modèles ni de versions Claude Code.
 # 2026-11-24 (release 10.1.2) : correctifs du dogfooding workflow (issues #291-#299, PRs #300-#304) : implement, gate story, règle deny .env.*, tâches transverses, Kanban. Aucun changement de modèles ni de versions Claude Code.
@@ -42,7 +43,7 @@
 # 2026-10-28 (release 8.27.0) : Claude Code recommandé/testé 2.1.296 → 2.1.312 (changelog 2.1.297–2.1.312 relu).
 
 meta:
-  lastUpdated: '2026-12-03'
+  lastUpdated: '2026-12-07'
 
 claudeCode:
   # minimum : plancher sécurité — couvre GHSA-5j29 (2.1.129), GHSA-7835 (2.1.163),
@@ -117,7 +118,7 @@ stacks:
   laravel: { registry: '13.x / PHP 8.3+' }
   vuejs: { registry: '3.5+' }
   vite: { registry: '8.4' }
-  vercel: { registry: '68.4.0' }
+  vercel: { registry: '68.7.0' }
   tauri: { registry: '2.13' }
   wordpress: { registry: '7.1' }
   php: { registry: '8.6' }
@@ -126,17 +127,17 @@ stacks:
   rust: { registry: '0.8 / Rust 1.99' }
   paperclip: { registry: '2026.1202.0' }
   docker: { registry: '29.10.1' }
-  coolify: { registry: '4.7.5' }
+  coolify: { registry: '4.7.10' }
 
 # Versions infra non portées par tech-registry (documentées dans devops-engineer.md / CLAUDE.md)
 infra:
-  kubernetes: '1.37.2'
-  opentofu: '1.13.9'
-  ansible: '2.22.0'
-  hcloud: '1.72.0'
-  frankenphp: '1.14.0'
+  kubernetes: '1.37.3'
+  opentofu: '1.13.11'
+  ansible: '2.22.1'
+  hcloud: '1.72.1'
+  frankenphp: '1.14.1'
   pgbouncer: '1.26.1'
-  helm: '4.3.1'
+  helm: '4.3.3'
   node: '26.x (Active LTS) — 24.x et 22.x Maintenance LTS'
 
 # Tokens OBSOLÈTES qui ne doivent plus apparaître dans les fichiers vitrine.

@@ -208,7 +208,8 @@ export const useCartStore = defineStore('cart', () => {
     items.value = items.value.filter(i => i.productId !== productId);
   }
 
-  return { items: readonly(items), loading: readonly(loading), total, itemCount, addItem, removeItem };
+  // Pinia : retourner tout le state, sans readonly() (casse SSR et devtools)
+  return { items, loading, total, itemCount, addItem, removeItem };
 });
 ```
 
@@ -228,7 +229,7 @@ export const useCartStore = defineStore('cart', () => {
 |---------|--------|
 | script setup utilise, defineProps<T>() / defineEmits<T>() types | 8 |
 | Composables bien extraits, convention use*, cleanup gere | 7 |
-| Pinia setup stores avec computed derives, readonly expose | 8 |
+| Pinia setup stores avec computed derives, state retourne sans readonly | 8 |
 | defineModel pour v-model, structure de composants coherente | 7 |
 
 ---
@@ -704,7 +705,7 @@ Vue 3.6 introduit le **Vapor Mode** en phase RC (feature-complete depuis 3.6.0-r
 - **Principe** : le compilateur Vue genere des instructions DOM directes (comme du code vanilla JS optimise) au lieu de creer des VNodes.
 - **Impact perf** : reduction de la memoire heap et du temps de patch sur les composants a haute frequence de mise a jour.
 - **Compatibilite** : un composant Vapor est interoperable avec des composants classiques dans le meme arbre.
-- **Statut** : RC dans Vue 3.6 (rc.14), ne pas recommander en production sans validation explicite de l'equipe Vue.
+- **Statut** : RC dans Vue 3.6 (rc.18), ne pas recommander en production sans validation explicite de l'equipe Vue.
 
 **Audit Vapor :** si le projet est sur Vue 3.6+, verifier que les composants `<script vapor>` ne contiennent pas de patterns Virtual-DOM-dependants (VNode, h(), render functions). Depuis rc.2, les listeners DOM Vapor ne sont plus délégués par défaut (`.delegate` pour l'opt-in). Pinia 4 est ESM-only et requiert `@vue/devtools-api` v8 installé explicitement.
 
@@ -714,7 +715,7 @@ Vue 3.6 introduit le **Vapor Mode** en phase RC (feature-complete depuis 3.6.0-r
 
 - **Composition API par defaut** : script setup obligatoire, Options API uniquement pour legacy
 - **Composables pour la reutilisation** : extraire la logique partagee dans des use* bien types
-- **Pinia setup stores** : gestion d'etat structuree, computed derives, readonly expose
+- **Pinia setup stores** : gestion d'etat structuree, computed derives, state retourne sans readonly
 - **Type safety end-to-end** : du schema API (Zod) jusqu'aux props du composant (defineProps<T>)
 - **Reactivite fine** : shallowRef pour les grandes collections, computed pour les derivations
 - **Lazy-first** : routes et composants lourds charges a la demande

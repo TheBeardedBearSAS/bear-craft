@@ -5,8 +5,8 @@
 L'utilisation des outils de qualité est **OBLIGATOIRE** pour garantir un code maintenable, sûr et performant.
 
 **Versions 2026:**
-- PHP 8.4+ (Symfony 8.1 requiert PHP 8.4+, recommandé pour Property Hooks et Lazy Objects)
-- Symfony 8.1.x stable 8.1 (mai 2026, recommandée) ou 7.4 LTS — https://symfony.com/releases/8.1
+- PHP 8.4+ (Symfony 8.2 requiert PHP 8.4+, recommandé pour Property Hooks et Lazy Objects)
+- Symfony 8.2.x (stable, recommandée) ou 7.4 LTS — https://symfony.com/releases/8.2
 - PHPStan 2.3.x
 - Rector 2.9.x
 - Deptrac v4.x
@@ -59,13 +59,9 @@ parameters:
         - tests/bootstrap.php
 
     # ✅ Checks supplémentaires stricts
-    checkAlwaysTrueCheckTypeFunctionCall: true
-    checkAlwaysTrueInstanceof: true
-    checkAlwaysTrueStrictComparison: true
     checkExplicitMixedMissingReturn: true
     checkFunctionNameCase: true
     checkInternalClassCaseSensitivity: true
-    checkMissingIterableValueType: true
     checkMissingVarTagTypehint: true
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
     checkUninitializedProperties: true
@@ -1018,7 +1014,7 @@ make ci
 - **PHPStan:** [Documentation](https://phpstan.org/user-guide/getting-started)
 - **PHP-CS-Fixer:** [Documentation](https://cs.symfony.com/)
 - **Rector:** [Documentation](https://getrector.org/documentation)
-- **Deptrac:** [Documentation](https://qossmic.github.io/deptrac/)
+- **Deptrac:** [Documentation](https://deptrac.github.io/deptrac/)
 - **Infection:** [Documentation](https://infection.github.io/guide/)
 
 ---
@@ -1034,7 +1030,7 @@ make ci
 | PHP | 8.5.x | - |
 | PHPStan | 2.3.x | `composer require --dev phpstan/phpstan:^2.3` |
 | Rector | 2.9.x | `composer require --dev rector/rector:^2.9` |
-| Deptrac | 4.x | `composer require --dev qossmic/deptrac-shim:^4.0` |
+| Deptrac | 4.x | `composer require --dev deptrac/deptrac:^4.0` |
 | PHP-CS-Fixer | 3.x | `composer require --dev friendsofphp/php-cs-fixer:^3.95` |
 | Infection | 0.35.x | `composer require --dev infection/infection:^0.35` |
 | PHPUnit | 12.x | `composer require --dev phpunit/phpunit:^12.0` |

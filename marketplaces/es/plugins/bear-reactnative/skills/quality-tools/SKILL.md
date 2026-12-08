@@ -7,4 +7,4 @@ description: Herramientas de Calidad - ESLint, TypeScript, Prettier. Use when se
 
 This skill provides guidelines and best practices.
 
-See ../../rules/08-quality-tools.md for detailed documentation.
+See ../../references/reactnative/quality-tools.md for detailed documentation.

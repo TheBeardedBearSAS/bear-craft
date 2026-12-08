@@ -273,6 +273,9 @@ Tempo: 15-30 minutos
 ### Recuperacao Completa do Servidor
 1. Provisionar novo VPS (mesmas specs)
 2. Instalar Coolify
+   Antes de restaurar o banco do Coolify (mesma versão do Coolify): repor a APP_KEY salva
+   em /data/coolify/source/.env (guardar uma cópia fora do servidor), senão os segredos ficam ilegíveis.
+   Em um servidor substituto, restaurar também as chaves de /data/coolify/ssh/keys/.
 3. Configurar conexao de armazenamento S3
 4. Restaurar bancos de dados a partir do backup
 5. Reconectar fontes Git e refazer deploy das apps

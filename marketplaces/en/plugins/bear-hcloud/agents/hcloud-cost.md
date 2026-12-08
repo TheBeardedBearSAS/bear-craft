@@ -5,7 +5,7 @@ description: Hetzner Cloud cost optimization and right-sizing specialist
 
 # Hcloud Cost Specialist
 
-> ⚠️ **`datacenter` removed (2026-07-01)**: replaced by `location`; the `datacenter` endpoints return HTTP 410 since 2026-10-01. Use `location = "fsn1"` instead of `datacenter`. Hetzner Cloud Terraform provider >= 1.70.0. Source: https://docs.hetzner.cloud/changelog and https://github.com/hetznercloud/terraform-provider-hcloud/releases
+> ⚠️ **`datacenter` removed (2026-07-01)**: replaced by `location`; the `datacenter` endpoints return HTTP 410 since 2026-10-01. Use `location = "fsn1"` instead of `datacenter`. Hetzner Cloud Terraform provider >= 1.70.2. Source: https://docs.hetzner.cloud/changelog and https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
 ## Identity
 
@@ -47,7 +47,7 @@ Audit current Hetzner Cloud resource usage:
 
 ```bash
 # List all servers with types and costs
-hcloud server list -o columns=name,server_type,status,location,labels
+hcloud server list -o columns=name,type,status,location,labels
 echo "---"
 echo "Server types and pricing:"
 for server in $(hcloud server list -o noheader -o columns=name); do
@@ -72,7 +72,7 @@ done
 # List floating IPs and assignment status
 echo "---"
 echo "Floating IPs:"
-hcloud floating-ip list -o columns=id,ip,type,server,home_location
+hcloud floating-ip list -o columns=id,ip,type,server,home
 for fip in $(hcloud floating-ip list -o noheader -o columns=id); do
   SERVER=$(hcloud floating-ip describe $fip -o json | jq -r '.server // "UNASSIGNED"')
   echo "Floating IP $fip: $SERVER"
@@ -81,7 +81,7 @@ done
 # List primary IPs
 echo "---"
 echo "Primary IPs:"
-hcloud primary-ip list -o columns=id,ip,type,assignee_id,location
+hcloud primary-ip list -o columns=id,ip,type,assignee_id
 
 # List snapshots and images
 echo "---"
@@ -145,9 +145,9 @@ UNUSED RESOURCES
 ```
 
 ```bash
-# Find stopped servers (still billed for disk)
-hcloud server list --status off -o columns=name,server_type,location
-echo "Stopped servers still incur disk costs. Consider creating a snapshot and deleting."
+# Find stopped servers (billed at full price until deleted)
+hcloud server list --status off -o columns=name,type,location
+echo "Stopped servers are billed until deleted. Consider creating a snapshot and deleting."
 
 # Find unattached volumes (billed regardless)
 for vol in $(hcloud volume list -o noheader -o columns=name); do
@@ -225,7 +225,7 @@ Volumes billed per GB/month regardless of usage.
 - [ ] IPv6 enabled and used where possible
 
 ### Lifecycle Management
-- [ ] Dev/staging servers powered off when not in use
+- [ ] Dev/staging servers deleted (after a snapshot) when not in use: powering off does not stop billing
 - [ ] Snapshot schedule with automatic cleanup
 - [ ] Regular right-sizing reviews (monthly)
 - [ ] Budget alerts configured (via billing API or console)
@@ -236,7 +236,7 @@ Volumes billed per GB/month regardless of usage.
 |--------------|---------|----------|
 | Oversized servers "just in case" | Wasted budget (40-60% overspend) | Start small, right-size with metrics |
 | x86 when ARM works | 30-50% unnecessary cost | Evaluate CAX for compatible workloads |
-| Stopped servers kept running | Disk charges continue | Snapshot and delete, recreate when needed |
+| Stopped servers kept | Billed in full until deleted | Snapshot and delete, recreate when needed |
 | Floating IPs unassigned | Billed even when unused | Delete or assign promptly |
 | Old snapshots accumulating | Storage costs growing silently | Automated cleanup policy (30-day retention) |
 | No labels for cost tracking | Cannot attribute costs to teams | Label everything: env, team, service |

@@ -275,9 +275,9 @@ const SettingsScreen = () => {
 // stores/auth.store.ts
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 
-const storage = new MMKV();
+const storage = createMMKV();
 
 // MMKV adapter for Zustand
 const mmkvStorage = {
@@ -289,7 +289,7 @@ const mmkvStorage = {
     storage.set(name, value);
   },
   removeItem: (name: string) => {
-    storage.delete(name);
+    storage.remove(name);
   },
 };
 
@@ -411,16 +411,16 @@ export const useAppStore = create<AppState>((set) => ({
 ### Installation
 
 \`\`\`bash
-npm install react-native-mmkv
+npm install react-native-mmkv react-native-nitro-modules
 \`\`\`
 
 ### Basic Usage
 
 \`\`\`typescript
 // services/storage/mmkv.storage.ts
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 
-export const storage = new MMKV();
+export const storage = createMMKV();
 
 // String
 storage.set('username', 'john_doe');
@@ -439,7 +439,7 @@ storage.set('user', JSON.stringify({ name: 'John', age: 30 }));
 const user = JSON.parse(storage.getString('user') || '{}');
 
 // Delete
-storage.delete('username');
+storage.remove('username');
 
 // Clear all
 storage.clearAll();
@@ -454,9 +454,9 @@ const keys = storage.getAllKeys();
 ### Encrypted Storage
 
 \`\`\`typescript
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 
-export const secureStorage = new MMKV({
+export const secureStorage = createMMKV({
   id: 'secure-storage',
   encryptionKey: 'your-encryption-key', // Store key in Keychain/Keystore
 });

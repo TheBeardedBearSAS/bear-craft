@@ -55,6 +55,7 @@ AUTENTICACION
 | auth_type | {scram/md5/trust} | {recomendacion} |
 | Permisos auth_file | {0600/otro} | {propietario} |
 | auth_query utilizado | {si/no} | {nombre de funcion} |
+| auth_query verifica VALID UNTIL (CVE-2025-2291) | {si/no} | {consulta} |
 | auth_hba_file | {si/no} | {conteo de reglas} |
 | Fortaleza de contrasenas | {fuerte/debil} | {politica} |
 | Rotacion de credenciales | {programada/ninguna} | {frecuencia} |

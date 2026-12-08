@@ -118,7 +118,9 @@ ephemeral "aws_secretsmanager_secret_version" "db" {
 }
 
 resource "aws_db_instance" "main" {
-  password = ephemeral.aws_secretsmanager_secret_version.db.secret_string
+  # Les valeurs éphémères ne sont admises que dans les attributs write-only (v1.11+)
+  password_wo         = ephemeral.aws_secretsmanager_secret_version.db.secret_string
+  password_wo_version = 1
 }
 ```
 
@@ -128,21 +130,21 @@ resource "aws_db_instance" "main" {
 # policy/enforce_encryption.rego
 package opentofu.policy
 
-deny[msg] {
+deny contains msg if {
   resource := input.planned_values.root_module.resources[_]
   resource.type == "aws_s3_bucket"
   not resource.values.server_side_encryption_configuration
   msg := sprintf("S3 bucket '%s' must have encryption enabled", [resource.name])
 }
 
-deny[msg] {
+deny contains msg if {
   resource := input.planned_values.root_module.resources[_]
   resource.type == "aws_db_instance"
   not resource.values.storage_encrypted
   msg := sprintf("RDS instance '%s' must have storage encryption", [resource.name])
 }
 
-deny[msg] {
+deny contains msg if {
   resource := input.planned_values.root_module.resources[_]
   resource.type == "aws_security_group_rule"
   resource.values.cidr_blocks[_] == "0.0.0.0/0"
@@ -161,7 +163,7 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::123456789:role/tofu-plan
           aws-region: eu-west-1
@@ -173,7 +175,7 @@ jobs:
       contents: read
     environment: production  # Requires approval
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::123456789:role/tofu-apply
           aws-region: eu-west-1

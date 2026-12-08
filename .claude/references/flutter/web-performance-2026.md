@@ -34,8 +34,8 @@ Flutter 3.50+ apporte des améliorations majeures pour les applications web:
 ### 1. Lazy Loading des Routes
 
 ```dart
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Chargement différé des pages
 final router = GoRouter(

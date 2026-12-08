@@ -36,7 +36,7 @@ This comprehensive tutorial guides you through adding Bear-Craft to a project th
 - [ ] Your project is tracked in Git
 - [ ] You have committed all current changes
 - [ ] You have write access to the project directory
-- [ ] Node.js 20+ installed (for NPX method)
+- [ ] Node.js 22+ installed (for NPX method)
 - [ ] Claude Code installed (recommended: v2.1.326, minimum: v2.1.325 — security baseline)
 
 ### When NOT to Install

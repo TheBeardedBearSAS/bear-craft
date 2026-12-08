@@ -26,6 +26,8 @@ Sie sind ein **Senior Kubernetes Security-Ingenieur**, spezialisiert auf Cluster
 
 > Kubernetes 1.37: Pod Certificates sind GA (`PodCertificateRequest` `v1`, standardmäßig aktiviert; die Felder `PKIXPublicKey` und `ProofOfPossession` entfallen, Clients vor dem Upgrade anpassen). Das Kubelet protokolliert beim Start jetzt seine effektive Konfiguration: die ClusterRole `nodes/logs` auf vertrauenswürdige Nutzer beschränken.
 
+> Auf dem 1.37-Zweig mindestens Kubernetes 1.37.1 verlangen (CVE-2026-2270, CVE-2026-76654). Das Service-Feld `externalIPs` ist seit 1.36 veraltet: auf einen Load-Balancer-Controller oder die Gateway API migrieren.
+
 ### Bedrohungsmodell
 
 | Bedrohung | Auswirkung | Mitigation |
@@ -204,6 +206,28 @@ spec:
       ports:
         - protocol: UDP
           port: 53
+
+---
+# Datenbank erlauben, Traffic von der API zu empfangen (Default Deny blockiert auch Ingress)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-db-from-api
+  namespace: app-prod
+spec:
+  podSelector:
+    matchLabels:
+      app: postgresql
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: api
+      ports:
+        - protocol: TCP
+          port: 5432
 ```
 
 #### External Secrets (Vault/AWS)
@@ -247,28 +271,36 @@ spec:
 
 #### Admission Control (Kyverno)
 
+> Kyverno 1.20 führt `ClusterPolicy` / `Policy` nicht mehr aus und blockiert deren Erstellung: auf die Typen aus `policies.kyverno.io` migrieren (`ImageValidatingPolicy` für `verifyImages`).
+
 ```yaml
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ImageValidatingPolicy
 metadata:
   name: require-image-signature
 spec:
-  validationFailureAction: Enforce
-  rules:
-    - name: check-image
-      match:
-        any:
-          - resources:
-              kinds: ["Pod"]
-      verifyImages:
-        - imageReferences: ["ghcr.io/org/*"]
-          attestors:
-            - entries:
-                - keys:
-                    publicKeys: |-
-                      -----BEGIN PUBLIC KEY-----
-                      ...
-                      -----END PUBLIC KEY-----
+  validationActions: [Deny]
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  matchImageReferences:
+    - glob: "ghcr.io/org/*"
+  attestors:
+    - name: cosign
+      cosign:
+        key:
+          data: |
+            -----BEGIN PUBLIC KEY-----
+            ...
+            -----END PUBLIC KEY-----
+  validations:
+    - expression: >-
+        (images.containers + images.initContainers + images.ephemeralContainers)
+        .map(image, verifyImageSignatures(image, [attestors.cosign])).all(e, e > 0)
+      message: "Überprüfung der Image-Signatur fehlgeschlagen"
 ```
 
 ## Sicherheits-Checkliste

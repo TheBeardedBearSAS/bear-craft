@@ -1,6 +1,6 @@
 # Standards de Code
 
-> **Référence stack :** Symfony 8.1 / PHP 8.5+ | API Platform 5.0 | JsonStreamer (Symfony 8.1, stable) | PHPStan Level 10 | Pest 5.x
+> **Référence stack :** Symfony 8.2 / PHP 8.5+ | API Platform 5.0 | JsonStreamer (Symfony 8.2, stable) | PHPStan Level 10 | Pest 5.x
 
 ## Principes Généraux
 
@@ -10,7 +10,7 @@ Le projet suit strictement :
 1. **PER-CS 3.0** : Standard PHP officiel
 2. **@Symfony** : Conventions Symfony
 3. **@Symfony:risky** : Règles strictes Symfony
-4. **@PHP85Migration** : Modernisation PHP 8.5+ (property hooks, pipe operator, `#[\NoDiscard]`)
+4. **@PHP8x5Migration** : Modernisation PHP 8.5+ (property hooks, pipe operator, `#[\NoDiscard]`)
 
 Configuration : `.php-cs-fixer.dist.php`
 
@@ -431,5 +431,10 @@ Source : https://github.com/symfony/symfony/blob/8.1/UPGRADE-8.1.md
 | ErrorHandler | `SerializerErrorRenderer` sert les documents RFC 9457 en `application/problem+json` | Adapter les clients/tests qui attendent `application/json` |
 | HttpClient | Les redirections https vers http ne sont plus suivies (la réponse 3xx est retournée) | Requêter soi-même l'info `redirect_url` si nécessaire |
 | JsonStreamer | Alias d'autowiring `JsonStreamWriter` / `JsonStreamReader` dépréciés | Typer avec `StreamWriterInterface` / `StreamReaderInterface` |
+| DependencyInjection / EventDispatcher | `AsDecorator::$priority` et `AsEventListener::$priority` deviennent `?int` (défaut `null`, rupture BC) | Lire `$attribute->priority ?? 0` |
+| DependencyInjection | `ServicesResetter::reset()` gagne l'argument `bool $shutdown = false` (rupture BC) ; étendre `ServicesResetter` est déprécié | Implémenter `ServicesResetterInterface` |
+| SecurityBundle | Règle `access_control` avec plusieurs `roles`, ou avec `allow_if` et `roles` : dépréciée | Utiliser `allow_if` ou la hiérarchie de rôles |
+| Scheduler | Ne pas définir `scheduler.use_messenger_routing` est déprécié (défaut `true` en 9.0) | Définir l'option explicitement |
+| DoctrineBridge | `DoctrineCloseConnectionMiddleware` et `DoctrineOpenTransactionLoggerMiddleware` dépréciés | Utiliser les variantes `DoctrineDbal*` (ordre des arguments différent) |
 
 Source : https://github.com/symfony/symfony/blob/8.2/UPGRADE-8.2.md

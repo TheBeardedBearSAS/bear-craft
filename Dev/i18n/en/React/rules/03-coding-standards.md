@@ -156,6 +156,8 @@ const renderState = (state: AsyncState) => {
 ## ESLint Configuration
 
 > **⚠️ ESLint v10 (2026):** The `.eslintrc.cjs` format is **removed**. Use `eslint.config.mjs` (flat config). See the tooling section for the migration example.
+>
+> `eslint-plugin-react`, `eslint-plugin-jsx-a11y` and `eslint-plugin-import` do not declare ESLint 10 in their peer dependencies (December 2026): with these plugins, stay on ESLint 9 with flat config.
 
 ### Installation
 

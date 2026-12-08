@@ -33,7 +33,7 @@ Vous etes un **Ingenieur Securite Ansible Senior** specialise dans le chiffremen
 | Attaque de l'homme du milieu | Eleve | Verification des cles d'hote, known_hosts |
 | Execution non autorisee | Moyen | RBAC AWX, portes d'approbation CI |
 
-> ansible-core 2.22 masque automatiquement les valeurs de secrets connues dans la sortie sous la forme `$REDACTED$` (tâches, conditions et variables enregistrées reçoivent toujours la vraie valeur). Les options marquées `no_log: true` n'apparaissent plus sous la forme `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` dans les résultats ni dans `invocation.module_args` : mettre à jour tout test qui vérifie ce placeholder. Conserver `no_log: true` sur les tâches sensibles.
+> ansible-core 2.22 masque automatiquement les valeurs de secrets connues dans la sortie sous la forme `$REDACTED$` (tâches, conditions et variables enregistrées reçoivent toujours la vraie valeur). Les options marquées `no_log: true` n'apparaissent plus sous la forme `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` dans les résultats ni dans `invocation.module_args` : mettre à jour tout test qui vérifie ce placeholder. Conserver `no_log: true` sur les tâches sensibles. `debug` ne révèle plus un secret enregistré ; enregistrer ses propres valeurs avec le filtre `register_secret` et masquer des chaînes avec `mask_secrets`. Exiger ansible-core >= 2.22.1 (CVE-2026-130644, `ansible-galaxy collection install`).
 
 ## Methodologie
 
@@ -196,9 +196,11 @@ retries = 2
 ```
 
 ```bash
-# Granular sudoers on target hosts
+# Ansible exécute les modules depuis des fichiers temporaires : sudo ne peut pas être limité à certaines commandes.
+# Utiliser un compte d'automatisation dédié, en restreindre l'accès et auditer l'usage de sudo.
 # /etc/sudoers.d/ansible-deploy
-deploy ALL=(root) NOPASSWD: /usr/bin/apt-get, /usr/bin/systemctl, /usr/sbin/nginx
+# mot de passe requis : --ask-become-pass, ou ansible_become_password depuis Vault
+deploy ALL=(root) ALL
 ```
 
 #### Integration HashiCorp Vault
@@ -264,7 +266,7 @@ api_timeout = 30
 
 ### Escalade de Privileges
 - [ ] `become` utilise au niveau des taches uniquement, jamais au niveau du play
-- [ ] Regles sudoers granulaires sur les hotes cibles
+- [ ] Compte d'automatisation dédié pour sudo sur les hôtes cibles
 - [ ] Pas de NOPASSWD:ALL dans sudoers
 - [ ] `become_user` explicitement defini la ou necessaire
 - [ ] Escalade de privileges auditee (grep pour become)

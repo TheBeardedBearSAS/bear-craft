@@ -8,7 +8,7 @@
 <!-- Directory.Build.props -->
 <ItemGroup>
   <!-- Microsoft's recommended analyzers -->
-  <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="9.*">
+  <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.*">
     <PrivateAssets>all</PrivateAssets>
     <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
   </PackageReference>
@@ -64,7 +64,7 @@
 ### SonarAnalyzer
 
 ```xml
-<!-- Security and code quality — SonarAnalyzer 10.27 (412 new rules, C# 14) -->
+<!-- Security and code quality — SonarAnalyzer 10.x (C# 14) -->
 <PackageReference Include="SonarAnalyzer.CSharp" Version="10.*">
   <PrivateAssets>all</PrivateAssets>
 </PackageReference>
@@ -199,7 +199,7 @@ dotnet csharpier --check .
 ```xml
 <!-- Test project -->
 <ItemGroup>
-  <PackageReference Include="coverlet.collector" Version="6.*">
+  <PackageReference Include="coverlet.collector" Version="10.*">
     <PrivateAssets>all</PrivateAssets>
     <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
   </PackageReference>
@@ -297,12 +297,13 @@ public class ArchitectureTests
 
 ## Security Scanning
 
-### Security Code Scan
+### .NET Security Analyzers
 
 ```xml
-<PackageReference Include="SecurityCodeScan.VS2019" Version="5.*">
-  <PrivateAssets>all</PrivateAssets>
-</PackageReference>
+<!-- SecurityCodeScan is unmaintained (last release 5.6.7, 2022-09): use the built-in .NET security rules -->
+<PropertyGroup>
+  <AnalysisModeSecurity>All</AnalysisModeSecurity>
+</PropertyGroup>
 ```
 
 ### OWASP Dependency Check
@@ -413,7 +414,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Restore
         run: dotnet restore
@@ -462,7 +463,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Install SonarScanner
         run: dotnet tool install -g dotnet-sonarscanner

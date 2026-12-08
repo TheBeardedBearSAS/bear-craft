@@ -53,7 +53,7 @@ DEPLOYMENT STRATEGY
 ──────────────────────────────────────────────────────────────
 
 Method: {Docker Compose / Kubernetes / Standalone Binary}
-Image: dunglas/frankenphp:1.14.0-php8.5-bookworm
+Image: dunglas/frankenphp:1.14.1-php8.5-bookworm
 Worker mode: {yes/no}
 
 | Decision | Choice | Rationale |
@@ -87,7 +87,7 @@ Generate zero-downtime reload script:
 ```bash
 #!/bin/bash
 # reload-frankenphp.sh
-# Reloads FrankenPHP workers without dropping connections (SIGUSR1)
+# Reloads FrankenPHP workers without dropping connections (POST /frankenphp/workers/restart)
 ```
 
 ### Step 6: Final Report

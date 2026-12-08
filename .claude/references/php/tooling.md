@@ -2,9 +2,11 @@
 
 > **Version 2026**: PHP 8.5.x avec pipe operator `|>`, extension URI native, `clone with` (property overrides), `array_first()`/`array_last()`, et attribut `#[\NoDiscard]`.
 
-> **Niveau de correctif :** viser PHP ≥ 8.5.12 (22 oct. 2026), qui inclut des correctifs de sécurité (Core GHSA-w8hw-w9fx-j79w et GHSA-6wmf-4rv5-p3rp, Lexbor, Opcache, SOAP, etc.). Source : https://www.php.net/ChangeLog-8.php#8.5.12
+> **Niveau de correctif :** viser PHP ≥ 8.5.13 (19 nov. 2026), version de sécurité (Core, FPM, Session, Phar, SOAP, etc.). Source : https://www.php.net/ChangeLog-8.php#8.5.13
 
-> **PHP 8.6 :** 8.6.0 est stable. Cible : PHP 8.6 ; PHP 8.5 (≥ 8.5.12) reste supporté. Source : https://www.php.net/releases/8.6/en.php
+> **PHP 8.6 :** 8.6.0 est stable. Cible : PHP 8.6 ; PHP 8.5 (≥ 8.5.13) reste supporté. Source : https://www.php.net/releases/8.6/en.php
+
+> **Les exemples Docker/CI restent en 8.5** (vérifié en déc. 2026) : PHP-CS-Fixer 3.95.33 refuse de s'exécuter en 8.6 sans `setUnsupportedPhpVersionAllowed(true)`, et les images officielles `php:8.6` n'activent pas `mbstring` (requis par PHPUnit).
 
 ## PHP 8.6 — Ce qui change
 
@@ -16,9 +18,9 @@
 - **`clamp($value, $min, $max)`** renvoie la borne la plus proche pour toute valeur comparable.
 - **`\Time\Duration`** (précision à la nanoseconde, comparable, utilisable avec `min()`/`clamp()`), enum **`SortDirection`** (`Ascending`/`Descending`), **`Uri\Rfc3986\UriBuilder`** / **`Uri\WhatWg\UrlBuilder`**.
 
-**Dépréciations** : `return` dans un bloc `finally` ; `spl_object_hash()` (utiliser `spl_object_id()`) ; `is_double()` / `is_long()` / `is_integer()` / `doubleval()` (utiliser `is_float()`, `is_int()`, `floatval()`) ; `mb_ereg()` / `mb_split()` et autres fonctions regex de mbstring (utiliser PCRE avec le modificateur `u`) ; 3e argument de `define()`.
+**Dépréciations** : `return` dans un bloc `finally` ; `spl_object_hash()` (utiliser `spl_object_id()`) ; `is_double()` / `is_long()` / `is_integer()` / `doubleval()` (utiliser `is_float()`, `is_int()`, `floatval()`) ; `mb_ereg()` / `mb_split()` et autres fonctions regex de mbstring (utiliser PCRE avec le modificateur `u`) ; 3e argument de `define()` ; les objets gestionnaires de session qui n'implémentent pas `create_sid()` et `validateId()`.
 
-**Ruptures de compatibilité** (source : https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING) : `trim()` / `ltrim()` / `rtrim()` retirent désormais aussi `\f` par défaut ; `preg_grep()` renvoie `false` (au lieu d'un tableau partiel) en cas d'erreur d'exécution PCRE ; sérialiser un `ZipArchive` lève une exception ; `session.use_strict_mode` et `session.cookie_httponly` valent `1` par défaut, `session.cookie_samesite` vaut `Lax` par défaut.
+**Ruptures de compatibilité** (source : https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING) : `trim()` / `ltrim()` / `rtrim()` retirent désormais aussi `\f` par défaut ; `preg_grep()` renvoie `false` (au lieu d'un tableau partiel) en cas d'erreur d'exécution PCRE ; sérialiser un `ZipArchive` lève une exception ; `session.use_strict_mode` et `session.cookie_httponly` valent `1` par défaut, `session.cookie_samesite` vaut `Lax` par défaut ; `fclose()`, `file_put_contents()` et `copy()` renvoient `false` si le vidage ou la fermeture du flux échoue ; de nombreuses fonctions lèvent désormais une `ValueError` pour les valeurs hors limites, les flags invalides ou les octets NUL.
 
 
 
@@ -84,7 +86,7 @@ Pest 5 manages its PHPUnit 13 pin transitively; do not add an explicit `phpunit/
         "phpstan/phpstan": "^2.3",
         "friendsofphp/php-cs-fixer": "^3.95",
         "rector/rector": "^2.9",
-        "qossmic/deptrac-shim": "^4.0"
+        "deptrac/deptrac": "^4.0"
     },
     "autoload": {
         "psr-4": {
@@ -143,7 +145,7 @@ PHPUnit 13 is the current stable (released February 2026, supported until Februa
         "phpstan/phpstan": "^2.3",
         "friendsofphp/php-cs-fixer": "^3.95",
         "rector/rector": "^2.9",
-        "qossmic/deptrac-shim": "^4.0"
+        "deptrac/deptrac": "^4.0"
     },
     "autoload": {
         "psr-4": {
@@ -193,7 +195,7 @@ return (new PhpCsFixer\Config())
     ->setRiskyAllowed(true)
     ->setRules([
         '@PER-CS3x0' => true,
-        '@PHP85Migration' => true,
+        '@PHP8x5Migration' => true,
         '@Symfony' => true,
         '@Symfony:risky' => true,
 
@@ -283,8 +285,6 @@ parameters:
         - src/Kernel.php
         - tests/bootstrap.php
 
-    checkMissingIterableValueType: true
-    checkGenericClassInNonGenericObjectType: true
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
     checkImplicitMixed: true
     checkBenevolentUnionTypes: true
@@ -456,7 +456,7 @@ vendor/bin/phpunit -v
 
 ## Pest - Modern Testing
 
-> **Version 2026 :** Pest 5 (PHP 8.4+) integre PHPUnit 13 + browser testing natif (Playwright) + architecture tests + mutation testing.
+> **Version 2026 :** Pest 5 (PHP 8.4+) integre PHPUnit 13 + browser testing (Playwright via pest-plugin-browser) + architecture tests + mutation testing.
 > Sources : [Pest](https://pestphp.com/docs/installation), [PHPUnit 13 Release](https://phpunit.de/announcements/phpunit-13.html)
 
 ### Configuration (pest.php in tests/)
@@ -465,10 +465,6 @@ vendor/bin/phpunit -v
 <?php
 
 declare(strict_types=1);
-
-pest()
-    ->parallel()
-    ->in('Unit', 'Integration', 'Functional', 'Browser');
 
 uses()
     ->group('unit')
@@ -483,22 +479,18 @@ uses()
     ->in('Browser');
 ```
 
-### Pest 5 Browser Testing (Playwright natif)
+### Pest 5 Browser Testing (Playwright via pest-plugin-browser)
 
 ```php
 <?php
 
-use function Pest\Laravel\browse;
-
 test('user can login', function () {
-    browse(function ($browser) {
-        $browser->visit('/login')
-            ->type('email', 'user@example.com')
-            ->type('password', 'secret')
-            ->press('Login')
-            ->assertPathIs('/dashboard')
-            ->assertSee('Welcome');
-    });
+    visit('/login')
+        ->type('email', 'user@example.com')
+        ->type('password', 'secret')
+        ->press('Login')
+        ->assertPathIs('/dashboard')
+        ->assertSee('Welcome');
 });
 ```
 
@@ -520,10 +512,10 @@ arch('value objects are readonly')
     ->classes()->toBeReadonly();
 ```
 
-### Mutation Testing (Pest 5 + Infection)
+### Mutation Testing (Pest 5 + pest-plugin-mutate)
 
 ```bash
-# Pest 5 integre Infection nativement
+# pest-plugin-mutate est une dependance de Pest 5 (Xdebug 3+ ou PCOV requis)
 vendor/bin/pest --mutate
 ```
 
@@ -536,11 +528,8 @@ vendor/bin/pest
 # Run with coverage
 vendor/bin/pest --coverage
 
-# Run in parallel (default in Pest 5)
+# Run in parallel (opt-in)
 vendor/bin/pest --parallel
-
-# Watch mode
-vendor/bin/pest --watch
 
 # Browser tests only
 vendor/bin/pest --group=browser
@@ -626,7 +615,8 @@ FROM php:8.5-fpm-alpine
 # Install extensions
 RUN apk add --no-cache \
     postgresql-dev \
-    && docker-php-ext-install pdo pdo_pgsql opcache
+    linux-headers \
+    && docker-php-ext-install pdo pdo_pgsql sockets
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

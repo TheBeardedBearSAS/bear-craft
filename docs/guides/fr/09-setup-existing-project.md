@@ -36,7 +36,7 @@ Ce tutoriel complet vous guide à travers l'ajout de Bear-Craft à un projet qui
 - [ ] Votre projet est suivi par Git
 - [ ] Vous avez commité tous les changements actuels
 - [ ] Vous avez l'accès en écriture au répertoire du projet
-- [ ] Node.js 20+ installé (pour la méthode NPX)
+- [ ] Node.js 22+ installé (pour la méthode NPX)
 - [ ] Claude Code installé
 
 ### Quand NE PAS Installer

@@ -9,7 +9,7 @@ allowed-tools:
 
 # WooCommerce Extension Development
 
-Optional module of the WordPress stack (WooCommerce 11.2 line, WordPress 7.0+, PHP 7.4+). Load it only when the project depends on WooCommerce. The WordPress core rules (hooks, security, i18n, tests) still apply.
+Optional module of the WordPress stack (WooCommerce 11.3 line, WordPress 7.0+, PHP 7.4+). Load it only when the project depends on WooCommerce. The WordPress core rules (hooks, security, i18n, tests) still apply.
 
 ## When to Use
 

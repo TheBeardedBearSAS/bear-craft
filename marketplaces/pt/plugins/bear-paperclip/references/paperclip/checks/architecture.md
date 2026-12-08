@@ -38,7 +38,7 @@ Marcar: qualquer rota que leia o DB diretamente, qualquer serviço que construa 
 
 ### 3b. Plugins (`@paperclipai/plugin-sdk`)
 
-- [ ] Scaffold via `create-paperclip-plugin` (ou estruturalmente equivalente)
+- [ ] Scaffold via `@paperclipai/create-paperclip-plugin` (ou estruturalmente equivalente)
 - [ ] `definePlugin({ setup, onHealth })` na entrada do worker
 - [ ] Manifesto declara apenas capacidades necessárias
 - [ ] Sem segredos lidos do disco; sempre via `ctx.secrets.resolve(ref)`
@@ -62,7 +62,7 @@ Grep para cada mutação de DB (`INSERT`, `UPDATE`, `DELETE` não em migrations/
 
 - [ ] `server/src/api/openapi.yaml` (ou gerado) está commitado
 - [ ] Toda rota tem uma operação correspondente
-- [ ] Cliente web gerado está atualizado (`pnpm generate:api` não produz diff)
+- [ ] Cliente API sincronizado com as rotas do servidor (tipos compartilhados via `@paperclipai/shared`)
 
 ## Saída
 

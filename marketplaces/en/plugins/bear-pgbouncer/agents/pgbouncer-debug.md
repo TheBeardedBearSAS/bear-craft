@@ -131,7 +131,7 @@ SHOW STATS;
 
 -- Temporary relief: increase pool size
 SET default_pool_size = 30;
-RELOAD;
+-- No RELOAD here: it restores the value from pgbouncer.ini
 
 -- Or kill idle-in-transaction connections on PG side
 -- On PostgreSQL:
@@ -168,17 +168,16 @@ psql -h localhost -p 6432 -U app_user -d app_production
 -- "prepared statement X does not exist"
 
 -- Fix 0: protocol-level prepared statements need max_prepared_statements > 0 (200 by default since 1.24)
--- Fix 1: Add DEALLOCATE ALL to server_reset_query
--- In pgbouncer.ini:
--- server_reset_query = DISCARD ALL
+-- Fix 1: SQL-level PREPARE is not supported in transaction mode: use session mode
+-- server_reset_query (DISCARD ALL) is not run in transaction mode
 
 -- Fix 2: If app framework supports it, disable prepared statements
 -- Django: OPTIONS: {'OPTIONS': {'options': '-c statement_timeout=30000'}}
 -- Rails: prepared_statements: false
 
--- Check current reset query
+-- Check prepared statement settings
 SHOW CONFIG;
--- Look for: server_reset_query
+-- Look for: max_prepared_statements, pool_mode
 ```
 
 #### Server Connection Issues
@@ -221,7 +220,7 @@ SHOW POOLS;
 
 -- 2. Immediate: increase pool size
 SET default_pool_size = 30;
-RELOAD;
+-- No RELOAD here: it restores the value from pgbouncer.ini
 
 -- 3. Check if PG can handle it
 -- On PostgreSQL: SHOW max_connections;
@@ -261,8 +260,8 @@ psql -p 6432 pgbouncer -c "RELOAD;"
 -- Symptom: "prepared statement X does not exist"
 -- Cause: Transaction mode assigns different server conn per transaction
 
--- Fix 1: Set server_reset_query (recommended)
--- pgbouncer.ini: server_reset_query = DISCARD ALL
+-- Fix 1: protocol-level prepared statements (recommended)
+-- pgbouncer.ini: max_prepared_statements = 200
 
 -- Fix 2: Disable prepared statements in ORM
 -- Django settings.py: DATABASES['default']['OPTIONS']['options'] = '-c plan_cache_mode=force_custom_plan'
@@ -292,7 +291,7 @@ psql -p 6432 pgbouncer -c "RELOAD;"
 | Anti-Pattern | Problem | Solution |
 |--------------|---------|----------|
 | Ignoring cl_waiting | Clients silently timing out | Alert on cl_waiting > 0 |
-| No server_reset_query | Session state leaks | DISCARD ALL for transaction mode |
+| Session state (SET) in transaction mode | Leaks between clients, server_reset_query is not run | SET LOCAL, or session mode |
 | Oversized pools | Exhausts PG max_connections | Size pools to PG capacity |
 | No query_wait_timeout | Clients hang indefinitely | Set reasonable timeout (30-120s) |
 | Debugging without SHOW commands | Blind troubleshooting | Always start with SHOW POOLS |

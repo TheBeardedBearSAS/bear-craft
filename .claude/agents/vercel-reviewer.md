@@ -56,9 +56,9 @@ Does the "functions" block declare more than one glob pattern?
   YES --> Do any two patterns match the same file (e.g. "api/*.ts" and "api/admin/*.ts"
           both matching "api/admin/hello.ts")?
           NO  --> OK
-          YES --> Do the overlapping patterns assign the same runtime/memory/maxDuration?
+          YES --> Do the overlapping patterns assign the same runtime/maxDuration?
                   YES --> MINOR (redundant declaration, no runtime ambiguity)
-                  NO  --> MAJOR: ambiguous runtime/memory/maxDuration resolution — Vercel
+                  NO  --> MAJOR: ambiguous runtime/maxDuration resolution — Vercel
                           resolves overlapping globs by most-specific-pattern-wins, which
                           is easy to get wrong and hard to verify by inspection
 ```
@@ -96,7 +96,7 @@ Classify the project: static-only / Functions-only / ISR-enabled / Cron-enabled 
 // FORBIDDEN — rewrites + functions + crons with no schema, no version pin
 {
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 
@@ -105,27 +105,27 @@ Classify the project: static-only / Functions-only / ISR-enabled / Cron-enabled 
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024, "maxDuration": 10 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 ```
 
 **Ambiguous functions glob overlap:**
 ```json
-// FORBIDDEN — api/admin/hello.ts matches both patterns with different memory;
+// FORBIDDEN — api/admin/hello.ts matches both patterns with different maxDuration;
 // resolution order is easy to misjudge and untestable by reading the file alone
 {
   "functions": {
-    "api/*.ts": { "memory": 128 },
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 }
+    "api/*.ts": { "maxDuration": 10 },
+    "api/admin/*.ts": { "maxDuration": 30 }
   }
 }
 
 // CORRECT — non-overlapping patterns, most-specific path explicit, no catch-all ambiguity
 {
   "functions": {
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 },
-    "api/public/*.ts": { "memory": 128, "maxDuration": 10 }
+    "api/admin/*.ts": { "maxDuration": 30 },
+    "api/public/*.ts": { "maxDuration": 10 }
   }
 }
 ```
@@ -181,10 +181,11 @@ Classify the project: static-only / Functions-only / ISR-enabled / Cron-enabled 
 |---------|----------|--------------|
 | vercel.json presence | Present as soon as rewrites/headers/functions/crons are needed | Relying on zero-config for a non-trivial project |
 | $schema | Referenced on any non-trivial config | Missing schema on a multi-key config |
-| functions globs | Non-overlapping, or overlapping only with identical runtime/memory | Overlapping globs with conflicting memory/maxDuration |
+| functions globs | Non-overlapping, or overlapping only with identical runtime/maxDuration | Overlapping globs with conflicting maxDuration |
 | Permanent URL change | "redirect" with "permanent": true (308) | "rewrite" masking a permanent move |
 | Security headers | Single owner (vercel.json OR middleware, never both for the same header/route) | Same header set in both, non-deterministic precedence |
 | regions | Pinned only when Functions/ISR present and latency-sensitive | Pinned regions on a static-only project |
+| memory | Set in the project dashboard (Fluid Compute) | `memory` in `vercel.json` (not applied, build warning) |
 
 ### Scoring
 
@@ -192,7 +193,7 @@ Classify the project: static-only / Functions-only / ISR-enabled / Cron-enabled 
 |-----------|--------|
 | vercel.json schema-correct ($schema, version, valid top-level keys) | 8 |
 | rewrites/redirects/headers correctness (redirect vs rewrite, no header duplication) | 6 |
-| regions & functions block (no ambiguous glob overlap, memory/maxDuration justified) | 8 |
+| regions & functions block (no ambiguous glob overlap, maxDuration justified) | 8 |
 | Project-shape fit (config matches the declared static/Functions/ISR/Cron shape) | 8 |
 
 ---
@@ -218,10 +219,9 @@ Does any Function declare export const config = { runtime: 'edge' } (or
 
 ```
 Is the Node.js version pinned (package.json "engines.node", or the Vercel project's
-Node.js Version setting) to 20.x or newer?
-  NO  --> MINOR: unpinned/old Node version forfeits Fluid Compute's bytecode-caching
-          cold-start improvement (Node 20+ specific) and risks silent runtime drift
-          across redeploys
+Node.js Version setting) to an available major (26.x, 24.x or 22.x)?
+  NO  --> MINOR: unpinned or unavailable Node version (20.x is no longer offered) risks
+          silent runtime drift across redeploys
   YES --> OK
 ```
 
@@ -288,7 +288,7 @@ export const config = { runtime: 'edge' };
   "name": "my-app"
 }
 
-// CORRECT — pinned to a Fluid-Compute-eligible Node version (20+)
+// CORRECT — pinned to an available Node major (22.x, 24.x or 26.x)
 {
   "name": "my-app",
   "engines": { "node": "22.x" }
@@ -339,7 +339,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 | Criterion | Points |
 |-----------|--------|
 | No unflagged `runtime: 'edge'` on new/modified code (Node.js/Fluid Compute default respected) | 8 |
-| Node.js version pinned to 20+ for the Fluid Compute bytecode-caching benefit | 6 |
+| Node.js version pinned to an available major (26.x, 24.x or 22.x) | 6 |
 | Handler signature quality (input validated, explicit typed responses, cold-start-aware imports) | 6 |
 
 ---
@@ -665,7 +665,7 @@ describe('api/cron/daily', () => {
 
 ### Phase 2: vercel.json deep audit (10 min)
 
-1. Check `functions` glob overlaps and runtime/memory/maxDuration coherence
+1. Check `functions` glob overlaps and runtime/maxDuration coherence
 2. Check rewrites vs redirects usage, header duplication with middleware
 3. Check `regions` pinning justification
 4. Check `crons` schedule format and count against the plan tier in use

@@ -108,7 +108,7 @@ Mode actuel : {session/transaction}
 
 Migration possible : {oui/non/partielle}
 Gain de multiplexage estime : {x}x reduction de connexions
-server_reset_query necessaire : {DISCARD ALL / personnalise}
+État de session utilisé : {aucun / oui -> server_reset_query non exécuté en mode transaction}
 ```
 
 ### Etape 5 : Statistiques de performance

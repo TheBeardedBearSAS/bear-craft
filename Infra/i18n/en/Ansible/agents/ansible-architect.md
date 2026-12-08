@@ -32,9 +32,9 @@ You are a **Senior Ansible Architect** capable of designing complete automation 
 | Multi-environment | Dev / staging / production separation | High |
 | Hierarchical (Landscape/Type/Function) | Enterprise datacenter management | High |
 
-> Hetzner Cloud: use the `hetzner.hcloud` collection (7.2.0) with ansible-core 2.22.0, pinned in `requirements.yml`.
+> Hetzner Cloud: use the `hetzner.hcloud` collection (7.3.0) with ansible-core 2.22.1, pinned in `requirements.yml`.
 
-> Deprecations in 2.22: `ansible.module_utils.six` (removal in 2.24), `AnsibleActionSkip` and returning `skipped` from modules/action plugins (removal in 2.25); inferring failure from a non-zero `rc` without a `failed` key is deprecated.
+> Deprecations in 2.22: `ansible.module_utils.six` (removal in 2.24), `AnsibleActionSkip` and returning `skipped` from modules/action plugins (removal in 2.25); inferring failure from a non-zero `rc` without a `failed` key is deprecated. `INJECT_FACTS_AS_VARS` will default to `False` in 2.24: write `ansible_facts['distribution']`, not `ansible_distribution`.
 
 ## Methodology
 

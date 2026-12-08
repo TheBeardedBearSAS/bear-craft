@@ -105,7 +105,8 @@ all-features = true
 [advisories]
 version = 2
 yanked = "deny"
-ignore = []                          # cada entrada necesita un motivo y un comentario de caducidad
+unmaintained = "all"                 # cargo-deny 0.22+: por defecto "workspace" (solo dependencias directas)
+ignore = []                          # cada entrada: { id, reason, expiry = "P30D" }
 
 [licenses]
 version = 2
@@ -129,7 +130,7 @@ docker compose exec app cargo deny check advisories    # Solo los advisories de 
 docker compose exec app cargo deny check licenses bans sources
 ```
 
-Verifica las claves exactas en el libro de cargo-deny para la versión instalada (0.20.2 en el momento de escribir esto); el esquema de configuración evoluciona entre versiones.
+Verifica las claves exactas en el libro de cargo-deny para la versión instalada (0.22.3 en el momento de escribir esto); el esquema de configuración evoluciona entre versiones.
 
 ## cargo-audit (RustSec)
 
@@ -235,9 +236,9 @@ jobs:
 ## Fuentes
 
 - Clippy: https://rust-lang.github.io/rust-clippy/master/
-- Libro de cargo-deny: https://embarkstudios.github.io/cargo-deny/ (0.20.2)
+- Libro de cargo-deny: https://embarkstudios.github.io/cargo-deny/ (0.22.3)
 - Base de datos de advisories de RustSec: https://rustsec.org/
-- cargo-nextest 0.9.151, cargo-llvm-cov 0.9.1, cargo-mutants 27.1.0, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-machete 0.9.2, cargo-udeps 0.1.61 (crates.io)
+- cargo-nextest 0.9.152, cargo-llvm-cov 0.9.4, cargo-mutants 27.1.0, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-machete 0.9.2, cargo-udeps 0.1.61 (crates.io)
 
 ## Checklist
 

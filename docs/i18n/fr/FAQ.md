@@ -8,7 +8,7 @@ Questions et réponses courantes sur Bear Craft.
 
 ### Quels sont les prérequis minimum ?
 
-- **Node.js 20+** - Pour NPX et CLI
+- **Node.js 22+** - Pour NPX et CLI
 - **Bash** - Pour les scripts d'installation
 - **yq v4+** - Pour la configuration YAML
 - **Git** - Pour le contrôle de version

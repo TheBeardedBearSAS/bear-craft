@@ -149,8 +149,29 @@ describe('tech install scripts', { timeout: 30000 }, () => {
       timeout: 30000,
     });
     const ctx = fs.readFileSync(path.join(tmpDir, '.claude/references/csharp/project-context.md'), 'utf8');
-    expect(ctx).toContain('C# 13');
+    expect(ctx).toContain('C# 14');
     expect(ctx).not.toContain('{{TECH_STACK}}');
+  });
+
+  // .NET 10 LTS est la cible : .NET 9 est hors support depuis 2026-11-10.
+  it.each(['en', 'fr', 'es', 'de', 'pt'])('csharp install (%s) targets .NET 10 / C# 14', (lang) => {
+    const tmpDir = makeTmpDir();
+    const script = path.join(SCRIPTS_DIR, 'install-csharp-rules.sh');
+    execSync(`bash "${script}" --lang=${lang} --force "${tmpDir}"`, {
+      encoding: 'utf8',
+      stdio: 'pipe',
+      timeout: 30000,
+    });
+    const help = execSync(`bash "${script}" --help`, { encoding: 'utf8', timeout: 15000 });
+    const ctx = fs.readFileSync(path.join(tmpDir, '.claude/references/csharp/project-context.md'), 'utf8');
+    const claudeMd = fs.readFileSync(path.join(tmpDir, '.claude/CLAUDE.md'), 'utf8');
+    const template = fs.readFileSync(path.join(PROJECT_ROOT, `Dev/i18n/${lang}/CSharp/CLAUDE.md.template`), 'utf8');
+
+    expect(ctx).toContain('.NET 10');
+    for (const text of [help, ctx, claudeMd, template]) {
+      expect(text).not.toMatch(/\.NET 9\b/);
+      expect(text).not.toMatch(/C#(\*\*)?:? 13\b/);
+    }
   });
 
   // Régression : un dossier cible inexistant faisait retomber l'install sur $(pwd),

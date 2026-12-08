@@ -428,7 +428,7 @@ if not API_KEY:
 Validieren Sie immer Benutzereingaben mit Pydantic.
 
 ```python
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 
 class CreateUserDTO(BaseModel):
     """DTO zum Erstellen eines Benutzers."""
@@ -437,14 +437,16 @@ class CreateUserDTO(BaseModel):
     password: str = Field(..., min_length=8)
     age: int = Field(..., ge=18, le=150)
 
-    @validator('email')
+    @field_validator('email')
+    @classmethod
     def validate_email(cls, v):
         """Validiert E-Mail-Format."""
         if '@' not in v:
             raise ValueError('Ungültiges E-Mail-Format')
         return v.lower()
 
-    @validator('password')
+    @field_validator('password')
+    @classmethod
     def validate_password(cls, v):
         """Validiert Passwortstärke."""
         if not any(char.isdigit() for char in v):

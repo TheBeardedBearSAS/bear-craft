@@ -53,7 +53,7 @@ No structural change needed beyond what `create vite` scaffolds. Verify `index.h
 Replace the generated app shell with a library layout (see `02-architecture-vite.md`, Shape 2):
 
 ```bash
-npm install -D vite-plugin-dts
+npm install -D vite-plugin-dts @microsoft/api-extractor
 ```
 
 - Move app entry logic out; create `src/index.ts` as the single public entry

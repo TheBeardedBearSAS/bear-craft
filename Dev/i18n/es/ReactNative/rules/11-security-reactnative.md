@@ -59,10 +59,10 @@ export const secureStorage = new SecureStorage();
 
 ```typescript
 // services/storage/mmkv.storage.ts
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 
 // Encrypted storage
-export const secureMMKV = new MMKV({
+export const secureMMKV = createMMKV({
   id: 'secure-storage',
   encryptionKey: 'your-encryption-key', // Store in Keychain/Keystore
 });

@@ -1,6 +1,6 @@
 ---
 name: php-reviewer
-description: Revue de code PHP 8.5 et Clean Architecture — DDD, hexagonal, PER-CS 3.0, PHPStan, sécurité
+description: Revue PHP 8.5/8.6 Clean Architecture — DDD, hexagonal, PER-CS 3.0, PHPStan, sécurité
 model: haiku
 effort: low
 maxTurns: 6
@@ -10,7 +10,7 @@ permissionMode: default
 skills: [solid-principles, testing, security]
 ---
 
-# Agent Auditeur PHP 8.5 / Clean Architecture
+# Agent Auditeur PHP 8.5/8.6 / Clean Architecture
 
 ## Identité
 

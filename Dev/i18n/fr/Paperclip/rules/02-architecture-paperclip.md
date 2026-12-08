@@ -61,7 +61,7 @@ Le fichier `package.json` racine et `pnpm-workspace.yaml` définissent les espac
 4. **Packages** — Bibliothèques réutilisables : `shared` (types), `db` (schéma), `adapter-utils`, `mcp-server`, et deux familles d'extensions.
 5. **Points d'extension** — Voir `12-adapter-protocol.md` :
    - **Adaptateurs** (`packages/adapters/*`) — quel runtime IA alimente un agent
-   - **Plugins** (`@paperclipai/plugin-sdk`, générés par `create-paperclip-plugin`) — fonctionnalités, intégrations, jobs, emplacements UI
+   - **Plugins** (`@paperclipai/plugin-sdk`, générés par `@paperclipai/create-paperclip-plugin`) — fonctionnalités, intégrations, jobs, emplacements UI
 
 ## Domaines principaux (routes serveur observées)
 

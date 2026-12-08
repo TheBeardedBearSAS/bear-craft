@@ -88,7 +88,7 @@ A command is a thin adapter: deserialize arguments, call plain Rust, map the res
 use crate::error::Error;
 
 #[tauri::command]
-pub fn read_note(name: String) -> Result<String, Error> {
+pub async fn read_note(name: String) -> Result<String, Error> {
     crate::notes::read(&name) // core logic: no `tauri` types
 }
 ```

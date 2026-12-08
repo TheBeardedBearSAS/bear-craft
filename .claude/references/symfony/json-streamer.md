@@ -16,8 +16,8 @@ Symfony introduit deux composants complémentaires pour le traitement JSON haute
 - Extraction sélective de données JSON complexes
 
 **Sources:**
-- https://symfony.com/blog/new-in-symfony-8-0-jsonstreamer-component
-- https://symfony.com/blog/new-in-symfony-8-0-jsonpath-component
+- https://symfony.com/doc/current/serializer/streaming_json.html
+- https://symfony.com/doc/current/components/json_path.html
 
 ## Installation
 
@@ -46,7 +46,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\DataAccess;
 
-use Symfony\Component\JsonPath\JsonPath;
+use Symfony\Component\JsonPath\JsonCrawler;
 
 final readonly class JsonDataExtractor
 {
@@ -57,7 +57,7 @@ final readonly class JsonDataExtractor
      */
     public function extractCheapBooks(string $jsonData): array
     {
-        return JsonPath::select($jsonData, '$.store.book[?@.price<10]');
+        return (new JsonCrawler($jsonData))->find('$.store.book[?@.price<10]');
     }
 
     /**
@@ -65,7 +65,7 @@ final readonly class JsonDataExtractor
      */
     public function getAllAuthors(string $jsonData): array
     {
-        return JsonPath::select($jsonData, '$.store.book[*].author');
+        return (new JsonCrawler($jsonData))->find('$.store.book[*].author');
     }
 
     /**
@@ -73,7 +73,7 @@ final readonly class JsonDataExtractor
      */
     public function getInStockProducts(string $jsonData): array
     {
-        return JsonPath::select($jsonData, '$.products[?@.stock>0]');
+        return (new JsonCrawler($jsonData))->find('$.products[?@.stock>0]');
     }
 }
 ```
@@ -87,7 +87,7 @@ declare(strict_types=1);
 
 namespace App\Application\Query;
 
-use Symfony\Component\JsonPath\JsonPath;
+use Symfony\Component\JsonPath\JsonCrawler;
 
 final readonly class JsonQueryService
 {
@@ -96,10 +96,13 @@ final readonly class JsonQueryService
      */
     public function findHighValueOrders(string $jsonOrders, string $userId): array
     {
-        return JsonPath::select(
-            $jsonOrders,
-            sprintf('$.orders[?@.userId=="%s" && @.total>100]', $userId)
-        );
+        // Ne jamais interpoler une entrée utilisateur dans l'expression (injection JsonPath)
+        $orders = (new JsonCrawler($jsonOrders))->find('$.orders[?@.total>100]');
+
+        return array_values(array_filter(
+            $orders,
+            static fn (array $order): bool => ($order['userId'] ?? null) === $userId,
+        ));
     }
 
     /**
@@ -107,8 +110,7 @@ final readonly class JsonQueryService
      */
     public function getRecentErrors(string $jsonLogs, int $timestamp): array
     {
-        return JsonPath::select(
-            $jsonLogs,
+        return (new JsonCrawler($jsonLogs))->find(
             sprintf('$.logs[?@.level=="error" && @.timestamp>%d]', $timestamp)
         );
     }
@@ -124,8 +126,9 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Import;
 
-use Symfony\Component\JsonPath\JsonPath;
-use Symfony\Component\JsonStreamer\Read\StreamReaderInterface;
+use Symfony\Component\JsonPath\JsonCrawler;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\TypeInfo\Type;
 
 final readonly class SelectiveJsonImporter
 {
@@ -141,10 +144,12 @@ final readonly class SelectiveJsonImporter
         $stream = fopen($jsonPath, 'rb');
 
         try {
-            foreach ($this->streamReader->read($stream) as $item) {
-                // Applique le filtre JsonPath sur chaque item
-                $itemJson = json_encode($item, JSON_THROW_ON_ERROR);
-                $matches = JsonPath::select($itemJson, $expression);
+            $type = Type::iterable(Type::dict(Type::mixed()), Type::int());
+
+            foreach ($this->streamReader->read($stream, $type) as $item) {
+                // Applique le filtre JsonPath sur chaque item ($expression définie par le code, jamais par l'utilisateur)
+                $itemJson = json_encode([$item], JSON_THROW_ON_ERROR);
+                $matches = (new JsonCrawler($itemJson))->find($expression);
 
                 if (count($matches) > 0) {
                     yield $item;
@@ -172,7 +177,8 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Import;
 
-use Symfony\Component\JsonStreamer\Read\StreamReaderInterface;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\TypeInfo\Type;
 
 final readonly class LargeJsonImporter
 {
@@ -197,7 +203,9 @@ final readonly class LargeJsonImporter
 
         try {
             // Stream chaque élément du tableau JSON
-            foreach ($this->streamReader->read($stream) as $item) {
+            $type = Type::iterable(Type::dict(Type::mixed()), Type::int());
+
+            foreach ($this->streamReader->read($stream, $type) as $item) {
                 yield $item;
             }
         } finally {
@@ -217,7 +225,8 @@ declare(strict_types=1);
 namespace App\Infrastructure\Import;
 
 use App\Application\Dto\ProductImportDto;
-use Symfony\Component\JsonStreamer\Read\StreamReaderInterface;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\TypeInfo\Type;
 use Symfony\Component\Serializer\SerializerInterface;
 
 final readonly class ProductStreamImporter
@@ -235,7 +244,9 @@ final readonly class ProductStreamImporter
         $stream = fopen($jsonPath, 'rb');
 
         try {
-            foreach ($this->streamReader->read($stream) as $rawItem) {
+            $type = Type::iterable(Type::dict(Type::mixed()), Type::int());
+
+            foreach ($this->streamReader->read($stream, $type) as $rawItem) {
                 // Désérialisation avec type safety
                 yield $this->serializer->denormalize(
                     $rawItem,
@@ -260,7 +271,8 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Export;
 
-use Symfony\Component\JsonStreamer\Write\StreamWriterInterface;
+use Symfony\Component\JsonStreamer\StreamWriterInterface;
+use Symfony\Component\TypeInfo\Type;
 
 final readonly class LargeJsonExporter
 {
@@ -284,7 +296,11 @@ final readonly class LargeJsonExporter
         }
 
         try {
-            $this->streamWriter->write($items, $stream);
+            $type = Type::iterable(Type::dict(Type::mixed()), Type::int());
+
+            foreach ($this->streamWriter->write($items, $type) as $chunk) {
+                fwrite($stream, $chunk);
+            }
         } finally {
             fclose($stream);
         }
@@ -302,7 +318,8 @@ declare(strict_types=1);
 namespace App\Infrastructure\Export;
 
 use App\Domain\Entity\Order;
-use Symfony\Component\JsonStreamer\Write\StreamWriterInterface;
+use Symfony\Component\JsonStreamer\StreamWriterInterface;
+use Symfony\Component\TypeInfo\Type;
 use Symfony\Component\Serializer\SerializerInterface;
 
 final readonly class OrderExporter
@@ -333,7 +350,11 @@ final readonly class OrderExporter
             }
         })();
 
-        $this->streamWriter->write($payload, $stream);
+        $type = Type::iterable(Type::dict(Type::mixed()), Type::int());
+
+        foreach ($this->streamWriter->write($payload, $type) as $chunk) {
+            fwrite($stream, $chunk);
+        }
     }
 }
 ```
@@ -363,27 +384,19 @@ final class OrderExportController extends AbstractController
     #[Route('/api/orders/export', name: 'api_orders_export', methods: ['GET'])]
     public function export(): StreamedJsonResponse
     {
-        // StreamedJsonResponse pour gros volumes
+        // StreamedJsonResponse pour gros volumes : encode un iterable au fil de l'eau
+        $orders = (function (): iterable {
+            foreach ($this->orderRepository->streamAll() as $order) {
+                yield [
+                    'id' => (string) $order->getId(),
+                    'status' => $order->getStatus()->value,
+                    'total' => $order->getTotal()->getAmount(),
+                ];
+            }
+        })();
+
         return new StreamedJsonResponse(
-            function () {
-                yield '[';
-
-                $first = true;
-                foreach ($this->orderRepository->streamAll() as $order) {
-                    if (!$first) {
-                        yield ',';
-                    }
-                    $first = false;
-
-                    yield json_encode([
-                        'id' => (string) $order->getId(),
-                        'status' => $order->getStatus()->value,
-                        'total' => $order->getTotal()->getAmount(),
-                    ], JSON_THROW_ON_ERROR);
-                }
-
-                yield ']';
-            },
+            $orders,
             headers: [
                 'Content-Type' => 'application/json',
                 'Content-Disposition' => 'attachment; filename="orders.json"',
@@ -529,8 +542,9 @@ declare(strict_types=1);
 namespace App\Infrastructure\Import;
 
 use Psr\Log\LoggerInterface;
-use Symfony\Component\JsonStreamer\Read\StreamReaderInterface;
-use Symfony\Component\JsonStreamer\Exception\StreamException;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\TypeInfo\Type;
+use Symfony\Component\JsonStreamer\Exception\ExceptionInterface;
 
 final readonly class RobustJsonImporter
 {
@@ -548,7 +562,9 @@ final readonly class RobustJsonImporter
         $position = 0;
 
         try {
-            foreach ($this->streamReader->read($stream) as $index => $item) {
+            $type = Type::iterable(Type::dict(Type::mixed()), Type::int());
+
+            foreach ($this->streamReader->read($stream, $type) as $index => $item) {
                 $position = ftell($stream);
 
                 try {
@@ -563,7 +579,7 @@ final readonly class RobustJsonImporter
                     // Continue avec l'élément suivant
                 }
             }
-        } catch (StreamException $e) {
+        } catch (ExceptionInterface $e) {
             $this->logger->error('Stream error at position {position}', [
                 'position' => $position,
                 'error' => $e->getMessage(),
@@ -642,22 +658,22 @@ stream_set_write_buffer($stream, 65536); // 64 KB buffer
 
 > **Source:** [New in Symfony 8.1: Improved JSON Streaming and Querying](https://symfony.com/blog/new-in-symfony-8-1-improved-json-streaming-and-querying)
 
-- Support natif des **Value Objects génériques** (mécanisme `ValueObjectInterface`)
+- Support natif des **Value Objects** (`ValueObjectTransformerInterface`)
 - **DateInterval** et **DateTimeZone** supportés nativement comme value objects dans les streams
 - `StreamReaderInterface` et `StreamWriterInterface` stables (non-expérimental depuis Symfony 7.4)
 - Meilleure intégration avec le composant **ObjectMapper** pour le mapping typé
 
 ## Ressources
 
-- [Symfony JSON Streamer Blog](https://symfony.com/blog/new-in-symfony-8-0-jsonstreamer-component)
+- [Symfony JSON Streamer](https://symfony.com/doc/current/serializer/streaming_json.html)
 - [Symfony Streaming JSON Docs](https://symfony.com/doc/current/serializer/streaming_json.html)
 - [Symfony 8.1 Improved JSON Streaming](https://symfony.com/blog/new-in-symfony-8-1-improved-json-streaming-and-querying)
-- [Symfony JsonPath Blog](https://symfony.com/blog/new-in-symfony-8-0-jsonpath-component)
+- [Symfony JsonPath](https://symfony.com/doc/current/components/json_path.html)
 - [RFC 9535 - JsonPath](https://www.rfc-editor.org/rfc/rfc9535.html)
 - [PHP Generators](https://www.php.net/manual/en/language.generators.php)
 - [Doctrine Batch Processing](https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/batch-processing.html)
 
 ---
 
-**Date de dernière mise à jour:** 2026-06-08
+**Date de dernière mise à jour:** 2026-12-07
 **Version:** 1.2.0

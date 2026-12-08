@@ -564,6 +564,14 @@ snyk test
 snyk monitor
 ```
 
+### React Server Components — Advisories vom Oktober 2026 (CVE-2026-126187, CVE-2026-130165)
+
+- **CVE-2026-126187** (kritisch, CVSS 9.5): Remote Code Execution über manipulierte Payloads, in seltenen Fällen, bei Frameworks mit React Server Components.
+- **CVE-2026-130165** (hoch): Denial of Service über manipulierte HTTP-Anfragen an Server-Function-Endpoints.
+- Mindestens erforderliche Versionen von `react-server-dom-webpack`, `-parcel`, `-turbopack`: **19.0.9, 19.1.10, 19.2.9, 19.3.1**. Die React2Shell-Korrekturen unten reichen **nicht** aus.
+
+Quellen: [GHSA-xqc2-xf4c-x3h3](https://github.com/facebook/react/security/advisories/GHSA-xqc2-xf4c-x3h3), [GHSA-h3gv-c5rc-p453](https://github.com/facebook/react/security/advisories/GHSA-h3gv-c5rc-p453)
+
 ### React Server Components — React2Shell (CVE-2025-55182)
 
 - **CVSS 10.0**: Remote Code Execution ohne Authentifizierung über eine manipulierte HTTP-Anfrage an einen Server-Function-Endpoint; Apps mit React Server Components sind auch ohne Server Functions betroffen.

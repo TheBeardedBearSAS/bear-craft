@@ -22,7 +22,7 @@ Le compilateur analyse le code React et insère automatiquement la memoization o
 
 ```bash
 npm install babel-plugin-react-compiler
-npm install -D eslint-plugin-react-compiler
+npm install -D eslint-plugin-react-hooks@latest  # inclut les règles du Compiler
 ```
 
 **Vite avec `@vitejs/plugin-react` v6+ (Vite 8) :**
@@ -66,12 +66,10 @@ export default defineConfig({
 });
 ```
 
-**Next.js (next.config.mjs) :**
+**Next.js 16+ (next.config.mjs) :**
 ```javascript
 const nextConfig = {
-  experimental: {
-    reactCompiler: true
-  }
+  reactCompiler: true
 };
 export default nextConfig;
 ```
@@ -127,11 +125,11 @@ const ProductGrid = ({ products, onAddToCart }) => {
 ### Règle de lint
 
 ```javascript
-// .eslintrc.cjs
-module.exports = {
-  extends: ['plugin:react-compiler/recommended'],
-  // ...
-};
+// eslint.config.js
+import reactHooks from 'eslint-plugin-react-hooks';
+import { defineConfig } from 'eslint/config';
+
+export default defineConfig([reactHooks.configs.flat.recommended]);
 ```
 
 Le plugin détecte les violations des règles du compilateur (mutations, side effects, etc.).
@@ -204,17 +202,20 @@ const TodoList = () => {
     (state, newTodo: Todo) => [...state, newTodo]
   );
 
-  const handleAddTodo = async (text: string) => {
+  const handleAddTodo = (text: string) => {
     const tempTodo = { id: crypto.randomUUID(), text, completed: false };
-    
-    // Ajout optimiste immédiat
-    addOptimisticTodo(tempTodo);
 
-    // Envoi au serveur
-    const savedTodo = await createTodo(text);
-    
-    // Mise à jour réelle après confirmation
-    setTodos(prev => [...prev, savedTodo]);
+    // Le setter optimiste doit être appelé dans une Action/Transition
+    startTransition(async () => {
+      // Ajout optimiste immédiat
+      addOptimisticTodo(tempTodo);
+
+      // Envoi au serveur
+      const savedTodo = await createTodo(text);
+
+      // Après un await, la mise à jour réelle repasse par startTransition
+      startTransition(() => setTodos(prev => [...prev, savedTodo]));
+    });
   };
 
   return (
@@ -811,18 +812,20 @@ Aucun breaking change annoncé. Source : [React 19.3](https://react.dev/blog/202
 |--------------|---------|-------|
 | **React** | 19.3.x (latest: 19.3.1) | Core |
 | **React Compiler** | 1.0+ | Auto-memoization |
-| **Zustand** | 5.0.15 | State management |
-| **TanStack Query** | 5.104.2 | Server state (cache, revalidation) |
-| **React Router** | 7.17.0 | Routing |
-| **Zod** | 4.4.3 | Schema validation (v4 — breaking: import `z` from `zod/v4`) |
-| **Vitest** | 4.1+ | Tests (Browser Mode) |
-| **Playwright** | 1.60.0 | Tests E2E |
+| **Zustand** | 5.1.0 | State management |
+| **TanStack Query** | 5.108.6 | Server state (cache, revalidation) |
+| **React Router** | 8.5.3 | Routing |
+| **Zod** | 4.6.7 | Schema validation (v4 — breaking: import `z` from `zod/v4`) |
+| **Vitest** | 5.1+ | Tests (Browser Mode) |
+| **Playwright** | 1.65.2 | Tests E2E |
+
+> **React Router 8 (rupture) :** exige React/React DOM 19.2.7+ et Node 22.22+ (Vite 7+ en mode framework). Le paquet `react-router-dom` est supprimé : importer depuis `react-router`, et les API DOM depuis `react-router/dom` ([guide](https://reactrouter.com/upgrading/v7)).
 
 **Source :** [TanStack Query v5](https://tanstack.com/query/latest), [Zustand v5](https://zustand-demo.pmnd.rs/)
 
 ### Migration Zod v3 → v4
 
-Zod 4 (4.4.x) introduit des changements de rupture. `import { z } from 'zod'` donne désormais **Zod 4** (c'est la racine du paquet depuis 4.x). `import { z } from 'zod/v4'` est un alias de compatibilité ascendante qui fonctionne également. Le code encore sur Zod 3 doit migrer vers `import { z } from 'zod/v3'` explicitement.
+Zod 4 (4.x) introduit des changements de rupture. `import { z } from 'zod'` donne désormais **Zod 4** (c'est la racine du paquet depuis 4.x). `import { z } from 'zod/v4'` est un alias de compatibilité ascendante qui fonctionne également. Le code encore sur Zod 3 doit migrer vers `import { z } from 'zod/v3'` explicitement.
 
 ```typescript
 // Zod v4 — import par défaut (recommandé)
@@ -929,7 +932,7 @@ resolve: {
 - [ ] Vérifier compatibilité des bibliothèques tierces
 - [ ] Lire les breaking changes ([react.dev/blog/2024/04/25/react-19-upgrade-guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide))
 - [ ] Activer React Compiler 1.0
-- [ ] Installer `eslint-plugin-react-compiler`
+- [ ] Mettre à jour `eslint-plugin-react-hooks` (retirer `eslint-plugin-react-compiler`)
 
 ### Après migration
 

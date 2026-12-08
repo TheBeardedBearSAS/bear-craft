@@ -10,11 +10,11 @@
 | Android (compileSdk/targetSdk) | 36 (minSdk 24, Java 17) |
 | iOS / macOS | 15.0+ / 12.0+ |
 | Xcode | 27 supporté (UIScene obligatoire) |
-| Patch sécurité | Flutter ≥ 3.47.8 (CA eMudhra, GHSA-frr6-h895-5pxp) |
+| Patch sécurité | Flutter ≥ 3.50.2 ([CHANGELOG](https://github.com/flutter/flutter/blob/stable/CHANGELOG.md)) ; blocage CA eMudhra depuis 3.47.8 (GHSA-frr6-h895-5pxp) |
 
 **Sources :** [What's new in Flutter](https://docs.flutter.dev/release/whats-new), [Flutter 3.44 Blog](https://blog.flutter.dev/whats-new-in-flutter-3-44-b0cc1ad3c527), [Dart 3.12 Blog](https://dart.dev/blog/announcing-dart-3-12)
 
-**Material / Cupertino (3.50) :** `package:flutter/material.dart` et `cupertino.dart` sont dépréciés au profit des packages `material_ui` / `cupertino_ui` (1.0.0). Migration : `dart fix --apply --code=migrate_design_widgets` ; pont temporaire `MaterialUiCompatibilityBridge`. Les exemples de ces références gardent l'ancien import (compile encore). Détails : `tooling.md`. Source : https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
+**Material / Cupertino (3.50) :** `package:flutter/material.dart` et `cupertino.dart` sont dépréciés au profit des packages `material_ui` / `cupertino_ui` (1.0.0). Migration : `dart fix --apply --code=migrate_design_widgets` ; pont temporaire `MaterialUiCompatibilityBridge`. Les exemples de ces références importent `material_ui` (`flutter pub add material_ui`), sauf `mcp-integration.md` (`flutter_markdown_plus` 1.0.12 repose encore sur le Material du SDK). Détails : `tooling.md`. Source : https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
 
 ## Architecture Clean
 
@@ -106,9 +106,8 @@ final socket = await Socket.connect(
 
 ### Dart 3.12 Features
 ```dart
-// (a) Primary constructors (expérimental)
+// (a) Primary constructors (stables depuis Dart 3.13, sans flag)
 class Point(final int x, final int y);
-// Activer : --enable-experiment=primary-constructors
 
 // (b) Private named parameters
 class Hummingbird {
@@ -126,7 +125,7 @@ class Hummingbird {
 ## State Management
 
 ```dart
-// Riverpod 3.0 Mutations API (recommandé)
+// Riverpod 3.0 Mutations API (expérimentale : peut casser sans version majeure)
 @riverpod
 class OrderNotifier extends _$OrderNotifier {
   @override
@@ -194,4 +193,4 @@ dart run build_runner build -d
 - [ ] Tests >= 80% coverage
 - [ ] Web: Wasm build pour prod
 - [ ] BLoC v9: emit.isDone checks (Emitter) / isClosed checks (Cubit)
-- [ ] Riverpod 3: Mutations API pour async
+- [ ] Riverpod 3: Mutations API (expérimentale) pour async

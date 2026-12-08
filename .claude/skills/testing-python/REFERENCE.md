@@ -16,8 +16,10 @@ addopts = "--cov=app --cov-report=term-missing --cov-fail-under=80"
 [tool.ruff]
 line-length = 88
 target-version = "py314"
-select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
 fix = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
 
 [tool.mypy]
 python_version = "3.14"
@@ -68,10 +70,10 @@ mutmut run
 
 # Rapport
 mutmut results
-mutmut html  # Génère rapport HTML
+mutmut browse  # Interface interactive (terminal)
 
-# Seuil minimum mutation score
-mutmut run --min-msi=80
+# Statistiques pour la CI : mutmut n'a pas d'option de seuil, le contrôler dans le pipeline
+mutmut export-cicd-stats
 ```
 
 **Philosophie :** "Coverage mesure la quantité, mutation score mesure la qualité."

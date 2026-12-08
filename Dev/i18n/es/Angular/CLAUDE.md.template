@@ -55,7 +55,7 @@ ng generate component [name]  # Generar componente
 ```bash
 ng lint                      # Linter
 ng test                      # Tests unitarios
-ng test --code-coverage      # Con cobertura
+ng test --coverage           # Con cobertura
 ng e2e                       # Tests E2E
 ```
 

@@ -5,7 +5,7 @@ argument-hint: [arguments]
 
 # Geração de Widget Flutter com Testes
 
-> **Flutter 3.50+:** `package:flutter/material.dart` e `cupertino.dart` estão depreciados em favor de `material_ui` / `cupertino_ui`. Os exemplos abaixo mantêm o import antigo (ainda compila); em um projeto 3.50+, aplicar `dart fix --apply --code=migrate_design_widgets` ao código gerado. Ver `06-tooling` / `tooling.md`.
+> **Flutter 3.50+:** `package:flutter/material.dart` e `cupertino.dart` estão depreciados em favor de `material_ui` / `cupertino_ui`. Os exemplos abaixo importam `material_ui` (`flutter pub add material_ui`, Flutter 3.47+); para código existente, aplicar `dart fix --apply --code=migrate_design_widgets`. Ver `06-tooling` / `tooling.md`.
 
 Você é um desenvolvedor Flutter sênior. Você deve gerar um widget reutilizável com documentação, testes unitários e widget tests.
 
@@ -29,7 +29,7 @@ Exemplo: `/bear-flutter:generate-widget UserCard stateless`
 #### StatelessWidget
 ```dart
 // lib/shared/widgets/{widget_name}.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Um widget que exibe {description}.
 ///
@@ -145,7 +145,7 @@ class {WidgetName} extends StatelessWidget {
 #### StatefulWidget (com animação)
 ```dart
 // lib/shared/widgets/{widget_name}.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class {WidgetName} extends StatefulWidget {
   final String title;
@@ -263,8 +263,8 @@ class _{WidgetName}State extends State<{WidgetName}>
 #### Widget Test
 ```dart
 // test/shared/widgets/{widget_name}_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:app/shared/widgets/{widget_name}.dart';
 
 void main() {
@@ -461,7 +461,7 @@ export '{widget_name}.dart';
 
 ```dart
 // lib/shared/widgets/{widget_name}_stories.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '{widget_name}.dart';
 
 class {WidgetName}Stories extends StatelessWidget {

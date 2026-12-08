@@ -7,4 +7,4 @@ description: Arquitetura Flutter - Clean Architecture e boas práticas. Use when
 
 This skill provides guidelines and best practices.
 
-See ../../rules/02-architecture.md for detailed documentation.
+See ../../references/flutter/architecture.md for detailed documentation.

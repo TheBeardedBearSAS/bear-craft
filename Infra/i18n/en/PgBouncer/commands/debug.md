@@ -79,8 +79,8 @@ Symptom: {symptom}
   │   ├── Wrong credentials → Update userlist.txt
   │   └── auth_query error → Check lookup function
   ├── Transaction mode error?
-  │   ├── Prepared statement → DISCARD ALL or disable in ORM
-  │   ├── SET/session vars → Use server_reset_query
+  │   ├── Prepared statement → max_prepared_statements, session mode or disable in ORM
+  │   ├── SET/session vars → SET LOCAL or session mode
   │   └── LISTEN/NOTIFY → Switch to session mode
   └── Server connectivity?
       ├── PG max_connections reached → Reduce pool_size

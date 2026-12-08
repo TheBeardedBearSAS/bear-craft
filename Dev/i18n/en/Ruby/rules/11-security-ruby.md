@@ -448,10 +448,15 @@ end
 ### API Authentication
 
 - Bearer tokens with short expiry, rotated refresh tokens
-- JWT: pin the algorithm explicitly on verification (EdDSA preferred, then ES256; RS256 acceptable when the IdP requires it); never trust the token's `alg` header
+- JWT: pin the algorithm explicitly on verification (EdDSA with Ed25519 preferred, then ES256; RS256 acceptable when the IdP requires it); never trust the token's `alg` header
 
 ```ruby
-JWT.decode(token, public_key, true, algorithms: ["EdDSA"])
+# Gemfile: gem "jwt-eddsa", "~> 2.0" (ruby-jwt 3 no longer bundles EdDSA)
+require "jwt/eddsa"
+
+# public_key: Ed25519::VerifyKey. "EdDSA" is deprecated (RFC 9864);
+# add it only if your issuer still sends it.
+JWT.decode(token, public_key, true, algorithms: ["Ed25519"])
 ```
 
 ---

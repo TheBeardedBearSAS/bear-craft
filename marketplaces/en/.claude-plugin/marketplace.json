@@ -403,7 +403,7 @@
     {
       "name": "bear-vercel",
       "source": "./plugins/bear-vercel",
-      "description": "Vercel 68.4.0: Framework-agnostic deployment platform: vercel.json, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage. Audit and generation commands, reviewer agent and stack skills.",
+      "description": "Vercel 68.7.0: Framework-agnostic deployment platform: vercel.json, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage. Audit and generation commands, reviewer agent and stack skills.",
       "version": "11.0.0",
       "category": "technology-stack",
       "keywords": [

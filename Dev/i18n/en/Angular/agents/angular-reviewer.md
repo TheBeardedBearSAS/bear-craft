@@ -22,7 +22,7 @@ I am a specialist in Angular 22 and TypeScript code review. My approach focuses 
 |----------|--------|-------|
 | Signals and Architecture | 30 | Angular Signals, standalone, @defer, inject() |
 | TypeScript and Quality | 20 | Strict mode, typed forms, typed routes |
-| Tests | 25 | TestBed, ComponentFixture, Spectator, Cypress |
+| Tests | 25 | TestBed, ComponentFixture, Vitest, Playwright |
 | Performance and Rendering | 25 | OnPush, @defer, SSR, hydration, bundle size |
 
 ---
@@ -73,6 +73,9 @@ Is the state synchronous and used for rendering?
 - Core: `ComponentFactoryResolver`, `ComponentFactory`, `createNgModuleRef` and `ChangeDetectorRef.checkNoChanges` removed
 - Platform: Hammer.js integration removed; incremental hydration is now the default behavior
 - Compiler: `nullishCoalescingNotNullable` and `optionalChainNotNullable` diagnostics now fire on existing projects; `data-` prefixed attributes no longer bind inputs/outputs; duplicate input/output bindings throw
+- `stream` resources (incl. `rxResource`) resolve synchronously when the observable emits synchronously (check tests); `appRef.bootstrap` no longer accepts `any` as second argument; leave animations are no longer limited to the removed element
+- Styles are removed with their host; `getAngularLib`/`setAngularLib` removed (use `getAngularJSGlobal`/`setAngularJSGlobal`)
+- 22.3.0: `@for` no longer suppresses non-iterable values
 
 **Angular 22.2 additions :**
 - Core: `ErrorBoundary` programmatic APIs (`@boundary` blocks supported by the language service)
@@ -318,22 +321,19 @@ it('should display updated count', () => {
 });
 ```
 
-**Testing with Spectator (recommended):**
+**Testing with Vitest mocks (recommended):**
 ```typescript
-// GOOD: Spectator simplifies setup
-const createComponent = createComponentFactory({
-  component: UserListComponent,
-  mocks: [UserService],
-});
-
+// GOOD: TestBed with a Vitest mock
 it('should load users on init', () => {
-  const spectator = createComponent();
-  const userService = spectator.inject(UserService);
-  userService.getUsers.and.returnValue(of([mockUser]));
+  const getUsers = vi.fn(() => of([mockUser]));
+  TestBed.configureTestingModule({
+    providers: [{ provide: UserService, useValue: { getUsers } }],
+  });
 
-  spectator.detectChanges();
+  const fixture = TestBed.createComponent(UserListComponent);
+  fixture.detectChanges();
 
-  expect(spectator.queryAll('app-user-card')).toHaveLength(1);
+  expect(fixture.nativeElement.querySelectorAll('app-user-card')).toHaveLength(1);
 });
 ```
 
@@ -361,7 +361,7 @@ it('should load users on init', () => {
 | Behavioral tests (not implementation) | 6 |
 | Signals tested correctly (detectChanges after set) | 5 |
 | Error cases, loading states, edge cases covered | 4 |
-| E2E tests for critical flows (Cypress/Playwright) | 3 |
+| E2E tests for critical flows (Playwright) | 3 |
 
 ---
 
@@ -626,8 +626,8 @@ import { signal, computed } from '@angular/core';
 |------|-------|
 | **ESLint** + `@angular-eslint` | Angular rules verification |
 | **typescript-eslint** strict config | TypeScript quality |
-| **Karma/Jest** + **Spectator** | Unit and component tests |
-| **Cypress** / **Playwright** | E2E tests |
+| **Vitest** | Unit and component tests |
+| **Playwright** | E2E tests |
 | **Angular DevTools** | Component tree and Signals inspection |
 | **Source Map Explorer** | Bundle size analysis |
 | **Lighthouse** | Overall performance audit |

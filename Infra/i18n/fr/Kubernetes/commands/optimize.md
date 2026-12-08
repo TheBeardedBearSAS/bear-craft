@@ -70,8 +70,8 @@ RECOMMANDATIONS D'AUTOSCALING
 
 | Workload | Actuel | HPA recommandé | Suggestion VPA |
 |----------|--------|----------------|----------------|
-| api | 3 fixe | 2-10, CPU 70% | mode: Auto |
-| worker | 2 fixe | 1-5, longueur file | mode: Auto |
+| api | 3 fixe | 2-10, CPU 70% | mode: Recreate |
+| worker | 2 fixe | 1-5, longueur file | mode: Recreate |
 ```
 
 Générer les manifestes HPA :

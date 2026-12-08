@@ -87,6 +87,10 @@ export default defineConfig({
 
 **Rule**: never grant a WASM module's imports object a host function it doesn't need (e.g. a raw `fetch` or filesystem-like capability) just because it's convenient — the imports object is the module's entire capability surface; treat it like a permissions list, not a utility bag.
 
+### A03:2025 - Software Supply Chain Failures — Minimum Vite Version
+
+CVE-2026-140097 (critical, [GHSA-p4f5-76q4-ffq7](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7)): remote code execution through the dev server when it is exposed to the network (`--host` or `server.host`). Require Vite >= 8.3.7 / 8.2.5 / 8.1.7 / 7.3.8 / 6.4.6 (8.4.x not affected); never expose the dev server to an untrusted network.
+
 ### A05:2025 - Injection — Worker Message Contracts
 
 A Web Worker (Shape 4) receiving untrusted `postMessage` payloads (e.g. data forwarded from a third-party iframe, or attacker-influenced input) must validate the message shape before acting on it — `onmessage` has no built-in origin check when the worker is same-document, but if a worker is ever exposed to `postMessage` from other windows/origins, validate `event.origin` before trusting `event.data`.
@@ -107,6 +111,7 @@ self.onmessage = (e: MessageEvent) => {
 
 - [ ] Source maps disabled in production builds (`build.sourcemap: false` or `'hidden'`), unless uploaded privately to an error-tracking service
 - [ ] `npm audit --omit=dev --audit-level=moderate` passes in CI
+- [ ] Vite version includes the CVE-2026-140097 fix (see above) — `vite` is usually a devDependency, which `--omit=dev` skips
 - [ ] No `VITE_*` variable or `define()` key holds a secret (see above)
 - [ ] CSP verified against every HTML entry point (MPA shape)
 - [ ] Cross-origin isolation headers present if any WASM module uses threads/`SharedArrayBuffer`

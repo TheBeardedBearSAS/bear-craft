@@ -37,7 +37,7 @@ Règles :
 require "simplecov"
 SimpleCov.start "rails" do
   minimum_coverage 80
-  add_filter "/test/"
+  skip "/test/"
 end
 
 ENV["RAILS_ENV"] ||= "test"
@@ -130,7 +130,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
       post orders_url, params: { order: { total_cents: -5 } }
     end
 
-    assert_response :unprocessable_entity
+    assert_response :unprocessable_content
   end
 
   test "cannot read another user's order" do
@@ -183,7 +183,7 @@ docker compose exec app bin/rails generate rspec:install
 require "simplecov"
 SimpleCov.start "rails" do
   minimum_coverage 80
-  add_filter "/spec/"
+  skip "/spec/"
 end
 
 require "spec_helper"
@@ -320,7 +320,7 @@ RSpec.describe "Orders", type: :request do
     it "rejects invalid params" do
       post orders_path, params: { order: { total_cents: -5 } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
   end
 end
@@ -461,11 +461,11 @@ stub_request(:post, "https://api.payments.test/charges")
 SimpleCov.start "rails" do
   enable_coverage :branch
   minimum_coverage line: 80, branch: 70
-  add_group "Services", "app/services"
-  add_group "Forms", "app/forms"
-  add_group "Queries", "app/queries"
-  add_filter "/config/"
-  add_filter "/db/"
+  group "Services", "app/services"
+  group "Forms", "app/forms"
+  group "Queries", "app/queries"
+  skip "/config/"
+  skip "/db/"
 end
 ```
 

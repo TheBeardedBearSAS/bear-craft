@@ -117,16 +117,17 @@ Identificacao de gargalo:
 # Caddyfile - Thread autoscaling (v1.5+, recomendado)
 {
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
 # Caddyfile - Contagem fixa de threads (para memoria previsivel)
 {
     frankenphp {
+        max_requests 500  # opção global frankenphp (experimental), não permitida dentro de worker
         worker /app/public/index.php {
-            num {env.FRANKENPHP_NUM_THREADS}  # Padrao: cpu_count * 2
-            max_requests 500
+            num {$FRANKENPHP_WORKER_NUM:8}  # Padrao: cpu_count * 2
         }
     }
 }
@@ -143,9 +144,9 @@ Identificacao de gargalo:
 # Caddyfile - Reciclagem de workers
 {
     frankenphp {
-        worker /app/public/index.php auto {
-            max_requests 500
-        }
+        max_requests 500
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
@@ -157,23 +158,17 @@ Identificacao de gargalo:
 
 #### Early Hints (103)
 
-```
-# Caddyfile - Configuracao Early Hints
-example.com {
-    root * /app/public
+A diretiva `push` do Caddy é HTTP/2 Server Push, não Early Hints: envie o 103 pelo PHP.
 
-    # Enviar automaticamente 103 Early Hints para recursos vinculados
-    push
+```php
+<?php
+// Funciona nos modos clássico e worker
+header('Link: </css/app.css>; rel=preload; as=style');
+header('Link: </js/app.js>; rel=preload; as=script', false);
+headers_send(103);
 
-    # Ou especificar manualmente recursos para preload
-    header Link "</css/app.css>; rel=preload; as=style, </js/app.js>; rel=preload; as=script"
-
-    php_server
-}
-
-# Integracao Symfony:
-# Usar componente WebLink para Early Hints programaticos
-# $response->headers->set('Link', '</css/app.css>; rel=preload; as=style');
+// ... processamento lento e depois a resposta final
+// Symfony: $this->sendEarlyHints() (AbstractController + WebLink)
 ```
 
 #### Otimizacao OPcache
@@ -198,13 +193,19 @@ opcache.jit_buffer_size=128M
 # Caddyfile - Ajuste do Mercure hub
 example.com {
     mercure {
-        publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
-        subscriber_jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+        issuer https://example.com {
+            publisher {
+                jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
+            }
+            subscriber {
+                jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
+            }
+        }
 
         # Ajuste de performance
         write_timeout 600s        # Conexoes SSE de longa duracao
         dispatch_timeout 5s       # Tempo maximo para despachar update
-        heartbeat_interval 40s    # Keep-alive para proxies
+        heartbeat 40s             # Keep-alive para proxies
     }
 }
 ```
@@ -251,17 +252,17 @@ OTIMIZACOES APLICADAS
 
 | Otimizacao | Impacto | Config |
 |-----------|---------|--------|
-| Worker mode (auto threads) | Alto | frankenphp { worker ... auto } |
+| Worker mode (auto threads) | Alto | frankenphp { max_threads auto } |
 | max_requests 500 | Medio | Previne acumulo de memoria |
 | OPcache preloading | Medio | opcache.preload=/app/config/preload.php |
-| Early Hints (103) | Medio | Diretiva push no Caddyfile |
+| Early Hints (103) | Medio | `headers_send(103)` em PHP |
 | Compilacao JIT | Baixo-Medio | opcache.jit=1255 |
 ```
 
 ## Checklist de Performance
 
 ### Worker Mode
-- [ ] Worker mode habilitado com thread autoscaling (auto)
+- [ ] Worker mode habilitado com thread autoscaling (`max_threads auto`)
 - [ ] max_requests configurado (500 padrao)
 - [ ] Uso de memoria estavel ao longo do tempo (sem crescimento RSS)
 - [ ] Contagem de threads corresponde ao workload (CPU-bound vs I/O-bound)
@@ -292,7 +293,7 @@ OTIMIZACOES APLICADAS
 | Contagem de threads = 1 | Desperdicando CPUs disponiveis | Iniciar com auto ou cpu_count * 2 |
 | Sem max_requests | Memoria cresce ate OOM | Definir max_requests 500 |
 | OPcache JIT desabilitado | Perdendo 10-30% de ganho de throughput | Habilitar JIT com 128M de buffer |
-| Sem Early Hints | Browser espera resposta completa antes de buscar recursos | Habilitar diretiva push |
+| Sem Early Hints | Browser espera resposta completa antes de buscar recursos | `headers_send(103)` em PHP |
 | Otimizacao prematura | Complexidade sem beneficio medido | Profiling primeiro, otimizar gargalo |
 
 ## Ativacao

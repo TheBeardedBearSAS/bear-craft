@@ -6,7 +6,7 @@
 
 ## Hypothèses explicites (Karpathy §1)
 
-1. **Runtime** : Node.js 20+ (alignement cli/), chargement des plugins au boot CLI.
+1. **Runtime** : Node.js 22+ (alignement cli/), chargement des plugins au boot CLI.
 2. **Distribution** : NPM packages `bear-craft-plugin-<name>` + installation via `bear-craft plugin install <name>`.
 3. **Trust model** : opt-in explicite à l'installation, permissions déclarées dans `plugin.json`, sandbox limitant accès FS/réseau.
 4. **Semver plugin API** : v1.x stable pour 2 ans minimum, v2.x = breaking accepté.

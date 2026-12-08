@@ -247,6 +247,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
+##### SceneDelegate
+
+Deklariert `Info.plist` `UIApplicationSceneManifest` (iOS-27-SDK; von Expo SDK 58 prebuild erzeugt), ignoriert `RCTLinkingManager` die obigen `AppDelegate`-Methoden: Links aus `SceneDelegate` weiterleiten und für den Kaltstart `connectionOptions` an `startReactNative` übergeben.
+
+```swift
+// SceneDelegate.swift
+func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+  RCTLinkingManager.scene(scene, openURLContexts: URLContexts)
+}
+
+func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+  RCTLinkingManager.scene(scene, continue: userActivity)
+}
+```
+
 #### 2.4 AASA-Datei (auf Server)
 
 ```json

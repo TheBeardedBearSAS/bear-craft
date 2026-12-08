@@ -136,13 +136,13 @@ end
 // android/app/build.gradle
 
 android {
-    compileSdkVersion 34
-    buildToolsVersion "34.0.0"
+    compileSdkVersion 37
+    buildToolsVersion "37.0.0"
 
     defaultConfig {
         applicationId "com.example.myapp"
         minSdkVersion 24
-        targetSdkVersion 34
+        targetSdkVersion 36
         versionCode 45
         versionName "1.2.0"
     }

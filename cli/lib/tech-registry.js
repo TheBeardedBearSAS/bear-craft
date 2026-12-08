@@ -121,7 +121,7 @@ const TECH_REGISTRY = {
     namespace: 'vercel',
     i18nDir: 'Vercel',
     installScript: 'install-vercel-rules.sh',
-    version: '68.4.0',
+    version: '68.7.0',
     tier: 3,
   },
   tauri: {
@@ -215,7 +215,7 @@ const TECH_REGISTRY = {
     namespace: 'coolify',
     i18nDir: 'Coolify',
     installScript: 'install-coolify-rules.sh',
-    version: '4.7.5',
+    version: '4.7.10',
     tier: null,
   },
 };

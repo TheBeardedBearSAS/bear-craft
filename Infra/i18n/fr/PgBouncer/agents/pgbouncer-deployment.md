@@ -75,7 +75,6 @@ services:
       - MAX_CLIENT_CONN=200
       - DEFAULT_POOL_SIZE=20
       - MIN_POOL_SIZE=5
-      - SERVER_RESET_QUERY=DISCARD ALL
       - AUTH_TYPE=scram-sha-256
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "localhost", "-p", "6432"]
@@ -152,6 +151,8 @@ spec:
               value: "6432"
             - name: POOL_MODE
               value: transaction
+            - name: AUTH_TYPE
+              value: scram-sha-256
             - name: MAX_CLIENT_CONN
               value: "200"
             - name: DEFAULT_POOL_SIZE
@@ -216,6 +217,20 @@ spec:
           env:
             - name: DB_HOST
               value: postgresql.database.svc.cluster.local
+            - name: DB_NAME
+              value: app_production
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: pgbouncer-secrets
+                  key: db-username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pgbouncer-secrets
+                  key: db-password
+            - name: AUTH_TYPE
+              value: scram-sha-256
             - name: LISTEN_PORT
               value: "6432"
             - name: POOL_MODE
@@ -270,6 +285,8 @@ kubectl rollout restart deployment/pgbouncer
 # Verifier le reload
 psql -h localhost -p 6432 -U pgbouncer_admin pgbouncer -c "SHOW CONFIG;"
 ```
+
+**Arrêt (1.23+) :** SIGTERM n'arrête plus PgBouncer immédiatement : il attend la déconnexion de tous les clients ; `docker stop`, la terminaison d'un pod ou `systemctl stop` peuvent donc rester bloqués jusqu'à ce que leur délai tue le processus. Envoyer SIGQUIT pour un arrêt immédiat, ou dimensionner le délai de grâce (`terminationGracePeriodSeconds`).
 
 ## Checklist de deploiement
 

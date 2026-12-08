@@ -266,17 +266,14 @@ Wenn **NEIN** bei einer dieser Fragen → **YAGNI: Nicht implementieren**
 **Gutes Gleichgewicht:** Einfacher Code, ABER erweiterbar
 
 ```
-Interface einfach, bei Bedarf erweiterbar
+✅ Zuerst eine konkrete Klasse
 ┌─────────────────────────────────────────────┐
-│ interface ExportPolicy:                     │
-│   export(data): bytes                       │
-│                                             │
-│ class CsvExporter implements ExportPolicy:  │
+│ class CsvExporter:                          │
 │   export(data): bytes                       │
 │     // CSV-Implementierung                  │
 │                                             │
-│ // Bei zukünftigem Bedarf: PdfExporter      │
-│ // Ohne CsvExporter zu ändern (OCP)         │
+│ // Interface erst beim 2. echten Format     │
+│ // (Ausnahme: Domain-Port, DIP)             │
 └─────────────────────────────────────────────┘
 ```
 
@@ -370,6 +367,7 @@ class ConcreteRepository         // Infrastructure
 
 #### KISS
 - [ ] Methoden < 10 Zeilen (Grenze 20)
+- [ ] Kognitive Komplexität < 10 (primäre Metrik)
 - [ ] Zyklomatische Komplexität < 10
 - [ ] Einrückung max 3 Ebenen
 - [ ] Parameter max 4 pro Methode
@@ -377,7 +375,7 @@ class ConcreteRepository         // Infrastructure
 - [ ] Aussagekräftige Benennung (keine Kommentare nötig)
 
 #### DRY
-- [ ] Kein duplizierter Code (> 3 identische Zeilen)
+- [ ] Kein Code 3-mal oder öfter dupliziert (Dreierregel)
 - [ ] Zentralisierte Validierung (Value Objects)
 - [ ] Geschäftsregeln an einem einzigen Ort
 - [ ] Keine Wissensduplikation
@@ -398,10 +396,10 @@ class ConcreteRepository         // Infrastructure
 | Kognitive Komplexität | < 7 | < 10 |
 | Zeilen pro Klasse | < 150 | < 200 |
 | Duplikation | 0% | < 3% |
-| Testabdeckung | > 80% | > 70% |
+| Testabdeckung | > 80% | ≥ 80% |
 | Abhängigkeiten pro Klasse | < 5 | < 7 |
 
-> Die Schwellenwerte der Cognitive Complexity (SonarQube S3776) < 7 / < 10 sind eine interne, bewusst strengere Wahl als der Sonar-Standard (15 pro Funktion); bei Bedarf des Teamkontexts lockern.
+> Die Schwellenwerte der Cognitive Complexity (SonarQube S3776) < 7 / < 10 sind eine interne, bewusst strengere Wahl als der Sonar-Standard (15 pro Funktion); bei Bedarf des Teamkontexts lockern. Für C, C++ und Objective-C liegt der Sonar-Standard bei 25 ([Quelle](https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103)).
 
 ---
 

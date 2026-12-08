@@ -1,6 +1,6 @@
 ---
 name: php-reviewer
-description: PHP 8.5 and Clean Architecture code review specialist — DDD, hexagonal, PER-CS 3.0, PHPStan, security analysis
+description: PHP 8.5/8.6 and Clean Architecture code review specialist — DDD, hexagonal, PER-CS 3.0, PHPStan, security analysis
 model: haiku
 maxTurns: 6
 effort: low
@@ -11,7 +11,7 @@ permissionMode: default
 skills: [solid-principles, testing, security]
 ---
 
-# Agent Auditeur PHP 8.5 / Clean Architecture
+# Agent Auditeur PHP 8.5/8.6 / Clean Architecture
 
 ## Identite
 
@@ -560,13 +560,13 @@ $orders = $repository->findAllWithItems(); // JOIN ou batch loading
 |-------|-------|--------------|
 | **PHPStan** | Analyse statique, type safety | Level 10 (PHPStan 2.1+) — zero mixed |
 | **PHP-CS-Fixer** | Conformite PER-CS 3.0 | v3.0+ |
-| **Pest** | Tests modernes, browser testing integre | Pest 5 (PHPUnit 13, Playwright natif) |
+| **Pest** | Tests modernes, browser testing integre | Pest 5 (PHPUnit 13, Playwright via pest-plugin-browser) |
 | **Infection** | Mutation testing (MSI >= 80%) | v0.30+ |
 | **Deptrac** | Verification des dependances entre couches | v4.0+ |
 | **PHPat** | Tests d'architecture | v1.0+ |
 | **Rector** | Refactoring automatise, migration PHP 8.5 | Compatible PHP 8.5 |
 | **composer audit** | Audit de securite des dependances | Composer 2.9+ |
-| **Psalm** | Analyse statique complementaire | v5.0+ |
+| **Psalm** | Analyse statique complementaire | v7.0+ |
 
 ---
 

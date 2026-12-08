@@ -114,7 +114,7 @@ kubectl run tmp-debug --rm -it --image=busybox:1.36 -- nslookup <service>.<ns>.s
 kubectl run tmp-debug --rm -it --image=curlimages/curl -- curl -v http://<service>.<ns>:8080/health
 
 # Vérification des endpoints
-kubectl get endpoints <service> -n <ns>
+kubectl get endpointslices -n <ns> -l kubernetes.io/service-name=<service>
 
 # Audit des NetworkPolicies
 kubectl get networkpolicies -n <ns> -o yaml

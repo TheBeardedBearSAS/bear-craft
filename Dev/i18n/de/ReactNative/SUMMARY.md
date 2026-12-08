@@ -179,7 +179,7 @@ Expo/EAS-Tools:
 - EAS (Build, Update, Submit)
 - eas.json-Konfiguration
 - Metro Bundler-Konfiguration
-- Entwicklungstools (Debugger, Flipper)
+- Entwicklungstools (React Native DevTools)
 - VS Code-Erweiterungen
 - Paketverwaltung (npm vs yarn)
 
@@ -417,7 +417,7 @@ Security by Design, SecureStore, Validierung.
 - **React Native** (latest)
 - **Expo SDK** (latest)
 - **TypeScript** (strict mode)
-- **Node.js** (18+)
+- **Node.js** (22.13+)
 
 ### Navigation
 - **Expo Router** (file-based routing)

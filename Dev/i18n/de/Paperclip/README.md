@@ -9,11 +9,11 @@ Dieses Verzeichnis enthält die Bear-Craft-Regeln, -Befehle, -Skills und -Templa
 
 | Tool | Version |
 |---|---|
-| Node.js | 22+ LTS |
-| TypeScript | 5.x (strict) |
+| Node.js | 24.11+ LTS |
+| TypeScript | 7.0+ (Upstream-Monorepo; generierte Plugins pinnen ^5.7.3) |
 | pnpm | 9.15+ |
 | React | 19+ (web UI) |
-| Vitest | 4.1+ |
+| Vitest | 5.0+ (Upstream; generierte Plugins pinnen ^3.0.5) |
 | PostgreSQL | 15+ (oder embedded für dev) |
 | Paperclip | 2026.1202.0+ |
 

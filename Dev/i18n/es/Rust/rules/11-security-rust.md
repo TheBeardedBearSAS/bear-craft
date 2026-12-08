@@ -11,7 +11,7 @@ La seguridad es una prioridad absoluta. Referencias: **OWASP Top 10:2025**, OWAS
 | A01 | Broken Access Control (incl. SSRF) | Acotar cada consulta al principal autenticado, extractor de autenticación tipado, denegar por defecto, lista de hosts salientes permitidos |
 | A02 | Security Misconfiguration | Capa de cabeceras de seguridad, orígenes CORS explícitos, TLS en el borde, cuerpos de error genéricos, sin endpoints de depuración |
 | A03 | Software Supply Chain Failures | `Cargo.lock` commiteado, cargo-deny, cargo-audit, cargo-vet, SBOM (cargo-cyclonedx), actions de CI fijadas |
-| A04 | Cryptographic Failures | Argon2id, JWT EdDSA, `rustls`, `secrecy`, CSPRNG del SO (`OsRng`), sin criptografía casera |
+| A04 | Cryptographic Failures | Argon2id, JWT EdDSA, `rustls`, `secrecy`, CSPRNG del SO (`SysRng`), sin criptografía casera |
 | A05 | Injection | Parámetros enlazados de SQLx, deserialización tipada, validación (validator / garde), sin interpolación en el shell |
 | A06 | Insecure Design | Modelado de amenazas, limitación de tasa, límites de cuerpo, timeouts, mínimo privilegio |
 | A07 | Authentication Failures | Argon2id, MFA, límites contra la fuerza bruta (tower_governor), tokens de corta duración, invalidación de sesión |
@@ -197,7 +197,7 @@ pub fn hasher() -> Result<Argon2<'static>, argon2::Error> {
 
 ### Aleatoriedad
 
-Usa el CSPRNG del sistema operativo (`rand::rngs::OsRng` / `getrandom`) para tokens, sales y claves de API; nunca `rand::thread_rng` sembrado por el tiempo, nunca `fastrand` para secretos. Genera al menos 128 bits para los tokens de sesión o de restablecimiento y almacena solo su hash.
+Usa el CSPRNG del sistema operativo (`rand::rngs::SysRng`, llamado `OsRng` antes de rand 0.10, o `getrandom`) para tokens, sales y claves de API; nunca `rand::thread_rng` sembrado por el tiempo, nunca `fastrand` para secretos. Genera al menos 128 bits para los tokens de sesión o de restablecimiento y almacena solo su hash.
 
 ### TLS
 
@@ -232,7 +232,7 @@ pub fn verify(token: &str, public_pem: &[u8]) -> Result<Claims, jsonwebtoken::er
 - `Validation::new(Algorithm::EdDSA)` restringe los algoritmos aceptados: nunca leas `alg` de la cabecera del token para elegir la clave o el algoritmo (confusión de algoritmo)
 - Caducidad corta (15 minutos), refresh tokens rotados y almacenados hasheados; DPoP (RFC 9449) para los tokens sensibles
 - Valida `iss`, `aud`, `exp`; mantén el leeway pequeño
-- jsonwebtoken 11 exige que se active exactamente una feature de proveedor criptográfico (`rust_crypto` o `aws_lc_rs`); de lo contrario, `encode` / `decode` provocan un panic en tiempo de ejecución: activa una en `Cargo.toml` y cúbrela con un test (versión 11.1.0 en crates.io; confirma los nombres de las features en su documentación)
+- Usa jsonwebtoken 12 o superior: la 12.0.0 corrige la confusión de tipos restante en `sub` / `iss` / `aud`, rechaza las extensiones de cabecera críticas desconocidas y no admite claves HMAC vacías. Debe activarse exactamente una feature de proveedor criptográfico (`rust_crypto` o `aws_lc_rs`); de lo contrario, `encode` / `decode` provocan un panic en tiempo de ejecución: activa una en `Cargo.toml` y cúbrela con un test
 - Las claves privadas provienen del almacén de secretos, nunca del repositorio; rota con un `kid` y un endpoint JWKS
 
 ### Sesiones y cookies
@@ -401,7 +401,7 @@ let app = Router::new()
 - RFC 9457 (Problem Details), RFC 9449 (DPoP): https://www.rfc-editor.org/rfc/rfc9457
 - RustSec: https://rustsec.org/ ; cargo-deny: https://embarkstudios.github.io/cargo-deny/
 - Changelog de sqlx 0.9.0 (`SqlSafeStr` / `AssertSqlSafe`): https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md
-- Versiones de los crates (crates.io): argon2 0.6.0, jsonwebtoken 11.1.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
+- Versiones de los crates (crates.io): argon2 0.6.0, jsonwebtoken 12.0.0, secrecy 0.10.3, tower_governor 0.8.0, validator 0.21.0, garde 0.23.0, tower-http 0.7.1, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-cyclonedx 0.5.10, tokio 1.54.1
 
 ## Checklist
 

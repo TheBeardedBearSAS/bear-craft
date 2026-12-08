@@ -7,4 +7,4 @@ description: Herramientas de Calidad - Atoll Tourisme. Use when setting up quali
 
 This skill provides guidelines and best practices.
 
-See ../../rules/08-quality-tools.md for detailed documentation.
+See ../../references/symfony/quality-tools.md for detailed documentation.

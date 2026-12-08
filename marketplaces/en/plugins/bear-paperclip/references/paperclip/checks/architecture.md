@@ -38,7 +38,7 @@ Flag: any route that reads the DB directly, any service that builds SQL strings,
 
 ### 3b. Plugins (`@paperclipai/plugin-sdk`)
 
-- [ ] Scaffolded via `create-paperclip-plugin` (or structurally equivalent)
+- [ ] Scaffolded via `@paperclipai/create-paperclip-plugin` (or structurally equivalent)
 - [ ] `definePlugin({ setup, onHealth })` in the worker entry
 - [ ] Manifest declares only necessary capabilities
 - [ ] No secrets read from disk; always via `ctx.secrets.resolve(ref)`
@@ -62,7 +62,7 @@ Grep for each DB mutation (`INSERT`, `UPDATE`, `DELETE` not in migrations/seeds)
 
 - [ ] `server/src/api/openapi.yaml` (or generated) is committed
 - [ ] Every route has a matching operation
-- [ ] Generated web client is up to date (`pnpm generate:api` produces no diff)
+- [ ] API client in sync with the server routes (types shared via `@paperclipai/shared`)
 
 ## Output
 

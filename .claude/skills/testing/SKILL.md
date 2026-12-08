@@ -24,7 +24,7 @@ Principes universels de testing pour toutes les technologies du framework Bear-C
 | **JS/TS/React** | **Vitest 5** (Browser Mode stable) | **Playwright** | **Stryker** |
 | **PHP/Laravel/Symfony** | **Pest 5** (PHPUnit 13, PHP 8.4+, Browser Testing) | Playwright via Pest | **Infection** |
 | **Python** | **pytest 9.x** + **Ruff 0.17+** | **Playwright** | **Mutmut** |
-| **Flutter** | **flutter_test** + **bloc_test 10+** | **Patrol 4** | built-in |
+| **Flutter** | **flutter_test** + **bloc_test 10+** | **Patrol 4** | — (aucun outil intégré) |
 | **React Native** | **RNTL 14** + **Jest** | **Maestro** (ou Detox) | **Stryker** |
 
 **Sources :** [Vitest Browser Mode](https://vitest.dev/guide/browser/), [Pest 5 Upgrade Guide](https://v5.pestphp.com/docs/upgrade-guide), [Stryker Mutator](https://stryker-mutator.io/)
@@ -51,7 +51,9 @@ export default defineConfig({
 });
 ```
 
-**Source :** [Vitest Browser Mode](https://vitest.dev/guide/browser/)
+**Ruptures Vitest 5 :** `clearMocks: true` par défaut ; locators stricts (texte exact, sensible à la casse).
+
+**Source :** [Vitest Browser Mode](https://vitest.dev/guide/browser/), [Migration](https://vitest.dev/guide/migration)
 
 ### Mutation Testing — "Coverage ment, mutation scores disent la vérité"
 
@@ -68,7 +70,9 @@ vendor/bin/infection --min-msi=80
 mutmut run
 ```
 
-**Source :** [Stryker Mutator](https://stryker-mutator.io/)
+Le runner Vitest de Stryker ne supporte pas le Browser Mode : muter via des tests hors navigateur.
+
+**Source :** [Stryker Mutator](https://stryker-mutator.io/), [Vitest runner](https://stryker-mutator.io/docs/stryker-js/vitest-runner/)
 
 ### Property-based Testing
 
@@ -90,10 +94,12 @@ test('sorting preserves all elements', () => {
 
 **Source :** [fast-check](https://fast-check.dev/)
 
-### Pest 5 — Browser Testing intégré
+### Pest 5 — Browser Testing (plugin)
+
+Installer `pestphp/pest-plugin-browser` et Playwright. Le serveur d'application intégré ne couvre que Laravel.
 
 ```php
-// Pest 5 avec Playwright natif
+// Pest 5 avec le plugin navigateur (Playwright)
 test('user can login', function () {
     visit('/login')
         ->fill('email', 'alice@example.com')

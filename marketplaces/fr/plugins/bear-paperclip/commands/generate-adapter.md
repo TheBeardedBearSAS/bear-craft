@@ -27,12 +27,12 @@ Paperclip fournit un échafaudeur officiel.
 
 ```bash
 # Dans un répertoire vide (ou racine de monorepo)
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin my-plugin
 # ou
-pnpm create paperclip-plugin
+paperclipai plugin init my-plugin
 ```
 
-Suivre les invites. Sortie :
+Sortie (modèle par défaut) :
 
 ```
 <nom-plugin>/
@@ -43,7 +43,7 @@ Suivre les invites. Sortie :
 │   ├── manifest.ts        # PaperclipPluginManifestV1
 │   └── ui/                # optionnel — morceaux React pour emplacements UI
 ├── tests/
-│   └── worker.test.ts     # createTestHarness de @paperclipai/plugin-sdk/testing
+│   └── plugin.spec.ts     # createTestHarness de @paperclipai/plugin-sdk/testing
 └── README.md
 ```
 
@@ -58,7 +58,7 @@ const configSchema = z.object({
 
 const plugin = definePlugin({
   async setup(ctx) {
-    ctx.logger.info(`${ctx.manifest.name} démarre`);
+    ctx.logger.info(`${ctx.manifest.displayName} démarre`);
 
     ctx.events.on("issue.created", async (event) => {
       ctx.logger.info("issue.created", { entityId: event.entityId });
@@ -85,17 +85,22 @@ Déclarer **uniquement** les capacités dont vous avez besoin :
 ```ts
 import type { PaperclipPluginManifestV1 } from "@paperclipai/plugin-sdk";
 
-export const manifest: PaperclipPluginManifestV1 = {
+const manifest: PaperclipPluginManifestV1 = {
   apiVersion: 1,
   id: "acme-linear-sync",
-  name: "Acme Linear Sync",
+  displayName: "Acme Linear Sync",
+  description: "Sync issues with Linear",
+  author: "Acme",
+  entrypoints: { worker: "./dist/worker.js" },
   version: "0.1.0",
-  categories: ["integration"],
-  capabilities: ["network.http", "events.subscribe"],  // scope étroit !
+  categories: ["connector"],
+  capabilities: ["http.outbound", "events.subscribe", "jobs.schedule", "secrets.read-ref"],  // scope étroit !
   instanceConfigSchema: { /* JSON Schema depuis zod */ },
-  jobs: [{ key: "full-sync", title: "Synchronisation complète" }],
+  jobs: [{ jobKey: "hello", displayName: "Hello" }],
   // webhooks, lanceurs, emplacements ui, outils — ajouter uniquement ce que vous fournissez
 };
+
+export default manifest;
 ```
 
 ### Tests
@@ -103,13 +108,14 @@ export const manifest: PaperclipPluginManifestV1 = {
 ```ts
 import { describe, it, expect } from "vitest";
 import { createTestHarness } from "@paperclipai/plugin-sdk/testing";
-import plugin from "../src/worker";
+import manifest from "../src/manifest.js";
+import plugin from "../src/worker.js";
 
 describe("plugin hello", () => {
   it("logge au démarrage", async () => {
-    const harness = createTestHarness(plugin, { config: { apiKey: "secret-ref" } });
-    await harness.setup();
-    expect(harness.logs.some((l) => l.msg.includes("démarre"))).toBe(true);
+    const harness = createTestHarness({ manifest, config: { apiKey: "secret-ref" } });
+    await plugin.definition.setup(harness.ctx);
+    expect(harness.logs.some((l) => l.message.includes("démarre"))).toBe(true);
   });
 });
 ```

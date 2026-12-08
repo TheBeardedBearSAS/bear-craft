@@ -1,7 +1,7 @@
 # Outils de Développement Python
 
-> **Version de référence :** Python **3.14 (stable, 3.14.8+)** — Ruff 0.17+, pytest 9.x (fin du support Python 3.9).
-> **⚠ JIT (PEP 744) :** expérimental en Python 3.14, **désactivé par défaut**, sujet à réévaluation par le Python Steering Council avant Python 3.15 (oct. 2026). Ne pas en dépendre en production.
+> **Version de référence :** Python **3.15 (stable, 3.15.2+)**, socle 3.14.10 — Ruff 0.17+, pytest 9.x (fin du support Python 3.9).
+> **⚠ JIT (PEP 744) :** toujours expérimental en Python 3.15, **désactivé par défaut**. Ne pas en dépendre en production.
 
 ## Package Management
 
@@ -346,7 +346,7 @@ clean-all: clean down ## Nettoyage complet
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -358,29 +358,29 @@ repos:
       - id: debug-statements
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.1.6
+    rev: v0.17.6
     hooks:
       - id: ruff
         args: [--fix, --exit-non-zero-on-fix]
 
   - repo: https://github.com/psf/black
-    rev: 23.11.0
+    rev: 26.12.0
     hooks:
       - id: black
 
   - repo: https://github.com/pycqa/isort
-    rev: 5.12.0
+    rev: 9.0.2
     hooks:
       - id: isort
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.7.1
+    rev: v2.4.1
     hooks:
       - id: mypy
         additional_dependencies: [pydantic, sqlalchemy]
 
   - repo: https://github.com/PyCQA/bandit
-    rev: 1.7.5
+    rev: 1.9.4
     hooks:
       - id: bandit
         args: [-ll, -r, src/]
@@ -554,11 +554,11 @@ bandit -r src/ -f json -o report.json  # Format JSON
 ### Safety (Audit Dépendances)
 
 ```bash
-# Avec Poetry
-poetry export -f requirements.txt | safety check --stdin
+# Scan du projet (compte requis)
+safety scan
 
-# Avec pip
-pip list --format=freeze | safety check --stdin
+# En CI, avec une clé API
+safety --key "$SAFETY_API_KEY" scan
 ```
 
 ## CI/CD

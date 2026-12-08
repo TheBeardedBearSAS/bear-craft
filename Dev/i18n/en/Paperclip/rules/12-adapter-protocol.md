@@ -16,7 +16,7 @@ Paperclip exposes **two extension points**. Don't mix them up.
 | SDK | none required for built-ins; can use `@paperclipai/adapter-utils` | `@paperclipai/plugin-sdk` |
 | Entry shape | `export const type, label, models, agentConfigurationDoc` + `./server`, `./ui`, `./cli` subpaths | `definePlugin({ setup(ctx) })` + `runWorker(...)` |
 | Transport | In-process + spawned child processes per run | JSON-RPC 2.0 over stdio between host and worker |
-| Scaffolded via | Copy an existing adapter (`claude-local`, `pi-local`) as template | `npm create paperclip-plugin@latest` |
+| Scaffolded via | Copy an existing adapter (`claude-local`, `pi-local`) as template | `npx @paperclipai/create-paperclip-plugin <name>` |
 
 ---
 
@@ -88,9 +88,9 @@ Plugins add **features** — integrations, sync jobs, dashboards, launchers, too
 ### Scaffolding
 
 ```bash
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin my-plugin
 # or
-pnpm create paperclip-plugin
+paperclipai plugin init my-plugin
 ```
 
 ### Entry
@@ -173,10 +173,13 @@ Declare only the capabilities you actually need — the host enforces them (`Cap
 
 ```ts
 import { createTestHarness } from "@paperclipai/plugin-sdk/testing";
+import manifest from "../src/manifest.js";
+import plugin from "../src/worker.js";
 
-const harness = createTestHarness(plugin, { /* options */ });
-await harness.emit({ type: "issue.created", /* ... */ });
-// assert on harness.logs, harness.jobs, ctx calls
+const harness = createTestHarness({ manifest });
+await plugin.definition.setup(harness.ctx);
+await harness.emit("issue.created", { issueId: "iss-1" }, { entityId: "iss-1", entityType: "issue" });
+// assert on harness.logs, harness.activity, harness.metrics
 ```
 
 ### Golden Rules
@@ -225,7 +228,7 @@ The adapter/plugin author **MUST NOT** try to enforce these locally. Never cache
 
 ## Checklist — New Plugin
 
-- [ ] Scaffolded with `npm create paperclip-plugin@latest`
+- [ ] Scaffolded with `npx @paperclipai/create-paperclip-plugin <name>`
 - [ ] Manifest declares jobs / webhooks / tools / launchers
 - [ ] Only the capabilities you need are declared
 - [ ] `setup(ctx)` registers handlers, subscribes events, returns synchronously

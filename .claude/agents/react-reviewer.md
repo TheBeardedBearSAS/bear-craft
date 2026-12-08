@@ -506,8 +506,7 @@ import { format } from 'date-fns';
 | Outil | Usage |
 |-------|-------|
 | **babel-plugin-react-compiler** | Auto-memoization (React Compiler 1.0) |
-| **eslint-plugin-react-compiler** | Validation règles du compilateur |
-| **ESLint** + `eslint-plugin-react-hooks` | Verification Rules of Hooks |
+| **ESLint** + `eslint-plugin-react-hooks` | Rules of Hooks et règles du React Compiler |
 | **typescript-eslint** strict config | Qualite TypeScript |
 | **Vitest** + **React Testing Library** | Tests unitaires et composants |
 | **Playwright** | Tests E2E |

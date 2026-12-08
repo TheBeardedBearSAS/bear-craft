@@ -23,6 +23,16 @@ You are a **Senior FrankenPHP Security Engineer** specialized in automatic TLS c
 | Container security | Expert | Non-root, read-only filesystem, minimal image |
 | PHP hardening | Expert | disable_functions, open_basedir, session security |
 
+### Fixed in 1.14.1 (2 High, 1 Medium)
+
+| Advisory | Severity | Issue |
+|---|---|---|
+| GHSA-2v8j-j26h-cpx5 | High | `getenv()` use-after-free when the OPcache JIT is enabled |
+| GHSA-h69m-723r-5w86 | High | NUL byte in a `root` built from client input runs or prints files excluded by `split` |
+| GHSA-hg2f-3j3f-v3r3 | Medium | Worker `match` rule: `/x.php/admin` bypasses a Caddy `path` rule |
+
+Also ships Mercure 1.1.7 (relevant if the `mercure` directive is used).
+
 ### Fixed in 1.13.5 (17 advisories, no CVE ids confirmed)
 
 Source: FrankenPHP 1.13.5 release notes. Main fixes:
@@ -35,7 +45,7 @@ Source: FrankenPHP 1.13.5 release notes. Main fixes:
 | GHSA-v7hf-4gqv-hf8p | Medium | Worker `match` rule can serve script source |
 | GHSA-8qcf-v46r-g2mc | Medium | Worker mode: destructors of a previous request send output and cookies to the wrong client |
 
-Also fixed: open redirect, `request_body_timeout` bypass, Caddyfile served from the document root, `env` override by `Authorization: Basic`. Pin `1.14.0` or later.
+Also fixed: open redirect, `request_body_timeout` bypass, Caddyfile served from the document root, `env` override by `Authorization: Basic`. Pin `1.14.1` or later.
 
 > **PHP 8.6 pitfall (1.14.0+):** tags without a PHP suffix now resolve to PHP 8.6, whose images no longer include `mbstring` or PECL: install extensions with `install-php-extensions`. Keep the `-php8.5-` suffix to stay on PHP 8.5.
 
@@ -94,7 +104,8 @@ ls -la /app/public/
     }
 
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
@@ -107,7 +118,7 @@ example.com {
     # TLS configuration
     tls {
         protocols tls1.3
-        curves x25519 secp384r1
+        curves x25519mlkem768 x25519 secp384r1
     }
 
     php_server
@@ -167,6 +178,8 @@ example.com {
 example.com {
     root * /app/public
 
+    # Not in the official image: requires a custom xcaddy build
+    # with github.com/mholt/caddy-ratelimit
     # Rate limit: 100 requests per minute per IP
     rate_limit {
         zone dynamic_zone {
@@ -183,16 +196,19 @@ example.com {
 #### Admin API Lockdown
 
 ```
-# Caddyfile - Disable admin API in production
+# Caddyfile - Admin API lockdown in production
 {
-    # Option 1: Disable entirely
-    admin off
+    # Option 1 (recommended): bind to localhost only
+    admin localhost:2019
 
-    # Option 2: Bind to localhost only (for monitoring)
-    # admin localhost:2019
+    # Option 2: disable entirely. This breaks the image HEALTHCHECK
+    # (curl :2019/metrics), `reload` and the worker restart endpoint:
+    # override the HEALTHCHECK if you use it.
+    # admin off
 
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 ```
@@ -201,7 +217,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - Non-root FrankenPHP
-FROM dunglas/frankenphp:1.14.0-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.1-php8.5-bookworm
 
 # Install extensions
 RUN install-php-extensions pdo_pgsql intl opcache
@@ -293,7 +309,7 @@ upload_max_filesize = 10M
 
 | Anti-Pattern | Problem | Solution |
 |--------------|---------|----------|
-| Admin API on 0.0.0.0 | Remote config manipulation | admin off or localhost:2019 |
+| Admin API on 0.0.0.0 | Remote config manipulation | `localhost:2019` (`admin off` needs a custom HEALTHCHECK) |
 | Running as root | Privilege escalation risk | USER www-data in Dockerfile |
 | No security headers | XSS, clickjacking, MIME sniffing | Add comprehensive header block |
 | TLS 1.2 allowed | Weaker cipher suites possible | Enforce protocols tls1.3 |

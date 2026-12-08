@@ -58,9 +58,9 @@ Soy un especialista en revisión de código para la **plataforma de despliegue V
   SÍ --> ¿Algún par de patrones coincide con el mismo archivo (ej. "api/*.ts" y
           "api/admin/*.ts" ambos coincidiendo con "api/admin/hello.ts")?
           NO  --> OK
-          SÍ --> ¿Los patrones solapados asignan el mismo runtime/memory/maxDuration?
+          SÍ --> ¿Los patrones solapados asignan el mismo runtime/maxDuration?
                   SÍ --> MENOR (declaración redundante, sin ambigüedad de runtime)
-                  NO  --> MAYOR: resolución ambigua de runtime/memory/maxDuration — Vercel
+                  NO  --> MAYOR: resolución ambigua de runtime/maxDuration — Vercel
                           resuelve los globs solapados por patrón-más-específico-gana, lo
                           cual es fácil de malinterpretar y difícil de verificar por inspección
 ```
@@ -100,7 +100,7 @@ Clasificar el proyecto: static-only / Functions-only / ISR-enabled / Cron-enable
 // PROHIBIDO — rewrites + functions + crons sin schema, sin version fijada
 {
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 
@@ -109,27 +109,27 @@ Clasificar el proyecto: static-only / Functions-only / ISR-enabled / Cron-enable
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "rewrites": [{ "source": "/app/(.*)", "destination": "/index.html" }],
-  "functions": { "api/**/*.ts": { "memory": 1024, "maxDuration": 10 } },
+  "functions": { "api/**/*.ts": { "maxDuration": 10 } },
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 6 * * *" }]
 }
 ```
 
 **Solapamiento ambiguo de globs en functions:**
 ```json
-// PROHIBIDO — api/admin/hello.ts coincide con ambos patrones con memory distinta;
+// PROHIBIDO — api/admin/hello.ts coincide con ambos patrones con maxDuration distinta;
 // el orden de resolución es fácil de malinterpretar e imposible de testear solo leyendo el archivo
 {
   "functions": {
-    "api/*.ts": { "memory": 128 },
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 }
+    "api/*.ts": { "maxDuration": 10 },
+    "api/admin/*.ts": { "maxDuration": 30 }
   }
 }
 
 // CORRECTO — patrones sin solapamiento, ruta más específica explícita, sin ambigüedad de catch-all
 {
   "functions": {
-    "api/admin/*.ts": { "memory": 1024, "maxDuration": 30 },
-    "api/public/*.ts": { "memory": 128, "maxDuration": 10 }
+    "api/admin/*.ts": { "maxDuration": 30 },
+    "api/public/*.ts": { "maxDuration": 10 }
   }
 }
 ```
@@ -186,10 +186,11 @@ Clasificar el proyecto: static-only / Functions-only / ISR-enabled / Cron-enable
 |---------|----------|--------------|
 | Presencia de vercel.json | Presente en cuanto se necesitan rewrites/headers/functions/crons | Confiar en zero-config para un proyecto no trivial |
 | $schema | Referenciado en cualquier configuración no trivial | Schema ausente en una configuración multi-clave |
-| Globs de functions | Sin solapamiento, o solapados solo con runtime/memory idénticos | Globs solapados con memory/maxDuration en conflicto |
+| Globs de functions | Sin solapamiento, o solapados solo con runtime/maxDuration idénticos | Globs solapados con maxDuration en conflicto |
 | Cambio de URL permanente | "redirect" con "permanent": true (308) | "rewrite" enmascarando un movimiento permanente |
 | Headers de seguridad | Propietario único (vercel.json O middleware, nunca ambos para el mismo header/ruta) | El mismo header establecido en ambos, precedencia no determinista |
 | regions | Fijadas solo cuando hay Functions/ISR presentes y sensibilidad a la latencia | Regions fijadas en un proyecto solo estático |
+| memory | Configurada en el dashboard del proyecto (Fluid Compute) | `memory` en `vercel.json` (no se aplica, aviso en el build) |
 
 ### Puntuación
 
@@ -197,7 +198,7 @@ Clasificar el proyecto: static-only / Functions-only / ISR-enabled / Cron-enable
 |-----------|--------|
 | vercel.json con schema correcto ($schema, version, claves de nivel superior válidas) | 8 |
 | Corrección de rewrites/redirects/headers (redirect vs rewrite, sin duplicación de headers) | 6 |
-| regions & bloque functions (sin solapamiento ambiguo de globs, memory/maxDuration justificados) | 8 |
+| regions & bloque functions (sin solapamiento ambiguo de globs, maxDuration justificados) | 8 |
 | Ajuste a la forma del proyecto (la config coincide con la forma static/Functions/ISR/Cron declarada) | 8 |
 
 ---
@@ -224,10 +225,9 @@ Clasificar el proyecto: static-only / Functions-only / ISR-enabled / Cron-enable
 
 ```
 ¿La versión de Node.js está fijada ("engines.node" en package.json, o el ajuste
-Node.js Version del proyecto en Vercel) a 20.x o superior?
-  NO  --> MENOR: una versión de Node no fijada/antigua renuncia a la mejora de cold-start
-          por caché de bytecode de Fluid Compute (específica de Node 20+) y arriesga una
-          deriva silenciosa de runtime entre redeploys
+Node.js Version del proyecto en Vercel) a una major disponible (26.x, 24.x o 22.x)?
+  NO  --> MENOR: una versión de Node no fijada o no disponible (20.x ya no se ofrece)
+          arriesga una deriva silenciosa de runtime entre redeploys
   SÍ --> OK
 ```
 
@@ -294,7 +294,7 @@ export const config = { runtime: 'edge' };
   "name": "my-app"
 }
 
-// CORRECTO — fijada a una versión de Node elegible para Fluid Compute (20+)
+// CORRECTO — fijada a una versión major de Node disponible (22.x, 24.x o 26.x)
 {
   "name": "my-app",
   "engines": { "node": "22.x" }
@@ -345,7 +345,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 | Criterio | Puntos |
 |-----------|--------|
 | Sin `runtime: 'edge'` sin marcar en código nuevo/modificado (se respeta el default Node.js/Fluid Compute) | 8 |
-| Versión de Node.js fijada a 20+ para el beneficio de bytecode-caching de Fluid Compute | 6 |
+| Versión de Node.js fijada a una major disponible (26.x, 24.x o 22.x) | 6 |
 | Calidad de la firma del handler (input validado, respuestas explícitas tipadas, imports conscientes del cold-start) | 6 |
 
 ---
@@ -676,7 +676,7 @@ describe('api/cron/daily', () => {
 
 ### Fase 2: Auditoría profunda de vercel.json (10 min)
 
-1. Verificar los solapamientos de globs en `functions` y la coherencia de runtime/memory/maxDuration
+1. Verificar los solapamientos de globs en `functions` y la coherencia de runtime/maxDuration
 2. Verificar el uso de rewrites vs redirects, la duplicación de headers con el middleware
 3. Verificar la justificación de la fijación de `regions`
 4. Verificar el formato de programación de `crons` y su cantidad contra el nivel de plan en uso

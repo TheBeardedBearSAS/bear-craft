@@ -17,7 +17,7 @@ Aplique multiples capas de seguridad:
 ### Pydantic para validacion de datos
 
 ```python
-from pydantic import BaseModel, Field, EmailStr, SecretStr, validator
+from pydantic import BaseModel, Field, EmailStr, SecretStr, field_validator
 from typing import Annotated
 import re
 
@@ -31,7 +31,8 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: SecretStr = Field(min_length=8, max_length=128)
 
-    @validator("password")
+    @field_validator("password")
+    @classmethod
     def validate_password_strength(cls, v: SecretStr) -> SecretStr:
         password = v.get_secret_value()
         if not re.search(r"[A-Z]", password):
@@ -52,7 +53,8 @@ class SearchQuery(BaseModel):
     page: Annotated[int, Field(ge=1, le=1000)] = 1
     limit: Annotated[int, Field(ge=1, le=100)] = 20
 
-    @validator("query")
+    @field_validator("query")
+    @classmethod
     def sanitize_query(cls, v: str) -> str:
         # Eliminar caracteres potencialmente peligrosos
         return re.sub(r"[<>\"';]", "", v).strip()
@@ -525,7 +527,7 @@ pip-audit
 
 # Auditoria con safety
 pip install safety
-safety check
+safety scan  # requiere cuenta
 
 # Actualizar paquetes vulnerables
 pip-audit --fix
@@ -537,11 +539,15 @@ pip-audit --fix
 # pyproject.toml - Fijar versiones por seguridad
 [project]
 dependencies = [
-    "fastapi>=0.143.0,<1.0.0",
+    "fastapi>=0.165.0,<1.0.0",
     "pydantic>=2.10.0,<3.0.0",
-    "sqlalchemy>=2.0.0,<3.0.0",
+    "sqlalchemy[asyncio]>=2.1.0,<3.0.0",
 ]
 ```
+
+- **Nivel de parche:** exigir Python **3.15.2+** (o **3.14.10+**): CVE-2026-115557 (se deja de confiar en las claves de CA intermedias de eMudhra comprometidas) y CVE-2026-114583 (enlaces que reemplazan el destino en `tarfile.tar_filter`).
+- **FastAPI:** `strict_content_type=True` es el valor por defecto desde 0.132 (protección CSRF): no desactivarlo sin necesidad. Cambios incompatibles: 0.137, `app.routes` ya no aplana los routers incluidos; 0.143, la configuración del exportador OpenTelemetry es opt-in; 0.162.6 abandona Python 3.10.
+- **SQLAlchemy 2.1:** `greenlet` ya no se instala por defecto, de ahí el extra `asyncio`.
 
 ### Configuracion de Dependabot
 
@@ -563,7 +569,7 @@ updates:
 
 ### Antes de cada release
 
-- [ ] Auditar dependencias (`pip-audit`, `safety check`)
+- [ ] Auditar dependencias (`pip-audit`, `safety scan`)
 - [ ] Sin secretos codificados en el codigo
 - [ ] Todos los endpoints tienen autenticacion apropiada
 - [ ] Validacion de entrada en todas las entradas de usuario

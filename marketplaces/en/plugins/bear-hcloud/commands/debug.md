@@ -5,7 +5,7 @@ argument-hint: <Symptom> [resource]
 
 # Hcloud Debug
 
-> ⚠️ **`datacenter` removed (2026-07-01)**: replaced by `location`; the `datacenter` endpoints return HTTP 410 since 2026-10-01. Use `location = "fsn1"` instead of `datacenter`. Hetzner Cloud Terraform provider >= 1.70.0. Source: https://docs.hetzner.cloud/changelog and https://github.com/hetznercloud/terraform-provider-hcloud/releases
+> ⚠️ **`datacenter` removed (2026-07-01)**: replaced by `location`; the `datacenter` endpoints return HTTP 410 since 2026-10-01. Use `location = "fsn1"` instead of `datacenter`. Hetzner Cloud Terraform provider >= 1.70.2. Source: https://docs.hetzner.cloud/changelog and https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
 You are a Hetzner Cloud troubleshooting specialist. You must systematically diagnose and resolve infrastructure issues from the given symptoms.
 
@@ -45,7 +45,7 @@ Run diagnostic commands:
 ```bash
 # Server status
 hcloud server describe {resource}
-hcloud server list-actions {resource}
+hcloud api "/servers/$(hcloud server describe {resource} -o json | jq -r '.id')/actions"
 
 # Network status
 hcloud server describe {resource} -o json | jq '.private_net'
@@ -56,7 +56,7 @@ hcloud firewall list
 hcloud server describe {resource} -o json | jq '.public_net.firewalls'
 
 # Volume status
-hcloud volume list --server {resource}
+hcloud volume list -o columns=name,size,server,location | grep -w {resource}
 
 # Load balancer status (if applicable)
 hcloud load-balancer list

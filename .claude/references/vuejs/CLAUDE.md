@@ -4,11 +4,11 @@
 
 | Composant | Version | Notes |
 |-----------|---------|-------|
-| Vue.js | 3.5.x (stable) / 3.6.x RC (rc.14) | Vapor Mode : feature-complete, instable (hydratation SSR en cours de stabilisation) |
+| Vue.js | 3.5.x (stable) / 3.6.x RC (rc.18) | Vapor Mode : feature-complete, instable (hydratation SSR en cours de stabilisation) |
 | Pinia | 4.x | ESM-only ; `@vue/devtools-api` v8 à installer explicitement ; 3+ requis pour Vapor Mode |
-| Vue Router | 5.x | File-based routing via `@vue-router/auto` |
+| Vue Router | 5.x | File-based routing intégré (`vue-router/vite`) |
 | Vite | 8.x | Rolldown bundler par défaut (3-5× plus rapide) |
-| TypeScript | 5.x+ | Strict mode obligatoire |
+| TypeScript | 5.6+ (exigé par Pinia 4) | Strict mode obligatoire |
 
 **Source :** [Vue 3.6 Vapor blog](https://blog.vuejs.org/) | [Vite 8](https://vite.dev/blog/)
 
@@ -107,7 +107,7 @@ export default defineConfig({
 ### Vue Router 5 — File-Based Routing
 ```typescript
 // vite.config.ts — file-based routing (optionnel)
-import VueRouter from 'unplugin-vue-router/vite';
+import VueRouter from 'vue-router/vite';
 
 export default defineConfig({
   plugins: [
@@ -118,12 +118,12 @@ export default defineConfig({
 ```
 Structure `src/pages/` → routes auto-générées avec types précis. Pour un router manuel classique, configurer dans `src/router/index.ts` (voir `architecture.md`).
 
-### Alien Signals (Vue 3.5+)
-Vue 3.5 migre en interne vers **Alien Signals** pour la réactivité : performances +2× sur les graphes larges. Aucun changement d'API côté utilisateur.
+### Alien Signals (Vue 3.6)
+Vue 3.6 (RC) refond `@vue/reactivity` sur **Alien Signals**. Aucun changement d'API côté utilisateur.
 
 ### Vapor Mode (Vue 3.6 RC — ne pas utiliser en prod sans validation)
-- Feature-complete mais **instable** — hydratation SSR Vapor en cours de stabilisation (rc.14), statut stable non confirmé
-- Nécessite Pinia 3+ (4 recommandé) et `@vue-router/auto`
+- Feature-complete mais **instable** — hydratation SSR Vapor en cours de stabilisation (rc.18), statut stable non confirmé
+- Nécessite Pinia 3+ (4 recommandé) et Vue Router 5
 - Voir `vapor-mode.md` pour les détails et caveats
 
 ## Checklist Rapide
@@ -135,7 +135,7 @@ Vue 3.5 migre en interne vers **Alien Signals** pour la réactivité : performan
 - [ ] Vite 8 + Rolldown (`manualChunks` supprimé → migrer vers `rolldownOptions.output.codeSplitting.groups`)
 - [ ] TypeScript strict mode
 - [ ] Tests >= 80% coverage (Vitest)
-- [ ] ESLint + `@vue/eslint-plugin-vue`
+- [ ] ESLint + `eslint-plugin-vue`
 
 ## Documentation Complète
 

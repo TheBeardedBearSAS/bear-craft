@@ -7,4 +7,4 @@ description: Testing React Native. Use when writing tests, reviewing test covera
 
 This skill provides guidelines and best practices.
 
-See ../../rules/07-testing-reactnative.md for detailed documentation.
+See ../../references/reactnative/testing.md for detailed documentation.

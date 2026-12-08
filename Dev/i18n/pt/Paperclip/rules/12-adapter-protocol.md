@@ -16,7 +16,7 @@ Paperclip expoe **dois pontos de extensao**. Nao os misture.
 | SDK | nenhum requerido para built-ins; pode usar `@paperclipai/adapter-utils` | `@paperclipai/plugin-sdk` |
 | Forma de entrada | `export const type, label, models, agentConfigurationDoc` + subpaths `./server`, `./ui`, `./cli` | `definePlugin({ setup(ctx) })` + `runWorker(...)` |
 | Transporte | In-process + processos filhos spawned por run | JSON-RPC 2.0 sobre stdio entre host e worker |
-| Scaffolded via | Copie um adapter existente (`claude-local`, `pi-local`) como template | `npm create paperclip-plugin@latest` |
+| Scaffolded via | Copie um adapter existente (`claude-local`, `pi-local`) como template | `npx @paperclipai/create-paperclip-plugin <name>` |
 
 ---
 
@@ -88,9 +88,9 @@ Plugins adicionam **features** — integracoes, jobs sync, dashboards, launchers
 ### Scaffolding
 
 ```bash
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin my-plugin
 # ou
-pnpm create paperclip-plugin
+paperclipai plugin init my-plugin
 ```
 
 ### Entrada
@@ -173,10 +173,13 @@ Declare apenas as capacidades que voce realmente precisa — o host as forca (`C
 
 ```ts
 import { createTestHarness } from "@paperclipai/plugin-sdk/testing";
+import manifest from "../src/manifest.js";
+import plugin from "../src/worker.js";
 
-const harness = createTestHarness(plugin, { /* options */ });
-await harness.emit({ type: "issue.created", /* ... */ });
-// assevere em harness.logs, harness.jobs, chamadas ctx
+const harness = createTestHarness({ manifest });
+await plugin.definition.setup(harness.ctx);
+await harness.emit("issue.created", { issueId: "iss-1" }, { entityId: "iss-1", entityType: "issue" });
+// assert em harness.logs, harness.activity, harness.metrics
 ```
 
 ### Regras de Ouro
@@ -225,7 +228,7 @@ O autor adapter/plugin **NAO DEVE** tentar forcar esses localmente. Nunca cache 
 
 ## Checklist — Novo Plugin
 
-- [ ] Scaffolded com `npm create paperclip-plugin@latest`
+- [ ] Scaffolded com `npx @paperclipai/create-paperclip-plugin <name>`
 - [ ] Manifesto declara jobs / webhooks / ferramentas / launchers
 - [ ] Apenas as capacidades que voce precisa sao declaradas
 - [ ] `setup(ctx)` registra handlers, inscreve eventos, retorna sincronamente

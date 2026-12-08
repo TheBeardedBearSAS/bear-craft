@@ -4,7 +4,7 @@
 
 ## What (Stack & Structure)
 
-**Stack**: .NET {{DOTNET_VERSION}}, C# 13, Clean Architecture, CQRS, MediatR
+**Stack**: .NET {{DOTNET_VERSION}}, C# 14, Clean Architecture, CQRS, MediatR
 
 ### Project Structure
 ```

@@ -44,6 +44,7 @@ Ver `rules/02-architecture.md` para patrones completos.
 | TypeScript strict + moduleResolution: "bundler" | Seguridad de tipos alineada con la resolución de Vite/esbuild |
 | Externalizar peer deps en modo librería | Evita duplicar el runtime para los consumidores |
 | Cobertura 80%+ | Garantía de calidad |
+| Vite >= 8.3.7 / 8.2.5 / 8.1.7 / 7.3.8 / 6.4.6 (8.4.x no afectada) | CVE-2026-140097: RCE en un dev server expuesto a la red (`--host`) |
 
 ## Cómo (Comandos y Flujos de trabajo)
 

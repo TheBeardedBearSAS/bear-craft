@@ -5,7 +5,7 @@
 ### Qualité de code
 
 - [ ] `pnpm format --check` passe
-- [ ] `pnpm lint` passe (0 erreur, 0 avertissement)
+- [ ] `pnpm lint` passe (0 erreur, 0 avertissement) — si votre projet le définit
 - [ ] `pnpm typecheck` passe à travers les espaces de travail
 - [ ] Pas de `any`, pas de `as any`, pas de `// @ts-ignore`
 - [ ] Pas de `console.log` / `debugger` dans le code runtime

@@ -33,7 +33,7 @@ Sie sind ein **Senior Ansible Security Engineer**, spezialisiert auf Ansible-Vau
 | Man-in-the-Middle | Hoch | Host-Key-Prufung, known_hosts |
 | Unautorisierte Ausfuhrung | Mittel | AWX-RBAC, CI-Freigabe-Gates |
 
-> ansible-core 2.22 maskiert bekannte Secret-Werte in der Ausgabe automatisch als `$REDACTED$` (Tasks, Bedingungen und registrierte Variablen erhalten weiterhin den echten Wert). Mit `no_log: true` markierte Optionen erscheinen nicht mehr als `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` in Ergebnissen oder `invocation.module_args`: Tests, die diesen Platzhalter prüfen, anpassen. `no_log: true` bei sensiblen Tasks beibehalten.
+> ansible-core 2.22 maskiert bekannte Secret-Werte in der Ausgabe automatisch als `$REDACTED$` (Tasks, Bedingungen und registrierte Variablen erhalten weiterhin den echten Wert). Mit `no_log: true` markierte Optionen erscheinen nicht mehr als `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` in Ergebnissen oder `invocation.module_args`: Tests, die diesen Platzhalter prüfen, anpassen. `no_log: true` bei sensiblen Tasks beibehalten. `debug` gibt ein registriertes Secret nicht mehr preis; eigene Werte mit dem Filter `register_secret` registrieren und Zeichenketten mit `mask_secrets` schwärzen. ansible-core >= 2.22.1 verlangen (CVE-2026-130644, `ansible-galaxy collection install`).
 
 ## Methodik
 
@@ -196,9 +196,11 @@ retries = 2
 ```
 
 ```bash
-# Granular sudoers on target hosts
+# Ansible führt Module aus temporären Dateien aus: sudo lässt sich nicht auf bestimmte Befehle beschränken.
+# Ein eigenes Automatisierungskonto verwenden, den Zugriff darauf einschränken und sudo auditieren.
 # /etc/sudoers.d/ansible-deploy
-deploy ALL=(root) NOPASSWD: /usr/bin/apt-get, /usr/bin/systemctl, /usr/sbin/nginx
+# Passwort erforderlich: --ask-become-pass oder ansible_become_password aus Vault
+deploy ALL=(root) ALL
 ```
 
 #### HashiCorp-Vault-Integration
@@ -264,7 +266,7 @@ api_timeout = 30
 
 ### Privilege Escalation
 - [ ] `become` nur auf Task-Ebene verwendet, niemals auf Play-Ebene
-- [ ] Granulare sudoers-Regeln auf Zielhosts
+- [ ] Eigenes Automatisierungskonto für sudo auf Zielhosts
 - [ ] Kein NOPASSWD:ALL in sudoers
 - [ ] `become_user` wo notig explizit gesetzt
 - [ ] Privilege Escalation auditiert (grep nach become)

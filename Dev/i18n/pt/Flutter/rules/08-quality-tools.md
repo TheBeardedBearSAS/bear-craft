@@ -73,13 +73,7 @@ flutter analyze --no-pub --fatal-infos
 
 ## DCM (Dart Code Metrics)
 
-### Instalação
-
-```yaml
-# pubspec.yaml
-dev_dependencies:
-  dart_code_metrics: ^5.7.0
-```
+> `dart_code_metrics` no pub.dev foi descontinuado: não adicioná-lo ao `pubspec.yaml`. O DCM agora é um binário comercial separado (requer licença, https://dcm.dev/). A base gratuita é `flutter analyze` com `flutter_lints` ou `very_good_analysis`.
 
 ### Configuração
 
@@ -109,13 +103,13 @@ dart_code_metrics:
 
 ```bash
 # Analisar
-dart run dart_code_metrics:metrics analyze lib
+dcm analyze lib
 
 # Verificar arquivos não utilizados
-dart run dart_code_metrics:metrics check-unused-files lib
+dcm check-unused-files lib
 
 # Verificar código não utilizado
-dart run dart_code_metrics:metrics check-unused-code lib
+dcm check-unused-code lib
 ```
 
 ---
@@ -125,7 +119,7 @@ dart run dart_code_metrics:metrics check-unused-code lib
 ```yaml
 # pubspec.yaml
 dev_dependencies:
-  very_good_analysis: ^5.1.0
+  very_good_analysis: ^11.1.0
 ```
 
 ```yaml
@@ -139,7 +133,7 @@ include: package:very_good_analysis/analysis_options.yaml
 
 ```yaml
 dev_dependencies:
-  flutter_lints: ^5.0.0  # Flutter 3.50 / Dart 3.14+ (v3.x não cobre sealed classes e dot shorthands)
+  flutter_lints: ^6.0.0  # Flutter 3.50 / Dart 3.14+ (v3.x não cobre sealed classes e dot shorthands)
 ```
 
 ---
@@ -199,16 +193,13 @@ jobs:
       - uses: actions/checkout@v3
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.16.0'
+          flutter-version: '3.50.2'
 
       - name: Get dependencies
         run: flutter pub get
 
       - name: Analyze
         run: flutter analyze --fatal-infos
-
-      - name: DCM
-        run: dart run dart_code_metrics:metrics analyze lib
 
       - name: Format check
         run: dart format --output=none --set-exit-if-changed .
@@ -219,13 +210,10 @@ jobs:
 ## Makefile
 
 ```makefile
-quality: analyze format-check dcm ## Todas as verificações de qualidade
+quality: analyze format-check ## Todas as verificações de qualidade
 
 analyze: ## Analisar código
 	flutter analyze --fatal-infos
-
-dcm: ## Dart Code Metrics
-	dart run dart_code_metrics:metrics analyze lib
 
 format-check: ## Verificar formatação
 	dart format --output=none --set-exit-if-changed lib/ test/

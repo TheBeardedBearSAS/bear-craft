@@ -130,11 +130,12 @@ describe('parser.worker (browser)', () => {
 ```typescript
 // src/wasm/compute.browser.test.ts
 import { describe, it, expect } from 'vitest'
-import init, { compute } from './compute/compute.wasm?init'
+import init from './compute/compute.wasm?init'
 
 describe('compute.wasm (browser)', () => {
   it('exposes a compute function with the expected signature', async () => {
-    await init()
+    const instance = await init()
+    const compute = instance.exports.compute as (a: number, b: number) => number
     expect(typeof compute).toBe('function')
     expect(compute(2, 3)).toBe(5)
   })

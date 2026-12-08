@@ -69,16 +69,16 @@ my-lib/
 dist/                              # Generated — not committed
 ├── my-lib.js                     # ESM output
 ├── my-lib.cjs                    # CJS output
-└── my-lib.d.ts                   # Bundled type declarations (vite-plugin-dts rollupTypes: true)
+└── my-lib.d.ts                   # Bundled type declarations (vite-plugin-dts bundleTypes: true)
 ```
 
 ```typescript
 // vite.config.ts — library
 import { defineConfig } from 'vite';
-import dts from 'vite-plugin-dts';
+import dts from 'vite-plugin-dts'; // bundleTypes requires @microsoft/api-extractor
 
 export default defineConfig({
-  plugins: [dts({ include: ['src'], rollupTypes: true })],
+  plugins: [dts({ include: ['src'], bundleTypes: true })],
   build: {
     lib: {
       entry: 'src/index.ts',
@@ -166,11 +166,11 @@ worker.onmessage = (e) => console.log(e.data);
 
 ```typescript
 // src/wasm/loadCompute.ts — WASM entries
-import init, { compute } from './compute/compute.wasm?init';
+import init from './compute/compute.wasm?init';
 
 export async function loadCompute() {
-  const instance = await init();
-  return compute;
+  const instance = await init(); // WebAssembly.Instance
+  return instance.exports.compute as (a: number, b: number) => number;
 }
 ```
 

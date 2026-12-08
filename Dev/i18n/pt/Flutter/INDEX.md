@@ -379,7 +379,7 @@ Formato: `MAJOR.MINOR.PATCH`
 - flutter_bloc: State management
 - riverpod: State management
 - freezed: Geração de código
-- dartz: Programação funcional
+- fpdart: Programação funcional
 - get_it: Dependency injection
 - dio: Cliente HTTP
 - mocktail: Testing

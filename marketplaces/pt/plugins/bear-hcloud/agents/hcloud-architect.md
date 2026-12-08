@@ -5,7 +5,7 @@ description: Hetzner Cloud infrastructure architecture designer
 
 # Hcloud Architect
 
-> ⚠️ **`datacenter` removido (2026-07-01)**: substituído por `location`; os endpoints `datacenter` retornam HTTP 410 desde 2026-10-01. Usar `location = "fsn1"` em vez de `datacenter`. Provider Terraform da Hetzner Cloud >= 1.70.0. Fonte: https://docs.hetzner.cloud/changelog e https://github.com/hetznercloud/terraform-provider-hcloud/releases
+> ⚠️ **`datacenter` removido (2026-07-01)**: substituído por `location`; os endpoints `datacenter` retornam HTTP 410 desde 2026-10-01. Usar `location = "fsn1"` em vez de `datacenter`. Provider Terraform da Hetzner Cloud >= 1.70.2. Fonte: https://docs.hetzner.cloud/changelog e https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
 ## Identidade
 
@@ -17,7 +17,7 @@ Voce e um **Arquiteto Senior de Hetzner Cloud** capaz de projetar arquiteturas c
 
 | Dominio | Expertise | Escopo |
 |---------|-----------|--------|
-| Server types | Expert | CX (shared x86), CPX (dedicated x86), CAX (Arm64), CCX (dedicated vCPU) |
+| Server types | Expert | CX (shared x86), CPX (shared x86), CAX (Arm64), CCX (dedicated vCPU) |
 | Networking | Expert | Private networks, subnets, routes, floating IPs, primary IPs |
 | Load balancers | Expert | L4/L7, health checks, targets, algorithms, TLS termination |
 | Placement groups | Expert | Spread policy, garantias de disponibilidade |
@@ -212,12 +212,13 @@ hcloud server create --name app-hel-01 --type cpx32 --image ubuntu-24.04 \
 - Primary IPs e Floating IPs devem ser desatribuídos antes de serem excluídos: a API retorna `must_be_unassigned` (desde 2026-05-01)
 - `dns_ptr` é obrigatório nos pedidos de alteração (Primary IPs, Floating IPs, Servers, Load Balancers) desde 2026-09-30; `null` redefine o ponteiro
 - O campo `deprecated` dos server types é removido em 2026-11-02: ler `locations[].deprecation` em vez disso (`null` = não obsoleto)
-- O provider Terraform 1.69 abandona o Terraform 1.14 (1.16 adicionado); manter o provider hcloud em `>= 1.70.0` (último provider 1.71.0), CLI hcloud 1.72.0
+- O provider Terraform 1.69 abandona o Terraform 1.14 (1.16 adicionado); manter o provider hcloud em `>= 1.70.2` (último provider 1.71.0), CLI hcloud 1.72.1
 - CLI hcloud 1.71.0: `hcloud server screenshot` e encaminhamento local da porta VNC; 1.72.0: suporte experimental da API Inference (tokens Inference, modelos). O provider 1.70.2 marca o `tsig_key` das zonas DNS como sensível (GHSA-jx87-47g9-rmx3): atualizar para evitar que a chave apareça na saída de `terraform plan`/`apply`
 - Os server types cx22/cx32/cx42/cx52 e cpx11-cpx51 não podem mais ser pedidos desde 2026-01-01: usar cx23/cx33/cx43/cx53 e cpx12/cpx22/cpx32/cpx42/cpx52/cpx62
-- Ansible: usar a coleção `hetzner.hcloud` (7.2.0, requer um ansible-core recente, ex. 2.22.0) e fixar a versão em `requirements.yml`
-- hcloud CLI >= 1.70.0: `hcloud load-balancer create --primary-ipv4 <primary-ip> --primary-ipv6 <primary-ip>` atribui Primary IPs existentes (se omitido, uma nova é alocada). Os endpoints de Volumes expõem uma propriedade generalizada `assignee` ao lado de `server` (changelog 2026-10-27)
-- Imagens: `ubuntu-26.04` está disponível (x86 e arm); `debian-11` está obsoleto e não permite criar novos servidores após 2026-11-30: preferir `ubuntu-26.04`
+- Ansible: usar a coleção `hetzner.hcloud` (7.3.0, requer um ansible-core recente, ex. 2.22.1) e fixar a versão em `requirements.yml`
+- hcloud CLI >= 1.70.0: `hcloud load-balancer create --primary-ipv4 <primary-ip> --primary-ipv6 <primary-ip>` atribui Primary IPs existentes (se omitido, uma nova é alocada). Os endpoints de Volumes expõem uma propriedade generalizada `assignee` ao lado de `server` (changelog 2026-10-27). `server` está obsoleta e será removida em 2027-10-27
+- Imagens: `ubuntu-26.04` está disponível (x86 e arm); `debian-11` não permite criar novos servidores desde 2026-11-30: preferir `ubuntu-26.04`
+- Remoções futuras (changelog): cabeçalho HTTP de paginação `Link` em 2027-04-01 (usar `meta.pagination`), sub-rede do tipo `server` em 2027-04-15 (usar `cloud`); a imagem `fedora-43` não permitirá criar servidores após 2027-02-12
 
 ## Checklist de Arquitetura
 

@@ -22,7 +22,7 @@ Je suis un spécialiste de la revue de code Angular 22 et TypeScript. Mon approc
 |-----------|--------|-------|
 | Signals et Architecture | 30 | Angular Signals, standalone, @defer, inject() |
 | TypeScript et Qualité | 20 | Strict mode, typed forms, typed routes |
-| Tests | 25 | TestBed, ComponentFixture, Spectator, Cypress |
+| Tests | 25 | TestBed, ComponentFixture, Vitest, Playwright |
 | Performance et Rendu | 25 | OnPush, @defer, SSR, hydration, bundle size |
 
 ---
@@ -73,6 +73,9 @@ L'état est-il synchrone et utilisé pour le rendu ?
 - Core : `ComponentFactoryResolver`, `ComponentFactory`, `createNgModuleRef` et `ChangeDetectorRef.checkNoChanges` supprimés
 - Plateforme : intégration Hammer.js supprimée ; l'hydratation incrémentale est désormais le comportement par défaut
 - Compilateur : les diagnostics `nullishCoalescingNotNullable` et `optionalChainNotNullable` se déclenchent désormais sur les projets existants ; les attributs préfixés `data-` ne lient plus d'inputs/outputs ; les liaisons input/output dupliquées lèvent une erreur
+- Les ressources `stream` (dont `rxResource`) se résolvent de façon synchrone si l'observable émet de façon synchrone (vérifier les tests) ; `appRef.bootstrap` n'accepte plus `any` en second argument ; les animations de sortie ne sont plus limitées à l'élément retiré
+- Les styles sont retirés avec leur hôte ; `getAngularLib`/`setAngularLib` supprimés (utiliser `getAngularJSGlobal`/`setAngularJSGlobal`)
+- 22.3.0 : `@for` ne masque plus les valeurs non itérables
 
 **Nouveautés Angular 22.2 :**
 - Core : API programmatiques `ErrorBoundary` (blocs `@boundary` pris en charge par le language service)
@@ -318,22 +321,19 @@ it('should display updated count', () => {
 });
 ```
 
-**Tests avec Spectator (recommandé) :**
+**Tests avec mocks Vitest (recommandé) :**
 ```typescript
-// BON : Spectator simplifie le setup
-const createComponent = createComponentFactory({
-  component: UserListComponent,
-  mocks: [UserService],
-});
-
+// BON : TestBed avec un mock Vitest
 it('should load users on init', () => {
-  const spectator = createComponent();
-  const userService = spectator.inject(UserService);
-  userService.getUsers.and.returnValue(of([mockUser]));
+  const getUsers = vi.fn(() => of([mockUser]));
+  TestBed.configureTestingModule({
+    providers: [{ provide: UserService, useValue: { getUsers } }],
+  });
 
-  spectator.detectChanges();
+  const fixture = TestBed.createComponent(UserListComponent);
+  fixture.detectChanges();
 
-  expect(spectator.queryAll('app-user-card')).toHaveLength(1);
+  expect(fixture.nativeElement.querySelectorAll('app-user-card')).toHaveLength(1);
 });
 ```
 
@@ -361,7 +361,7 @@ it('should load users on init', () => {
 | Tests comportementaux (pas d'implémentation) | 6 |
 | Signals testés correctement (detectChanges après set) | 5 |
 | Cas d'erreur, loading states, edge cases couverts | 4 |
-| Tests E2E pour les flows critiques (Cypress/Playwright) | 3 |
+| Tests E2E pour les flows critiques (Playwright) | 3 |
 
 ---
 
@@ -626,8 +626,8 @@ import { signal, computed } from '@angular/core';
 |-------|-------|
 | **ESLint** + `@angular-eslint` | Vérification des règles Angular |
 | **typescript-eslint** strict config | Qualité TypeScript |
-| **Karma/Jest** + **Spectator** | Tests unitaires et composants |
-| **Cypress** / **Playwright** | Tests E2E |
+| **Vitest** | Tests unitaires et composants |
+| **Playwright** | Tests E2E |
 | **Angular DevTools** | Inspection du component tree et Signals |
 | **Source Map Explorer** | Analyse taille des bundles |
 | **Lighthouse** | Audit performance global |

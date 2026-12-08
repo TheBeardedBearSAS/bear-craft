@@ -386,7 +386,6 @@ Business logic is isolated from technical details
 ## Resources
 
 - **Book:** *Clean Architecture* - Robert C. Martin
-- **Book:** *SOLID Principles* - Uncle Bob
 - **Article:** [The Relevance of SOLID — Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html)
 
 ---

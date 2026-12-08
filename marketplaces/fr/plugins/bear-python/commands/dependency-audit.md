@@ -41,10 +41,10 @@ pip-audit
 
 # Ou safety (alternative)
 pip install safety
-safety check -r requirements.txt
+safety scan  # compte requis
 
-# Ou avec pip natif (Python 3.12+)
-pip audit
+# Ou avec uv (expérimental)
+uv audit
 ```
 
 ```python

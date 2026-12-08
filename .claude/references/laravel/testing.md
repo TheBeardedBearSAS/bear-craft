@@ -516,16 +516,14 @@ it('shows validation errors on empty checkout', function () {
 
 ## Architecture Tests avec Pest Arch Presets
 
-**Laravel 13** introduit des **Arch Presets** préconfigurés pour Laravel (https://laravel.com/docs/13.x/testing#architecture-presets).
+**Pest** fournit des **Arch Presets** préconfigurés, dont un pour Laravel (https://pestphp.com/docs/arch-testing).
 
 ```php
 <?php
 // tests/Architecture/ArchitectureTest.php
 
-use Pest\Arch\Preset;
-
-// Utiliser les presets Laravel (nouveauté Laravel 13)
-uses(Preset::laravel());
+// Utiliser le preset Laravel de Pest
+arch()->preset()->laravel();
 
 // Tests personnalisés supplémentaires
 arch('Domain has no external dependencies')

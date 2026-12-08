@@ -7,4 +7,4 @@ description: React Native security best practices. Use when reviewing security, 
 
 This skill provides guidelines and best practices.
 
-See ../../rules/11-security-reactnative.md for detailed documentation.
+See ../../references/reactnative/security.md for detailed documentation.

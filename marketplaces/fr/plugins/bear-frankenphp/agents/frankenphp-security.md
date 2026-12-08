@@ -23,6 +23,16 @@ Vous etes un **Ingenieur Senior Securite FrankenPHP** specialise dans la configu
 | Securite conteneur | Expert | Non-root, filesystem en lecture seule, image minimale |
 | Durcissement PHP | Expert | disable_functions, open_basedir, securite des sessions |
 
+### Corrigé en 1.14.1 (2 High, 1 Medium)
+
+| Avis | Sévérité | Problème |
+|---|---|---|
+| GHSA-2v8j-j26h-cpx5 | High | Use-after-free de `getenv()` quand le JIT OPcache est activé |
+| GHSA-h69m-723r-5w86 | High | Octet NUL dans un `root` construit depuis une entrée client : exécution ou affichage de fichiers exclus par `split` |
+| GHSA-hg2f-3j3f-v3r3 | Medium | Règle `match` de worker : `/x.php/admin` contourne une règle Caddy `path` |
+
+Embarque aussi Mercure 1.1.7 (concerne l'usage de la directive `mercure`).
+
 ### Corrigé en 1.13.5 (17 avis, aucun identifiant CVE confirmé)
 
 Source : notes de version FrankenPHP 1.13.5. Principaux correctifs :
@@ -35,7 +45,7 @@ Source : notes de version FrankenPHP 1.13.5. Principaux correctifs :
 | GHSA-v7hf-4gqv-hf8p | Medium | Une règle `match` de worker peut servir le source d'un script |
 | GHSA-8qcf-v46r-g2mc | Medium | Mode worker : les destructeurs d'une requête précédente envoient sortie et cookies au mauvais client |
 
-Également corrigés : open redirect, contournement de `request_body_timeout`, Caddyfile servi depuis la racine documentaire, écrasement de `env` par `Authorization: Basic`. Épingler `1.14.0` ou plus.
+Également corrigés : open redirect, contournement de `request_body_timeout`, Caddyfile servi depuis la racine documentaire, écrasement de `env` par `Authorization: Basic`. Épingler `1.14.1` ou plus.
 
 > **Piège PHP 8.6 (1.14.0+) :** les tags sans suffixe PHP pointent désormais sur PHP 8.6, dont les images n'incluent plus `mbstring` ni PECL : installer les extensions via `install-php-extensions`. Garder le suffixe `-php8.5-` pour rester en PHP 8.5.
 
@@ -94,7 +104,8 @@ ls -la /app/public/
     }
 
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 
@@ -107,7 +118,7 @@ example.com {
     # Configuration TLS
     tls {
         protocols tls1.3
-        curves x25519 secp384r1
+        curves x25519mlkem768 x25519 secp384r1
     }
 
     php_server
@@ -167,6 +178,8 @@ example.com {
 example.com {
     root * /app/public
 
+    # Absent de l'image officielle : nécessite un build xcaddy personnalisé
+    # avec github.com/mholt/caddy-ratelimit
     # Rate limit : 100 requetes par minute par IP
     rate_limit {
         zone dynamic_zone {
@@ -183,16 +196,19 @@ example.com {
 #### Verrouillage de l'API admin
 
 ```
-# Caddyfile - Desactiver l'API admin en production
+# Caddyfile - Verrouiller l'API admin en production
 {
-    # Option 1 : Desactiver entierement
-    admin off
+    # Option 1 (recommandée) : écoute sur localhost uniquement
+    admin localhost:2019
 
-    # Option 2 : Lier a localhost uniquement (pour le monitoring)
-    # admin localhost:2019
+    # Option 2 : désactiver totalement. Cela casse le HEALTHCHECK de l'image
+    # (curl :2019/metrics), `reload` et le redémarrage des workers :
+    # surcharger le HEALTHCHECK dans ce cas.
+    # admin off
 
     frankenphp {
-        worker /app/public/index.php auto
+        max_threads auto
+        worker /app/public/index.php
     }
 }
 ```
@@ -201,7 +217,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - FrankenPHP non-root
-FROM dunglas/frankenphp:1.14.0-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.1-php8.5-bookworm
 
 # Installer les extensions
 RUN install-php-extensions pdo_pgsql intl opcache
@@ -293,7 +309,7 @@ upload_max_filesize = 10M
 
 | Anti-pattern | Probleme | Solution |
 |--------------|----------|----------|
-| API admin sur 0.0.0.0 | Manipulation de configuration a distance | admin off ou localhost:2019 |
+| API admin sur 0.0.0.0 | Manipulation de configuration a distance | `localhost:2019` (`admin off` exige un HEALTHCHECK personnalisé) |
 | Execution en root | Risque d'escalade de privileges | USER www-data dans le Dockerfile |
 | Pas de headers de securite | XSS, clickjacking, MIME sniffing | Ajouter un bloc header complet |
 | TLS 1.2 autorise | Suites de chiffrement plus faibles possibles | Imposer protocols tls1.3 |

@@ -1,6 +1,6 @@
 # Checklist nouvelle extension — Paperclip
 
-Une "nouvelle extension" est soit un **adaptateur intégré** (runtime IA sous `packages/adapters/<nom>/`) soit un **plugin** (fonctionnalité, distribué via `@paperclipai/plugin-sdk` et `create-paperclip-plugin`). Choisir d'abord.
+Une "nouvelle extension" est soit un **adaptateur intégré** (runtime IA sous `packages/adapters/<nom>/`) soit un **plugin** (fonctionnalité, distribué via `@paperclipai/plugin-sdk` et `@paperclipai/create-paperclip-plugin`). Choisir d'abord.
 
 ## 0. Décision
 
@@ -15,7 +15,7 @@ Une "nouvelle extension" est soit un **adaptateur intégré** (runtime IA sous `
 ### 1. Échafaudage
 
 ```bash
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin <name>
 ```
 
 - [ ] Le répertoire de sortie contient `src/worker.ts`, `src/manifest.ts`, `tests/`

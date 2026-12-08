@@ -497,18 +497,12 @@ La **Resource API** simplifie le chargement de données avec états automatiques
 
 ```typescript
 import { httpResource } from '@angular/common/http';
-import { inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 
 @Component({...})
 export class UserListComponent {
-  private http = inject(HttpClient);
-
   // Déclaratif : httpResource gère automatiquement loading, error, data
-  users = httpResource({
-    url: '/api/users',
-    loader: () => this.http.get<User[]>('/api/users')
-  });
+  // L'URL est une fonction : la requête est relancée quand les signals lus changent
+  users = httpResource<User[]>(() => '/api/users');
 
   // Accès dans le template
   // @if (users.isLoading()) { <spinner /> }
@@ -619,7 +613,7 @@ Angular architecture priorities for 2026 (v22 stable) :
 9. **Lazy Loading**: Routes et composants
 10. **Modern Control Flow**: @if, @for, @switch
 
-**Angular 22 nouveautés clés :** Signal Forms stables (`@angular/forms/signals`), **OnPush par défaut** (`Eager` pour l'opt-out), **HttpClient utilise Fetch par défaut** (plus XHR), TypeScript 6 requis, Resource API stable, Node.js 22.x ou 24.x requis (Node 20 supprimé).
+**Angular 22 nouveautés clés :** Signal Forms stables (`@angular/forms/signals`), **OnPush par défaut** (`Eager` pour l'opt-out), **HttpClient utilise Fetch par défaut** (plus XHR), TypeScript 6 requis, Resource API stable, Node.js ^22.22.3, ^24.15.0 ou ^26.0.0 requis (Node 20 supprimé).
 
 ### Breaking changes Angular 22.0.0
 
@@ -638,6 +632,12 @@ Source : https://github.com/angular/angular/blob/main/CHANGELOG.md (section 22.0
 | platform-browser | Hammer.js supprimé ; hydratation incrémentale par défaut | Implémentation maison pour les gestes |
 | compiler | Diagnostics `nullishCoalescingNotNullable` / `optionalChainNotNullable` actifs sur les projets existants ; attributs `data-*` ne lient plus d'inputs/outputs ; liaisons input/output dupliquées = erreur ; `in` interdit dans les expressions | Désactiver temporairement les diagnostics dans `tsconfig` si besoin |
 | compiler-cli | Éléments avec plusieurs sélecteurs correspondants = erreur de compilation (NG8023) | Désambiguïser les sélecteurs |
+| core | Ressources `stream` (dont `rxResource`) résolues de façon synchrone si l'observable émet de façon synchrone | Revoir les tests qui supposent une résolution asynchrone |
+| core | `appRef.bootstrap` n'accepte plus `any` en 2e argument ; les animations de sortie ne sont plus limitées à l'élément retiré | Typer l'argument ; vérifier les animations |
+| platform-browser | Styles retirés quand leur hôte est supprimé | Vérifier le DOM qui dépendait de ces styles |
+| upgrade | `getAngularLib` / `setAngularLib` supprimés | `getAngularJSGlobal` / `setAngularJSGlobal` |
+
+**22.3.0 :** `@for` ne masque plus les valeurs non itérables (https://github.com/angular/angular/releases/tag/v22.3.0).
 
 ### Nouveautés Angular 22.2
 

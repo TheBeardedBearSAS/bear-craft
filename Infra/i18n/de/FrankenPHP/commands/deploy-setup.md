@@ -53,7 +53,7 @@ DEPLOYMENT-STRATEGIE
 ──────────────────────────────────────────────────────────────
 
 Methode: {Docker Compose / Kubernetes / Standalone Binary}
-Image: dunglas/frankenphp:1.14.0-php8.5-bookworm
+Image: dunglas/frankenphp:1.14.1-php8.5-bookworm
 Worker Mode: {ja/nein}
 
 | Entscheidung | Wahl | Begruendung |
@@ -87,7 +87,7 @@ Zero-Downtime-Reload-Skript generieren:
 ```bash
 #!/bin/bash
 # reload-frankenphp.sh
-# Startet FrankenPHP-Worker neu, ohne Verbindungen zu trennen (SIGUSR1)
+# Startet FrankenPHP-Worker neu, ohne Verbindungen zu trennen (POST /frankenphp/workers/restart)
 ```
 
 ### Schritt 6: Abschlussbericht

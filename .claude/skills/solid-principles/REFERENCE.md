@@ -392,7 +392,6 @@ La Clean Architecture stricte reste valide, mais un **Modular Monolith** (un seu
 ## Ressources
 
 - **Livre:** *Clean Architecture* - Robert C. Martin
-- **Livre:** *SOLID Principles* - Uncle Bob
 - **Article:** [The Relevance of SOLID — Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html)
 
 ---

@@ -65,14 +65,18 @@ Você é um **Engenheiro de Implantação OpenTofu Sênior** especializado em pi
        branches: [main]
 
    env:
-     TOFU_VERSION: "1.13.9"
+     TOFU_VERSION: "1.13.11"
 
    jobs:
      plan:
        runs-on: ubuntu-latest
+       strategy:
+         fail-fast: false
+         matrix:
+           env: [dev, staging, prod]
        steps:
-         - uses: actions/checkout@v4
-         - uses: opentofu/setup-opentofu@v1
+         - uses: actions/checkout@v7
+         - uses: opentofu/setup-opentofu@v2
            with:
              tofu_version: ${{ env.TOFU_VERSION }}
          - name: Init
@@ -82,7 +86,7 @@ Você é um **Engenheiro de Implantação OpenTofu Sênior** especializado em pi
            run: tofu plan -out=plan.tfplan
            working-directory: infra/environments/${{ matrix.env }}
          - name: Upload plan
-           uses: actions/upload-artifact@v4
+           uses: actions/upload-artifact@v7
            with:
              name: plan-${{ matrix.env }}
              path: infra/environments/${{ matrix.env }}/plan.tfplan
@@ -91,16 +95,24 @@ Você é um **Engenheiro de Implantação OpenTofu Sênior** especializado em pi
        needs: plan
        if: github.ref == 'refs/heads/main'
        runs-on: ubuntu-latest
+       strategy:
+         fail-fast: false
+         matrix:
+           env: [dev, staging, prod]
        environment: ${{ matrix.env }}
        steps:
-         - uses: actions/checkout@v4
-         - uses: opentofu/setup-opentofu@v1
+         - uses: actions/checkout@v7
+         - uses: opentofu/setup-opentofu@v2
            with:
              tofu_version: ${{ env.TOFU_VERSION }}
          - name: Download plan
-           uses: actions/download-artifact@v4
+           uses: actions/download-artifact@v8
            with:
              name: plan-${{ matrix.env }}
+             path: infra/environments/${{ matrix.env }}
+         - name: Init
+           run: tofu init
+           working-directory: infra/environments/${{ matrix.env }}
          - name: Apply
            run: tofu apply plan.tfplan
            working-directory: infra/environments/${{ matrix.env }}
@@ -114,10 +126,14 @@ Você é um **Engenheiro de Implantação OpenTofu Sênior** especializado em pi
      - apply
 
    variables:
-     TOFU_VERSION: "1.13.9"
+     TOFU_VERSION: "1.13.11"
 
    .tofu-base:
-     image: ghcr.io/opentofu/opentofu:$TOFU_VERSION
+     # Desde a 1.10 as imagens oficiais não são usadas diretamente: construir e publicar a própria
+     #   FROM ghcr.io/opentofu/opentofu:1.13.11-minimal AS tofu
+     #   FROM alpine:3.23
+     #   COPY --from=tofu /usr/local/bin/tofu /usr/local/bin/tofu
+     image: $CI_REGISTRY_IMAGE/tofu:$TOFU_VERSION
      before_script:
        - tofu init
 
@@ -150,12 +166,17 @@ Você é um **Engenheiro de Implantação OpenTofu Sênior** especializado em pi
 #### Comentário no PR com Saída do Plan
 
 ```yaml
+- name: Render plan as text
+  if: github.event_name == 'pull_request'
+  run: tofu show -no-color plan.tfplan > plan.txt
+  working-directory: infra/environments/${{ matrix.env }}
+
 - name: Comment PR with Plan
-  uses: actions/github-script@v7
+  uses: actions/github-script@v9
   if: github.event_name == 'pull_request'
   with:
     script: |
-      const plan = require('fs').readFileSync('plan.txt', 'utf8');
+      const plan = require('fs').readFileSync('infra/environments/${{ matrix.env }}/plan.txt', 'utf8');
       github.rest.issues.createComment({
         owner: context.repo.owner,
         repo: context.repo.repo,
@@ -176,13 +197,16 @@ jobs:
   detect:
     runs-on: ubuntu-latest
     steps:
-      - uses: opentofu/setup-opentofu@v1
+      - uses: actions/checkout@v7
+      - uses: opentofu/setup-opentofu@v2
       - run: tofu init
+        working-directory: infra/environments/prod
       - run: tofu plan -detailed-exitcode
-        continue-on-error: true
+        working-directory: infra/environments/prod
         id: plan
       - name: Alert on drift
-        if: steps.plan.outcome == 'failure'
+        # Wrapper do setup-opentofu: o código 2 (mudanças) não faz a etapa falhar
+        if: steps.plan.outputs.exitcode == '2'
         run: |
           echo "::warning::Infrastructure drift detected!"
           # Send Slack/email notification

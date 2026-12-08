@@ -1,6 +1,6 @@
 # Checklist Nova Extensao — Paperclip
 
-Uma "nova extensao" e ou um **adapter built-in** (runtime AI sob `packages/adapters/<name>/`) ou um **plugin** (feature, distribuido via `@paperclipai/plugin-sdk` e `create-paperclip-plugin`). Escolha um primeiro.
+Uma "nova extensao" e ou um **adapter built-in** (runtime AI sob `packages/adapters/<name>/`) ou um **plugin** (feature, distribuido via `@paperclipai/plugin-sdk` e `@paperclipai/create-paperclip-plugin`). Escolha um primeiro.
 
 ## 0. Decisao
 
@@ -15,7 +15,7 @@ Uma "nova extensao" e ou um **adapter built-in** (runtime AI sob `packages/adapt
 ### 1. Scaffold
 
 ```bash
-npm create paperclip-plugin@latest
+npx @paperclipai/create-paperclip-plugin <name>
 ```
 
 - [ ] Diretorio output contem `src/worker.ts`, `src/manifest.ts`, `tests/`

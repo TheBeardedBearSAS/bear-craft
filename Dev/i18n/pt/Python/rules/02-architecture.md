@@ -218,7 +218,7 @@ Entidades são objetos com uma identidade única.
 ```python
 # src/myproject/domain/entities/user.py
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from uuid import UUID, uuid4
 
 from myproject.domain.value_objects.email import Email
@@ -238,7 +238,7 @@ class User:
     email: Email = field(default=None)
     name: str = field(default="")
     is_active: bool = field(default=True)
-    created_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime | None = field(default=None)
 
     # Eventos de domínio (padrão Event Sourcing)
@@ -257,7 +257,7 @@ class User:
             raise ValueError("Usuário já está ativo")
 
         self.is_active = True
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc)
 
     def deactivate(self) -> None:
         """Desativa o usuário."""
@@ -265,7 +265,7 @@ class User:
             raise ValueError("Usuário já está inativo")
 
         self.is_active = False
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc)
 
     def change_email(self, new_email: Email) -> None:
         """Altera o email do usuário."""
@@ -274,7 +274,7 @@ class User:
 
         old_email = self.email
         self.email = new_email
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc)
 
         # Emite um evento de domínio
         self._add_event(UserEmailChanged(

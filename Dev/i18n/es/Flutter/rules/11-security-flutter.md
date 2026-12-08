@@ -91,25 +91,29 @@ flutter build ios --obfuscate --split-debug-info=build/ios/symbols
 ## HTTPS & Certificate Pinning
 
 ```dart
-// Certificate pinning with Dio
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
+
+// Certificate pinning with Dio: only the embedded CA is trusted.
+// badCertificateCallback cannot pin: it is not called for a certificate the system already trusts.
+// Checked with dart:io on Linux (not for web): test that a wrong CA is rejected on each target.
 class SecureApiClient {
-  late Dio _dio;
-
-  SecureApiClient() {
-    _dio = Dio(BaseOptions(
-      baseUrl: 'https://api.example.com',
-    ));
-
-    // Add certificate pinning
-    (_dio.httpClientAdapter as DefaultHttpClientAdapter).onHttpClientCreate =
-        (client) {
-      client.badCertificateCallback = (cert, host, port) {
-        // Verify certificate
-        return cert.pem == expectedCertificatePem;
-      };
-      return client;
-    };
+  // pinnedCaPem: PEM bytes of the CA that issues the server certificate.
+  SecureApiClient(List<int> pinnedCaPem) {
+    dio.httpClientAdapter = IOHttpClientAdapter(
+      createHttpClient: () {
+        final context = SecurityContext(withTrustedRoots: false)
+          ..setTrustedCertificatesBytes(pinnedCaPem);
+        return HttpClient(context: context);
+      },
+    );
   }
+
+  final Dio dio = Dio(BaseOptions(
+    baseUrl: 'https://api.example.com',
+  ));
 }
 ```
 

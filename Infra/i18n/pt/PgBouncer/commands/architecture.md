@@ -68,7 +68,7 @@ Aplicacao usa temp tables entre queries? {sim/nao}
 Decisao: {transaction / session} mode
 Justificativa: {explicacao}
 
-server_reset_query: {DISCARD ALL / vazio}
+server_reset_query: {DISCARD ALL em modo session / não executado em modo transaction}
 ```
 
 ### Passo 3: Design da Topologia
