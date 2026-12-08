@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- MCP recipes for code-review-graph and token-savior (`docs/MCP.md`, `docs/ECOSYSTEM.md`) now install the official PyPI packages with `uvx` and a pinned version. If you copied the earlier `npx` recipe into a `.mcp.json`, replace it with the new one.
+
 ## [11.0.0] - 2026-12-01
 
 > **Breaking.** The rules every session loads are now short, with their full text in `.claude/references/base/` (RFC-002), and the claude-craft aliases kept during 10.x are removed. Run `bear-craft update` in each project. Upgrade guide: [`docs/MIGRATION-v11.md`](docs/MIGRATION-v11.md). Benchmark (cost per session ÷ 2.5 against 10.1.2, same test quality): [`docs/benchmarks/2026-12-minimal-change.md`](docs/benchmarks/2026-12-minimal-change.md).

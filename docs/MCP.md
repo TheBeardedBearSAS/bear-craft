@@ -230,8 +230,8 @@ reported ~63× median per-question token reduction (6.65× against a realistic g
 {
   "mcpServers": {
     "code-review-graph": {
-      "command": "npx",
-      "args": ["-y", "code-review-graph"]
+      "command": "uvx",
+      "args": ["code-review-graph@2.4.0", "serve"]
     }
   }
 }
@@ -246,13 +246,14 @@ Its −80% headline is unverifiable; the 2026-10-07 re-measure gives −45% cost
 {
   "mcpServers": {
     "token-savior": {
-      "command": "npx",
-      "args": ["-y", "token-savior"]
+      "command": "uvx",
+      "args": ["--from", "token-savior-recall[mcp]==4.24.0", "token-savior"]
     }
   }
 }
 ```
 
+> Both are Python packages from PyPI: these recipes need [`uv`](https://docs.astral.sh/uv/) (`uvx`).
 > Audit and pin any third-party MCP server before enabling it — see [Security](#security).
 
 ---
