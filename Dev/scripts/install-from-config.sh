@@ -46,6 +46,7 @@ list_only=false
 force_mode=false
 preserve_config=false
 backup_mode=false
+run_stamp=$(date +%Y%m%d-%H%M%S)
 project_techs=""
 default_lang="en"
 
@@ -507,7 +508,46 @@ run_plugin_install() {
         docker|coolify|kubernetes|opentofu|ansible|hcloud|pgbouncer|frankenphp) args+=(--yes "--infra=$tech") ;;
         *) args+=("--tech=$tech") ;;
     esac
-    node "$cli" "${args[@]}"
+    local saved=""
+    if [[ "$backup_mode" == "true" ]]; then backup_claude_dir "$target_path" || return 1; fi
+    if [[ "$preserve_config" == "true" ]]; then
+        saved=$(mktemp -d) && save_user_files "$target_path" "$saved" || return 1
+    fi
+
+    local status=0
+    node "$cli" "${args[@]}" || status=$?
+    # `install` garde les fichiers existants : `update` est la commande qui les rafraîchit
+    if [[ $status -eq 0 && "$force_mode" == "true" ]]; then
+        node "$cli" update "$target_path" "--lang=$lang" || status=$?
+    fi
+
+    if [[ -n "$saved" ]]; then
+        cp -a "$saved/." "$target_path/" && rm -rf "$saved"
+    fi
+    return "$status"
+}
+
+# Copie .claude/ une seule fois par exécution, avant la première modification
+backup_claude_dir() {
+    local target_path="$1"
+    local backup="$target_path/.claude-backup-$run_stamp"
+    [[ -d "$target_path/.claude" && ! -e "$backup" ]] || return 0
+    cp -a "$target_path/.claude" "$backup"
+    log_info "  Backup: $backup"
+}
+
+# Fichiers remplis par l'utilisateur (--preserve-config), chemins relatifs conservés
+save_user_files() {
+    local target_path="$1" saved="$2" file
+    (
+        cd "$target_path" || exit 1
+        shopt -s nullglob
+        for file in .claude/CLAUDE.md .claude/rules/00-project-context.md .claude/references/*/project-context.md; do
+            [[ -f "$file" ]] || continue
+            # pas de `cp --parents` : absent sous macOS
+            mkdir -p "$saved/$(dirname "$file")" && cp -p "$file" "$saved/$file" || exit 1
+        done
+    )
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -593,8 +633,8 @@ install_module() {
 
             # Compter les fichiers installés
             local agents_count commands_count
-            agents_count=$(find "$target_path/.claude/agents" -name "*.md" 2>/dev/null | wc -l || echo "0")
-            commands_count=$(find "$target_path/.claude/commands" -name "*.md" 2>/dev/null | wc -l || echo "0")
+            agents_count=$({ find "$target_path/.claude/agents" -name "*.md" 2>/dev/null || true; } | wc -l)
+            commands_count=$({ find "$target_path/.claude/commands" -name "*.md" 2>/dev/null || true; } | wc -l)
 
             total_agents=$((total_agents + agents_count))
             total_commands=$((total_commands + commands_count))
