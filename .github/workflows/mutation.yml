@@ -8,23 +8,28 @@ on:
     paths:
       - 'cli/**'
       - 'stryker.config.mjs'
+      - 'scripts/stryker-*'
       - '.github/workflows/mutation.yml'
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
-  mutation:
-    name: Stryker mutation score
+  # A single job cannot mutate every file: it was cancelled at 98 % after 330 minutes. Each shard mutates
+  # its own part of the files (scripts/stryker-shard.mjs) and the threshold applies to their sum, below.
+  shards:
+    name: Stryker shard ${{ matrix.shard }}/8
     runs-on: ubuntu-latest
-    # Blocking on PRs (audit 2026-05-18 QW-11). The weekly (Monday) schedule remains
-    # informational only — if the weekly run fails on transient network /
-    # CI flakiness we don't want to wake anyone up.
     continue-on-error: ${{ github.event_name == 'schedule' }}
-    # 90 min: a run without incremental cache (first run of a pull request touching many files) needs more than the
-    # former 45 min; it was cancelled at 98 % and then at 49 % on the Kanban pull requests, with no verdict.
-    timeout-minutes: 90
+    timeout-minutes: 150
+    strategy:
+      # A cancelled job saves no incremental cache: never stop the other shards.
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      STRYKER_SHARD: ${{ matrix.shard }}/8
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned: v7.0.1
 
@@ -42,60 +47,78 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # pinned: v5
         with:
           path: reports/mutation/stryker-incremental.json
-          key: stryker-incremental-${{ github.base_ref }}-${{ github.event.pull_request.head.sha }}
+          key: stryker-incremental-${{ github.base_ref }}-shard-${{ matrix.shard }}-${{ github.event.pull_request.head.sha }}
           restore-keys: |
-            stryker-incremental-${{ github.base_ref }}-
+            stryker-incremental-${{ github.base_ref }}-shard-${{ matrix.shard }}-
 
       # Seed the incremental cache from the default branch: a pull request cache is only readable by that
-      # pull request, so without a cache saved here every first PR run is a full run (70-90 min, timeouts).
+      # pull request, so without a cache saved here every first PR run is a full run.
       - name: Restore incremental cache (weekly / dispatch)
         if: github.event_name != 'pull_request'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # pinned: v5
         with:
           path: reports/mutation/stryker-incremental.json
-          key: stryker-incremental-main-unused
+          key: stryker-incremental-main-shard-${{ matrix.shard }}-unused
           restore-keys: |
-            stryker-incremental-main-
+            stryker-incremental-main-shard-${{ matrix.shard }}-
 
       - name: Run Stryker (weekly full)
         if: github.event_name != 'pull_request'
-        # Weekly: tolerant — informational signal only. The full report goes to the Stryker dashboard
-        # (README mutation badge); Stryker derives the project and the version (branch) from GitHub Actions.
-        run: ./node_modules/.bin/stryker run --incremental --reporters progress,clear-text,html,json,dashboard || true
+        # Each shard sends its report to the Stryker dashboard (README mutation badge) as one module;
+        # Stryker derives the project and the version (branch) from GitHub Actions.
+        run: >-
+          ./node_modules/.bin/stryker run --incremental
+          --reporters progress,clear-text,html,json,dashboard
+          --dashboard.module shard-${{ matrix.shard }}
         env:
           STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
-          NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Save incremental cache (weekly / dispatch)
         if: github.event_name != 'pull_request' && always()
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # pinned: v5
         with:
           path: reports/mutation/stryker-incremental.json
-          key: stryker-incremental-main-${{ github.sha }}
+          key: stryker-incremental-main-shard-${{ matrix.shard }}-${{ github.sha }}
 
       - name: Run Stryker (PR incremental — mutate only changed files)
         if: github.event_name == 'pull_request'
-        # PR: blocking. Threshold (mutationScore.break / .high / .low) is
-        # configured in stryker.config.mjs. CI fails if the score falls
-        # below the `break` threshold.
         run: ./node_modules/.bin/stryker run --incremental
-        env:
-          NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Upload mutation report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # pinned: v7.0.2
         with:
-          name: mutation-report-${{ github.sha }}
+          name: mutation-report-shard-${{ matrix.shard }}
           path: reports/mutation/
           retention-days: 30
 
-      - name: PR comment with score
-        if: github.event_name == 'pull_request' && always()
+  score:
+    name: Stryker mutation score
+    needs: shards
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    # Blocking on PRs (audit 2026-05-18 QW-11). The weekly (Monday) schedule remains
+    # informational only — if the weekly run fails on transient network /
+    # CI flakiness we don't want to wake anyone up.
+    continue-on-error: ${{ github.event_name == 'schedule' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned: v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # pinned: v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Download shard reports
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # pinned: v8.0.2
+        with:
+          pattern: mutation-report-shard-*
+          path: shard-reports
+
+      # Fails when a shard report is missing or when the total score is below thresholds.break.
+      - name: Check the total mutation score
+        shell: bash
         run: |
-          if [ -f reports/mutation/mutation.json ]; then
-            # Score computed by scripts/stryker-score.mjs (ESM, explicit error handling —
-            # audit 2026-06-08 P3, replaces the inline node -e that silently masked errors).
-            score=$(node scripts/stryker-score.mjs reports/mutation/mutation.json)
-            echo "Mutation score: $score" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          shopt -s nullglob
+          node scripts/stryker-score.mjs --gate 8 shard-reports/*/mutation.json | tee -a "$GITHUB_STEP_SUMMARY"
