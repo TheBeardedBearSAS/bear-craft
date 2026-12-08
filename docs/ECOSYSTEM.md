@@ -59,6 +59,8 @@ Pairs with the verbosity rules already in [`.claude/rules/12-context-management.
 
 > **License note (2026-10-13):** caveman's LICENSE is now **Apache-2.0** (previously listed here as MIT). Apache-2.0 is permissive; keep its NOTICE/attribution if you redistribute it.
 
+Both MCP recipes below run Python packages from PyPI and need [`uv`](https://docs.astral.sh/uv/) (`uvx`).
+
 ### code-review-graph — blast-radius-aware review
 
 Builds a structural graph of the codebase (Tree-sitter + AST in SQLite) so the model reads only the
@@ -71,8 +73,8 @@ review surface (`/bear-qa:*`, `@security-auditor`, the `@{tech}-reviewer` agents
 {
   "mcpServers": {
     "code-review-graph": {
-      "command": "npx",
-      "args": ["-y", "code-review-graph"]
+      "command": "uvx",
+      "args": ["code-review-graph@2.4.0", "serve"]
     }
   }
 }
@@ -90,8 +92,8 @@ server over installing a Rust binary. See [`docs/RTK-ANALYSIS.md`](RTK-ANALYSIS.
 {
   "mcpServers": {
     "token-savior": {
-      "command": "npx",
-      "args": ["-y", "token-savior"]
+      "command": "uvx",
+      "args": ["--from", "token-savior-recall[mcp]==4.24.0", "token-savior"]
     }
   }
 }
