@@ -53,7 +53,7 @@ export default {
   timeoutMS: 30_000,
   // The instrumented initial test run exceeds the 5 minute default.
   dryRunTimeoutMinutes: 15,
-  concurrency: 2,
+  concurrency: 4,
   disableTypeChecks: 'cli/**/*.js',
   htmlReporter: {
     baseDir: 'reports/mutation',

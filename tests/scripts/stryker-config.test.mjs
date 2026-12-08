@@ -8,6 +8,11 @@ describe('Stryker configuration', () => {
   it('gives the initial test run more than the 5 minute default', () => {
     expect(config.dryRunTimeoutMinutes).toBeGreaterThanOrEqual(15);
   });
+
+  // With 2 runners, a run without incremental cache was cancelled at 98 % after 330 minutes.
+  it('uses the 4 vCPUs of the GitHub runner', () => {
+    expect(config.concurrency).toBeGreaterThanOrEqual(4);
+  });
 });
 
 // A pull request without incremental cache mutates every file: about 4 hours.
