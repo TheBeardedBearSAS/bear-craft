@@ -29,7 +29,7 @@ export function shardFiles(files, total, weights) {
   const weighted = Object.keys(weights).sort((a, b) => weights[b] - weights[a] || a.localeCompare(b));
   const target = new Map();
   for (const file of weighted) {
-    const lightest = shards.reduce((best, shard) => (shard.load < best.load ? shard : best));
+    const lightest = shards.reduce((best, shard) => (shard.load < best.load ? shard : best), shards[0]);
     lightest.load += weights[file];
     target.set(file, lightest);
   }
@@ -37,7 +37,7 @@ export function shardFiles(files, total, weights) {
     const shard = target.get(file) ?? shards[createHash('sha256').update(file).digest().readUInt32BE(0) % total];
     shard.files.push(file);
   }
-  return shards.map((shard) => shard.files.sort());
+  return shards.map((shard) => shard.files.sort((a, b) => a.localeCompare(b)));
 }
 
 export function shardMutate(patterns, spec) {
