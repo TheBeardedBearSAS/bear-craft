@@ -85,6 +85,7 @@
     "fast-check": "^4.8.0",
     "prettier": "3.10.1",
     "svelte": "^5.55.4",
+    "typescript": "^6.0.3",
     "uplot": "^1.6.32",
     "vite": "^8.0.14",
     "vitest": "5.1.2"
