@@ -17,6 +17,27 @@
  *   generate-references, stryker-score — gates CI critiques). Tests à créer dans
  *   tests/scripts/ avant d'activer le blocage Stryker sur ce scope.
  */
+import { shardMutate } from './scripts/stryker-shard.mjs';
+
+const MUTATE = [
+  'cli/**/*.js',
+  '!cli/flattener.js',
+  '!cli/kanban/client/**',
+  '!cli/lib/kanban.js',
+  '!cli/**/*.test.{js,mjs}',
+  // Audit 2026-06-24 P2: gates CI critiques dans scripts/ ajoutés au scope
+  // (verify-versions.mjs, verify-claude-includes.mjs, generate-references.mjs,
+  //  stryker-score.mjs). Activer le blocage CI une fois les tests/scripts/
+  //  verify-versions.test.mjs et verify-claude-includes.test.mjs créés.
+  'scripts/stryker-score.mjs',
+  'scripts/verify-versions.mjs',
+  'scripts/verify-claude-includes.mjs',
+];
+
+// CI runs the mutation job in shards (STRYKER_SHARD="1/8"); the threshold then applies to the
+// sum of the shard reports (scripts/stryker-score.mjs --gate), never to one shard alone.
+const shard = process.env.STRYKER_SHARD;
+
 export default {
   packageManager: 'npm',
   testRunner: 'vitest',
@@ -24,25 +45,12 @@ export default {
     configFile: 'vitest.config.mjs',
   },
   reporters: ['progress', 'clear-text', 'html', 'json'],
-  mutate: [
-    'cli/**/*.js',
-    '!cli/flattener.js',
-    '!cli/kanban/client/**',
-    '!cli/lib/kanban.js',
-    '!cli/**/*.test.{js,mjs}',
-    // Audit 2026-06-24 P2: gates CI critiques dans scripts/ ajoutés au scope
-    // (verify-versions.mjs, verify-claude-includes.mjs, generate-references.mjs,
-    //  stryker-score.mjs). Activer le blocage CI une fois les tests/scripts/
-    //  verify-versions.test.mjs et verify-claude-includes.test.mjs créés.
-    'scripts/stryker-score.mjs',
-    'scripts/verify-versions.mjs',
-    'scripts/verify-claude-includes.mjs',
-  ],
+  mutate: shard ? shardMutate(MUTATE, shard) : MUTATE,
   coverageAnalysis: 'perTest',
   thresholds: {
     high: 70,
     low: 55,
-    break: 55,
+    break: shard ? null : 55,
   },
   // Incremental mode: persist results between runs and mute only files whose
   // content changed since the last green run. Activate via --incremental on
@@ -53,7 +61,7 @@ export default {
   timeoutMS: 30_000,
   // The instrumented initial test run exceeds the 5 minute default.
   dryRunTimeoutMinutes: 15,
-  concurrency: 4,
+  concurrency: 2,
   disableTypeChecks: 'cli/**/*.js',
   htmlReporter: {
     baseDir: 'reports/mutation',
