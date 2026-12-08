@@ -22,9 +22,9 @@ jobs:
     # informational only — if the weekly run fails on transient network /
     # CI flakiness we don't want to wake anyone up.
     continue-on-error: ${{ github.event_name == 'schedule' }}
-    # 90 min: a run without incremental cache (first run of a pull request touching many files) needs more than the
-    # former 45 min; it was cancelled at 98 % and then at 49 % on the Kanban pull requests, with no verdict.
-    timeout-minutes: 90
+    # 330 min (GitHub allows 360): a run without incremental cache mutates every file and needs about 4 hours. It was
+    # cancelled with no verdict at the former 45 and then 90 min limits.
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned: v7.0.1
 
