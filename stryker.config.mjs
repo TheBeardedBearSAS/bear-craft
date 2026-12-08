@@ -51,6 +51,8 @@ export default {
   incremental: false, // CLI flag overrides; default off for the nightly full run
   incrementalFile: 'reports/mutation/stryker-incremental.json',
   timeoutMS: 30_000,
+  // The instrumented initial test run exceeds the 5 minute default.
+  dryRunTimeoutMinutes: 15,
   concurrency: 2,
   disableTypeChecks: 'cli/**/*.js',
   htmlReporter: {
