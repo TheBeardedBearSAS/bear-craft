@@ -1,14 +1,14 @@
 {
   "_comment": "État incrémental de /bear-common:audit-claude-alignment. Écrit par la commande à la fin d'un run validé, lu par scripts/collect-claude-signals.mjs pour ne réveiller que les lentilles dont la source a bougé. Ne pas éditer à la main hors amorçage.",
   "schema_version": 1,
-  "last_run": "2026-12-03",
-  "cli_version_seen": "2.1.335",
+  "last_run": "2026-12-08",
+  "cli_version_seen": "2.1.337",
   "page_hashes": {
-    "models-pricing": "cec4567305fdbdc0",
+    "models-pricing": "6ffa3d0269169d4c",
     "prompt-context": "d7ec9c9d475760b2",
-    "cc-features": "7289fc95536d0372"
+    "cc-features": "bd18a525d12cfd18"
   },
-  "community_csv_hash": "9a51388b189931d9",
+  "community_csv_hash": "5c44ef30fdb5c003",
   "advisories_seen": [
     "GHSA-v234-4jrq-mgg6",
     "GHSA-gfvf-j8jh-jxxw",
