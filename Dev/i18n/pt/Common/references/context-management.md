@@ -364,7 +364,7 @@ Ajustar o nível de esforço do modelo de acordo com a complexidade da tarefa:
 
 > **O esforço não troca de modelo:** ajusta a profundidade de raciocínio do modelo atual; o modelo é escolhido com `/model`. Pares recomendados: `low` com Haiku 5.5, `medium` com Sonnet 5.5, `high`/`xhigh` com Opus 5.5.
 
-> **Esforço padrão por modelo:** medium no Opus 5.5 e Haiku 5.5; high no Sonnet 5.5, Fable 5.2 e modelos legacy.
+> **Esforço padrão no Claude Code:** medium no Fable 5.2, Opus 5.5, Sonnet 5.5 e Haiku 5.5; os modelos mais antigos têm outros padrões (ver a documentação «model config»). A API tem os seus próprios padrões.
 > **Fable 5.2** (`claude-fable-5-2`, $8/$40 por Mtok) é o modelo Fable atual, adequado para agentes criativos/narrativos; Fable 5.1 e Fable 5 continuam disponíveis (legacy). No Fable 5.2 (como no Mythos 5.2) o raciocínio está sempre ativo (apenas modo adaptive) e, a partir de `high`, precede quase toda resposta: para reduzi-lo, baixe o esforço — uma instrução «responda diretamente» não basta a partir de `medium`. **Mythos** tem disponibilidade limitada (apenas Cyber Verification Program). A leitura de cache custa 5 % do preço de entrada no Opus/Sonnet 5.5 e 2,5 % no Fable/Mythos 5.1 e 5.2; 10 % nos demais modelos, incluindo Fable 5 e Mythos 5 ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
 
 > **Thinking por padrão e migração da API:** no Sonnet 5.5 e no Haiku 5.5 (como nos modelos legacy Opus 5 e Sonnet 5), o thinking fica ativo quando `thinking` é omitido: selecionar os blocos por `type`, não por posição, e deixar margem em `max_tokens`. Só pode ser desativado com esforço `high` ou inferior; no Sonnet 5.5 o ajuste mínimo é `between_tools`. `budget_tokens` retorna erro 400 desde o Claude 4.7 (use `effort`), e o preenchimento prévio do último turno do assistente não é mais suportado desde o Claude 4.6. Fonte: [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
@@ -748,7 +748,7 @@ Os arquivos sao fundidos em ordem alfabetica, permitindo que as equipes sobrepon
 | Variável | Descrição |
 |----------|-----------|
 | `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` | Carregar CLAUDE.md de `--add-dir` |
-| `MAX_THINKING_TOKENS=8000` | Limite de tokens de reflexão |
+| `MAX_THINKING_TOKENS=8000` | Orçamento fixo de reflexão; o valor é ignorado nos modelos de raciocínio adaptativo |
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | Orçamento de caracteres para slash commands |
 | `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` | PowerShell em vez de Bash (Windows, v2.1.84+) |
 | `OTEL_LOG_USER_PROMPTS` | Log de prompts em traces (beta) |

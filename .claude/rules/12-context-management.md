@@ -165,7 +165,7 @@ La status line affiche le pourcentage de contexte utilise.
 
 > **L'effort ne change pas de modèle :** il règle la profondeur de raisonnement du modèle courant ; le modèle se choisit avec `/model` (table plus bas). Couples conseillés : `low` sur Haiku 5.5 (`claude-haiku-5-5`), `medium` sur Sonnet 5.5 (`claude-sonnet-5-5`), `high`/`xhigh` sur Opus 5.5 (`claude-opus-5-5`).
 
-> **Effort par défaut (doc Anthropic, novembre 2026) :** `medium` sur Opus 5.5 et Haiku 5.5 ; `high` sur Sonnet 5.5, Fable 5.2 et les modèles *legacy* (Sonnet 5, Opus 4.8, Fable 5.1). Monter explicitement à `high`/`xhigh` sur Opus 5.5 pour les tâches critiques.
+> **Effort par défaut dans Claude Code (2026-12-09) :** `medium` sur Fable 5.2, Opus 5.5, Sonnet 5.5 et Haiku 5.5 ; les modèles plus anciens ont d'autres défauts (voir la source). L'API appelée sans niveau d'effort applique ses propres défauts. Le niveau le plus profond est `max` ; `ultracode` est un réglage de Claude Code, pas un niveau d'effort. Monter explicitement à `high`/`xhigh` sur les tâches critiques. Source : [model config](https://code.claude.com/docs/en/model-config).
 
 > **Fable 5.2 / Mythos :** **Fable 5.2** (`claude-fable-5-2`, $8/$40 par M tokens) est le modèle Fable courant — pertinent pour les agents créatifs/narratifs ; Fable 5.1 et Fable 5 restent disponibles (*legacy*). Sur Fable 5.2 (comme sur Mythos 5.2), la réflexion est toujours active (mode adaptive seul) et, à `high` et au-delà, précède presque chaque réponse : pour la réduire, baisser l'effort — une consigne « réponds directement » ne suffit pas à `medium` et au-delà. **Mythos 5 / 5.1 / 5.2** sont en disponibilité limitée (organisations vérifiées via le Cyber Verification Program) — ne pas les recommander par défaut.
 
@@ -381,7 +381,7 @@ Templates disponibles dans `Dev/i18n/base/Common/hooks/templates/examples/`: `ou
 | Variable | Description |
 |----------|-------------|
 | `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` | Charger CLAUDE.md depuis `--add-dir` |
-| `MAX_THINKING_TOKENS=8000` | Limite tokens de reflexion |
+| `MAX_THINKING_TOKENS=8000` | Budget fixe de reflexion ; la valeur est ignorée sur les modèles à raisonnement adaptatif |
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | Budget caracteres slash commands |
 | `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` | PowerShell au lieu de Bash (Windows, v2.1.84+) |
 | `OTEL_LOG_USER_PROMPTS` | Log prompts dans traces (beta) |

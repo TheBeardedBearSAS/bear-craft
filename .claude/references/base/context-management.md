@@ -768,7 +768,7 @@ Templates disponibles dans `Dev/i18n/base/Common/hooks/templates/examples/`:
 | Variable | Description |
 |----------|-------------|
 | `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` | Charger CLAUDE.md depuis `--add-dir` |
-| `MAX_THINKING_TOKENS=8000` | Limite tokens de reflexion |
+| `MAX_THINKING_TOKENS=8000` | Budget fixe de reflexion ; la valeur est ignorée sur les modèles à raisonnement adaptatif |
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | Budget caracteres slash commands |
 | `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` | PowerShell au lieu de Bash (Windows, v2.1.84+) |
 | `OTEL_LOG_USER_PROMPTS` | Log prompts dans traces (beta) |
