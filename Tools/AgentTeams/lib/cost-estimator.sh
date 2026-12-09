@@ -13,31 +13,32 @@ set -euo pipefail
 # Constants: Model Pricing (per million tokens, USD)
 # =============================================================================
 
-# Input pricing ($/M tokens)
+# Source (2026-12-09): https://platform.claude.com/docs/en/about-claude/pricing
+# Input pricing ($/M tokens). Haiku 5.5: price of prompts up to 100K tokens.
 declare -A MODEL_INPUT_PRICE=(
-    [opus]=5.00
-    [sonnet]=3.00
-    [haiku]=1.00
+    [opus]=4.00
+    [sonnet]=2.00
+    [haiku]=0.10
 )
 
 # Output pricing ($/M tokens)
 declare -A MODEL_OUTPUT_PRICE=(
-    [opus]=25.00
-    [sonnet]=15.00
-    [haiku]=5.00
+    [opus]=20.00
+    [sonnet]=10.00
+    [haiku]=0.50
 )
 
-# Fast Mode pricing ($/M tokens) — 6x standard pricing
+# Fast Mode pricing ($/M tokens) — 2x standard on Opus; Sonnet and Haiku have no fast mode
 declare -A MODEL_INPUT_PRICE_FAST=(
-    [opus]=30.00
-    [sonnet]=3.00
-    [haiku]=1.00
+    [opus]=8.00
+    [sonnet]=2.00
+    [haiku]=0.10
 )
 
 declare -A MODEL_OUTPUT_PRICE_FAST=(
-    [opus]=150.00
-    [sonnet]=15.00
-    [haiku]=5.00
+    [opus]=40.00
+    [sonnet]=10.00
+    [haiku]=0.50
 )
 
 # =============================================================================
@@ -177,7 +178,7 @@ OPTIONS:
                           sprint:   35,000 tokens/story, 15 min
                           security: 15,000 tokens/check, 2 min
                           delivery: 45,000 tokens/story, 20 min
-    --fast-mode         Use Fast Mode pricing (6x cost for Opus)
+    --fast-mode         Use Fast Mode pricing (2x cost for Opus)
     --max-cost N        Maximum budget in dollars; output WITHIN_BUDGET=true/false
     --auto-size         Recommend optimal team size based on workload
     --dry-run           Show configuration without calculating
@@ -602,7 +603,7 @@ EOF
     if [[ "$FAST_MODE" == "true" ]]; then
         cat <<EOF
 
-WARNING: Fast Mode is enabled - Opus pricing is 6x higher!
+WARNING: Fast Mode is enabled - Opus pricing is 2x higher!
   opus (fast): \$${MODEL_INPUT_PRICE_FAST[opus]} / \$${MODEL_OUTPUT_PRICE_FAST[opus]}
 EOF
     fi

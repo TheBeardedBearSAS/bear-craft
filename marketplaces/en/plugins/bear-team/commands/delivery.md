@@ -75,12 +75,12 @@ The process below is written with Agent Teams primitives. With `--engine=subagen
    - Display the comparative dashboard standard vs fast via `cost-estimator.sh --fast-mode`
    - **Display a blocking warning** with cost comparison:
      ```
-     ⚠️  FAST MODE DETECTED — Opus costs 6x higher!
+     ⚠️  FAST MODE DETECTED — Opus costs 2x higher!
 
      | Mode     | Input ($/M) | Output ($/M) | Estimated cost this delivery |
      |----------|-------------|--------------|------------------------------|
-     | Standard | $5.00       | $25.00       | ~$X.XX                       |
-     | Fast     | $30.00      | $150.00      | ~$Y.YY                       |
+     | Standard | $4.00       | $20.00       | ~$X.XX                       |
+     | Fast     | $8.00       | $40.00       | ~$Y.YY                       |
 
      Do you want to continue in Fast Mode? (yes/no)
      Recommendation: type /fast to disable before continuing.

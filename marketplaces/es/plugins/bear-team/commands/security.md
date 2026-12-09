@@ -70,12 +70,12 @@ El proceso siguiente se describe con las primitivas de Agent Teams. Con `--engin
    - Mostrar el dashboard comparativo estandar vs fast via `cost-estimator.sh --fast-mode`
    - **Mostrar una advertencia bloqueante** con los costos comparados:
      ```
-     ⚠️  FAST MODE DETECTADO — Costos Opus 6x mas altos!
+     ⚠️  FAST MODE DETECTADO — Costos Opus 2x mas altos!
 
      | Modo     | Input ($/M) | Output ($/M) | Costo estimado esta revision |
      |----------|-------------|--------------|------------------------------|
-     | Estandar | $5.00       | $25.00       | ~$X.XX                       |
-     | Fast     | $30.00      | $150.00      | ~$Y.YY                       |
+     | Estandar | $4.00       | $20.00       | ~$X.XX                       |
+     | Fast     | $8.00       | $40.00       | ~$Y.YY                       |
 
      ¿Desea continuar en Fast Mode? (si/no)
      Recomendacion: escriba /fast para desactivar antes de continuar.

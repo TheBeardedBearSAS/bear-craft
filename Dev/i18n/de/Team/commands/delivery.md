@@ -75,12 +75,12 @@ Der folgende Ablauf ist mit den Agent-Teams-Primitiven beschrieben. Mit `--engin
    - Vergleichs-Dashboard Standard vs. Fast via `cost-estimator.sh --fast-mode` anzeigen
    - **Blockierende Warnung** mit verglichenen Kosten anzeigen:
      ```
-     ⚠️  FAST MODE ERKANNT — Opus-Kosten 6x hoeher!
+     ⚠️  FAST MODE ERKANNT — Opus-Kosten 2x hoeher!
 
      | Modus     | Input ($/M) | Output ($/M) | Geschaetzte Kosten dieser Lieferung |
      |-----------|-------------|--------------|-------------------------------------|
-     | Standard  | $5.00       | $25.00       | ~$X.XX                              |
-     | Fast      | $30.00      | $150.00      | ~$Y.YY                              |
+     | Standard  | $4.00       | $20.00       | ~$X.XX                              |
+     | Fast      | $8.00       | $40.00       | ~$Y.YY                              |
 
      Moechten Sie im Fast Mode fortfahren? (ja/nein)
      Empfehlung: Tippen Sie /fast, um vor dem Fortfahren zu deaktivieren.

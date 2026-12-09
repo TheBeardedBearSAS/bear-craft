@@ -55,7 +55,7 @@ OPTIONS:
     --worker-model M    Worker agent model: haiku|sonnet|opus (default: sonnet)
     --leader-model M    Leader agent model: haiku|sonnet|opus (default: opus)
     --tokens-per-check N  Override tokens per check estimate (default: 12500)
-    --fast-mode         Use Fast Mode pricing (6x cost for Opus)
+    --fast-mode         Use Fast Mode pricing (2x cost for Opus)
     --max-cost N        Maximum budget in dollars; shows WITHIN_BUDGET status
     --width N           Dashboard width in characters (default: 60)
     --dry-run           Show what would be displayed without color
@@ -260,7 +260,7 @@ render_cost_dashboard() {
     dash_content "Config: ${N_TECHS} techs x ${N_CHECKS} checks | ${WORKER_MODEL} workers"
     dash_line "$DASH_H" "$DASH_ML" "$DASH_MR"
     if [[ "$FAST_MODE" == "true" ]]; then
-        dash_content "WARNING: Fast Mode ON - Opus cost 6x higher!"
+        dash_content "WARNING: Fast Mode ON - Opus cost 2x higher!"
         dash_line "$DASH_H" "$DASH_ML" "$DASH_MR"
     fi
     dash_content "Sequential: ~${seq_tokens_fmt} tokens | ~${seq_time} min | ~${seq_cost_fmt}"
@@ -331,7 +331,7 @@ EOF
         cat <<EOF
 
   WARNING: Fast Mode is enabled!
-  Opus pricing: \$${MODEL_INPUT_PRICE_FAST[opus]} / \$${MODEL_OUTPUT_PRICE_FAST[opus]} (6x standard)
+  Opus pricing: \$${MODEL_INPUT_PRICE_FAST[opus]} / \$${MODEL_OUTPUT_PRICE_FAST[opus]} (2x standard)
 EOF
     fi
     cat <<EOF
