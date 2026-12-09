@@ -212,7 +212,7 @@ instructions d'un agent ou d'une commande.
 
 | Aspect | Détail |
 |--------|--------|
-| Licence | MIT (auditer la version avant de pinner — règle 11) |
+| Licence | Apache-2.0 (auditer la version avant de pinner — règle 11) |
 | Stockage | Fichier JSON local (pas de vectorDB) |
 | Intégration | Serveur MCP `.mcp.json` |
 | Complémentarité | Couvre les requêtes de mémoire _explicites_ depuis les agents ; les hooks natifs couvrent la persistance _automatique_ autour des compactions. |

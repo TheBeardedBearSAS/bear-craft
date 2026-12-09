@@ -1,6 +1,6 @@
 # Auto Mode Guide
 
-> **Requires:** Claude Code **v2.1.193+** (classifier-based auto mode; `classifyAllShell` needs 2.1.193+, the richer `environment` slots need 2.1.195+). On Bedrock / Vertex AI / Foundry / Claude apps gateway you must also set `CLAUDE_CODE_ENABLE_AUTO_MODE`.
+> **Requires:** Claude Code **v2.1.193+** (classifier-based auto mode; `classifyAllShell` needs 2.1.193+, the richer `environment` slots need 2.1.195+). Auto mode is available on every provider; `CLAUDE_CODE_ENABLE_AUTO_MODE` is only needed from 2.1.158 to 2.1.206 on Bedrock, Vertex AI, Foundry and Claude apps gateway, and has no effect since.
 
 ## What is Auto Mode?
 
@@ -13,7 +13,7 @@ Key mental model — auto mode is a **second gate that runs *after* the permissi
 
 > There is **no `auto_approve` / `confirm` / `block` command-list profile** and **no `claude config auto-mode.profile` command**. Any guide describing those is out of date — the real surface is the `autoMode` block in `settings.json` plus the `claude auto-mode` subcommands documented below.
 
-Enable it interactively with the permission-mode switch (`/permissions` → Auto), via `--permission-mode auto`, or by setting `"permissions": { "defaultMode": "auto" }`. See [Permission modes](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode) for what it blocks by default.
+Enable it interactively with the permission-mode switch (`/permissions` → Auto), via `--permission-mode auto`, or by setting `"permissions": { "defaultMode": "auto" }` in user or managed settings (it is ignored in project settings). Since 2.1.283, interactive terminal and VS Code sessions on supported models start in auto mode. See [Permission modes](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode) for what it blocks by default.
 
 ---
 

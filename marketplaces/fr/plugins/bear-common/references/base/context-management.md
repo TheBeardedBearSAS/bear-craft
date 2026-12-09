@@ -364,7 +364,7 @@ Ajuster le niveau d'effort du modele selon la complexite de la tache:
 
 > **L'effort ne change pas de modèle :** il règle la profondeur de raisonnement du modèle courant ; le modèle se choisit avec `/model`. Couples conseillés : `low` sur Haiku 5.5, `medium` sur Sonnet 5.5, `high`/`xhigh` sur Opus 5.5.
 
-> **Effort par défaut selon le modèle :** medium sur Opus 5.5 et Haiku 5.5 ; high sur Sonnet 5.5, Fable 5.2 et les modèles legacy.
+> **Effort par défaut dans Claude Code :** medium sur Fable 5.2, Opus 5.5, Sonnet 5.5 et Haiku 5.5 ; les modèles plus anciens ont d'autres défauts (voir la documentation « model config »). L'API a ses propres défauts.
 > **Fable 5.2** (`claude-fable-5-2`, 8 $/40 $ par Mtok) est le modèle Fable actuel, adapté aux agents créatifs/narratifs ; Fable 5.1 et Fable 5 restent disponibles (legacy). Sur Fable 5.2 (comme sur Mythos 5.2), la réflexion est toujours active (mode adaptive seul) et, à `high` et au-delà, précède presque chaque réponse : pour la réduire, baisser l'effort — une consigne « réponds directement » ne suffit pas à `medium` et au-delà. **Mythos** est en disponibilité limitée (Cyber Verification Program uniquement). La lecture de cache coûte 5 % du prix d'entrée sur Opus/Sonnet 5.5 et 2,5 % sur Fable/Mythos 5.1 et 5.2 ; 10 % sur les autres modèles, dont Fable 5 et Mythos 5 ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
 
 > **Thinking par défaut et migration API :** sur Sonnet 5.5 et Haiku 5.5 (comme les modèles *legacy* Opus 5 et Sonnet 5), le thinking est actif quand `thinking` est omis : sélectionner les blocs par `type` et non par position, et garder de la marge dans `max_tokens`. Il ne se désactive qu'à effort `high` ou moins ; sur Sonnet 5.5, le réglage minimal est `between_tools`. `budget_tokens` renvoie une erreur 400 depuis Claude 4.7 (régler l'`effort` à la place), et le préremplissage du dernier tour assistant n'est plus supporté depuis Claude 4.6. Source : [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
@@ -748,7 +748,7 @@ Les fichiers sont fusionnes par ordre alphabetique, permettant aux equipes de su
 | Variable | Description |
 |----------|-------------|
 | `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` | Charger CLAUDE.md depuis `--add-dir` |
-| `MAX_THINKING_TOKENS=8000` | Limite tokens de réflexion |
+| `MAX_THINKING_TOKENS=8000` | Budget fixe de réflexion ; la valeur est ignorée sur les modèles à raisonnement adaptatif |
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | Budget caractères slash commands |
 | `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` | PowerShell au lieu de Bash (Windows, v2.1.84+) |
 | `OTEL_LOG_USER_PROMPTS` | Log prompts dans traces (beta) |
