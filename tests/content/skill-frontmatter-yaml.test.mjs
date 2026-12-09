@@ -37,5 +37,13 @@ describe('SKILL.md frontmatter is strict YAML', () => {
       expect(typeof data?.description).toBe('string');
       expect(data.description.trim().length).toBeGreaterThan(0);
     });
+
+    // Claude Code ignores unknown fields without any error: "files" looked like a
+    // targeting rule but did nothing. The supported field is "paths".
+    it(`${rel} targets files with a non-empty "paths", never "files"`, () => {
+      const data = yaml.load(fs.readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)[1]);
+      expect(data).not.toHaveProperty('files');
+      if ('paths' in data) expect(data.paths.length).toBeGreaterThan(0);
+    });
   }
 });

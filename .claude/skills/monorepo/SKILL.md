@@ -2,7 +2,7 @@
 name: monorepo
 description: "Monorepo management (Nx, Turborepo, pnpm workspaces) — task orchestration, caching, code sharing. Use when setting up monorepo, optimizing builds, or managing multi-package projects."
 context: fork
-files: ["**/nx.json", "**/turbo.json", "**/pnpm-workspace.yaml", "**/lerna.json"]
+paths: ["**/nx.json", "**/turbo.json", "**/pnpm-workspace.yaml", "**/lerna.json"]
 ---
 
 # Monorepo — Nx, Turborepo, pnpm Workspaces
