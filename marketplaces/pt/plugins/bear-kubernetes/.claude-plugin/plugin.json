@@ -2,7 +2,7 @@
   "name": "bear-kubernetes",
   "displayName": "Bear Craft — Kubernetes",
   "description": "Kubernetes: architecture, deployment setup, security audit and troubleshooting.",
-  "version": "11.0.0",
+  "version": "11.0.1",
   "author": {
     "name": "The Bearded Bear",
     "url": "https://the-bearded-bear.com"

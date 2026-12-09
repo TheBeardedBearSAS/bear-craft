@@ -2,7 +2,7 @@
   "name": "bear-hooks",
   "displayName": "Bear Craft — Hooks",
   "description": "Default safety hooks: network guard, dangerous-command blocker, sensitive-file protection, pre-commit check and output-size hint (guards fail closed).",
-  "version": "11.0.0",
+  "version": "11.0.1",
   "author": {
     "name": "The Bearded Bear",
     "url": "https://the-bearded-bear.com"

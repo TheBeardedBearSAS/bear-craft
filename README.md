@@ -32,6 +32,10 @@ Plus **11 stack-specific reviewers** (@symfony-reviewer, @react-reviewer, @pytho
 
 A comprehensive framework for AI-assisted development with [Claude Code](https://claude.ai/code). Install standardized rules, agents, and commands for your projects across multiple technology stacks — **33 specialized agents (+39 infra agents on-demand), 82 commands across 18 namespaces, 55 skills**, all token-optimized via `context: fork` and sub-agent model routing.
 
+## What's New in v11.0.1
+
+**Patch release (2026-12-09):** `install-from-config.sh` now honours `--force`, `--preserve-config` and `--backup`; Agent Teams cost estimates use the current prices (Opus 5.5 fast mode is 2x, not 6x); MCP recipes install pinned PyPI packages; stack guidance follows the 2026-12-03 and 2026-12-07 freshness audits. See the [CHANGELOG](CHANGELOG.md).
+
 ## What's New in v11.0.0
 
 **Règles allégées et retrait des alias claude-craft (2026-12-01, v11.0.0, version majeure) :** les règles chargées à chaque session passent de ~109 Ko à ~6 Ko, et leur texte complet est lu à la demande dans `.claude/references/base/`. Sur un banc de 240 sessions headless, le coût par session est divisé par 2,5 par rapport à la 10.1.2, avec la même qualité de tests. Nouveautés : règle 24 « minimal change » et protocole de revue commun aux reviewers. Les alias `claude-craft`, `CLAUDE_CRAFT_USER` et `claude-craft-skill-*` sont retirés. Lancez `bear-craft update` dans chaque projet. Guide : [MIGRATION-v11](docs/MIGRATION-v11.md) · benchmark : [docs/benchmarks](docs/benchmarks/2026-12-minimal-change.md) · [CHANGELOG](CHANGELOG.md#1100---2026-12-01).
