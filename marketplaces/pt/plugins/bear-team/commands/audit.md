@@ -68,12 +68,12 @@ O processo abaixo é descrito com as primitivas do Agent Teams. Com `--engine=su
    - Exibir o dashboard comparativo padrao vs fast via `cost-estimator.sh --fast-mode`
    - **Exibir um aviso bloqueante** com os custos comparados:
      ```
-     ⚠️  FAST MODE DETECTADO — Custos Opus 6x mais altos!
+     ⚠️  FAST MODE DETECTADO — Custos Opus 2x mais altos!
 
      | Modo     | Input ($/M) | Output ($/M) | Custo estimado desta auditoria |
      |----------|-------------|--------------|-------------------------------|
-     | Padrao   | $5.00       | $25.00       | ~$X.XX                        |
-     | Fast     | $30.00      | $150.00      | ~$Y.YY                        |
+     | Padrao   | $4.00       | $20.00       | ~$X.XX                        |
+     | Fast     | $8.00       | $40.00       | ~$Y.YY                        |
 
      Deseja continuar em Fast Mode? (sim/nao)
      Recomendacao: digite /fast para desativar antes de continuar.

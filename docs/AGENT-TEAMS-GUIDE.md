@@ -74,7 +74,7 @@ All `/bear-team:*` commands include a **mandatory blocking guard** when Fast Mod
 4. Wait for explicit user confirmation before proceeding
 5. Abort if the user declines, suggesting `/fast` to switch back to standard mode
 
-This prevents accidentally running multi-agent operations at 6x cost ($30/M input, $150/M output per agent).
+This prevents accidentally running multi-agent operations at 2x cost on Opus 5.5 ($8/M input, $40/M output per agent).
 
 ### Budget Guard (`--max-cost`)
 
@@ -587,7 +587,7 @@ Tools/AgentTeams/lib/cost-estimator.sh --techs 2 --checks 5 --worker-model sonne
 | `--leader-model M` | opus | Leader model: haiku, sonnet, opus |
 | `--tokens-per-check N` | 12500 | Override per-check token estimate |
 | `--task-type T` | audit | Task type: audit, sprint, security, delivery (affects context tokens) |
-| `--fast-mode` | false | Use Fast Mode pricing (6x cost for Opus) |
+| `--fast-mode` | false | Use Fast Mode pricing (2x cost for Opus) |
 | `--max-cost N` | - | Maximum budget in dollars; output includes `WITHIN_BUDGET` |
 | `--auto-size` | false | Output `RECOMMENDED_WORKERS` based on task type |
 | `--dry-run` | false | Show config without calculating |

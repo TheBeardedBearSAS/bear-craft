@@ -125,10 +125,10 @@ setup() {
         source '$LIB'
         cost=\$(calculate_cost opus 100000)
         echo \"cost=\$cost\"
-        # 70000 input * 5/1M + 30000 output * 25/1M = 0.35 + 0.75 = 1.1000
+        # 70000 input * 4/1M + 30000 output * 20/1M = 0.28 + 0.60 = 0.8800
     "
     [ "$status" -eq 0 ]
-    [[ "$output" == *"cost=1.1000"* ]]
+    [[ "$output" == *"cost=0.8800"* ]]
 }
 
 @test "calculate_cost computes correct cost for sonnet" {
@@ -137,10 +137,10 @@ setup() {
         source '$LIB'
         cost=\$(calculate_cost sonnet 100000)
         echo \"cost=\$cost\"
-        # 70000 input * 3/1M + 30000 output * 15/1M = 0.21 + 0.45 = 0.6600
+        # 70000 input * 2/1M + 30000 output * 10/1M = 0.14 + 0.30 = 0.4400
     "
     [ "$status" -eq 0 ]
-    [[ "$output" == *"cost=0.6600"* ]]
+    [[ "$output" == *"cost=0.4400"* ]]
 }
 
 @test "calculate_cost computes correct cost for haiku" {
@@ -149,10 +149,10 @@ setup() {
         source '$LIB'
         cost=\$(calculate_cost haiku 100000)
         echo \"cost=\$cost\"
-        # 70000 input * 1/1M + 30000 output * 5/1M = 0.07 + 0.15 = 0.2200
+        # 70000 input * 0.10/1M + 30000 output * 0.50/1M = 0.007 + 0.015 = 0.0220
     "
     [ "$status" -eq 0 ]
-    [[ "$output" == *"cost=0.2200"* ]]
+    [[ "$output" == *"cost=0.0220"* ]]
 }
 
 # =============================================================================
@@ -317,17 +317,17 @@ setup() {
 # Fast Mode Pricing (A1)
 # =============================================================================
 
-@test "calculate_cost with fast mode uses 6x opus pricing" {
+@test "calculate_cost with fast mode uses 2x opus pricing" {
     run bash -c "
         export LC_NUMERIC=C
         source '$LIB'
         FAST_MODE=true
         cost=\$(calculate_cost opus 100000)
         echo \"cost=\$cost\"
-        # 70000 input * 30/1M + 30000 output * 150/1M = 2.10 + 4.50 = 6.6000
+        # 70000 input * 8/1M + 30000 output * 40/1M = 0.56 + 1.20 = 1.7600
     "
     [ "$status" -eq 0 ]
-    [[ "$output" == *"cost=6.6000"* ]]
+    [[ "$output" == *"cost=1.7600"* ]]
 }
 
 @test "calculate_cost with fast mode sonnet price unchanged" {
@@ -337,10 +337,10 @@ setup() {
         FAST_MODE=true
         cost=\$(calculate_cost sonnet 100000)
         echo \"cost=\$cost\"
-        # Sonnet fast mode pricing same as standard: 3/15 -> 0.6600
+        # Sonnet has no fast mode, standard price: 2/10 -> 0.4400
     "
     [ "$status" -eq 0 ]
-    [[ "$output" == *"cost=0.6600"* ]]
+    [[ "$output" == *"cost=0.4400"* ]]
 }
 
 @test "calculate_cost with fast mode haiku price unchanged" {
@@ -350,10 +350,10 @@ setup() {
         FAST_MODE=true
         cost=\$(calculate_cost haiku 100000)
         echo \"cost=\$cost\"
-        # Haiku fast mode pricing same as standard: 1/5 -> 0.2200
+        # Haiku has no fast mode, standard price: 0.10/0.50 -> 0.0220
     "
     [ "$status" -eq 0 ]
-    [[ "$output" == *"cost=0.2200"* ]]
+    [[ "$output" == *"cost=0.0220"* ]]
 }
 
 @test "CLI: --fast-mode shows warning in dry-run" {
@@ -361,7 +361,7 @@ setup() {
     [ "$status" -eq 0 ]
     [[ "$output" == *"Fast Mode"* ]]
     [[ "$output" == *"WARNING"* ]]
-    [[ "$output" == *"6x"* ]]
+    [[ "$output" == *"2x"* ]]
 }
 
 # =============================================================================

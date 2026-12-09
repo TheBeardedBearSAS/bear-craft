@@ -398,8 +398,8 @@ Fast Mode (v2.1.36+) delivers up to 2.5x faster output on supported Opus models 
 
 | Mode | Input | Output |
 |------|-------|--------|
-| Standard | $5/M | $25/M |
-| Fast | $30/M | $150/M |
+| Standard (Opus 5.5) | $4/M | $20/M |
+| Fast (Opus 5.5) | $8/M | $40/M |
 
 ### When to use Fast Mode with Bear Craft?
 
