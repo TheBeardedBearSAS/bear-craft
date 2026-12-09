@@ -11,7 +11,7 @@ Inside Claude Code:
 /plugin install bear-angular@bear-craft
 ```
 
-Requires Claude Code 2.1.325 or later. Version 11.0.0.
+Requires Claude Code 2.1.325 or later. Version 11.0.1.
 
 ## Commands
 

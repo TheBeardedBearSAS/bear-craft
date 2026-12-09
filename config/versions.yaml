@@ -11,6 +11,7 @@
 #
 # 2026-12-07 (audit de fraîcheur --full) : Vercel CLI 68.7.0, Coolify 4.7.10, Kubernetes 1.37.3, OpenTofu 1.13.11, ansible-core 2.22.1, hcloud 1.72.1, FrankenPHP 1.14.1, Helm 4.3.3 (patchs de sécurité).
 # 2026-12-03 (audit de fraîcheur) : Symfony 8.2 (PHP 8.4+ inchangé), Flutter 3.50 / Dart 3.14 (3.50.1), Vite 8.4, Vercel CLI 68.4.0, Tauri 2.13 (tauri 2.13.0, CLI 2.13.0, MSRV 1.92), PHP 8.6, Paperclip 2026.1202.0, Docker 29.10.1, hcloud 1.72.0, FrankenPHP 1.14.0 ; C# inchangé (.NET 11 est STS, 10 LTS reste la cible).
+# 2026-12-09 (release 11.0.1) : correctifs et audits de fraîcheur/alignement (PRs #321, #331, #334, #336-#341). Aucun changement de modèles ni de versions Claude Code ; prix du mode rapide Opus 5.5 corrigés dans AgentTeams (documentation, pas versions.yaml).
 # 2026-12-01 (release 11.0.0) : RFC-002 (règles courtes + texte complet dans references/base, règle 24 minimal-change, hook SubagentStart du sous-agent Plan, protocole de revue ; PRs #310-#312, benchmark #317) et retrait des alias claude-craft annoncés en 10.0 (PR #318). Aucun changement de modèles ni de versions Claude Code.
 # 2026-11-24 (release 10.1.2) : correctifs du dogfooding workflow (issues #291-#299, PRs #300-#304) : implement, gate story, règle deny .env.*, tâches transverses, Kanban. Aucun changement de modèles ni de versions Claude Code.
 # 2026-11-23 (release 10.1.1) : correctifs `bear-craft update` (issues #283 et #284, PR #285) et mises à jour Dependabot (PRs #253-#256). Aucun changement de modèles.

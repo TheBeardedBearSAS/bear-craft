@@ -7,9 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.0.1] - 2026-12-09
+
+> Patch release: fixes to `install-from-config`, the Agent Teams cost estimator and the distributed guidance, plus two audits (freshness 2026-12-03 and 2026-12-07, Claude alignment 2026-12-08). No breaking change.
+
 ### Security
 
 - MCP recipes for code-review-graph and token-savior (`docs/MCP.md`, `docs/ECOSYSTEM.md`) now install the official PyPI packages with `uvx` and a pinned version. If you copied the earlier `npx` recipe into a `.mcp.json`, replace it with the new one.
+- Guidance fixes from the 2026-12-07 freshness audit, in all stacks and 5 languages: PgBouncer `auth_query` honours `VALID UNTIL` (CVE-2025-2291), the Flutter certificate pinning example (it was ineffective) is replaced, multitenant examples use a parameterised `search_path` and `FORCE ROW LEVEL SECURITY`, minimum patched versions for Laravel, Angular, Tauri, React, Vite and Python, and Riok.Mapperly (or hand-written mapping) replaces AutoMapper in C#.
+- The development dependency `minimatch` is now required at 11.0.8 or later (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75).
+
+### Fixed
+
+- **`Dev/scripts/install-from-config.sh`**: it no longer aborts after a module without `.claude/commands`, and it now honours `--force` (runs `bear-craft update` after `install`), `--preserve-config` (keeps `.claude/CLAUDE.md` and the `project-context` files) and `--backup` (copies `.claude/` to `.claude-backup-<timestamp>` first). `bear-craft update` rewrites `project-context.md`: keep a copy.
+- **Agent Teams cost estimator, `/bear-team:*` commands and docs**: prices were out of date (Opus 5/25, Sonnet 3/15, Haiku 1/5, fast mode "6x"). They now follow the official table: Opus 5.5 4/20, Sonnet 5.5 2/10, Haiku 5.5 0.10/0.50 (prompts up to 100K tokens), Opus 5.5 fast mode 8/40 (2x). Sonnet and Haiku have no fast mode. The estimator does not model the higher Haiku price above 100K prompt tokens.
+- **Skills**: nine skills of this repository declared `files:`, a field Claude Code ignores without any error. They now use `paths:` (activation tied to matching files); `security`, `testing` and `parallel-worktrees` drop the field. A test forbids `files:` in any `SKILL.md`.
+
+### Changed
+
+- **Claude Code documentation aligned** (checked against the official pages on 2026-12-09): default effort in Claude Code is `medium` on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5; `MAX_THINKING_TOKENS` is ignored on adaptive reasoning models; the gateway variable is `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY`; `CLAUDE_CODE_ENABLE_AUTO_MODE` has no effect since 2.1.207; claude-mem is Apache-2.0.
+- **Freshness audit 2026-12-03 (11 stacks)**: Symfony 8.2, Flutter 3.50 / Dart 3.14, Vite 8.4, Tauri 2.13, PHP 8.6, Paperclip 2026.1202.0, Docker 29.10.1, hcloud 1.72.0, FrankenPHP 1.14.0. The 2026-12-07 audit then moved Vercel CLI 68.7.0, Coolify 4.7.10, Kubernetes 1.37.3, OpenTofu 1.13.11 and ansible-core 2.22.1.
+- **CI**: the mutation run is split into 8 shards with an aggregated score, the SonarCloud analysis is skipped on Dependabot pull requests (they receive no token), and development dependencies are up to date.
 
 ## [11.0.0] - 2026-12-01
 
