@@ -1,7 +1,7 @@
 ---
 name: workflow-status
 description: "Onde estou + próxima ação: fase, métricas do sprint, Kanban, fila, stand-up e gates"
-argument-hint: "[--board|--queue|--standup|--gates] [--sprint N] [--verbose]"
+argument-hint: "[--board|--queue|--standup|--gates|--sync] [--sprint N] [--verbose]"
 arguments:
   - name: view
     description: "Visão opcional: --board, --queue, --standup ou --gates (padrão: fase + métricas do sprint + próxima ação)"
@@ -32,6 +32,7 @@ Este comando **atualiza** `project-management/workflow-status.yaml` (`current_ph
 | `/bear-workflow:status --queue [--history]` | Fila de lotes (`.bmad/batch-queue.yaml`) e seu histórico | `/bear-workflow:status --queue` |
 | `/bear-workflow:status --standup [date]` | Resumo do stand-up diário (ontem / hoje / bloqueios) | `/bear-workflow:status --standup` |
 | `/bear-workflow:status --gates` | Resumo dos quality gates, executa/lê `/bear-gate:check all` | - |
+| `/bear-workflow:status --sync` | Detecta as PRs mescladas das stories em `review` e as move para `done` (procedimento: `/bear-workflow:implement --sync`) | - |
 | `--sprint N` | Direciona para o sprint N em vez do atual (combina com qualquer visão) | - |
 
 ```bash
@@ -42,6 +43,7 @@ Este comando **atualiza** `project-management/workflow-status.yaml` (`current_ph
 /bear-workflow:status --queue --history
 /bear-workflow:status --standup
 /bear-workflow:status --gates
+/bear-workflow:status --sync                # Move para done as stories com PR mesclada
 ```
 
 ## Fontes de verdade
@@ -304,6 +306,10 @@ Próximo: corrigir os bloqueios de sprint-ready → /bear-gate:check sprint-read
 ```
 
 Para um único gate, usar `/bear-gate:check <gate>` diretamente.
+
+## `--sync`: sincronizar os merges
+
+Move para `done` as stories em `review` cuja PR foi mesclada, com os campos de merge e a aprovação implícita no merge. O procedimento completo é especificado uma única vez, em `/bear-workflow:implement --sync`: esta visão o executa e depois mostra a visão padrão com os status atualizados. Com `--dry-run`, nada é escrito.
 
 ## Estrutura do arquivo de status
 

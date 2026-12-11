@@ -70,6 +70,7 @@ routing:
 - `tasks.completed` ist die Anzahl der Aufgaben mit dem Status `done`; `tasks.total` ist die Länge von `tasks.list`.
 - Jeder Story-Übergang aktualisiert `status` und `previous_status` und hängt einen `history`-Eintrag an (`timestamp`, `from`, `to`, `by`, `reason`).
 - Erstellungseintrag: Eine neue Story hat keinen vorherigen Status, daher verwendet ihr erster `history`-Eintrag `from: "none"` (niemals `null`) und `to: "backlog"`.
+- Optionale Merge-Felder, geschrieben von `/bear-workflow:implement --sync`, wenn die PR einer Story gemergt ist: `merged_at` (UTC-Merge-Zeit, ISO 8601), `merge_sha` (Merge-Commit) und `review: { pr, approved, approved_by, approved_at }`. Ein Merge gilt als Freigabe (`approved: true`, `approved_by: merge`, `approved_at` = Merge-Zeit); ein formales Review, das `review.approved` bereits gesetzt hat, hat Vorrang und wird nie überschrieben.
 - Zeitstempel (`history[].timestamp`, `initialized_at`, `updated_at`) sind die reale UTC-Zeit des Ereignisses im ISO-8601-Format: ermitteln mit `date -u +%Y-%m-%dT%H:%M:%SZ`. Niemals einen reinen Datums-Platzhalter wie `T00:00:00Z` schreiben.
 - Der Epic-Status wird aus seinen Stories berechnet (alle `backlog` = nicht gestartet, alle anderen nicht-`done` = in Arbeit, alle `done` = erledigt); er wird nirgends geschrieben.
 - Fehlt die Datei, wird sie vor dem Schreiben aus dem Skelett von `/bear-workflow:init` erstellt.

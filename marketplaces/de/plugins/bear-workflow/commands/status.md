@@ -1,7 +1,7 @@
 ---
 name: workflow-status
 description: "Wo stehe ich + nächste Aktion: Workflow-Phase, Sprint-Metriken, Kanban-Board, Stand-up, Gates"
-argument-hint: "[--board|--queue|--standup|--gates] [--sprint N] [--verbose]"
+argument-hint: "[--board|--queue|--standup|--gates|--sync] [--sprint N] [--verbose]"
 arguments:
   - name: view
     description: "Optionale Ansicht: --board, --queue, --standup oder --gates (Standard: Phase + Sprint-Metriken + nächste Aktion)"
@@ -32,6 +32,7 @@ Dieser Befehl **aktualisiert** bei jeder Ausführung `project-management/workflo
 | `/bear-workflow:status --queue [--history]` | Batch-Queue (`.bmad/batch-queue.yaml`) und ihr Verlauf | `/bear-workflow:status --queue` |
 | `/bear-workflow:status --standup [date]` | Zusammenfassung für das tägliche Stand-up (gestern / heute / Blocker) | `/bear-workflow:status --standup` |
 | `/bear-workflow:status --gates` | Zusammenfassung der Quality Gates, führt `/bear-gate:check all` aus bzw. liest dessen Ergebnis | - |
+| `/bear-workflow:status --sync` | Erkennt gemergte PRs von Stories in `review` und setzt sie auf `done` (Prozedur: `/bear-workflow:implement --sync`) | - |
 | `--sprint N` | Sprint N statt des aktuellen anvisieren (kombinierbar mit jeder Ansicht) | - |
 
 ```bash
@@ -42,6 +43,7 @@ Dieser Befehl **aktualisiert** bei jeder Ausführung `project-management/workflo
 /bear-workflow:status --queue --history
 /bear-workflow:status --standup
 /bear-workflow:status --gates
+/bear-workflow:status --sync                # Stories mit gemergter PR auf done setzen
 ```
 
 ## Quellen der Wahrheit
@@ -304,6 +306,10 @@ Weiter: die Blocker von sprint-ready beheben → /bear-gate:check sprint-ready
 ```
 
 Für ein einzelnes Gate direkt `/bear-gate:check <gate>` verwenden.
+
+## `--sync`: Merge-Synchronisierung
+
+Setzt Stories in `review`, deren PR gemergt ist, auf `done`, mit den Merge-Feldern und der durch den Merge implizierten Freigabe. Die vollständige Prozedur ist nur einmal spezifiziert, in `/bear-workflow:implement --sync`: Diese Ansicht führt sie aus und zeigt danach die Standardansicht mit aktuellen Status. Mit `--dry-run` wird nichts geschrieben.
 
 ## Struktur der Status-Datei
 

@@ -1,7 +1,7 @@
 ---
 name: workflow-status
 description: "Dónde estoy + siguiente acción: fase, métricas del sprint, Kanban, cola, daily y gates"
-argument-hint: "[--board|--queue|--standup|--gates] [--sprint N] [--verbose]"
+argument-hint: "[--board|--queue|--standup|--gates|--sync] [--sprint N] [--verbose]"
 arguments:
   - name: view
     description: "Vista opcional: --board, --queue, --standup o --gates (por defecto: fase + métricas del sprint + siguiente acción)"
@@ -32,6 +32,7 @@ Este comando **actualiza** `project-management/workflow-status.yaml` (`current_p
 | `/bear-workflow:status --queue [--history]` | Cola de lotes (`.bmad/batch-queue.yaml`) y su historial | `/bear-workflow:status --queue` |
 | `/bear-workflow:status --standup [date]` | Resumen del daily stand-up (ayer / hoy / bloqueos) | `/bear-workflow:status --standup` |
 | `/bear-workflow:status --gates` | Resumen de quality gates, ejecuta/lee `/bear-gate:check all` | - |
+| `/bear-workflow:status --sync` | Detecta las PR fusionadas de las stories en `review` y las pasa a `done` (procedimiento: `/bear-workflow:implement --sync`) | - |
 | `--sprint N` | Apunta al sprint N en lugar del actual (se combina con cualquier vista) | - |
 
 ```bash
@@ -42,6 +43,7 @@ Este comando **actualiza** `project-management/workflow-status.yaml` (`current_p
 /bear-workflow:status --queue --history
 /bear-workflow:status --standup
 /bear-workflow:status --gates
+/bear-workflow:status --sync                # Pasa a done las stories con PR fusionada
 ```
 
 ## Fuentes de verdad
@@ -304,6 +306,10 @@ Siguiente: corregir los bloqueos de sprint-ready → /bear-gate:check sprint-rea
 ```
 
 Para una sola gate, usar directamente `/bear-gate:check <gate>`.
+
+## `--sync`: sincronizar los merges
+
+Pasa a `done` las stories en `review` cuya PR está fusionada, con los campos de merge y la aprobación implícita en el merge. El procedimiento completo se especifica una sola vez, en `/bear-workflow:implement --sync`: esta vista lo ejecuta y luego muestra la vista estándar con los estados al día. Con `--dry-run` no se escribe nada.
 
 ## Estructura del archivo de estado
 

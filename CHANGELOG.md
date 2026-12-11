@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`/bear-workflow:implement --sync` and `/bear-workflow:status --sync` (#345).** Stories whose PR was merged stayed in `review` forever. `--sync` reads each `review` story's PR (`gh pr view --json state,mergeCommit,mergedAt,number`) and, when merged, writes `status: done`, `merged_at`, `merge_sha`, `review.pr` and a `history` entry. The merge counts as approval (`review.approved: true`, `approved_by: merge`); a formal review already recorded takes precedence. Idempotent, `--dry-run` supported. The procedure is specified once in `implement`; `status --sync` points to it. Documented in the 5 languages and in the sprint-status schema.
+
 ### Fixed
 
 - **Backups no longer land inside the project (#346).** `update`, `--force`/`--backup` and `doctor --fix` used to leave `.claude-backup-*`, `.claude.backup-*`, `settings.json.bak-*` and `*.backup.*` in the work tree, where `git add -A` committed them (210 files in one project). They now go to `~/.cache/bear-craft/backups/<project>/<timestamp>/` (`$XDG_CACHE_HOME` or `BEAR_CRAFT_BACKUP_DIR` override it), mode 0700. Backups are not pruned automatically.
