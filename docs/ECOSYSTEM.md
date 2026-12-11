@@ -23,7 +23,7 @@ roundup.
 
 | Tool | ★ | License | Type | Recommendation | Note |
 |------|----|---------|------|----------------|------|
-| [caveman](https://github.com/juliusbrussee/caveman) | ~119k | **Apache-2.0** | Skill (+ optional MCP) | ✅ **Integrate** | Compresses agent **output** ~65% (telegraphic style, 4 levels). Covers the output side RTK doesn't. |
+| [caveman](https://github.com/juliusbrussee/caveman) | ~126k | **Apache-2.0** | Skill (+ optional MCP) | ✅ **Integrate** | Compresses agent **output** ~65% (telegraphic style, 4 levels). Covers the output side RTK doesn't. |
 | [code-review-graph](https://github.com/tirth8205/code-review-graph) | ~32.1k | MIT | MCP + CLI | ✅ **Integrate** | Tree-sitter/AST code graph → reads only the blast radius on review. ~63× median per-question token reduction vs reading the whole corpus (35×–358×), 6.65× median vs a realistic grep baseline (README, 2026-09-22). |
 | [claude-token-efficient](https://github.com/drona23/claude-token-efficient) | ~6.2k | MIT | CLAUDE.md drop-in | ✅ **Integrate** | Prompt rules cutting Claude verbosity: ~63% fewer words on a 5-prompt sample, but only ~2–11% fewer output tokens in the project's own reproducible benchmark; −17.4% cost on one external benchmark. Zero code. |
 | [claude-hud](https://github.com/jarrodwatts/claude-hud) | ~28.5k | MIT | Status line / monitor | ✅ **Integrate** | Real-time context, agent and todo monitor. Graduated from "Also worth watching" (2026-10-13). Complements `rtk gain`. |
@@ -57,7 +57,7 @@ git clone https://github.com/juliusbrussee/caveman
 
 Pairs with the verbosity rules already in [`.claude/rules/12-context-management.md`](../.claude/rules/12-context-management.md).
 
-> **License note (2026-10-13):** caveman's LICENSE is now **Apache-2.0** (previously listed here as MIT). Apache-2.0 is permissive; keep its NOTICE/attribution if you redistribute it.
+> **License note (2026-10-13):** caveman's LICENSE is now **Apache-2.0** (previously listed here as MIT). Apache-2.0 is permissive; keep its NOTICE/attribution if you redistribute it. Releases before 3.0.0 remain available under the MIT License (`LICENSE-MIT`); the whole repository is Apache-2.0 from 3.0.0 on (checked 2026-12-11).
 
 Both MCP recipes below run Python packages from PyPI and need [`uv`](https://docs.astral.sh/uv/) (`uvx`).
 

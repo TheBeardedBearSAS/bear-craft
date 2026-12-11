@@ -335,7 +335,7 @@ NE PAS faire:
 
 ### Status Line
 
-La status line Claude Code affiche le pourcentage de contexte utilise. Surveiller cet indicateur pour anticiper les compactions.
+La status line Claude Code affiche le pourcentage de contexte utilise. Surveiller cet indicateur pour anticiper les compactions. Depuis Claude Code 2.1.336, il se calcule sur la fenêtre d'auto-compaction (comme `/context`) : 100% correspond au déclenchement de la compaction, pas à la fenêtre complète du modèle.
 
 ### Seuils d'action
 

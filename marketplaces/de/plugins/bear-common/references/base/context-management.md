@@ -335,7 +335,7 @@ NICHT MACHEN:
 
 ### Statuszeile
 
-Die Claude Code Statuszeile zeigt den Prozentsatz des verwendeten Kontexts an. Diesen Indikator ueberwachen, um Kompaktierungen vorherzusehen.
+Die Claude Code Statuszeile zeigt den Prozentsatz des verwendeten Kontexts an. Diesen Indikator ueberwachen, um Kompaktierungen vorherzusehen. Seit Claude Code 2.1.336 wird er auf das Auto-Compact-Fenster bezogen (wie bei `/context`): 100 % ist der Auslösepunkt der Kompaktierung, nicht das volle Fenster des Modells.
 
 ### Aktionsschwellen
 

@@ -142,7 +142,7 @@ Claude Code compacte automatiquement le contexte quand il approche les limites. 
 
 ## Suivi des tokens
 
-La status line affiche le pourcentage de contexte utilise.
+La status line affiche le pourcentage de contexte utilise. Depuis Claude Code 2.1.336, il se calcule sur la fenetre d'auto-compaction (comme `/context`) : 100% correspond au declenchement de la compaction, pas a la fenetre complete du modele.
 
 | Contexte utilise | Action |
 |------------------|--------|
