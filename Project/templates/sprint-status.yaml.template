@@ -11,7 +11,7 @@ metadata:
   goal: "{SPRINT_GOAL}"
   # Optional keys:
   #   capacity_points: 21
-  #   closed_date: "YYYY-MM-DD"   # set when the sprint is closed (its done stories move to archived_sprints)
+  #   closed_date: "YYYY-MM-DD"   # set last by /bear-workflow:retro N --close (done stories move to archived_sprints)
 
 stories:
   {STORY_ID}:
