@@ -335,7 +335,7 @@ NAO FAZER:
 
 ### Linha de status
 
-A linha de status do Claude Code exibe a porcentagem de contexto utilizado. Monitorar este indicador para antecipar compactacoes.
+A linha de status do Claude Code exibe a porcentagem de contexto utilizado. Monitorar este indicador para antecipar compactacoes. Desde o Claude Code 2.1.336, é calculada sobre a janela de auto-compactação (como em `/context`): 100% é o ponto em que a compactação dispara, não a janela completa do modelo.
 
 ### Limites de acao
 

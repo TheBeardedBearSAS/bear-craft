@@ -335,7 +335,7 @@ DO NOT:
 
 ### Status Line
 
-The Claude Code status line displays the percentage of context used. Monitor this indicator to anticipate compactions.
+The Claude Code status line displays the percentage of context used. Monitor this indicator to anticipate compactions. Since Claude Code 2.1.336 the percentage is computed against the auto-compact window (as in `/context`): 100% is the point where compaction triggers, not the model's full window.
 
 ### Action Thresholds
 

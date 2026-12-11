@@ -335,7 +335,7 @@ NO HACER:
 
 ### Linea de estado
 
-La linea de estado de Claude Code muestra el porcentaje de contexto utilizado. Monitorear este indicador para anticipar compactaciones.
+La linea de estado de Claude Code muestra el porcentaje de contexto utilizado. Monitorear este indicador para anticipar compactaciones. Desde Claude Code 2.1.336 se calcula sobre la ventana de auto-compactación (como `/context`): 100 % es el punto en que se activa la compactación, no la ventana completa del modelo.
 
 ### Umbrales de accion
 
