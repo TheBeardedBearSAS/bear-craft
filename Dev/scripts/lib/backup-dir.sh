@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 # Backups live outside the project work tree: a copy of .claude/ left in the project gets committed
 # by `git add -A` (#346). Same rule as cli/lib/backup-dir.js.
 #
