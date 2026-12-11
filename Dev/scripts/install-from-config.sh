@@ -36,6 +36,7 @@ VALID_LANGS=("en" "fr" "es" "de" "pt")
 
 # Shared UI library
 source "${SCRIPT_DIR}/lib/shell-ui.sh"
+source "${SCRIPT_DIR}/lib/backup-dir.sh"
 
 # Variables globales
 config_file=""
@@ -530,9 +531,11 @@ run_plugin_install() {
 # Copie .claude/ une seule fois par exécution, avant la première modification
 backup_claude_dir() {
     local target_path="$1"
-    local backup="$target_path/.claude-backup-$run_stamp"
-    [[ -d "$target_path/.claude" && ! -e "$backup" ]] || return 0
-    cp -a "$target_path/.claude" "$backup"
+    [[ -d "$target_path/.claude" ]] || return 0
+    # Outside the project: a copy left in the work tree is committed by `git add -A` (#346).
+    local backup
+    backup="$(bear_backup_dir "$target_path" "$run_stamp")" || return 0
+    mkdir -p "$backup/.claude" && cp -a "$target_path/.claude/." "$backup/.claude/"
     log_info "  Backup: $backup"
 }
 
