@@ -1,7 +1,7 @@
 ---
 name: workflow-status
 description: "Where am I + next action - workflow phase, sprint metrics, board, queue, stand-up and gates"
-argument-hint: "[--board|--queue|--standup|--gates] [--sprint N] [--verbose]"
+argument-hint: "[--board|--queue|--standup|--gates|--sync] [--sprint N] [--verbose]"
 arguments:
   - name: view
     description: "Optional view: --board, --queue, --standup or --gates (default: phase + sprint metrics + next action)"
@@ -32,6 +32,7 @@ This command **updates** `project-management/workflow-status.yaml` (`current_pha
 | `/bear-workflow:status --queue [--history]` | Batch queue (`.bmad/batch-queue.yaml`) and its history | `/bear-workflow:status --queue` |
 | `/bear-workflow:status --standup [date]` | Daily stand-up summary (yesterday / today / blockers) | `/bear-workflow:status --standup` |
 | `/bear-workflow:status --gates` | Quality gate summary, runs/reads `/bear-gate:check all` | - |
+| `/bear-workflow:status --sync` | Detects merged PRs of stories in `review` and moves them to `done` (procedure: `/bear-workflow:implement --sync`) | - |
 | `--sprint N` | Target sprint N instead of the current one (combines with any view) | - |
 
 ```bash
@@ -42,6 +43,7 @@ This command **updates** `project-management/workflow-status.yaml` (`current_pha
 /bear-workflow:status --queue --history
 /bear-workflow:status --standup
 /bear-workflow:status --gates
+/bear-workflow:status --sync                # Move stories with a merged PR to done
 ```
 
 ## Sources of truth
@@ -304,6 +306,10 @@ Next: fix the sprint-ready blockers → /bear-gate:check sprint-ready
 ```
 
 For one gate, use `/bear-gate:check <gate>` directly.
+
+## `--sync`: merge synchronization
+
+Moves stories in `review` whose PR is merged to `done`, with the merge fields and the approval implied by the merge. The full procedure is specified once, in `/bear-workflow:implement --sync`: this view runs it, then shows the standard view with up-to-date statuses. With `--dry-run` nothing is written.
 
 ## Status file structure
 

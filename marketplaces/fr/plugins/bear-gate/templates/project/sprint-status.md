@@ -70,6 +70,7 @@ routing:
 - `tasks.completed` est le nombre de tâches dont le statut est `done` ; `tasks.total` est la longueur de `tasks.list`.
 - Chaque transition de story met à jour `status` et `previous_status` et ajoute une entrée `history` (`timestamp`, `from`, `to`, `by`, `reason`).
 - Entrée de création : une nouvelle story n'a pas de statut précédent, sa première entrée `history` utilise donc `from: "none"` (jamais `null`) et `to: "backlog"`.
+- Champs optionnels de merge, écrits par `/bear-workflow:implement --sync` quand la PR d'une story est mergée : `merged_at` (heure UTC du merge, ISO 8601), `merge_sha` (commit de merge) et `review: { pr, approved, approved_by, approved_at }`. Le merge vaut approbation (`approved: true`, `approved_by: merge`, `approved_at` = heure du merge) ; une revue formelle qui a déjà posé `review.approved` prévaut et n'est jamais écrasée.
 - Les horodatages (`history[].timestamp`, `initialized_at`, `updated_at`) sont l'heure UTC réelle de l'événement, au format ISO 8601 : l'obtenir avec `date -u +%Y-%m-%dT%H:%M:%SZ`. Ne jamais écrire un substitut de date seule comme `T00:00:00Z`.
 - Le statut d'un EPIC est calculé depuis ses stories (toutes `backlog` = non démarré, toute autre situation non `done` = en cours, toutes `done` = terminé) ; il n'est écrit nulle part.
 - Si le fichier est absent, le créer à partir du squelette de `/bear-workflow:init` avant d'écrire.

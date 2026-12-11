@@ -70,6 +70,7 @@ routing:
 - `tasks.completed` es el número de tareas cuyo estado es `done`; `tasks.total` es la longitud de `tasks.list`.
 - Cada transición de story actualiza `status` y `previous_status` y añade una entrada a `history` (`timestamp`, `from`, `to`, `by`, `reason`).
 - Entrada de creación: una story nueva no tiene estado anterior, así que su primera entrada de `history` usa `from: "none"` (nunca `null`) y `to: "backlog"`.
+- Campos opcionales de merge, escritos por `/bear-workflow:implement --sync` cuando se fusiona la PR de una story: `merged_at` (hora UTC del merge, ISO 8601), `merge_sha` (commit de merge) y `review: { pr, approved, approved_by, approved_at }`. El merge equivale a la aprobación (`approved: true`, `approved_by: merge`, `approved_at` = hora del merge); una revisión formal que ya haya fijado `review.approved` prevalece y nunca se sobrescribe.
 - Las marcas de tiempo (`history[].timestamp`, `initialized_at`, `updated_at`) son la hora UTC real del evento, en ISO 8601: obtenerla con `date -u +%Y-%m-%dT%H:%M:%SZ`. Nunca escribir un marcador de solo fecha como `T00:00:00Z`.
 - El estado del epic se calcula a partir de sus stories (todas `backlog` = no iniciado, cualquier otro estado no `done` = en curso, todas `done` = terminado); nunca se escribe en ningún sitio.
 - Si el archivo no existe, créalo desde el esqueleto de `/bear-workflow:init` antes de escribir.

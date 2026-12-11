@@ -1,7 +1,7 @@
 ---
 name: workflow-implement
 description: "Exécuter la phase d'Implémentation - TDD/BDD d'un sprint, epic, story ou de la file batch"
-argument-hint: "[<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run]"
+argument-hint: "[<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run] [--sync]"
 arguments:
   - name: sprint
     description: Numéro de sprint, "next" ou "current" (défaut - sprint courant)
@@ -28,7 +28,7 @@ Exécuter la phase d'Implémentation : développement sprint par sprint (ou epic
 ## Usage
 
 ```bash
-/bear-workflow:implement [<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run]
+/bear-workflow:implement [<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run] [--sync]
 ```
 
 | Mode / flag | Effet | Remplace |
@@ -41,6 +41,7 @@ Exécuter la phase d'Implémentation : développement sprint par sprint (ou epic
 | `--parallel N` | Exécute jusqu'à N stories indépendantes en parallèle en déléguant à `/bear-team:delivery --phase=implementation` | `/bear-workflow:implement --queue --parallel N` |
 | `--auto` | Démarre immédiatement, sans demande de confirmation | `--auto` |
 | `--dry-run` | Prévisualise le plan d'exécution ; rien n'est modifié | `--dry-run` |
+| `--sync` | Constate les PR mergées des stories en `review` et les passe en `done` (voir « Synchronisation des merges ») | - |
 
 **Source unique de vérité :** tout changement de statut est écrit dans `.bmad/sprint-status.yaml` (schéma : `.claude/templates/project/sprint-status.md`) - transitions de stories, `tdd_phase`, statuts des tâches, `tasks.completed` et `history`. Les fichiers markdown portent uniquement le contenu, jamais le statut.
 
@@ -260,6 +261,40 @@ sprint-review.md generated, sprint-retro.md template ready
 ```
 
 Prochaines actions : `/bear-workflow:review`, `/bear-workflow:retro`, `/bear-workflow:implement <N+1>`, ou `/bear-workflow:status`.
+
+## Synchronisation des merges (`--sync`)
+
+`--sync` ne développe rien : il constate les PR mergées et clôt les stories correspondantes (#345). À lancer après un merge ou en début de session ; `/bear-workflow:status --sync` exécute cette même procédure. Avec `--story <US-ID>`, seule cette story est traitée ; avec `--dry-run`, le plan est affiché sans rien écrire.
+
+Pour chaque story en `review` de `.bmad/sprint-status.yaml` :
+
+1. **Retrouver la PR :** `review.pr` s'il existe, sinon `gh pr list --state all --search "<US-ID>" --json number,state,title`. Il faut exactement une PR ; zéro ou plusieurs : la story reste en `review` et est listée « PR introuvable ou ambiguë ».
+2. **Lire son état :** `gh pr view <N> --json state,mergeCommit,mergedAt,number`.
+3. **Décider :** `MERGED` : étape 4 ; `OPEN` : inchangée (« en attente du merge ») ; `CLOSED` sans merge : inchangée (« PR fermée sans merge »). Si `gh` est absent ou non authentifié, rien n'est écrit et la commande le signale.
+4. **Écrire** (story mergée) :
+
+```yaml
+status: "done"
+previous_status: "review"
+merged_at: "2026-12-11T10:00:00Z"   # mergedAt de la PR
+merge_sha: "c7eb90b5..."            # mergeCommit.oid
+review:
+  pr: 348
+  approved: true                    # le merge vaut approbation
+  approved_by: merge
+  approved_at: "2026-12-11T10:00:00Z"
+history:                            # + une entrée
+  - { timestamp: "<date -u +%Y-%m-%dT%H:%M:%SZ>", from: "review", to: "done", by: "sync", reason: "PR #348 merged" }
+```
+
+5. **Une revue formelle prévaut :** si `review.approved: true` existe déjà (avec son `approved_by` et son `approved_at`), ces trois champs ne sont pas modifiés ; seul `review.pr` est complété s'il manque.
+6. **Idempotent :** une story déjà `done` n'est jamais retouchée ; relancer ne produit aucun diff.
+
+Ensuite : progression des EPICs (statut dérivé), régénération de `board.md`, règles `routing.auto_transitions`, puis rapport :
+
+```
+sync : US-001 -> done (PR #348, c7eb90b5)  |  US-002 en attente du merge (PR #351)  |  US-003 PR introuvable
+```
 
 ## Ordre de traitement des tâches
 

@@ -1,7 +1,7 @@
 ---
 name: workflow-status
 description: "Où en suis-je + prochaine action : phase, métriques du sprint, Kanban, file batch, stand-up, gates"
-argument-hint: "[--board|--queue|--standup|--gates] [--sprint N] [--verbose]"
+argument-hint: "[--board|--queue|--standup|--gates|--sync] [--sprint N] [--verbose]"
 arguments:
   - name: view
     description: "Vue optionnelle : --board, --queue, --standup ou --gates (par défaut : phase + métriques du sprint + prochaine action)"
@@ -32,6 +32,7 @@ Cette commande **met à jour** `project-management/workflow-status.yaml` (`curre
 | `/bear-workflow:status --queue [--history]` | File d'attente batch (`.bmad/batch-queue.yaml`) et son historique | `/bear-workflow:status --queue` |
 | `/bear-workflow:status --standup [date]` | Synthèse du daily stand-up (hier / aujourd'hui / bloqueurs) | `/bear-workflow:status --standup` |
 | `/bear-workflow:status --gates` | Synthèse des quality gates, exécute/lit `/bear-gate:check all` | - |
+| `/bear-workflow:status --sync` | Constate les PR mergées des stories en `review` et les passe en `done` (procédure : `/bear-workflow:implement --sync`) | - |
 | `--sprint N` | Cible le sprint N au lieu du sprint courant (se combine avec toute vue) | - |
 
 ```bash
@@ -42,6 +43,7 @@ Cette commande **met à jour** `project-management/workflow-status.yaml` (`curre
 /bear-workflow:status --queue --history
 /bear-workflow:status --standup
 /bear-workflow:status --gates
+/bear-workflow:status --sync                # Passe en done les stories dont la PR est mergée
 ```
 
 ## Sources de vérité
@@ -304,6 +306,10 @@ Suivant : corriger les bloqueurs de sprint-ready → /bear-gate:check sprint-rea
 ```
 
 Pour une seule gate, utiliser directement `/bear-gate:check <gate>`.
+
+## `--sync` : synchroniser les merges
+
+Passe en `done` les stories en `review` dont la PR est mergée, avec les champs de merge et l'approbation par le merge. La procédure complète est spécifiée une seule fois, dans `/bear-workflow:implement --sync` : cette vue l'exécute, puis affiche la vue standard avec les statuts à jour. Avec `--dry-run`, rien n'est écrit.
 
 ## Structure du fichier de statut
 
