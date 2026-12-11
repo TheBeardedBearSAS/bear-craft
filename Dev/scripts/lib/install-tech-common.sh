@@ -33,6 +33,7 @@ lang="en"
 # --- Shared UI (colors + logging) ---
 # shellcheck source=shell-ui.sh
 source "$(dirname "${BASH_SOURCE[0]}")/shell-ui.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/backup-dir.sh"
 # shellcheck source=legacy-commands.sh
 source "$(dirname "${BASH_SOURCE[0]}")/legacy-commands.sh"
 
@@ -198,15 +199,16 @@ detect_installation() {
 create_backup() {
     local target_dir="$1"
     local dry_run="$2"
-    local backup_dir="${target_dir}/.claude-backup-$(date +%Y%m%d-%H%M%S)"
-    if [[ -d "${target_dir}/.claude" ]]; then
-        if [[ "$dry_run" = "true" ]]; then
-            log_dry_run "Backup: ${backup_dir}"
-        else
-            cp -r "${target_dir}/.claude" "${backup_dir}"
-            log_success "Backup created: ${backup_dir}"
-        fi
+    [[ -d "${target_dir}/.claude" ]] || return 0
+    if [[ "$dry_run" = "true" ]]; then
+        log_dry_run "Backup: $(bear_backup_root)"
+        return 0
     fi
+    # Outside the project: a copy left in the work tree is committed by `git add -A` (#346).
+    local backup_dir
+    backup_dir="$(bear_backup_dir "$target_dir")" || { log_warning "Backup skipped: cannot create ${target_dir} backup directory"; return 0; }
+    mkdir -p "${backup_dir}/.claude" && cp -r "${target_dir}/.claude/." "${backup_dir}/.claude/"
+    log_success "Backup created: ${backup_dir}"
 }
 
 # ============================================================================

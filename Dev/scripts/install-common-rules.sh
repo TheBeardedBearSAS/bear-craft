@@ -49,6 +49,7 @@ VERSION=$(get_bear_craft_version)
 # Shared UI (colors + logging)
 # shellcheck source=lib/shell-ui.sh
 source "${SCRIPT_DIR}/lib/shell-ui.sh"
+source "${SCRIPT_DIR}/lib/backup-dir.sh"
 source "${SCRIPT_DIR}/lib/stack-profiles.sh"
 source "${SCRIPT_DIR}/lib/legacy-commands.sh"
 
@@ -335,12 +336,15 @@ parse_args() {
 create_backup() {
     local file="$1"
     if [[ -f "$file" ]]; then
-        local backup_file="${file}.backup.$(date +%Y%m%d_%H%M%S)"
+        # Outside the project: a copy left in .claude/ is committed by `git add -A` (#346).
         if $dry_run; then
-            log_dry_run "Backup: $file -> $backup_file"
+            log_dry_run "Backup: $file -> $(bear_backup_root)"
         else
-            cp "$file" "$backup_file"
-            log_info "${MSG_BACKUP_CREATED} $backup_file"
+            # One folder per run; files keep their path relative to the project.
+            [[ -n "${BACKUP_RUN_DIR:-}" ]] || BACKUP_RUN_DIR="$(bear_backup_dir "$target_dir")" || return 0
+            local saved="$BACKUP_RUN_DIR/${file#"$target_dir"/}"
+            mkdir -p "$(dirname "$saved")" && cp "$file" "$saved"
+            log_info "${MSG_BACKUP_CREATED} $saved"
         fi
     fi
 }

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Backups no longer land inside the project (#346).** `update`, `--force`/`--backup` and `doctor --fix` used to leave `.claude-backup-*`, `.claude.backup-*`, `settings.json.bak-*` and `*.backup.*` in the work tree, where `git add -A` committed them (210 files in one project). They now go to `~/.cache/bear-craft/backups/<project>/<timestamp>/` (`$XDG_CACHE_HOME` or `BEAR_CRAFT_BACKUP_DIR` override it), mode 0700. Backups are not pruned automatically.
+- `update` adds the old backup patterns to `.gitignore` (git work trees only, idempotent), and `doctor` warns about backup files git already tracks (`git rm -r --cached`). Existing backups are never deleted.
+
 ## [11.0.1] - 2026-12-09
 
 > Patch release: fixes to `install-from-config`, the Agent Teams cost estimator and the distributed guidance, plus two audits (freshness 2026-12-03 and 2026-12-07, Claude alignment 2026-12-08). No breaking change.

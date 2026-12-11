@@ -177,7 +177,7 @@ Run environment diagnostics and installation health checks.
 npx @the-bearded-bear/bear-craft doctor [target-directory] [--fix]
 ```
 
-`--fix` migrates the legacy `Read(**/*credentials*)` and `Read(**/.env.*)` deny rules of `.claude/settings.json` (the latter also blocked `.env.dist` / `.env.example`): it writes a `settings.json.bak-<timestamp>` backup, removes only those rules and adds the narrower replacements (`Read(**/.env.local)`, `Read(**/.env.prod*)`, … and `Read(**/credentials.json)`, `Read(**/.credentials*)`) when missing. Everything else is preserved; invalid JSON is never rewritten; the command is idempotent.
+`--fix` migrates the legacy `Read(**/*credentials*)` and `Read(**/.env.*)` deny rules of `.claude/settings.json` (the latter also blocked `.env.dist` / `.env.example`): it saves a backup of `settings.json` outside the project (`~/.cache/bear-craft/backups/`), removes only those rules and adds the narrower replacements (`Read(**/.env.local)`, `Read(**/.env.prod*)`, … and `Read(**/credentials.json)`, `Read(**/.credentials*)`) when missing. Everything else is preserved; invalid JSON is never rewritten; the command is idempotent.
 
 ### Description
 
@@ -393,7 +393,7 @@ For advanced control, run installation scripts directly.
 | `--force` | Overwrite all files |
 | `--preserve-config` | Keep CLAUDE.md and project context |
 | `--dry-run` | Simulate without changes |
-| `--backup` | Create backup before changes |
+| `--backup` | Create backup before changes, outside the project (`~/.cache/bear-craft/backups/`, override with `BEAR_CRAFT_BACKUP_DIR`) |
 | `--interactive` | Guided installation |
 | `--lang=XX` | Set language (en, fr, es, de, pt) |
 | `--agents-only` | Install only agents |
