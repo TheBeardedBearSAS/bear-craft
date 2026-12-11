@@ -203,7 +203,7 @@ BMAD-inspired workflow system adapted to project complexity. Since Phase 3 of th
 | `/bear-workflow:implement [<N>]` | Sprint development in TDD/BDD, sequential by default; `--story <US-ID>`, `--epic <EPIC>`, `--queue` / `--resume` (batch queue), `--parallel N` (delegates to `/bear-team:delivery --phase=implementation`), `--auto` |
 | `/bear-workflow:status` | Where am I + next action; `--board` (Kanban), `--queue` (batch queue), `--standup`, `--gates` |
 | `/bear-workflow:review` | Sprint review summary |
-| `/bear-workflow:retro` | Sprint retrospective |
+| `/bear-workflow:retro` | Sprint retrospective; `retro N --close` closes the sprint (archives done stories, carries the rest, sets `metadata.closed_date`) |
 | `/bear-workflow:auto-sprint <N>` | End-to-end orchestrator (PO/SM): start → decompose → validate → implement → PR → CI watch → review → retro → merge, each step in an isolated sub-agent (`--from-prd` starts from a PRD) |
 
 Story transitions are handled by `/bear-project:backlog` (`next story`, `move story <US> <status>`, `move story --auto`).

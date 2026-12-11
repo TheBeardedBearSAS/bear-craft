@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **`/bear-workflow:implement --sync` and `/bear-workflow:status --sync` (#345).** Stories whose PR was merged stayed in `review` forever. `--sync` reads each `review` story's PR (`gh pr view --json state,mergeCommit,mergedAt,number`) and, when merged, writes `status: done`, `merged_at`, `merge_sha`, `review.pr` and a `history` entry. The merge counts as approval (`review.approved: true`, `approved_by: merge`); a formal review already recorded takes precedence. Idempotent, `--dry-run` supported. The procedure is specified once in `implement`; `status --sync` points to it. Documented in the 5 languages and in the sprint-status schema.
+- **`/bear-workflow:retro N --close` defines sprint closure (#347).** One explicit, replayable step: it archives the `done` stories under `archived_sprints.sprint-N` (`points_committed`, `points_delivered`), leaves unfinished stories (`sprint_id: null` or the next sprint) and not-`done` `cross_cutting_tasks` in place as carried over, writes `metadata.closed_date` last as the single closed marker (no `status: closed`) and prints the carried items with the next command `/bear-workflow:start N+1`. The `sprint-status` template documents it in the 5 languages; same keys as the Kanban's own sprint closure.
 
 ### Fixed
 

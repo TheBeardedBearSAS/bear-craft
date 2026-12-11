@@ -13,8 +13,51 @@ $ARGUMENTS
 Argumentos:
 - Número de sprint
 - (Opcional) Formato de retro (starfish, 4L, sailboat, start-stop-continue)
+- (Opcional) `--close`: cerrar el sprint (ver «Cierre del sprint»)
 
 Ejemplo: `/bear-workflow:retro 5 starfish`
+Cierre: `/bear-workflow:retro 5 --close`
+
+## Cierre del sprint (`--close`)
+
+`/bear-workflow:retro {N} --close` es el **único** paso que cierra un sprint. No facilita una retrospectiva: ejecútalo después de `sprint-retro.md`. Solo escribe las claves siguientes, en `.bmad/sprint-status.yaml` (la plantilla `sprint-status.md` las documenta); ni `/bear-workflow:review` ni la retrospectiva cierran el sprint.
+
+<!-- closure:replayable -->
+**Repetible**: si `metadata.closed_date` ya está definida y existe `archived_sprints.sprint-{N}`, no modificar nada y mostrar el informe. Si el cierre se interrumpió (archivo escrito, `closed_date` ausente), repetirlo termina el trabajo: por eso `metadata.closed_date` se escribe **al final**.
+
+Pasos:
+
+1. Comprobar que el sprint `{N}` es el sprint activo (`metadata.sprint_id`). Si no, detenerse con un mensaje claro.
+2. Fecha real del día: `date -u +%Y-%m-%d` (nunca un marcador de posición).
+3. Historias `done` del sprint: quitarlas de `stories` y registrarlas en `archived_sprints.sprint-{N}` (`name`, `epic` si existe, `closed_date`, `points_committed`, `points_delivered`, `stories` con `<id>: { status: "done", points }`).
+4. Historias sin terminar: dejarlas en `stories` con `sprint_id: null` (backlog), o el id del sprint siguiente si el usuario lo indica.
+5. Tareas transversales no `done` (`cross_cutting_tasks`): dejarlas en su sitio, se arrastran; no archivarlas.
+6. Escribir `metadata.closed_date` al final. Es el **único** marcador de cierre: no añadir un `status: closed` en otro lugar.
+
+```yaml
+metadata:
+  closed_date: "YYYY-MM-DD"   # único marcador de cierre, escrito al final
+archived_sprints:
+  sprint-{N}:
+    name: "..."
+    closed_date: "YYYY-MM-DD"
+    points_committed: 21
+    points_delivered: 18
+    stories:
+      US-001: { status: "done", points: 5 }
+```
+
+Informe mostrado:
+
+```
+✅ Sprint {N} cerrado el {date}
+Archivadas: {historias done}  ({points_delivered}/{points_committed} pts)
+Arrastradas: {historias sin terminar} → {backlog | sprint N+1}
+Tareas transversales arrastradas: {TASK-xxx, ...}
+→ /bear-workflow:start {N+1}
+```
+
+Nunca borrar el historial detallado fuera de `archived_sprints` sin registrarlo antes allí.
 
 ## MISIÓN
 
