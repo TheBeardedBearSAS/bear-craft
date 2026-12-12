@@ -7,4 +7,4 @@ description: Seguridad y RGPD Symfony. Use when reviewing security, implementing
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/security.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/security.md for detailed documentation.

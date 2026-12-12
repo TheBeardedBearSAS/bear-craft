@@ -14,4 +14,4 @@ model: haiku
 
 This skill provides guidelines and best practices.
 
-See ../../rules/10-documentation.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/rules/10-documentation.md for detailed documentation.

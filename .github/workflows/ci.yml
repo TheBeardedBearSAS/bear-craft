@@ -21,6 +21,8 @@ on:
       - '.bmad/**'
       - 'website/tests/kanban/**'
       - 'docs/**'
+      - 'marketplaces/**'
+      - '.claude-plugin/**'
       - 'README.md'
       - '.github/workflows/ci.yml'
       - 'package.json'
@@ -161,6 +163,9 @@ jobs:
 
       - name: Verify version consistency (single source of truth)
         run: npm run lint:versions
+
+      - name: Verify generated plugins are self-contained (no reference outside or missing)
+        run: npm run lint:plugins
 
   codeql:
     name: CodeQL Analysis

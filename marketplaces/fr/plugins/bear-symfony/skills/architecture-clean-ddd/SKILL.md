@@ -7,4 +7,4 @@ description: Architecture Clean + DDD + Hexagonal. Use when designing architectu
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/architecture.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/architecture.md for detailed documentation.

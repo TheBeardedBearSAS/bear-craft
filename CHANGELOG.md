@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Plugins (`bear-symfony`, `bear-flutter`, `bear-reactnative`, `bear-common`)**: skills cite their documentation with relative paths (`../../references/symfony/testing.md`), which `scripts/generate-plugins.mjs` did not vendor, so the installed plugin pointed to files it did not contain. The generator now resolves these citations, vendors the files and rewrites them to `${CLAUDE_PLUGIN_ROOT}/…` (5 languages).
+
+### Added
+
+- `npm run lint:plugins` (`scripts/verify-plugin-references.mjs`, run in CI): fails when a generated plugin cites a file outside itself or missing. 15 known gaps in `bear-python`, `bear-react` and `bear-paperclip` (skills citing `rules/NN-*.md`, which the installers rename to `references/<stack>/*.md`) are listed in `config/plugin-reference-gaps.json` until their sources are fixed.
+
 ## [11.1.1] - 2026-12-12
 
 > Patch release: `update` keeps the project's own `.github` templates. No breaking change.

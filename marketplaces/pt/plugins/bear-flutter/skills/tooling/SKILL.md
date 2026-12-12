@@ -7,4 +7,4 @@ description: Ferramentas Flutter - Ferramentas e Comandos. Use when working with
 
 This skill provides guidelines and best practices.
 
-See ../../references/flutter/tooling.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/flutter/tooling.md for detailed documentation.

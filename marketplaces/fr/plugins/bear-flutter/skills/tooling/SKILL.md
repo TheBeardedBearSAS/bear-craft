@@ -7,4 +7,4 @@ description: Tooling Flutter - Outils et Commandes. Use when working with toolin
 
 This skill provides guidelines and best practices.
 
-See ../../references/flutter/tooling.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/flutter/tooling.md for detailed documentation.

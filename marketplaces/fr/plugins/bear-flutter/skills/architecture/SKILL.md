@@ -7,4 +7,4 @@ description: Architecture Flutter - Clean Architecture. Use when designing archi
 
 This skill provides guidelines and best practices.
 
-See ../../references/flutter/architecture.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/flutter/architecture.md for detailed documentation.

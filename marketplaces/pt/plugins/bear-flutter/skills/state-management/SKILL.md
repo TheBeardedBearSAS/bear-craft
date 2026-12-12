@@ -7,4 +7,4 @@ description: Gerenciamento de Estado Flutter. Use when managing application stat
 
 This skill provides guidelines and best practices.
 
-See ../../references/flutter/state-management.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/flutter/state-management.md for detailed documentation.

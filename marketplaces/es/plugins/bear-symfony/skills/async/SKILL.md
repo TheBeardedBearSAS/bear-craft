@@ -7,4 +7,4 @@ description: "Regla 10: Async-First con Symfony Messenger. Use when working with
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/async.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/async.md for detailed documentation.
