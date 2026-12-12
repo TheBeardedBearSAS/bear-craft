@@ -2,7 +2,7 @@
   "name": "bear-flutter",
   "displayName": "Bear Craft — Flutter / Dart",
   "description": "Flutter / Dart 3.50 / Dart 3.14: Mobile Dart with BLoC v9, Riverpod 3, Material 3, Impeller. Audit and generation commands, reviewer agent and stack skills.",
-  "version": "11.1.0",
+  "version": "11.1.1",
   "author": {
     "name": "The Bearded Bear",
     "url": "https://the-bearded-bear.com"
