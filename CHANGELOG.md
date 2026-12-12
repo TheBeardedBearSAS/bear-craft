@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.1.0] - 2026-12-12
+
+> Minor release: two workflow commands gain the missing steps (merged stories sync, sprint closure) and backups stay out of the project. No breaking change; existing in-project backups are left alone.
+
 ### Added
 
 - **`/bear-workflow:implement --sync` and `/bear-workflow:status --sync` (#345).** Stories whose PR was merged stayed in `review` forever. `--sync` reads each `review` story's PR (`gh pr view --json state,mergeCommit,mergedAt,number`) and, when merged, writes `status: done`, `merged_at`, `merge_sha`, `review.pr` and a `history` entry. The merge counts as approval (`review.approved: true`, `approved_by: merge`); a formal review already recorded takes precedence. Idempotent, `--dry-run` supported. The procedure is specified once in `implement`; `status --sync` points to it. Documented in the 5 languages and in the sprint-status schema.

@@ -2,7 +2,7 @@
   "name": "bear-qa",
   "displayName": "Bear Craft — QA",
   "description": "Browser acceptance testing (QA Recette) with regression registry and TDD bug fixing.",
-  "version": "11.0.1",
+  "version": "11.1.0",
   "author": {
     "name": "The Bearded Bear",
     "url": "https://the-bearded-bear.com"
