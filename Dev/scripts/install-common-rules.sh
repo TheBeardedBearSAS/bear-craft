@@ -60,6 +60,8 @@ dry_run=false
 backup=false
 interactive=false
 preserve_config=false
+# Set while installing files the project owns (.github templates): an existing file is never overwritten (#352).
+keep_existing=false
 rules_only=false
 agents_only=false
 commands_only=false
@@ -373,6 +375,13 @@ copy_file() {
 
     # Check if file already exists
     if [[ -f "$dest" ]]; then
+        if $keep_existing; then
+            if ! cmp -s "$src" "$dest"; then
+                log_info "[KEEP] $relative_dest left as is (user file)"
+            fi
+            ((++files_skipped))
+            return 0
+        fi
         if [[ "$action" == "install" ]] && ! $force; then
             log_warning "${MSG_SKIPPING} $relative_dest"
             ((++files_skipped))
@@ -572,6 +581,7 @@ install_templates() {
     fi
 
     if [[ -n "$src_templates" ]]; then
+        keep_existing=true
         # PR Template (check lang first, then base)
         local pr_template=""
         if [[ -f "$lang_templates/pull-request-template.md" ]]; then
@@ -593,6 +603,7 @@ install_templates() {
         if [[ -n "$issue_dir" ]]; then
             copy_directory "$issue_dir" "$dest_templates/ISSUE_TEMPLATE" "*.md"
         fi
+        keep_existing=false
     else
         log_warning "${MSG_TEMPLATES_NOT_FOUND}"
     fi

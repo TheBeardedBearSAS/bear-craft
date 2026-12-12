@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`update` no longer overwrites a customised `.github/PULL_REQUEST_TEMPLATE.md` (#352).** `update` runs the installers with `--force`, which rewrote the project's own PR template without a message. Files under `.github/` now belong to the project: an existing one is left as is and reported as `[KEEP] ... left as is (user file)`; missing ones are still installed.
+
 ## [11.1.0] - 2026-12-12
 
 > Minor release: two workflow commands gain the missing steps (merged stories sync, sprint closure) and backups stay out of the project. No breaking change; existing in-project backups are left alone.
