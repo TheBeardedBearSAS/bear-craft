@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.1.2] - 2026-12-14
+
+> Patch release: plugins ship the reference files their skills cite. No breaking change.
 ### Fixed
 
 - **Plugins (`bear-symfony`, `bear-flutter`, `bear-reactnative`, `bear-common`)**: skills cite their documentation with relative paths (`../../references/symfony/testing.md`), which `scripts/generate-plugins.mjs` did not vendor, so the installed plugin pointed to files it did not contain. The generator now resolves these citations, vendors the files and rewrites them to `${CLAUDE_PLUGIN_ROOT}/…` (5 languages).
