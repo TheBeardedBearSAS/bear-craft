@@ -7,4 +7,4 @@ description: . Utilize ao escrever testes, revisar cobertura de testes, ou confi
 
 Esta skill fornece diretrizes e boas praticas.
 
-Consulte ../../references/flutter/testing.md para documentacao detalhada.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/flutter/testing.md para documentacao detalhada.

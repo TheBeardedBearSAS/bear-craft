@@ -7,4 +7,4 @@ description: Flutter-Architektur - Clean Architecture & Best Practices. Use when
 
 This skill provides guidelines and best practices.
 
-See ../../references/flutter/architecture.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/flutter/architecture.md for detailed documentation.

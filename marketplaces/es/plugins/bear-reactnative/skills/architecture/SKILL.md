@@ -7,4 +7,4 @@ description: Arquitectura React Native - Principios. Use when designing architec
 
 This skill provides guidelines and best practices.
 
-See ../../references/reactnative/architecture.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md for detailed documentation.

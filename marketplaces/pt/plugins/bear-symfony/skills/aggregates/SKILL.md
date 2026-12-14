@@ -7,4 +7,4 @@ description: "Règle 05 : Aggregates et Aggregate Roots. Use when implementing D
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/aggregates.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/aggregates.md for detailed documentation.

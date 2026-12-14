@@ -7,4 +7,4 @@ description: Sécurité React Native. Use when reviewing security, implementing 
 
 This skill provides guidelines and best practices.
 
-See ../../references/reactnative/security.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/security.md for detailed documentation.

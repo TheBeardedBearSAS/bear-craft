@@ -7,4 +7,4 @@ description: Sicherheit & DSGVO - Atoll Tourisme. Use when reviewing security or
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/security.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/security.md for detailed documentation.

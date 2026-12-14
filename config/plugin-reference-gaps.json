@@ -1,0 +1,80 @@
+{
+  "_comment": "Citations relatives dangling aussi dans l installation par copie : les skills visent rules/NN-*.md que les installeurs renomment en references/<stack>/*.md. A corriger dans les sources Dev/i18n/*/<Stack>/skills ; retirer ensuite l entree.",
+  "gaps": [
+    {
+      "plugin": "bear-paperclip",
+      "file": "skills/adapter-development/SKILL.md",
+      "ref": "../../rules/12-adapter-protocol.md"
+    },
+    {
+      "plugin": "bear-paperclip",
+      "file": "skills/architecture-paperclip/SKILL.md",
+      "ref": "../../rules/02-architecture-paperclip.md"
+    },
+    {
+      "plugin": "bear-paperclip",
+      "file": "skills/coding-standards-ts/SKILL.md",
+      "ref": "../../rules/03-coding-standards.md"
+    },
+    {
+      "plugin": "bear-paperclip",
+      "file": "skills/security-paperclip/SKILL.md",
+      "ref": "../../rules/11-security-paperclip.md"
+    },
+    {
+      "plugin": "bear-paperclip",
+      "file": "skills/testing-paperclip/SKILL.md",
+      "ref": "../../rules/07-testing-paperclip.md"
+    },
+    {
+      "plugin": "bear-python",
+      "file": "skills/architecture/SKILL.md",
+      "ref": "../../rules/02-architecture.md"
+    },
+    {
+      "plugin": "bear-python",
+      "file": "skills/coding-standards/SKILL.md",
+      "ref": "../../rules/03-coding-standards.md"
+    },
+    {
+      "plugin": "bear-python",
+      "file": "skills/testing-python/SKILL.md",
+      "ref": "../../rules/07-testing-python.md"
+    },
+    {
+      "plugin": "bear-python",
+      "file": "skills/tooling/SKILL.md",
+      "ref": "../../rules/06-tooling.md"
+    },
+    {
+      "plugin": "bear-react",
+      "file": "skills/architecture/SKILL.md",
+      "ref": "../../rules/02-architecture.md"
+    },
+    {
+      "plugin": "bear-react",
+      "file": "skills/coding-standards/SKILL.md",
+      "ref": "../../rules/03-coding-standards.md"
+    },
+    {
+      "plugin": "bear-react",
+      "file": "skills/quality-tools/SKILL.md",
+      "ref": "../../rules/08-quality-tools.md"
+    },
+    {
+      "plugin": "bear-react",
+      "file": "skills/security-react/SKILL.md",
+      "ref": "../../rules/11-security-react.md"
+    },
+    {
+      "plugin": "bear-react",
+      "file": "skills/testing-react/SKILL.md",
+      "ref": "../../rules/07-testing-react.md"
+    },
+    {
+      "plugin": "bear-react",
+      "file": "skills/tooling/SKILL.md",
+      "ref": "../../rules/06-tooling.md"
+    }
+  ]
+}

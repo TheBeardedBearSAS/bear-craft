@@ -7,4 +7,4 @@ description: Navigation - Expo Router. Use when implementing navigation.
 
 This skill provides guidelines and best practices.
 
-See ../../references/reactnative/navigation.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/navigation.md for detailed documentation.

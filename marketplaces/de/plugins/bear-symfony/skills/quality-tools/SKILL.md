@@ -7,4 +7,4 @@ description: Qualitätswerkzeuge - Atoll Tourisme. Use when setting up quality t
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/quality-tools.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/quality-tools.md for detailed documentation.

@@ -7,4 +7,4 @@ description: React Native Coding Standards - TypeScript. Use when reviewing code
 
 This skill provides guidelines and best practices.
 
-See ../../references/reactnative/coding-standards.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md for detailed documentation.

@@ -7,4 +7,4 @@ description: Performance Optimization - React Native. Use when optimizing perfor
 
 This skill provides guidelines and best practices.
 
-See ../../references/reactnative/performance.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/performance.md for detailed documentation.

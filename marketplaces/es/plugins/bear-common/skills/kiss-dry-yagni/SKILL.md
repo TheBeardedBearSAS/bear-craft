@@ -12,4 +12,4 @@ model: haiku
 
 This skill provides guidelines and best practices.
 
-See ../../rules/05-kiss-dry-yagni.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/rules/05-kiss-dry-yagni.md for detailed documentation.

@@ -7,4 +7,4 @@ description: Testing TDD & BDD - Atoll Tourisme. Use when writing tests, reviewi
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/testing.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/testing.md for detailed documentation.
