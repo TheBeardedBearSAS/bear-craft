@@ -10,7 +10,7 @@ import path from 'node:path';
  * @param {{version?: string}} [opts]
  * @returns {{dir: string, env: (base?: NodeJS.ProcessEnv) => NodeJS.ProcessEnv, calls: () => string[]}}
  */
-export function installFakeClaude(dir, { version = '2.1.326' } = {}) {
+export function installFakeClaude(dir, { version = '2.1.345' } = {}) {
   fs.mkdirSync(dir, { recursive: true });
   const script = `#!/usr/bin/env node
 import fs from 'node:fs';

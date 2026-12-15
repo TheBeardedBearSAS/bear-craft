@@ -6,7 +6,7 @@ import { runDoctor } from '../../cli/lib/doctor.js';
 
 function exec(cmd) {
   if (cmd.includes('npm')) return '10.0.0';
-  if (cmd.includes('claude')) return '2.1.326';
+  if (cmd.includes('claude')) return '2.1.345';
   if (cmd.includes('git')) return 'git version 2.45.0';
   if (cmd.includes('yq')) return 'yq version v4.44.1';
   return null;

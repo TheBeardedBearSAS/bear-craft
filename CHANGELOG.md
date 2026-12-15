@@ -7,10 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Claude Code**: recommended version raised from 2.1.326 to 2.1.345 (`stable` channel), tested up to 2.1.347. The security minimum stays at 2.1.325. `bear-craft doctor` now warns below 2.1.345.
+- **`.claude/COMPATIBILITY.md`**: Claude Code 2.1.337 to 2.1.347 documented, with the breaking changes (`CLAUDE_CONFIG_DIR`, `xargs` and Bash allow rules, auto mode and hook approvals, Linux sandbox).
+
 ### Fixed
 
 - **`Tools/MultiAccount/claude-accounts.sh`, `Tools/ProjectConfig/claude-projects.sh`**: both scripts are now executable, so `./claude-accounts.sh` works as documented instead of failing with "Permission denied".
 - **`Tools/MultiAccount/claude-accounts.sh`**: the interactive menu exits when stdin is closed (Ctrl+D, no terminal) instead of looping forever.
+- **`.claude/commands/bear-team/`**: the fast mode guard showed outdated prices ($30/$150, 6x); it now shows $8/$40 (2x), as the distributed commands already did.
 
 ## [11.2.0] - 2026-12-15
 
