@@ -13,7 +13,7 @@ vi.mock('child_process', () => ({
 // through the injected execFn.
 vi.mock('../../cli/lib/plugin-install.js', async (importOriginal) => {
   const actual = await importOriginal();
-  return { ...actual, installPlugins: vi.fn(() => ({ ids: ['bear-common@bear-craft'], claudeVersion: '2.1.326' })) };
+  return { ...actual, installPlugins: vi.fn(() => ({ ids: ['bear-common@bear-craft'], claudeVersion: '2.1.345' })) };
 });
 vi.mock('../../cli/lib/migrate-legacy.js', () => ({ migrateLegacyInstall: vi.fn() }));
 
@@ -31,7 +31,7 @@ vi.mock('fs', async (importOriginal) => {
   };
 });
 
-const claudeOk = vi.fn(() => ({ status: 0, stdout: '2.1.326 (Claude Code)', stderr: '' }));
+const claudeOk = vi.fn(() => ({ status: 0, stdout: '2.1.345 (Claude Code)', stderr: '' }));
 
 describe('runInstallation', () => {
   let logSpy;
@@ -153,7 +153,7 @@ describe('runInstallation', () => {
     migrateLegacyInstall.mockImplementation(() => order.push('migrate'));
     pluginInstall.installPlugins.mockImplementation(() => {
       order.push('plugins');
-      return { ids: [], claudeVersion: '2.1.326' };
+      return { ids: [], claudeVersion: '2.1.345' };
     });
     await runInstallation(makeCli({ language: 'fr' }), ctx);
     expect(order).toEqual(['migrate', 'plugins']);

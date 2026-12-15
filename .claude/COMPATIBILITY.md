@@ -1,9 +1,9 @@
 # Claude Code Compatibility — Bear Craft v11.2.0
 
 **Minimum Version:** 2.1.325 (elevated from 2.1.97 — see [security advisories 2026](#security-advisories-2026--why-the-minimum-is-21325))
-**Recommended Version:** 2.1.326 (Opus 5.5 / Sonnet 5.5 / Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting`, Fable 5.2, correctifs permissions/OAuth MCP 2.1.321)
-**Tested up to:** 2.1.326 (November 2026)
-**Last Updated:** 2026-11-17
+**Recommended Version:** 2.1.345 (Opus 5.5 / Sonnet 5.5 / Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting`, Fable 5.2, correctifs permissions/OAuth MCP 2.1.321)
+**Tested up to:** 2.1.347 (December 2026)
+**Last Updated:** 2026-12-15
 
 ---
 
@@ -17,7 +17,7 @@
 6. [Feature Adoption Status](#feature-adoption-status)
 7. [Features 2.1.105–2.1.117 Available](#features-21105-21117-available)
 8. [Features 2.1.119 → 2.1.145 (May 2026)](#features-21119--21145-may-2026)
-9. [Features 2.1.194 → 2.1.326 (July–November 2026)](#features-21194--21326-julynovember-2026)
+9. [Features 2.1.194 → 2.1.347 (July–December 2026)](#features-21194--21347-julydecember-2026)
 10. [Migration from < 2.1.325](#migration-from--21325)
 11. [Version History Summary](#version-history-summary)
 
@@ -28,7 +28,7 @@
 | Requirement | Version | Notes |
 |-------------|---------|-------|
 | **Minimum** | 2.1.325 | Security baseline — CVE-2026-86063 (2.1.179), CVE-2026-103435 (2.1.129), CVE-2026-55607 (2.1.163), CVE-2026-103012 (2.1.260) patched + correctifs permissions Bash / OAuth MCP (2.1.321) + contournements deny/ask/allow Bash et sandbox (2.1.323, 2.1.325) |
-| **Recommended** | 2.1.326 | Génération 5.5 (Opus/Sonnet/Haiku), Fable 5.2, MCP 2026-07-28, hooks `onFailure: "block"`, `effort` sur l'outil Agent, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, correctifs permissions 2.1.309, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting` |
+| **Recommended** | 2.1.345 | Génération 5.5 (Opus/Sonnet/Haiku), Fable 5.2, MCP 2026-07-28, hooks `onFailure: "block"`, `effort` sur l'outil Agent, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, correctifs permissions 2.1.309, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting` |
 | **Hooks `onFailure: "block"`** | 2.1.295+ | Un hook command/HTTP qui ne démarre pas, timeout ou sort avec un code inattendu bloque l'action |
 | **MCP protocole 2026-07-28** | 2.1.292+ | Négocié par défaut pour les serveurs stdio locaux ; retour arrière `MCP_PROTOCOL_NEGOTIATION=legacy` |
 | **`claude mcp login` / `logout`** | 2.1.185+ | Authenticate/clear an MCP server's credentials from the shell instead of `/mcp` |
@@ -442,9 +442,9 @@ Features available in Claude Code 2.1.119–2.1.145 and their adoption status in
 
 ---
 
-## Features 2.1.194 → 2.1.326 (July–November 2026)
+## Features 2.1.194 → 2.1.347 (July–December 2026)
 
-Source : [CHANGELOG officiel](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) (lu le 2026-10-13, complété le 2026-11-01 pour 2.1.297–2.1.316 , le 2026-11-03 pour 2.1.317 le 2026-11-09 pour 2.1.318–2.1.319 le 2026-11-10 pour 2.1.320–2.1.322 et le 2026-11-17 pour 2.1.323–2.1.326 ; pas d'entrée 2.1.320 ni 2.1.324 publiée).
+Source : [CHANGELOG officiel](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) (lu le 2026-10-13, complété le 2026-11-01 pour 2.1.297–2.1.316 , le 2026-11-03 pour 2.1.317 le 2026-11-09 pour 2.1.318–2.1.319 le 2026-11-10 pour 2.1.320–2.1.322 , le 2026-11-17 pour 2.1.323–2.1.326 et le 2026-12-15 pour 2.1.337–2.1.347 ; pas d'entrée 2.1.320, 2.1.324, 2.1.338 ni 2.1.342 à 2.1.344 publiée).
 
 | Version | Feature | Description | Adoption Bear Craft |
 |---------|---------|-------------|----------------------|
@@ -475,7 +475,14 @@ Source : [CHANGELOG officiel](https://raw.githubusercontent.com/anthropics/claud
 | 2.1.323 | `engines["claude-code"]` dans `plugins/*/.claude-plugin/plugin.json` ; `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES`, `CLAUDE_CODE_RESUME_HINT_COMMAND` ; correctifs permissions : deny/ask Bash manqués via `sudo`/`env`, `sandbox.excludedCommands` trop permissif, Write/Edit sur un chemin couvert par un deny `Read`, sandbox désactivable en cours de session | Un plugin hors de sa plage de versions déclarée n'est plus installé, mis à jour ni chargé | **Adopted** — `.claude-plugin/plugin.json` déclare `"engines": {"claude-code": ">=2.1.325"}` (= `claudeCode.minimum`, contrôlé par `npm run lint:versions`). Syntaxe absente de la doc : vérifiée avec `claude plugin validate` 2.1.326 (plage semver attendue, valeur invalide ignorée au chargement) |
 | 2.1.325 | **MINIMUM REQUIS** — correctifs sécurité : décodage zstd, règle allow Bash lançant un autre programme, commandes composées sans prompt, sandbox ne protégeant pas les settings/hooks d'un worktree ni son dossier git partagé ; le Bash sandboxé suit désormais le flux de permissions normal | Rupture : `sandbox.autoAllowBashIfSandboxed: true` rétablit l'exécution sans prompt | **Adopted** — plancher relevé à l'audit 2026-11-16 ; aucun réglage `sandbox` distribué par Bear Craft |
 | 2.1.326 | Avertissement au démarrage pour une entrée `--allowedTools`/`--disallowedTools`/`--tools` incomplète ; `OTEL_RESOURCE_INCLUDE_HOST` ; `cp` n'est plus refusé quand seule sa source est couverte par un deny `Edit` ; settings imbriqués au-delà de 64 niveaux ignorés avec avertissement | Durcissements Bash/sandbox/permissions (changements de comportement, détail dans le [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)) : certaines commandes Bash, dont des lignes qui posent des variables d'environnement ou touchent aux fichiers de connexion, demandent d'abord ou sont refusées sans interlocuteur ; le sandbox écrit dans moins de dossiers personnels par défaut (`sandbox.filesystem.allowWrite` pour en autoriser) et met de côté les entrées inattendues de `.git` ; les sous-agents en worktree refusent des commandes git qui réécrivent des branches partagées ; l'auto mode ignore des règles allow génériques sans programme nommé ; `"decision": "block"` d'un hook s'applique dans plus de cas | **N/A** — version RECOMMANDÉE. Aucun impact sur les fichiers distribués : `quality-gate.sh` n'imprime `decision: block` qu'en cas d'échec, et les règles allow du template nomment toutes un programme (`Bash(git:*)`) |
-| 2.1.336 | `used_percentage` et `remaining_percentage` de la status line se calculent sur la fenêtre d'auto-compaction, comme `/context` (pour la fenêtre complète : `total_input_tokens / context_window_size`) | Le pourcentage atteint 100 au déclenchement de l'auto-compaction, plus tôt qu'avant ; les seuils de la règle 12 se lisent par rapport à ce déclenchement | **Documented** — `Tools/StatusLine/statusline.sh` lit le champ natif sans le recalculer ; version non testée, `testedUpTo` reste 2.1.326 |
+| 2.1.336 | `used_percentage` et `remaining_percentage` de la status line se calculent sur la fenêtre d'auto-compaction, comme `/context` (pour la fenêtre complète : `total_input_tokens / context_window_size`) | Le pourcentage atteint 100 au déclenchement de l'auto-compaction, plus tôt qu'avant ; les seuils de la règle 12 se lisent par rapport à ce déclenchement | **Documented** — `Tools/StatusLine/statusline.sh` lit le champ natif sans le recalculer |
+| 2.1.337 | `claude -p` et le SDK sortent en code 1 (`is_error: true`) quand le mode auto n'a pas pu vérifier une action ; `/plugin install <adresse git>` ; `background: false` dans le frontmatter d'un skill ; `built_in` dans les infos de serveur MCP reçues par les hooks | Retour arrière : `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` | **Documented** — scripts CI en mode auto à vérifier |
+| 2.1.339 | Haiku 5.5 dans `/model` sur Bedrock, Vertex et Foundry ; avertissement avant la fin du contrôle de sécurité intégré du mode auto | Concerne aussi les hooks qui modifient l'entrée d'un outil | **Documented** |
+| 2.1.340 | `lockedEffortLevel` (managed) ; confirmation avant chaque `mv` en accept edits ; frontmatter de skill, commande ou agent de plus de 64 Ko refusé | Exécutions headless, en arrière-plan ou planifiées dans ce mode : ajouter une règle allow comme `Bash(mv *)` | **Documented** |
+| 2.1.341 | `customHeadersHelper` ; les commandes sandboxées ne lisent plus par défaut les identifiants SSH, cloud et similaires | Réautoriser avec `sandbox.filesystem.allowRead`, ou tout avec `sandbox.credentials.preset: "none"` | **Documented** — aucun réglage `sandbox` distribué par Bear Craft |
+| 2.1.345 | **RECOMMANDÉE** (canal `stable` au 2026-12-15) — `permissions.webFetchAllowRulesSkipAsk` et `sandbox.allowManagedExcludedCommandsOnly` (managed) ; `model` et `context_window.context_window_size` transmis aux hooks d'outil, de permission et `Stop` ; `/changelog` remplace `/release-notes` (ancien nom accepté) | Le mode auto ignore les approbations des hooks de skills, commandes et agents (celles des settings et des plugins restent prises en compte) et `sandbox.autoAllowBashIfSandboxed` n'y approuve plus rien. **Breaking** : un réglage managé `sandbox` invalide n'est plus ignoré | **Adopted** — version recommandée ; aucun hook de skill, commande ou agent de Bear Craft n'accorde d'approbation |
+| 2.1.346 | `sandbox.allowNewRepositories` (macOS) ; `OTEL_LOG_SYSTEM_PROMPTS` ; `claude mcp get` masque les en-têtes et variables secrets | **Breaking** (Linux) : le sandbox lance le `bwrap` et le `socat` du système même si d'autres précèdent dans le `PATH` (`sandbox.bwrapPath` et `sandbox.socatPath` managés pour en choisir d'autres). `claude -p` sort en code 1 si un skill ou une commande ne peut pas construire son prompt | **Documented** |
+| 2.1.347 | Refus de `rm` sur le dossier personnel, le disque entier ou un dossier système de premier niveau, même dans un script (macOS, Linux, WSL) ; `/eval-builder` (beta) | **Breaking** : `CLAUDE_CONFIG_DIR` défini ⇒ les instructions de `~/.claude` ne se chargent plus (les importer avec `@~/.claude/CLAUDE.md` et lier `rules/`) ; les règles allow comme `Bash(rm *)` ou `Bash(sed *)` ne couvrent plus ces commandes lancées par `xargs` ; Agent SDK et GitHub Actions demandent une permission pour le Bash en lecture seule avec syntaxe shell ; certificats TLS non marqués CA refusés. Dans les skills et commandes, un `$N` collé à une ou deux capitales (`ID$1`) n'est plus substitué (utiliser `$ARGUMENTS[1]`) | **Adopted** — profils `shared` de `Tools/MultiAccount` corrigés en 11.2.0 ; détail dans le [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) |
 
 ---
 
@@ -607,7 +614,9 @@ Récapitulatif des versions clés et leurs apports pour les utilisateurs de Bear
 | 2.1.319 | 2026-11 | `permissions.denyInsteadOfPrompting`, `CLAUDE_CODE_DISABLE_FEATURE_FLAGS`, tâches MCP en arrière-plan (recommandée en 9.2.0) |
 | 2.1.322 | 2026-11 | Fable 5.2 par défaut, 4 correctifs permissions/OAuth MCP (2.1.321) |
 | 2.1.325 | 2026-11 | Correctifs permissions Bash/sandbox (2.1.323, 2.1.325) — minimum requis depuis le 2026-11-16 |
-| **2.1.326** | **2026-11** | **Avertissement `--allowedTools` incomplet, durcissement des settings — version RECOMMANDÉE** |
+| 2.1.326 | 2026-11 | Avertissement `--allowedTools` incomplet, durcissement des settings (recommandée jusqu'au 2026-12-15) |
+| **2.1.345** | **2026-12** | **Mode auto plus strict avec les hooks, contexte et modèle transmis aux hooks — version RECOMMANDÉE** |
+| 2.1.347 | 2026-12 | `CLAUDE_CONFIG_DIR` isole les instructions, garde-fou `rm` — testée |
 
 ---
 
