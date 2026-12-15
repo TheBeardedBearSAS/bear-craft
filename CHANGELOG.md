@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`Tools/MultiAccount/claude-accounts.sh`, `Tools/ProjectConfig/claude-projects.sh`**: both scripts are now executable, so `./claude-accounts.sh` works as documented instead of failing with "Permission denied".
+- **`Tools/MultiAccount/claude-accounts.sh`**: the interactive menu exits when stdin is closed (Ctrl+D, no terminal) instead of looping forever.
+
 ## [11.2.0] - 2026-12-15
 
 > Minor release: shared MultiAccount profiles load `~/.claude` instructions again with Claude Code 2.1.347+, and the stacks are refreshed. Check the MultiAccount default mode below before upgrading scripts that call `claude-accounts add`.

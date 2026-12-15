@@ -337,3 +337,12 @@ create_shared_profile() {
     [ "$status" -eq 2 ]
     [ ! -e "$CLAUDE_PROFILES_DIR/work" ]
 }
+
+# =============================================================================
+# Interactive menu
+# =============================================================================
+
+@test "menu exits when stdin is closed instead of looping forever" {
+    run timeout 10 bash "$SCRIPT" < /dev/null
+    [ "$status" -eq 0 ]
+}
