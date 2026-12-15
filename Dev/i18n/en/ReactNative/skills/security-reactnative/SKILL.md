@@ -8,3 +8,5 @@ description: React Native security best practices. Use when reviewing security, 
 This skill provides guidelines and best practices.
 
 See ../../references/reactnative/security.md for detailed documentation.
+
+**Mobile standards:** OWASP MASVS and MASTG ([mas.owasp.org](https://mas.owasp.org/)).

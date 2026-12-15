@@ -1,6 +1,6 @@
 # Bear Craft — Rust / Axum
 
-Rust / Axum 0.8 / Rust 1.99: Backend Rust 1.99 (edition 2024) with Axum 0.8, Tokio, SQLx, cargo-nextest. Audit and generation commands, reviewer agent and stack skills.
+Rust / Axum 0.8 / Rust 1.100: Backend Rust 1.100 (edition 2024) with Axum 0.8, Tokio, SQLx, cargo-nextest. Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 

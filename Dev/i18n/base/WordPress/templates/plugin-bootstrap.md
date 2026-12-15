@@ -1,6 +1,6 @@
 # Template: Plugin Bootstrap
 
-A minimal, safe plugin skeleton: header, direct-access guard, Composer autoload, a bootstrap class on `plugins_loaded`, activation, deactivation and uninstall. Targets the WordPress 7.1 line; PHP 7.4 minimum (8.3+ recommended).
+A minimal, safe plugin skeleton: header, direct-access guard, Composer autoload, a bootstrap class on `plugins_loaded`, activation, deactivation and uninstall. Targets the WordPress 7.2 line; PHP 7.4 minimum (8.3+ recommended).
 
 ## Conventions
 

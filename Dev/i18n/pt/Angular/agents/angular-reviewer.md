@@ -72,7 +72,7 @@ O estado e sincrono e usado para renderizacao?
 - HttpClient: o relatório de progresso de upload exige `provideHttpClient(withXhr())` (schematic fornecido); `withFetch` deprecado; `reportProgress` deprecado em favor de `reportUploadProgress` / `reportDownloadProgress`
 - Core: `ComponentFactoryResolver`, `ComponentFactory`, `createNgModuleRef` e `ChangeDetectorRef.checkNoChanges` removidos
 - Plataforma: integração do Hammer.js removida; a hidratação incremental agora é o comportamento padrão
-- Compilador: os diagnósticos `nullishCoalescingNotNullable` e `optionalChainNotNullable` agora disparam em projetos existentes; atributos com prefixo `data-` não vinculam mais inputs/outputs; vinculações input/output duplicadas lançam erro
+- Compilador: os diagnósticos `nullishCoalescingNotNullable` e `optionalChainNotNullable` agora disparam em projetos existentes; atributos com prefixo `data-` não vinculam mais inputs/outputs; vinculações input/output duplicadas lançam erro; elementos que correspondem a vários seletores de componente falham na compilação (NG8023)
 - Recursos `stream` (incl. `rxResource`) resolvem de forma síncrona quando o observable emite de forma síncrona (rever os testes); `appRef.bootstrap` não aceita mais `any` como segundo argumento; animações de saída não se limitam mais ao elemento removido
 - Os estilos são removidos junto com o host; `getAngularLib`/`setAngularLib` removidos (usar `getAngularJSGlobal`/`setAngularJSGlobal`)
 - 22.3.0: `@for` não oculta mais valores não iteráveis

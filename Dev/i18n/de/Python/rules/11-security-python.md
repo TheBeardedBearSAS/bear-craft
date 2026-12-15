@@ -539,13 +539,13 @@ pip-audit --fix
 # pyproject.toml - Versionen fuer Sicherheit pinnen
 [project]
 dependencies = [
-    "fastapi>=0.165.0,<1.0.0",
+    "fastapi>=0.168.0,<1.0.0",
     "pydantic>=2.10.0,<3.0.0",
     "sqlalchemy[asyncio]>=2.1.0,<3.0.0",
 ]
 ```
 
-- **Patch-Stand der Laufzeit:** Python **3.15.2+** (oder **3.14.10+**) verlangen: CVE-2026-115557 (kompromittierten eMudhra-Zwischen-CA-Schlüsseln wird nicht mehr vertraut) und CVE-2026-114583 (Links, die in `tarfile.tar_filter` das Ziel ersetzen).
+- **Patch-Stand der Laufzeit:** Python **3.15.3+** (oder **3.14.11+**) verlangen: CVE-2026-115557 (kompromittierten eMudhra-Zwischen-CA-Schlüsseln wird nicht mehr vertraut) und CVE-2026-114583 (Links, die in `tarfile.tar_filter` das Ziel ersetzen). Python 3.15.3 / 3.14.11 (2026-12-08) beheben außerdem CVE-2026-116566 (`socket.getaddrinfo()` kürzte stillschweigend an Nullbytes), CVE-2026-115559 (`imaplib`: nach der STARTTLS-Antwort gepufferter Klartext) und CVE-2026-124249 (`http.cookiejar` löschte ein Cookie auf Veranlassung eines fremden Hosts).
 - **FastAPI:** `strict_content_type=True` ist seit 0.132 Standard (CSRF-Schutz): nicht ohne Bedarf abschalten. Breaking Changes: 0.137 `app.routes` flacht eingebundene Router nicht mehr ab; 0.143 die Einrichtung des OpenTelemetry-Exporters ist Opt-in; 0.162.6 entfernt Python 3.10.
 - **SQLAlchemy 2.1:** `greenlet` wird nicht mehr standardmäßig installiert, daher das Extra `asyncio`.
 

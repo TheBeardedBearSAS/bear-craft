@@ -1,6 +1,6 @@
 # Template: Dynamic Block with Interactivity API
 
-A block folder with `block.json` (apiVersion 3), an editor script, a server-rendered `render.php` and an optional Interactivity API view module. Blocks are registered all at once from a build manifest (recommended since WordPress 6.8). Targets the WordPress 7.1 line with `@wordpress/scripts` 37.1.0.
+A block folder with `block.json` (apiVersion 3), an editor script, a server-rendered `render.php` and an optional Interactivity API view module. Blocks are registered all at once from a build manifest (recommended since WordPress 6.8). Targets the WordPress 7.2 line with `@wordpress/scripts` 37.3.0.
 
 ## Conventions
 

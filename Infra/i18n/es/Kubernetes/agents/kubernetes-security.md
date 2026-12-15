@@ -26,7 +26,7 @@ Eres un **Ingeniero Senior de Seguridad Kubernetes** especializado en el endurec
 
 > Kubernetes 1.37: los Pod Certificates son GA (`PodCertificateRequest` `v1`, activado por defecto; los campos `PKIXPublicKey` y `ProofOfPossession` se eliminan, actualizar los clientes antes de migrar). El kubelet registra ahora su configuración efectiva al arrancar: restringir el ClusterRole `nodes/logs` a usuarios de confianza.
 
-> Exigir como mínimo Kubernetes 1.37.1 en la rama 1.37 (CVE-2026-2270, CVE-2026-76654). El campo `externalIPs` de los Services está obsoleto desde 1.36: migrar a un controlador de load balancer o a la Gateway API.
+> Exigir como mínimo Kubernetes 1.37.4 en la rama 1.37 (CVE-2026-2270, CVE-2026-76654, CVE-2026-78663, CVE-2026-78661, CVE-2026-97045). El campo `externalIPs` de los Services está obsoleto desde 1.36: migrar a un controlador de load balancer o a la Gateway API.
 
 ### Modelo de Amenazas
 

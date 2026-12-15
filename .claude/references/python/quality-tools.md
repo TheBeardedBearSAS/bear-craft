@@ -1,7 +1,7 @@
 # Code Quality Tools - Python
 
-> **Version de référence :** Python **3.15 (stable, 3.15.2 — correctif de sécurité du 25 oct. 2026)** — socle minimal 3.14+ (3.14.10).
-> FastAPI **~0.165.x** — Python 3.11+ minimum, Pydantic v2 obligatoire.
+> **Version de référence :** Python **3.15 (stable, 3.15.3 — correctif de sécurité du 8 déc. 2026)** — socle minimal 3.14+ (3.14.11).
+> FastAPI **~0.168.x** — Python 3.11+ minimum, Pydantic v2 obligatoire.
 > Pydantic **>=2.9, 2.14.x recommandé**.
 
 ## Ruff - Fast Python Linter & Formatter
@@ -126,7 +126,7 @@ uv add --dev mypy types-requests
 
 ### mypy 2.0 — Breaking Changes
 
-mypy 2.0 (mai 2026) introduit des changements de défauts et le parallélisme expérimental :
+mypy 2.0 (mai 2026) introduit des changements de défauts et le parallélisme :
 
 | Changement | Avant 2.0 | Depuis 2.0 |
 |------------|-----------|------------|
@@ -135,6 +135,8 @@ mypy 2.0 (mai 2026) introduit des changements de défauts et le parallélisme ex
 | `--allow-redefinition-new` | nom temporaire | renommé `--allow-redefinition` |
 | Support Python 3.9 | supporté | **supprimé** — minimum `--python-version 3.10` |
 | Parallélisme | non disponible | `--num-workers N` (jusqu'à 5x sur gros projets) |
+
+**mypy 2.1 à 2.4 :** depuis 2.4, le parseur natif (basé sur Ruff) est activé par défaut (retour possible avec `--no-native-parser`, suppression de l'ancien parseur prévue début 2027 ; les commentaires de type des variables de `for`/`with` sont ignorés) et le parallélisme n'est plus expérimental (`-n auto` ou `--num-workers N`, ou `num_workers = "auto"` dans `[tool.mypy]` ; il exige le parseur natif ; défaut prévu dans une version future). mypy 2.4 gère Python 3.15 (`sentinel`, imports paresseux).
 
 **Migration depuis mypy 1.x :**
 1. Mettre à jour `mirrors-mypy` en `v2.4.0` dans `.pre-commit-config.yaml`

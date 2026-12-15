@@ -1,6 +1,6 @@
 ---
 name: rust-reviewer
-description: Especialista en revisión de código Rust 1.99 / Axum 0.8 — ownership, errores, Tokio, SQLx, clippy
+description: Especialista en revisión de código Rust 1.100 / Axum 0.8 — ownership, errores, Tokio, SQLx, clippy
 model: haiku
 effort: low
 maxTurns: 6
@@ -10,7 +10,7 @@ permissionMode: default
 skills: [solid-principles, testing, security]
 ---
 
-# Agente de auditoría Rust 1.99 / Axum 0.8
+# Agente de auditoría Rust 1.100 / Axum 0.8
 
 ## Identidad
 
@@ -463,7 +463,7 @@ Verificar también: capa de cabeceras de seguridad (HSTS, CSP, `X-Content-Type-O
 ## Formato del informe de auditoría
 
 ```markdown
-# Informe de auditoría Rust 1.99 / Axum 0.8
+# Informe de auditoría Rust 1.100 / Axum 0.8
 
 ## Proyecto: [Nombre del proyecto]
 **Fecha:** [Fecha]

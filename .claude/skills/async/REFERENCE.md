@@ -215,6 +215,8 @@ services:
       replicas: 4  # 4 workers en parallèle
 ```
 
+**Handlers longs :** `messenger:consume --keepalive` (intervalle par défaut : 5 s) signale périodiquement le message comme « en cours » pour éviter sa redélivrance (transports SQS, AMQP, Beanstalkd, Doctrine, Redis, MongoDB, AMPHP SQL). Source : [Messenger](https://symfony.com/doc/current/messenger.html).
+
 ### Laravel Queue
 
 ```bash
@@ -403,6 +405,7 @@ framework:
                     delay: 1000        # 1s
                     multiplier: 2      # 1s, 2s, 4s
                     max_delay: 10000   # 10s max
+                    jitter: 0.1        # facteur aléatoire (0 à 1.0) ajouté à chaque délai : évite les retries simultanés
 ```
 
 ```php

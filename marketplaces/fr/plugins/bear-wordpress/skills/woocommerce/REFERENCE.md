@@ -1,6 +1,6 @@
 # WooCommerce Extension Reference
 
-> Scope: extending WooCommerce 11.3 (reference 11.3.1, security release; requires WordPress 7.0 and PHP 7.4) from plugins. Complements the WordPress rules; does not repeat them. Out of scope: store operations, hosting, themes for stores beyond block theme basics.
+> Scope: extending WooCommerce 11.3 (reference 11.3.2; declared tested only up to WordPress 7.1.5, so validate on 7.2 before relying on it; requires WordPress 7.0 and PHP 7.4) from plugins. Complements the WordPress rules; does not repeat them. Out of scope: store operations, hosting, themes for stores beyond block theme basics.
 
 ## 1. Dependency and Bootstrap
 

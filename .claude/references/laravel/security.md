@@ -168,14 +168,14 @@ composer update --with-all-dependencies
 composer outdated --direct
 ```
 
-> **Plancher de sécurité :** `laravel/framework` >= 13.45.0 (12.x : >= 12.75.0). 13.44.1 / 12.74.0 corrigent CVE-2026-142610 (haute, DoS par la validation numérique) ; 13.45.0 / 12.75.0 corrigent les avis sur la règle `distinct` (GHSA-jrc9-gpx2-4p3r, GHSA-c7rh-m4h3-jw44, GHSA-w89r-9vfr-qfrm) ; 13.45.0 corrige aussi l'usurpation d'IP avec des proxys de confiance en joker (GHSA-hr84-34m6-4g4j). Source : https://github.com/laravel/framework/security/advisories
+> **Plancher de sécurité :** `laravel/framework` >= 13.46.0 (12.x : >= 12.77.0). 13.44.1 / 12.74.0 corrigent CVE-2026-142610 (haute, DoS par la validation numérique) ; 13.45.0 / 12.75.0 corrigent les avis sur la règle `distinct` (GHSA-jrc9-gpx2-4p3r, GHSA-c7rh-m4h3-jw44, GHSA-w89r-9vfr-qfrm) ; 13.45.0 corrige aussi l'usurpation d'IP avec des proxys de confiance en joker (GHSA-hr84-34m6-4g4j) ; 13.46.0 / 12.76.0 corrigent quatre avis publiés le 2026-12-09 : `X-Forwarded-Prefix` non validé venant de proxys de confiance (injection d'URL dans les URL générées et les liens de réinitialisation de mot de passe : GHSA-584h-q53v-xhgf, GHSA-mgcq-m6gm-6rf9), attributs de balises Vite non échappés (injection HTML : GHSA-ghf7-h74p-xxrm) et épuisement mémoire dans les messages de validation avec clés génériques (GHSA-95r9-r7qm-3h5q) ; l'injection d'opérateur dans la forme à deux arguments de `whereRelation()`, `wherePivot()` et `whereNot()` (GHSA-4829-mfp9-g3rr) est corrigée en 13.46.0 / 12.77.0, d'où le plancher 12.x. Source : https://github.com/laravel/framework/security/advisories
 
 ```json
 // composer.json - Pin versions and use version constraints
 {
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.45",
+        "laravel/framework": "^13.46",
         "laravel/sanctum": "^4.0"
     }
 }

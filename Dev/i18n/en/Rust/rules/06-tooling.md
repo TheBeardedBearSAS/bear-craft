@@ -10,7 +10,7 @@ cargo-chef caches compiled dependencies in a separate layer so that source-only 
 
 ```dockerfile
 # syntax=docker/dockerfile:1
-ARG RUST_VERSION=1.99
+ARG RUST_VERSION=1.100
 FROM docker.io/library/rust:${RUST_VERSION}-slim-bookworm AS chef
 RUN cargo install cargo-chef --locked
 WORKDIR /app
@@ -108,7 +108,7 @@ Named volumes for the registry and `target/` keep rebuilds incremental inside th
 ```toml
 # rust-toolchain.toml
 [toolchain]
-channel = "1.99.1"
+channel = "1.100.1"
 components = ["rustfmt", "clippy", "llvm-tools-preview"]
 profile = "minimal"
 ```
@@ -121,11 +121,14 @@ members = ["crates/*"]
 
 [workspace.package]
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 ```
 
 - Pin an exact stable version for applications; bump deliberately, with the changelog read
-- Rust stable was 1.99.1 at the time of writing (1.99.0 released 2026-10-01); a new stable ships every six weeks
+- Rust stable was 1.100.1 at the time of writing (1.100.0 released 2026-11-12, 1.100.1 on 2026-11-27); a new stable ships every six weeks
+- 1.100 compatibility for an Axum project: the never type is stabilized (`Infallible` is now an alias of `!`, and never type fallback is `!` in all editions), so check `Infallible`-based error handling and generic code relying on the old `()` fallback; closures capture variables more precisely in `if let`, which can surface new borrow errors; Cargo uses a new build directory layout (do not parse `target/` paths, use Cargo's JSON messages)
+- 1.100 Cargo additions worth adopting: the `[lints.cargo]` table with the `cargo::unused_dependencies` lint, and minimum publish age (dependency cooldown, RFC 3923) to delay brand-new crate versions; `cargo install` now uses the lockfile of the `.crate` tarball by default, so `--locked` becomes a no-op
+- 1.100.1 only fixes a regression where some types were no longer inferred as `Iterator`; prefer it to 1.100.0
 - Edition 2024 uses resolver 3 by default for new workspaces; set it explicitly for virtual workspaces
 - `rust-version` documents the MSRV and lets Cargo select compatible dependency versions
 
@@ -281,10 +284,10 @@ See `rules/08-quality-tools.md` for the full pipeline (coverage, audit, mutation
 
 ## Sources
 
-- Rust releases: https://releases.rs/ and https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/
+- Rust releases: https://releases.rs/ and https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/
 - cargo-chef: https://github.com/LukeMathWalker/cargo-chef
 - sqlx-cli (offline mode): https://github.com/launchbadge/sqlx/blob/main/sqlx-cli/README.md
-- crates.io versions (axum 0.8.9, tokio 1.54.1, sqlx 0.9.1, tower-http 0.7.1, cargo-nextest 0.9.152, cargo-deny 0.22.3)
+- crates.io versions (axum 0.8.9, tokio 1.54.2, sqlx 0.9.1, tower-http 0.7.1, cargo-nextest 0.9.152, cargo-deny 0.22.3)
 
 ## Checklist
 

@@ -301,20 +301,20 @@ Claude Code is powerful on its own. Bear Craft makes it **consistent and team-re
 | **Angular** | 22 | `--tech=angular` |
 | **Vue.js** | 3.5+ (3.6 RC Vapor) | `--tech=vuejs` |
 | **Vite** _(community)_ | 8.4 | `--tech=vite` |
-| **Vercel** _(community)_ | 68.7.0 | `--tech=vercel` |
+| **Vercel** _(community)_ | 69.2.0 | `--tech=vercel` |
 | **Tauri** _(community)_ | 2.13 (desktop + mobile) | `--tech=tauri` |
-| **WordPress** _(community)_ | 7.1 (plugins + block themes, WooCommerce opt-in) | `--tech=wordpress` |
+| **WordPress** _(community)_ | 7.2 (plugins + block themes, WooCommerce opt-in) | `--tech=wordpress` |
 | **React Native** | 0.88 (New Architecture) | `--tech=reactnative` |
 | **C# / .NET** | 10 LTS / C# 14 | `--tech=csharp` |
 | **Laravel** | 13.x / PHP 8.3+ (8.5 recommandé) | `--tech=laravel` |
 | **PHP** | 8.6 | `--tech=php` |
 | **Ruby / Rails** | Rails 8.1 / Ruby 4.0 | `--tech=ruby` |
-| **Rust / Axum** | Axum 0.8 / Rust 1.99 | `--tech=rust` |
-| **Paperclip** | 2026.1202.0 | `--tech=paperclip` |
+| **Rust / Axum** | Axum 0.8 / Rust 1.100 | `--tech=rust` |
+| **Paperclip** | 2026.1214.0 | `--tech=paperclip` |
 
-| **Docker** | 29.10.1 | `--tech=docker` |
-| **Coolify** | v4.7.10 | `--tech=coolify` |
-| **Kubernetes** | 1.37.3 | `--tech=kubernetes` |
+| **Docker** | 29.10.2 | `--tech=docker` |
+| **Coolify** | v4.7.11 | `--tech=coolify` |
+| **Kubernetes** | 1.37.4 | `--tech=kubernetes` |
 | **OpenTofu** | 1.13.11 | `--tech=opentofu` |
 | **Ansible** | 2.22.1 | `--tech=ansible` |
 | **Hcloud** | provider 1.70+ / CLI 1.72.1 | `--tech=hcloud` |

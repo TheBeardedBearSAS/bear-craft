@@ -1,7 +1,7 @@
 # Rule 03: Coding Standards
 
-> **Version de référence :** Python **3.15 (stable, 3.15.2 — correctif de sécurité du 25 oct. 2026)** — socle minimal 3.14+ (3.14.10).
-> FastAPI **~0.165.x** — Python 3.11+ minimum, Pydantic v2 obligatoire.
+> **Version de référence :** Python **3.15 (stable, 3.15.3 — correctif de sécurité du 8 déc. 2026)** — socle minimal 3.14+ (3.14.11).
+> FastAPI **~0.168.x** — Python 3.11+ minimum, Pydantic v2 obligatoire.
 > Pydantic **>=2.9, 2.14.x recommandé** — Pydantic v1 incompatible avec Python 3.14.
 
 ## PEP 8 Compliance

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Security floors raised after the 2026-12-15 freshness audit: Docker 29.10.2, Coolify 4.7.11, Kubernetes 1.37.4 (CVE-2026-78663, CVE-2026-78661, CVE-2026-97045), Node.js 22.24.0 / 24.24.0 / 26.15.0, Laravel 13.46.0 / 12.77.0 (five advisories published on 2026-12-09), Python 3.15.3 / 3.14.11 and Angular 22.3.3.
+
+### Added
+
+- **`scripts/collect-freshness-signals.mjs`**: late patch releases are now reported (`gap: patch`, `patches_to_review`) without launching an agent, and a stack can declare a `companion` version. Rust is tracked along with Axum, and Ruby along with Rails.
+
+### Changed
+
+- **Freshness audit 2026-12-15**: Vercel CLI 69.2.0 (requires Node.js 22 or later), WordPress 7.2, Rust 1.100, Paperclip 2026.1214.0, Vue 3.6 rc.19, with the matching breaking changes documented. The OpenTofu S3 backend examples use native locking (`use_lockfile`) instead of DynamoDB.
+- Playwright component testing: the `experimental-ct-*` packages are described as frozen at 1.62.1, not removed.
+
 ## [11.1.2] - 2026-12-14
 
 > Patch release: plugins ship the reference files their skills cite. No breaking change.

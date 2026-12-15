@@ -1,6 +1,6 @@
 # Regla 06: Herramientas
 
-> **Versión de referencia:** Python **3.15 (estable, 3.15.2+)**, mínimo 3.14.10 — Ruff 0.17+, pytest 9.x (elimina soporte Python 3.9).
+> **Versión de referencia:** Python **3.15 (estable, 3.15.3+)**, mínimo 3.14.11 — Ruff 0.17+, pytest 9.x (elimina soporte Python 3.9).
 > **⚠ JIT (PEP 744):** todavía experimental en Python 3.15, **desactivado por defecto**. No depender de él en producción.
 
 Herramientas de Python para calidad de código, pruebas y flujo de trabajo de desarrollo.

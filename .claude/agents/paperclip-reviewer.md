@@ -1,6 +1,6 @@
 ---
 name: paperclip-reviewer
-description: Paperclip 2026.1202.0+ code review specialist — self-hosted AI agent orchestration platform, server-enforced governance, built-in adapters, plugin SDK, tenancy, strict TypeScript, Vitest
+description: Paperclip 2026.1214.0+ code review specialist — self-hosted AI agent orchestration platform, server-enforced governance, built-in adapters, plugin SDK, tenancy, strict TypeScript, Vitest
 model: haiku
 maxTurns: 6
 effort: low
