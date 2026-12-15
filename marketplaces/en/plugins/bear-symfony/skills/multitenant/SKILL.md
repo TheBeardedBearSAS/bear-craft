@@ -7,4 +7,4 @@ description: "Règle 08 : Multitenant - Isolation et Sécurité. Use when workin
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/multitenant.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/multitenant.md for detailed documentation.

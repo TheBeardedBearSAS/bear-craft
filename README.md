@@ -32,6 +32,18 @@ Plus **11 stack-specific reviewers** (@symfony-reviewer, @react-reviewer, @pytho
 
 A comprehensive framework for AI-assisted development with [Claude Code](https://claude.ai/code). Install standardized rules, agents, and commands for your projects across multiple technology stacks — **33 specialized agents (+39 infra agents on-demand), 82 commands across 18 namespaces, 55 skills**, all token-optimized via `context: fork` and sub-agent model routing.
 
+## What's New in v11.1.2
+
+**Patch release (2026-12-14):** installed plugins (`bear-symfony`, `bear-common`, `bear-flutter`, `bear-reactnative`) now ship the reference files their skills cite by relative paths (480 broken citations before); a new `npm run lint:plugins` check guards it in CI. See the [CHANGELOG](CHANGELOG.md).
+
+## What's New in v11.1.1
+
+**Patch release (2026-12-12):** `bear-craft update` no longer overwrites a customised `.github/PULL_REQUEST_TEMPLATE.md`: files under `.github/` belong to the project, an existing one is kept and reported as `[KEEP]`. See the [CHANGELOG](CHANGELOG.md).
+
+## What's New in v11.1.0
+
+**Minor release (2026-12-12):** `/bear-workflow:implement --sync` and `/bear-workflow:status --sync` move stories whose PR was merged from `review` to `done` (the merge counts as approval); `/bear-workflow:retro N --close` closes a sprint explicitly (archive, carried-over tasks, next command); backups of `.claude/` and `settings.json` now live under `~/.cache/bear-craft/backups/` instead of the project, so `git add -A` no longer commits them, and `doctor` flags backups git already tracks. See the [CHANGELOG](CHANGELOG.md).
+
 ## What's New in v11.0.1
 
 **Patch release (2026-12-09):** `install-from-config.sh` now honours `--force`, `--preserve-config` and `--backup`; Agent Teams cost estimates use the current prices (Opus 5.5 fast mode is 2x, not 6x); MCP recipes install pinned PyPI packages; stack guidance follows the 2026-12-03 and 2026-12-07 freshness audits. See the [CHANGELOG](CHANGELOG.md).

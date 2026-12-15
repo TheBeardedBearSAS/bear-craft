@@ -14,7 +14,10 @@ let target;
 let n = 0;
 
 const install = (...args) =>
-  spawnSync('bash', [SCRIPT, '--rules-only', '--lang=en', ...args, target], { encoding: 'utf8' });
+  spawnSync('bash', [SCRIPT, '--rules-only', '--lang=en', ...args, target], {
+    encoding: 'utf8',
+    env: { ...process.env, BEAR_CRAFT_BACKUP_DIR: path.join(ROOT, 'backups') },
+  });
 const settingsPath = () => path.join(target, '.claude/settings.json');
 const readSettings = () => JSON.parse(fs.readFileSync(settingsPath(), 'utf8'));
 const commands = (settings, event) => (settings.hooks?.[event] ?? []).flatMap((g) => g.hooks.map((h) => h.command));
@@ -117,8 +120,13 @@ describe('install-common-rules.sh --hooks', { timeout: 60000 }, () => {
     fs.mkdirSync(path.join(target, '.claude'), { recursive: true });
     fs.writeFileSync(settingsPath(), '{"env":{"A":"1"}}\n');
     expect(install('--backup').status).toBe(0);
-    const backups = fs.readdirSync(path.join(target, '.claude')).filter((f) => f.startsWith('settings.json.backup.'));
-    expect(backups).toHaveLength(1);
+    // #346: outside the project, so `git add -A` cannot commit it.
+    expect(fs.readdirSync(path.join(target, '.claude')).filter((f) => f.includes('backup'))).toEqual([]);
+    const saved = fs.readdirSync(path.join(ROOT, 'backups')).flatMap((project) =>
+      fs.readdirSync(path.join(ROOT, 'backups', project)).map((run) => path.join(ROOT, 'backups', project, run, '.claude', 'settings.json'))
+    );
+    expect(saved).toHaveLength(1);
+    expect(fs.readFileSync(saved[0], 'utf8')).toBe('{"env":{"A":"1"}}\n');
   });
 
   it('refuse une valeur invalide', () => {

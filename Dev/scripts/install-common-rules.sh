@@ -49,6 +49,7 @@ VERSION=$(get_bear_craft_version)
 # Shared UI (colors + logging)
 # shellcheck source=lib/shell-ui.sh
 source "${SCRIPT_DIR}/lib/shell-ui.sh"
+source "${SCRIPT_DIR}/lib/backup-dir.sh"
 source "${SCRIPT_DIR}/lib/stack-profiles.sh"
 source "${SCRIPT_DIR}/lib/legacy-commands.sh"
 
@@ -59,6 +60,8 @@ dry_run=false
 backup=false
 interactive=false
 preserve_config=false
+# Set while installing files the project owns (.github templates): an existing file is never overwritten (#352).
+keep_existing=false
 rules_only=false
 agents_only=false
 commands_only=false
@@ -335,12 +338,15 @@ parse_args() {
 create_backup() {
     local file="$1"
     if [[ -f "$file" ]]; then
-        local backup_file="${file}.backup.$(date +%Y%m%d_%H%M%S)"
+        # Outside the project: a copy left in .claude/ is committed by `git add -A` (#346).
         if $dry_run; then
-            log_dry_run "Backup: $file -> $backup_file"
+            log_dry_run "Backup: $file -> $(bear_backup_root)"
         else
-            cp "$file" "$backup_file"
-            log_info "${MSG_BACKUP_CREATED} $backup_file"
+            # One folder per run; files keep their path relative to the project.
+            [[ -n "${BACKUP_RUN_DIR:-}" ]] || BACKUP_RUN_DIR="$(bear_backup_dir "$target_dir")" || return 0
+            local saved="$BACKUP_RUN_DIR/${file#"$target_dir"/}"
+            mkdir -p "$(dirname "$saved")" && cp "$file" "$saved"
+            log_info "${MSG_BACKUP_CREATED} $saved"
         fi
     fi
 }
@@ -369,6 +375,13 @@ copy_file() {
 
     # Check if file already exists
     if [[ -f "$dest" ]]; then
+        if $keep_existing; then
+            if ! cmp -s "$src" "$dest"; then
+                log_info "[KEEP] $relative_dest left as is (user file)"
+            fi
+            ((++files_skipped))
+            return 0
+        fi
         if [[ "$action" == "install" ]] && ! $force; then
             log_warning "${MSG_SKIPPING} $relative_dest"
             ((++files_skipped))
@@ -568,6 +581,7 @@ install_templates() {
     fi
 
     if [[ -n "$src_templates" ]]; then
+        keep_existing=true
         # PR Template (check lang first, then base)
         local pr_template=""
         if [[ -f "$lang_templates/pull-request-template.md" ]]; then
@@ -589,6 +603,7 @@ install_templates() {
         if [[ -n "$issue_dir" ]]; then
             copy_directory "$issue_dir" "$dest_templates/ISSUE_TEMPLATE" "*.md"
         fi
+        keep_existing=false
     else
         log_warning "${MSG_TEMPLATES_NOT_FOUND}"
     fi

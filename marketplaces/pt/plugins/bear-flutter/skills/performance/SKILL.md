@@ -7,4 +7,4 @@ description: Performance Flutter. Use when optimizing performance or profiling c
 
 This skill provides guidelines and best practices.
 
-See ../../references/flutter/performance.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/flutter/performance.md for detailed documentation.

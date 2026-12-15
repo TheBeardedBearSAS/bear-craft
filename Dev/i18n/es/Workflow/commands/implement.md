@@ -1,7 +1,7 @@
 ---
 name: workflow-implement
 description: "Fase de Implementación - desarrollo TDD/BDD de un sprint, epic, story o la cola batch"
-argument-hint: "[<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run]"
+argument-hint: "[<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run] [--sync]"
 arguments:
   - name: sprint
     description: Número de sprint, "next" o "current" (por defecto - sprint actual)
@@ -28,7 +28,7 @@ Ejecutar la fase de Implementación: desarrollo sprint por sprint (o epic / stor
 ## Uso
 
 ```bash
-/bear-workflow:implement [<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run]
+/bear-workflow:implement [<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run] [--sync]
 ```
 
 | Modo / flag | Qué hace | Sustituye a |
@@ -41,6 +41,7 @@ Ejecutar la fase de Implementación: desarrollo sprint por sprint (o epic / stor
 | `--parallel N` | Ejecuta hasta N stories independientes en paralelo delegando en `/bear-team:delivery --phase=implementation` | `/bear-workflow:implement --queue --parallel N` |
 | `--auto` | Empieza de inmediato, sin pedir confirmación | `--auto` |
 | `--dry-run` | Previsualiza el plan de ejecución; no se modifica nada | `--dry-run` |
+| `--sync` | Detecta las PR fusionadas de las stories en `review` y las pasa a `done` (ver «Sincronización de merges») | - |
 
 **Fuente única de verdad:** todo cambio de estado se escribe en `.bmad/sprint-status.yaml` (esquema: `.claude/templates/project/sprint-status.md`) - transiciones de stories, `tdd_phase`, estados de las tareas, `tasks.completed` y `history`. Los archivos markdown solo llevan contenido, nunca el estado.
 
@@ -260,6 +261,40 @@ sprint-review.md generated, sprint-retro.md template ready
 ```
 
 Próximas acciones: `/bear-workflow:review`, `/bear-workflow:retro`, `/bear-workflow:implement <N+1>` o `/bear-workflow:status`.
+
+## Sincronización de merges (`--sync`)
+
+`--sync` no desarrolla nada: detecta las PR fusionadas y cierra las stories correspondientes (#345). Ejecútalo tras un merge o al inicio de una sesión; `/bear-workflow:status --sync` ejecuta este mismo procedimiento. Con `--story <US-ID>` solo se trata esa story; con `--dry-run` se muestra el plan sin escribir nada.
+
+Para cada story en `review` de `.bmad/sprint-status.yaml`:
+
+1. **Encontrar la PR:** `review.pr` si existe; si no, `gh pr list --state all --search "<US-ID>" --json number,state,title`. Debe haber exactamente una PR; cero o varias: la story sigue en `review` y se lista como «PR no encontrada o ambigua».
+2. **Leer su estado:** `gh pr view <N> --json state,mergeCommit,mergedAt,number`.
+3. **Decidir:** `MERGED`: paso 4; `OPEN`: sin cambios («a la espera del merge»); `CLOSED` sin merge: sin cambios («PR cerrada sin merge»). Si `gh` no está instalado o no está autenticado, no se escribe nada y el comando lo indica.
+4. **Escribir** (story fusionada):
+
+```yaml
+status: "done"
+previous_status: "review"
+merged_at: "2026-12-11T10:00:00Z"   # mergedAt de la PR
+merge_sha: "c7eb90b5..."            # mergeCommit.oid
+review:
+  pr: 348
+  approved: true                    # el merge equivale a la aprobación
+  approved_by: merge
+  approved_at: "2026-12-11T10:00:00Z"
+history:                            # + una entrada
+  - { timestamp: "<date -u +%Y-%m-%dT%H:%M:%SZ>", from: "review", to: "done", by: "sync", reason: "PR #348 merged" }
+```
+
+5. **Una revisión formal prevalece:** si `review.approved: true` ya existe (con su `approved_by` y su `approved_at`), esos tres campos no se modifican; solo se completa `review.pr` si falta.
+6. **Idempotente:** una story ya en `done` no se vuelve a tocar; ejecutarlo dos veces no produce ningún diff.
+
+Después: progreso de las EPIC (estado derivado), regeneración de `board.md`, reglas `routing.auto_transitions` e informe:
+
+```
+sync: US-001 -> done (PR #348, c7eb90b5)  |  US-002 a la espera del merge (PR #351)  |  US-003 PR no encontrada
+```
 
 ## Orden de procesamiento de las tareas
 

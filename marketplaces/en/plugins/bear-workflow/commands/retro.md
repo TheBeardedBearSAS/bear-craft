@@ -13,8 +13,51 @@ $ARGUMENTS
 Arguments:
 - Sprint number
 - (Optional) Retro format (starfish, 4L, sailboat, start-stop-continue)
+- (Optional) `--close`: close the sprint (see "Sprint closure")
 
 Example: `/bear-workflow:retro 5 starfish`
+Closure: `/bear-workflow:retro 5 --close`
+
+## Sprint closure (`--close`)
+
+`/bear-workflow:retro {N} --close` is the **only** step that closes a sprint. It does not facilitate a retrospective: run it after `sprint-retro.md`. It writes only the keys below, in `.bmad/sprint-status.yaml` (the `sprint-status.md` template documents them); neither `/bear-workflow:review` nor the retrospective closes the sprint.
+
+<!-- closure:replayable -->
+**Replayable**: if `metadata.closed_date` is already set and `archived_sprints.sprint-{N}` exists, change nothing and print the report. If the closure was interrupted (archive written, `closed_date` missing), replaying it finishes the job: `metadata.closed_date` is therefore written **last**.
+
+Steps:
+
+1. Check that sprint `{N}` is the active sprint (`metadata.sprint_id`). Otherwise stop with a clear message.
+2. Real date of the day: `date -u +%Y-%m-%d` (never a placeholder).
+3. `done` stories of the sprint: remove them from `stories` and record them in `archived_sprints.sprint-{N}` (`name`, `epic` if any, `closed_date`, `points_committed`, `points_delivered`, `stories` with `<id>: { status: "done", points }`).
+4. Unfinished stories: keep them in `stories` with `sprint_id: null` (backlog), or the next sprint's id if the user says so.
+5. Cross-cutting tasks not `done` (`cross_cutting_tasks`): leave them in place, they are carried over; do not archive them.
+6. Write `metadata.closed_date` last. It is the **only** closed marker: do not add a `status: closed` anywhere else.
+
+```yaml
+metadata:
+  closed_date: "YYYY-MM-DD"   # the only closed marker, written last
+archived_sprints:
+  sprint-{N}:
+    name: "..."
+    closed_date: "YYYY-MM-DD"
+    points_committed: 21
+    points_delivered: 18
+    stories:
+      US-001: { status: "done", points: 5 }
+```
+
+Report printed:
+
+```
+✅ Sprint {N} closed on {date}
+Archived: {done stories}  ({points_delivered}/{points_committed} pts)
+Carried over: {unfinished stories} → {backlog | sprint N+1}
+Cross-cutting tasks carried over: {TASK-xxx, ...}
+→ /bear-workflow:start {N+1}
+```
+
+Never delete detailed history outside `archived_sprints` without recording it there first.
 
 ## MISSION
 

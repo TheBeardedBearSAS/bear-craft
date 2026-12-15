@@ -43,11 +43,15 @@ import { spawnSync } from 'child_process';
 describe('runUpdate', () => {
   let tempDir;
   let cliRoot;
+  let backupRoot;
   let consoleSpy;
 
   beforeEach(() => {
     tempDir = mkdtempSync(join(tmpdir(), 'bear-craft-update-'));
     cliRoot = mkdtempSync(join(tmpdir(), 'bear-craft-cli-'));
+    // Never write backups to the real home (#346).
+    backupRoot = mkdtempSync(join(tmpdir(), 'bear-craft-backups-'));
+    vi.stubEnv('BEAR_CRAFT_BACKUP_DIR', backupRoot);
     consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
     process.exitCode = undefined;
     spawnSync.mockClear();
@@ -60,6 +64,8 @@ describe('runUpdate', () => {
   afterEach(() => {
     rmSync(tempDir, { recursive: true, force: true });
     rmSync(cliRoot, { recursive: true, force: true });
+    rmSync(backupRoot, { recursive: true, force: true });
+    vi.unstubAllEnvs();
     consoleSpy.mockRestore();
     process.exitCode = undefined;
   });
@@ -443,6 +449,77 @@ describe('runUpdate', () => {
     const output = consoleSpy.mock.calls.map((c) => c[0]).join('\n');
     expect(output).toContain('Update failed');
     expect(process.exitCode).toBe(1);
+  });
+
+  // #346 — backups used to sit in the project (210 files committed by `git add -A`)
+  describe('backups outside the project (#346)', () => {
+    const filesUnder = (dir) =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? filesUnder(join(dir, e.name)) : [join(dir, e.name)]
+      );
+
+    it('snapshots .claude/ under the backup root while the scripts run, then drops it', () => {
+      mkdirSync(join(tempDir, '.claude'));
+      writeFileSync(join(tempDir, '.claude', 'BEFORE.txt'), 'original-content');
+      mkdirSync(join(cliRoot, 'Dev', 'scripts'), { recursive: true });
+      writeFileSync(join(cliRoot, 'Dev', 'scripts', 'install-common-rules.sh'), '#!/bin/bash');
+
+      let during;
+      spawnSync.mockImplementation(() => {
+        const saved = filesUnder(backupRoot);
+        during = { project: readdirSync(tempDir), saved, content: saved.map((f) => readFileSync(f, 'utf8')) };
+        return { status: 0, stdout: '', stderr: '' };
+      });
+
+      runUpdate(tempDir, {}, cliRoot);
+
+      expect(during.project.filter((e) => /backup/.test(e))).toEqual([]);
+      expect(during.saved).toHaveLength(1);
+      expect(during.saved[0].endsWith(join('.claude', 'BEFORE.txt'))).toBe(true);
+      expect(during.content).toEqual(['original-content']);
+      expect(filesUnder(backupRoot)).toEqual([]);
+    });
+
+    it('restores by copy from the backup root, and leaves nothing behind', () => {
+      mkdirSync(join(tempDir, '.claude'));
+      writeFileSync(join(tempDir, '.claude', 'BEFORE.txt'), 'original-content');
+      mkdirSync(join(cliRoot, 'Dev', 'scripts'), { recursive: true });
+      writeFileSync(join(cliRoot, 'Dev', 'scripts', 'install-common-rules.sh'), '#!/bin/bash');
+      spawnSync.mockImplementation(() => {
+        writeFileSync(join(tempDir, '.claude', 'PARTIAL.txt'), 'x');
+        return { status: 1, stdout: '', stderr: 'Boom' };
+      });
+
+      runUpdate(tempDir, {}, cliRoot);
+
+      expect(readFileSync(join(tempDir, '.claude', 'BEFORE.txt'), 'utf8')).toBe('original-content');
+      expect(existsSync(join(tempDir, '.claude', 'PARTIAL.txt'))).toBe(false);
+      expect(filesUnder(backupRoot)).toEqual([]);
+    });
+
+    it('keeps the backups of earlier versions out of git in a git work tree', () => {
+      mkdirSync(join(tempDir, '.claude'));
+      mkdirSync(join(tempDir, '.git'));
+      mkdirSync(join(cliRoot, 'Dev', 'scripts'), { recursive: true });
+      writeFileSync(join(cliRoot, 'Dev', 'scripts', 'install-common-rules.sh'), '#!/bin/bash');
+
+      runUpdate(tempDir, {}, cliRoot);
+      runUpdate(tempDir, {}, cliRoot);
+
+      const lines = readFileSync(join(tempDir, '.gitignore'), 'utf8').split('\n');
+      expect(lines).toContain('.claude-backup-*/');
+      expect(lines.filter((l) => l === '.claude-backup-*/')).toHaveLength(1);
+    });
+
+    it('does not create a .gitignore outside a git work tree', () => {
+      mkdirSync(join(tempDir, '.claude'));
+      mkdirSync(join(cliRoot, 'Dev', 'scripts'), { recursive: true });
+      writeFileSync(join(cliRoot, 'Dev', 'scripts', 'install-common-rules.sh'), '#!/bin/bash');
+
+      runUpdate(tempDir, {}, cliRoot);
+
+      expect(existsSync(join(tempDir, '.gitignore'))).toBe(false);
+    });
   });
 
   // CC-REL-14 — rollback on partial failure

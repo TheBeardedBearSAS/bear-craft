@@ -1,7 +1,7 @@
 ---
 name: workflow-implement
 description: "Executar a fase de Implementação - desenvolvimento TDD/BDD de sprint, epic, story ou fila batch"
-argument-hint: "[<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run]"
+argument-hint: "[<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run] [--sync]"
 arguments:
   - name: sprint
     description: Número do sprint, "next" ou "current" (padrão - sprint atual)
@@ -28,7 +28,7 @@ Executar a fase de Implementação: desenvolvimento sprint a sprint (ou epic / s
 ## Uso
 
 ```bash
-/bear-workflow:implement [<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run]
+/bear-workflow:implement [<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run] [--sync]
 ```
 
 | Modo / flag | O que faz | Substitui |
@@ -41,6 +41,7 @@ Executar a fase de Implementação: desenvolvimento sprint a sprint (ou epic / s
 | `--parallel N` | Executa até N stories independentes em paralelo, delegando a `/bear-team:delivery --phase=implementation` | `/bear-workflow:implement --queue --parallel N` |
 | `--auto` | Começa imediatamente, sem pedir confirmação | `--auto` |
 | `--dry-run` | Pré-visualiza o plano de execução; nada é alterado | `--dry-run` |
+| `--sync` | Detecta as PRs mescladas das stories em `review` e as move para `done` (ver «Sincronização de merges») | - |
 
 **Fonte única de verdade:** toda mudança de status é escrita em `.bmad/sprint-status.yaml` (esquema: `.claude/templates/project/sprint-status.md`) - transições de stories, `tdd_phase`, status das tarefas, `tasks.completed` e `history`. Os arquivos markdown carregam apenas conteúdo, nunca o status.
 
@@ -260,6 +261,40 @@ sprint-review.md generated, sprint-retro.md template ready
 ```
 
 Próximas ações: `/bear-workflow:review`, `/bear-workflow:retro`, `/bear-workflow:implement <N+1>` ou `/bear-workflow:status`.
+
+## Sincronização de merges (`--sync`)
+
+`--sync` não desenvolve nada: detecta as PRs mescladas e fecha as stories correspondentes (#345). Execute-o após um merge ou no início de uma sessão; `/bear-workflow:status --sync` executa este mesmo procedimento. Com `--story <US-ID>`, apenas essa story é tratada; com `--dry-run`, o plano é exibido sem escrever nada.
+
+Para cada story em `review` de `.bmad/sprint-status.yaml`:
+
+1. **Encontrar a PR:** `review.pr` se existir; caso contrário, `gh pr list --state all --search "<US-ID>" --json number,state,title`. É preciso exatamente uma PR; zero ou várias: a story permanece em `review` e é listada como «PR não encontrada ou ambígua».
+2. **Ler seu estado:** `gh pr view <N> --json state,mergeCommit,mergedAt,number`.
+3. **Decidir:** `MERGED`: passo 4; `OPEN`: sem alteração («aguardando o merge»); `CLOSED` sem merge: sem alteração («PR fechada sem merge»). Se `gh` não estiver instalado ou autenticado, nada é escrito e o comando avisa.
+4. **Escrever** (story mesclada):
+
+```yaml
+status: "done"
+previous_status: "review"
+merged_at: "2026-12-11T10:00:00Z"   # mergedAt da PR
+merge_sha: "c7eb90b5..."            # mergeCommit.oid
+review:
+  pr: 348
+  approved: true                    # o merge vale como aprovação
+  approved_by: merge
+  approved_at: "2026-12-11T10:00:00Z"
+history:                            # + uma entrada
+  - { timestamp: "<date -u +%Y-%m-%dT%H:%M:%SZ>", from: "review", to: "done", by: "sync", reason: "PR #348 merged" }
+```
+
+5. **Uma revisão formal prevalece:** se `review.approved: true` já existe (com seu `approved_by` e seu `approved_at`), esses três campos não são alterados; apenas `review.pr` é completado se faltar.
+6. **Idempotente:** uma story já em `done` nunca é tocada de novo; executar duas vezes não produz nenhum diff.
+
+Em seguida: progresso das EPICs (status derivado), regeneração de `board.md`, regras `routing.auto_transitions` e relatório:
+
+```
+sync: US-001 -> done (PR #348, c7eb90b5)  |  US-002 aguardando o merge (PR #351)  |  US-003 PR não encontrada
+```
 
 ## Ordem de processamento das tarefas
 

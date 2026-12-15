@@ -39,11 +39,12 @@ function run(...options) {
     `settings:\n  default_lang: "fr"\nprojects:\n  - name: demo\n    root: ${project}\n    common: true\n    modules:\n      - path: .\n        tech: [symfony, docker]\n`
   );
   const calls = path.join(root, 'calls.log');
+  const backups = path.join(root, 'backups');
   const result = spawnSync('bash', [SCRIPT, ...options, config], {
     encoding: 'utf8',
-    env: { ...process.env, PATH: `${root}:${process.env.PATH}`, CALLS: calls },
+    env: { ...process.env, PATH: `${root}:${process.env.PATH}`, CALLS: calls, BEAR_CRAFT_BACKUP_DIR: backups },
   });
-  return { result, project, calls: fs.existsSync(calls) ? read(calls).split('\n') : [] };
+  return { result, project, backups, calls: fs.existsSync(calls) ? read(calls).split('\n') : [] };
 }
 
 describe.skipIf(!hasYq)('install-from-config.sh', { timeout: 60000 }, () => {
@@ -69,12 +70,13 @@ describe.skipIf(!hasYq)('install-from-config.sh', { timeout: 60000 }, () => {
     expect(read(path.join(project, '.claude/references/symfony/project-context.md'))).toBe('my context');
   });
 
-  it('copies .claude before any change with --backup', () => {
-    const { project } = run('--force', '--backup');
+  it('copies .claude before any change with --backup, outside the project (#346)', () => {
+    const { project, backups } = run('--force', '--backup');
 
-    const backups = fs.readdirSync(project).filter((n) => n.startsWith('.claude-backup-'));
-    expect(backups).toHaveLength(1);
-    expect(read(path.join(project, backups[0], 'CLAUDE.md'))).toBe('mine');
+    expect(fs.readdirSync(project).filter((n) => n.includes('backup'))).toEqual([]);
+    const [projectDir] = fs.readdirSync(backups);
+    const [stamp] = fs.readdirSync(path.join(backups, projectDir));
+    expect(read(path.join(backups, projectDir, stamp, '.claude', 'CLAUDE.md'))).toBe('mine');
   });
 
   it('leaves nothing behind in dry run', () => {

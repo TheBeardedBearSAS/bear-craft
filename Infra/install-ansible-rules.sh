@@ -22,6 +22,7 @@ lang="en"
 # Shared UI library
 source "${SCRIPT_DIR}/../Dev/scripts/lib/shell-ui.sh"
 source "${SCRIPT_DIR}/../Dev/scripts/lib/legacy-commands.sh"
+source "${SCRIPT_DIR}/../Dev/scripts/lib/backup-dir.sh"
 
 # ============================================================================
 # FUNCTIONS
@@ -129,19 +130,21 @@ detect_installation() {
 create_backup() {
     local target_dir="$1"
     local dry_run="$2"
-    local backup_dir="${target_dir}/.claude-backup-ansible-$(date +%Y%m%d-%H%M%S)"
+    local backup_dir="$(bear_backup_root)"
 
     if [[ -d "${target_dir}/.claude/commands/bear-${TECH_NAMESPACE}" ]] || [[ -d "${target_dir}/.claude/agents" ]]; then
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Backup Ansible files to ${backup_dir}"
         else
-            mkdir -p "${backup_dir}/commands"
-            mkdir -p "${backup_dir}/agents"
-            cp -r "${target_dir}/.claude/commands/bear-${TECH_NAMESPACE}" "${backup_dir}/commands/" 2>/dev/null || true
+            # Outside the project: a copy left in the work tree is committed by `git add -A` (#346).
+            backup_dir="$(bear_backup_dir "$target_dir")" || return 0
+            mkdir -p "${backup_dir}/.claude/commands"
+            mkdir -p "${backup_dir}/.claude/agents"
+            cp -r "${target_dir}/.claude/commands/bear-${TECH_NAMESPACE}" "${backup_dir}/.claude/commands/" 2>/dev/null || true
             # Only backup ansible-related agents
             for agent in ansible-architect ansible-deployment ansible-debug ansible-security ansible-quality; do
                 if [[ -f "${target_dir}/.claude/agents/${agent}.md" ]]; then
-                    cp "${target_dir}/.claude/agents/${agent}.md" "${backup_dir}/agents/"
+                    cp "${target_dir}/.claude/agents/${agent}.md" "${backup_dir}/.claude/agents/"
                 fi
             done
             log_success "Backup created: ${backup_dir}"

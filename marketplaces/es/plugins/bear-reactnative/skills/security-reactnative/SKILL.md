@@ -7,6 +7,6 @@ description: Seguridad React Native. Use when reviewing security, implementing a
 
 This skill provides guidelines and best practices.
 
-See ../../references/reactnative/security.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/security.md for detailed documentation.
 
 **Estándares móviles:** OWASP MASVS y MASTG ([mas.owasp.org](https://mas.owasp.org/)).

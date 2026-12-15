@@ -1,7 +1,7 @@
 ---
 name: workflow-implement
 description: "Implementierungsphase durchführen - TDD/BDD-Entwicklung von Sprint, Epic, Story oder Batch-Queue"
-argument-hint: "[<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run]"
+argument-hint: "[<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run] [--sync]"
 arguments:
   - name: sprint
     description: Sprint-Nummer, "next" oder "current" (Standard - aktueller Sprint)
@@ -28,7 +28,7 @@ Die Implementierungsphase durchführen: Entwicklung Sprint für Sprint (oder Epi
 ## Verwendung
 
 ```bash
-/bear-workflow:implement [<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run]
+/bear-workflow:implement [<N>|--epic <EPIC>|--story <US-ID>|--queue] [--resume] [--parallel N] [--auto] [--dry-run] [--sync]
 ```
 
 | Modus / Flag | Wirkung | Ersetzt |
@@ -41,6 +41,7 @@ Die Implementierungsphase durchführen: Entwicklung Sprint für Sprint (oder Epi
 | `--parallel N` | Führt bis zu N unabhängige Stories parallel aus, indem an `/bear-team:delivery --phase=implementation` delegiert wird | `/bear-workflow:implement --queue --parallel N` |
 | `--auto` | Startet sofort, ohne Bestätigungsabfrage | `--auto` |
 | `--dry-run` | Zeigt eine Vorschau des Ausführungsplans; nichts wird geändert | `--dry-run` |
+| `--sync` | Erkennt gemergte PRs von Stories in `review` und setzt sie auf `done` (siehe „Merge-Synchronisierung“) | - |
 
 **Einzige Wahrheitsquelle:** Jede Statusänderung wird in `.bmad/sprint-status.yaml` geschrieben (Schema: `${CLAUDE_PLUGIN_ROOT}/templates/project/sprint-status.md`) - Story-Übergänge, `tdd_phase`, Task-Status, `tasks.completed` und `history`. Markdown-Dateien enthalten nur Inhalt, niemals den Status.
 
@@ -260,6 +261,40 @@ sprint-review.md generated, sprint-retro.md template ready
 ```
 
 Nächste Schritte: `/bear-workflow:review`, `/bear-workflow:retro`, `/bear-workflow:implement <N+1>` oder `/bear-workflow:status`.
+
+## Merge-Synchronisierung (`--sync`)
+
+`--sync` entwickelt nichts: Es erkennt gemergte PRs und schließt die zugehörigen Stories (#345). Nach einem Merge oder zu Sitzungsbeginn ausführen; `/bear-workflow:status --sync` führt dieselbe Prozedur aus. Mit `--story <US-ID>` wird nur diese Story behandelt; mit `--dry-run` wird der Plan angezeigt, ohne etwas zu schreiben.
+
+Für jede Story in `review` in `.bmad/sprint-status.yaml`:
+
+1. **PR finden:** `review.pr`, falls vorhanden, sonst `gh pr list --state all --search "<US-ID>" --json number,state,title`. Es muss genau eine PR geben; null oder mehrere: Die Story bleibt in `review` und wird als „PR nicht gefunden oder mehrdeutig“ aufgeführt.
+2. **Zustand lesen:** `gh pr view <N> --json state,mergeCommit,mergedAt,number`.
+3. **Entscheiden:** `MERGED`: Schritt 4; `OPEN`: unverändert („wartet auf Merge“); `CLOSED` ohne Merge: unverändert („PR ohne Merge geschlossen“). Fehlt `gh` oder ist es nicht authentifiziert, wird nichts geschrieben und der Befehl meldet es.
+4. **Schreiben** (gemergte Story):
+
+```yaml
+status: "done"
+previous_status: "review"
+merged_at: "2026-12-11T10:00:00Z"   # mergedAt der PR
+merge_sha: "c7eb90b5..."            # mergeCommit.oid
+review:
+  pr: 348
+  approved: true                    # der Merge gilt als Freigabe
+  approved_by: merge
+  approved_at: "2026-12-11T10:00:00Z"
+history:                            # + ein Eintrag
+  - { timestamp: "<date -u +%Y-%m-%dT%H:%M:%SZ>", from: "review", to: "done", by: "sync", reason: "PR #348 merged" }
+```
+
+5. **Ein formales Review hat Vorrang:** Existiert `review.approved: true` bereits (mit `approved_by` und `approved_at`), bleiben diese drei Felder unverändert; nur `review.pr` wird ergänzt, falls es fehlt.
+6. **Idempotent:** Eine bereits `done` gesetzte Story wird nie erneut angefasst; ein zweiter Lauf erzeugt kein Diff.
+
+Danach: EPIC-Fortschritt (abgeleiteter Status), Neuerzeugung von `board.md`, Regeln `routing.auto_transitions` und ein Bericht:
+
+```
+sync: US-001 -> done (PR #348, c7eb90b5)  |  US-002 wartet auf Merge (PR #351)  |  US-003 PR nicht gefunden
+```
 
 ## Verarbeitungsreihenfolge der Tasks
 

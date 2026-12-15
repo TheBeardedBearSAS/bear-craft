@@ -240,6 +240,15 @@ const REF_RE = new RegExp(
   'g'
 );
 
+/**
+ * Références relatives (`../../references/<stack>/x.md` dans les SKILL.md) : valides dans `.claude/`,
+ * mais le fichier cité n'était pas embarqué (le plugin cassé en cache). Même résolution que REF_RE.
+ */
+const REL_REF_RE = new RegExp(
+  String.raw`(?<![\w.$}/-])((?:\.\.\/)+)(rules|references|templates|checklists)\/([A-Za-z0-9_./-]*)`,
+  'g'
+);
+
 /** Dossiers de recherche d'un plugin : sa propre installation, ses couches de base, puis common et project. */
 function universeFor(name, installs) {
   const base = Object.entries(TECH_REGISTRY)
@@ -280,8 +289,24 @@ function buildPlugin(name, owned, installs, ctx, unresolved) {
   for (const [rel, abs] of owned.agents) put(rel, abs);
   for (const [rel, abs] of owned.skills) put(rel, abs);
 
+  // `../../<dir>/x` cité depuis `from` : résolu contre l'arbre du plugin (même disposition que `.claude/`).
+  const rewriteRelative = (text, from) =>
+    text.replace(REL_REF_RE, (match, ups, dir, rest) => {
+      const trimmed = trimTrailingPathPunctuation(rest);
+      const tail = rest.slice(trimmed.length);
+      const report = (cause) => unresolved.push({ plugin: name, from, ref: `${ups}${dir}/${rest}`, cause });
+      if (!trimmed || !/\.[A-Za-z0-9]+$/.test(trimmed)) return match; // dossier ou exemple de code : pas une citation de fichier
+      const rel = path.posix.normalize(path.posix.join(path.posix.dirname(from), `${ups}${dir}/${trimmed}`));
+      if (rel.startsWith('../') || !REF_DIRS.includes(rel.split('/')[0])) return (report('outside-plugin'), match);
+      const found = lookup(rel);
+      if (found?.ambiguous) return (report('ambiguous'), match);
+      if (!found) return (report('missing'), match);
+      put(rel, found.abs);
+      return `\${CLAUDE_PLUGIN_ROOT}/${rel}${tail}`;
+    });
+
   const rewrite = (text, from) =>
-    text.replace(REF_RE, (match, at, dir, rest, offset, whole) => {
+    rewriteRelative(text, from).replace(REF_RE, (match, at, dir, rest, offset, whole) => {
       const next = whole[offset + match.length];
       const trimmed = trimTrailingPathPunctuation(rest);
       const tail = rest.slice(trimmed.length);

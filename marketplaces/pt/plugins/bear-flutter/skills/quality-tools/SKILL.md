@@ -7,4 +7,4 @@ description: Ferramentas de Qualidade Flutter. Use when setting up quality tools
 
 This skill provides guidelines and best practices.
 
-See ../../references/flutter/quality-tools.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/flutter/quality-tools.md for detailed documentation.

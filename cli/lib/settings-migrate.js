@@ -7,6 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import c from './colors.js';
 import { removeDenyRules } from '../../Dev/scripts/lib/merge-hooks.mjs';
+import { createBackupDir } from './backup-dir.js';
 
 export const LEGACY_CREDENTIALS_DENY = 'Read(**/*credentials*)';
 
@@ -65,10 +66,12 @@ export function fixLegacyCredentialsDeny(targetPath) {
     if (!next.permissions.deny.includes(rule)) next.permissions.deny.push(rule);
   }
   const stamp = new Date().toISOString().replaceAll(/[-:.]/g, '');
-  const backup = `${file}.bak-${stamp}`;
+  // Outside the project: a copy next to settings.json gets committed by `git add -A` (#346).
+  const backup = path.join(createBackupDir(targetPath, stamp), '.claude', 'settings.json');
   const tmp = `${file}.tmp-${process.pid}`;
   try {
     const mode = fs.statSync(file).mode & 0o777;
+    fs.mkdirSync(path.dirname(backup), { recursive: true, mode: 0o700 });
     fs.writeFileSync(backup, raw, { mode });
     fs.chmodSync(backup, mode);
     fs.writeFileSync(tmp, `${JSON.stringify(next, null, 2)}\n`, { mode });
@@ -76,11 +79,11 @@ export function fixLegacyCredentialsDeny(targetPath) {
     fs.renameSync(tmp, file);
   } catch (error) {
     fs.rmSync(tmp, { force: true });
-    fs.rmSync(backup, { force: true });
+    fs.rmSync(path.dirname(path.dirname(backup)), { recursive: true, force: true });
     return fail(`Could not write .claude/settings.json (${error.code || error.message}) — original left intact`);
   }
   console.log(
-    `  ${c.green}[FIXED]${c.reset} Replaced legacy deny rule(s) with ${replacements.join(', ')} (backup: ${path.basename(backup)})`
+    `  ${c.green}[FIXED]${c.reset} Replaced legacy deny rule(s) with ${replacements.join(', ')} (backup: ${backup})`
   );
   return 'fixed';
 }

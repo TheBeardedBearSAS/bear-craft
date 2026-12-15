@@ -75,6 +75,7 @@ rm -rf .claude/ CLAUDE.md .bmad/ ralph.yml                       # Full removal
 | Architecture decision | `/bear-common:architecture-decision "Choose database"` |
 | Sprint review | `/bear-workflow:review` |
 | Sprint retrospective | `/bear-workflow:retro` |
+| Close the sprint (archive, carry over) | `/bear-workflow:retro N --close` |
 | Check architecture | `/bear-symfony:check architecture` (or tech-specific) |
 | Check security | `/bear-react:check security` (or tech-specific) |
 | Setup CI/CD | `/bear-common:setup-ci` |

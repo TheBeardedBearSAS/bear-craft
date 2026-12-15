@@ -7,4 +7,4 @@ description: Padrões de Codificação Flutter/Dart. Use when reviewing code sty
 
 This skill provides guidelines and best practices.
 
-See ../../references/flutter/coding-standards.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/flutter/coding-standards.md for detailed documentation.

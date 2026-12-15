@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, chmodSync, readFileSync, readdirSync, statSync } from 'fs';
 import { join, dirname } from 'path';
 import { tmpdir } from 'os';
+import { execFileSync } from 'child_process';
 
 // Mock colors to simplify output assertions
 vi.mock('../../cli/lib/colors.js', () => ({
@@ -438,7 +439,22 @@ describe('runDoctor', () => {
     describe('--fix legacy credentials deny', () => {
       const LEGACY = 'Read(**/*credentials*)';
       const settingsPath = () => join(tempDir, '.claude', 'settings.json');
-      const baks = () => readdirSync(join(tempDir, '.claude')).filter((f) => f.startsWith('settings.json.bak-'));
+      // #346: backups live outside the project, under BEAR_CRAFT_BACKUP_DIR (one folder per project and per run).
+      let backupRoot;
+      beforeEach(() => {
+        backupRoot = mkdtempSync(join(tmpdir(), 'bear-craft-bak-'));
+        vi.stubEnv('BEAR_CRAFT_BACKUP_DIR', backupRoot);
+      });
+      afterEach(() => {
+        vi.unstubAllEnvs();
+        rmSync(backupRoot, { recursive: true, force: true });
+      });
+      const baks = () =>
+        readdirSync(backupRoot).flatMap((project) =>
+          readdirSync(join(backupRoot, project)).map((run) =>
+            join(backupRoot, project, run, '.claude', 'settings.json')
+          )
+        );
       const doFix = () =>
         runDoctor(tempDir, { execFn: allToolsExec, claudeJsonPath: join(tempDir, 'absent.json'), fix: true });
       const seed = (raw) => {
@@ -476,7 +492,8 @@ describe('runDoctor', () => {
         seed(raw);
         doFix();
         expect(baks()).toHaveLength(1);
-        expect(readFileSync(join(tempDir, '.claude', baks()[0]), 'utf8')).toBe(raw);
+        expect(readFileSync(baks()[0], 'utf8')).toBe(raw);
+        expect(readdirSync(join(tempDir, '.claude')).filter((f) => f.includes('.bak'))).toEqual([]);
       });
 
       it('is idempotent', () => {
@@ -511,7 +528,7 @@ describe('runDoctor', () => {
         seed(JSON.stringify({ permissions: { deny: [LEGACY] } }));
         chmodSync(settingsPath(), 0o600);
         doFix();
-        expect(statSync(join(tempDir, '.claude', baks()[0])).mode & 0o777).toBe(0o600);
+        expect(statSync(baks()[0]).mode & 0o777).toBe(0o600);
         expect(statSync(settingsPath()).mode & 0o777).toBe(0o600);
       });
 
@@ -544,6 +561,30 @@ describe('runDoctor', () => {
       mkdirSync(join(tempDir, '.claude'));
       runDoctor(tempDir, { execFn: allToolsExec, claudeJsonPath: join(tempDir, 'absent.json') });
       expect(output()).not.toContain('trusted');
+    });
+  });
+
+  describe('backups tracked by git (#346)', () => {
+    const git = (...args) => execFileSync('git', ['-C', tempDir, ...args], { encoding: 'utf8' });
+    const doctor = () => {
+      runDoctor(tempDir, { execFn: allToolsExec, claudeJsonPath: join(tempDir, 'absent.json') });
+      return consoleSpy.mock.calls.map((c) => c[0]).join('\n');
+    };
+
+    it('warns, names the files and the fix, when git tracks a backup folder', () => {
+      git('init', '-q');
+      mkdirSync(join(tempDir, '.claude-backup-20260625-055030'));
+      writeFileSync(join(tempDir, '.claude-backup-20260625-055030', 'CLAUDE.md'), 'x');
+      git('add', '-f', '.claude-backup-20260625-055030');
+      const out = doctor();
+      expect(out).toMatch(/\[WARN\].*1 backup file\(s\) tracked by git/);
+      expect(out).toContain('.claude-backup-20260625-055030/CLAUDE.md');
+      expect(out).toContain('git rm -r --cached');
+    });
+
+    it('says nothing when no backup is tracked', () => {
+      git('init', '-q');
+      expect(doctor()).not.toMatch(/tracked by git/);
     });
   });
 });

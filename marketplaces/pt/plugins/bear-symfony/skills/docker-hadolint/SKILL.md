@@ -7,4 +7,4 @@ description: Docker & Hadolint - Atoll Tourisme. Use when working with Docker or
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/docker.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/docker.md for detailed documentation.

@@ -220,7 +220,7 @@ Run installation scripts directly for more control.
 | `--force` | Overwrite all files |
 | `--preserve-config` | With `--force`, preserve CLAUDE.md and 00-project-context.md |
 | `--dry-run` | Simulate without changes |
-| `--backup` | Create backup before changes |
+| `--backup` | Create backup before changes, outside the project (`~/.cache/bear-craft/backups/`, override with `BEAR_CRAFT_BACKUP_DIR`) |
 | `--interactive` | Guided installation |
 | `--lang=XX` | Set language (en, fr, es, de, pt) |
 | `--agents-only` | Install only agents |

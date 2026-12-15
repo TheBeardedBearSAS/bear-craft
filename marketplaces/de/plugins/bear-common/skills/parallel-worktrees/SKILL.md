@@ -12,7 +12,7 @@ allowed-tools:
 
 This skill provides guidance for running multiple Claude Code sessions concurrently using git worktrees.
 
-See ../../rules/12-context-management.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/rules/12-context-management.md for detailed documentation.
 
 ## Quick Reference
 

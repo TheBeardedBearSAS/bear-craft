@@ -20,6 +20,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Freshness audit 2026-12-15**: Vercel CLI 69.2.0 (requires Node.js 22 or later), WordPress 7.2, Rust 1.100, Paperclip 2026.1214.0, Vue 3.6 rc.19, with the matching breaking changes documented. The OpenTofu S3 backend examples use native locking (`use_lockfile`) instead of DynamoDB.
 - Playwright component testing: the `experimental-ct-*` packages are described as frozen at 1.62.1, not removed.
 
+## [11.1.2] - 2026-12-14
+
+> Patch release: plugins ship the reference files their skills cite. No breaking change.
+### Fixed
+
+- **Plugins (`bear-symfony`, `bear-flutter`, `bear-reactnative`, `bear-common`)**: skills cite their documentation with relative paths (`../../references/symfony/testing.md`), which `scripts/generate-plugins.mjs` did not vendor, so the installed plugin pointed to files it did not contain. The generator now resolves these citations, vendors the files and rewrites them to `${CLAUDE_PLUGIN_ROOT}/…` (5 languages).
+
+### Added
+
+- `npm run lint:plugins` (`scripts/verify-plugin-references.mjs`, run in CI): fails when a generated plugin cites a file outside itself or missing. 15 known gaps in `bear-python`, `bear-react` and `bear-paperclip` (skills citing `rules/NN-*.md`, which the installers rename to `references/<stack>/*.md`) are listed in `config/plugin-reference-gaps.json` until their sources are fixed.
+
+## [11.1.1] - 2026-12-12
+
+> Patch release: `update` keeps the project's own `.github` templates. No breaking change.
+### Fixed
+
+- **`update` no longer overwrites a customised `.github/PULL_REQUEST_TEMPLATE.md` (#352).** `update` runs the installers with `--force`, which rewrote the project's own PR template without a message. Files under `.github/` now belong to the project: an existing one is left as is and reported as `[KEEP] ... left as is (user file)`; missing ones are still installed.
+
+## [11.1.0] - 2026-12-12
+
+> Minor release: two workflow commands gain the missing steps (merged stories sync, sprint closure) and backups stay out of the project. No breaking change; existing in-project backups are left alone.
+
+### Added
+
+- **`/bear-workflow:implement --sync` and `/bear-workflow:status --sync` (#345).** Stories whose PR was merged stayed in `review` forever. `--sync` reads each `review` story's PR (`gh pr view --json state,mergeCommit,mergedAt,number`) and, when merged, writes `status: done`, `merged_at`, `merge_sha`, `review.pr` and a `history` entry. The merge counts as approval (`review.approved: true`, `approved_by: merge`); a formal review already recorded takes precedence. Idempotent, `--dry-run` supported. The procedure is specified once in `implement`; `status --sync` points to it. Documented in the 5 languages and in the sprint-status schema.
+- **`/bear-workflow:retro N --close` defines sprint closure (#347).** One explicit, replayable step: it archives the `done` stories under `archived_sprints.sprint-N` (`points_committed`, `points_delivered`), leaves unfinished stories (`sprint_id: null` or the next sprint) and not-`done` `cross_cutting_tasks` in place as carried over, writes `metadata.closed_date` last as the single closed marker (no `status: closed`) and prints the carried items with the next command `/bear-workflow:start N+1`. The `sprint-status` template documents it in the 5 languages; same keys as the Kanban's own sprint closure.
+
+### Fixed
+
+- **Backups no longer land inside the project (#346).** `update`, `--force`/`--backup` and `doctor --fix` used to leave `.claude-backup-*`, `.claude.backup-*`, `settings.json.bak-*` and `*.backup.*` in the work tree, where `git add -A` committed them (210 files in one project). They now go to `~/.cache/bear-craft/backups/<project>/<timestamp>/` (`$XDG_CACHE_HOME` or `BEAR_CRAFT_BACKUP_DIR` override it), mode 0700. Backups are not pruned automatically.
+- `update` adds the old backup patterns to `.gitignore` (git work trees only, idempotent), and `doctor` warns about backup files git already tracks (`git rm -r --cached`). Existing backups are never deleted.
+
 ## [11.0.1] - 2026-12-09
 
 > Patch release: fixes to `install-from-config`, the Agent Teams cost estimator and the distributed guidance, plus two audits (freshness 2026-12-03 and 2026-12-07, Claude alignment 2026-12-08). No breaking change.

@@ -481,3 +481,24 @@ describe('WipLimitsSchema', () => {
     expect(WipLimitsSchema.safeParse(Object.fromEntries(STATUSES.map((s) => [s, 5]))).success).toBe(true);
   });
 });
+
+describe('SprintStatusSchema: merge sync fields (#345)', () => {
+  it('keeps merged_at, merge_sha and review.* written by `implement --sync`', () => {
+    const data = {
+      metadata: { sprint_id: 'sprint-1', name: 'S1', start_date: '', end_date: '' },
+      stories: {
+        'US-001': {
+          title: 'Login',
+          status: 'done',
+          previous_status: 'review',
+          merged_at: '2026-12-11T10:00:00Z',
+          merge_sha: 'c7eb90b5',
+          review: { pr: 348, approved: true, approved_by: 'merge', approved_at: '2026-12-11T10:00:00Z' },
+        },
+      },
+    };
+    const story = SprintStatusSchema.parse(data).stories['US-001'];
+    expect(story.merge_sha).toBe('c7eb90b5');
+    expect(story.review.approved_by).toBe('merge');
+  });
+});

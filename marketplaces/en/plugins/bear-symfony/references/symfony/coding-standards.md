@@ -1,0 +1,440 @@
+# Standards de Code
+
+> **Stack reference:** Symfony 8.2 / PHP 8.5+ | API Platform 5.0 | JsonStreamer (Symfony 8.2, stable) | PHPStan Level 10 | Pest 5.x
+
+## Principes Generaux
+
+### PER-CS 3.0 + Symfony Coding Standards
+
+Le projet suit strictement :
+1. **PER-CS 3.0** : Standard PHP officiel
+2. **@Symfony** : Conventions Symfony
+3. **@Symfony:risky** : Regles strictes Symfony
+4. **@PHP8x5Migration** : Modernisation PHP 8.5+ (property hooks, pipe operator, `#[\NoDiscard]`)
+
+Configuration : `.php-cs-fixer.dist.php`
+
+### Verification Automatique
+
+```bash
+# Verifier conformite
+make cs-check
+
+# Corriger automatiquement
+make cs-fix
+```
+
+## Langues OBLIGATOIRES
+
+### Regle Absolue
+
+| Element | Langue | Justification |
+|---------|--------|---------------|
+| **Code** (classes, methodes, variables, constantes) | 🇬🇧 **ANGLAIS** | Standard international, interoperabilite |
+| **Commits** | 🇬🇧 **ANGLAIS** | Historique Git lisible internationalement |
+| **Commentaires code** | 🇬🇧 **ANGLAIS** | Code partageable, maintenable |
+| **Documentation** (.md, README, guides) | 🇫🇷 **FRANÇAIS** | Equipe et clients francophones |
+| **Messages UI** (labels, erreurs, emails) | 🇫🇷 **FRANÇAIS** | Utilisateurs finaux francophones |
+| **Logs applicatifs** | 🇫🇷 **FRANÇAIS** | Debug et support client |
+
+### Examples Conformes
+
+#### ✅ Code EN + Doc FR
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\ValueObject;
+
+/**
+ * Represents a monetary amount with currency.
+ * Immutable value object following DDD principles.
+ */
+final readonly class Money
+{
+    public function __construct(
+        private float $amount,
+        private Currency $currency
+    ) {
+        if ($amount < 0) {
+            throw new InvalidArgumentException('Amount cannot be negative');
+        }
+    }
+
+    public function add(Money $other): self
+    {
+        if (!$this->currency->equals($other->currency)) {
+            throw new CurrencyMismatchException('Cannot add different currencies');
+        }
+
+        return new self($this->amount + $other->amount, $this->currency);
+    }
+
+    public function format(): string
+    {
+        return number_format($this->amount, 2) . ' ' . $this->currency->code();
+    }
+}
+```
+
+#### ✅ Message UI FR
+```php
+<?php
+
+// Controller
+$this->addFlash('success', 'Votre reservation a ete confirmee avec succes.');
+$this->addFlash('error', 'Le sejour n\'a plus de places disponibles.');
+
+// Validation
+#[Assert\NotBlank(message: 'Le nom est obligatoire')]
+#[Assert\Email(message: 'L\'adresse email n\'est pas valide')]
+private string $email;
+
+// Exception pour utilisateur final
+throw new InsufficientSlotsException('Il ne reste que 2 places pour ce sejour.');
+```
+
+#### ✅ Log FR
+```php
+<?php
+
+$this->logger->info('Nouvelle reservation creee', [
+    'reservation_id' => $reservation->getId(),
+    'sejour' => $reservation->getSejour()->getTitle(),
+    'participants' => count($reservation->getParticipants()),
+]);
+
+$this->logger->error('Echec envoi email de confirmation', [
+    'reservation_id' => $reservationId,
+    'error' => $exception->getMessage(),
+]);
+```
+
+#### ❌ Melange de Langues (INTERDIT)
+```php
+<?php
+
+// MAUVAIS : Code en francais
+class GestionReservation { // ❌ Francais
+    public function creerReservation() { // ❌ Francais
+        $sejour = $this->trouverSejour($id); // ❌ Francais
+    }
+}
+
+// MAUVAIS : Message UI en anglais
+$this->addFlash('success', 'Your booking has been confirmed'); // ❌ Anglais
+```
+
+## Conventions de Nommage
+
+### Classes
+
+```php
+<?php
+
+// ✅ CORRECT : PascalCase, nom singulier, suffixe explicite
+class ReservationRepository { }
+class CreateReservationCommand { }
+class ReservationCreatedEvent { }
+class MoneyValueObject { }
+class InsufficientSlotsException { }
+
+// ❌ INCORRECT
+class reservationRepository { } // Pas PascalCase
+class Reservations { } // Pluriel
+class Reservation_Repository { } // Snake_case
+```
+
+### Methodes et Variables
+
+```php
+<?php
+
+// ✅ CORRECT : camelCase, verbes pour actions, noms pour getters
+public function createReservation(CreateReservationCommand $command): Reservation { }
+public function findAvailableTrips(DateRange $dateRange): array { }
+public function isConfirmed(): bool { }
+public function getParticipants(): Collection { }
+
+private string $primaryContactEmail;
+private int $availableSlots;
+
+// ❌ INCORRECT
+public function CreateReservation() { } // PascalCase interdit
+public function get_participants() { } // Snake_case interdit
+private $email; // Pas de type
+```
+
+### Constantes
+
+```php
+<?php
+
+// ✅ CORRECT : SCREAMING_SNAKE_CASE
+final class ReservationStatus
+{
+    public const STATUS_PENDING = 'pending';
+    public const STATUS_CONFIRMED = 'confirmed';
+    public const STATUS_CANCELLED = 'cancelled';
+
+    public const MAX_PARTICIPANTS_PER_BOOKING = 10;
+}
+
+// ❌ INCORRECT
+const status_pending = 'pending'; // Pas SCREAMING_SNAKE_CASE
+const StatusPending = 'pending'; // Pas le bon format
+```
+
+## Documentation PHPDoc
+
+### Regles
+
+1. **Obligatoire** sur methodes publiques et proprietes
+2. **Types stricts** avec generics PHPStan
+3. **Anglais** uniquement
+4. **Descriptions utiles** (pas de paraphrase)
+
+### Examples
+
+#### ✅ PHPDoc Conforme
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Entity;
+
+use Doctrine\Common\Collections\Collection;
+
+class Reservation
+{
+    /**
+     * @var Collection<int, Participant>
+     */
+    private Collection $participants;
+
+    /**
+     * Adds a participant to this reservation.
+     *
+     * @throws InsufficientSlotsException if no slots available
+     * @throws InvalidParticipantException if participant data is invalid
+     */
+    public function addParticipant(Participant $participant): void
+    {
+        if ($this->isFull()) {
+            throw new InsufficientSlotsException();
+        }
+
+        $this->participants->add($participant);
+    }
+
+    /**
+     * Checks if this reservation can still accept participants.
+     *
+     * @return bool true if slots available, false otherwise
+     */
+    public function hasAvailableSlots(): bool
+    {
+        return $this->participants->count() < $this->maxParticipants;
+    }
+}
+```
+
+#### ❌ PHPDoc Incorrect
+```php
+<?php
+
+// MAUVAIS : Pas de generics
+/** @var Collection */
+private Collection $participants; // ❌ Type incomplet
+
+// MAUVAIS : Paraphrase inutile
+/** Adds a participant */ // ❌ Repete le nom de methode
+public function addParticipant(Participant $participant): void { }
+
+// MAUVAIS : Francais
+/** Verifie si la reservation est pleine */ // ❌ Francais
+public function isFull(): bool { }
+```
+
+## Strict Types
+
+### Obligatoire sur TOUS les fichiers PHP
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// Reste du code...
+```
+
+Configuration PHP-CS-Fixer :
+```php
+'declare_strict_types' => true,
+```
+
+## Imports
+
+### Ordre Alphabetique + Groupes
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Entity;
+
+// 1. Classes externes (vendors)
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
+// 2. Classes internes (App\)
+use App\Domain\Event\ReservationCreatedEvent;
+use App\Domain\Exception\InsufficientSlotsException;
+use App\Domain\ValueObject\Money;
+
+// Code de la classe...
+```
+
+Configuration PHP-CS-Fixer :
+```php
+'no_unused_imports' => true,
+'ordered_imports' => [
+    'imports_order' => ['class', 'function', 'const'],
+    'sort_algorithm' => 'alpha',
+],
+```
+
+## Indentation et Formatage
+
+### Regles PER-CS 3.0
+
+```php
+<?php
+
+// ✅ Indentation 4 espaces (pas de tabs)
+class Example
+{
+    public function method(
+        string $param1,
+        int $param2,
+        bool $param3
+    ): void {
+        if ($condition) {
+            // Code...
+        }
+    }
+}
+
+// ✅ Accolades sur nouvelle ligne pour classes/methodes
+class Reservation
+{
+    public function __construct()
+    {
+        // ...
+    }
+}
+
+// ✅ Accolades sur meme ligne pour structures de controle
+if ($reservation->isConfirmed()) {
+    $this->sendEmail($reservation);
+}
+
+// ✅ Concatenation avec espaces
+$message = 'Bonjour ' . $participant->getFirstName() . ' !';
+```
+
+## Commentaires
+
+### Quand Commenter ?
+
+```php
+<?php
+
+// ✅ Commenter le "pourquoi", pas le "quoi"
+// We use bcrypt instead of argon2 for compatibility with legacy systems
+$hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+
+// ✅ Commenter les hacks temporaires avec TODO
+// TODO: Remove this workaround once the upstream fix is released
+$query->setHint('knp_paginator.count', $countQuery);
+
+// ✅ Commenter la logique metier complexe
+// RGPD: Data must be encrypted before storage and automatically
+// deleted 3 years after trip completion (Article 5 GDPR)
+$this->encryptSensitiveData($participant);
+
+// ❌ Paraphraser le code (inutile)
+// Set status to confirmed
+$reservation->setStatus('confirmed'); // ❌ Evidence
+```
+
+## Outils de Verification
+
+### PHP-CS-Fixer (Automatique)
+
+```bash
+# Verifier sans modifier
+make cs-check
+
+# Corriger automatiquement
+make cs-fix
+```
+
+### PHPStan (Analysis Statique)
+
+```bash
+# Verifier types et standards
+make phpstan
+```
+
+### Integration Pre-Commit
+
+Voir `${CLAUDE_PLUGIN_ROOT}/checklists/pre-commit.md` pour checklist complete.
+
+## References
+
+- **PER-CS 3.0** : https://www.php-fig.org/per/coding-style/
+- **Symfony Coding Standards** : https://symfony.com/doc/current/contributing/code/standards.html
+- **PHP-CS-Fixer** : https://github.com/PHP-CS-Fixer/PHP-CS-Fixer
+- **PHPStan** : https://phpstan.org/
+
+## Symfony 8.1 Deprecations and BC Breaks
+
+| Component | 8.1 change | Action |
+|-----------|-----------|--------|
+| DependencyInjection | Named autowiring aliases without `#[Target]` are deprecated | Add `#[Target]` to the constructor parameter |
+| Messenger | Serializers return `Envelope<MessageDecodingFailedException>` instead of throwing; receivers no longer delete the message on decode failure | Adapt custom serializers; `$fetchSize` added to `ReceiverInterface::get()` / `QueueReceiverInterface::getFromQueues()`; `forceRetry()` added to `RecoverableExceptionInterface` |
+| Messenger | `StopWorkerOnTimeLimitListener` is deprecated | Use the `time_limit` worker option |
+| HttpKernel | `Bundle::registerCommands()` is deprecated | Use `#[AsCommand]` or the `console.command` tag |
+| SecurityBundle | `security.erase_credentials` is deprecated (`eraseCredentials()` was removed in 8.0) | Remove the option |
+| Validator | `ConstraintValidatorInterface::initialize()`/`validate()` are deprecated | Implement `validateInContext()` (nothing to do if extending `ConstraintValidator`) |
+| HttpFoundation | Setting public properties of `Request`/`Response` directly is deprecated | Use setters or constructor arguments |
+| HttpFoundation | `ParameterBag::getInt()`/`getBoolean()` throw `UnexpectedValueException` when the value cannot be converted (they used to return `0`/`false`) | Validate input or catch the exception |
+
+Source: https://github.com/symfony/symfony/blob/8.1/UPGRADE-8.1.md
+
+## Symfony 8.2 Deprecations and BC Breaks
+
+| Component | 8.2 change | Action |
+|-----------|-----------|--------|
+| Messenger | `AsMessageHandler::$priority` is now `?int` (default `null`, BC break) | Read `$attribute->priority ?? 0` |
+| Messenger | `RedispatchMessageHandler` deprecated (`RedispatchMessage` still usable in schedules) | `$bus->dispatch($message, [new TransportNamesStamp('async')])` |
+| DependencyInjection | `#[AutowireCallable]` / `#[AutowireMethodOf]` now instantiate the target on first call (BC break) | Pass `lazy: false` to keep instantiation at injection time |
+| Routing | `RouteLoaderInterface` deprecated; the attribute is not inherited by subclasses | Use `#[AsRouteLoader]` (also on subclasses) |
+| Scheduler | `Schedule::with()` deprecated (returns an empty schedule, dropping lock/state) | `clone $schedule` then `->add($message)`, or `(new Schedule())->add($message)` |
+| SecurityBundle | `remember_me` option of `form_login`, `json_login`, `login_link`, `access_token` deprecated (no effect) | Remove the option |
+| ErrorHandler | `SerializerErrorRenderer` serves RFC 9457 documents as `application/problem+json` | Update clients/tests expecting `application/json` |
+| HttpClient | https to http redirects are no longer followed (the 3xx response is returned) | Request the `redirect_url` info yourself if needed |
+| JsonStreamer | `JsonStreamWriter` / `JsonStreamReader` autowiring aliases deprecated | Type-hint `StreamWriterInterface` / `StreamReaderInterface` |
+| DependencyInjection / EventDispatcher | `AsDecorator::$priority` and `AsEventListener::$priority` are now `?int` (default `null`, BC break) | Read `$attribute->priority ?? 0` |
+| DependencyInjection | `ServicesResetter::reset()` gains a `bool $shutdown = false` argument (BC break); extending `ServicesResetter` is deprecated | Implement `ServicesResetterInterface` |
+| SecurityBundle | `access_control` rule with several `roles`, or with both `allow_if` and `roles`: deprecated | Use `allow_if` or the role hierarchy |
+| Scheduler | Not setting `scheduler.use_messenger_routing` is deprecated (defaults to `true` in 9.0) | Set the option explicitly |
+| DoctrineBridge | `DoctrineCloseConnectionMiddleware` and `DoctrineOpenTransactionLoggerMiddleware` deprecated | Use the `DoctrineDbal*` variants (different argument order) |
+
+Source: https://github.com/symfony/symfony/blob/8.2/UPGRADE-8.2.md

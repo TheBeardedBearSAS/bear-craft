@@ -1,6 +1,6 @@
 {
   "name": "@the-bearded-bear/bear-craft",
-  "version": "11.0.1",
+  "version": "11.1.2",
   "description": "A comprehensive framework for AI-assisted development with Claude Code. Install standardized rules, agents, and commands for your projects.",
   "type": "module",
   "main": "cli/index.js",
@@ -21,6 +21,7 @@
     "lint:i18n": "bash scripts/verify-i18n-parity.sh",
     "lint:includes": "node scripts/verify-claude-includes.mjs",
     "lint:versions": "node scripts/verify-versions.mjs",
+    "lint:plugins": "node scripts/verify-plugin-references.mjs",
     "plugins:generate": "node scripts/generate-plugins.mjs --all-langs",
     "plugins:check": "node scripts/generate-plugins.mjs --all-langs --check",
     "docs:generate": "node scripts/generate-references.mjs",

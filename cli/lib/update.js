@@ -21,29 +21,38 @@ import {
 } from './plugin-install.js';
 import { migrateLegacyInstall } from './migrate-legacy.js';
 import { sprintStatusShapeWarnings } from './sprint-status-check.js';
+import { createBackupDir } from './backup-dir.js';
+import { ensureBackupsIgnored } from './backup-ignore.js';
 
 /**
- * Generate a backup of `.claude/` next to the original, returning the backup path.
+ * Copy `.claude/` outside the project (see backup-dir.js: a copy left in the work tree is committed by
+ * `git add -A`, #346), returning the path of the copy.
  * @param {string} claudeDir
  * @returns {string|null} Backup path, or null if claudeDir is empty/missing.
  */
 function snapshotClaudeDir(claudeDir) {
   if (!fs.existsSync(claudeDir)) return null;
-  // Timestamped to avoid collisions if a previous run was interrupted.
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const backupPath = `${claudeDir}.backup-${stamp}`;
+  const backupPath = path.join(createBackupDir(path.dirname(claudeDir), stamp), '.claude');
   fs.cpSync(claudeDir, backupPath, { recursive: true });
   return backupPath;
 }
 
+/** Delete a snapshot together with its run folder. */
+function dropSnapshot(backupPath) {
+  fs.rmSync(path.dirname(backupPath), { recursive: true, force: true });
+}
+
 /**
- * Restore `.claude/` from a backup snapshot and remove the backup directory.
+ * Restore `.claude/` from a snapshot, then delete it. A copy, not a rename: the backup root may be on
+ * another filesystem (EXDEV).
  * @param {string} claudeDir
  * @param {string} backupPath
  */
 function restoreClaudeDir(claudeDir, backupPath) {
   fs.rmSync(claudeDir, { recursive: true, force: true });
-  fs.renameSync(backupPath, claudeDir);
+  fs.cpSync(backupPath, claudeDir, { recursive: true });
+  dropSnapshot(backupPath);
 }
 
 const readJson = (file) => {
@@ -244,6 +253,11 @@ function runUpdate(targetPath, options, cliRoot, deps = {}) {
     }
   }
 
+  // Backups of earlier versions sat in the project and were committed by `git add -A` (#346).
+  if (!anyFailed && ensureBackupsIgnored(safeTarget) === 'added') {
+    console.log(`  ${c.green}[OK]${c.reset} .gitignore: backups of earlier versions are now ignored`);
+  }
+
   // 5. Project data is the user's: name the 10.1.1 sprint-status shapes and their fix, never rewrite them (#307).
   if (!anyFailed) {
     for (const warning of sprintStatusShapeWarnings(safeTarget))
@@ -262,7 +276,7 @@ function runUpdate(targetPath, options, cliRoot, deps = {}) {
     }
   } else if (backupPath) {
     // Success: drop the backup.
-    fs.rmSync(backupPath, { recursive: true, force: true });
+    dropSnapshot(backupPath);
   }
 
   // Summary

@@ -7,4 +7,4 @@ description: Arquitetura React Native - princípios e organização. Use when de
 
 This skill provides guidelines and best practices.
 
-See ../../references/reactnative/architecture.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md for detailed documentation.

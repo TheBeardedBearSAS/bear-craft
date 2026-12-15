@@ -13,4 +13,4 @@ model: opus
 
 This skill provides guidelines and best practices.
 
-See ../../rules/01-workflow-analysis.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/rules/01-workflow-analysis.md for detailed documentation.

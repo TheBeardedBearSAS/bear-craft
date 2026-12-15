@@ -16,6 +16,7 @@ import { diagnosePlugins, readInstallJson } from './plugin-install.js';
 import * as yaml from 'js-yaml';
 import { countPlaceholderTimestamps } from '../kanban/shared/timestamps.js';
 import { sprintStatusShapeWarnings } from './sprint-status-check.js';
+import { trackedBackups } from './backup-ignore.js';
 
 /**
  * OS-specific yq installation hints. Returned as a list of one-liner instructions
@@ -342,6 +343,16 @@ function runDoctor(targetPath, deps = {}) {
   // 7c. Sprint-status shapes written by 10.1.1 (#307) — warning only, with the fix
   for (const warning of sprintStatusShapeWarnings(targetPath)) {
     console.log(`  ${c.yellow}[WARN]${c.reset} ${warning}`);
+    warned++;
+  }
+
+  // 7d. Backups of earlier versions that git tracks (#346) — warning only: ignoring does not untrack
+  const tracked = trackedBackups(targetPath);
+  if (tracked.length > 0) {
+    const shown = tracked.slice(0, 5).join(', ');
+    console.log(
+      `  ${c.yellow}[WARN]${c.reset} ${tracked.length} backup file(s) tracked by git (${shown}${tracked.length > 5 ? ', …' : ''}) — untrack them with \`git rm -r --cached <path>\` and commit`
+    );
     warned++;
   }
 

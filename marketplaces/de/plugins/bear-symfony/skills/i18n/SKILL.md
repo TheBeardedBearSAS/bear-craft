@@ -7,4 +7,4 @@ description: "Regel 09: Internationalisierung (i18n). Use when implementing inte
 
 This skill provides guidelines and best practices.
 
-See ../../references/symfony/i18n.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/symfony/i18n.md for detailed documentation.
