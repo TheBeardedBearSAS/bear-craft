@@ -282,7 +282,7 @@ Opciones del menú:
 ./claude-accounts.sh auth <nombre-de-perfil>
 
 # Lanzar Claude Code con perfil
-./claude-accounts.sh launch <nombre-de-perfil>
+./claude-accounts.sh run <nombre-de-perfil>
 
 # Mostrar ayuda
 ./claude-accounts.sh --help
@@ -299,6 +299,7 @@ El perfil comparte la configuración con `~/.claude` principal:
 ```
 
 - La configuración está vinculada simbólicamente a `~/.claude`
+- `~/.claude/CLAUDE.md` importado y `rules/` enlazado (Claude Code 2.1.347+ ya no los carga por sí mismo cuando `CLAUDE_CONFIG_DIR` está definido); ejecute una vez `./claude-accounts.sh sync` para los perfiles creados antes
 - Adecuado para: cambiar entre cuentas manteniendo la configuración
 - Caso de uso: Gestión de límites de velocidad
 

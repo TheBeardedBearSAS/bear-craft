@@ -4,9 +4,10 @@
 # =============================================================================
 #
 # Run with: docker run --rm -v "$(pwd)/Tools:/mnt" bats/bats:latest /mnt/MultiAccount/tests/sync.bats
+# Every test runs the real script: never copy its logic here.
 # =============================================================================
 
-SCRIPT="/mnt/MultiAccount/claude-accounts.sh"
+SCRIPT="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." && pwd)/claude-accounts.sh"
 
 setup() {
     if ! command -v jq &>/dev/null; then
@@ -14,175 +15,96 @@ setup() {
     fi
 
     export HOME="$(mktemp -d)"
+    export SHELL="/bin/bash"
     export CLAUDE_PROFILES_DIR="$HOME/.claude-profiles"
-    mkdir -p "$HOME/.claude/hooks"
+    mkdir -p "$HOME/.claude/hooks" "$CLAUDE_PROFILES_DIR"
 
-    # Create source hooks and settings
-    cat > "$HOME/.claude/hooks/rtk-rewrite.sh" <<'EOF'
-#!/bin/bash
-REWRITTEN=$(rtk rewrite --ultra-compact "$CMD" 2>/dev/null)
-EOF
-    chmod +x "$HOME/.claude/hooks/rtk-rewrite.sh"
-
-    cat > "$HOME/.claude/settings.json" <<'EOF'
+    echo 'rtk rewrite --ultra-compact' > "$HOME/.claude/hooks/rtk-rewrite.sh"
+    cat > "$HOME/.claude/settings.json" <<'JSON'
 {
-  "env": { "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-4-5" },
-  "hooks": {}
+  "env": { "SHARED_KEY": "global" },
+  "hooks": { "Stop": [] },
+  "model": "opus",
+  "permissions": { "allow": ["Read"], "deny": [] }
 }
-EOF
-
+JSON
     echo "# RTK Meta Commands" > "$HOME/.claude/RTK.md"
-
-    # Create a fake claude binary
-    mkdir -p "$HOME/.local/bin"
-    echo '#!/bin/bash' > "$HOME/.local/bin/claude"
-    chmod +x "$HOME/.local/bin/claude"
-    export PATH="$HOME/.local/bin:$PATH"
 }
 
 teardown() {
     rm -rf "$HOME"
 }
 
-# Helper: create a profile
+# Helper: create a profile directory in the given mode
 create_profile() {
-    local name="$1"
-    local mode="$2"
-    local profile_path="$CLAUDE_PROFILES_DIR/$name"
+    local profile_path="$CLAUDE_PROFILES_DIR/$1"
     mkdir -p "$profile_path"
-    echo "$mode" > "$profile_path/.mode"
-
-    if [ "$mode" = "shared" ]; then
-        ln -sf "$HOME/.claude" "$profile_path/config"
-    elif [ "$mode" = "isolated" ]; then
-        mkdir -p "$profile_path/hooks"
-        echo '{"old": true}' > "$profile_path/settings.json"
-    fi
+    [ "$2" = "legacy" ] || echo "$2" > "$profile_path/.mode"
 }
 
-# ============================================================
-# SYNC COMMAND
-# ============================================================
-
-@test "sync skips shared profiles" {
-    create_profile "shared-profile" "shared"
-
-    # Source functions and run sync
-    run bash -c "
-        export HOME='$HOME'
-        export CLAUDE_PROFILES_DIR='$CLAUDE_PROFILES_DIR'
-        # Source minimal dependencies
-        C_BOLD='' C_RESET='' C_GREEN='' C_CYAN='' C_MAGENTA='' C_YELLOW='' C_RED=''
-        MSG_NO_PROFILE='No profiles'
-
-        get_profile_mode() {
-            cat \"\$CLAUDE_PROFILES_DIR/\$1/.mode\" 2>/dev/null || echo 'legacy'
-        }
-        print_info() { echo \"[INFO] \$1\"; }
-        print_success() { echo \"[OK] \$1\"; }
-        print_warning() { echo \"[WARN] \$1\"; }
-
-        # Inline cmd_sync
-        synced=0
-        skipped=0
-        for profile_dir in \"\$CLAUDE_PROFILES_DIR\"/*/; do
-            profile_name=\$(basename \"\$profile_dir\")
-            mode=\$(get_profile_mode \"\$profile_name\")
-            if [ \"\$mode\" = 'shared' ]; then
-                skipped=\$((skipped + 1))
-            fi
-        done
-        echo \"skipped=\$skipped\"
-    "
+@test "sync copies hooks and RTK.md to isolated profiles" {
+    create_profile client isolated
+    run bash "$SCRIPT" sync
     [ "$status" -eq 0 ]
-    [[ "$output" == *"skipped=1"* ]]
+    cmp "$HOME/.claude/hooks/rtk-rewrite.sh" "$CLAUDE_PROFILES_DIR/client/hooks/rtk-rewrite.sh"
+    cmp "$HOME/.claude/RTK.md" "$CLAUDE_PROFILES_DIR/client/RTK.md"
 }
 
-@test "sync copies hooks to isolated profiles" {
-    create_profile "isolated-profile" "isolated"
+@test "sync copies settings.json when the isolated profile has none" {
+    create_profile client isolated
+    run bash "$SCRIPT" sync
+    [ "$status" -eq 0 ]
+    cmp "$HOME/.claude/settings.json" "$CLAUDE_PROFILES_DIR/client/settings.json"
+}
 
-    # Verify isolated profile initially does not have our hook
-    [ ! -f "$CLAUDE_PROFILES_DIR/isolated-profile/hooks/rtk-rewrite.sh" ]
+@test "sync merges env and keeps the isolated profile's own settings" {
+    create_profile client isolated
+    echo '{"model": "haiku", "env": {"OWN_KEY": "client"}}' > "$CLAUDE_PROFILES_DIR/client/settings.json"
+    run bash "$SCRIPT" sync
+    [ "$status" -eq 0 ]
+    jq -e '.model == "haiku" and .hooks.Stop == [] and .env.OWN_KEY == "client" and .env.SHARED_KEY == "global"' \
+        "$CLAUDE_PROFILES_DIR/client/settings.json"
+}
 
-    # Perform sync (copy hooks)
-    for hook_file in "$HOME/.claude/hooks"/*; do
-        [ -e "$hook_file" ] || continue
-        cp "$hook_file" "$CLAUDE_PROFILES_DIR/isolated-profile/hooks/"
+@test "sync preserves the isolated profile's permissions" {
+    create_profile client isolated
+    echo '{"permissions": {"allow": ["Glob"], "deny": ["Bash(curl *)"]}}' > "$CLAUDE_PROFILES_DIR/client/settings.json"
+    run bash "$SCRIPT" sync
+    [ "$status" -eq 0 ]
+    jq -e '.permissions == {"allow": ["Glob"], "deny": ["Bash(curl *)"]}' \
+        "$CLAUDE_PROFILES_DIR/client/settings.json"
+}
+
+@test "sync leaves an unreadable settings.json untouched and says so" {
+    create_profile client isolated
+    echo '{ broken' > "$CLAUDE_PROFILES_DIR/client/settings.json"
+    run bash "$SCRIPT" --lang=en sync
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"merge failed"* ]]
+    [ "$(cat "$CLAUDE_PROFILES_DIR/client/settings.json")" = "{ broken" ]
+}
+
+@test "sync copies neither hooks nor settings to shared and legacy profiles" {
+    create_profile work shared
+    create_profile old legacy
+    run bash "$SCRIPT" sync
+    [ "$status" -eq 0 ]
+    for name in work old; do
+        [ ! -e "$CLAUDE_PROFILES_DIR/$name/hooks" ]
+        [ ! -e "$CLAUDE_PROFILES_DIR/$name/settings.json" ]
     done
-
-    # Verify hook was synced
-    [ -f "$CLAUDE_PROFILES_DIR/isolated-profile/hooks/rtk-rewrite.sh" ]
-    grep -q -- '--ultra-compact' "$CLAUDE_PROFILES_DIR/isolated-profile/hooks/rtk-rewrite.sh"
 }
 
-@test "sync merges settings.json for isolated profiles" {
-    create_profile "isolated-profile" "isolated"
-
-    # Verify old settings exist
-    run jq -e '.old' "$CLAUDE_PROFILES_DIR/isolated-profile/settings.json"
+@test "sync counts synced and skipped profiles" {
+    create_profile work shared
+    create_profile client-a isolated
+    create_profile client-b isolated
+    run bash "$SCRIPT" --lang=en sync
     [ "$status" -eq 0 ]
+    [[ "$output" == *"2 synced, 1 skipped"* ]]
+}
 
-    # Merge settings using jq (* operator does recursive deep merge of env too)
-    merged=$(jq -s '.[0] * .[1]' \
-        "$CLAUDE_PROFILES_DIR/isolated-profile/settings.json" \
-        "$HOME/.claude/settings.json" 2>/dev/null)
-
-    echo "$merged" > "$CLAUDE_PROFILES_DIR/isolated-profile/settings.json"
-
-    # Verify env was merged
-    run jq -e '.env.CLAUDE_CODE_SUBAGENT_MODEL' "$CLAUDE_PROFILES_DIR/isolated-profile/settings.json"
+@test "sync succeeds without any profile" {
+    run bash "$SCRIPT" sync
     [ "$status" -eq 0 ]
-    [[ "$output" == *"claude-sonnet-4-5"* ]]
-}
-
-@test "sync copies RTK.md to isolated profiles" {
-    create_profile "isolated-profile" "isolated"
-
-    # Before sync
-    [ ! -f "$CLAUDE_PROFILES_DIR/isolated-profile/RTK.md" ]
-
-    # Copy RTK.md
-    cp "$HOME/.claude/RTK.md" "$CLAUDE_PROFILES_DIR/isolated-profile/RTK.md"
-
-    # After sync
-    [ -f "$CLAUDE_PROFILES_DIR/isolated-profile/RTK.md" ]
-}
-
-@test "sync handles multiple profiles" {
-    create_profile "shared1" "shared"
-    create_profile "isolated1" "isolated"
-    create_profile "isolated2" "isolated"
-
-    local synced=0
-    local skipped=0
-
-    for profile_dir in "$CLAUDE_PROFILES_DIR"/*/; do
-        local profile_name
-        profile_name=$(basename "$profile_dir")
-        local mode
-        mode=$(cat "$profile_dir/.mode" 2>/dev/null || echo "legacy")
-
-        if [ "$mode" = "shared" ]; then
-            skipped=$((skipped + 1))
-        elif [ "$mode" = "isolated" ]; then
-            # Sync hooks
-            for hook_file in "$HOME/.claude/hooks"/*; do
-                [ -e "$hook_file" ] || continue
-                cp "$hook_file" "$profile_dir/hooks/"
-            done
-            synced=$((synced + 1))
-        fi
-    done
-
-    [ "$synced" -eq 2 ]
-    [ "$skipped" -eq 1 ]
-}
-
-@test "sync handles empty profiles directory" {
-    mkdir -p "$CLAUDE_PROFILES_DIR"
-
-    # Count profiles
-    local count
-    count=$(find "$CLAUDE_PROFILES_DIR" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l)
-    [ "$count" -eq 0 ]
 }
