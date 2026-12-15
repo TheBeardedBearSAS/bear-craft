@@ -9,6 +9,7 @@
 # PROCÉDURE DE BUMP : modifier ICI, puis propager dans les fichiers listés, puis
 # `npm run lint:versions` pour garantir l'absence de dérive.
 #
+# 2026-12-15 (release 11.2.0) : profils MultiAccount partagés et Claude Code 2.1.347 (PR #363), audit de fraîcheur (PR #361). Aucun changement de modèles, de prix ni de versions Claude Code.
 # 2026-12-15 (audit de fraîcheur --full) : Docker 29.10.2, Coolify 4.7.11, Kubernetes 1.37.4 (patchs de sécurité) ; Vercel CLI 69.2.0 (Node >= 22), WordPress 7.2, Rust 1.100, Paperclip 2026.1214.0. React Native reste en 0.88 tant qu'Expo SDK 59 n'est pas stable ; C# inchangé (10 LTS).
 # 2026-12-07 (audit de fraîcheur --full) : Vercel CLI 68.7.0, Coolify 4.7.10, Kubernetes 1.37.3, OpenTofu 1.13.11, ansible-core 2.22.1, hcloud 1.72.1, FrankenPHP 1.14.1, Helm 4.3.3 (patchs de sécurité).
 # 2026-12-03 (audit de fraîcheur) : Symfony 8.2 (PHP 8.4+ inchangé), Flutter 3.50 / Dart 3.14 (3.50.1), Vite 8.4, Vercel CLI 68.4.0, Tauri 2.13 (tauri 2.13.0, CLI 2.13.0, MSRV 1.92), PHP 8.6, Paperclip 2026.1202.0, Docker 29.10.1, hcloud 1.72.0, FrankenPHP 1.14.0 ; C# inchangé (.NET 11 est STS, 10 LTS reste la cible).

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.2.0] - 2026-12-15
+
+> Minor release: shared MultiAccount profiles load `~/.claude` instructions again with Claude Code 2.1.347+, and the stacks are refreshed. Check the MultiAccount default mode below before upgrading scripts that call `claude-accounts add`.
+
 ### Security
 
 - Security floors raised after the 2026-12-15 freshness audit: Docker 29.10.2, Coolify 4.7.11, Kubernetes 1.37.4 (CVE-2026-78663, CVE-2026-78661, CVE-2026-97045), Node.js 22.24.0 / 24.24.0 / 26.15.0, Laravel 13.46.0 / 12.77.0 (five advisories published on 2026-12-09), Python 3.15.3 / 3.14.11 and Angular 22.3.3.
