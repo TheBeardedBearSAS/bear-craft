@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Freshness audit 2026-12-15**: Vercel CLI 69.2.0 (requires Node.js 22 or later), WordPress 7.2, Rust 1.100, Paperclip 2026.1214.0, Vue 3.6 rc.19, with the matching breaking changes documented. The OpenTofu S3 backend examples use native locking (`use_lockfile`) instead of DynamoDB.
 - Playwright component testing: the `experimental-ct-*` packages are described as frozen at 1.62.1, not removed.
 
+### Fixed
+
+- **`Tools/MultiAccount`**: since Claude Code 2.1.347, `~/.claude` instructions no longer load when `CLAUDE_CONFIG_DIR` is set, so `shared` profiles lost them. They now import `~/.claude/CLAUDE.md` and link `rules/`. Run `claude-accounts sync` once to repair existing profiles (their own instructions are kept); `claude-accounts doctor` reports the affected ones.
+- **`Tools/MultiAccount`**: choosing "Isolated" in the interactive menu created a `shared` profile.
+- **`Tools/MultiAccount`**: `claude-accounts add <name> --mode=shared|isolated`, documented in the guides, is now implemented. Without `--mode`, `add <name>` creates a `shared` profile instead of a `legacy` one.
+- **`Tools/MultiAccount`**: `claude-accounts sync` never merged `settings.json` into an isolated profile that already had one (the `jq` error was hidden). `env` and `hooks` now come from `~/.claude`; every other profile setting is kept. The `sync` tests now run the real script.
+
 ## [11.1.2] - 2026-12-14
 
 > Patch release: plugins ship the reference files their skills cite. No breaking change.
