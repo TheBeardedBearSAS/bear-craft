@@ -975,7 +975,8 @@ main_menu() {
         print_header
         show_menu
 
-        read -p "${MSG_LAUNCH_PROMPT} " -n 1 -r choice
+        # End of input (closed stdin, Ctrl+D): leave instead of looping forever
+        read -p "${MSG_LAUNCH_PROMPT} " -n 1 -r choice || { echo ""; exit 0; }
         echo ""
 
         case $choice in
