@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.2.1] - 2026-12-15
+
+> Patch release: Claude Code 2.1.345 recommended, and two MultiAccount script fixes. No breaking change.
+
 ### Changed
 
 - **Claude Code**: recommended version raised from 2.1.326 to 2.1.345 (`stable` channel), tested up to 2.1.347. The security minimum stays at 2.1.325. `bear-craft doctor` now warns below 2.1.345.
