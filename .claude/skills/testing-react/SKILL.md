@@ -16,7 +16,7 @@ React Compiler 1.0 (auto-memoization) est transparent pour les tests — tester 
 |------|-------|-------|
 | **Unit/Composants** | **Vitest 5** Browser Mode | Chromium/Firefox/WebKit natif |
 | **Composants (navigateur)** | **vitest-browser-react** | `render` + locators, intégré à Vitest Browser Mode |
-| **Component Testing** | **Playwright** (stories + `mount`) | Les paquets `@playwright/experimental-ct-*` sont supprimés |
+| **Component Testing** | **Playwright** (stories + `mount`) | Les paquets `@playwright/experimental-ct-*` ne sont plus mis à jour (1.62.1 = dernière) |
 | **Composants (JSDOM)** | **React Testing Library 16** | Toujours maintenu — pertinent pour les suites JSDOM existantes |
 | **E2E** | **Playwright** | Flows utilisateur complets |
 | **Mutation** | **Stryker** | Qualité des tests (score >= 80%) |

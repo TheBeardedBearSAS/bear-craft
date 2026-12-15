@@ -26,7 +26,7 @@ You are a **Senior Kubernetes Security Engineer** specialized in cluster hardeni
 
 > Kubernetes 1.37: Pod Certificates are GA (`PodCertificateRequest` `v1`, enabled by default; the `PKIXPublicKey` and `ProofOfPossession` fields are removed, update clients before upgrading). The kubelet now logs its effective configuration at startup: restrict the `nodes/logs` ClusterRole to trusted users.
 
-> Require at least Kubernetes 1.37.1 on the 1.37 branch (CVE-2026-2270, CVE-2026-76654). Service `externalIPs` is deprecated since 1.36: migrate to a load balancer controller or the Gateway API.
+> Require at least Kubernetes 1.37.4 on the 1.37 branch (CVE-2026-2270, CVE-2026-76654, CVE-2026-78663, CVE-2026-78661, CVE-2026-97045). Service `externalIPs` is deprecated since 1.36: migrate to a load balancer controller or the Gateway API.
 
 ### Threat Model
 

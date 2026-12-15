@@ -26,7 +26,7 @@ export class SafeComponent {
 }
 ```
 
-> **Plancher de sécurité : `@angular/*` >= 22.3.2** (21.2.27, 20.3.36 pour les lignes maintenues). La 22.3.2 corrige une XSS par double compilation AngularJS dans `downgradeComponent()` de `@angular/upgrade` ([GHSA-xv7p-c2jx-4fj7](https://github.com/angular/angular/security/advisories/GHSA-xv7p-c2jx-4fj7)). La 22.2.1 avait déjà durci le sanitizer d'URL (`data:`, `vbscript:`) et `resolveUrl` (`platform-server`, chemins `//host`).
+> **Plancher de sécurité : `@angular/*` >= 22.3.3** (21.2.27, 20.3.36 pour les lignes maintenues). La 22.3.3 met à jour domino dans `@angular/platform-server` contre l'injection de propriétés CSS en SSR (aucun avis publié). La 22.3.2 corrige une XSS par double compilation AngularJS dans `downgradeComponent()` de `@angular/upgrade` ([GHSA-xv7p-c2jx-4fj7](https://github.com/angular/angular/security/advisories/GHSA-xv7p-c2jx-4fj7)). En SSR, déclarer `security.allowedHosts` dans `angular.json` (ou `allowedHosts` dans `AngularAppEngine` / `AngularNodeAppEngine`, ou la variable `NG_ALLOWED_HOSTS`) pour valider l'en-tête Host ; les motifs acceptent les jokers et, depuis la 22.3.3, les ports. La 22.2.1 avait déjà durci le sanitizer d'URL (`data:`, `vbscript:`) et `resolveUrl` (`platform-server`, chemins `//host`).
 
 ### Security Contexts
 

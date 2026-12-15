@@ -4,7 +4,7 @@
 
 | Composant | Version | Notes |
 |-----------|---------|-------|
-| Vue.js | 3.5.x (stable) / 3.6.x RC (rc.18) | Vapor Mode : feature-complete, instable (hydratation SSR en cours de stabilisation) |
+| Vue.js | 3.5.x (stable) / 3.6.x RC (rc.19) | Vapor Mode : feature-complete, instable (hydratation SSR en cours de stabilisation) |
 | Pinia | 4.x | ESM-only ; `@vue/devtools-api` v8 à installer explicitement ; 3+ requis pour Vapor Mode |
 | Vue Router | 5.x | File-based routing intégré (`vue-router/vite`) |
 | Vite | 8.x | Rolldown bundler par défaut (3-5× plus rapide) |
@@ -122,7 +122,7 @@ Structure `src/pages/` → routes auto-générées avec types précis. Pour un r
 Vue 3.6 (RC) refond `@vue/reactivity` sur **Alien Signals**. Aucun changement d'API côté utilisateur.
 
 ### Vapor Mode (Vue 3.6 RC — ne pas utiliser en prod sans validation)
-- Feature-complete mais **instable** — hydratation SSR Vapor en cours de stabilisation (rc.18), statut stable non confirmé
+- Feature-complete mais **instable** — hydratation SSR Vapor en cours de stabilisation (rc.19), statut stable non confirmé
 - Nécessite Pinia 3+ (4 recommandé) et Vue Router 5
 - Voir `vapor-mode.md` pour les détails et caveats
 

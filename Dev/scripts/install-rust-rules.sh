@@ -12,7 +12,7 @@ I18N_DIR="$(dirname "$SCRIPT_DIR")/i18n"
 TECH_NAME="Rust"
 TECH_DISPLAY_NAME="Rust / Axum"
 TECH_NAMESPACE="rust"
-DEFAULT_STACK="Rust 1.99 (edition 2024), Axum 0.8, Tokio, Tower, SQLx, cargo-nextest, Clippy, cargo-deny"
+DEFAULT_STACK="Rust 1.100 (edition 2024), Axum 0.8, Tokio, Tower, SQLx, cargo-nextest, Clippy, cargo-deny"
 
 # --- TCL version ---
 source "${SCRIPT_DIR}/tcl-common.sh"
@@ -40,7 +40,7 @@ TECH_RULES=(
 # --- Help description ---
 HELP_DESCRIPTION="    TCL-optimized installation covering:
     - Cargo workspace, layered/hexagonal crates (domain free of axum/sqlx)
-    - Rust 1.99 (edition 2024), Axum 0.8 (Router, State, extractors, Tower middleware)
+    - Rust 1.100 (edition 2024), Axum 0.8 (Router, State, extractors, Tower middleware)
     - Errors with thiserror + IntoResponse (RFC 9457), tracing, graceful shutdown
     - SQLx compile-time checked queries, cargo-nextest, cargo-llvm-cov
     - Quality (Clippy -D warnings, rustfmt, cargo-deny, cargo-audit)

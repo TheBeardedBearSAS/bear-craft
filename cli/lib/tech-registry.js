@@ -121,7 +121,7 @@ const TECH_REGISTRY = {
     namespace: 'vercel',
     i18nDir: 'Vercel',
     installScript: 'install-vercel-rules.sh',
-    version: '68.7.0',
+    version: '69.2.0',
     tier: 3,
   },
   tauri: {
@@ -141,7 +141,7 @@ const TECH_REGISTRY = {
     namespace: 'wordpress',
     i18nDir: 'WordPress',
     installScript: 'install-wordpress-rules.sh',
-    version: '7.1',
+    version: '7.2',
     tier: 3,
   },
   php: {
@@ -181,11 +181,11 @@ const TECH_REGISTRY = {
   rust: {
     name: 'rust',
     displayName: 'Rust / Axum',
-    desc: 'Backend Rust 1.99 (edition 2024) with Axum 0.8, Tokio, SQLx, cargo-nextest',
+    desc: 'Backend Rust 1.100 (edition 2024) with Axum 0.8, Tokio, SQLx, cargo-nextest',
     namespace: 'rust',
     i18nDir: 'Rust',
     installScript: 'install-rust-rules.sh',
-    version: '0.8 / Rust 1.99',
+    version: '0.8 / Rust 1.100',
     tier: 2,
   },
   paperclip: {
@@ -195,7 +195,7 @@ const TECH_REGISTRY = {
     namespace: 'paperclip',
     i18nDir: 'Paperclip',
     installScript: 'install-paperclip-rules.sh',
-    version: '2026.1202.0',
+    version: '2026.1214.0',
     tier: 2,
   },
   docker: {
@@ -205,7 +205,7 @@ const TECH_REGISTRY = {
     namespace: 'docker',
     i18nDir: 'Docker',
     installScript: 'install-docker-rules.sh',
-    version: '29.10.1',
+    version: '29.10.2',
     tier: null,
   },
   coolify: {
@@ -215,7 +215,7 @@ const TECH_REGISTRY = {
     namespace: 'coolify',
     i18nDir: 'Coolify',
     installScript: 'install-coolify-rules.sh',
-    version: '4.7.10',
+    version: '4.7.11',
     tier: null,
   },
 };

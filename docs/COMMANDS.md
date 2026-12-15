@@ -488,7 +488,7 @@ Ruby 4.0 + Rails 8.1: Rails Way first, service/form/query objects when code grow
 
 ## Rust / Axum Commands (`/rust:`)
 
-Rust 1.99 (edition 2024) + Axum 0.8: layered Cargo workspace, Tokio, Tower middleware, SQLx compile-time checked queries, thiserror errors mapped to RFC 9457, cargo-nextest, Clippy and cargo-deny.
+Rust 1.100 (edition 2024) + Axum 0.8: layered Cargo workspace, Tokio, Tower middleware, SQLx compile-time checked queries, thiserror errors mapped to RFC 9457, cargo-nextest, Clippy and cargo-deny.
 
 ### Analysis Commands
 
@@ -512,7 +512,7 @@ Tauri v2 (2.12, community): desktop and mobile apps with a Rust core and a frame
 
 ## WordPress Commands (`/wordpress:`)
 
-WordPress 7.1 (community): plugins and block themes — plugin header and bootstrap, hooks, blocks (`block.json` apiVersion 3, `render.php`, blocks manifest), `theme.json`, REST API with mandatory `permission_callback`, WP-CLI, WPCS + PHPStan, wp-env, `WP_UnitTestCase` and Playwright E2E. WooCommerce (HPOS, Store API, Cart/Checkout blocks) ships as the on-demand `woocommerce` skill and is audited only when the project depends on it.
+WordPress 7.2 (community): plugins and block themes — plugin header and bootstrap, hooks, blocks (`block.json` apiVersion 3, `render.php`, blocks manifest), `theme.json`, REST API with mandatory `permission_callback`, WP-CLI, WPCS + PHPStan, wp-env, `WP_UnitTestCase` and Playwright E2E. WooCommerce (HPOS, Store API, Cart/Checkout blocks) ships as the on-demand `woocommerce` skill and is audited only when the project depends on it.
 
 ### Analysis Commands
 

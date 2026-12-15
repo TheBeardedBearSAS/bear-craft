@@ -1,7 +1,7 @@
 # Python Security
 
-> **Version de référence :** Python **3.15 (stable, 3.15.2 — correctif de sécurité du 25 oct. 2026)** — socle minimal 3.14+ (3.14.10).
-> FastAPI **~0.165.x** — Python **3.11+ minimum**, Pydantic v2 obligatoire.
+> **Version de référence :** Python **3.15 (stable, 3.15.3 — correctif de sécurité du 8 déc. 2026)** — socle minimal 3.14+ (3.14.11).
+> FastAPI **~0.168.x** — Python **3.11+ minimum**, Pydantic v2 obligatoire.
 > Pydantic **>=2.9, 2.14.x recommandé** — Pydantic v1 incompatible avec Python 3.14.
 
 ## Fundamental Security Principles
@@ -565,13 +565,13 @@ pip-audit --fix
 # pyproject.toml - Pin versions for security
 [project]
 dependencies = [
-    "fastapi>=0.165.0,<1.0.0",       # 0.165.x stable (2026-12) — Python 3.11+ min
+    "fastapi>=0.168.0,<1.0.0",       # 0.168.x stable (2026-12) — Python 3.11+ min
     "pydantic>=2.9.0,<3.0.0",      # v2.14.x recommandé ; v1 incompatible Python 3.14
     "sqlalchemy[asyncio]>=2.1.0,<3.0.0",
 ]
 ```
 
-- **Niveau de correctif :** exiger Python **3.15.2+** (ou **3.14.10+**) : CVE-2026-115557 (clés d'autorités intermédiaires eMudhra compromises, désormais rejetées) et CVE-2026-114583 (liens remplaçant la destination dans `tarfile.tar_filter`).
+- **Niveau de correctif :** exiger Python **3.15.3+** (ou **3.14.11+**) : CVE-2026-115557 (clés d'autorités intermédiaires eMudhra compromises, désormais rejetées) et CVE-2026-114583 (liens remplaçant la destination dans `tarfile.tar_filter`). Python 3.15.3 / 3.14.11 (2026-12-08) corrigent aussi CVE-2026-116566 (`socket.getaddrinfo()` tronquant silencieusement aux octets nuls), CVE-2026-115559 (`imaplib` : texte clair mis en tampon après la réponse STARTTLS) et CVE-2026-124249 (`http.cookiejar` supprimant un cookie à la demande d'un hôte tiers).
 - **FastAPI :** `strict_content_type=True` est le défaut depuis la 0.132 (protection CSRF) : ne pas le désactiver sans besoin. Ruptures : 0.137, `app.routes` n'aplatit plus les routeurs inclus ; 0.143, la configuration de l'exportateur OpenTelemetry devient optionnelle (opt-in) ; 0.162.6 abandonne Python 3.10.
 - **SQLAlchemy 2.1 :** `greenlet` n'est plus installé par défaut, d'où l'extra `asyncio`.
 

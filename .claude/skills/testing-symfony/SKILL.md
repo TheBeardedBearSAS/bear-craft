@@ -16,7 +16,7 @@ Pest 5 (PHP 8.4+, PHPUnit 13) propose le test navigateur via `pestphp/pest-plugi
 |------|-------|-------|
 | **Unit/Integration** | **Pest 5** (PHPUnit 13, PHP 8.4+, arch tests) | Tests backend Symfony |
 | **Browser/E2E** | **Pest 5 Browser Testing** (plugin, Playwright) | Tests frontend (voir limite Symfony ci-dessus) |
-| **Mutation** | **Infection** | Qualité des tests (MSI >= 80%) |
+| **Mutation** | **Infection** (ou `pest --mutate`, intégré à Pest) | Qualité des tests (MSI >= 80%) |
 | **Static Analysis** | **PHPStan Level 10** | Vérification statique |
 
 **Sources :** [Pest 5 Upgrade Guide](https://v5.pestphp.com/docs/upgrade-guide), [Infection](https://infection.github.io/)

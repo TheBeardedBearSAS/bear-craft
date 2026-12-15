@@ -61,7 +61,7 @@ You are a **Senior PgBouncer Deployment Engineer** specialized in Docker contain
 # docker-compose.yml
 services:
   pgbouncer:
-    image: edoburu/pgbouncer:v1.26.1-p0
+    image: edoburu/pgbouncer:v1.26.1-p1
     ports:
       - "6432:6432"
     environment:
@@ -127,7 +127,7 @@ spec:
     spec:
       containers:
         - name: pgbouncer
-          image: edoburu/pgbouncer:v1.26.1-p0
+          image: edoburu/pgbouncer:v1.26.1-p1
           ports:
             - containerPort: 6432
           env:
@@ -211,7 +211,7 @@ spec:
             - name: DATABASE_URL
               value: "postgresql://app_user:$(DB_PASSWORD)@localhost:6432/app_production"
         - name: pgbouncer
-          image: edoburu/pgbouncer:v1.26.1-p0
+          image: edoburu/pgbouncer:v1.26.1-p1
           ports:
             - containerPort: 6432
           env:

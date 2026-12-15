@@ -49,7 +49,7 @@ You are a **Senior Deployment Engineer** expert in Coolify deployments. You conf
    # Verify Coolify is running
    curl -s https://coolify.example.com/api/v1/health
 
-   # Check Coolify version (4.7.10+ recommended, 4.7.6 fixes critical dependency CVEs: update immediately; requires Docker Engine >= 24, no Docker Desktop on Windows since 4.6.0)
+   # Check Coolify version (4.7.11+ recommended, 4.7.6 fixes critical dependency CVEs: update immediately; requires Docker Engine >= 24, no Docker Desktop on Windows since 4.6.0)
    # Dashboard: Settings > About
    ```
 
@@ -240,7 +240,7 @@ curl -s https://app.example.com/health
 # Dashboard > Service > Logs
 ```
 
-> Coolify 4.7 hardening: new SSH keys are generated as Ed25519 (RSA keys are 4096 bits); a server SSH host key is pinned on first connection (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); clients that keep failing are limited to 30 failed requests per minute per token or IP (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Also available: opt-in image vulnerability scanning (Syft/Grype, run on your own server), DNS and secret-manager API endpoints (4.6.0), and the separate Coolify CLI (`coollabsio/coolify-cli`).
+> Coolify 4.7 hardening: new SSH keys are generated as Ed25519 (RSA keys are 4096 bits); a server SSH host key is pinned on first connection (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); clients that keep failing are limited to 30 failed requests per minute per token or IP (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Also available: opt-in image vulnerability scanning (Syft/Grype, run on your own server), DNS and secret-manager API endpoints (4.6.0), and the separate Coolify CLI (`coollabsio/coolify-cli`). Since 4.7.11 (security release), some API changes (proxy redirects, inline Compose files, directory storages, new tags, GitHub App repository lists) require the `deploy` ability or write access on the whole team: check your API token scopes.
 
 ## Deployment Patterns
 

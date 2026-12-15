@@ -76,7 +76,7 @@
 | **Node.js 24.x** (Maintenance LTS depuis le 2026-10-20) | Supported | Testée en CI et utilisée pour la publication npm |
 | **Node.js 26.x** (Active LTS depuis le 2026-10-28) | Recommended | Testée en CI depuis le 2026-11-11 (matrice 22 / 24 / 26) — ruptures connues côté projets : `http.Server.writeHeader`, modules `_stream_*` et `--experimental-transform-types` supprimés, `NODE_MODULE_VERSION` 147, `module.register()` déprécié, Corepack non distribué depuis Node 25 (`corepack enable` indisponible sans `npm install -g corepack`) |
 
-> **Plancher de sécurité :** 22.23.5, 24.22.3 ou 26.13.1 minimum ([correctifs Node.js de novembre 2026](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases)).
+> **Plancher de sécurité :** 22.24.0, 24.24.0 ou 26.15.0 minimum ([correctifs Node.js de décembre 2026](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)).
 
 ---
 

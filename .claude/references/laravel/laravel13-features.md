@@ -1,6 +1,6 @@
 # Laravel 13 - Nouvelles Fonctionnalités Majeures
 
-**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.45.0 au 2026-12-07)
+**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.46.0 au 2026-12-15)
 **Source :** https://laravel.com/docs/13.x/releases
 
 ---

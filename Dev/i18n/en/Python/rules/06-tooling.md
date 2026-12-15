@@ -1,6 +1,6 @@
 # Rule 06: Tooling
 
-> **Reference version:** Python **3.15 (stable, 3.15.2+)**, minimum 3.14.10 — Ruff 0.17+, pytest 9.x (drops Python 3.9).
+> **Reference version:** Python **3.15 (stable, 3.15.3+)**, minimum 3.14.11 — Ruff 0.17+, pytest 9.x (drops Python 3.9).
 > **⚠ JIT (PEP 744):** still experimental in Python 3.15, **disabled by default**. Do not rely on it in production.
 
 Python tooling for code quality, testing, and development workflow.

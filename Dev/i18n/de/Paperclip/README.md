@@ -15,7 +15,7 @@ Dieses Verzeichnis enthält die Bear-Craft-Regeln, -Befehle, -Skills und -Templa
 | React | 19+ (web UI) |
 | Vitest | 5.0+ (Upstream; generierte Plugins pinnen ^3.0.5) |
 | PostgreSQL | 15+ (oder embedded für dev) |
-| Paperclip | 2026.1202.0+ |
+| Paperclip | 2026.1214.0+ |
 
 ## Inhalt
 
