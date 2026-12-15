@@ -9,6 +9,7 @@
 # PROCÉDURE DE BUMP : modifier ICI, puis propager dans les fichiers listés, puis
 # `npm run lint:versions` pour garantir l'absence de dérive.
 #
+# 2026-12-15 (release 11.2.1) : Claude Code recommandé 2.1.345 (PR #366), scripts Tools exécutables (PR #365). Aucun changement de modèles ni de prix.
 # 2026-12-15 (suite de l'audit d'alignement) : Claude Code recommandé 2.1.326 → 2.1.345 (canal `stable`), testé jusqu'à 2.1.347
 # (installation en profil jetable, 9 plugins, doctor) ; minimum inchangé (2.1.325, aucun nouvel avis de sécurité).
 # 2026-12-15 (release 11.2.0) : profils MultiAccount partagés et Claude Code 2.1.347 (PR #363), audit de fraîcheur (PR #361). Aucun changement de modèles, de prix ni de versions Claude Code.

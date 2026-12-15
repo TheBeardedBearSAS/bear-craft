@@ -32,6 +32,10 @@ Plus **11 stack-specific reviewers** (@symfony-reviewer, @react-reviewer, @pytho
 
 A comprehensive framework for AI-assisted development with [Claude Code](https://claude.ai/code). Install standardized rules, agents, and commands for your projects across multiple technology stacks — **33 specialized agents (+39 infra agents on-demand), 82 commands across 18 namespaces, 55 skills**, all token-optimized via `context: fork` and sub-agent model routing.
 
+## What's New in v11.2.1
+
+**Patch release (2026-12-15, v11.2.1):** Claude Code 2.1.345 is now recommended and 2.1.347 tested (security minimum unchanged, 2.1.325), `claude-accounts.sh` and `claude-projects.sh` are executable as documented, and the `claude-accounts` menu no longer loops when stdin is closed. See the [CHANGELOG](CHANGELOG.md).
+
 ## What's New in v11.2.0
 
 **Minor release (2026-12-15):** MultiAccount `shared` profiles load `~/.claude` instructions again with Claude Code 2.1.347+ (run `claude-accounts sync` once), `claude-accounts add` supports `--mode=shared|isolated` and creates a `shared` profile by default, and `sync` really merges `settings.json` into isolated profiles. Stack versions and security floors refreshed (Docker, Coolify, Kubernetes, Node.js, Laravel, Python, Angular). See the [CHANGELOG](CHANGELOG.md).
