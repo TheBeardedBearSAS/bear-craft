@@ -417,3 +417,13 @@ npx expo install expo-camera@latest
 **RN 0.87 breaking changes (still applicable):** strict TypeScript API by default (deep imports of `react-native/Libraries/*` forbidden, opt-out slated for removal after 0.89); `InteractionManager` removed (use `requestIdleCallback`); `ImageBackground` deprecated (absolute `Image` inside a `View`); `Modal.animated` and `StatusBar` `backgroundColor`/`translucent` props removed; Node 22.13+, Kotlin 2.0+; AGP 9 supported (`android.builtInKotlin=false` and `android.newDsl=false` keep the old behavior); experimental opt-in Swift Package Manager on iOS (CocoaPods stays the default).
 
 **Sources:** [RN 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88), [Expo SDK 58](https://expo.dev/changelog/sdk-58), [RN 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87)
+
+## React Native 0.89 (Expo SDK 59 beta)
+
+> **Stay on RN 0.88 until Expo SDK 59 is stable**: SDK 58 ships RN 0.88, SDK 59 beta (2026-12-16) ships 0.89.1. The points below only apply to bare RN projects or projects already on 0.89.
+
+- Swift Package Manager is the default for new projects: `init` runs `react-native spm add --deintegrate` and no longer runs `pod install` (experimental since 0.87). From 0.88: add `@react-native/community-cli-plugin` to `devDependencies` at the same version as `react-native`, run `react-native spm update`, then clean the Xcode build folder once (otherwise the first build can fail with "failed to emit precompiled module")
+- Shared Animation Backend on by default (introduced in 0.85): layout props animate on the native driver (`useNativeDriver: true`); before 0.89 they needed `useNativeDriver: false`. Check your animations after upgrading; libraries still referencing `RCTNativeAnimatedModule` on iOS must migrate
+- `useAppState` hook; `structuredClone` and `DOMException` as globals; see the "Breaking Changes" sections of the release post for the minimum toolchain and API changes
+
+**Source:** [RN 0.89](https://reactnative.dev/blog/2026/12/09/react-native-0.89)

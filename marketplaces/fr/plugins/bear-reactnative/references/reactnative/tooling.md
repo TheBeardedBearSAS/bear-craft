@@ -417,3 +417,13 @@ npx expo install expo-camera@latest
 **Breaking changes RN 0.87 (toujours applicables) :** API TypeScript stricte par défaut (imports profonds `react-native/Libraries/*` interdits, opt-out retiré après 0.89) ; `InteractionManager` retiré (utiliser `requestIdleCallback`) ; `ImageBackground` déprécié (`Image` absolu dans une `View`) ; props `Modal.animated` et `StatusBar` `backgroundColor`/`translucent` retirées ; Node 22.13+, Kotlin 2.0+ ; AGP 9 supporté (`android.builtInKotlin=false` et `android.newDsl=false` conservent l'ancien comportement) ; Swift Package Manager iOS expérimental en opt-in (CocoaPods reste le défaut).
 
 **Sources :** [RN 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88), [Expo SDK 58](https://expo.dev/changelog/sdk-58), [RN 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87)
+
+## React Native 0.89 (Expo SDK 59 bêta)
+
+> **Rester en RN 0.88 tant qu'Expo SDK 59 n'est pas stable** : le SDK 58 embarque 0.88, le SDK 59 bêta (2026-12-16) embarque 0.89.1. Les points ci-dessous ne concernent que les projets RN nus ou déjà passés en 0.89.
+
+- Swift Package Manager est le défaut des nouveaux projets : `init` exécute `react-native spm add --deintegrate` et ne lance plus `pod install` (expérimental depuis 0.87). Depuis 0.88 : ajouter `@react-native/community-cli-plugin` aux `devDependencies` (même version que `react-native`), lancer `react-native spm update`, puis nettoyer le dossier de build Xcode une fois (sinon « failed to emit precompiled module »)
+- Shared Animation Backend activé par défaut (introduit en 0.85) : les props de layout s'animent avec le native driver (`useNativeDriver: true`) ; avant 0.89 elles exigeaient `useNativeDriver: false`. Vérifier les animations après la mise à jour ; les bibliothèques qui référencent encore `RCTNativeAnimatedModule` sur iOS doivent migrer
+- Hook `useAppState` ; `structuredClone` et `DOMException` globaux ; voir les sections « Breaking Changes » de l'annonce officielle pour la toolchain minimale et les changements d'API
+
+**Source :** [RN 0.89](https://reactnative.dev/blog/2026/12/09/react-native-0.89)

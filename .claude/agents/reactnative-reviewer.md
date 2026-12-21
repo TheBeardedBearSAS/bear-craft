@@ -327,7 +327,7 @@ import { FlashList } from '@shopify/flash-list';
 ### Animations performantes (Reanimated 4 `^4.0.0` obligatoire)
 
 ```tsx
-// MAUVAIS : animation JS thread (Animated legacy)
+// MAUVAIS (opacity/transform) : animation JS thread (Animated legacy)
 Animated.timing(opacity, {
   toValue: 1,
   duration: 300,
