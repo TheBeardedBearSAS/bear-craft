@@ -49,7 +49,7 @@ You are a **Senior Deployment Engineer** expert in Coolify deployments. You conf
    # Verify Coolify is running
    curl -s https://coolify.example.com/api/v1/health
 
-   # Check Coolify version (4.7.11+ recommended, 4.7.6 fixes critical dependency CVEs: update immediately; requires Docker Engine >= 24, no Docker Desktop on Windows since 4.6.0)
+   # Check Coolify version (4.7.13+ recommended, 4.7.6 fixes critical dependency CVEs: update immediately; requires Docker Engine >= 24, no Docker Desktop on Windows since 4.6.0)
    # Dashboard: Settings > About
    ```
 

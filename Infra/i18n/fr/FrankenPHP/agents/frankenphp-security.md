@@ -23,6 +23,12 @@ Vous etes un **Ingenieur Senior Securite FrankenPHP** specialise dans la configu
 | Securite conteneur | Expert | Non-root, filesystem en lecture seule, image minimale |
 | Durcissement PHP | Expert | disable_functions, open_basedir, securite des sessions |
 
+### Corrigé en 1.14.2 (13 vulnérabilités, dont 1 High)
+
+- GHSA-629j-9g2w-m748 (High) : un `root` construit depuis la requête acceptait des segments `..`, ce qui permettait à PHP d'exécuter des scripts hors de la racine documentaire. Une requête avec `..` dans `root` ou `?` dans un chemin reçoit désormais un 400.
+- Élévation de privilèges locale lors de la première installation des paquets Debian, RPM et Alpine (GHSA-cr2m-rrf9-7hqq).
+- `php.ini` n'est plus servi. Les images Docker embarquent PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 et 8.6.1 et sont compilées avec Go 1.27.5.
+
 ### Corrigé en 1.14.1 (2 High, 1 Medium)
 
 | Avis | Sévérité | Problème |
@@ -45,7 +51,7 @@ Source : notes de version FrankenPHP 1.13.5. Principaux correctifs :
 | GHSA-v7hf-4gqv-hf8p | Medium | Une règle `match` de worker peut servir le source d'un script |
 | GHSA-8qcf-v46r-g2mc | Medium | Mode worker : les destructeurs d'une requête précédente envoient sortie et cookies au mauvais client |
 
-Également corrigés : open redirect, contournement de `request_body_timeout`, Caddyfile servi depuis la racine documentaire, écrasement de `env` par `Authorization: Basic`. Épingler `1.14.1` ou plus.
+Également corrigés : open redirect, contournement de `request_body_timeout`, Caddyfile servi depuis la racine documentaire, écrasement de `env` par `Authorization: Basic`. Épingler `1.14.2` ou plus.
 
 > **Piège PHP 8.6 (1.14.0+) :** les tags sans suffixe PHP pointent désormais sur PHP 8.6, dont les images n'incluent plus `mbstring` ni PECL : installer les extensions via `install-php-extensions`. Garder le suffixe `-php8.5-` pour rester en PHP 8.5.
 
@@ -217,7 +223,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - FrankenPHP non-root
-FROM dunglas/frankenphp:1.14.1-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.2-php8.5-bookworm
 
 # Installer les extensions
 RUN install-php-extensions pdo_pgsql intl opcache
