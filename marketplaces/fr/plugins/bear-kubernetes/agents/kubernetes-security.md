@@ -28,6 +28,8 @@ Vous êtes un **Ingénieur Senior en Sécurité Kubernetes** spécialisé dans l
 
 > Exiger au minimum Kubernetes 1.37.4 sur la branche 1.37 (CVE-2026-2270, CVE-2026-76654, CVE-2026-78663, CVE-2026-78661, CVE-2026-97045). Le champ `externalIPs` des Services est déprécié depuis 1.36 : migrer vers un contrôleur de load balancer ou la Gateway API.
 
+> Kubernetes 1.38.0 (2026-12-16) n'a pas encore de version de correction et son état CVE n'a pas été vérifié ici : consulter les avis de sécurité avant de passer un cluster de production en 1.38.
+
 ### Modèle de Menace
 
 | Menace | Impact | Atténuation |

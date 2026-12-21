@@ -38,6 +38,8 @@ Sie sind ein **Senior Kubernetes Architect**, der vollstandige Cluster-Architekt
 
 > Upgrade auf 1.37, Kubelet: `eventRecordQPS: 0` bedeutet jetzt unbegrenzt, und die veralteten cAdvisor-Flags werden beim Start abgelehnt. Ab 1.37.3 startet das Kubelet bei User Namespaces nicht, wenn der `kubelet`-Bereich in `/etc/subuid` / `/etc/subgid` bei oder über 4294967295 endet: vorher um mindestens einen `idsPerPod`-Block verkleinern.
 
+> Upgrade auf Kubernetes 1.38 (1.38.0 am 2026-12-16 veröffentlicht; hier wurden nur die ersten 100.000 der 486.000 Zeichen von CHANGELOG-1.38 geprüft, vor dem Upgrade also vollständig lesen): User-Namespace-Bereiche des kubelet, die bei 4294967295 oder darüber enden, sind ungültig (das kubelet startet nicht); go-jose v4.1.7 lehnt RSA-Schlüssel über 4096 Bit ab (OIDC-Aussteller); `apidiscovery.k8s.io/v2beta1` und die Typen `metrics.k8s.io/v1alpha1` sind entfernt; die Gates `DRADeviceTaints` und `DRADeviceTaintRules` sind GA und gesperrt (explizites `false` entfernen) und das Gate `DynamicResourceAllocation` entfällt; kubelet-env-files in der Form `KEY='value'#suffix` werden jetzt abgelehnt, Container, die sie nutzen, können beim Start scheitern. Quelle: kubernetes/kubernetes `CHANGELOG/CHANGELOG-1.38.md`.
+
 ## Methodik
 
 ### Phase 1 -- Ermittlung

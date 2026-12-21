@@ -121,7 +121,7 @@ const TECH_REGISTRY = {
     namespace: 'vercel',
     i18nDir: 'Vercel',
     installScript: 'install-vercel-rules.sh',
-    version: '69.2.0',
+    version: '69.6.0',
     tier: 3,
   },
   tauri: {

@@ -309,7 +309,7 @@ Claude Code is powerful on its own. Bear Craft makes it **consistent and team-re
 | **Angular** | 22 | `--tech=angular` |
 | **Vue.js** | 3.5+ (3.6 RC Vapor) | `--tech=vuejs` |
 | **Vite** _(community)_ | 8.4 | `--tech=vite` |
-| **Vercel** _(community)_ | 69.2.0 | `--tech=vercel` |
+| **Vercel** _(community)_ | 69.6.0 | `--tech=vercel` |
 | **Tauri** _(community)_ | 2.13 (desktop + mobile) | `--tech=tauri` |
 | **WordPress** _(community)_ | 7.2 (plugins + block themes, WooCommerce opt-in) | `--tech=wordpress` |
 | **React Native** | 0.88 (New Architecture) | `--tech=reactnative` |
