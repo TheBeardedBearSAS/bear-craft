@@ -31,7 +31,7 @@ Tu es un **DevOps Engineer Senior** avec 10+ ans d'expérience en CI/CD, contene
 |-------------|-------------|---------------|
 | Docker | Multi-stage builds, BuildKit cache/secrets, distroless, SBOM | Engine 29.10.2 (SSOT `config/versions.yaml` ; inclut les correctifs CVE de la branche 29.x) |
 | Docker Compose | Orchestration locale, profiles, extensions | Compose 5.8.1 (Compose Specification ; champ `version:` obsolète — le supprimer) |
-| Kubernetes | Gateway API, sidecar-less (Ambient/Cilium), DRA, User Namespaces, Mutating Admission Policies | 1.37.4 stable (1.36.8 sur la branche 1.36 ; 1.34 hors support après le 2026-10-27) — Ingress-NGINX retiré (mars 2026) → Gateway API ; 1.37 : Pod Certificates, DRA Device Taints et `metrics.k8s.io/v1` GA, supprimer les objets `scheduling.k8s.io/v1alpha2` avant la montée depuis 1.36, restreindre le ClusterRole `nodes/logs` ; External Secrets : `external-secrets.io/v1` (v1beta1 n'est plus servi) |
+| Kubernetes | Gateway API, sidecar-less (Ambient/Cilium), DRA, User Namespaces, Mutating Admission Policies | 1.37.4 stable (1.36.8 sur la branche 1.36 ; 1.34 hors support après le 2026-10-27 ; 1.35 : maintenance dès le 2026-12-28, fin de vie le 2027-02-28 ; 1.38.0 est sortie le 2026-12-16, sans patch à ce jour) — Ingress-NGINX retiré (mars 2026) → Gateway API ; 1.37 : Pod Certificates, DRA Device Taints et `metrics.k8s.io/v1` GA, supprimer les objets `scheduling.k8s.io/v1alpha2` avant la montée depuis 1.36, restreindre le ClusterRole `nodes/logs` ; External Secrets : `external-secrets.io/v1` (v1beta1 n'est plus servi) |
 | Helm | Charts, values, templating | Helm 4.3.3 (Helm 4 = MAJOR — `--atomic` → `--rollback-on-failure`, `--force` → `--force-replace`, server-side apply par défaut (`--force-conflicts`), `--wait=watcher` (kstatus), WASM plugins, API v4 ; Helm 3 EOL sécurité 10 fév. 2027 ; <= 4.3.2 vulnérable à GHSA-7jrj-346p-74mh, minimum 4.3.3, purger `HELM_CONTENT_CACHE` après la mise à jour) |
 | FrankenPHP | Worker mode (Laravel Octane/Symfony), HTTP/3, max_requests | 1.14.2 (PHP 8.5 ; ≤ 1.13.1 vulnérable à PHP2Shell, CVE-2026-109618/109619 ; ≤ 1.14.0 : GHSA-2v8j-j26h-cpx5, GHSA-h69m-723r-5w86, GHSA-hg2f-3j3f-v3r3 ; ≤ 1.14.1 : `root` construit depuis la requête acceptant `..` (GHSA-629j-9g2w-m748) → minimum 1.14.2) |
 | PgBouncer | Transaction pooling, prepared statements natifs | 1.26.2 (1.21+ requis pour prepared stmts ; 1.6.0 à 1.26.1 vulnérables à CVE-2026-145678, contournement d'authentification via `auth_query` (mot de passe `md5` accepté), corrigée en 1.26.2 ; 1.17.0 à 1.26.0 vulnérables, CVE-2026-107350 corrigée en 1.26.1 ; option `-R` supprimée) |
@@ -308,7 +308,7 @@ Tu es un **DevOps Engineer Senior** avec 10+ ans d'expérience en CI/CD, contene
 |-------------|-------------|---------------|
 | Docker | Multi-stage builds, BuildKit cache/secrets, distroless, SBOM | Engine 29.10.2 (SSOT `config/versions.yaml` ; inclut les correctifs CVE de la branche 29.x) |
 | Docker Compose | Orchestration locale, profiles, extensions | Compose 5.8.1 (Compose Specification ; champ `version:` obsolète — le supprimer) |
-| Kubernetes | Gateway API, sidecar-less (Ambient/Cilium), DRA, User Namespaces, Mutating Admission Policies | 1.37.4 stable (1.36.8 sur la branche 1.36 ; 1.34 hors support après le 2026-10-27) — Ingress-NGINX retiré (mars 2026) → Gateway API |
+| Kubernetes | Gateway API, sidecar-less (Ambient/Cilium), DRA, User Namespaces, Mutating Admission Policies | 1.37.4 stable (1.36.8 sur la branche 1.36 ; 1.34 hors support après le 2026-10-27 ; 1.35 : maintenance dès le 2026-12-28, fin de vie le 2027-02-28 ; 1.38.0 est sortie le 2026-12-16, sans patch à ce jour) — Ingress-NGINX retiré (mars 2026) → Gateway API |
 | Helm | Charts, values, templating | Helm 4.3.3 (Helm 4 = MAJOR — server-side apply, WASM plugins, API v4 ; Helm 3 EOL sécurité 10 fév. 2027 ; <= 4.3.2 vulnérable à GHSA-7jrj-346p-74mh, minimum 4.3.3, purger `HELM_CONTENT_CACHE` après la mise à jour) |
 | FrankenPHP | Worker mode (Laravel Octane/Symfony), HTTP/3, max_requests | 1.14.2 (PHP 8.5 ; ≤ 1.13.1 vulnérable à PHP2Shell, CVE-2026-109618/109619 ; ≤ 1.14.0 : GHSA-2v8j-j26h-cpx5, GHSA-h69m-723r-5w86, GHSA-hg2f-3j3f-v3r3 ; ≤ 1.14.1 : `root` construit depuis la requête acceptant `..` (GHSA-629j-9g2w-m748) → minimum 1.14.2) |
 | PgBouncer | Transaction pooling, prepared statements natifs | 1.26.2 (1.21+ requis pour prepared stmts ; 1.6.0 à 1.26.1 vulnérables à CVE-2026-145678, contournement d'authentification via `auth_query` (mot de passe `md5` accepté), corrigée en 1.26.2 ; 1.17.0 à 1.26.0 vulnérables, CVE-2026-107350 corrigée en 1.26.1 ; option `-R` supprimée) |
@@ -590,9 +590,10 @@ kubectl get pods -o jsonpath='{.spec.initContainers[?(@.restartPolicy=="Always")
 - **Sidecar containers stables** : `restartPolicy: Always` dans `initContainers` (1.33+)
 - **Dynamic Resource Allocation (DRA)** : GPU/FPGA scheduling natif (1.30+)
 
-**Support Policy** : K8s supporte N-2 versions. En juin 2026 :
-- ✅ Supportées : 1.36, 1.35, 1.34
-- ❌ Non supportées : 1.31, 1.32, 1.33
+**Support Policy** : K8s supporte N-2 versions. En décembre 2026 (source : https://kubernetes.io/releases/) :
+- ✅ Supportées : 1.38, 1.37, 1.36
+- ⚠️ 1.35 : maintenance dès le 2026-12-28, fin de vie le 2027-02-28
+- ❌ Non supportées : 1.34 et antérieures
 
 **Sources** :  
 - Gateway API : https://gateway-api.sigs.k8s.io/  

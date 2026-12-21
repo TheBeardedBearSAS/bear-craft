@@ -24,6 +24,8 @@ Vous êtes un **Ingénieur Senior en Déploiement Kubernetes** spécialisé dans
 
 > Helm 4 : `--atomic` devient `--rollback-on-failure` et `--force` devient `--force-replace` (les anciens flags fonctionnent encore mais émettent un avertissement de dépréciation). Le server-side apply est le mode par défaut pour les nouvelles installations (upgrades et rollbacks conservent la méthode d'application précédente de la release ; `--server-side` la remplace). Les charts peuvent être installés par digest OCI (`oci://registry.example.com/charts/app@sha256:...`). `--force-conflicts` force les changements du server-side apply malgré les conflits de propriété de champs. `--wait` accepte désormais `watcher` (readiness basée sur kstatus, implicite avec `--rollback-on-failure`), `hookOnly` (défaut) ou `legacy` ; les plugins peuvent être basés sur Wasm. Exiger Helm >= 4.3.3 (<= 4.3.2 : GHSA-7jrj-346p-74mh, cache de charts empoisonnable) et purger le cache après la mise à jour (`rm -Ir "$(helm env HELM_CONTENT_CACHE)"`). Traiter `Verification not found` de `helm dependency build --verify` comme un échec, et ne pas passer `--username`/`--password` aux commandes qui résolvent les dépendances. Avec Helm 4, `--post-renderer` attend un nom de plugin et `helm registry login` le domaine seul.
 
+> Helm 4.3.x est listé pour Kubernetes 1.34 à 1.37 par la politique de décalage de versions de Helm (https://helm.sh/docs/topics/version_skew/) ; Kubernetes 1.38 n'y figurait pas encore le 2026-12-21. Confirmer le support de Helm avant de passer un cluster en 1.38.
+
 ### Stratégies Maîtrisées
 
 | Stratégie | Usage | Risque |

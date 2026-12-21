@@ -127,7 +127,7 @@ stacks:
   laravel: { registry: '13.x / PHP 8.3+' }
   vuejs: { registry: '3.5+' }
   vite: { registry: '8.4' }
-  vercel: { registry: '69.2.0' }
+  vercel: { registry: '69.6.0' }
   tauri: { registry: '2.13' }
   wordpress: { registry: '7.2' }
   php: { registry: '8.6' }
