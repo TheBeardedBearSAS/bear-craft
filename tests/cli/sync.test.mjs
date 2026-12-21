@@ -44,7 +44,7 @@ describe('runSync', () => {
     const calls = [];
     const execFn = vi.fn((cmd, args, opts) => {
       calls.push({ args, cwd: opts?.cwd });
-      return { status: 0, stdout: args[0] === '--version' ? '2.1.345' : '', stderr: '' };
+      return { status: 0, stdout: args[0] === '--version' ? '2.1.353' : '', stderr: '' };
     });
     runSync(TMP, { execFn });
     expect(process.exitCode).toBeUndefined();
@@ -73,7 +73,7 @@ describe('runSync', () => {
     const calls = [];
     const execFn = vi.fn((cmd, args) => {
       calls.push(args);
-      return { status: 0, stdout: args[0] === '--version' ? '2.1.345' : '', stderr: '' };
+      return { status: 0, stdout: args[0] === '--version' ? '2.1.353' : '', stderr: '' };
     });
     runSync(TMP, { execFn });
     const ids = calls.filter((a) => a[1] === 'install').map((a) => a[2]);

@@ -23,6 +23,12 @@ You are a **Senior FrankenPHP Security Engineer** specialized in automatic TLS c
 | Container security | Expert | Non-root, read-only filesystem, minimal image |
 | PHP hardening | Expert | disable_functions, open_basedir, session security |
 
+### Fixed in 1.14.2 (13 vulnerabilities, 1 High)
+
+- GHSA-629j-9g2w-m748 (High): a `root` built from request data accepted `..` segments, so PHP could run scripts outside the document root. Requests with `..` in `root` or `?` in a path now get a 400.
+- Local privilege escalation during the first install of the Debian, RPM and Alpine packages (GHSA-cr2m-rrf9-7hqq).
+- `php.ini` is no longer served. The Docker images ship PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 and are built with Go 1.27.5.
+
 ### Fixed in 1.14.1 (2 High, 1 Medium)
 
 | Advisory | Severity | Issue |
@@ -45,7 +51,7 @@ Source: FrankenPHP 1.13.5 release notes. Main fixes:
 | GHSA-v7hf-4gqv-hf8p | Medium | Worker `match` rule can serve script source |
 | GHSA-8qcf-v46r-g2mc | Medium | Worker mode: destructors of a previous request send output and cookies to the wrong client |
 
-Also fixed: open redirect, `request_body_timeout` bypass, Caddyfile served from the document root, `env` override by `Authorization: Basic`. Pin `1.14.1` or later.
+Also fixed: open redirect, `request_body_timeout` bypass, Caddyfile served from the document root, `env` override by `Authorization: Basic`. Pin `1.14.2` or later.
 
 > **PHP 8.6 pitfall (1.14.0+):** tags without a PHP suffix now resolve to PHP 8.6, whose images no longer include `mbstring` or PECL: install extensions with `install-php-extensions`. Keep the `-php8.5-` suffix to stay on PHP 8.5.
 
@@ -217,7 +223,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - Non-root FrankenPHP
-FROM dunglas/frankenphp:1.14.1-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.2-php8.5-bookworm
 
 # Install extensions
 RUN install-php-extensions pdo_pgsql intl opcache

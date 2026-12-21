@@ -1,6 +1,6 @@
 # Bear Craft — Vercel
 
-Vercel 69.2.0: Framework-agnostic deployment platform: vercel.json, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage. Audit and generation commands, reviewer agent and stack skills.
+Vercel 69.6.0: Framework-agnostic deployment platform: vercel.json, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage. Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 
@@ -11,7 +11,7 @@ Inside Claude Code:
 /plugin install bear-vercel@bear-craft
 ```
 
-Requires Claude Code 2.1.325 or later. Version 11.2.1.
+Requires Claude Code 2.1.353 or later. Version 11.2.1.
 
 ## Commands
 

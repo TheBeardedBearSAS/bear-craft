@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **PgBouncer 1.26.2**: fixes 10 CVE, including CVE-2026-145678 (CVSS 9.1 per GitHub advisory GHSA-4f26-pxv4-p55p; `auth_query` returning a NULL password makes PgBouncer accept the password `md5` for that role). Security floor raised to 1.26.2. The Docker image tag is `edoburu/pgbouncer:v1.26.2-p0` (`-p1` does not exist for 1.26.2).
+- **FrankenPHP 1.14.2**: fixes 13 vulnerabilities, including GHSA-629j-9g2w-m748 (High, a `root` built from request data accepted `..`). Behavior changes: a `..` in `root` or a `?` in a path now gets a 400, and `php.ini` is no longer served.
+- **OpenTofu 1.13.12**: security fixes (GHSA-6v8p-grxf-g7q5, CVE-2026-88922, CVE-2026-19585, CVE-2026-97053). Only CVE-2026-97053 was checked (Go `net/http`, Low 3.7); the severity of the others is not verified.
+- **Coolify 4.7.13**: 4.7.12 fixes critical CVE in upstream dependencies (PHP, nginx, Node.js), 4.7.13 hardens access checks.
+
+### Added
+
+- Test `tests/content/infra-versions-coherence.test.mjs`: image tags, `PINNER >=` floors, security floors, tables and README must follow `config/versions.yaml` in `.claude/`, `Infra/i18n/<5 languages>` and the README. Source: freshness audit 2026-12-20 (`docs/audit/` is gitignored).
+
 ## [11.2.1] - 2026-12-15
 
 > Patch release: Claude Code 2.1.345 recommended, and two MultiAccount script fixes. No breaking change.

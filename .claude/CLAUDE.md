@@ -18,7 +18,7 @@ A comprehensive AI-assisted development framework for Claude Code with 17 techno
 | **Angular** | 22 | Domain-driven | Signals, Signal Forms (stable), Zoneless par défaut, OnPush défaut, httpResource (TS 6) |
 | **Vue.js** | 3.5+ (3.6 RC Vapor) | Composition API | Pinia 4, Vue Router 5, Vite 8, Vitest, Alien Signals |
 | **Vite** _(community, framework-agnostic)_ | 8.4 | Vanilla / Library / Multi-page | `build.lib`, `vite-plugin-dts`, `input` multi-page, Workers/WASM |
-| **Vercel** _(community, deployment platform)_ | 69.2.0 | Platform config (framework-agnostic) | `vercel.json`, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage |
+| **Vercel** _(community, deployment platform)_ | 69.6.0 | Platform config (framework-agnostic) | `vercel.json`, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage |
 | **Tauri** _(community, desktop & mobile)_ | 2.13 | Rust core + web frontend (framework-agnostic) | Commands/IPC, capabilities & permissions, CSP, Isolation, plugins, signed updater, iOS/Android |
 | **WordPress** _(community, plugins & block themes)_ | 7.2 / PHP 7.4+ (8.3+ recommandé) | Plugin/theme + hooks | block.json, theme.json, REST API, WP-CLI, WPCS, PHPStan, wp-env ; WooCommerce 11.3 via skill optionnel |
 | **Laravel** | 13.x / PHP 8.3+ (8.5 recommandé) | Clean Architecture | Actions, Pest 4/5 (Pest 5 : PHP 8.4+), Sanctum, AI SDK, Passkey |
@@ -59,7 +59,7 @@ See `@.claude/INDEX.md` for condensed checklists and patterns.
 
 ## Available Commands (18 namespaces, 82 commands)
 
-Core: `/bear-common:*`, `/bear-workflow:*`, `/bear-team:*`, `/bear-qa:*`, `/bear-uiux:*` | Tech: `/bear-symfony:*`, `/bear-react:*`, `/bear-flutter:*`, `/bear-python:*`, `/bear-angular:*`, `/bear-vuejs:*`, `/bear-laravel:*`, `/bear-reactnative:*`, `/bear-csharp:*`, `/bear-php:*` _(et `/bear-paperclip:*` via `--tech=paperclip`)_ | Infra (via `@devops-engineer`): Docker 29.10.2, Coolify v4.7.11, K8s 1.37.4, OpenTofu 1.13.11, Ansible 2.22.1, FrankenPHP 1.14.1, PgBouncer 1.26.1 | Project: `/bear-gate:*`, `/bear-project:*`
+Core: `/bear-common:*`, `/bear-workflow:*`, `/bear-team:*`, `/bear-qa:*`, `/bear-uiux:*` | Tech: `/bear-symfony:*`, `/bear-react:*`, `/bear-flutter:*`, `/bear-python:*`, `/bear-angular:*`, `/bear-vuejs:*`, `/bear-laravel:*`, `/bear-reactnative:*`, `/bear-csharp:*`, `/bear-php:*` _(et `/bear-paperclip:*` via `--tech=paperclip`)_ | Infra (via `@devops-engineer`): Docker 29.10.2, Coolify v4.7.13, K8s 1.37.4, OpenTofu 1.13.12, Ansible 2.22.1, FrankenPHP 1.14.2, PgBouncer 1.26.2 | Project: `/bear-gate:*`, `/bear-project:*`
 
 Full reference: [Commands](../docs/COMMANDS.md) | [CLI Reference](../docs/CLI-REFERENCE.md)
 
@@ -174,7 +174,7 @@ make install-symfony TARGET=. RULES_LANG=en
 
 ## Claude Code Compatibility
 
-**Minimum Version:** 2.1.325 (CVE-2026-86063 / CVE-2026-103435 / CVE-2026-103012 patched) | **Recommended:** 2.1.345 (Opus 5.5, Sonnet 5.5, Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`) — See `@.claude/COMPATIBILITY.md` for full changelog (v2.1.20+).
+**Minimum Version:** 2.1.353 (CVE-2026-86063 / CVE-2026-103435 / CVE-2026-103012 patched) | **Recommended:** 2.1.353 (Opus 5.5, Sonnet 5.5, Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`) — See `@.claude/COMPATIBILITY.md` for full changelog (v2.1.20+).
 
 ---
 

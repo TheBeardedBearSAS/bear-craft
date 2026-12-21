@@ -65,7 +65,7 @@ Sie sind ein **Senior OpenTofu Deployment Engineer**, spezialisiert auf CI/CD-Pi
        branches: [main]
 
    env:
-     TOFU_VERSION: "1.13.11"
+     TOFU_VERSION: "1.13.12"
 
    jobs:
      plan:
@@ -126,11 +126,11 @@ Sie sind ein **Senior OpenTofu Deployment Engineer**, spezialisiert auf CI/CD-Pi
      - apply
 
    variables:
-     TOFU_VERSION: "1.13.11"
+     TOFU_VERSION: "1.13.12"
 
    .tofu-base:
      # Seit 1.10 sind die offiziellen Images nicht direkt nutzbar: eigenes Image bauen und pushen
-     #   FROM ghcr.io/opentofu/opentofu:1.13.11-minimal AS tofu
+     #   FROM ghcr.io/opentofu/opentofu:1.13.12-minimal AS tofu
      #   FROM alpine:3.23
      #   COPY --from=tofu /usr/local/bin/tofu /usr/local/bin/tofu
      image: $CI_REGISTRY_IMAGE/tofu:$TOFU_VERSION

@@ -255,7 +255,7 @@ A comprehensive framework for AI-assisted development with [Claude Code](https:/
 - **Parité i18n stricte (v8.8.2)** -- la CI bloque désormais si un fichier traduit est à < 80 % de la taille de l'anglais. Dette i18n résorbée (gap 101 → 0).
 - **Branding the-bearded-bear.com (v8.10.1)** -- migration complète des domaines vers `the-bearded-bear.com`, normalisation de l'organisation GitHub.
 - **126 commandes sur 15 namespaces (v8.10.x)** (220 total avec infra/projet) -- namespace `/bear-paperclip:*` (8 commandes) ajouté, 55 skills disponibles.
-- **Claude Code 2.1.345** -- version recommandée (minimum sécurité 2.1.325 ; Opus 5.5 / Sonnet 5.5 / Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`).
+- **Claude Code 2.1.353** -- version recommandée (minimum sécurité 2.1.353 ; Opus 5.5 / Sonnet 5.5 / Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`).
 
 > ← Versions antérieures (v8.0 → v8.7) : voir le [CHANGELOG](CHANGELOG.md) et [.claude/COMPATIBILITY.md](.claude/COMPATIBILITY.md).
 
@@ -309,7 +309,7 @@ Claude Code is powerful on its own. Bear Craft makes it **consistent and team-re
 | **Angular** | 22 | `--tech=angular` |
 | **Vue.js** | 3.5+ (3.6 RC Vapor) | `--tech=vuejs` |
 | **Vite** _(community)_ | 8.4 | `--tech=vite` |
-| **Vercel** _(community)_ | 69.2.0 | `--tech=vercel` |
+| **Vercel** _(community)_ | 69.6.0 | `--tech=vercel` |
 | **Tauri** _(community)_ | 2.13 (desktop + mobile) | `--tech=tauri` |
 | **WordPress** _(community)_ | 7.2 (plugins + block themes, WooCommerce opt-in) | `--tech=wordpress` |
 | **React Native** | 0.88 (New Architecture) | `--tech=reactnative` |
@@ -321,13 +321,13 @@ Claude Code is powerful on its own. Bear Craft makes it **consistent and team-re
 | **Paperclip** | 2026.1214.0 | `--tech=paperclip` |
 
 | **Docker** | 29.10.2 | `--tech=docker` |
-| **Coolify** | v4.7.11 | `--tech=coolify` |
+| **Coolify** | v4.7.13 | `--tech=coolify` |
 | **Kubernetes** | 1.37.4 | `--tech=kubernetes` |
-| **OpenTofu** | 1.13.11 | `--tech=opentofu` |
+| **OpenTofu** | 1.13.12 | `--tech=opentofu` |
 | **Ansible** | 2.22.1 | `--tech=ansible` |
 | **Hcloud** | provider 1.70+ / CLI 1.72.1 | `--tech=hcloud` |
-| **PgBouncer** | 1.26.1 (security fixes over 1.26.0) | `--tech=pgbouncer` |
-| **FrankenPHP** | 1.14.1 (PHP2Shell and later security fixes) | `--tech=frankenphp` |
+| **PgBouncer** | 1.26.2 (security fixes over 1.26.1) | `--tech=pgbouncer` |
+| **FrankenPHP** | 1.14.2 (PHP2Shell and later security fixes) | `--tech=frankenphp` |
 
 See [Technologies](docs/TECHNOLOGIES.md) for full details.
 

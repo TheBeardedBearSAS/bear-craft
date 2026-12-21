@@ -29,8 +29,8 @@ vi.mock('../../cli/lib/plugin-install.js', async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...actual,
-    ensureClaude: vi.fn(() => '2.1.345'),
-    installPlugins: vi.fn(() => ({ ids: ['bear-common@bear-craft'], claudeVersion: '2.1.345' })),
+    ensureClaude: vi.fn(() => '2.1.353'),
+    installPlugins: vi.fn(() => ({ ids: ['bear-common@bear-craft'], claudeVersion: '2.1.353' })),
   };
 });
 vi.mock('../../cli/lib/migrate-legacy.js', () => ({ migrateLegacyInstall: vi.fn() }));
@@ -189,7 +189,7 @@ describe('runUpdate', () => {
     migrateLegacyInstall.mockImplementation(() => order.push('migrate'));
     pluginInstall.installPlugins.mockImplementation(() => {
       order.push('plugins');
-      return { ids: [], claudeVersion: '2.1.345' };
+      return { ids: [], claudeVersion: '2.1.353' };
     });
 
     runUpdate(tempDir, { lang: 'fr' }, cliRoot);

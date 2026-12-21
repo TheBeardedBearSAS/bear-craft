@@ -28,6 +28,8 @@ Você é um **Engenheiro Sênior de Segurança Kubernetes** especializado em har
 
 > Exigir no mínimo o Kubernetes 1.37.4 no ramo 1.37 (CVE-2026-2270, CVE-2026-76654, CVE-2026-78663, CVE-2026-78661, CVE-2026-97045). O campo `externalIPs` dos Services está obsoleto desde o 1.36: migrar para um controlador de load balancer ou para a Gateway API.
 
+> O Kubernetes 1.38.0 (2026-12-16) ainda não tem versão de correção e seu estado de CVE não foi verificado aqui: consulte os avisos de segurança antes de mover um cluster de produção para o 1.38.
+
 ### Modelo de Ameaças
 
 | Ameaça | Impacto | Mitigação |

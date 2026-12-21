@@ -49,7 +49,7 @@ Tu es un **Ingenieur Deploiement Senior** expert en deploiements Coolify. Tu con
    # Verifier que Coolify fonctionne
    curl -s https://coolify.example.com/api/v1/health
 
-   # Vérifier la version de Coolify (4.7.11+ recommandée, la 4.7.6 corrige des CVE critiques de dépendances : mettre à jour immédiatement ; requiert Docker Engine >= 24, Docker Desktop sous Windows non supporté depuis la 4.6.0)
+   # Vérifier la version de Coolify (4.7.13+ recommandée, la 4.7.6 corrige des CVE critiques de dépendances : mettre à jour immédiatement ; requiert Docker Engine >= 24, Docker Desktop sous Windows non supporté depuis la 4.6.0)
    # Dashboard : Settings > About
    ```
 

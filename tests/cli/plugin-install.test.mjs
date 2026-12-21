@@ -29,7 +29,7 @@ const version = (v) => vi.fn((cmd, args) => (args[0] === '--version' ? ok(`${v} 
 function fakeClaude(project, calls = []) {
   return vi.fn((cmd, args, opts = {}) => {
     calls.push({ cmd, args, cwd: opts.cwd });
-    if (args[0] === '--version') return ok('2.1.345 (Claude Code)');
+    if (args[0] === '--version') return ok('2.1.353 (Claude Code)');
     const file = path.join(project, '.claude', 'settings.json');
     const settings = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
     if (args[1] === 'marketplace' && args[2] === 'add') {
@@ -187,7 +187,7 @@ describe('installPlugins / syncPlugins (fake claude)', () => {
     const project = path.join(TMP, 'p');
     fs.mkdirSync(project, { recursive: true });
     const failing = vi.fn((cmd, args) =>
-      args[0] === '--version' ? ok('2.1.345') : args[1] === 'install' ? { status: 1, stdout: '', stderr: 'boom' } : ok()
+      args[0] === '--version' ? ok('2.1.353') : args[1] === 'install' ? { status: 1, stdout: '', stderr: 'boom' } : ok()
     );
     expect(() =>
       installPlugins({ target: project, cliRoot: ROOT, install, version: '10.0.0' }, { execFn: failing })
@@ -422,7 +422,7 @@ describe('unique marketplace id per project', () => {
 describe('path safety (SonarCloud S8707)', () => {
   it('refuses a system directory as project target', () => {
     const install = { lang: 'en', techs: [], infra: [], hooks: parseHooks('none') };
-    const never = vi.fn(() => ok('2.1.345'));
+    const never = vi.fn(() => ok('2.1.353'));
     expect(() => installPlugins({ target: '/etc', cliRoot: ROOT, install, version: '1' }, { execFn: never })).toThrow(
       /system directory/
     );

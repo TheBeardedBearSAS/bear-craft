@@ -11,7 +11,7 @@
   "homepage": "https://github.com/TheBeardedBearSAS/bear-craft",
   "license": "MIT",
   "engines": {
-    "claude-code": ">=2.1.325"
+    "claude-code": ">=2.1.353"
   },
   "keywords": [
     "bear-craft",

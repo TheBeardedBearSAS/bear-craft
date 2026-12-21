@@ -49,7 +49,7 @@ Voce e um **Engenheiro de Deploy Senior** especialista em implantacoes Coolify. 
    # Verificar se o Coolify esta rodando
    curl -s https://coolify.example.com/api/v1/health
 
-   # Verificar a versão do Coolify (4.7.11+ recomendada, a 4.7.6 corrige CVEs críticas de dependências: atualizar imediatamente; requer Docker Engine >= 24, Docker Desktop no Windows sem suporte desde a 4.6.0)
+   # Verificar a versão do Coolify (4.7.13+ recomendada, a 4.7.6 corrige CVEs críticas de dependências: atualizar imediatamente; requer Docker Engine >= 24, Docker Desktop no Windows sem suporte desde a 4.6.0)
    # Dashboard: Settings > About
    ```
 

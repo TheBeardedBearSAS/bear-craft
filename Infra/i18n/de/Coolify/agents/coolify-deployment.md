@@ -49,7 +49,7 @@ Du bist ein **Senior Deployment-Ingenieur**, Experte fur Coolify-Deployments. Du
    # Coolify lauft verifizieren
    curl -s https://coolify.example.com/api/v1/health
 
-   # Coolify-Version prüfen (4.7.11+ empfohlen, 4.7.6 behebt kritische CVEs in Abhängigkeiten: sofort aktualisieren; erfordert Docker Engine >= 24, Docker Desktop unter Windows seit 4.6.0 nicht mehr unterstützt)
+   # Coolify-Version prüfen (4.7.13+ empfohlen, 4.7.6 behebt kritische CVEs in Abhängigkeiten: sofort aktualisieren; erfordert Docker Engine >= 24, Docker Desktop unter Windows seit 4.6.0 nicht mehr unterstützt)
    # Dashboard: Settings > About
    ```
 

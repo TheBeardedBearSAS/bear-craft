@@ -28,6 +28,8 @@ You are a **Senior Kubernetes Security Engineer** specialized in cluster hardeni
 
 > Require at least Kubernetes 1.37.4 on the 1.37 branch (CVE-2026-2270, CVE-2026-76654, CVE-2026-78663, CVE-2026-78661, CVE-2026-97045). Service `externalIPs` is deprecated since 1.36: migrate to a load balancer controller or the Gateway API.
 
+> Kubernetes 1.38.0 (2026-12-16) has no patch release yet and its CVE status was not checked here: review the security advisories before moving a production cluster to 1.38.
+
 ### Threat Model
 
 | Threat | Impact | Mitigation |

@@ -54,8 +54,8 @@ Alle Inhalte sind in 5 Sprachen verfügbar:
 
 | Version | Status |
 |---------|--------|
-| **2.1.345** | Empfohlen (volle Feature-Unterstützung) |
-| **2.1.325+** | Mindestversion (CVE-2026-86063 / CVE-2026-103435 gepatcht) |
+| **2.1.353** | Empfohlen (volle Feature-Unterstützung) |
+| **2.1.353+** | Mindestversion (CVE-2026-86063 / CVE-2026-103435 gepatcht) |
 
 ### Optional (Empfohlen)
 

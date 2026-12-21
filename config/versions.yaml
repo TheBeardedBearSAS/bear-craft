@@ -52,16 +52,17 @@
 # 2026-10-28 (release 8.27.0) : Claude Code recommandé/testé 2.1.296 → 2.1.312 (changelog 2.1.297–2.1.312 relu).
 
 meta:
-  lastUpdated: '2026-12-15'
+  lastUpdated: '2026-12-21'
 
 claudeCode:
   # minimum : plancher sécurité — couvre GHSA-5j29 (2.1.129), GHSA-7835 (2.1.163),
   # GHSA-pq7j (2.1.179), GHSA-gfvf (2.1.260) et les 4 correctifs permissions Bash / OAuth MCP
   # de 2.1.321 et les contournements permissions Bash/sandbox de 2.1.323 et 2.1.325 (sans GHSA publié).
-  # Relevé 2.1.260 → 2.1.321 le 2026-11-10, puis 2.1.321 → 2.1.325 à l'audit d'alignement du 2026-11-16.
-  minimum: '2.1.325'
-  recommended: '2.1.345'
-  testedUpTo: '2.1.347'
+  # Relevé 2.1.260 → 2.1.321 le 2026-11-10, puis 2.1.321 → 2.1.325 à l'audit d'alignement du 2026-11-16,
+  # puis 2.1.325 → 2.1.353 le 2026-12-21 (durcissements sans GHSA : find -prune -delete, xargs vs Bash(rm *), sandbox).
+  minimum: '2.1.353'
+  recommended: '2.1.353'
+  testedUpTo: '2.1.353'
   # Génération courante (2026-11) : Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (audit d'alignement 2026-11-10).
   # Opus 4.8, Sonnet 5, Haiku 4.5, Fable 5 et Fable 5.1 restent disponibles mais sont legacy.
   models:
@@ -84,7 +85,6 @@ claudeCode:
     - 'claude-opus-4-8'
     - 'claude-opus-4-7'
     - 'claude-opus-4-6'
-    - 'claude-opus-4-5'
     - 'claude-sonnet-5'
     - 'claude-sonnet-4-6'
     - 'claude-haiku-4-5-20251001'
@@ -127,7 +127,7 @@ stacks:
   laravel: { registry: '13.x / PHP 8.3+' }
   vuejs: { registry: '3.5+' }
   vite: { registry: '8.4' }
-  vercel: { registry: '69.2.0' }
+  vercel: { registry: '69.6.0' }
   tauri: { registry: '2.13' }
   wordpress: { registry: '7.2' }
   php: { registry: '8.6' }
@@ -136,16 +136,16 @@ stacks:
   rust: { registry: '0.8 / Rust 1.100' }
   paperclip: { registry: '2026.1214.0' }
   docker: { registry: '29.10.2' }
-  coolify: { registry: '4.7.11' }
+  coolify: { registry: '4.7.13' }
 
 # Versions infra non portées par tech-registry (documentées dans devops-engineer.md / CLAUDE.md)
 infra:
   kubernetes: '1.37.4'
-  opentofu: '1.13.11'
+  opentofu: '1.13.12'
   ansible: '2.22.1'
   hcloud: '1.72.1'
-  frankenphp: '1.14.1'
-  pgbouncer: '1.26.1'
+  frankenphp: '1.14.2'
+  pgbouncer: '1.26.2'
   helm: '4.3.3'
   node: '26.x (Active LTS) — 24.x et 22.x Maintenance LTS'
 
