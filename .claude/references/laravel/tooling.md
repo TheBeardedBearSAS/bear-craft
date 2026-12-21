@@ -269,7 +269,7 @@ return RectorConfig::configure()
 {
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.45",
+        "laravel/framework": "^13.46",
         "laravel/sanctum": "^4.0",
         "laravel/horizon": "^5.24",
         "laravel/telescope": "^5.0",
@@ -288,9 +288,9 @@ return RectorConfig::configure()
 
 | Composant | Version | Usage Laravel |
 |-----------|---------|---------------|
-| Docker Engine | 29.10.1 | BuildKit par défaut, SBOM natif |
-| FrankenPHP | 1.14.1 | Alternative moderne à PHP-FPM (Worker mode Octane) |
-| PgBouncer | 1.26.1 | Transaction pooling + prepared statements natifs (CVE-2026-107350 patchée en 1.26.1) |
+| Docker Engine | 29.10.2 | BuildKit par défaut, SBOM natif |
+| FrankenPHP | 1.14.2 | Alternative moderne à PHP-FPM (Worker mode Octane) |
+| PgBouncer | 1.26.2 | Transaction pooling + prepared statements natifs (CVE-2026-107350 patchée en 1.26.1, CVE-2026-145678 (contournement d'authentification `auth_query`) patchée en 1.26.2) |
 
 **FrankenPHP + Laravel Octane** : 2-3× gains performance (Worker mode, HTTP/3, max_requests anti-leak).  
 **Sources** : https://frankenphp.dev/docs/laravel/ | https://laravel.com/docs/octane

@@ -655,7 +655,7 @@ Focuses on:
 
 ### rust-reviewer
 
-**Expertise**: Rust 1.99 / Axum 0.8 code review (installed with `--tech=rust`)
+**Expertise**: Rust 1.100 / Axum 0.8 code review (installed with `--tech=rust`)
 
 Focuses on:
 - Layered Cargo workspace (domain free of axum/sqlx), thin handlers
@@ -691,7 +691,7 @@ Focuses on:
 
 ### wordpress-reviewer
 
-**Expertise**: WordPress 7.1 plugin and block theme review (installed with `--tech=wordpress`)
+**Expertise**: WordPress 7.2 plugin and block theme review (installed with `--tech=wordpress`)
 
 Focuses on:
 - Plugin header, bootstrap and hook registration; block theme structure (`theme.json`, templates, patterns)

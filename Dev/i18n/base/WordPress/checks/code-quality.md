@@ -10,7 +10,7 @@ $ARGUMENTS (optional: path to the plugin or theme to analyze)
 
 ## MISSION
 
-Audit the code quality of a WordPress plugin or block theme (WordPress 7.1 line; PHP 7.4 minimum, 8.3+ recommended). The quality gate is: **WordPress Coding Standards through PHPCS, static analysis with PHPStan (szepeviktor/phpstan-wordpress), the `@wordpress/eslint-plugin` ruleset for JavaScript, and Plugin Check for repository-level rules**. KISS / DRY / YAGNI and SOLID apply (cognitive complexity < 10, methods < 20 lines). Generic PHP style belongs to the `php` stack; this check covers the WordPress-specific parts.
+Audit the code quality of a WordPress plugin or block theme (WordPress 7.2 line; PHP 7.4 minimum, 8.3+ recommended). The quality gate is: **WordPress Coding Standards through PHPCS, static analysis with PHPStan (szepeviktor/phpstan-wordpress), the `@wordpress/eslint-plugin` ruleset for JavaScript, and Plugin Check for repository-level rules**. KISS / DRY / YAGNI and SOLID apply (cognitive complexity < 10, methods < 20 lines). Generic PHP style belongs to the `php` stack; this check covers the WordPress-specific parts.
 
 All commands run in Docker (`docker compose exec app ...`).
 

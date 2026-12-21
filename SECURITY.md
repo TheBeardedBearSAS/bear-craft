@@ -4,6 +4,8 @@
 
 | Version | Supported          |
 |---------|--------------------|
+| 11.2.x  | :white_check_mark: |
+| 11.1.x  | :white_check_mark: |
 | 11.0.x  | :white_check_mark: |
 | 10.1.x  | :white_check_mark: |
 | 10.0.x  | :white_check_mark: |
@@ -51,7 +53,7 @@ If you discover a security vulnerability in Bear Craft, please report it respons
 
 When using Bear Craft:
 
-- Keep Claude Code at or above the security minimum (2.1.325+; 2.1.326 recommended).
+- Keep Claude Code at or above the security minimum (2.1.353+; 2.1.353 recommended).
 - Review agent permissions in `.claude/settings.json` before granting access.
 - Never commit sensitive data (API keys, tokens) in BMAD configuration files.
 - Use the sandbox mode to restrict skill directory writes.

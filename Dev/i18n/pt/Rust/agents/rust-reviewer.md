@@ -1,6 +1,6 @@
 ---
 name: rust-reviewer
-description: Especialista em revisão de código Rust 1.99 / Axum 0.8 — ownership, erros, Tokio, SQLx, cargo-deny
+description: Especialista em revisão de código Rust 1.100 / Axum 0.8 — ownership, erros, Tokio, SQLx, cargo-deny
 model: haiku
 effort: low
 maxTurns: 6
@@ -10,7 +10,7 @@ permissionMode: default
 skills: [solid-principles, testing, security]
 ---
 
-# Agente de Auditoria Rust 1.99 / Axum 0.8
+# Agente de Auditoria Rust 1.100 / Axum 0.8
 
 ## Identidade
 
@@ -463,7 +463,7 @@ As tasks tokio::spawn são fire-and-forget sem tratamento de erros nem consciên
 ## Formato do Relatório de Auditoria
 
 ```markdown
-# Relatório de Auditoria Rust 1.99 / Axum 0.8
+# Relatório de Auditoria Rust 1.100 / Axum 0.8
 
 ## Projeto: [Nome do Projeto]
 **Data:** [Data]

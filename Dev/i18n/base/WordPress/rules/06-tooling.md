@@ -1,12 +1,12 @@
 # WordPress Tooling
 
-> Scope: local environment, build, PHP and JS toolchain for plugins and block themes (WordPress 7.1 line). Hosting, Bedrock and deployment pipelines are out of scope. Always run tools in Docker; `wp-env` itself runs on Docker.
+> Scope: local environment, build, PHP and JS toolchain for plugins and block themes (WordPress 7.2 line). Hosting, Bedrock and deployment pipelines are out of scope. Always run tools in Docker; `wp-env` itself runs on Docker.
 
 ## Version Reference
 
 | Component | Reference version | Notes |
 |-----------|-------------------|-------|
-| WordPress core | 7.1.5 (registry line 7.1) | Latest stable at the time of writing; security release, do not run an older 7.1.x |
+| WordPress core | 7.2 (registry line 7.2) | Latest stable at the time of writing; sites still on 7.1 must run 7.1.5 (security release), not an older 7.1.x |
 | PHP | 7.4 minimum, 8.3+ recommended | WordPress minimum and hosting recommendation |
 | WooCommerce (optional) | 11.3.1 | Only when the project extends it; see the `woocommerce` skill |
 | `@wordpress/scripts` | 37.3.0 | Build, lint, unit tests |

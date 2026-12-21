@@ -139,6 +139,8 @@ arch('no debug helpers')
 vendor/bin/infection --threads=4
 ```
 
+Alternative intégrée à Pest : `vendor/bin/pest --mutate --parallel --min=80` (déclarer `covers()`/`mutates()` dans les tests ; Xdebug 3+ ou PCOV requis). Source : [Pest, Mutation Testing](https://pestphp.com/docs/mutation-testing).
+
 **Philosophie :** "Code coverage = quantité. MSI (Mutation Score Indicator) = qualité."
 
 **Source :** [Infection](https://infection.github.io/)

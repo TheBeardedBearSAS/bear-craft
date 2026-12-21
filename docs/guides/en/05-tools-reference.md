@@ -282,7 +282,7 @@ Menu options:
 ./claude-accounts.sh auth <profile-name>
 
 # Launch Claude Code with profile
-./claude-accounts.sh launch <profile-name>
+./claude-accounts.sh run <profile-name>
 
 # Show help
 ./claude-accounts.sh --help
@@ -299,6 +299,7 @@ Profile shares configuration with main `~/.claude`:
 ```
 
 - Settings symlinked to `~/.claude`
+- `~/.claude/CLAUDE.md` imported and `rules/` linked (Claude Code 2.1.347+ no longer loads them on its own when `CLAUDE_CONFIG_DIR` is set); run `./claude-accounts.sh sync` once for profiles created earlier
 - Good for: switching between accounts while keeping settings
 - Use case: Rate limit management
 

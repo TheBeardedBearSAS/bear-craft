@@ -1,6 +1,6 @@
 # Bear Craft — WordPress
 
-WordPress 7.1: Plugins & block themes: blocks (block.json), REST API, WP-CLI, WPCS/PHPStan, wp-env; WooCommerce as opt-in skill. Audit and generation commands, reviewer agent and stack skills.
+WordPress 7.2: Plugins & block themes: blocks (block.json), REST API, WP-CLI, WPCS/PHPStan, wp-env; WooCommerce as opt-in skill. Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 
@@ -11,7 +11,7 @@ Inside Claude Code:
 /plugin install bear-wordpress@bear-craft
 ```
 
-Requires Claude Code 2.1.325 or later. Version 11.1.2.
+Requires Claude Code 2.1.353 or later. Version 11.2.1.
 
 ## Commands
 

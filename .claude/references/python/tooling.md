@@ -1,6 +1,6 @@
 # Rule 06: Tooling
 
-> **Version de référence :** Python **3.15 (stable, 3.15.2 — correctif de sécurité du 25 oct. 2026)**, socle 3.14+ (3.14.10) — Ruff 0.17+, pytest 9.x (fin du support Python 3.9).
+> **Version de référence :** Python **3.15 (stable, 3.15.3 — correctif de sécurité du 8 déc. 2026)**, socle 3.14+ (3.14.11) — Ruff 0.17+, pytest 9.x (fin du support Python 3.9).
 
 Python tooling for code quality, testing, and development workflow.
 
@@ -188,6 +188,8 @@ mypy 2.0 (mai 2026) introduit des changements de défauts importants et le paral
 | `--allow-redefinition-new` | nom temporaire | renommé `--allow-redefinition` |
 | Support Python 3.9 | supporté | **supprimé** — minimum 3.10 |
 | Parallélisme | non disponible | `--num-workers N` (jusqu'à 5x plus rapide) |
+
+**mypy 2.1 à 2.4 :** depuis 2.4, le parseur natif (basé sur Ruff) est activé par défaut (retour possible avec `--no-native-parser`, suppression de l'ancien parseur prévue début 2027 ; les commentaires de type des variables de `for`/`with` sont ignorés) et le parallélisme n'est plus expérimental (`-n auto` ou `--num-workers N`, ou `num_workers = "auto"` dans `[tool.mypy]` ; il exige le parseur natif ; défaut prévu dans une version future). mypy 2.4 gère Python 3.15 (`sentinel`, imports paresseux).
 
 **Migration :** lancer `uv run mypy --num-workers 4 src/` sur un checkout propre et corriger les
 erreurs dues aux nouveaux défauts. Utiliser `--allow-redefinition-old` si besoin de l'ancien comportement.

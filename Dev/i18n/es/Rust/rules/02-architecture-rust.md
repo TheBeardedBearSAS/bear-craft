@@ -368,11 +368,11 @@ async fn shutdown_signal() {
 ## Fuentes
 
 - Documentación de axum 0.8: https://docs.rs/axum/0.8.9/axum/ (sintaxis de rutas, `axum::serve`, `FromRef`, extractors)
-- Lanzamiento de Rust 1.99.0: https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/
+- Lanzamiento de Rust 1.100.0: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/
 - Changelog de sqlx 0.9.0: https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md
 - RFC 9457 (Problem Details for HTTP APIs): https://www.rfc-editor.org/rfc/rfc9457
 
-Versiones citadas: axum 0.8.9, tokio 1.54.1, sqlx 0.9.1, tower-http 0.7.1 (crates.io).
+Versiones citadas: axum 0.8.9, tokio 1.54.2, sqlx 0.9.1, tower-http 0.7.1 (crates.io).
 
 ## Checklist
 

@@ -9,6 +9,8 @@
 #   repo  : owner/name (github → releases/latest, pré-releases exclues par GitHub)
 #   url   : URL brute (text)
 #   lts   : true pour endoflife → ne retenir que les cycles LTS
+#   companion : seconde version de la chaîne déclarée (« 0.8 / Rust 1.100 »), avec son
+#               propre kind ; `name` est le mot qui la précède
 #
 # Un test (tests/scripts/collect-freshness-signals.test.mjs) échoue si une clé de
 # versions.yaml n'a pas de source, ou si un chemin listé n'existe pas.
@@ -18,6 +20,7 @@ stacks:
   csharp:
     kind: endoflife
     pkg: dotnet
+    lts: true # le dépôt cible la LTS ; .NET 11 est STS
     paths: [Dev/i18n/en/CSharp, .claude/references/csharp, .claude/agents/csharp-reviewer.md, .claude/commands/bear-csharp]
   symfony:
     kind: packagist
@@ -79,11 +82,13 @@ stacks:
     # Version déclarée « 8.1 / Ruby 4.0 » : le premier token est Rails.
     kind: rubygems
     pkg: rails
+    companion: { name: Ruby, kind: endoflife, pkg: ruby }
     paths: [Dev/i18n/en/Ruby]
   rust:
-    # Version déclarée « 0.8 / Rust 1.99 » : le premier token est Axum.
+    # Version déclarée « 0.8 / Rust 1.100 » : le premier token est Axum.
     kind: crates
     pkg: axum
+    companion: { name: Rust, kind: github, repo: rust-lang/rust }
     paths: [Dev/i18n/en/Rust]
   paperclip:
     kind: github
@@ -131,7 +136,7 @@ infra:
     kind: endoflife
     pkg: nodejs
     lts: true
-    paths: [.claude/agents/devops-engineer.md, docs/PREREQUISITES.md]
+    paths: [docs/PREREQUISITES.md, .claude/COMPATIBILITY.md]
 
 # Vague 2 — familles transverses : pas de version mesurable, auditées en --full ou --wave=2.
 families:

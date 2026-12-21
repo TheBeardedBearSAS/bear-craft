@@ -1,8 +1,8 @@
 {
   "name": "bear-wordpress",
   "displayName": "Bear Craft — WordPress",
-  "description": "WordPress 7.1: Plugins & block themes: blocks (block.json), REST API, WP-CLI, WPCS/PHPStan, wp-env; WooCommerce as opt-in skill. Audit and generation commands, reviewer agent and stack skills.",
-  "version": "11.1.2",
+  "description": "WordPress 7.2: Plugins & block themes: blocks (block.json), REST API, WP-CLI, WPCS/PHPStan, wp-env; WooCommerce as opt-in skill. Audit and generation commands, reviewer agent and stack skills.",
+  "version": "11.2.1",
   "author": {
     "name": "The Bearded Bear",
     "url": "https://the-bearded-bear.com"
@@ -11,7 +11,7 @@
   "homepage": "https://github.com/TheBeardedBearSAS/bear-craft",
   "license": "MIT",
   "engines": {
-    "claude-code": ">=2.1.325"
+    "claude-code": ">=2.1.353"
   },
   "keywords": [
     "bear-craft",

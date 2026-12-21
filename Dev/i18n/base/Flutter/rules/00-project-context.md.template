@@ -65,7 +65,7 @@ dependencies:
   {{STATE_MANAGEMENT_DEPENDENCIES}}
 
   # UI (Material, Flutter 3.47+)
-  material_ui: ^1.0.0
+  material_ui: ^1.14.0
 
   # Network
   dio: ^5.4.0

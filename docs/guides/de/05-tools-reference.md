@@ -282,7 +282,7 @@ Menüoptionen:
 ./claude-accounts.sh auth <profilname>
 
 # Claude Code mit Profil starten
-./claude-accounts.sh launch <profilname>
+./claude-accounts.sh run <profilname>
 
 # Hilfe anzeigen
 ./claude-accounts.sh --help
@@ -299,6 +299,7 @@ Das Profil teilt die Konfiguration mit dem Hauptverzeichnis `~/.claude`:
 ```
 
 - Einstellungen per Symlink mit `~/.claude` verknüpft
+- `~/.claude/CLAUDE.md` importiert und `rules/` verknüpft (Claude Code 2.1.347+ lädt sie nicht mehr selbst, wenn `CLAUDE_CONFIG_DIR` gesetzt ist); für früher erstellte Profile einmal `./claude-accounts.sh sync` ausführen
 - Geeignet für: Kontowechsel bei beibehaltenen Einstellungen
 - Anwendungsfall: Ratenbegrenzungsverwaltung
 

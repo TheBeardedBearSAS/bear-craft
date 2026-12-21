@@ -11,7 +11,7 @@ argument-hint: [agent-name]
 
 ## MISSION
 
-Produce a well-formed payload for hiring a Paperclip agent. Paperclip does **not** hire agents from a `.yaml` file via CLI (verified in the CLI source at v2026.1202.0) — hiring happens through the dashboard, `paperclipai agent hire --payload-json '<json>'` or `POST /companies/:companyId/agents`. This command drafts the JSON payload and walks the operator through filling it in.
+Produce a well-formed payload for hiring a Paperclip agent. Paperclip does **not** hire agents from a `.yaml` file via CLI (verified in the CLI source at v2026.1214.0) — hiring happens through the dashboard, `paperclipai agent hire --payload-json '<json>'` or `POST /companies/:companyId/agents`. This command drafts the JSON payload and walks the operator through filling it in.
 
 ## Procedure
 

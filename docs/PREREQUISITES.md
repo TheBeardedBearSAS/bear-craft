@@ -8,7 +8,7 @@ Complete guide to all dependencies required for Bear Craft.
 
 ### 1. Node.js (22+)
 
-Required for NPX installation and CLI tools. Node 20 reached EOL on April 30, 2026 — use Node 26 (Active LTS since 2026-10-28), Node 24 or Node 22 (both Maintenance LTS; Node 22 reaches EOL on 2027-04-30). Security floor: at least 22.23.5, 24.22.3 or 26.13.1 ([November 2026 security releases](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases)).
+Required for NPX installation and CLI tools. Node 20 reached EOL on April 30, 2026 — use Node 26 (Active LTS since 2026-10-28), Node 24 or Node 22 (both Maintenance LTS; Node 22 reaches EOL on 2027-04-30). Security floor: at least 22.24.0, 24.24.0 or 26.15.0 ([December 2026 security releases](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)).
 
 | OS | Installation Command |
 |----|----------------------|
@@ -278,7 +278,7 @@ Then install the Claude Code plugin:
 | Docker Compose | 2.0 | 2.24+ |
 | jq | 1.5 | 1.7+ |
 | Make | 3.0 | 4.x |
-| Claude Code | 2.1.325 (CVE-2026-86063 / CVE-2026-103435 patched) | 2.1.326 |
+| Claude Code | 2.1.353 (CVE-2026-86063 / CVE-2026-103435 patched) | 2.1.353 |
 
 ---
 

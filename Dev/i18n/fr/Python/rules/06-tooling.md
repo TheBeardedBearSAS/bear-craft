@@ -1,6 +1,6 @@
 # Outils de Développement Python
 
-> **Version de référence :** Python **3.15 (stable, 3.15.2+)**, socle 3.14.10 — Ruff 0.17+, pytest 9.x (fin du support Python 3.9).
+> **Version de référence :** Python **3.15 (stable, 3.15.3+)**, socle 3.14.11 — Ruff 0.17+, pytest 9.x (fin du support Python 3.9).
 > **⚠ JIT (PEP 744) :** toujours expérimental en Python 3.15, **désactivé par défaut**. Ne pas en dépendre en production.
 
 ## Package Management

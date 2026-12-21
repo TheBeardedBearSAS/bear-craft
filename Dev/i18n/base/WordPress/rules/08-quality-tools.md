@@ -1,6 +1,6 @@
 # WordPress Quality Tools
 
-> Scope: automated quality gates for plugins and block themes (WordPress 7.1 line). Run everything in Docker; the same commands run locally and in CI. Generic PHP quality tooling follows the `php` stack.
+> Scope: automated quality gates for plugins and block themes (WordPress 7.2 line). Run everything in Docker; the same commands run locally and in CI. Generic PHP quality tooling follows the `php` stack.
 
 ## Overview
 

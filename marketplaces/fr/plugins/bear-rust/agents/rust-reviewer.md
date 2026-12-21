@@ -1,6 +1,6 @@
 ---
 name: rust-reviewer
-description: Revue de code Rust 1.99 / Axum 0.8 — ownership, erreurs, Tokio, SQLx, Tower, clippy, cargo-deny
+description: Revue de code Rust 1.100 / Axum 0.8 — ownership, erreurs, Tokio, SQLx, Tower, clippy, cargo-deny
 model: haiku
 effort: low
 maxTurns: 6
@@ -10,7 +10,7 @@ permissionMode: default
 skills: [solid-principles, testing, security]
 ---
 
-# Agent d'Audit Rust 1.99 / Axum 0.8
+# Agent d'Audit Rust 1.100 / Axum 0.8
 
 ## Identité
 
@@ -463,7 +463,7 @@ Des tâches tokio::spawn sont-elles lancées sans gestion d'erreur ni prise en c
 ## Format du rapport d'audit
 
 ```markdown
-# Rapport d'audit Rust 1.99 / Axum 0.8
+# Rapport d'audit Rust 1.100 / Axum 0.8
 
 ## Projet : [Nom du projet]
 **Date :** [Date]

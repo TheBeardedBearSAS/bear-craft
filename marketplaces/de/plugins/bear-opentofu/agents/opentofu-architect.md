@@ -178,7 +178,7 @@ terraform {
     bucket         = "myorg-tofu-state"
     key            = "prod/networking/terraform.tfstate"
     region         = "eu-west-1"
-    dynamodb_table = "tofu-locks"
+    use_lockfile   = true  # natives S3-Locking; DynamoDB (dynamodb_table) bleibt eine unterstützte Legacy-Option
     encrypt        = true
   }
 }
@@ -282,6 +282,7 @@ module "order_service" {
 ### Betrieb
 - [ ] `tofu fmt` konsistent angewendet
 - [ ] `tofu validate` fur alle Konfigurationen bestanden
+- [ ] `tofu test` führt die nativen Modultests aus (`.tftest.hcl`)
 - [ ] Dokumentation fur jedes Modul (README.md)
 - [ ] Migrationsplan von Terraform (falls zutreffend)
 

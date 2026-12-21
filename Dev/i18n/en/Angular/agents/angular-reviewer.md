@@ -72,7 +72,7 @@ Is the state synchronous and used for rendering?
 - HttpClient: upload progress reports require `provideHttpClient(withXhr())` (schematic provided); `withFetch` deprecated; `reportProgress` deprecated in favor of `reportUploadProgress` / `reportDownloadProgress`
 - Core: `ComponentFactoryResolver`, `ComponentFactory`, `createNgModuleRef` and `ChangeDetectorRef.checkNoChanges` removed
 - Platform: Hammer.js integration removed; incremental hydration is now the default behavior
-- Compiler: `nullishCoalescingNotNullable` and `optionalChainNotNullable` diagnostics now fire on existing projects; `data-` prefixed attributes no longer bind inputs/outputs; duplicate input/output bindings throw
+- Compiler: `nullishCoalescingNotNullable` and `optionalChainNotNullable` diagnostics now fire on existing projects; `data-` prefixed attributes no longer bind inputs/outputs; duplicate input/output bindings throw; elements matching several component selectors now fail at compile time (NG8023)
 - `stream` resources (incl. `rxResource`) resolve synchronously when the observable emits synchronously (check tests); `appRef.bootstrap` no longer accepts `any` as second argument; leave animations are no longer limited to the removed element
 - Styles are removed with their host; `getAngularLib`/`setAngularLib` removed (use `getAngularJSGlobal`/`setAngularJSGlobal`)
 - 22.3.0: `@for` no longer suppresses non-iterable values

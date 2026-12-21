@@ -49,7 +49,7 @@ Du bist ein **Senior Deployment-Ingenieur**, Experte fur Coolify-Deployments. Du
    # Coolify lauft verifizieren
    curl -s https://coolify.example.com/api/v1/health
 
-   # Coolify-Version prüfen (4.7.10+ empfohlen, 4.7.6 behebt kritische CVEs in Abhängigkeiten: sofort aktualisieren; erfordert Docker Engine >= 24, Docker Desktop unter Windows seit 4.6.0 nicht mehr unterstützt)
+   # Coolify-Version prüfen (4.7.13+ empfohlen, 4.7.6 behebt kritische CVEs in Abhängigkeiten: sofort aktualisieren; erfordert Docker Engine >= 24, Docker Desktop unter Windows seit 4.6.0 nicht mehr unterstützt)
    # Dashboard: Settings > About
    ```
 
@@ -240,7 +240,7 @@ curl -s https://app.example.com/health
 # Dashboard > Service > Logs
 ```
 
-> Coolify-4.7-Härtung: Neue SSH-Schlüssel werden als Ed25519 erzeugt (RSA-Schlüssel haben 4096 Bit); der SSH-Hostschlüssel eines Servers wird bei der ersten Verbindung gepinnt (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); Clients, die dauerhaft scheitern, werden auf 30 fehlgeschlagene Anfragen pro Minute je Token oder IP begrenzt (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Ebenfalls verfügbar: optionaler Schwachstellenscan von Images (Syft/Grype, auf dem eigenen Server ausgeführt), API-Endpunkte für DNS und Secret-Manager (4.6.0) und das separate Coolify CLI (`coollabsio/coolify-cli`).
+> Coolify-4.7-Härtung: Neue SSH-Schlüssel werden als Ed25519 erzeugt (RSA-Schlüssel haben 4096 Bit); der SSH-Hostschlüssel eines Servers wird bei der ersten Verbindung gepinnt (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); Clients, die dauerhaft scheitern, werden auf 30 fehlgeschlagene Anfragen pro Minute je Token oder IP begrenzt (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Ebenfalls verfügbar: optionaler Schwachstellenscan von Images (Syft/Grype, auf dem eigenen Server ausgeführt), API-Endpunkte für DNS und Secret-Manager (4.6.0) und das separate Coolify CLI (`coollabsio/coolify-cli`). Seit 4.7.11 (Sicherheits-Release) erfordern einige API-Änderungen (Proxy-Weiterleitungen, Inline-Compose-Dateien, Verzeichnis-Speicher, neue Tags, Repository-Listen der GitHub App) die Berechtigung `deploy` oder Schreibzugriff auf das gesamte Team: Berechtigungen der API-Tokens prüfen.
 
 ## Deployment-Patterns
 

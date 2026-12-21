@@ -7,6 +7,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **PgBouncer 1.26.2**: fixes 10 CVE, including CVE-2026-145678 (CVSS 9.1 per GitHub advisory GHSA-4f26-pxv4-p55p; `auth_query` returning a NULL password makes PgBouncer accept the password `md5` for that role). Security floor raised to 1.26.2. The Docker image tag is `edoburu/pgbouncer:v1.26.2-p0` (`-p1` does not exist for 1.26.2).
+- **FrankenPHP 1.14.2**: fixes 13 vulnerabilities, including GHSA-629j-9g2w-m748 (High, a `root` built from request data accepted `..`). Behavior changes: a `..` in `root` or a `?` in a path now gets a 400, and `php.ini` is no longer served.
+- **OpenTofu 1.13.12**: security fixes (GHSA-6v8p-grxf-g7q5, CVE-2026-88922, CVE-2026-19585, CVE-2026-97053). Only CVE-2026-97053 was checked (Go `net/http`, Low 3.7); the severity of the others is not verified.
+- **Coolify 4.7.13**: 4.7.12 fixes critical CVE in upstream dependencies (PHP, nginx, Node.js), 4.7.13 hardens access checks.
+
+### Added
+
+- Test `tests/content/infra-versions-coherence.test.mjs`: image tags, `PINNER >=` floors, security floors, tables and README must follow `config/versions.yaml` in `.claude/`, `Infra/i18n/<5 languages>` and the README. Source: freshness audit 2026-12-20 (`docs/audit/` is gitignored).
+
+## [11.2.1] - 2026-12-15
+
+> Patch release: Claude Code 2.1.345 recommended, and two MultiAccount script fixes. No breaking change.
+
+### Changed
+
+- **Claude Code**: recommended version raised from 2.1.326 to 2.1.345 (`stable` channel), tested up to 2.1.347. The security minimum stays at 2.1.325. `bear-craft doctor` now warns below 2.1.345.
+- **`.claude/COMPATIBILITY.md`**: Claude Code 2.1.337 to 2.1.347 documented, with the breaking changes (`CLAUDE_CONFIG_DIR`, `xargs` and Bash allow rules, auto mode and hook approvals, Linux sandbox).
+
+### Fixed
+
+- **`Tools/MultiAccount/claude-accounts.sh`, `Tools/ProjectConfig/claude-projects.sh`**: both scripts are now executable, so `./claude-accounts.sh` works as documented instead of failing with "Permission denied".
+- **`Tools/MultiAccount/claude-accounts.sh`**: the interactive menu exits when stdin is closed (Ctrl+D, no terminal) instead of looping forever.
+- **`.claude/commands/bear-team/`**: the fast mode guard showed outdated prices ($30/$150, 6x); it now shows $8/$40 (2x), as the distributed commands already did.
+
+## [11.2.0] - 2026-12-15
+
+> Minor release: shared MultiAccount profiles load `~/.claude` instructions again with Claude Code 2.1.347+, and the stacks are refreshed. Check the MultiAccount default mode below before upgrading scripts that call `claude-accounts add`.
+
+### Security
+
+- Security floors raised after the 2026-12-15 freshness audit: Docker 29.10.2, Coolify 4.7.11, Kubernetes 1.37.4 (CVE-2026-78663, CVE-2026-78661, CVE-2026-97045), Node.js 22.24.0 / 24.24.0 / 26.15.0, Laravel 13.46.0 / 12.77.0 (five advisories published on 2026-12-09), Python 3.15.3 / 3.14.11 and Angular 22.3.3.
+
+### Added
+
+- **`scripts/collect-freshness-signals.mjs`**: late patch releases are now reported (`gap: patch`, `patches_to_review`) without launching an agent, and a stack can declare a `companion` version. Rust is tracked along with Axum, and Ruby along with Rails.
+
+### Changed
+
+- **Freshness audit 2026-12-15**: Vercel CLI 69.2.0 (requires Node.js 22 or later), WordPress 7.2, Rust 1.100, Paperclip 2026.1214.0, Vue 3.6 rc.19, with the matching breaking changes documented. The OpenTofu S3 backend examples use native locking (`use_lockfile`) instead of DynamoDB.
+- Playwright component testing: the `experimental-ct-*` packages are described as frozen at 1.62.1, not removed.
+
+### Fixed
+
+- **`Tools/MultiAccount`**: since Claude Code 2.1.347, `~/.claude` instructions no longer load when `CLAUDE_CONFIG_DIR` is set, so `shared` profiles lost them. They now import `~/.claude/CLAUDE.md` and link `rules/`. Run `claude-accounts sync` once to repair existing profiles (their own instructions are kept); `claude-accounts doctor` reports the affected ones.
+- **`Tools/MultiAccount`**: choosing "Isolated" in the interactive menu created a `shared` profile.
+- **`Tools/MultiAccount`**: `claude-accounts add <name> --mode=shared|isolated`, documented in the guides, is now implemented. Without `--mode`, `add <name>` creates a `shared` profile instead of a `legacy` one.
+- **`Tools/MultiAccount`**: `claude-accounts sync` never merged `settings.json` into an isolated profile that already had one (the `jq` error was hidden). `env` and `hooks` now come from `~/.claude`; every other profile setting is kept. The `sync` tests now run the real script.
+
 ## [11.1.2] - 2026-12-14
 
 > Patch release: plugins ship the reference files their skills cite. No breaking change.
