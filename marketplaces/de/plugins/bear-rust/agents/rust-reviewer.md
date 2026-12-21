@@ -1,6 +1,6 @@
 ---
 name: rust-reviewer
-description: Spezialist für Rust 1.99 / Axum 0.8 Code-Reviews — Ownership, Tokio, SQLx, Tower, clippy, cargo-deny
+description: Spezialist für Rust-1.100-/Axum-0.8-Reviews — Ownership, Tokio, SQLx, Tower, clippy, cargo-deny
 model: haiku
 effort: low
 maxTurns: 6
@@ -10,7 +10,7 @@ permissionMode: default
 skills: [solid-principles, testing, security]
 ---
 
-# Audit-Agent Rust 1.99 / Axum 0.8
+# Audit-Agent Rust 1.100 / Axum 0.8
 
 ## Identität
 
@@ -463,7 +463,7 @@ Sind tokio::spawn-Tasks Fire-and-forget ohne Fehlerbehandlung oder Shutdown-Bewu
 ## Format des Audit-Berichts
 
 ```markdown
-# Audit-Bericht Rust 1.99 / Axum 0.8
+# Audit-Bericht Rust 1.100 / Axum 0.8
 
 ## Projekt: [Projektname]
 **Datum:** [Datum]

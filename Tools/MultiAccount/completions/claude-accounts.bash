@@ -8,7 +8,7 @@ _claude_accounts() {
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
 
-    commands="add rm list auth run migrate doctor help"
+    commands="add rm list auth run sync migrate doctor help"
 
     # Complete commands
     if [[ $COMP_CWORD -eq 1 ]]; then
@@ -35,6 +35,12 @@ _claude_accounts() {
             return
             ;;
     esac
+
+    # Complete --mode for add
+    if [[ "${COMP_WORDS[1]}" == "add" || "${COMP_WORDS[1]}" == "a" ]]; then
+        COMPREPLY=( $(compgen -W "--mode=shared --mode=isolated" -- "$cur") )
+        return
+    fi
 
     # Complete --force for rm
     if [[ "${COMP_WORDS[1]}" == "rm" || "${COMP_WORDS[1]}" == "remove" || "${COMP_WORDS[1]}" == "delete" ]]; then

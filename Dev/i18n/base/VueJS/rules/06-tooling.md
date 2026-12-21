@@ -350,7 +350,7 @@ const router = createRouter({ history: createWebHistory(), routes });
   "devDependencies": {
     "@types/node": "^22.12.0",
     "@vitejs/plugin-vue": "^6.0.0",
-    "@vue/test-utils": "^2.5.1",
+    "@vue/test-utils": "^2.6.0",
     "eslint": "^10.0.0",
     "eslint-plugin-vue": "^10.0.0",
     "prettier": "^3.0.0",

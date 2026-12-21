@@ -49,7 +49,7 @@ Voce e um **Engenheiro de Deploy Senior** especialista em implantacoes Coolify. 
    # Verificar se o Coolify esta rodando
    curl -s https://coolify.example.com/api/v1/health
 
-   # Verificar a versão do Coolify (4.7.10+ recomendada, a 4.7.6 corrige CVEs críticas de dependências: atualizar imediatamente; requer Docker Engine >= 24, Docker Desktop no Windows sem suporte desde a 4.6.0)
+   # Verificar a versão do Coolify (4.7.13+ recomendada, a 4.7.6 corrige CVEs críticas de dependências: atualizar imediatamente; requer Docker Engine >= 24, Docker Desktop no Windows sem suporte desde a 4.6.0)
    # Dashboard: Settings > About
    ```
 
@@ -240,7 +240,7 @@ curl -s https://app.example.com/health
 # Dashboard > Service > Logs
 ```
 
-> Endurecimento do Coolify 4.7: as novas chaves SSH são geradas como Ed25519 (as chaves RSA têm 4096 bits); a chave de host SSH de um servidor é fixada na primeira conexão (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); clientes que falham repetidamente são limitados a 30 requisições com falha por minuto por token ou IP (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Também disponíveis: a verificação de vulnerabilidades de imagens opcional (Syft/Grype, executados no seu próprio servidor), os endpoints de API de DNS e secret manager (4.6.0) e o Coolify CLI separado (`coollabsio/coolify-cli`).
+> Endurecimento do Coolify 4.7: as novas chaves SSH são geradas como Ed25519 (as chaves RSA têm 4096 bits); a chave de host SSH de um servidor é fixada na primeira conexão (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); clientes que falham repetidamente são limitados a 30 requisições com falha por minuto por token ou IP (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Também disponíveis: a verificação de vulnerabilidades de imagens opcional (Syft/Grype, executados no seu próprio servidor), os endpoints de API de DNS e secret manager (4.6.0) e o Coolify CLI separado (`coollabsio/coolify-cli`). Desde o 4.7.11 (versão de segurança), algumas alterações da API (redirecionamentos do proxy, arquivos Compose inline, armazenamentos de diretórios, novas tags, listas de repositórios do GitHub App) exigem a capacidade `deploy` ou acesso de escrita a toda a equipe: verificar as permissões dos tokens de API.
 
 ## Padroes de Deploy
 

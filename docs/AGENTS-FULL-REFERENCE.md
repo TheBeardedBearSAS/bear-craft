@@ -72,7 +72,7 @@ Laravel 13 and PHP 8.3+ (8.5 recommended) code review specialist — Actions pat
 
 ### `@paperclip-reviewer`
 
-Paperclip 2026.1202.0+ code review specialist — self-hosted AI agent orchestration platform, server-enforced governance, built-in adapters, plugin SDK, tenancy, strict TypeScript, Vitest
+Paperclip 2026.1214.0+ code review specialist — self-hosted AI agent orchestration platform, server-enforced governance, built-in adapters, plugin SDK, tenancy, strict TypeScript, Vitest
 
 **Model:** haiku · **Effort:** low · **Memory:** project
 

@@ -7,7 +7,7 @@
 | PHP | 8.4+ (8.5 recommandé) | Symfony 8.x requiert PHP 8.4+ minimum ; PHP 8.5 recommandé (stable nov. 2025 — pipe operator, clone with, #[\NoDiscard]) |
 | Symfony | 8.2.x (ou 7.4 LTS) | Stable 8.2 (recommandée) — https://symfony.com/releases/8.2 |
 | Doctrine ORM | 3.x | |
-| PHPStan | 2.3.x | |
+| PHPStan | 2.4.x | |
 | Rector | 2.9.x | |
 | Deptrac | v4.x | |
 

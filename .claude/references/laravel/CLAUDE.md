@@ -1,8 +1,8 @@
 # Laravel 13 — Framework Reference
 
-**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.45.0 au 2026-12-07)
+**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.46.0 au 2026-12-15)
 **PHP :** 8.3+ (8.5 recommandé)
-**Plancher de sécurité :** `laravel/framework` >= 13.45.0 (12.x : >= 12.75.0), dont CVE-2026-142610 — détail dans `security.md`
+**Plancher de sécurité :** `laravel/framework` >= 13.46.0 (12.x : >= 12.77.0), dont CVE-2026-142610 — détail dans `security.md`
 **Sources :** https://laravel.com/docs/13.x/releases
 
 ---

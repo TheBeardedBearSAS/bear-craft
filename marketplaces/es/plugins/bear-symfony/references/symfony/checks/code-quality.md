@@ -263,7 +263,7 @@ Ejemplos:
 
 Herramientas a instalar:
 ```bash
-composer require --dev phpstan/phpstan ^2.3
+composer require --dev phpstan/phpstan ^2.4
 composer require --dev phpstan/phpstan-symfony
 composer require --dev phpstan/phpstan-doctrine
 composer require --dev squizlabs/php_codesniffer ^3.7

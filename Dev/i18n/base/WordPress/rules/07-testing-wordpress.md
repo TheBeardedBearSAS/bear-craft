@@ -1,6 +1,6 @@
 # WordPress Testing
 
-> Scope: tests for plugins and block themes (WordPress 7.1 line, PHP 7.4 minimum, 8.3+ recommended). TDD (Red, Green, Refactor) and 80% minimum coverage apply; pyramid 70% unit / 20% integration / 10% E2E. Generic PHP testing follows the `php` stack.
+> Scope: tests for plugins and block themes (WordPress 7.2 line, PHP 7.4 minimum, 8.3+ recommended). TDD (Red, Green, Refactor) and 80% minimum coverage apply; pyramid 70% unit / 20% integration / 10% E2E. Generic PHP testing follows the `php` stack.
 
 ## Test Surfaces
 

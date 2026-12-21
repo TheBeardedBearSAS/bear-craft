@@ -1,6 +1,6 @@
 # WordPress Security
 
-> Scope: security of plugins and block themes (WordPress 7.1 line, PHP 7.4 minimum, 8.3+ recommended), mapped to OWASP Top 10:2025. Server hardening, hosting and Bedrock are out of scope. WooCommerce payment and webhook security is in the optional `woocommerce` skill.
+> Scope: security of plugins and block themes (WordPress 7.2 line, PHP 7.4 minimum, 8.3+ recommended), mapped to OWASP Top 10:2025. Server hardening, hosting and Bedrock are out of scope. WooCommerce payment and webhook security is in the optional `woocommerce` skill.
 
 ## Principle
 
@@ -117,6 +117,7 @@ $wpdb->get_results( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}acme_reports 
 - File paths from user input: allow-list names, resolve with `realpath()` and verify the result stays inside the intended directory; never `include` or `require` a variable path
 - Use `WP_Filesystem` for writes outside uploads when permissions require it; do not write exports to guessable public paths
 - 7.1 client-side media processing (wasm-vips in a Web Worker, on by default in Chromium 137+ with `Document-Isolation-Policy: isolate-and-credentialless`) uploads sub-sizes through `POST /wp/v2/media/{id}/sideload`: keep the `upload_files` capability and MIME allow-list on custom upload paths, make sure your CSP `worker-src` allows `blob:`, and opt out with `add_filter( 'wp_client_side_media_processing_enabled', '__return_false' )` if needed. Source: https://make.wordpress.org/core/2026/07/22/client-side-media-processing-in-wordpress-7-1/
+- 7.2 REST and Abilities changes: the comments endpoint takes `status` as an array (re-check custom filters and permission logic on it); Abilities API input that fails sanitization now returns `ability_invalid_input` instead of falling through unsanitized; `wp_start_cross_origin_isolation_output_buffer()` and `wp_add_crossorigin_attributes()` are deprecated. Source: https://make.wordpress.org/core/2026/11/20/wordpress-7-2-field-guide/
 
 ## Data and Object Handling
 

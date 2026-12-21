@@ -1,6 +1,6 @@
 # Bear Craft — Paperclip
 
-Paperclip 2026.1202.0: Governance-first integration platform (control plane + adapters). Audit and generation commands, reviewer agent and stack skills.
+Paperclip 2026.1214.0: Governance-first integration platform (control plane + adapters). Audit and generation commands, reviewer agent and stack skills.
 
 ## Installation
 
@@ -11,7 +11,7 @@ Inside Claude Code:
 /plugin install bear-paperclip@bear-craft
 ```
 
-Requires Claude Code 2.1.325 or later. Version 11.1.2.
+Requires Claude Code 2.1.353 or later. Version 11.2.1.
 
 ## Commands
 

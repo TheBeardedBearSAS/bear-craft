@@ -122,10 +122,16 @@ describe('collect-freshness-signals', () => {
     it('compare à la précision de la version déclarée', () => {
       expect(mod.classifyGap('13', '13.40.1')).toBe('aucun');
       expect(mod.classifyGap('19.3', '19.3.2')).toBe('aucun');
-      expect(mod.classifyGap('29.9.0', '29.9.4')).toBe('aucun');
       expect(mod.classifyGap('19.3', '19.4.0')).toBe('mineur');
       expect(mod.classifyGap('10', '11.0.0')).toBe('majeur');
       expect(mod.classifyGap('2.12', '3.0.0')).toBe('majeur');
+    });
+
+    it('signale un patch en retard quand le patch est déclaré', () => {
+      expect(mod.classifyGap('29.10.1', '29.10.2')).toBe('patch');
+      expect(mod.classifyGap('29.10.1', '29.10.1')).toBe('aucun');
+      expect(mod.classifyGap('29.10.2', '29.10.1')).toBe('aucun');
+      expect(mod.classifyGap('2026.1202.0', '2026.1214.0')).toBe('mineur');
     });
 
     it("ne signale pas d'écart quand le dépôt est en avance", () => {
@@ -161,6 +167,50 @@ describe('collect-freshness-signals', () => {
       const result = await collect({ write: false });
       expect(result.entries.csharp.gap).toBe('majeur');
       expect(result.agents_to_launch).toEqual(['csharp']);
+    });
+
+    it('un patch en retard est signalé sans lancer d’agent', async () => {
+      globalThis.fetch = makeFetchMock({
+        'api.github.com/repos/pgbouncer/pgbouncer/releases/latest': { tag_name: 'pgbouncer_1_26_1' },
+      });
+      const result = await collect({ write: false });
+      expect(result.entries.pgbouncer.gap).toBe('patch');
+      expect(result.patches_to_review).toEqual(['pgbouncer']);
+      expect(result.agents_to_launch).toEqual([]);
+    });
+
+    it('une version associée en retard réveille le stack', async () => {
+      const versionsPath = path.join(TEST_TMP_DIR, 'versions-companion.yaml');
+      const sourcesPath = path.join(TEST_TMP_DIR, 'sources-companion.yaml');
+      writeFileSync(versionsPath, "stacks:\n  rust: { registry: '0.8 / Rust 1.99' }\ninfra: {}\n");
+      writeFileSync(
+        sourcesPath,
+        'stacks:\n  rust: { kind: crates, pkg: axum, companion: { name: Rust, kind: github, repo: rust-lang/rust }, paths: [a] }\ninfra: {}\n'
+      );
+      globalThis.fetch = makeFetchMock({
+        'crates.io/api/v1/crates/axum': { crate: { max_stable_version: '0.8.9' } },
+        'api.github.com/repos/rust-lang/rust/releases/latest': { tag_name: '1.100.1' },
+      });
+      const result = await collect({ write: false, versionsPath, sourcesPath });
+      expect(result.entries.rust).toMatchObject({ stable: '0.8.9', gap: 'mineur' });
+      expect(result.entries.rust.companion).toMatchObject({ name: 'Rust', declared: '1.99', stable: '1.100.1' });
+      expect(result.agents_to_launch).toEqual(['rust']);
+    });
+
+    it('fail-open : une source associée injoignable donne inconnu', async () => {
+      const versionsPath = path.join(TEST_TMP_DIR, 'versions-companion.yaml');
+      const sourcesPath = path.join(TEST_TMP_DIR, 'sources-companion.yaml');
+      writeFileSync(versionsPath, "stacks:\n  rust: { registry: '0.8 / Rust 1.99' }\ninfra: {}\n");
+      writeFileSync(
+        sourcesPath,
+        'stacks:\n  rust: { kind: crates, pkg: axum, companion: { name: Rust, kind: github, repo: rust-lang/rust }, paths: [a] }\ninfra: {}\n'
+      );
+      globalThis.fetch = makeFetchMock({ 'crates.io/api/v1/crates/axum': { crate: { max_stable_version: '0.8.9' } } }, [
+        'rust-lang/rust',
+      ]);
+      const result = await collect({ write: false, versionsPath, sourcesPath });
+      expect(result.entries.rust.gap).toBe('inconnu');
+      expect(result.agents_to_launch).toEqual(['rust']);
     });
 
     it('fail-open : une source injoignable donne inconnu et un agent', async () => {
@@ -243,6 +293,7 @@ describe('collect-freshness-signals', () => {
       const all = { ...sources.stacks, ...sources.infra, ...sources.families };
       for (const [key, src] of Object.entries(all)) {
         if (!(key in sources.families)) expect(mod.KINDS, key).toContain(src.kind);
+        if (src.companion) expect(mod.KINDS, key).toContain(src.companion.kind);
         expect(src.paths?.length, key).toBeGreaterThan(0);
         for (const p of src.paths) expect(existsSync(path.join(PROJECT_ROOT, p)), `${key}: ${p}`).toBe(true);
       }

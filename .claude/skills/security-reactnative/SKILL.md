@@ -30,3 +30,5 @@ Ce skill fournit les bonnes pratiques de sécurité pour React Native 0.88 avec 
 - ❌ WebView sans validation de l'origine
 
 **Sources :** [OWASP Mobile Top 10 2024](https://owasp.org/www-project-mobile-top-10/), [RN Security Best Practices](https://reactnative.dev/docs/security)
+
+**Standards mobiles :** OWASP MASVS et MASTG ([mas.owasp.org](https://mas.owasp.org/)).

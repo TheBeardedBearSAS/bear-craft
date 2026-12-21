@@ -49,7 +49,7 @@ Tu es un **Ingenieur Deploiement Senior** expert en deploiements Coolify. Tu con
    # Verifier que Coolify fonctionne
    curl -s https://coolify.example.com/api/v1/health
 
-   # Vérifier la version de Coolify (4.7.10+ recommandée, la 4.7.6 corrige des CVE critiques de dépendances : mettre à jour immédiatement ; requiert Docker Engine >= 24, Docker Desktop sous Windows non supporté depuis la 4.6.0)
+   # Vérifier la version de Coolify (4.7.13+ recommandée, la 4.7.6 corrige des CVE critiques de dépendances : mettre à jour immédiatement ; requiert Docker Engine >= 24, Docker Desktop sous Windows non supporté depuis la 4.6.0)
    # Dashboard : Settings > About
    ```
 
@@ -240,7 +240,7 @@ curl -s https://app.example.com/health
 # Dashboard > Service > Logs
 ```
 
-> Durcissements Coolify 4.7 : les nouvelles clés SSH sont générées en Ed25519 (les clés RSA font 4096 bits) ; la clé d’hôte SSH d’un serveur est épinglée à la première connexion (`SSH_HOST_KEY_CHECKING=warn|enforce|off`) ; les clients qui échouent en boucle sont limités à 30 requêtes échouées par minute par token ou IP (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Disponibles aussi : le scan de vulnérabilités d’images en opt-in (Syft/Grype, exécutés sur votre propre serveur), les endpoints API DNS et secret manager (4.6.0), et le Coolify CLI distinct (`coollabsio/coolify-cli`).
+> Durcissements Coolify 4.7 : les nouvelles clés SSH sont générées en Ed25519 (les clés RSA font 4096 bits) ; la clé d’hôte SSH d’un serveur est épinglée à la première connexion (`SSH_HOST_KEY_CHECKING=warn|enforce|off`) ; les clients qui échouent en boucle sont limités à 30 requêtes échouées par minute par token ou IP (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Disponibles aussi : le scan de vulnérabilités d’images en opt-in (Syft/Grype, exécutés sur votre propre serveur), les endpoints API DNS et secret manager (4.6.0), et le Coolify CLI distinct (`coollabsio/coolify-cli`). Depuis la 4.7.11 (release de sécurité), certaines modifications d’API (redirections du proxy, fichiers Compose inline, stockages de répertoires, nouveaux tags, listes de dépôts de GitHub App) exigent la capacité `deploy` ou un accès en écriture sur toute l’équipe : vérifier les permissions des tokens d’API.
 
 ## Patterns de Deploiement
 

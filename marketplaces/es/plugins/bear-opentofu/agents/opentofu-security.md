@@ -206,7 +206,7 @@ terraform {
     bucket         = "myorg-tofu-state"
     key            = "prod/terraform.tfstate"
     region         = "eu-west-1"
-    dynamodb_table = "tofu-locks"
+    use_lockfile   = true  # bloqueo nativo de S3; DynamoDB (dynamodb_table) sigue siendo una opción heredada compatible
     encrypt        = true
     # Enable access logging on the bucket itself
   }

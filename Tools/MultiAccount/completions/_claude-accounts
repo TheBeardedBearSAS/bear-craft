@@ -19,6 +19,7 @@ _claude_accounts() {
         'list:List profiles'
         'auth:Authenticate a profile'
         'run:Launch Claude Code with a profile'
+        'sync:Sync profiles with ~/.claude'
         'migrate:Migrate a legacy profile'
         'doctor:Check profile health'
         'help:Show usage'
@@ -52,6 +53,7 @@ _claude_accounts() {
                     ;;
                 add|a)
                     # No completion for new names
+                    _arguments '--mode=[Profile mode]:mode:(shared isolated)'
                     ;;
             esac
             ;;

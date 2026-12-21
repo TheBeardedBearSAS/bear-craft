@@ -54,7 +54,7 @@ STRATEGIE DE DEPLOIEMENT
 
 Methode : {Docker Compose / K8s Standalone / K8s Sidecar / Systemd}
 HA : {Active-passif / Replicas multiples / Instance unique}
-Image : edoburu/pgbouncer:v1.26.1-p0
+Image : edoburu/pgbouncer:v1.26.2-p0
 
 | Decision | Choix | Justification |
 |----------|-------|---------------|

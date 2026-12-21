@@ -10,7 +10,7 @@ $ARGUMENTS (optional: path to the plugin or theme to analyze)
 
 ## MISSION
 
-Perform a complete compliance audit of the WordPress plugin or block theme (WordPress 7.1 line; PHP 7.4 minimum, 8.3+ recommended) by orchestrating the 4 major checks: Architecture, Code Quality, Tests, and Security. Produce a consolidated report with an overall score out of 100 points. Out of scope: Bedrock, hosting and multi-environment deployment, generic PHP design (see the `php` stack), frontend frameworks outside the block editor.
+Perform a complete compliance audit of the WordPress plugin or block theme (WordPress 7.2 line; PHP 7.4 minimum, 8.3+ recommended) by orchestrating the 4 major checks: Architecture, Code Quality, Tests, and Security. Produce a consolidated report with an overall score out of 100 points. Out of scope: Bedrock, hosting and multi-environment deployment, generic PHP design (see the `php` stack), frontend frameworks outside the block editor.
 
 ### Step 1: Audit Preparation
 
@@ -108,7 +108,7 @@ If the project depends on WooCommerce (plugin header `Requires Plugins: woocomme
 - [ ] Suggest quick wins (high impact/effort ratio)
 
 **Version health** (reported in the executive summary, not scored):
-- WordPress 7.1 is the reference line; flag a `Tested up to` that lags the current release, and a `Requires at least` far below the APIs actually used.
+- WordPress 7.2 is the reference line; flag a `Tested up to` that lags the current release, and a `Requires at least` far below the APIs actually used.
 - PHP: 7.4 is the WordPress minimum, 8.3+ is recommended; flag a plugin that raises its floor without updating `Requires PHP` and `composer.json`.
 - Tooling references: `@wordpress/scripts` 37, `@wordpress/env` 12, WPCS 3.4, `szepeviktor/phpstan-wordpress` 2.0, `yoast/phpunit-polyfills` 4.0, Playwright 1.65; flag major versions behind.
 - Report the release readiness: Plugin Check result, `readme.txt` consistency, translation readiness.

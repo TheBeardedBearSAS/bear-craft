@@ -759,7 +759,7 @@ class OrderController extends Controller
 - **Policies on every mutative endpoint**: declarative authorization, no ad-hoc checks
 - **Systematic eager loading**: preventLazyLoading() in dev, zero N+1 in prod
 - **Queue for long operations**: emails, PDFs, notifications via ShouldQueue
-- **Security floor**: laravel/framework >= 13.45.0 (12.x: >= 12.75.0), including CVE-2026-142610
+- **Security floor**: laravel/framework >= 13.46.0 (12.x: >= 12.77.0), including CVE-2026-142610
 
 
 ## Review protocol

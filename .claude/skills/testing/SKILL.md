@@ -21,7 +21,7 @@ Principes universels de testing pour toutes les technologies du framework Bear-C
 | Stack | Unit/Composants | E2E/Browser | Mutation Testing |
 |-------|-----------------|-------------|------------------|
 | **JS/TS/React** | **Vitest 5** (Browser Mode stable) | **Playwright** | **Stryker** |
-| **PHP/Laravel/Symfony** | **Pest 5** (PHPUnit 13, PHP 8.4+, Browser Testing) | Playwright via Pest | **Infection** |
+| **PHP/Laravel/Symfony** | **Pest 5** (PHPUnit 13, PHP 8.4+, Browser Testing) | Playwright via Pest | **Infection** ou `pest --mutate` (intégré à Pest) |
 | **Python** | **pytest 9.x** + **Ruff 0.17+** | **Playwright** | **Mutmut** |
 | **Flutter** | **flutter_test** + **bloc_test 10+** | **Patrol 4** | — (aucun outil intégré) |
 | **React Native** | **RNTL 14** + **Jest** | **Maestro** (ou Detox) | **Stryker** |
@@ -64,6 +64,7 @@ npx stryker run
 
 # Infection (PHP)
 vendor/bin/infection --min-msi=80
+# ou, avec Pest (déclarer covers()/mutates(), Xdebug 3+ ou PCOV) : vendor/bin/pest --mutate --parallel --min=80
 
 # Mutmut (Python)
 mutmut run
