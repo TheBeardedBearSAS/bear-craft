@@ -101,8 +101,8 @@ Le script crée automatiquement des alias dans ton `.zshrc` / `.bashrc` :
 
 ```bash
 # Ces alias sont générés automatiquement
-alias claude-perso="CLAUDE_CONFIG_DIR='~/.claude-profiles/perso' claude"
-alias claude-pro="CLAUDE_CONFIG_DIR='~/.claude-profiles/pro' claude"
+alias claude-perso="CLAUDE_CONFIG_DIR=\"$HOME/.claude-profiles/perso\" claude"
+alias claude-pro="CLAUDE_CONFIG_DIR=\"$HOME/.claude-profiles/pro\" claude"
 ```
 
 ### Usage quotidien
