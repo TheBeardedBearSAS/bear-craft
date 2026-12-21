@@ -2,8 +2,8 @@
 
 **Minimum Version:** 2.1.325 (elevated from 2.1.97 — see [security advisories 2026](#security-advisories-2026--why-the-minimum-is-21325))
 **Recommended Version:** 2.1.345 (Opus 5.5 / Sonnet 5.5 / Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting`, Fable 5.2, correctifs permissions/OAuth MCP 2.1.321)
-**Tested up to:** 2.1.347 (December 2026)
-**Last Updated:** 2026-12-15
+**Tested up to:** 2.1.353 (December 2026)
+**Last Updated:** 2026-12-21
 
 ---
 
@@ -616,7 +616,8 @@ Récapitulatif des versions clés et leurs apports pour les utilisateurs de Bear
 | 2.1.325 | 2026-11 | Correctifs permissions Bash/sandbox (2.1.323, 2.1.325) — minimum requis depuis le 2026-11-16 |
 | 2.1.326 | 2026-11 | Avertissement `--allowedTools` incomplet, durcissement des settings (recommandée jusqu'au 2026-12-15) |
 | **2.1.345** | **2026-12** | **Mode auto plus strict avec les hooks, contexte et modèle transmis aux hooks — version RECOMMANDÉE** |
-| 2.1.347 | 2026-12 | `CLAUDE_CONFIG_DIR` isole les instructions, garde-fou `rm` — testée |
+| 2.1.347 | 2026-12 | `CLAUDE_CONFIG_DIR` isole les instructions, garde-fou `rm` |
+| 2.1.353 | 2026-12 | Refus de `find -prune -delete`, `disableAllHooks` prioritaire sur les settings projet — testée |
 
 ---
 
