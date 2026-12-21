@@ -321,13 +321,13 @@ Claude Code is powerful on its own. Bear Craft makes it **consistent and team-re
 | **Paperclip** | 2026.1214.0 | `--tech=paperclip` |
 
 | **Docker** | 29.10.2 | `--tech=docker` |
-| **Coolify** | v4.7.11 | `--tech=coolify` |
+| **Coolify** | v4.7.13 | `--tech=coolify` |
 | **Kubernetes** | 1.37.4 | `--tech=kubernetes` |
-| **OpenTofu** | 1.13.11 | `--tech=opentofu` |
+| **OpenTofu** | 1.13.12 | `--tech=opentofu` |
 | **Ansible** | 2.22.1 | `--tech=ansible` |
 | **Hcloud** | provider 1.70+ / CLI 1.72.1 | `--tech=hcloud` |
-| **PgBouncer** | 1.26.1 (security fixes over 1.26.0) | `--tech=pgbouncer` |
-| **FrankenPHP** | 1.14.1 (PHP2Shell and later security fixes) | `--tech=frankenphp` |
+| **PgBouncer** | 1.26.2 (security fixes over 1.26.1) | `--tech=pgbouncer` |
+| **FrankenPHP** | 1.14.2 (PHP2Shell and later security fixes) | `--tech=frankenphp` |
 
 See [Technologies](docs/TECHNOLOGIES.md) for full details.
 

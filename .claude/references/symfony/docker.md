@@ -21,8 +21,8 @@ L'utilisation de **Docker est OBLIGATOIRE** pour tout le projet Atoll Tourisme. 
 |-----------|---------|-------|
 | Docker Engine | 29.10.2 | BuildKit par défaut, SBOM natif |
 | Docker Compose | 5.7.0 | Champ `version:` obsolète |
-| FrankenPHP | 1.14.1 | PHP 8.5, Worker mode (2-3× gains) |
-| PgBouncer | 1.26.1 | Prepared statements natifs (1.21+ requis ; CVE-2026-107348/107349/107350 patchées) |
+| FrankenPHP | 1.14.2 | PHP 8.5, Worker mode (2-3× gains) |
+| PgBouncer | 1.26.2 | Prepared statements natifs (1.21+ requis ; CVE-2026-107348/107349/107350 et CVE-2026-145678 (contournement d'authentification `auth_query`) patchées) |
 
 **FrankenPHP** : Alternative moderne à PHP-FPM pour Symfony (Worker mode, HTTP/3, max_requests anti-leak).  
 **Sources** : https://frankenphp.dev/docs/worker/ | https://www.postgresql.org/about/news/pgbouncer-1210-released-now-with-prepared-statements-2735/

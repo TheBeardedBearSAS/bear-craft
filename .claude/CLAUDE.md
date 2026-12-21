@@ -59,7 +59,7 @@ See `@.claude/INDEX.md` for condensed checklists and patterns.
 
 ## Available Commands (18 namespaces, 82 commands)
 
-Core: `/bear-common:*`, `/bear-workflow:*`, `/bear-team:*`, `/bear-qa:*`, `/bear-uiux:*` | Tech: `/bear-symfony:*`, `/bear-react:*`, `/bear-flutter:*`, `/bear-python:*`, `/bear-angular:*`, `/bear-vuejs:*`, `/bear-laravel:*`, `/bear-reactnative:*`, `/bear-csharp:*`, `/bear-php:*` _(et `/bear-paperclip:*` via `--tech=paperclip`)_ | Infra (via `@devops-engineer`): Docker 29.10.2, Coolify v4.7.11, K8s 1.37.4, OpenTofu 1.13.11, Ansible 2.22.1, FrankenPHP 1.14.1, PgBouncer 1.26.1 | Project: `/bear-gate:*`, `/bear-project:*`
+Core: `/bear-common:*`, `/bear-workflow:*`, `/bear-team:*`, `/bear-qa:*`, `/bear-uiux:*` | Tech: `/bear-symfony:*`, `/bear-react:*`, `/bear-flutter:*`, `/bear-python:*`, `/bear-angular:*`, `/bear-vuejs:*`, `/bear-laravel:*`, `/bear-reactnative:*`, `/bear-csharp:*`, `/bear-php:*` _(et `/bear-paperclip:*` via `--tech=paperclip`)_ | Infra (via `@devops-engineer`): Docker 29.10.2, Coolify v4.7.13, K8s 1.37.4, OpenTofu 1.13.12, Ansible 2.22.1, FrankenPHP 1.14.2, PgBouncer 1.26.2 | Project: `/bear-gate:*`, `/bear-project:*`
 
 Full reference: [Commands](../docs/COMMANDS.md) | [CLI Reference](../docs/CLI-REFERENCE.md)
 

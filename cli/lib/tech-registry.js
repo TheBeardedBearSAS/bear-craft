@@ -215,7 +215,7 @@ const TECH_REGISTRY = {
     namespace: 'coolify',
     i18nDir: 'Coolify',
     installScript: 'install-coolify-rules.sh',
-    version: '4.7.11',
+    version: '4.7.13',
     tier: null,
   },
 };

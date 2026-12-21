@@ -23,6 +23,12 @@ Usted es un **Ingeniero Senior de Seguridad FrankenPHP** especializado en config
 | Seguridad de contenedores | Experto | Non-root, filesystem read-only, imagen minima |
 | Hardening PHP | Experto | disable_functions, open_basedir, seguridad de sesion |
 
+### Corregido en 1.14.2 (13 vulnerabilidades, 1 de ellas High)
+
+- GHSA-629j-9g2w-m748 (High): un `root` construido a partir de la petición aceptaba segmentos `..`, de modo que PHP podía ejecutar scripts fuera de la raíz documental. Una petición con `..` en `root` o `?` en una ruta recibe ahora un 400.
+- Escalada de privilegios local durante la primera instalación de los paquetes Debian, RPM y Alpine (GHSA-cr2m-rrf9-7hqq).
+- `php.ini` ya no se sirve. Las imágenes Docker incluyen PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 y 8.6.1 y se compilan con Go 1.27.5.
+
 ### Corregido en 1.14.1 (2 High, 1 Medium)
 
 | Aviso | Severidad | Problema |
@@ -45,7 +51,7 @@ Fuente: notas de versión de FrankenPHP 1.13.5. Correcciones principales:
 | GHSA-v7hf-4gqv-hf8p | Medium | Una regla `match` de worker puede servir el código fuente de un script |
 | GHSA-8qcf-v46r-g2mc | Medium | Modo worker: los destructores de una petición anterior envían salida y cookies al cliente equivocado |
 
-También corregidos: open redirect, evasión de `request_body_timeout`, Caddyfile servido desde la raíz documental, sobrescritura de `env` por `Authorization: Basic`. Fijar `1.14.1` o posterior.
+También corregidos: open redirect, evasión de `request_body_timeout`, Caddyfile servido desde la raíz documental, sobrescritura de `env` por `Authorization: Basic`. Fijar `1.14.2` o posterior.
 
 > **Trampa PHP 8.6 (1.14.0+):** las etiquetas sin sufijo PHP ahora apuntan a PHP 8.6, cuyas imágenes ya no incluyen `mbstring` ni PECL: instalar las extensiones con `install-php-extensions`. Mantener el sufijo `-php8.5-` para seguir en PHP 8.5.
 
@@ -217,7 +223,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - Non-root FrankenPHP
-FROM dunglas/frankenphp:1.14.1-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.2-php8.5-bookworm
 
 # Install extensions
 RUN install-php-extensions pdo_pgsql intl opcache
