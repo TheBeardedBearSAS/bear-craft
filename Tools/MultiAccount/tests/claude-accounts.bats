@@ -205,3 +205,144 @@ teardown() {
     run bash "$SCRIPT" doctor
     [ "$status" -eq 0 ]
 }
+
+# =============================================================================
+# Shared mode — ~/.claude instructions
+# Claude Code >= 2.1.347 no longer loads them when CLAUDE_CONFIG_DIR is set
+# =============================================================================
+
+IMPORT_LINE='@~/.claude/CLAUDE.md'
+
+create_global_instructions() {
+    mkdir -p "$HOME/.claude/rules"
+    echo "# Global instructions" > "$HOME/.claude/CLAUDE.md"
+    echo "# Rule" > "$HOME/.claude/rules/01-rule.md"
+}
+
+create_shared_profile() {
+    mkdir -p "$CLAUDE_PROFILES_DIR/$1"
+    chmod 0700 "$CLAUDE_PROFILES_DIR/$1"
+    echo "shared" > "$CLAUDE_PROFILES_DIR/$1/.mode"
+    ln -s "$HOME/.claude" "$CLAUDE_PROFILES_DIR/$1/config"
+}
+
+@test "add (shared) imports ~/.claude/CLAUDE.md and links rules" {
+    create_global_instructions
+    run bash "$SCRIPT" add <<< $'work\n1\nn'
+    [ "$status" -eq 0 ]
+    grep -qxF "$IMPORT_LINE" "$CLAUDE_PROFILES_DIR/work/CLAUDE.md"
+    [ -f "$CLAUDE_PROFILES_DIR/work/rules/01-rule.md" ]
+}
+
+@test "add (shared) creates no CLAUDE.md or rules when ~/.claude has none" {
+    mkdir -p "$HOME/.claude"
+    run bash "$SCRIPT" add <<< $'work\n1\nn'
+    [ "$status" -eq 0 ]
+    [ ! -e "$CLAUDE_PROFILES_DIR/work/CLAUDE.md" ]
+    [ ! -L "$CLAUDE_PROFILES_DIR/work/rules" ]
+}
+
+@test "add (isolated) creates an isolated profile without the import" {
+    create_global_instructions
+    run bash "$SCRIPT" add <<< $'client\n2\nn'
+    [ "$status" -eq 0 ]
+    [ "$(cat "$CLAUDE_PROFILES_DIR/client/.mode")" = "isolated" ]
+    [ ! -L "$CLAUDE_PROFILES_DIR/client/config" ]
+    [ "$(cat "$CLAUDE_PROFILES_DIR/client/CLAUDE.md")" = "# Global instructions" ]
+}
+
+@test "sync repairs an existing shared profile" {
+    create_global_instructions
+    create_shared_profile work
+    run bash "$SCRIPT" sync
+    [ "$status" -eq 0 ]
+    grep -qxF "$IMPORT_LINE" "$CLAUDE_PROFILES_DIR/work/CLAUDE.md"
+    [ -f "$CLAUDE_PROFILES_DIR/work/rules/01-rule.md" ]
+}
+
+@test "sync keeps the shared profile's own instructions and is idempotent" {
+    create_global_instructions
+    create_shared_profile work
+    printf 'Own instruction' > "$CLAUDE_PROFILES_DIR/work/CLAUDE.md"
+    mkdir "$CLAUDE_PROFILES_DIR/work/rules"
+    echo "own" > "$CLAUDE_PROFILES_DIR/work/rules/own.md"
+    bash "$SCRIPT" sync
+    bash "$SCRIPT" sync
+    grep -qxF "Own instruction" "$CLAUDE_PROFILES_DIR/work/CLAUDE.md"
+    [ "$(grep -cxF "$IMPORT_LINE" "$CLAUDE_PROFILES_DIR/work/CLAUDE.md")" -eq 1 ]
+    [ -f "$CLAUDE_PROFILES_DIR/work/rules/own.md" ]
+    [ ! -L "$CLAUDE_PROFILES_DIR/work/rules" ]
+}
+
+@test "sync never writes through a CLAUDE.md symlink" {
+    create_global_instructions
+    create_shared_profile work
+    ln -s "$HOME/.claude/CLAUDE.md" "$CLAUDE_PROFILES_DIR/work/CLAUDE.md"
+    run bash "$SCRIPT" sync
+    [ "$status" -eq 0 ]
+    [ "$(cat "$HOME/.claude/CLAUDE.md")" = "# Global instructions" ]
+}
+
+@test "migrate to shared imports ~/.claude/CLAUDE.md and links rules" {
+    create_global_instructions
+    mkdir -p "$CLAUDE_PROFILES_DIR/old"
+    run bash "$SCRIPT" migrate <<< $'1\n1'
+    [ "$status" -eq 0 ]
+    grep -qxF "$IMPORT_LINE" "$CLAUDE_PROFILES_DIR/old/CLAUDE.md"
+    [ -f "$CLAUDE_PROFILES_DIR/old/rules/01-rule.md" ]
+}
+
+@test "doctor reports a shared profile that does not load ~/.claude instructions" {
+    create_global_instructions
+    create_shared_profile work
+    run bash "$SCRIPT" doctor
+    [[ "$output" == *"claude-accounts sync"* ]]
+    bash "$SCRIPT" sync
+    run bash "$SCRIPT" doctor
+    [[ "$output" != *"claude-accounts sync"* ]]
+}
+
+# =============================================================================
+# add <name> --mode
+# =============================================================================
+
+@test "add <name> creates a shared profile by default" {
+    create_global_instructions
+    run bash "$SCRIPT" add work
+    [ "$status" -eq 0 ]
+    [ "$(cat "$CLAUDE_PROFILES_DIR/work/.mode")" = "shared" ]
+    grep -qxF "$IMPORT_LINE" "$CLAUDE_PROFILES_DIR/work/CLAUDE.md"
+}
+
+@test "add <name> --mode=isolated creates an isolated profile, whatever the order" {
+    create_global_instructions
+    run bash "$SCRIPT" add client-a --mode=isolated
+    [ "$status" -eq 0 ]
+    run bash "$SCRIPT" add --mode=isolated client-b
+    [ "$status" -eq 0 ]
+    for name in client-a client-b; do
+        [ "$(cat "$CLAUDE_PROFILES_DIR/$name/.mode")" = "isolated" ]
+        [ "$(cat "$CLAUDE_PROFILES_DIR/$name/CLAUDE.md")" = "# Global instructions" ]
+    done
+}
+
+@test "add --mode without a name asks for the name only" {
+    run bash "$SCRIPT" add --mode=isolated <<< $'client\nn'
+    [ "$status" -eq 0 ]
+    [ "$(cat "$CLAUDE_PROFILES_DIR/client/.mode")" = "isolated" ]
+}
+
+@test "add rejects an unknown mode and creates nothing" {
+    run bash "$SCRIPT" add work --mode=foo
+    [ "$status" -eq 2 ]
+    [ ! -e "$CLAUDE_PROFILES_DIR/work" ]
+}
+
+# =============================================================================
+# Interactive menu
+# =============================================================================
+
+@test "menu exits when stdin is closed instead of looping forever" {
+    run timeout 10 bash "$SCRIPT" < /dev/null
+    [ "$status" -eq 0 ]
+}

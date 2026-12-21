@@ -34,8 +34,9 @@ $ARGUMENTS
    ```bash
    docker run --rm -v "$PWD:/app" -w /app node:24 node scripts/collect-freshness-signals.mjs [--wave=…] [--stack=…] [--full] [--dry-run]
    ```
-   Elle écrit `docs/audit/freshness/signals-<date>.json`. Pour chaque clé, ce fichier donne `declared`, `stable`, `gap` (`aucun` | `mineur` | `majeur` | `inconnu`), `source_url` et `paths`. Il donne aussi `bear_craft_version`, `previous_report` et **`agents_to_launch`**.
+   Elle écrit `docs/audit/freshness/signals-<date>.json`. Pour chaque clé, ce fichier donne `declared`, `stable`, `gap` (`aucun` | `patch` | `mineur` | `majeur` | `inconnu`), `source_url` et `paths`, plus `companion` quand la chaîne déclarée porte une seconde version (Rust avec Axum, Ruby avec Rails). Il donne aussi `bear_craft_version`, `previous_report`, `patches_to_review` et **`agents_to_launch`**.
 4. **`agents_to_launch` est la liste exacte des agents.** Une clé absente n'est pas auditée : elle figure dans le rapport en `✅ à jour (<stable>, <source_url>)`. Un écart `inconnu`, dû à une source injoignable, est **toujours** audité (fail-open).
+   **`patches_to_review`** liste les retards de patch sans agent : l'orchestrateur lit lui-même leurs release notes. Si un patch corrige une vulnérabilité, le périmètre passe en 🔴 dans le rapport. Les stacks déclarés sans patch (`22`, `3.50`) n'y figurent pas : leurs planchers de sécurité restent à contrôler dans les fichiers.
 5. En `--dry-run`, s'arrêter ici en affichant la table du collecteur, puis les agents avec leur routing et leur nombre.
 
 Les versions stables du fichier de signaux font foi. Les agents ne les recherchent pas, ils les reçoivent. Au run du 2026-10-13, plusieurs index Context7 avaient des releases de retard (Symfony, Vue, Vite, Paperclip).
@@ -114,7 +115,7 @@ Refaire `git ls-files --others --exclude-standard` et comparer à l'instantané 
 **Audit précédent** : <previous_report>
 **Pré-collecte** : `docs/audit/freshness/signals-<date>.json`
 
-**Légende écarts** : 🔴 critique | 🟠 majeur | 🟡 mineur | ✅ aucun | ⚠️ inconnu
+**Légende écarts** : 🔴 critique | 🟠 majeur | 🟡 mineur | 🔹 patch | ✅ aucun | ⚠️ inconnu
 
 ## Résumé exécutif
 

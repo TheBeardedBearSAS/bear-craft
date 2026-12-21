@@ -662,4 +662,4 @@ context.pushRoute(UserRoute(id: user.id)); // auto_route
 
 **Version :** 2.1
 **Dernière mise à jour :** 2026-06
-**Sources :** [Flutter 3.44 Blog](https://blog.flutter.dev/whats-new-in-flutter-3-44-b0cc1ad3c527), [Dart 3.12 Blog](https://dart.dev/blog/announcing-dart-3-12), [DCM](https://dcm.dev/)
+**Sources :** [Flutter 3.50 Blog](https://blog.flutter.dev/whats-new-in-flutter-3-50), [Dart 3.14 Blog](https://dart.dev/blog/announcing-dart-3-14), [DCM](https://dcm.dev/)

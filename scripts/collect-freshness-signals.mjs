@@ -53,16 +53,23 @@ export function isPrerelease(version) {
   return /-(rc|alpha|beta|dev|pre|preview|next)|^dev-|\.x-dev$/i.test(String(version));
 }
 
+/** Du moins au plus prioritaire : sert à retenir le pire écart entre un stack et sa version associée. */
+const GAP_ORDER = ['aucun', 'patch', 'mineur', 'majeur', 'inconnu'];
+const QUIET_GAPS = new Set(['aucun', 'patch']);
+
 /**
- * Écart à la précision de la version déclarée, plafonnée à major.minor :
- * un patch en retard n'est pas un sujet d'audit.
+ * Écart à la précision de la version déclarée. Un patch en retard ne justifie pas
+ * un agent, mais il est signalé : c'est souvent une version de sécurité
+ * (Docker 29.10.2, Coolify 4.7.11, Kubernetes 1.37.4 à l'audit du 2026-12-15).
  */
 export function classifyGap(declared, stable) {
   if (!declared || !stable) return 'inconnu';
   const d = declared.split('.').map(Number);
   const s = stable.split('.').map(Number);
   if (s[0] > d[0]) return 'majeur';
-  if (s[0] === d[0] && d.length >= 2 && s[1] > d[1]) return 'mineur';
+  if (s[0] !== d[0] || d.length < 2) return 'aucun';
+  if (s[1] > d[1]) return 'mineur';
+  if (s[1] === d[1] && d.length >= 3 && compareVersions(stable, declared) > 0) return 'patch';
   return 'aucun';
 }
 
@@ -120,25 +127,34 @@ const RESOLVERS = {
 
 export const KINDS = Object.keys(RESOLVERS);
 
-async function resolveEntry(key, source, declaredRaw, wave) {
-  const declared = parseDeclared(declaredRaw);
-  const entry = {
-    wave,
-    declared_raw: declaredRaw ?? null,
-    declared,
-    stable: null,
-    gap: 'inconnu',
-    paths: source.paths,
-  };
+async function measure(source, declared) {
+  const signal = { declared, stable: null, gap: 'inconnu' };
   try {
     const resolver = RESOLVERS[source.kind];
     if (!resolver) throw new Error(`kind inconnu : ${source.kind}`);
     const { url, version } = await resolver(source);
-    entry.source_url = url;
-    entry.stable = extractVersion(version);
-    entry.gap = classifyGap(declared, entry.stable);
+    signal.source_url = url;
+    signal.stable = extractVersion(version);
+    signal.gap = classifyGap(declared, signal.stable);
   } catch (err) {
-    entry.error = err.message;
+    signal.error = err.message;
+  }
+  return signal;
+}
+
+async function resolveEntry(key, source, declaredRaw, wave) {
+  const entry = {
+    wave,
+    declared_raw: declaredRaw ?? null,
+    ...(await measure(source, parseDeclared(declaredRaw))),
+    paths: source.paths,
+  };
+  if (source.companion) {
+    // '0.8 / Rust 1.99' : la version associée est celle qui suit son nom.
+    const { name } = source.companion;
+    const declared = parseDeclared(String(declaredRaw ?? '').split(`${name} `)[1]);
+    entry.companion = { name, ...(await measure(source.companion, declared)) };
+    entry.gap = GAP_ORDER[Math.max(GAP_ORDER.indexOf(entry.gap), GAP_ORDER.indexOf(entry.companion.gap))];
   }
   return [key, entry];
 }
@@ -205,7 +221,8 @@ export async function collectFreshness(opts = {}) {
     previous_report: previousReport(opts.auditDir ?? DEFAULT_AUDIT_DIR),
     entries,
     families: Object.fromEntries(families.map((f) => [f, sources.families[f]])),
-    agents_to_launch: [...keys.filter((k) => forced || entries[k].gap !== 'aucun'), ...families],
+    patches_to_review: keys.filter((k) => entries[k].gap === 'patch'),
+    agents_to_launch: [...keys.filter((k) => forced || !QUIET_GAPS.has(entries[k].gap)), ...families],
   };
 
   if (opts.write !== false) {
@@ -231,9 +248,12 @@ if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
   const result = await collectFreshness(parseArgs(process.argv.slice(2)));
   console.log(`Fraîcheur — ${result.date} (rapport précédent : ${result.previous_report ?? 'aucun'})`);
   for (const [key, e] of Object.entries(result.entries)) {
-    const flag = { aucun: '✅', mineur: '🟡', majeur: '🟠', inconnu: '⚠️' }[e.gap];
+    const flag = { aucun: '✅', patch: '🔹', mineur: '🟡', majeur: '🟠', inconnu: '⚠️' }[e.gap];
     console.log(`  ${flag} ${key.padEnd(12)} ${String(e.declared).padEnd(12)} → ${e.stable ?? e.error}`);
+    const c = e.companion;
+    if (c) console.log(`     ${c.name.padEnd(12)} ${String(c.declared).padEnd(12)} → ${c.stable ?? c.error}`);
   }
+  console.log(`  Patchs à relire : ${result.patches_to_review.join(', ') || 'aucun'}`);
   console.log(`  Agents : ${result.agents_to_launch.length} — ${result.agents_to_launch.join(', ') || 'aucun'}`);
   console.log(JSON.stringify(result, null, 2));
 }

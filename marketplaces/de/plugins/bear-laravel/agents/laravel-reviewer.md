@@ -759,7 +759,7 @@ class OrderController extends Controller
 - **Policies auf jedem mutierenden Endpoint**: Deklarative Autorisierung, keine Ad-hoc-Prüfungen
 - **Systematisches Eager Loading**: preventLazyLoading() in Dev, null N+1 in Produktion
 - **Queue für lange Operationen**: E-Mails, PDFs, Benachrichtigungen über ShouldQueue
-- **Sicherheits-Mindestversion**: laravel/framework >= 13.45.0 (12.x: >= 12.75.0), inklusive CVE-2026-142610
+- **Sicherheits-Mindestversion**: laravel/framework >= 13.46.0 (12.x: >= 12.77.0), inklusive CVE-2026-142610
 
 
 ## Review-Protokoll

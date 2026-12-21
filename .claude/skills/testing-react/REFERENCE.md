@@ -57,7 +57,7 @@ test('handles click events', async () => {
 
 ## Playwright Component Testing
 
-Les paquets `@playwright/experimental-ct-*` sont supprimés (rester en Playwright 1.62 tant que la migration n'est pas faite). Les tests composants sont des tests `@playwright/test` ordinaires, contre une page « galerie de stories » servie par votre serveur de dev (à mettre en place, voir la doc).
+Les paquets `@playwright/experimental-ct-*` ne sont plus mis à jour depuis Playwright 1.63 (dernière version publiée : 1.62.1) : seuls les projets qui en dépendent encore doivent rester en 1.62.x le temps de migrer ; les autres peuvent suivre la stable (1.66.0). Les tests composants sont des tests `@playwright/test` ordinaires, contre une page « galerie de stories » servie par votre serveur de dev (à mettre en place, voir la doc).
 
 ```tsx
 // src/components/Counter.story.tsx

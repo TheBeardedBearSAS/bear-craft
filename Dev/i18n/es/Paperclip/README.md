@@ -15,7 +15,7 @@ Este directorio contiene las reglas, comandos, skills y plantillas de Bear-Craft
 | React | 19+ (web UI) |
 | Vitest | 5.0+ (original; los plugins generados fijan ^3.0.5) |
 | PostgreSQL | 15+ (o embebido para dev) |
-| Paperclip | 2026.1202.0+ |
+| Paperclip | 2026.1214.0+ |
 
 ## Qué hay aquí
 

@@ -7,8 +7,8 @@ vi.mock('../../cli/lib/plugin-install.js', async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...actual,
-    ensureClaude: vi.fn(() => '2.1.326'),
-    installPlugins: vi.fn(() => ({ ids: [], claudeVersion: '2.1.326' })),
+    ensureClaude: vi.fn(() => '2.1.353'),
+    installPlugins: vi.fn(() => ({ ids: [], claudeVersion: '2.1.353' })),
   };
 });
 vi.mock('../../cli/lib/migrate-legacy.js', () => ({ migrateLegacyInstall: vi.fn() }));

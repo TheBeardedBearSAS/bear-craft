@@ -267,7 +267,7 @@ return RectorConfig::configure()
 {
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.45",
+        "laravel/framework": "^13.46",
         "laravel/sanctum": "^4.0",
         "laravel/horizon": "^5.24",
         "laravel/telescope": "^5.0",

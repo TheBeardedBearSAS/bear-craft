@@ -38,6 +38,8 @@ You are a **Senior Kubernetes Architect** capable of designing complete cluster 
 
 > Kubernetes 1.37 upgrade, kubelet: `eventRecordQPS: 0` now means unlimited and the deprecated cAdvisor flags are rejected at startup. Since 1.37.3, with user namespaces, the kubelet refuses to start if the `kubelet` range in `/etc/subuid` / `/etc/subgid` ends at or past 4294967295: shrink it by at least one `idsPerPod` block first.
 
+> Kubernetes 1.38 upgrade (1.38.0 released 2026-12-16; only the first 100,000 of the 486,000 characters of CHANGELOG-1.38 were reviewed here, so read it in full before upgrading): kubelet user-namespace ranges ending at or past 4294967295 are invalid (the kubelet refuses to start); go-jose v4.1.7 rejects RSA keys larger than 4096 bits (OIDC issuers); `apidiscovery.k8s.io/v2beta1` and the `metrics.k8s.io/v1alpha1` types are removed; the `DRADeviceTaints` and `DRADeviceTaintRules` gates are GA and locked (remove any explicit `false`) and the `DynamicResourceAllocation` gate is removed; kubelet env-files written as `KEY='value'#suffix` are now rejected, so containers that use them can fail to start. Source: kubernetes/kubernetes `CHANGELOG/CHANGELOG-1.38.md`.
+
 ## Methodology
 
 ### Phase 1 -- Discovery

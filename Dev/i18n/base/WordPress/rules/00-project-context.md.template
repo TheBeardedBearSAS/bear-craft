@@ -6,7 +6,7 @@
 
 **Tech stack** : {{TECH_STACK}}
 
-**WordPress** : {{WP_VERSION}} (reference line: 7.1; set `Requires at least` to the oldest version you actually test)
+**WordPress** : {{WP_VERSION}} (reference line: 7.2; set `Requires at least` to the oldest version you actually test)
 
 **PHP** : {{PHP_VERSION}} (WordPress minimum 7.4, 8.3+ recommended; set `Requires PHP` to the oldest version in your CI matrix)
 

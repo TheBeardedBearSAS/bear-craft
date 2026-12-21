@@ -89,6 +89,8 @@ claude-accounts --lang=fr list
 | **isolated** | Copie indépendante de la config (isolation totale) |
 | **legacy** | Ancien format sans mode — migrer avec `migrate` |
 
+Depuis Claude Code 2.1.347, les instructions de `~/.claude` ne se chargent plus quand `CLAUDE_CONFIG_DIR` est défini. Un profil **shared** importe donc `~/.claude/CLAUDE.md` dans son propre `CLAUDE.md` et lie `rules/` à `~/.claude/rules`. Pour un profil créé avant ce correctif, lancer `claude-accounts sync` : ses instructions propres sont conservées. `claude-accounts doctor` signale les profils concernés.
+
 ## Sécurité
 
 Les dossiers de profil sont créés avec des permissions `0700` pour protéger les tokens d'authentification. La commande `doctor` vérifie les permissions et signale les anomalies.
@@ -99,8 +101,8 @@ Le script crée automatiquement des alias dans ton `.zshrc` / `.bashrc` :
 
 ```bash
 # Ces alias sont générés automatiquement
-alias claude-perso="CLAUDE_CONFIG_DIR='~/.claude-profiles/perso' claude"
-alias claude-pro="CLAUDE_CONFIG_DIR='~/.claude-profiles/pro' claude"
+alias claude-perso="CLAUDE_CONFIG_DIR=\"$HOME/.claude-profiles/perso\" claude"
+alias claude-pro="CLAUDE_CONFIG_DIR=\"$HOME/.claude-profiles/pro\" claude"
 ```
 
 ### Usage quotidien
@@ -146,6 +148,8 @@ PS1="[\$CLAUDE_PROFILE_NAME] \$ "
 │   ├── .mode                  # "shared" ou "isolated"
 │   ├── .credentials.json      # Token d'authentification
 │   ├── config -> ~/.claude    # Symlink (mode shared)
+│   ├── CLAUDE.md              # Importe ~/.claude/CLAUDE.md (mode shared)
+│   ├── rules -> ~/.claude/rules  # Symlink (mode shared)
 │   ├── settings.json          # Settings spécifiques
 │   └── ...
 ├── pro/
@@ -158,12 +162,13 @@ PS1="[\$CLAUDE_PROFILE_NAME] \$ "
 
 | Commande | Alias | Description |
 |----------|-------|-------------|
-| `add <nom>` | `a` | Ajoute un nouveau profil |
+| `add <nom> [--mode=shared\|isolated]` | `a` | Ajoute un nouveau profil (`shared` par défaut) |
 | `rm <nom>` | `remove`, `delete` | Supprime un profil (avec backup) |
 | `list` | `ls`, `l` | Liste tous les profils |
 | `auth <nom>` | `login` | Authentifie un profil |
 | `run <nom>` | `start`, `r` | Lance Claude Code avec un profil |
 | `migrate` | `m` | Migre un profil legacy vers shared/isolated |
+| `sync` | | Met à jour les profils isolated et relie les instructions des profils shared |
 | `doctor` | `doc` | Vérifie la santé des profils |
 | `help` | `h`, `-h` | Affiche l'aide |
 | `--version` | `-V` | Affiche la version |

@@ -33,7 +33,7 @@ Security is an **absolute priority**. This document presents the general securit
 > **Source:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/) — published November 2025.
 > Key changes vs 2021: SSRF consolidated into A01, Security Misconfiguration moves up to A02, Software Supply Chain Failures new at A03 (absorbs the former "Vulnerable and Outdated Components"), Software or Data Integrity Failures at A08, Mishandling of Exceptional Conditions new at A10.
 
-> **Related lists:** OWASP Top 10 for Agentic Applications 2026 (published 2025-12-09) and OWASP Top 10 for LLM Applications 2026 ([genai.owasp.org](https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/)) for AI-agent/LLM code; OWASP ASVS 5.0.0 for verification requirements.
+> **Related lists:** OWASP Top 10 for Agentic Applications 2026 (published 2025-12-09) and OWASP Top 10 for LLM Applications 2026 ([genai.owasp.org](https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/)) for AI-agent/LLM code; OWASP API Security Top 10:2023 for APIs ([api-security.owasp.org](https://api-security.owasp.org/)); OWASP ASVS 5.0.0 for verification requirements.
 
 ### A01. Broken Access Control (includes consolidated SSRF)
 

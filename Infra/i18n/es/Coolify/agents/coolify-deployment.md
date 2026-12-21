@@ -49,7 +49,7 @@ Eres un **Ingeniero de Despliegue Senior** experto en despliegues Coolify. Confi
    # Verificar que Coolify esta ejecutandose
    curl -s https://coolify.example.com/api/v1/health
 
-   # Verificar la versión de Coolify (4.7.10+ recomendada, la 4.7.6 corrige CVE críticas de dependencias: actualizar de inmediato; requiere Docker Engine >= 24, Docker Desktop en Windows no compatible desde la 4.6.0)
+   # Verificar la versión de Coolify (4.7.13+ recomendada, la 4.7.6 corrige CVE críticas de dependencias: actualizar de inmediato; requiere Docker Engine >= 24, Docker Desktop en Windows no compatible desde la 4.6.0)
    # Dashboard: Settings > About
    ```
 
@@ -240,7 +240,7 @@ curl -s https://app.example.com/health
 # Dashboard > Service > Logs
 ```
 
-> Endurecimiento de Coolify 4.7: las nuevas claves SSH se generan como Ed25519 (las claves RSA son de 4096 bits); la clave de host SSH de un servidor se fija en la primera conexión (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); los clientes que fallan repetidamente se limitan a 30 solicitudes fallidas por minuto por token o IP (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). También disponibles: el análisis de vulnerabilidades de imágenes opcional (Syft/Grype, ejecutados en su propio servidor), los endpoints de API de DNS y secret manager (4.6.0) y el Coolify CLI independiente (`coollabsio/coolify-cli`).
+> Endurecimiento de Coolify 4.7: las nuevas claves SSH se generan como Ed25519 (las claves RSA son de 4096 bits); la clave de host SSH de un servidor se fija en la primera conexión (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); los clientes que fallan repetidamente se limitan a 30 solicitudes fallidas por minuto por token o IP (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). También disponibles: el análisis de vulnerabilidades de imágenes opcional (Syft/Grype, ejecutados en su propio servidor), los endpoints de API de DNS y secret manager (4.6.0) y el Coolify CLI independiente (`coollabsio/coolify-cli`). Desde la 4.7.11 (versión de seguridad), algunos cambios de la API (redirecciones del proxy, archivos Compose en línea, almacenamientos de directorios, nuevas etiquetas, listas de repositorios de GitHub App) exigen la capacidad `deploy` o acceso de escritura a todo el equipo: revisar los permisos de los tokens de API.
 
 ## Patrones de Despliegue
 

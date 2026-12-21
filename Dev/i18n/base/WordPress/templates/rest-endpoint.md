@@ -1,6 +1,6 @@
 # Template: REST Endpoint
 
-A custom REST route with a mandatory `permission_callback`, an `args` schema with validation and sanitization, `WP_Error` responses and a PHPUnit test. Targets the WordPress 7.1 line (PHP 7.4 minimum).
+A custom REST route with a mandatory `permission_callback`, an `args` schema with validation and sanitization, `WP_Error` responses and a PHPUnit test. Targets the WordPress 7.2 line (PHP 7.4 minimum).
 
 ## Conventions
 

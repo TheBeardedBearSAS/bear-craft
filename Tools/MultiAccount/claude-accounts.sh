@@ -182,6 +182,47 @@ get_mode_label() {
     esac
 }
 
+# Since Claude Code 2.1.347, ~/.claude instructions no longer load when
+# CLAUDE_CONFIG_DIR is set: a shared profile must import them itself.
+SHARED_IMPORT='@~/.claude/CLAUDE.md'
+
+# True when the profile misses the import of ~/.claude/CLAUDE.md
+# (a CLAUDE.md symlink is the user's own setup: never written through)
+needs_shared_import() {
+    local target="$1/CLAUDE.md"
+    [[ -f "$HOME/.claude/CLAUDE.md" && ! -L "$target" ]] && ! grep -qxF "$SHARED_IMPORT" "$target" 2>/dev/null
+}
+
+# True when the profile has no rules/ while ~/.claude has one
+needs_shared_rules() {
+    [[ -d "$HOME/.claude/rules" && ! -e "$1/rules" ]]
+}
+
+# Make a shared profile load ~/.claude instructions, keeping its own ones
+link_shared_instructions() {
+    local profile_path="${1%/}"
+    local linked=false
+
+    if needs_shared_import "$profile_path"; then
+        if [[ -s "$profile_path/CLAUDE.md" ]]; then
+            # Leading newlines: the file may not end with one
+            printf '\n\n%s\n' "$SHARED_IMPORT" >> "$profile_path/CLAUDE.md"
+        else
+            printf '%s\n' "$SHARED_IMPORT" > "$profile_path/CLAUDE.md"
+        fi
+        linked=true
+    fi
+
+    if needs_shared_rules "$profile_path"; then
+        ln -sfn "$HOME/.claude/rules" "$profile_path/rules"
+        linked=true
+    fi
+
+    if $linked; then
+        print_success "${MSG_INSTRUCTIONS_LINKED:-~/.claude instructions linked (CLAUDE.md, rules)}"
+    fi
+}
+
 # Configure profile in shared mode
 setup_shared_profile() {
     local profile_path="$1"
@@ -191,6 +232,7 @@ setup_shared_profile() {
     if [[ -d "$HOME/.claude" ]]; then
         ln -sf "$HOME/.claude" "$profile_path/config"
         print_success "${MSG_SYMLINK_CREATED}"
+        link_shared_instructions "$profile_path"
     else
         print_warning "${MSG_CLAUDE_DIR_MISSING}"
     fi
@@ -218,13 +260,15 @@ setup_isolated_profile() {
     fi
 }
 
-# Ask for mode during creation
+# Ask for mode during creation (stdout is the answer, so the menu goes to stderr)
 ask_profile_mode() {
-    echo ""
-    print_info "${MSG_MODE_CHOOSE}"
-    echo -e "  ${C_CYAN}1)${C_RESET} ${MSG_MODE_SHARED_DESC}"
-    echo -e "  ${C_CYAN}2)${C_RESET} ${MSG_MODE_ISOLATED_DESC}"
-    echo ""
+    {
+        echo ""
+        print_info "${MSG_MODE_CHOOSE}"
+        echo -e "  ${C_CYAN}1)${C_RESET} ${MSG_MODE_SHARED_DESC}"
+        echo -e "  ${C_CYAN}2)${C_RESET} ${MSG_MODE_ISOLATED_DESC}"
+        echo ""
+    } >&2
     read -p "${MSG_MODE_PROMPT} " mode_choice
     mode_choice=${mode_choice:-1}
 
@@ -329,7 +373,18 @@ list_profiles_json() {
     jq -n --argjson profiles "$json_profiles" '{"profiles":$profiles}'
 }
 
+# Configure a profile directory in the given mode
+setup_profile() {
+    if [[ "$2" == "isolated" ]]; then
+        setup_isolated_profile "$1"
+    else
+        setup_shared_profile "$1"
+    fi
+}
+
+# $1: mode (optional, asked when empty)
 add_profile() {
+    local mode="${1:-}"
     echo -e "\n${C_BOLD}➕ ${MSG_ADD_TITLE}${C_RESET}\n"
 
     # Ask for profile name
@@ -357,13 +412,8 @@ add_profile() {
     chmod 0700 "$profile_path"
 
     # Ask for mode
-    local mode=$(ask_profile_mode)
-
-    if [[ "$mode" == "isolated" ]]; then
-        setup_isolated_profile "$profile_path"
-    else
-        setup_shared_profile "$profile_path"
-    fi
+    [[ -n "$mode" ]] || mode=$(ask_profile_mode)
+    setup_profile "$profile_path" "$mode"
 
     print_success "${MSG_ADD_PROFILE_CREATED} '$profile_name' ${MSG_MODE_IN} $mode"
 
@@ -533,6 +583,7 @@ migrate_profile() {
                 ln -sf "$HOME/.claude" "$profile_path/config"
                 print_success "${MSG_SYMLINK_CREATED}"
             fi
+            link_shared_instructions "$profile_path"
             print_success "${MSG_MIGRATE_DONE_SHARED}: '$selected'"
             ;;
     esac
@@ -628,7 +679,7 @@ show_usage() {
     echo -e "\n${C_BOLD}📖 ${MSG_USAGE_TITLE}${C_RESET}\n"
 
     echo -e "${C_CYAN}${MSG_USAGE_QUICK}${C_RESET}"
-    echo -e "  ${C_BOLD}claude-accounts add <name>${C_RESET}     ${MSG_USAGE_ADD_DESC}"
+    echo -e "  ${C_BOLD}claude-accounts add <name>${C_RESET}     ${MSG_USAGE_ADD_DESC} [--mode=shared|isolated]"
     echo -e "  ${C_BOLD}claude-accounts rm <name>${C_RESET}      ${MSG_USAGE_RM_DESC}"
     echo -e "  ${C_BOLD}claude-accounts list${C_RESET}          ${MSG_USAGE_LIST_DESC}"
     echo -e "  ${C_BOLD}claude-accounts auth <name>${C_RESET}    ${MSG_USAGE_AUTH_DESC}"
@@ -725,6 +776,7 @@ cmd_sync() {
 
         if [[ "$mode" == "shared" ]]; then
             print_info "$profile_name: ${MSG_SYNC_SHARED_SKIP:-shared mode, already synced via symlink}"
+            link_shared_instructions "$profile_dir"
             skipped=$((skipped + 1))
             continue
         fi
@@ -746,14 +798,18 @@ cmd_sync() {
 
             # Sync settings.json (merge env block, preserve profile-specific settings)
             if [[ -f "$HOME/.claude/settings.json" && -f "$profile_dir/settings.json" ]]; then
-                # Merge: take env and hooks from source, preserve profile permissions
+                # Merge: take env and hooks from source, preserve every other profile setting
                 if command -v jq &>/dev/null; then
                     local merged
-                    merged=$(jq -s '.[0] * .[1] | .env = (.[0].env // {} ) * (.[1].env // {})' \
-                        "$profile_dir/settings.json" "$HOME/.claude/settings.json" 2>/dev/null) || true
+                    merged=$(jq -s '.[0] as $profile | .[1] as $source
+                        | reduce ("env", "hooks") as $key ($profile;
+                            if $source[$key] then .[$key] = (.[$key] // {}) * $source[$key] else . end)' \
+                        "$profile_dir/settings.json" "$HOME/.claude/settings.json") || true
                     if [[ -n "$merged" ]]; then
                         echo "$merged" > "$profile_dir/settings.json"
                         print_success "  settings.json merged"
+                    else
+                        print_warning "  settings.json: ${MSG_SYNC_MERGE_FAILED:-merge failed, left as is}"
                     fi
                 else
                     cp "$HOME/.claude/settings.json" "$profile_dir/settings.json"
@@ -840,6 +896,16 @@ cmd_doctor() {
             fi
         fi
 
+        # 3b. Check ~/.claude instructions are loaded (shared mode)
+        if [[ "$pmode" == "shared" ]]; then
+            if needs_shared_import "${profile_dir%/}" || needs_shared_rules "${profile_dir%/}"; then
+                echo -e "    ${C_RED}✗${C_RESET} ${MSG_DOCTOR_INSTRUCTIONS_MISSING:-~/.claude instructions not loaded, run}: claude-accounts sync"
+                issues=$((issues + 1))
+            else
+                echo -e "    ${C_GREEN}✓${C_RESET} ${MSG_DOCTOR_INSTRUCTIONS_OK:-~/.claude instructions loaded}"
+            fi
+        fi
+
         # 4. Check credentials parseable
         local cred_file="$profile_dir/.credentials.json"
         if [[ -f "$cred_file" ]]; then
@@ -909,7 +975,8 @@ main_menu() {
         print_header
         show_menu
 
-        read -p "${MSG_LAUNCH_PROMPT} " -n 1 -r choice
+        # End of input (closed stdin, Ctrl+D): leave instead of looping forever
+        read -p "${MSG_LAUNCH_PROMPT} " -n 1 -r choice || { echo ""; exit 0; }
         echo ""
 
         case $choice in
@@ -951,6 +1018,20 @@ cli_mode() {
 
     case "$command" in
         add|a)
+            local mode=""
+            local names=()
+            for arg in "${args[@]}"; do
+                case "$arg" in
+                    --mode=shared|--mode=isolated) mode="${arg#--mode=}" ;;
+                    --mode|--mode=*)
+                        print_error "${MSG_INVALID_MODE:-Invalid mode, expected --mode=shared or --mode=isolated:} $arg"
+                        exit $EXIT_USAGE
+                        ;;
+                    *) names+=("$arg") ;;
+                esac
+            done
+            args=("${names[@]}")
+
             if [[ -n "${args[0]}" ]]; then
                 profile_name=$(sanitize_name "${args[0]}")
                 local profile_path="$CLAUDE_PROFILES_DIR/$profile_name"
@@ -962,10 +1043,11 @@ cli_mode() {
 
                 mkdir -p "$profile_path"
                 chmod 0700 "$profile_path"
+                setup_profile "$profile_path" "${mode:-shared}"
                 print_success "${MSG_ADD_PROFILE_CREATED}: '$profile_name'"
                 add_alias_to_shell "$profile_name"
             else
-                add_profile
+                add_profile "$mode"
             fi
             ;;
         rm|remove|delete)

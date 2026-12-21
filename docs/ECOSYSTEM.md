@@ -23,12 +23,12 @@ roundup.
 
 | Tool | ★ | License | Type | Recommendation | Note |
 |------|----|---------|------|----------------|------|
-| [caveman](https://github.com/juliusbrussee/caveman) | ~126k | **Apache-2.0** | Skill (+ optional MCP) | ✅ **Integrate** | Compresses agent **output** ~65% (telegraphic style, 4 levels). Covers the output side RTK doesn't. |
-| [code-review-graph](https://github.com/tirth8205/code-review-graph) | ~32.1k | MIT | MCP + CLI | ✅ **Integrate** | Tree-sitter/AST code graph → reads only the blast radius on review. ~63× median per-question token reduction vs reading the whole corpus (35×–358×), 6.65× median vs a realistic grep baseline (README, 2026-09-22). |
+| [caveman](https://github.com/juliusbrussee/caveman) | ~128k | **Apache-2.0** | Skill (+ optional MCP) | ✅ **Integrate** | Compresses agent **output** ~65% (telegraphic style, 4 levels). Covers the output side RTK doesn't. |
+| [code-review-graph](https://github.com/tirth8205/code-review-graph) | ~33.2k | MIT | MCP + CLI | ✅ **Integrate** | Tree-sitter/AST code graph → reads only the blast radius on review. ~63× median per-question token reduction vs reading the whole corpus (35×–358×), 6.65× median vs a realistic grep baseline (README, 2026-09-22). |
 | [claude-token-efficient](https://github.com/drona23/claude-token-efficient) | ~6.2k | MIT | CLAUDE.md drop-in | ✅ **Integrate** | Prompt rules cutting Claude verbosity: ~63% fewer words on a 5-prompt sample, but only ~2–11% fewer output tokens in the project's own reproducible benchmark; −17.4% cost on one external benchmark. Zero code. |
-| [claude-hud](https://github.com/jarrodwatts/claude-hud) | ~28.5k | MIT | Status line / monitor | ✅ **Integrate** | Real-time context, agent and todo monitor. Graduated from "Also worth watching" (2026-10-13). Complements `rtk gain`. |
+| [claude-hud](https://github.com/jarrodwatts/claude-hud) | ~29.4k | MIT | Status line / monitor | ✅ **Integrate** | Real-time context, agent and todo monitor. Graduated from "Also worth watching" (2026-10-13). Complements `rtk gain`. |
 | [token-savior](https://github.com/mibayy/token-savior) | ~1.2k | MIT | MCP + hooks | 🔶 **Reference** | Symbol-index + Bash output compaction. Headline −80% comes from a non-public harness ("reported, unverified"); the 2026-10-07 re-measure gives −45% cost / −59% new tokens but +40% wall time. Downgraded from ✅ on 2026-11-17 until a reproducible gain is published. RTK alternative without a Rust binary. |
-| [context-mode](https://github.com/mksglu/context-mode) | ~33.8k | **ELv2** (GitHub: `NOASSERTION`, text re-read 2026-10-13) | MCP + hooks | 🔶 **Reference** | Sandboxes tool outputs (median 99.4% of output bytes saved on its 2026-11-01 bench), SQLite session continuity. License blocks commercial redistribution. |
+| [context-mode](https://github.com/mksglu/context-mode) | ~43.4k | **ELv2** (GitHub: `NOASSERTION`, text re-read 2026-10-13) | MCP + hooks | 🔶 **Reference** | Sandboxes tool outputs (median 99.4% of output bytes saved on its 2026-11-01 bench), SQLite session continuity. License blocks commercial redistribution. |
 | [token-optimizer](https://github.com/alexgreensh/token-optimizer) (alexgreensh) | ~2.5k | **PolyForm NC** | Plugin | 🔶 **Reference** | Real-time dashboard + quality scoring. Noncommercial license. |
 | [claude-context](https://github.com/zilliztech/claude-context) (zilliztech) | ~12.6k | MIT | MCP + VSCode ext | 🔶 **Reference** | Hybrid semantic search (BM25 + vectors) over the whole codebase. Requires a Milvus/Zilliz vector DB. |
 | [claude-token-optimizer](https://github.com/nadimtuhin/claude-token-optimizer) (nadimtuhin) | ~0.5k | MIT | CLI | ⚪ **Skip** | Essential/supplemental doc split — already native to Bear Craft (`.claude/rules/`, on-demand skills). |
@@ -110,7 +110,7 @@ worth auditing to harvest any prompt rule not already covered.
 
 ### claude-hud — real-time session monitor
 
-MIT, ~28.5k ★ ([repo](https://github.com/jarrodwatts/claude-hud)). Shows context usage, running agents
+MIT, ~29.4k ★ ([repo](https://github.com/jarrodwatts/claude-hud)). Shows context usage, running agents
 and todos live while Claude Code works. Where `rtk gain` reports savings after the fact, claude-hud makes
 context pressure visible *during* the session — a natural trigger for `/compact`, `/clear` or delegation
 (rule 12 thresholds). Install and configure it as a status line by following the repository README; pin
@@ -283,4 +283,4 @@ apply [`.claude/rules/11-security.md`](../.claude/rules/11-security.md):
 - See [`docs/MCP.md#security`](MCP.md#security) for the full MCP hardening checklist.
 
 > **Non-affiliation.** Bear Craft is not affiliated with any of the projects listed here. Stars,
-> licenses, and activity reflect the 2026-10-13 evaluation (star counts for caveman and context-mode refreshed 2026-11-10) and may have changed since.
+> licenses, and activity reflect the 2026-10-13 evaluation (star counts refreshed 2026-12-21 for caveman, code-review-graph, claude-hud and context-mode) and may have changed since.

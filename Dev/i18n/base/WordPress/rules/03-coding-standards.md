@@ -1,6 +1,6 @@
 # WordPress Coding Standards
 
-> Scope: PHP, JavaScript and CSS written for WordPress 7.1-line plugins and block themes. Generic PHP style (PER-CS, SOLID) follows the `php` stack; this file lists what is specific to WordPress. WPCS 3.4.1 is the reference PHPCS ruleset.
+> Scope: PHP, JavaScript and CSS written for WordPress 7.2-line plugins and block themes. Generic PHP style (PER-CS, SOLID) follows the `php` stack; this file lists what is specific to WordPress. WPCS 3.4.1 is the reference PHPCS ruleset.
 
 ## Principle
 

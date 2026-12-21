@@ -72,7 +72,7 @@ Soy un especialista en revisión de código Angular 22 y TypeScript. Mi enfoque 
 - HttpClient: el seguimiento del progreso de subida requiere `provideHttpClient(withXhr())` (schematic incluido); `withFetch` deprecado; `reportProgress` deprecado en favor de `reportUploadProgress` / `reportDownloadProgress`
 - Core: `ComponentFactoryResolver`, `ComponentFactory`, `createNgModuleRef` y `ChangeDetectorRef.checkNoChanges` eliminados
 - Plataforma: integración de Hammer.js eliminada; la hidratación incremental es ahora el comportamiento por defecto
-- Compilador: los diagnósticos `nullishCoalescingNotNullable` y `optionalChainNotNullable` se activan ahora en proyectos existentes; los atributos con prefijo `data-` ya no enlazan inputs/outputs; los enlaces input/output duplicados lanzan un error
+- Compilador: los diagnósticos `nullishCoalescingNotNullable` y `optionalChainNotNullable` se activan ahora en proyectos existentes; los atributos con prefijo `data-` ya no enlazan inputs/outputs; los enlaces input/output duplicados lanzan un error; los elementos que coinciden con varios selectores de componente fallan al compilar (NG8023)
 - Los recursos `stream` (incl. `rxResource`) se resuelven de forma síncrona si el observable emite de forma síncrona (revisar los tests); `appRef.bootstrap` ya no acepta `any` como segundo argumento; las animaciones de salida ya no se limitan al elemento eliminado
 - Los estilos se eliminan junto con su host; `getAngularLib`/`setAngularLib` eliminados (usar `getAngularJSGlobal`/`setAngularJSGlobal`)
 - 22.3.0: `@for` ya no oculta los valores no iterables

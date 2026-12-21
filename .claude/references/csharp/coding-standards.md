@@ -44,6 +44,8 @@ public const int MPS = 100;        // Bad
 > - **Arguments de collection expression** : `[with(capacity: 8), ..values]` transmet des arguments au constructeur de la collection.
 >
 > Nouveautés .NET 11 : Runtime Async natif (sans `EnablePreviewFeatures` pour `net11.0`), `AsyncValidationAttribute` / `IAsyncValidatableObject` (`System.ComponentModel.DataAnnotations`), et `IHost.RunAsync` / `StopAsync` qui lèvent désormais une exception si un `BackgroundService` échoue. Sources : https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-15, https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/overview, https://endoflife.date/api/dotnet.json.
+>
+> Points SDK à connaître avant de migrer vers .NET 11 : les avertissements NETSDK1238 (SDK avec CVE connues), NETSDK1239 (SDK en fin de vie) et NETSDK1240 (bande de fonctionnalités abandonnée) n'apparaissent que si `<CheckSdkVulnerabilities>true</CheckSdkVulnerabilities>` est défini (désactivé par défaut ; `DOTNET_SDK_VULNERABILITY_CHECK_DISABLE=true` coupe aussi la mise à jour du cache) — source : https://learn.microsoft.com/dotnet/core/tools/sdk-errors/netsdk1238. Les variables d'environnement `DOTNET_RuntimeAsync` et `UNSUPPORTED_RuntimeAsync` sont supprimées ; la doc « What's new in .NET 11 runtime » indique `<UseRuntimeAsync>false</UseRuntimeAsync>` pour se retirer de Runtime Async, mais une issue ouverte (dotnet/docs#57110) rapporte que cette propriété est sans effet dans un projet utilisateur : vérifier le comportement avant de s'y fier.
 
 ### Primary Constructors
 

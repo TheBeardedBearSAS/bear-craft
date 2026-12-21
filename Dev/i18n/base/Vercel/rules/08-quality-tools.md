@@ -160,7 +160,7 @@ jobs:
           team: ${{ vars.VERCEL_ORG_ID }}
 
       - name: Install Vercel CLI
-        run: npm install -g vercel@latest
+        run: npm install -g vercel@69  # pin the major: CLI 69+ requires Node.js >= 22
 
       - name: vercel build (pre-merge sanity check)
         run: vercel build

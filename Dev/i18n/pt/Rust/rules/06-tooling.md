@@ -10,7 +10,7 @@ O cargo-chef coloca em cache as dependências compiladas em uma camada separada,
 
 ```dockerfile
 # syntax=docker/dockerfile:1
-ARG RUST_VERSION=1.99
+ARG RUST_VERSION=1.100
 FROM docker.io/library/rust:${RUST_VERSION}-slim-bookworm AS chef
 RUN cargo install cargo-chef --locked
 WORKDIR /app
@@ -108,7 +108,7 @@ Os volumes nomeados para o registry e para o `target/` mantêm as recompilaçõe
 ```toml
 # rust-toolchain.toml
 [toolchain]
-channel = "1.99.1"
+channel = "1.100.1"
 components = ["rustfmt", "clippy", "llvm-tools-preview"]
 profile = "minimal"
 ```
@@ -121,11 +121,14 @@ members = ["crates/*"]
 
 [workspace.package]
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 ```
 
 - Fixe uma versão stable exata para aplicações; atualize de forma deliberada, depois de ler o changelog
-- O Rust stable era a 1.99.1 no momento da redação (1.99.0 lançada em 2026-10-01); uma nova versão stable é publicada a cada seis semanas
+- O Rust stable era a 1.100.1 no momento da redação (1.100.0 lançada em 2026-11-12, 1.100.1 em 2026-11-27); uma nova versão stable é publicada a cada seis semanas
+- Compatibilidade 1.100 para um projeto Axum: o tipo never foi estabilizado (`Infallible` passa a ser um alias de `!` e o fallback do tipo never é `!` em todas as edições); verifique o tratamento de erros baseado em `Infallible` e o código genérico que dependia do antigo fallback `()`; closures capturam variáveis com mais precisão em `if let`, o que pode revelar novos erros de empréstimo; o Cargo usa um novo layout do diretório de build (não analise os caminhos de `target/`, use as mensagens JSON do Cargo)
+- Novidades do Cargo 1.100 a adotar: a tabela `[lints.cargo]` com o lint `cargo::unused_dependencies` e a idade mínima de publicação (cooldown de dependências, RFC 3923) para atrasar versões de crates recém-publicadas; `cargo install` agora usa por padrão o lockfile do tarball `.crate`, então `--locked` passa a não ter efeito
+- A 1.100.1 corrige apenas uma regressão em que alguns tipos deixavam de ser inferidos como `Iterator`; prefira-a à 1.100.0
 - A edition 2024 usa o resolver 3 por padrão em novos workspaces; defina-o explicitamente em workspaces virtuais
 - `rust-version` documenta o MSRV e permite que o Cargo selecione versões de dependências compatíveis
 
@@ -281,10 +284,10 @@ Consulte `rules/08-quality-tools.md` para o pipeline completo (cobertura, audit,
 
 ## Fontes
 
-- Releases do Rust: https://releases.rs/ e https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/
+- Releases do Rust: https://releases.rs/ e https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/
 - cargo-chef: https://github.com/LukeMathWalker/cargo-chef
 - sqlx-cli (modo offline): https://github.com/launchbadge/sqlx/blob/main/sqlx-cli/README.md
-- Versões do crates.io (axum 0.8.9, tokio 1.54.1, sqlx 0.9.1, tower-http 0.7.1, cargo-nextest 0.9.152, cargo-deny 0.22.3)
+- Versões do crates.io (axum 0.8.9, tokio 1.54.2, sqlx 0.9.1, tower-http 0.7.1, cargo-nextest 0.9.152, cargo-deny 0.22.3)
 
 ## Checklist
 

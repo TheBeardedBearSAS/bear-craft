@@ -540,13 +540,13 @@ pip-audit --fix
 # pyproject.toml - Epingler les versions pour la securite
 [project]
 dependencies = [
-    "fastapi>=0.165.0,<1.0.0",
+    "fastapi>=0.168.0,<1.0.0",
     "pydantic>=2.10.0,<3.0.0",
     "sqlalchemy[asyncio]>=2.1.0,<3.0.0",
 ]
 ```
 
-- **Niveau de correctif :** exiger Python **3.15.2+** (ou **3.14.10+**) : CVE-2026-115557 (clés d'autorités intermédiaires eMudhra compromises, désormais rejetées) et CVE-2026-114583 (liens remplaçant la destination dans `tarfile.tar_filter`).
+- **Niveau de correctif :** exiger Python **3.15.3+** (ou **3.14.11+**) : CVE-2026-115557 (clés d'autorités intermédiaires eMudhra compromises, désormais rejetées) et CVE-2026-114583 (liens remplaçant la destination dans `tarfile.tar_filter`). Python 3.15.3 / 3.14.11 (2026-12-08) corrigent aussi CVE-2026-116566 (`socket.getaddrinfo()` tronquant silencieusement aux octets nuls), CVE-2026-115559 (`imaplib` : texte clair mis en tampon après la réponse STARTTLS) et CVE-2026-124249 (`http.cookiejar` supprimant un cookie à la demande d'un hôte tiers).
 - **FastAPI :** `strict_content_type=True` est le défaut depuis la 0.132 (protection CSRF) : ne pas le désactiver sans besoin. Ruptures : 0.137, `app.routes` n'aplatit plus les routeurs inclus ; 0.143, la configuration de l'exportateur OpenTelemetry devient optionnelle (opt-in) ; 0.162.6 abandonne Python 3.10.
 - **SQLAlchemy 2.1 :** `greenlet` n'est plus installé par défaut, d'où l'extra `asyncio`.
 

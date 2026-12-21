@@ -18,7 +18,7 @@ let out;
 const ok = (stdout = '') => ({ status: 0, stdout, stderr: '' });
 function fakeExec(projectDir) {
   return (cmd, args, opts = {}) => {
-    if (args[0] === '--version') return ok('2.1.326 (Claude Code)');
+    if (args[0] === '--version') return ok('2.1.353 (Claude Code)');
     const file = path.join(projectDir, '.claude', 'settings.json');
     const s = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
     if (args[1] === 'marketplace') {
@@ -96,7 +96,7 @@ describe('doctor', () => {
   const claude =
     (extra = {}) =>
     (cmd) => {
-      if (cmd === 'claude --version') return '2.1.326 (Claude Code)';
+      if (cmd === 'claude --version') return '2.1.353 (Claude Code)';
       if (cmd === 'claude plugin marketplace list --json') return extra.list ?? '[]';
       return 'x';
     };

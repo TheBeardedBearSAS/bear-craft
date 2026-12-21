@@ -24,7 +24,7 @@ export class SafeComponent {
 }
 ```
 
-> **Security floor: `@angular/*` >= 22.3.2** (21.2.27, 20.3.36 on maintained lines). 22.3.2 fixes an XSS via AngularJS double compilation in `@angular/upgrade`'s `downgradeComponent()` ([GHSA-xv7p-c2jx-4fj7](https://github.com/angular/angular/security/advisories/GHSA-xv7p-c2jx-4fj7)).
+> **Security floor: `@angular/*` >= 22.3.3** (21.2.27, 20.3.36 on maintained lines). 22.3.3 updates domino in `@angular/platform-server` against CSS property injection during SSR (no advisory published). 22.3.2 fixes an XSS via AngularJS double compilation in `@angular/upgrade`'s `downgradeComponent()` ([GHSA-xv7p-c2jx-4fj7](https://github.com/angular/angular/security/advisories/GHSA-xv7p-c2jx-4fj7)). For SSR, declare `security.allowedHosts` in `angular.json` (or `allowedHosts` in `AngularAppEngine` / `AngularNodeAppEngine`, or the `NG_ALLOWED_HOSTS` environment variable) so that Host header values are validated; patterns accept wildcards and, since 22.3.3, ports.
 
 ### Security Contexts
 

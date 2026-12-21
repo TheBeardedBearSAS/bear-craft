@@ -239,14 +239,14 @@ composer update --with-all-dependencies
 composer outdated --direct
 ```
 
-> **Security floor:** `laravel/framework` >= 13.45.0 (12.x: >= 12.75.0). 13.44.1 / 12.74.0 fix CVE-2026-142610 (high, numeric validation DoS); 13.45.0 / 12.75.0 fix the `distinct` rule advisories (GHSA-jrc9-gpx2-4p3r, GHSA-c7rh-m4h3-jw44, GHSA-w89r-9vfr-qfrm); 13.45.0 also fixes IP spoofing with wildcard trusted proxies (GHSA-hr84-34m6-4g4j). Source: https://github.com/laravel/framework/security/advisories
+> **Security floor:** `laravel/framework` >= 13.46.0 (12.x: >= 12.77.0). 13.44.1 / 12.74.0 fix CVE-2026-142610 (high, numeric validation DoS); 13.45.0 / 12.75.0 fix the `distinct` rule advisories (GHSA-jrc9-gpx2-4p3r, GHSA-c7rh-m4h3-jw44, GHSA-w89r-9vfr-qfrm); 13.45.0 also fixes IP spoofing with wildcard trusted proxies (GHSA-hr84-34m6-4g4j); 13.46.0 / 12.76.0 fix four advisories published 2026-12-09: unvalidated `X-Forwarded-Prefix` from trusted proxies (URL injection in generated URLs and password-reset links: GHSA-584h-q53v-xhgf, GHSA-mgcq-m6gm-6rf9), unescaped Vite tag attributes (HTML injection: GHSA-ghf7-h74p-xxrm) and memory exhaustion in validation messages with wildcard keys (GHSA-95r9-r7qm-3h5q), and operator injection in the two-argument form of `whereRelation()`, `wherePivot()` and `whereNot()` (GHSA-4829-mfp9-g3rr) is fixed in 13.46.0 / 12.77.0, hence the 12.x floor. Source: https://github.com/laravel/framework/security/advisories
 
 ```json
 // composer.json - Pin versions and use version constraints
 {
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.45",
+        "laravel/framework": "^13.46",
         "laravel/sanctum": "^4.0"
     }
 }

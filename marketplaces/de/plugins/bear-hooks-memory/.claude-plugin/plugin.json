@@ -2,7 +2,7 @@
   "name": "bear-hooks-memory",
   "displayName": "Bear Craft — Hooks (memory)",
   "description": "Cross-session memory hooks backed by SQLite (session start, prompt submit, post-tool, pre-compact, session end).",
-  "version": "11.1.2",
+  "version": "11.2.1",
   "author": {
     "name": "The Bearded Bear",
     "url": "https://the-bearded-bear.com"
@@ -11,7 +11,7 @@
   "homepage": "https://github.com/TheBeardedBearSAS/bear-craft",
   "license": "MIT",
   "engines": {
-    "claude-code": ">=2.1.325"
+    "claude-code": ">=2.1.353"
   },
   "keywords": [
     "bear-craft",

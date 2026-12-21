@@ -1,8 +1,8 @@
 {
   "name": "bear-paperclip",
   "displayName": "Bear Craft — Paperclip",
-  "description": "Paperclip 2026.1202.0: Governance-first integration platform (control plane + adapters). Audit and generation commands, reviewer agent and stack skills.",
-  "version": "11.1.2",
+  "description": "Paperclip 2026.1214.0: Governance-first integration platform (control plane + adapters). Audit and generation commands, reviewer agent and stack skills.",
+  "version": "11.2.1",
   "author": {
     "name": "The Bearded Bear",
     "url": "https://the-bearded-bear.com"
@@ -11,7 +11,7 @@
   "homepage": "https://github.com/TheBeardedBearSAS/bear-craft",
   "license": "MIT",
   "engines": {
-    "claude-code": ">=2.1.325"
+    "claude-code": ">=2.1.353"
   },
   "keywords": [
     "bear-craft",
