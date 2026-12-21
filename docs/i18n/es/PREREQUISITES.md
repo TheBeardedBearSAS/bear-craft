@@ -106,7 +106,7 @@ Requerido para StatusLine y funciones avanzadas.
 | yq | 4.0 |
 | Git | 2.0 |
 | Docker | 20.0 |
-| Claude Code | 2.1.325+ (2.1.345 recommended) |
+| Claude Code | 2.1.353+ (2.1.353 recommended) |
 
 ---
 
