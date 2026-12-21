@@ -417,3 +417,13 @@ npx expo install expo-camera@latest
 **Breaking changes do RN 0.87 (ainda aplicáveis):** API TypeScript estrita por padrão (deep imports de `react-native/Libraries/*` proibidos, opt-out removido após a 0.89); `InteractionManager` removido (usar `requestIdleCallback`); `ImageBackground` obsoleto (`Image` absoluto dentro de uma `View`); props `Modal.animated` e `StatusBar` `backgroundColor`/`translucent` removidas; Node 22.13+, Kotlin 2.0+; AGP 9 suportado (`android.builtInKotlin=false` e `android.newDsl=false` mantêm o comportamento antigo); Swift Package Manager no iOS experimental e opt-in (CocoaPods continua o padrão).
 
 **Fontes:** [RN 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88), [Expo SDK 58](https://expo.dev/changelog/sdk-58), [RN 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87)
+
+## React Native 0.89 (Expo SDK 59 beta)
+
+> **Permanecer no RN 0.88 até o Expo SDK 59 ser estável**: o SDK 58 inclui 0.88, o SDK 59 beta (2026-12-16) inclui 0.89.1. Os pontos abaixo só se aplicam a projetos RN puros ou já migrados para 0.89.
+
+- O Swift Package Manager é o padrão dos novos projetos: `init` executa `react-native spm add --deintegrate` e não roda mais `pod install` (experimental desde 0.87). A partir do 0.88: adicionar `@react-native/community-cli-plugin` às `devDependencies` (mesma versão do `react-native`), executar `react-native spm update` e limpar uma vez a pasta de build do Xcode (senão o primeiro build pode falhar com "failed to emit precompiled module")
+- Shared Animation Backend ativado por padrão (introduzido no 0.85): as props de layout são animadas com o native driver (`useNativeDriver: true`); antes do 0.89 exigiam `useNativeDriver: false`. Verificar as animações após a atualização; bibliotecas que ainda referenciam `RCTNativeAnimatedModule` no iOS precisam migrar
+- Hook `useAppState`; `structuredClone` e `DOMException` globais; consultar as seções "Breaking Changes" do anúncio oficial para a toolchain mínima e as mudanças de API
+
+**Fonte:** [RN 0.89](https://reactnative.dev/blog/2026/12/09/react-native-0.89)

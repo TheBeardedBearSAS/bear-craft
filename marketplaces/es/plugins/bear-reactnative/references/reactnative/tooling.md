@@ -417,3 +417,13 @@ npx expo install expo-camera@latest
 **Breaking changes de RN 0.87 (siguen vigentes):** API TypeScript estricta por defecto (imports profundos de `react-native/Libraries/*` prohibidos, opt-out eliminado después de 0.89); `InteractionManager` eliminado (usar `requestIdleCallback`); `ImageBackground` obsoleto (`Image` absoluto dentro de un `View`); props `Modal.animated` y `StatusBar` `backgroundColor`/`translucent` eliminadas; Node 22.13+, Kotlin 2.0+; AGP 9 soportado (`android.builtInKotlin=false` y `android.newDsl=false` mantienen el comportamiento anterior); Swift Package Manager en iOS experimental y opt-in (CocoaPods sigue siendo el predeterminado).
 
 **Fuentes:** [RN 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88), [Expo SDK 58](https://expo.dev/changelog/sdk-58), [RN 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87)
+
+## React Native 0.89 (Expo SDK 59 beta)
+
+> **Mantenerse en RN 0.88 hasta que Expo SDK 59 sea estable**: el SDK 58 incluye 0.88, el SDK 59 beta (2026-12-16) incluye 0.89.1. Los puntos siguientes solo afectan a proyectos RN sin Expo o ya migrados a 0.89.
+
+- Swift Package Manager es el valor predeterminado de los proyectos nuevos: `init` ejecuta `react-native spm add --deintegrate` y ya no lanza `pod install` (experimental desde 0.87). Desde 0.88: añadir `@react-native/community-cli-plugin` a `devDependencies` (misma versión que `react-native`), ejecutar `react-native spm update` y limpiar una vez la carpeta de compilación de Xcode (si no, la primera compilación puede fallar con "failed to emit precompiled module")
+- Shared Animation Backend activado por defecto (introducido en 0.85): las props de layout se animan con el native driver (`useNativeDriver: true`); antes de 0.89 exigían `useNativeDriver: false`. Revisar las animaciones tras la actualización; las bibliotecas que aún referencian `RCTNativeAnimatedModule` en iOS deben migrar
+- Hook `useAppState`; `structuredClone` y `DOMException` globales; consultar las secciones "Breaking Changes" del anuncio oficial para la toolchain mínima y los cambios de API
+
+**Fuente:** [RN 0.89](https://reactnative.dev/blog/2026/12/09/react-native-0.89)

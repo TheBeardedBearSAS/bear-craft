@@ -379,13 +379,15 @@ Animated.timing(fadeAnim, {
   useNativeDriver: true, // Runs on native thread
 }).start();
 
-// ❌ BAD: Sans native driver
+// ❌ BAD pour opacity/transform : sans native driver
 Animated.timing(fadeAnim, {
   toValue: 1,
   duration: 300,
   useNativeDriver: false, // Runs on JS thread (laggy)
 }).start();
 ```
+
+> **Props de layout (RN 0.88 vs 0.89+) :** en RN 0.88 (Expo SDK 58), les props de layout (`width`, `height`, `flex`, marges, `padding`, `gap`...) ne peuvent pas utiliser le native driver : `useNativeDriver: false` reste nécessaire pour elles (préférer Reanimated). Depuis RN 0.89, le Shared Animation Backend est activé par défaut et ces props s'animent avec `useNativeDriver: true`. Pour `opacity` et `transform`, toujours utiliser le native driver.
 
 ### 2. React Native Reanimated 4 (`^4.0.0`)
 
@@ -762,7 +764,7 @@ if (__DEV__ && Platform.OS !== 'web') {
 - [ ] Pagination pour grandes listes
 
 ### Animations
-- [ ] useNativeDriver: true (Animated legacy)
+- [ ] useNativeDriver: true (Animated legacy ; props de layout : voir la note RN 0.88 vs 0.89+)
 - [ ] Reanimated 4 (`^4.0.0`) pour animations complexes (RN 0.85+)
 - [ ] LayoutAnimation pour layout changes
 

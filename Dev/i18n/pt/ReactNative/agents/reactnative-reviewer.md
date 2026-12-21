@@ -330,6 +330,8 @@ const animatedStyle = useAnimatedStyle(() => ({
 }));
 ```
 
+> **Props de layout (RN 0.88 vs 0.89+):** no RN 0.88 (Expo SDK 58), as props de layout (`width`, `height`, `flex`, margens, `padding`, `gap`...) não podem usar o native driver, então `useNativeDriver: false` continua necessário para elas (preferir Reanimated). Desde o RN 0.89, o Shared Animation Backend vem ativado por padrão e essas props são animadas com `useNativeDriver: true`. Para `opacity` e `transform`, sempre usar o native driver.
+
 ### Analise de bundle
 
 | Criterio | Limite | Severidade se ultrapassado |
