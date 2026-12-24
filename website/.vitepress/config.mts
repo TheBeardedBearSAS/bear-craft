@@ -313,20 +313,36 @@ export default defineConfig({
           ],
         },
         {
+          // Distill (critique F8): 6 entries instead of 11; the single-page "full" references
+          // nest under their overview, the tooling pages under one sub-group.
           text: 'Reference',
-          collapsed: false,
+          collapsed: true,
           items: [
             { text: 'CLI', link: '/en/reference/cli' },
-            { text: 'Commands', link: '/en/reference/commands' },
-            { text: 'Commands (Full)', link: '/en/reference/commands-full' },
-            { text: 'Agents', link: '/en/reference/agents' },
-            { text: 'Agents (Full)', link: '/en/reference/agents-full' },
+            {
+              text: 'Commands',
+              link: '/en/reference/commands',
+              collapsed: true,
+              items: [{ text: 'All commands, one page', link: '/en/reference/commands-full' }],
+            },
+            {
+              text: 'Agents',
+              link: '/en/reference/agents',
+              collapsed: true,
+              items: [{ text: 'All agents, one page', link: '/en/reference/agents-full' }],
+            },
             { text: 'Skills', link: '/en/reference/skills' },
             { text: 'Technologies', link: '/en/reference/technologies' },
-            { text: 'Makefile', link: '/en/reference/makefile' },
-            { text: 'Scripts', link: '/en/reference/scripts' },
-            { text: 'Hooks', link: '/en/reference/hooks' },
-            { text: 'MCP', link: '/en/reference/mcp' },
+            {
+              text: 'Tooling',
+              collapsed: true,
+              items: [
+                { text: 'Makefile', link: '/en/reference/makefile' },
+                { text: 'Scripts', link: '/en/reference/scripts' },
+                { text: 'Hooks', link: '/en/reference/hooks' },
+                { text: 'MCP', link: '/en/reference/mcp' },
+              ],
+            },
           ],
         },
         {

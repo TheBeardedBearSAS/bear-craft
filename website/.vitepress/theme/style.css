@@ -479,3 +479,45 @@ div[class*='language-'] > span.lang {
   .landing-page .btn, .landing-page .icon-btn { transition: none; }
 }
 
+/* ==========================================================================
+   Docs — typographie (critique F15/F16) et finitions (F12)
+   ========================================================================== */
+/* Source Sans 3 est plus étroite qu'Inter : à 16px la colonne de 688px donnait
+   94-101 caractères par ligne. 17px + une largeur commune de 37rem (~75 caractères)
+   pour le texte courant ; tableaux, code et filets gardent la pleine colonne. */
+.vp-doc p,
+.vp-doc li {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.vp-doc > div > p,
+.vp-doc > div > ul,
+.vp-doc > div > ol,
+.vp-doc > div > blockquote {
+  max-width: 37rem;
+}
+.vp-doc p,
+.vp-doc li {
+  text-wrap: pretty;
+}
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  text-wrap: balance;
+}
+/* Un « --- » suivi d'un « ## » dessinait deux filets : le h2 en porte déjà un. */
+.vp-doc hr + h2 {
+  margin-top: 32px;
+  padding-top: 0;
+  border-top: 0;
+}
+/* Liens : soulignement fin et décalé, teinté de l'accent, plein au survol. */
+.vp-doc a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+.vp-doc a:hover {
+  text-decoration-color: currentColor;
+}
