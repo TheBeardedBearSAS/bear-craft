@@ -22,6 +22,16 @@ test.describe('Accessibility', () => {
         expect(results.violations).toEqual([]);
       });
     }
+
+    // axe ne scanne pas un <details> fermé : on déplie les stacks repliées (logos monochromes).
+    test(`landing with all stacks unfolded has no WCAG 2.1 AA violations (${mode} mode)`, async ({ page }) => {
+      await page.addInitScript((m) => localStorage.setItem('vitepress-theme-appearance', m), mode);
+      await page.goto('./');
+      await page.locator('.tech-more summary').click();
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+
+      expect(results.violations).toEqual([]);
+    });
   }
 
   test('landing page has html lang attribute', async ({ page }) => {

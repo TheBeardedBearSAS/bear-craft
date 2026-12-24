@@ -4,7 +4,11 @@ import { useData } from 'vitepress'
 defineProps<{
   title: string
   desc: string
+  showAllLabel: string
 }>()
+
+// Distill (critique F4/F13): the 8 most-used stacks stay visible, the rest folds into <details>.
+const VISIBLE = 8
 
 const { site } = useData()
 const base = site.value.base || '/'
@@ -42,67 +46,129 @@ const infraTechs = [
 </script>
 
 <template>
-  <section id="technologies" style="padding: 5rem 0; background: var(--bb-surface); position: relative; overflow: hidden;">
-    <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 10;">
-      <div style="text-align: center; margin-bottom: 4rem;">
-        <h2 style="font-family: var(--bb-font-display); line-height: 1.25; font-size: 2.25rem; font-weight: 700; color: var(--bb-text-1);">{{ title }}</h2>
-        <p style="margin-top: 1rem; color: var(--bb-muted);">{{ desc }}</p>
+  <section id="technologies" class="bb-section bb-section-alt">
+    <div class="bb-container">
+      <div class="bb-section-head">
+        <h2>{{ title }}</h2>
+        <p>{{ desc }}</p>
       </div>
-      <div class="tech-grid tech-grid-3" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;">
-        <div v-for="tech in appTechs" :key="tech.name" style="background: var(--bb-surface-alpha); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid var(--bb-line-soft); text-align: center; transition: border-color 0.3s;" class="tech-card">
-          <div style="height: 4rem; width: 4rem; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; transition: transform 0.3s;" class="tech-icon">
-            <img :src="tech.logo" :alt="tech.name" class="tech-logo" />
-          </div>
-          <h3 style="font-weight: 700; color: var(--bb-text-1);">{{ tech.name }}</h3>
-          <p style="font-size: 0.75rem; color: var(--bb-muted); margin-top: 0.5rem;">{{ tech.desc }}</p>
-        </div>
-      </div>
+      <ul class="tech-grid">
+        <li v-for="tech in appTechs.slice(0, VISIBLE)" :key="tech.name" class="tech-card">
+          <img :src="tech.logo" alt="" width="40" height="40" class="tech-logo" loading="lazy" />
+          <h3>{{ tech.name }}</h3>
+          <p>{{ tech.desc }}</p>
+        </li>
+      </ul>
+      <details class="tech-more">
+        <summary>{{ showAllLabel.replace('{n}', String(appTechs.length)) }}</summary>
+        <ul class="tech-grid">
+          <li v-for="tech in appTechs.slice(VISIBLE)" :key="tech.name" class="tech-card">
+            <img :src="tech.logo" alt="" width="40" height="40" class="tech-logo" loading="lazy" />
+            <h3>{{ tech.name }}</h3>
+            <p>{{ tech.desc }}</p>
+          </li>
+        </ul>
+      </details>
 
-      <h3 style="color: var(--bb-muted); margin: 3rem 0 1.5rem; font-size: 1.1rem; text-align: center;">Infrastructure</h3>
-
-      <div class="tech-grid tech-grid-4" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;">
-        <div v-for="tech in infraTechs" :key="tech.name" style="background: var(--bb-surface-alpha); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid var(--bb-line-soft); text-align: center; transition: border-color 0.3s;" class="tech-card">
-          <div style="height: 4rem; width: 4rem; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; transition: transform 0.3s;" class="tech-icon">
-            <img :src="tech.logo" :alt="tech.name" class="tech-logo" />
-          </div>
-          <h3 style="font-weight: 700; color: var(--bb-text-1);">{{ tech.name }}</h3>
-          <p style="font-size: 0.75rem; color: var(--bb-muted); margin-top: 0.5rem;">{{ tech.desc }}</p>
-        </div>
-      </div>
+      <h3 class="tech-infra-title">Infrastructure</h3>
+      <ul class="tech-grid tech-grid-compact">
+        <li v-for="tech in infraTechs" :key="tech.name" class="tech-card">
+          <img :src="tech.logo" alt="" width="40" height="40" class="tech-logo" loading="lazy" />
+          <h3>{{ tech.name }}</h3>
+          <p>{{ tech.desc }}</p>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
 
 <style scoped>
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tech-card {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  column-gap: 0.875rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--bb-line-soft);
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-surface-alpha);
+  transition: border-color 0.3s;
+}
 .tech-card:hover {
-  border-color: rgba(212, 165, 116, 0.5) !important;
+  border-color: var(--bb-accent-border);
 }
-.tech-card:hover .tech-icon {
-  transform: scale(1.1);
-}
+/* Logos monochromes dans la palette (F4), y compris au survol : la couleur
+   d'origine rendrait les logos blancs (Vercel) invisibles sur fond crème. */
 .tech-logo {
+  grid-row: span 2;
   width: 2.5rem;
   height: 2.5rem;
   object-fit: contain;
+  filter: var(--bb-logo-filter);
 }
-.tech-card {
-  flex-grow: 0;
-  flex-shrink: 1;
+h3 {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--bb-text-1);
 }
-.tech-grid-3 .tech-card {
-  flex-basis: calc((100% - 3rem) / 3);
+p {
+  margin: 0.125rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--bb-muted);
 }
-.tech-grid-4 .tech-card {
-  flex-basis: calc((100% - 4.5rem) / 4);
+.tech-more {
+  margin-top: 1rem;
+}
+.tech-more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 auto 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--bb-accent-border);
+  border-radius: var(--bb-radius-md);
+  color: var(--bb-accent);
+  font-weight: 600;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.tech-more > summary:hover {
+  background: var(--bb-accent-soft);
+}
+.tech-more[open] > summary {
+  margin-bottom: 1rem;
+}
+.tech-infra-title {
+  margin: 3rem 0 1.25rem;
+  font-size: 1.125rem;
+  text-align: center;
+  color: var(--bb-muted);
+}
+@media (max-width: 1024px) {
+  .tech-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 768px) {
-  .tech-card {
-    flex-basis: calc((100% - 1.5rem) / 2) !important;
-  }
+  .tech-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .tech-card { grid-template-columns: 2rem 1fr; padding: 0.75rem; column-gap: 0.625rem; }
+  .tech-logo { width: 2rem; height: 2rem; }
+  .tech-card p { display: none; }
+  .tech-logo { grid-row: auto; }
 }
-@media (max-width: 480px) {
-  .tech-card {
-    flex-basis: 100% !important;
-  }
+@media (max-width: 380px) {
+  .tech-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-card { transition: none; }
 }
 </style>

@@ -1,8 +1,8 @@
 <template>
-  <dl class="stats-grid" style="margin-top: 4rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2rem; border-top: 1px solid var(--bb-line-soft); border-bottom: 1px solid var(--bb-line-soft); padding: 2rem 0; background: rgba(250,248,245,0.02);">
-    <div v-for="stat in stats" :key="stat.label" style="display: flex; flex-direction: column; align-items: center;">
-      <dd style="font-size: 1.875rem; font-weight: 800; color: var(--bb-text-1);">{{ stat.value }}</dd>
-      <dt style="margin-top: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--bb-muted);">{{ stat.label }}</dt>
+  <dl class="stats-grid">
+    <div v-for="stat in stats" :key="stat.label" class="stat">
+      <dt>{{ stat.label }}</dt>
+      <dd>{{ stat.value }}</dd>
     </div>
   </dl>
 </template>
@@ -19,16 +19,45 @@ const stats = [
 </script>
 
 <style scoped>
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2rem;
+  margin: 4rem 0 0;
+  padding: 2rem 0;
+  border-top: 1px solid var(--bb-line-soft);
+  border-bottom: 1px solid var(--bb-line-soft);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+dd {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 1.875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--bb-text-1);
+}
+dt {
+  order: 1;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bb-muted);
+}
 @media (max-width: 768px) {
   .stats-grid {
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 1.5rem !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
   }
 }
 @media (max-width: 480px) {
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 1rem !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
   }
 }
 </style>

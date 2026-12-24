@@ -2,7 +2,6 @@
 defineProps<{
   icon: string
   color: string
-  badge?: string
   title: string
   desc: string
 }>()
@@ -17,32 +16,61 @@ const icons: Record<string, string> = {
   zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
 }
 
-const tone = (c: string, soft: string, border: string) => ({ bg: soft, text: c, badgeBg: soft, badgeText: c, badgeBorder: border })
-const colorMap: Record<string, { bg: string; text: string; badgeBg: string; badgeText: string; badgeBorder: string }> = {
-  accent: tone('var(--bb-accent)', 'var(--bb-accent-soft)', 'var(--bb-accent-border)'),
-  sand: tone('var(--bb-accent-hover)', 'var(--bb-accent-soft)', 'var(--bb-accent-border)'),
-  clay: tone('var(--bb-clay)', 'rgba(201,138,90,0.18)', 'rgba(201,138,90,0.35)'),
-  success: tone('var(--bb-success)', 'rgba(72,187,120,0.15)', 'rgba(72,187,120,0.3)'),
-}
+const tones = ['accent', 'sand', 'clay', 'success']
 </script>
 
 <template>
-  <div style="background: var(--bb-surface-alpha); backdrop-filter: blur(10px); border: 1px solid var(--bb-line); padding: 2rem; border-radius: var(--bb-radius-xl); position: relative; overflow: hidden; transition: all 0.3s ease;" class="feature-card">
-    <div v-if="badge" :style="{ position: 'absolute', top: '0.5rem', right: '0.5rem', padding: '0.125rem 0.5rem', background: colorMap[color]?.badgeBg, color: colorMap[color]?.badgeText, fontSize: '0.75rem', borderRadius: '9999px', border: '1px solid ' + (colorMap[color]?.badgeBorder || 'transparent') }">
-      {{ badge }}
+  <article class="feature-card" :class="'tone-' + (tones.includes(color) ? color : 'accent')">
+    <div class="feature-head">
+      <svg class="feature-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" v-html="icons[icon]"></svg>
+      <h3>{{ title }}</h3>
     </div>
-    <div :style="{ width: '3rem', height: '3rem', background: colorMap[color]?.bg, borderRadius: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }">
-      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" :style="{ stroke: colorMap[color]?.text }" v-html="icons[icon]"></svg>
-    </div>
-    <h3 style="font-family: var(--bb-font-display); font-size: 1.25rem; font-weight: 600; color: var(--bb-text-1); margin-bottom: 0.75rem;">{{ title }}</h3>
-    <p style="color: var(--bb-muted);">{{ desc }}</p>
-  </div>
+    <p>{{ desc }}</p>
+  </article>
 </template>
 
 <style scoped>
+.feature-card {
+  height: 100%;
+  padding: 1.75rem;
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius-xl);
+  background: var(--bb-surface-alpha);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, background-color 0.3s;
+}
 .feature-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(212, 165, 116, 0.5) !important;
-  background: rgba(45, 41, 38, 0.8) !important;
+  transform: translateY(-4px);
+  border-color: var(--bb-accent-border);
+  background: var(--bb-surface-alpha-strong);
+}
+.feature-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.feature-icon {
+  flex-shrink: 0;
+}
+.tone-accent .feature-icon { color: var(--bb-accent); }
+.tone-sand .feature-icon { color: var(--bb-accent-hover); }
+.tone-clay .feature-icon { color: var(--bb-clay); }
+.tone-success .feature-icon { color: var(--bb-success); }
+h3 {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bb-text-1);
+}
+p {
+  margin: 0;
+  color: var(--bb-muted);
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-card { transition: none; }
+  .feature-card:hover { transform: none; }
 }
 </style>

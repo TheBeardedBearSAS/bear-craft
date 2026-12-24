@@ -46,4 +46,8 @@ Polices self-hostées dans `public/fonts/` (aucune requête tierce), `font-displ
 
 - WCAG 2.1 AA (axe) vérifié **dans les deux modes** : `tests/e2e/accessibility.spec.ts`.
 - Lighthouse 100 (médiane de 3) : `tests/lighthouse/run.sh`.
-- La landing reste sombre quel que soit le thème choisi (styles inline sur jetons `--bb-*`).
+- La landing **suit le toggle** comme les docs (`useData().isDark`, même clé `vitepress-theme-appearance`). Ses jetons `--bb-*` sont définis en clair dans `:root` et en sombre dans `.dark` (`style.css`) ; aucune couleur en dur ni style inline dans les composants.
+- Jetons d'accent séparés : `--bb-accent` = **texte/trait** (`#7a5228` en clair, `#d4a574` en sombre) ; `--bb-accent-fill` = **remplissage** constant `#d4a574` sous libellé `--bb-on-accent` `#1a1a1a` (7,8:1). Ne jamais poser `--bb-on-accent` sur `--bb-accent`.
+- Faux terminaux, commande copiable et fenêtre de démarrage rapide restent **sombres dans les deux modes** via la classe `.bb-dark-scope`, qui réapplique la palette sombre localement.
+- Logos de stacks monochromes (`--bb-logo-filter`) ; 8 visibles, le reste replié dans un `<details>`.
+- Le terminal animé est mis en pause par un bouton (WCAG 2.2.2) et affiche directement son état final sous `prefers-reduced-motion`.
