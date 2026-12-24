@@ -257,55 +257,55 @@ onMounted(() => {
 
 <template>
   <a href="#main" class="skip-link">Skip to main content</a>
-  <div class="landing-page" style="background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif;">
+  <div class="landing-page" style="background-color: var(--bb-bg); color: var(--bb-text-1); font-family: var(--bb-font-body);">
     <!-- Navigation -->
-    <nav style="position: fixed; width: 100%; z-index: 50; top: 0; left: 0; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(15,23,42,0.8); backdrop-filter: blur(12px);">
+    <nav style="position: fixed; width: 100%; z-index: 50; top: 0; left: 0; border-bottom: 1px solid var(--bb-line); background: rgba(26,26,26,0.8); backdrop-filter: blur(12px);">
       <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
         <div style="display: flex; align-items: center; justify-content: space-between; height: 4rem;">
           <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-            <span style="font-weight: 700; font-size: 1.25rem; letter-spacing: -0.025em;">Bear Craft</span>
+            <img :src="withBase('/logo-bear.webp')" alt="" width="32" height="32" style="border-radius: 0.375rem;" />
+            <span style="font-weight: 700; font-size: 1.25rem; letter-spacing: -0.025em; font-family: var(--bb-font-display);">Bear Craft</span>
           </div>
           <div class="nav-links" style="display: flex; align-items: center; gap: 1rem;">
-            <a :href="'#features'" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_features') }}</a>
-            <a :href="'#tools'" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_tools') }}</a>
-            <a :href="'#install'" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_install') }}</a>
-            <a :href="'#technologies'" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_tech') }}</a>
-            <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('cta_docs') }}</a>
-            <select :value="currentLang" @change="changeLanguage($event.target.value)" aria-label="Select language" style="background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.375rem; padding: 0.25rem 0.5rem; font-size: 0.875rem; cursor: pointer;">
-              <option value="en" style="background: #1e293b;">English</option>
-              <option value="fr" style="background: #1e293b;">Français</option>
-              <option value="es" style="background: #1e293b;">Español</option>
-              <option value="de" style="background: #1e293b;">Deutsch</option>
-              <option value="pt" style="background: #1e293b;">Português</option>
+            <a :href="'#features'" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_features') }}</a>
+            <a :href="'#tools'" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_tools') }}</a>
+            <a :href="'#install'" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_install') }}</a>
+            <a :href="'#technologies'" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_tech') }}</a>
+            <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('cta_docs') }}</a>
+            <select :value="currentLang" @change="changeLanguage($event.target.value)" aria-label="Select language" style="background: var(--bb-line-soft); color: var(--bb-text-1); border: 1px solid var(--bb-line); border-radius: 0.375rem; padding: 0.25rem 0.5rem; font-size: 0.875rem; cursor: pointer;">
+              <option value="en" style="background: var(--bb-surface);">English</option>
+              <option value="fr" style="background: var(--bb-surface);">Français</option>
+              <option value="es" style="background: var(--bb-surface);">Español</option>
+              <option value="de" style="background: var(--bb-surface);">Deutsch</option>
+              <option value="pt" style="background: var(--bb-surface);">Português</option>
             </select>
-            <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" aria-label="GitHub repository" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.375rem; color: white; text-decoration: none; font-size: 0.875rem;">
+            <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" aria-label="GitHub repository" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border: 1px solid var(--bb-line); border-radius: 0.375rem; color: var(--bb-text-1); text-decoration: none; font-size: 0.875rem;">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
               GitHub
             </a>
           </div>
-          <button class="mobile-menu-btn" @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Menu" style="display: none; background: none; border: none; color: white; cursor: pointer; padding: 0.5rem;">
+          <button class="mobile-menu-btn" @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Menu" style="display: none; background: none; border: none; color: var(--bb-text-1); cursor: pointer; padding: 0.5rem;">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           </button>
         </div>
       </div>
     </nav>
     <!-- Mobile menu -->
-    <div v-if="mobileMenuOpen" class="mobile-menu" style="position: fixed; top: 4rem; left: 0; right: 0; z-index: 49; background: rgba(15,23,42,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1rem 1.5rem; display: none;">
+    <div v-if="mobileMenuOpen" class="mobile-menu" style="position: fixed; top: 4rem; left: 0; right: 0; z-index: 49; background: rgba(26,26,26,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--bb-line); padding: 1rem 1.5rem; display: none;">
       <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-        <a href="#features" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_features') }}</a>
-        <a href="#tools" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_tools') }}</a>
-        <a href="#install" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_install') }}</a>
-        <a href="#technologies" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_tech') }}</a>
-        <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('cta_docs') }}</a>
-        <select :value="currentLang" @change="changeLanguage($event.target.value)" aria-label="Select language" style="background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.375rem; padding: 0.5rem; font-size: 0.875rem; cursor: pointer; width: 100%;">
-          <option value="en" style="background: #1e293b;">English</option>
-          <option value="fr" style="background: #1e293b;">Français</option>
-          <option value="es" style="background: #1e293b;">Español</option>
-          <option value="de" style="background: #1e293b;">Deutsch</option>
-          <option value="pt" style="background: #1e293b;">Português</option>
+        <a href="#features" @click="mobileMenuOpen = false" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_features') }}</a>
+        <a href="#tools" @click="mobileMenuOpen = false" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_tools') }}</a>
+        <a href="#install" @click="mobileMenuOpen = false" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_install') }}</a>
+        <a href="#technologies" @click="mobileMenuOpen = false" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_tech') }}</a>
+        <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" @click="mobileMenuOpen = false" style="color: var(--bb-muted); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('cta_docs') }}</a>
+        <select :value="currentLang" @change="changeLanguage($event.target.value)" aria-label="Select language" style="background: var(--bb-line-soft); color: var(--bb-text-1); border: 1px solid var(--bb-line); border-radius: 0.375rem; padding: 0.5rem; font-size: 0.875rem; cursor: pointer; width: 100%;">
+          <option value="en" style="background: var(--bb-surface);">English</option>
+          <option value="fr" style="background: var(--bb-surface);">Français</option>
+          <option value="es" style="background: var(--bb-surface);">Español</option>
+          <option value="de" style="background: var(--bb-surface);">Deutsch</option>
+          <option value="pt" style="background: var(--bb-surface);">Português</option>
         </select>
-        <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; color: #94a3b8; text-decoration: none; font-size: 0.875rem;">
+        <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; color: var(--bb-muted); text-decoration: none; font-size: 0.875rem;">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           GitHub
         </a>
@@ -315,12 +315,12 @@ onMounted(() => {
     <main id="main">
     <!-- Hero Section -->
     <div style="position: relative; padding: 10rem 0 5rem; overflow: hidden;">
-      <div style="position: absolute; top: 10%; left: 20%; width: 18rem; height: 18rem; background: rgba(124,58,237,0.2); border-radius: 50%; filter: blur(100px);"></div>
-      <div style="position: absolute; bottom: 10%; right: 20%; width: 24rem; height: 24rem; background: rgba(37,99,235,0.1); border-radius: 50%; filter: blur(100px);"></div>
+      <div style="position: absolute; top: 10%; left: 20%; width: 18rem; height: 18rem; background: rgba(212,165,116,0.12); border-radius: 50%; filter: blur(100px);"></div>
+      <div style="position: absolute; bottom: 10%; right: 20%; width: 24rem; height: 24rem; background: rgba(139,87,42,0.18); border-radius: 50%; filter: blur(100px);"></div>
 
       <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; text-align: center; position: relative;">
-        <div style="display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; border-radius: 9999px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: #c4b5fd; font-size: 0.75rem; font-weight: 500; margin-bottom: 1.5rem;">
-          <span style="display: flex; height: 0.5rem; width: 0.5rem; border-radius: 50%; background: #a78bfa; margin-right: 0.5rem; animation: pulse 2s infinite;"></span>
+        <div style="display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; border-radius: 9999px; border: 1px solid var(--bb-accent-border); background: rgba(212,165,116,0.1); color: var(--bb-accent-hover); font-size: 0.75rem; font-weight: 500; margin-bottom: 1.5rem;">
+          <span style="display: flex; height: 0.5rem; width: 0.5rem; border-radius: 50%; background: var(--bb-accent); margin-right: 0.5rem; animation: pulse 2s infinite;"></span>
           {{ t('hero_badge') }}
         </div>
 
@@ -331,30 +331,30 @@ onMounted(() => {
           <a href="https://github.com/TheBeardedBearSAS/bear-craft/blob/main/LICENSE" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; line-height: 0;">
             <img src="https://img.shields.io/badge/license-MIT-blue" :alt="t('trust_license_alt')" width="86" height="20" loading="lazy" style="display: block;" />
           </a>
-          <a :href="withBase('/en/changelog')" style="display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; background: rgba(255,255,255,0.05); border-radius: 0.25rem; font-size: 0.75rem; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
+          <a :href="withBase('/en/changelog')" style="display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; background: var(--bb-line-soft); border-radius: 0.25rem; font-size: 0.75rem; color: var(--bb-text-2); border: 1px solid var(--bb-line-soft); text-decoration: none;">
             {{ t('trust_changelog') }}
           </a>
         </div>
 
-        <h1 style="font-size: 3.75rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 1.5rem; line-height: 1.1;">
-          {{ t('hero_title_1') }} <span style="background: linear-gradient(to right, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Claude Code</span><br>
+        <h1 style="font-family: var(--bb-font-display); font-size: 3.75rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 1.5rem; line-height: 1.1;">
+          {{ t('hero_title_1') }} <span style="color: var(--bb-accent); white-space: nowrap;">Claude Code</span><br>
           {{ t('hero_title_2') }}
         </h1>
 
-        <p style="margin-top: 1rem; max-width: 42rem; margin-left: auto; margin-right: auto; font-size: 1.25rem; color: #94a3b8;">
+        <p style="margin-top: 1rem; max-width: 42rem; margin-left: auto; margin-right: auto; font-size: 1.25rem; color: var(--bb-muted);">
           {{ t('hero_desc') }}
         </p>
 
         <div style="margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-          <a href="#quickstart" class="hero-cta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0.75rem 2rem; background: #7c3aed; color: white; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 1.125rem; box-shadow: 0 4px 14px rgba(139,92,246,0.3);">
+          <a href="#quickstart" class="hero-cta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0.75rem 2rem; background: var(--bb-accent); color: var(--bb-on-accent); border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 1.125rem; box-shadow: 0 4px 14px rgba(212,165,116,0.25);">
             {{ t('cta_get_started') }}
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 0.5rem;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" rel="noopener" class="hero-cta" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; box-sizing: border-box; padding: 0.75rem 2rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #cbd5e1; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 1.125rem; backdrop-filter: blur(4px);">
+          <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" rel="noopener" class="hero-cta" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; box-sizing: border-box; padding: 0.75rem 2rem; border: 1px solid var(--bb-line); background: var(--bb-line-soft); color: var(--bb-text-2); border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 1.125rem; backdrop-filter: blur(4px);">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
             {{ t('cta_view_github') }}
           </a>
-          <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" class="hero-cta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0.75rem 2rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #cbd5e1; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 1.125rem; backdrop-filter: blur(4px);">
+          <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" class="hero-cta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0.75rem 2rem; border: 1px solid var(--bb-line); background: var(--bb-line-soft); color: var(--bb-text-2); border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 1.125rem; backdrop-filter: blur(4px);">
             {{ t('cta_docs') }}
           </a>
         </div>
@@ -364,56 +364,56 @@ onMounted(() => {
     </div>
 
     <!-- Features -->
-    <section id="features" style="padding: 5rem 0; background: #1e293b;">
+    <section id="features" style="padding: 5rem 0; background: var(--bb-surface);">
       <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
         <div style="text-align: center; margin-bottom: 4rem;">
-          <h2 style="font-size: 2.25rem; font-weight: 700; color: white;">{{ t('feat_main_title') }}</h2>
-          <p style="margin-top: 1rem; font-size: 1.25rem; color: #94a3b8;">{{ t('feat_main_desc') }}</p>
+          <h2 style="font-family: var(--bb-font-display); line-height: 1.25; font-size: 2.25rem; font-weight: 700; color: var(--bb-text-1);">{{ t('feat_main_title') }}</h2>
+          <p style="margin-top: 1rem; font-size: 1.25rem; color: var(--bb-muted);">{{ t('feat_main_desc') }}</p>
         </div>
         <div class="grid-3col" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
-          <FeatureCard icon="git-branch" color="cyan" :badge="'v10.0.0'" :title="t('feat_bmad_title')" :desc="t('feat_bmad_desc')" />
-          <FeatureCard icon="repeat" color="orange" :badge="'v10.0.0'" :title="t('feat_ralph_title')" :desc="t('feat_ralph_desc')" />
-          <FeatureCard icon="globe" color="brand" :title="t('feat_1_title')" :desc="t('feat_1_desc')" />
-          <FeatureCard icon="bot" color="blue" :title="t('feat_2_title')" :desc="t('feat_2_desc')" />
-          <FeatureCard icon="sparkles" color="emerald" :title="t('feat_skills_title')" :desc="t('feat_skills_desc')" />
-          <FeatureCard icon="zap" color="pink" :title="t('feat_3_title')" :desc="t('feat_3_desc')" />
+          <FeatureCard icon="git-branch" color="accent" :badge="'v10.0.0'" :title="t('feat_bmad_title')" :desc="t('feat_bmad_desc')" />
+          <FeatureCard icon="repeat" color="clay" :badge="'v10.0.0'" :title="t('feat_ralph_title')" :desc="t('feat_ralph_desc')" />
+          <FeatureCard icon="globe" color="sand" :title="t('feat_1_title')" :desc="t('feat_1_desc')" />
+          <FeatureCard icon="bot" color="accent" :title="t('feat_2_title')" :desc="t('feat_2_desc')" />
+          <FeatureCard icon="sparkles" color="success" :title="t('feat_skills_title')" :desc="t('feat_skills_desc')" />
+          <FeatureCard icon="zap" color="clay" :title="t('feat_3_title')" :desc="t('feat_3_desc')" />
         </div>
       </div>
     </section>
 
     <!-- Developer Tools Section -->
-    <section id="tools" style="padding: 5rem 0; background: #0f172a; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);">
+    <section id="tools" style="padding: 5rem 0; background: var(--bb-bg); border-top: 1px solid var(--bb-line-soft); border-bottom: 1px solid var(--bb-line-soft);">
       <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
         <div class="grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
           <div>
-            <h2 style="font-size: 2.25rem; font-weight: 700; color: white; margin-bottom: 1rem;">{{ t('tools_title') }}</h2>
-            <p style="font-size: 1.25rem; color: #94a3b8; margin-bottom: 2rem;">{{ t('tools_desc') }}</p>
+            <h2 style="font-family: var(--bb-font-display); line-height: 1.25; font-size: 2.25rem; font-weight: 700; color: var(--bb-text-1); margin-bottom: 1rem;">{{ t('tools_title') }}</h2>
+            <p style="font-size: 1.25rem; color: var(--bb-muted); margin-bottom: 2rem;">{{ t('tools_desc') }}</p>
             <div style="display: flex; flex-direction: column; gap: 1.5rem;">
               <div style="display: flex; gap: 1rem;">
-                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(139,92,246,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--bb-accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--bb-accent)" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
                 </div>
                 <div>
-                  <h3 style="font-size: 1.125rem; font-weight: 600; color: white;">{{ t('tool_status_title') }}</h3>
-                  <p style="color: #94a3b8;">{{ t('tool_status_desc') }}</p>
+                  <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--bb-text-1);">{{ t('tool_status_title') }}</h3>
+                  <p style="color: var(--bb-muted);">{{ t('tool_status_desc') }}</p>
                 </div>
               </div>
               <div style="display: flex; gap: 1rem;">
-                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(59,130,246,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--bb-accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--bb-accent-hover)" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </div>
                 <div>
-                  <h3 style="font-size: 1.125rem; font-weight: 600; color: white;">{{ t('tool_account_title') }}</h3>
-                  <p style="color: #94a3b8;">{{ t('tool_account_desc') }}</p>
+                  <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--bb-text-1);">{{ t('tool_account_title') }}</h3>
+                  <p style="color: var(--bb-muted);">{{ t('tool_account_desc') }}</p>
                 </div>
               </div>
               <div style="display: flex; gap: 1rem;">
-                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(249,115,22,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--bb-accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--bb-clay)" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
                 </div>
                 <div>
-                  <h3 style="font-size: 1.125rem; font-weight: 600; color: white;">{{ t('tool_ralph_title') }}</h3>
-                  <p style="color: #94a3b8;">{{ t('tool_ralph_desc') }}</p>
+                  <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--bb-text-1);">{{ t('tool_ralph_title') }}</h3>
+                  <p style="color: var(--bb-muted);">{{ t('tool_ralph_desc') }}</p>
                 </div>
               </div>
             </div>
@@ -424,11 +424,11 @@ onMounted(() => {
     </section>
 
     <!-- Quick Start -->
-    <section id="quickstart" style="padding: 6rem 0 3rem; background: #1e293b;">
+    <section id="quickstart" style="padding: 6rem 0 3rem; background: var(--bb-surface);">
       <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
         <div class="grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
           <div>
-            <h2 style="font-size: 2.25rem; font-weight: 700; color: white; margin-bottom: 1.5rem;">{{ t('qs_title') }}</h2>
+            <h2 style="font-family: var(--bb-font-display); line-height: 1.25; font-size: 2.25rem; font-weight: 700; color: var(--bb-text-1); margin-bottom: 1.5rem;">{{ t('qs_title') }}</h2>
             <div style="display: flex; flex-direction: column; gap: 2rem;">
               <div v-for="(step, i) in [
                 { title: t('qs_step1_title'), desc: t('qs_step1_desc') },
@@ -436,12 +436,12 @@ onMounted(() => {
                 { title: t('qs_step3_title'), desc: t('qs_step3_desc') },
               ]" :key="i" style="display: flex;">
                 <div style="flex-shrink: 0;">
-                  <div style="display: flex; align-items: center; justify-content: center; height: 2.5rem; width: 2.5rem; border-radius: 50%; background: #7c3aed; color: white; font-weight: 700;">{{ i + 1 }}</div>
+                  <div style="display: flex; align-items: center; justify-content: center; height: 2.5rem; width: 2.5rem; border-radius: 50%; background: var(--bb-accent); color: var(--bb-on-accent); font-weight: 700;">{{ i + 1 }}</div>
                 </div>
                 <div style="margin-left: 1rem;">
-                  <h3 style="font-size: 1.125rem; font-weight: 500; color: white;">{{ step.title }}</h3>
-                  <p style="margin-top: 0.5rem; color: #94a3b8;">{{ step.desc }}</p>
-                  <div v-if="i === 1" style="margin-top: 0.5rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; background: rgba(255,255,255,0.05); border-radius: 0.25rem; font-size: 0.75rem; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.05);">
+                  <h3 style="font-size: 1.125rem; font-weight: 500; color: var(--bb-text-1);">{{ step.title }}</h3>
+                  <p style="margin-top: 0.5rem; color: var(--bb-muted);">{{ step.desc }}</p>
+                  <div v-if="i === 1" style="margin-top: 0.5rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; background: var(--bb-line-soft); border-radius: 0.25rem; font-size: 0.75rem; color: var(--bb-text-2); border: 1px solid var(--bb-line-soft);">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                     {{ t('qs_lang_note') }}
                   </div>
@@ -451,25 +451,25 @@ onMounted(() => {
           </div>
           <!-- Quick Start Terminal -->
           <div style="position: relative;">
-            <div style="background: #1e1e1e; border: 1px solid #333; border-radius: 0.5rem; overflow: hidden; box-shadow: 0 20px 25px rgba(0,0,0,0.5);">
-              <div style="background: #252526; padding: 0.5rem 0.75rem; border-bottom: 1px solid #333; display: flex; gap: 6px;">
+            <div style="background: var(--bb-bg); border: 1px solid var(--bb-line); border-radius: 0.5rem; overflow: hidden; box-shadow: 0 20px 25px rgba(0,0,0,0.5);">
+              <div style="background: var(--bb-surface); padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--bb-line); display: flex; gap: 6px;">
                 <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56;"></div>
                 <div style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></div>
                 <div style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></div>
               </div>
-              <div style="padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; color: #cbd5e1; min-height: 280px;">
+              <div style="padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; color: var(--bb-text-2); min-height: 280px;">
                 <div style="margin-bottom: 0.75rem;">
-                  <span style="color: #94a3b8;">$</span> <span style="color: #e2e8f0;">npx @the-bearded-bear/bear-craft install . --tech=react --lang=fr</span>
+                  <span style="color: var(--bb-muted);">$</span> <span style="color: var(--bb-text-1);">npx @the-bearded-bear/bear-craft install . --tech=react --lang=fr</span>
                 </div>
-                <div style="color: #4ade80; margin-bottom: 0.25rem;">Installing React rules (French)... Done</div>
-                <div style="color: #94a3b8; margin-bottom: 0.75rem;">Installing Templates... Done</div>
+                <div style="color: var(--bb-success); margin-bottom: 0.25rem;">Installing React rules (French)... Done</div>
+                <div style="color: var(--bb-muted); margin-bottom: 0.75rem;">Installing Templates... Done</div>
                 <div style="margin-bottom: 0.75rem;">
-                  <span style="color: #94a3b8;">$</span> <span style="color: #e2e8f0;">npx @the-bearded-bear/bear-craft install-tools</span>
+                  <span style="color: var(--bb-muted);">$</span> <span style="color: var(--bb-text-1);">npx @the-bearded-bear/bear-craft install-tools</span>
                 </div>
-                <div style="color: #4ade80; margin-bottom: 0.75rem;">Installing StatusLine... Done</div>
-                <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(15,23,42,0.8); border-radius: 0.375rem; border: 1px solid rgba(255,255,255,0.1);">
-                  <span style="color: #c084fc;">User:</span> <span style="color: #e2e8f0;">/bear-react:generate-component Button</span><br>
-                  <span style="color: #60a5fa;">Claude:</span> <span style="color: #94a3b8;">I'll generate a Button component using your project's React standards...</span>
+                <div style="color: var(--bb-success); margin-bottom: 0.75rem;">Installing StatusLine... Done</div>
+                <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(26,26,26,0.8); border-radius: 0.375rem; border: 1px solid var(--bb-line);">
+                  <span style="color: var(--bb-accent);">User:</span> <span style="color: var(--bb-text-1);">/bear-react:generate-component Button</span><br>
+                  <span style="color: var(--bb-accent-hover);">Claude:</span> <span style="color: var(--bb-muted);">I'll generate a Button component using your project's React standards...</span>
                 </div>
               </div>
             </div>
@@ -479,18 +479,18 @@ onMounted(() => {
     </section>
 
     <!-- Installation Methods -->
-    <section id="install" style="padding: 4rem 0; background: #0f172a; border-top: 1px solid rgba(255,255,255,0.05);">
+    <section id="install" style="padding: 4rem 0; background: var(--bb-bg); border-top: 1px solid var(--bb-line-soft);">
       <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
-        <h3 style="font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 2rem; text-align: center;">{{ t('install_methods_title') }}</h3>
+        <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--bb-text-1); margin-bottom: 2rem; text-align: center;">{{ t('install_methods_title') }}</h3>
         <div class="grid-3col" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
           <div v-for="method in [
-            { title: t('install_method_1_title'), desc: t('install_method_1_desc'), cmd: 'make install-symfony TARGET=~/proj', color: '#8b5cf6' },
-            { title: t('install_method_2_title'), desc: t('install_method_2_desc'), cmd: 'make config-install PROJECT=mono', color: '#3b82f6' },
-            { title: t('install_method_3_title'), desc: t('install_method_3_desc'), cmd: './scripts/install-rules.sh ...', color: '#22c55e' },
-          ]" :key="method.title" style="padding: 1.5rem; background: rgba(30,41,59,0.5); border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.05);">
-            <h4 style="font-weight: 700; color: white; margin-bottom: 0.5rem;">{{ method.title }}</h4>
-            <p style="font-size: 0.875rem; color: #94a3b8; margin-bottom: 1rem; min-height: 2.5rem;">{{ method.desc }}</p>
-            <div style="background: rgba(0,0,0,0.5); padding: 0.75rem; border-radius: 0.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #cbd5e1;">
+            { title: t('install_method_1_title'), desc: t('install_method_1_desc'), cmd: 'make install-symfony TARGET=~/proj', color: 'var(--bb-accent)' },
+            { title: t('install_method_2_title'), desc: t('install_method_2_desc'), cmd: 'make config-install PROJECT=mono', color: 'var(--bb-clay)' },
+            { title: t('install_method_3_title'), desc: t('install_method_3_desc'), cmd: './scripts/install-rules.sh ...', color: 'var(--bb-success)' },
+          ]" :key="method.title" style="padding: 1.5rem; background: var(--bb-surface-alpha); border-radius: 0.75rem; border: 1px solid var(--bb-line-soft);">
+            <h4 style="font-weight: 700; color: var(--bb-text-1); margin-bottom: 0.5rem;">{{ method.title }}</h4>
+            <p style="font-size: 0.875rem; color: var(--bb-muted); margin-bottom: 1rem; min-height: 2.5rem;">{{ method.desc }}</p>
+            <div style="background: var(--bb-code-bg); padding: 0.75rem; border-radius: 0.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--bb-text-2);">
               {{ method.cmd }}
             </div>
           </div>
@@ -506,18 +506,18 @@ onMounted(() => {
 
     </main>
     <!-- Footer -->
-    <footer style="background: #0f172a; border-top: 1px solid rgba(255,255,255,0.1); padding: 4rem 0 2rem;">
+    <footer style="background: var(--bb-bg); border-top: 1px solid var(--bb-line); padding: 4rem 0 2rem;">
       <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
           <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <img :src="withBase('/logo-bear.webp')" alt="" width="24" height="24" style="border-radius: 0.375rem;" />
             <span style="font-weight: 700; font-size: 1.25rem;">Bear Craft</span>
           </div>
-          <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" aria-label="GitHub repository" style="color: #94a3b8; text-decoration: none;">
+          <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" aria-label="GitHub repository" style="color: var(--bb-muted); text-decoration: none;">
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           </a>
         </div>
-        <div class="footer-row" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: #94a3b8;">
+        <div class="footer-row" style="border-top: 1px solid var(--bb-line); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: var(--bb-muted);">
           <p>{{ t('footer_copyright') }}</p>
           <p>{{ t('footer_built') }}</p>
         </div>
@@ -535,8 +535,8 @@ onMounted(() => {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  background: #7c3aed;
-  color: #fff;
+  background: var(--bb-accent);
+  color: var(--bb-on-accent);
   padding: 8px 16px;
   border-radius: 4px;
   font-size: 14px;

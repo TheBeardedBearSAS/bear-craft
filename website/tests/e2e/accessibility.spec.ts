@@ -3,19 +3,26 @@ import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Accessibility', () => {
   // Lighthouse-100 target: full WCAG 2.1 AA, color-contrast included (no rule disabling).
-  test('landing page has no WCAG 2.1 AA violations', async ({ page }) => {
-    await page.goto('./');
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  // Chaque page est vérifiée dans les DEUX thèmes (sombre « brun chaud » par défaut, clair « crème »),
+  // car les jetons de marque diffèrent par mode : un accent valide en sombre échoue en clair.
+  const modes = ['dark', 'light'] as const;
+  const pages: Array<[string, string]> = [
+    ['landing page', './'],
+    ['doc page', 'en/getting-started/quickstart'],
+    ['doc page with code blocks', 'en/guides/01-getting-started'],
+  ];
 
-    expect(results.violations).toEqual([]);
-  });
+  for (const mode of modes) {
+    for (const [label, url] of pages) {
+      test(`${label} has no WCAG 2.1 AA violations (${mode} mode)`, async ({ page }) => {
+        await page.addInitScript((m) => localStorage.setItem('vitepress-theme-appearance', m), mode);
+        await page.goto(url);
+        const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
 
-  test('doc page has no WCAG 2.1 AA violations', async ({ page }) => {
-    await page.goto('en/getting-started/quickstart');
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-
-    expect(results.violations).toEqual([]);
-  });
+        expect(results.violations).toEqual([]);
+      });
+    }
+  }
 
   test('landing page has html lang attribute', async ({ page }) => {
     await page.goto('./');
