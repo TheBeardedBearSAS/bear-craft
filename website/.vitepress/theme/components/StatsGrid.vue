@@ -11,7 +11,7 @@
 const stats = [
   { value: '17', label: 'Tech Stacks' },
   { value: '33', label: 'AI Agents' },
-  { value: '143', label: 'Slash Commands' },
+  { value: '82', label: 'Slash Commands' },
   { value: '55', label: 'Skills' },
   { value: '21', label: 'Templates' },
   { value: '10', label: 'Checklists' },

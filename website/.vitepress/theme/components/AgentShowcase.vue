@@ -6,7 +6,7 @@ defineProps<{
 
 const agents = [
   { name: 'bmad-master', desc: 'BMAD orchestrator: routing, gates enforcement, sprint lifecycle, batch processing.', color: 'var(--bb-accent)', badge: 'BMAD v6', badgeBg: 'var(--bb-accent-soft)', borderColor: 'var(--bb-line)' },
-  { name: 'ralph-conductor', desc: 'v2.0: Adaptive profiles, hooks integration, health monitoring, and DoD templates.', color: 'var(--bb-clay)', badge: 'v10.0.0', badgeBg: 'var(--bb-accent-soft)', borderColor: 'var(--bb-line)' },
+  { name: 'ralph-conductor', desc: 'v2.0: Adaptive profiles, hooks integration, health monitoring, and DoD templates.', color: 'var(--bb-clay)', badge: null, badgeBg: null, borderColor: 'var(--bb-line)' },
   { name: 'uiux-orchestrator', desc: 'Coordinates UI, UX, and Accessibility experts for holistic design solutions.', color: 'var(--bb-accent-hover)', badge: null, badgeBg: null, borderColor: 'var(--bb-line)' },
   { name: 'product-owner', desc: 'Helps with user stories, backlog prioritization, and sprint planning.', color: 'var(--bb-success)', badge: null, badgeBg: null, borderColor: 'var(--bb-line)' },
   { name: 'accessibility-expert', desc: 'Ensures WCAG 2.2 AAA compliance and ARIA best practices.', color: 'var(--bb-accent)', badge: null, badgeBg: null, borderColor: 'var(--bb-line)' },

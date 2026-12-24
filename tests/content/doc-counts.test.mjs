@@ -128,3 +128,38 @@ describe('docs document /<tech>:check', () => {
     }
   );
 });
+
+// Website landing stats + getting-started guides (critique 2026-12-24, F1): the landing showed
+// 143 commands / 17 stacks while the guides said 125 / 11 and CLAUDE.md 82. Every visible figure
+// must match the filesystem-derived counts so landing, guides and CLAUDE.md never contradict.
+describe('website and guides state the real counts', () => {
+  const actualCommands = countCommands();
+  const actualNamespaces = listNamespaces().length;
+  const actualAgents = countAgents();
+  const read = (rel) => fs.readFileSync(path.join(PROJECT_ROOT, rel), 'utf8');
+  const techGrid = read('website/.vitepress/theme/components/TechGrid.vue');
+  const appTechsBlock = techGrid.slice(techGrid.indexOf('const appTechs'), techGrid.indexOf('const infraTechs'));
+  const actualStacks = (appTechsBlock.match(/\{ name: '/g) || []).length;
+  const stats = read('website/.vitepress/theme/components/StatsGrid.vue');
+  const stat = (label) => Number(stats.match(new RegExp(`value: '(\\d+)', label: '${label}'`))?.[1]);
+
+  it('CLAUDE.md states the real stack count shown on the landing tech grid', () => {
+    expect(read('.claude/CLAUDE.md')).toContain(`${actualStacks} technology stacks`);
+  });
+
+  it.each([
+    ['Slash Commands', () => actualCommands],
+    ['AI Agents', () => actualAgents],
+    ['Tech Stacks', () => actualStacks],
+  ])('landing StatsGrid "%s" matches the real count', (label, expected) => {
+    expect(stat(label)).toBe(expected());
+  });
+
+  it.each(['en', 'fr', 'es', 'de', 'pt'])('docs/guides/%s/01-getting-started.md states the real counts', (lang) => {
+    const guide = read(`docs/guides/${lang}/01-getting-started.md`);
+    expect(guide).toContain(`**${actualCommands} `);
+    expect(guide.toLowerCase()).toContain(`${actualNamespaces} ${lang === 'es' ? 'espacios de nombres' : 'namespaces'}`);
+    expect(guide).toContain(`**${actualAgents} `);
+    expect(guide).toContain(`**${actualStacks} `);
+  });
+});

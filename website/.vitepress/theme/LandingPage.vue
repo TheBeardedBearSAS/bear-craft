@@ -26,9 +26,9 @@ const translations = {
     feat_main_title: "What do you need to scale AI coding?",
     feat_main_desc: "Stop prompting from scratch. Equip Claude with context-aware tools.",
     feat_bmad_title: "BMAD v6 Framework",
-    feat_bmad_desc: "9 Agent-as-Code personas, 5 Quality Gates with thresholds, Status-based routing, and batch processing.",
+    feat_bmad_desc: "Run a full sprint, from backlog to merge — 9 Agent-as-Code personas, 5 Quality Gates with thresholds, status-based routing, and batch processing.",
     feat_ralph_title: "Ralph Wiggum v2.0",
-    feat_ralph_desc: "Adaptive circuit breaker, Claude Code hooks, auto-detection, real-time dashboard, and health monitoring.",
+    feat_ralph_desc: "Let Claude loop until the task is truly done — adaptive circuit breaker, Claude Code hooks, auto-detection, real-time dashboard, and health monitoring.",
     feat_1_title: "Multi-Language Support",
     feat_1_desc: "Native support for English, French, Spanish, German, and Portuguese. Install rules in your team's preferred language.",
     feat_2_title: "Specialized Agents",
@@ -65,8 +65,8 @@ const translations = {
     qs_step3_desc: "Start using slash commands and agents immediately.",
     agents_title: "Who are the AI agents in Bear Craft?",
     agents_desc: "Specialized personas ready to assist you.",
-    footer_copyright: "\u00a9 2026 Bear Craft. MIT License. By The Bearded Bear.",
-    footer_built: "Built for Claude Code by Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 MIT License",
+    footer_built: "Open source by The Bearded Bear, for Claude Code.",
     cta_view_github: "View on GitHub",
     trust_stars_alt: "GitHub stars",
     trust_license_alt: "MIT License",
@@ -86,9 +86,9 @@ const translations = {
     feat_main_title: "De quoi avez-vous besoin pour passer \u00e0 l'\u00e9chelle avec l'IA\u00a0?",
     feat_main_desc: "Arr\u00eatez de prompter de z\u00e9ro. \u00c9quipez Claude d'outils conscients du contexte.",
     feat_bmad_title: "Framework BMAD v6",
-    feat_bmad_desc: "9 agents Agent-as-Code, 5 Quality Gates avec seuils, routage par statut et traitement par lot.",
+    feat_bmad_desc: "Menez un sprint complet, du backlog au merge — 9 personas Agent-as-Code, 5 Quality Gates avec seuils, routage par statut et traitement par lot.",
     feat_ralph_title: "Ralph Wiggum v2.0",
-    feat_ralph_desc: "Circuit breaker adaptatif, hooks Claude Code, auto-d\u00e9tection, dashboard temps r\u00e9el et monitoring.",
+    feat_ralph_desc: "Laissez Claude boucler jusqu'\u00e0 ce que la t\u00e2che soit vraiment termin\u00e9e — circuit breaker adaptatif, hooks Claude Code, auto-d\u00e9tection, dashboard temps r\u00e9el et monitoring.",
     feat_1_title: "Support Multi-Langues",
     feat_1_desc: "Support natif pour l'anglais, le fran\u00e7ais, l'espagnol, l'allemand et le portugais.",
     feat_2_title: "Agents Sp\u00e9cialis\u00e9s",
@@ -125,8 +125,8 @@ const translations = {
     qs_step3_desc: "Commencez imm\u00e9diatement \u00e0 utiliser les commandes slash et les agents.",
     agents_title: "Quels sont les agents IA de Bear Craft ?",
     agents_desc: "Des personas sp\u00e9cialis\u00e9s pr\u00eats \u00e0 vous aider.",
-    footer_copyright: "\u00a9 2026 Bear Craft. Licence MIT. Par The Bearded Bear.",
-    footer_built: "Con\u00e7u pour Claude Code par Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 Licence MIT",
+    footer_built: "Open source par The Bearded Bear, pour Claude Code.",
     cta_view_github: "Voir sur GitHub",
     trust_stars_alt: "\u00c9toiles GitHub",
     trust_license_alt: "Licence MIT",
@@ -137,8 +137,8 @@ const translations = {
     hero_badge: "v11.2.1 - Claude Code 2.1.353", hero_title_1: "Potencia", hero_title_2: "con Conocimiento Experto",
     hero_desc: "Un marco integral para el desarrollo asistido por IA.", cta_get_started: "Empezar", cta_docs: "Documentaci\u00f3n",
     feat_main_title: "¿Qué necesitas para escalar con IA?", feat_main_desc: "Equipa a Claude con herramientas conscientes del contexto.",
-    feat_bmad_title: "Framework BMAD v6", feat_bmad_desc: "9 agentes Agent-as-Code, 5 Quality Gates.",
-    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Circuit breaker adaptativo, hooks Claude Code.",
+    feat_bmad_title: "Framework BMAD v6", feat_bmad_desc: "Ejecuta un sprint completo, del backlog al merge — 9 agentes Agent-as-Code, 5 Quality Gates.",
+    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Deja que Claude itere hasta que la tarea est\u00e9 realmente terminada — circuit breaker adaptativo, hooks Claude Code.",
     feat_1_title: "Soporte Multi-Idioma", feat_1_desc: "Soporte nativo para 5 idiomas.",
     feat_2_title: "Agentes Especializados", feat_2_desc: "Despliega revisores, arquitectos y entrenadores virtuales.",
     feat_skills_title: "55 Skills", feat_skills_desc: "Mejores pr\u00e1cticas en formato oficial de Claude Code.",
@@ -158,7 +158,7 @@ const translations = {
     qs_lang_note: "Soporta: en, fr, es, de, pt",
     qs_step3_title: "Usar en Claude Code", qs_step3_desc: "Comienza a usar comandos slash.",
     agents_title: "¿Quiénes son los agentes de IA de Bear Craft?", agents_desc: "Personas especializadas.",
-    footer_copyright: "\u00a9 2026 Bear Craft. Licencia MIT. Por The Bearded Bear.", footer_built: "Creado para Claude Code por Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 Licencia MIT", footer_built: "C\u00f3digo abierto por The Bearded Bear, para Claude Code.",
     cta_view_github: "Ver en GitHub", trust_stars_alt: "Estrellas de GitHub", trust_license_alt: "Licencia MIT", trust_changelog: "Registro de cambios",
   },
   de: {
@@ -166,8 +166,8 @@ const translations = {
     hero_badge: "v11.2.1 - Claude Code 2.1.353", hero_title_1: "Laden Sie", hero_title_2: "mit Expertenwissen auf",
     hero_desc: "Ein umfassendes Framework f\u00fcr KI-gest\u00fctzte Entwicklung.", cta_get_started: "Loslegen", cta_docs: "Dokumentation",
     feat_main_title: "Was brauchen Sie, um KI-gest\u00fctzte Entwicklung zu skalieren?", feat_main_desc: "Statten Sie Claude mit kontextbezogenen Tools aus.",
-    feat_bmad_title: "BMAD v6 Framework", feat_bmad_desc: "9 Agent-as-Code Personas, 5 Quality Gates.",
-    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Adaptiver Circuit Breaker, Claude Code Hooks.",
+    feat_bmad_title: "BMAD v6 Framework", feat_bmad_desc: "Ein kompletter Sprint, vom Backlog bis zum Merge — 9 Agent-as-Code Personas, 5 Quality Gates.",
+    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Lassen Sie Claude iterieren, bis die Aufgabe wirklich erledigt ist — adaptiver Circuit Breaker, Claude Code Hooks.",
     feat_1_title: "Mehrsprachige Unterst\u00fctzung", feat_1_desc: "Native Unterst\u00fctzung f\u00fcr 5 Sprachen.",
     feat_2_title: "Spezialisierte Agenten", feat_2_desc: "Virtuelle Reviewer, Architekten und Coaches.",
     feat_skills_title: "55 Skills", feat_skills_desc: "Best Practices im offiziellen Claude Code Format.",
@@ -187,7 +187,7 @@ const translations = {
     qs_lang_note: "Unterst\u00fctzt: en, fr, es, de, pt",
     qs_step3_title: "In Claude Code verwenden", qs_step3_desc: "Slash-Befehle und Agenten nutzen.",
     agents_title: "Wer sind die KI-Agenten von Bear Craft?", agents_desc: "Spezialisierte Personas.",
-    footer_copyright: "\u00a9 2026 Bear Craft. MIT Lizenz. Von The Bearded Bear.", footer_built: "Entwickelt f\u00fcr Claude Code von Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 MIT-Lizenz", footer_built: "Open Source von The Bearded Bear, f\u00fcr Claude Code.",
     cta_view_github: "Auf GitHub ansehen", trust_stars_alt: "GitHub Sterne", trust_license_alt: "MIT-Lizenz", trust_changelog: "\u00c4nderungsprotokoll",
   },
   pt: {
@@ -195,8 +195,8 @@ const translations = {
     hero_badge: "v11.2.1 - Claude Code 2.1.353", hero_title_1: "Turbine o", hero_title_2: "com Conhecimento Especializado",
     hero_desc: "Um framework abrangente para desenvolvimento assistido por IA.", cta_get_started: "Come\u00e7ar", cta_docs: "Documenta\u00e7\u00e3o",
     feat_main_title: "O que você precisa para escalar com IA?", feat_main_desc: "Equipe o Claude com ferramentas conscientes do contexto.",
-    feat_bmad_title: "Framework BMAD v6", feat_bmad_desc: "9 agentes Agent-as-Code, 5 Quality Gates.",
-    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Circuit breaker adaptativo, hooks Claude Code.",
+    feat_bmad_title: "Framework BMAD v6", feat_bmad_desc: "Execute um sprint completo, do backlog ao merge — 9 agentes Agent-as-Code, 5 Quality Gates.",
+    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Deixe o Claude iterar at\u00e9 a tarefa estar realmente conclu\u00edda — circuit breaker adaptativo, hooks Claude Code.",
     feat_1_title: "Suporte Multi-Idioma", feat_1_desc: "Suporte nativo para 5 idiomas.",
     feat_2_title: "Agentes Especializados", feat_2_desc: "Implante revisores, arquitetos e treinadores virtuais.",
     feat_skills_title: "55 Skills", feat_skills_desc: "Melhores pr\u00e1ticas no formato oficial do Claude Code.",
@@ -216,7 +216,7 @@ const translations = {
     qs_lang_note: "Suporta: en, fr, es, de, pt",
     qs_step3_title: "Usar no Claude Code", qs_step3_desc: "Comece a usar comandos slash.",
     agents_title: "Quem s\u00e3o os agentes de IA do Bear Craft?", agents_desc: "Personas especializadas.",
-    footer_copyright: "\u00a9 2026 Bear Craft. Licen\u00e7a MIT. Por The Bearded Bear.", footer_built: "Constru\u00eddo para Claude Code por Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 Licen\u00e7a MIT", footer_built: "C\u00f3digo aberto por The Bearded Bear, para Claude Code.",
     cta_view_github: "Ver no GitHub", trust_stars_alt: "Estrelas do GitHub", trust_license_alt: "Licen\u00e7a MIT", trust_changelog: "Registro de altera\u00e7\u00f5es",
   },
 }
@@ -371,8 +371,8 @@ onMounted(() => {
           <p style="margin-top: 1rem; font-size: 1.25rem; color: var(--bb-muted);">{{ t('feat_main_desc') }}</p>
         </div>
         <div class="grid-3col" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
-          <FeatureCard icon="git-branch" color="accent" :badge="'v10.0.0'" :title="t('feat_bmad_title')" :desc="t('feat_bmad_desc')" />
-          <FeatureCard icon="repeat" color="clay" :badge="'v10.0.0'" :title="t('feat_ralph_title')" :desc="t('feat_ralph_desc')" />
+          <FeatureCard icon="git-branch" color="accent" :title="t('feat_bmad_title')" :desc="t('feat_bmad_desc')" />
+          <FeatureCard icon="repeat" color="clay" :title="t('feat_ralph_title')" :desc="t('feat_ralph_desc')" />
           <FeatureCard icon="globe" color="sand" :title="t('feat_1_title')" :desc="t('feat_1_desc')" />
           <FeatureCard icon="bot" color="accent" :title="t('feat_2_title')" :desc="t('feat_2_desc')" />
           <FeatureCard icon="sparkles" color="success" :title="t('feat_skills_title')" :desc="t('feat_skills_desc')" />

@@ -8,9 +8,9 @@ Bienvenue dans Bear-Craft ! Ce guide vous aidera à comprendre ce qu'est Bear-Cr
 
 Bear-Craft est un framework complet pour le développement assisté par IA avec Claude Code. Il fournit :
 
-- **125 Commandes Slash** - Actions rapides sur 15 namespaces pour la génération de code, l'analyse et les vérifications qualité
-- **70 Agents IA (31 spécialisés + 39 infra à la demande)** - Assistants spécialisés pour différentes tâches (conception d'API, architecture, revue de code, DevOps, etc.)
-- **11 Stacks Technologiques** - De .NET/C# à Vue.js, avec des règles et agents dédiés
+- **82 Commandes Slash** - Actions rapides sur 18 namespaces pour la génération de code, l'analyse et les vérifications qualité
+- **33 Agents IA spécialisés (+39 infra à la demande)** - Assistants spécialisés pour différentes tâches (conception d'API, architecture, revue de code, DevOps, etc.)
+- **17 Stacks Technologiques** - De .NET/C# à Vue.js, avec des règles et agents dédiés
 - **55 skills** - Bonnes pratiques pour l'architecture, les tests, la sécurité et la qualité du code
 - **21 Templates** - Patterns de code prêts à l'emploi pour les composants courants
 - **10 Checklists** - Portes qualité pour les fonctionnalités, releases et audits de sécurité
