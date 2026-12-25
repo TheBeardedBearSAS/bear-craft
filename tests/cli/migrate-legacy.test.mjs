@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach, vi } from 'vitest';
 import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
@@ -148,6 +148,133 @@ describe('migrateLegacyInstall', { timeout: 120_000 }, () => {
     const res = migrateLegacyInstall({ target: project, lang: 'en', cliRoot: ROOT });
     expect(res).toEqual({ removed: 0, kept: [], hooksRemoved: 0 });
     expect(exists(project, 'rules/x.md')).toBe(true);
+  });
+});
+
+// A name shared with one of our files does not make it ours.
+describe('migrateLegacyInstall and files named like ours', { timeout: 120_000 }, () => {
+  const AGENT = 'agents/accessibility-expert.md';
+  const backups = path.join(TMP, 'backups');
+  const write = (project, rel, content) => {
+    fs.mkdirSync(path.dirname(path.join(project, '.claude', rel)), { recursive: true });
+    fs.writeFileSync(path.join(project, '.claude', rel), content);
+  };
+  const read = (project, rel) => fs.readFileSync(path.join(project, '.claude', rel), 'utf8');
+  const migrate = (target, opts = {}) => {
+    const warns = [];
+    const res = migrateLegacyInstall({ target, lang: 'en', cliRoot: ROOT, warn: (x) => warns.push(x), ...opts });
+    return { ...res, warns };
+  };
+  const savedFiles = () =>
+    fs.existsSync(backups)
+      ? fs.readdirSync(backups, { recursive: true, withFileTypes: true }).filter((d) => d.isFile())
+      : [];
+  // What identifies a copy-based installation (the real scripts are exercised in the block above).
+  const oldInstall = (name) => {
+    const project = path.join(TMP, name);
+    write(project, 'references/base/solid-principles.md', '#\n');
+    write(
+      project,
+      'commands/common/init.md',
+      fs.readFileSync(path.join(ROOT, 'Dev/i18n/base/Common/commands/init.md'))
+    );
+    return project;
+  };
+
+  beforeEach(() => vi.stubEnv('BEAR_CRAFT_BACKUP_DIR', backups));
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    fs.rmSync(backups, { recursive: true, force: true });
+  });
+
+  it('keeps them, with a warning, when the project never was a copy-based installation', () => {
+    const project = path.join(TMP, 'homonyms');
+    write(project, AGENT, '# my own agent\n');
+    write(project, 'commands/common/init.md', '# my own command\n');
+    write(project, 'commands/react/check-security.md', '# name of a retired command\n');
+    // what the install scripts wrote just before must not make the project look like an old installation
+    write(project, 'references/base/solid-principles.md', '#\n');
+
+    const res = migrate(project, { copyInstall: false });
+
+    expect(res.removed).toBe(0);
+    expect(read(project, AGENT)).toBe('# my own agent\n');
+    expect(res.kept.sort()).toEqual([AGENT, 'commands/common/init.md', 'commands/react/check-security.md']);
+    expect(res.warns.some((w) => w.includes('same name as a Bear Craft file') && w.includes(AGENT))).toBe(true);
+    expect(savedFiles()).toEqual([]);
+  });
+
+  it('keeps them once the project uses the plugins (.bear-craft/install.json)', () => {
+    const project = path.join(TMP, 'homonyms-plugins');
+    write(project, AGENT, '# my own agent\n');
+    write(project, 'commands/common/mine.md', '# mine\n');
+    write(project, 'references/base/solid-principles.md', '#\n');
+    fs.mkdirSync(path.join(project, '.bear-craft'));
+    fs.writeFileSync(path.join(project, '.bear-craft/install.json'), '{"lang":"en","techs":[],"infra":[]}');
+    expect(migrate(project).removed).toBe(0);
+    expect(read(project, AGENT)).toBe('# my own agent\n');
+  });
+
+  it('still removes an exact copy of a file we ship', () => {
+    const project = path.join(TMP, 'exact-copy');
+    write(project, AGENT, fs.readFileSync(path.join(ROOT, 'Dev/i18n/en/Common', AGENT), 'utf8'));
+    expect(migrate(project).removed).toBe(1);
+    expect(exists(project, AGENT)).toBe(false);
+  });
+
+  it('moves them out of the project in a copy-based installation: older version or user edit, nothing is lost', () => {
+    const project = oldInstall('older-version');
+    write(project, AGENT, '# older or edited\n');
+
+    const res = migrate(project);
+
+    expect(exists(project, 'agents')).toBe(false);
+    const saved = savedFiles();
+    expect(saved.map((d) => d.name)).toEqual(['accessibility-expert.md']);
+    expect(fs.readFileSync(path.join(saved[0].parentPath, saved[0].name), 'utf8')).toBe('# older or edited\n');
+    const warning = res.warns.find((w) => w.includes('differ from this version'));
+    expect(warning).toContain(AGENT);
+    expect(warning).toContain(path.dirname(saved[0].parentPath));
+  });
+
+  it('shortens the list when many files differ', () => {
+    const project = oldInstall('many-differ');
+    const names = fs.readdirSync(path.join(ROOT, 'Dev/i18n/en/Common/agents')).slice(0, 12);
+    for (const name of names) write(project, `agents/${name}`, 'old\n');
+    expect(migrate(project).warns.find((w) => w.includes('differ from this version'))).toMatch(
+      /^12 file\(s\).*, and 2 more\. /
+    );
+  });
+
+  it('keeps the file in the project when it cannot be saved', () => {
+    const project = oldInstall('no-backup');
+    write(project, AGENT, '# older or edited\n');
+    fs.writeFileSync(path.join(TMP, 'a-file'), '');
+    vi.stubEnv('BEAR_CRAFT_BACKUP_DIR', path.join(TMP, 'a-file'));
+    expect(migrate(project).kept).toEqual([AGENT]);
+    expect(read(project, AGENT)).toBe('# older or edited\n');
+  });
+
+  it('never removes a symbolic link, even a broken one', () => {
+    const project = path.join(TMP, 'links');
+    fs.mkdirSync(path.join(project, '.claude/agents'), { recursive: true });
+    fs.symlinkSync('../../missing.md', path.join(project, '.claude', AGENT));
+    expect(migrate(project).kept).toEqual([AGENT]);
+    expect(fs.lstatSync(path.join(project, '.claude', AGENT)).isSymbolicLink()).toBe(true);
+  });
+
+  it('keeps the settings.json entry of a hook script it keeps', () => {
+    const project = path.join(TMP, 'own-hook');
+    write(project, 'hooks/guard-network.sh', '#!/bin/bash\n# mine\n');
+    const hook = (name) => ({ type: 'command', command: `bash "$CLAUDE_PROJECT_DIR/.claude/hooks/${name}"` });
+    const own = { matcher: 'Bash', hooks: [hook('guard-network.sh')] };
+    write(
+      project,
+      'settings.json',
+      JSON.stringify({ hooks: { PreToolUse: [own], Stop: [{ hooks: [hook('quality-gate.sh')] }] } })
+    );
+    expect(migrate(project).hooksRemoved).toBe(1);
+    expect(JSON.parse(read(project, 'settings.json')).hooks).toEqual({ PreToolUse: [own] });
   });
 });
 

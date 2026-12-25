@@ -23,6 +23,7 @@ lang="en"
 source "${SCRIPT_DIR}/../Dev/scripts/lib/shell-ui.sh"
 source "${SCRIPT_DIR}/../Dev/scripts/lib/legacy-commands.sh"
 source "${SCRIPT_DIR}/../Dev/scripts/lib/backup-dir.sh"
+source "${SCRIPT_DIR}/../Dev/scripts/lib/generated-files.sh"
 
 # ============================================================================
 # FUNCTIONS
@@ -184,14 +185,8 @@ copy_agents() {
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: agents/*.md"
         else
-            local count=0
-            for agent_file in "${agt_dir}/"*.md; do
-                if [[ -f "$agent_file" ]]; then
-                    cp "$agent_file" "${target_dir}/.claude/agents/"
-                    ((++count))
-                fi
-            done
-            log_success "${count} Coolify agents copied"
+            copy_shipped_dir "$target_dir" agents "$agt_dir"
+            log_success "${COPIED_COUNT} Coolify agents copied"
         fi
     fi
 }
@@ -208,14 +203,8 @@ copy_commands() {
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: commands/*.md"
         else
-            local count=0
-            for cmd_file in "${cmd_dir}/"*.md; do
-                if [[ -f "$cmd_file" ]]; then
-                    cp "$cmd_file" "${target_dir}/.claude/commands/bear-${TECH_NAMESPACE}/"
-                    ((++count))
-                fi
-            done
-            log_success "${count} Coolify commands copied"
+            copy_shipped_dir "$target_dir" "commands/bear-${TECH_NAMESPACE}" "$cmd_dir"
+            log_success "${COPIED_COUNT} Coolify commands copied"
         fi
     fi
     [[ "$dry_run" = "true" ]] || migrate_legacy_commands "$target_dir" "$TECH_NAMESPACE"
@@ -398,9 +387,13 @@ main() {
     case $mode in
         install|update)
             log_info "Installing Coolify agents and commands..."
+            # An explicit --force replaces everything, after the backup above
+            [[ "$force" != "true" ]] || OVERWRITE_USER_FILES="true"
+            detect_unrecorded_copy "$target_dir" "$TECH_NAMESPACE"
             create_directory_structure "$target_dir" "$dry_run"
             copy_agents "$target_dir" "$dry_run"
             copy_commands "$target_dir" "$dry_run"
+            warn_kept_user_files "this script again"
             ;;
     esac
 

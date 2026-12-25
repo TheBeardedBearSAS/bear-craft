@@ -5,12 +5,18 @@ set -euo pipefail
 # Since 10.0 commands live in .claude/commands/bear-<ns>/ (prefixed). An installation
 # made by an older version still has .claude/commands/<ns>/ (unprefixed): left alone, every
 # command would exist twice. In the old folder every file we ship (same name as a file of
-# bear-<ns>/, or listed in config/removed-commands.yaml) is deleted and every other file (the
-# user's own) is kept. The folder is removed when empty, otherwise kept with a warning.
+# bear-<ns>/, or listed in config/removed-commands.yaml) is deleted, after a copy outside the project
+# when its content is not ours. Every other file (the user's own) is kept. The folder is removed when
+# empty, otherwise kept with a warning.
 #
 # Usage (sourced): migrate_legacy_commands <target_dir> <ns>...
 
 LEGACY_COMMANDS_MANIFEST="${LEGACY_COMMANDS_MANIFEST:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/config/removed-commands.yaml}"
+
+if ! type save_outside_project &>/dev/null; then
+    # shellcheck source=generated-files.sh
+    source "$(dirname "${BASH_SOURCE[0]}")/generated-files.sh"
+fi
 
 migrate_legacy_commands() {
     local target_dir="$1"
@@ -27,7 +33,12 @@ migrate_legacy_commands() {
             if [[ -f "$new/$name" ]] ||
                 { [[ -f "$LEGACY_COMMANDS_MANIFEST" ]] &&
                     grep -qE "^[[:space:]]*(-[[:space:]]+)?${ns}/${name//./\\.}(:|[[:space:]]|$)" "$LEGACY_COMMANDS_MANIFEST"; }; then
-                rm -f "$f"
+                # Another content than ours: an older version, or a command of the user under our name
+                if cmp -s "$f" "$new/$name" || save_outside_project "$target_dir" "commands/$ns/$name"; then
+                    rm -f "$f"
+                else
+                    foreign+=("$name")
+                fi
             else
                 foreign+=("$name")
             fi

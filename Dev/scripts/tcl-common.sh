@@ -11,6 +11,8 @@ IFS=$'\n\t'
 if ! type ui_info &>/dev/null; then
     source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/shell-ui.sh"
 fi
+# shellcheck source=lib/generated-files.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/generated-files.sh"
 
 # ============================================================================
 # VERSION
@@ -181,6 +183,7 @@ generate_minimal_claude_md() {
         fi
         return 0
     fi
+    may_write_generated "$target_dir" "CLAUDE.md" "$dry_run" || return 0
 
     if [[ "$dry_run" = "true" ]]; then
         log_dry_run "Generate: CLAUDE.md"
@@ -211,6 +214,7 @@ ${available_commands}
 Always use Docker for commands to abstract from local environment.
 EOF
 
+    record_generated "$target_dir" "CLAUDE.md"
     log_success "CLAUDE.md generated (~180 tokens)"
 }
 
@@ -235,6 +239,7 @@ generate_index_md() {
         fi
         return 0
     fi
+    may_write_generated "$target_dir" "INDEX.md" "$dry_run" || return 0
 
     if [[ "$dry_run" = "true" ]]; then
         log_dry_run "Generate: INDEX.md"
@@ -291,6 +296,7 @@ ${testing_stack}
 ${tech_references}
 EOF
 
+    record_generated "$target_dir" "INDEX.md"
     log_success "INDEX.md generated (~830 tokens)"
 }
 
@@ -309,6 +315,7 @@ generate_context_yaml() {
         fi
         return 0
     fi
+    may_write_generated "$target_dir" "context.yaml" "$dry_run" || return 0
 
     if [[ "$dry_run" = "true" ]]; then
         log_dry_run "Generate: context.yaml"
@@ -323,6 +330,7 @@ file_contexts:
 ${file_contexts}
 EOF
 
+    record_generated "$target_dir" "context.yaml"
     log_success "context.yaml generated"
 }
 

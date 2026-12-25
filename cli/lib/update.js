@@ -20,6 +20,7 @@ import {
   readInstallJson,
 } from './plugin-install.js';
 import { migrateLegacyInstall } from './migrate-legacy.js';
+import { isCopyInstall } from './copy-install.js';
 import { sprintStatusShapeWarnings } from './sprint-status-check.js';
 import { createBackupDir } from './backup-dir.js';
 import { ensureBackupsIgnored } from './backup-ignore.js';
@@ -83,13 +84,16 @@ function detectLegacyInstall(claudeDir) {
 }
 
 /**
- * Execute a shell script synchronously; returns true on exit code 0.
+ * Execute a shell script synchronously; returns true on exit code 0. Its output is hidden, except the files it
+ * kept because they are the user's (Dev/scripts/lib/generated-files.sh).
  * Security: spawnSync with argv array — no shell interpretation, no injection.
  */
 function runScript(script, args, label) {
   const result = spawnSync('bash', [script, ...args], { encoding: 'utf8', timeout: 60_000, stdio: 'pipe' });
   if (result.status === 0) {
     console.log(`  ${c.green}[OK]${c.reset} ${label}`);
+    const kept = /Kept your files: .*/.exec(result.stdout ?? '');
+    if (kept) console.log(`  ${c.yellow}[WARN]${c.reset} ${kept[0]}`);
     return true;
   }
   console.log(`  ${c.red}[FAIL]${c.reset} ${label}: ${result.stderr || result.error?.message || 'unknown'}`);
@@ -177,7 +181,10 @@ function runUpdate(targetPath, options, cliRoot, deps = {}) {
   // .claude/CLAUDE.md is a user file (stack line, team edits): the scripts run with --force, so put it back (#283).
   const claudeMdPath = path.join(claudeDir, 'CLAUDE.md');
   const userClaudeMd = fs.existsSync(claudeMdPath) ? fs.readFileSync(claudeMdPath) : null;
+  // --force refreshes INDEX.md and context.yaml, unless the user wrote or edited them.
+  const refreshArgs = ['--force', '--keep-user-files', ...(userClaudeMd === null ? [] : ['--keep-claude-md'])];
 
+  const copyInstall = isCopyInstall(safeTarget); // before the scripts write references/base/
   const scriptsDir = path.join(cliRoot, 'Dev', 'scripts');
   const langArg = `--lang=${lang}`;
   let updated = 0;
@@ -190,7 +197,11 @@ function runUpdate(targetPath, options, cliRoot, deps = {}) {
     console.log(`  ${c.cyan}Refreshing common rules...${c.reset}`);
     const stackArgs = install.techs.length > 0 ? [`--tech=${install.techs.join(',')}`] : [];
     if (
-      runScript(commonScript, [langArg, ...stackArgs, '--plugin-mode', '--force', safeTarget], 'Common rules updated')
+      runScript(
+        commonScript,
+        [langArg, ...stackArgs, '--plugin-mode', ...refreshArgs, safeTarget],
+        'Common rules updated'
+      )
     ) {
       updated++;
     } else {
@@ -210,7 +221,7 @@ function runUpdate(targetPath, options, cliRoot, deps = {}) {
       continue;
     }
     console.log(`  ${c.cyan}Refreshing ${entry.displayName}...${c.reset}`);
-    if (runScript(script, [langArg, '--plugin-mode', '--force', safeTarget], `${entry.displayName} updated`)) {
+    if (runScript(script, [langArg, '--plugin-mode', ...refreshArgs, safeTarget], `${entry.displayName} updated`)) {
       updated++;
     } else {
       anyFailed = true;
@@ -225,6 +236,7 @@ function runUpdate(targetPath, options, cliRoot, deps = {}) {
   // 2. Copy-based leftovers: our files are removed, the user's are kept (with a warning).
   if (!anyFailed) {
     migrateLegacyInstall({
+      copyInstall,
       target: safeTarget,
       lang,
       cliRoot,

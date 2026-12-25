@@ -60,6 +60,7 @@ dry_run=false
 backup=false
 interactive=false
 preserve_config=false
+keep_user_files=false
 # Set while installing files the project owns (.github templates): an existing file is never overwritten (#352).
 keep_existing=false
 rules_only=false
@@ -188,6 +189,8 @@ ${MSG_HELP_OPTIONS}
     --update            ${MSG_HELP_UPDATE}
     --force             ${MSG_HELP_FORCE}
     --preserve-config   Preserve CLAUDE.md when using --force
+    --keep-user-files   With --force, keep the CLAUDE.md and the rules you wrote or edited
+    --keep-claude-md    With --force, keep an existing CLAUDE.md
     --dry-run           ${MSG_HELP_DRY_RUN}
     --backup            ${MSG_HELP_BACKUP}
     --interactive       ${MSG_HELP_INTERACTIVE}
@@ -229,6 +232,14 @@ parse_args() {
                 ;;
             --preserve-config)
                 preserve_config=true
+                shift
+                ;;
+            --keep-user-files)
+                keep_user_files=true
+                shift
+                ;;
+            --keep-claude-md)
+                KEEP_CLAUDE_MD=true
                 shift
                 ;;
             --dry-run)
@@ -308,6 +319,10 @@ parse_args() {
         esac
     done
 
+    if $force && ! $keep_user_files; then
+        OVERWRITE_USER_FILES=true
+    fi
+
     # Load messages after lang is set
     load_messages
 
@@ -373,6 +388,10 @@ copy_file() {
         mkdir -p "$dest_dir"
     fi
 
+    # Rules are refreshed by `bear-craft update`: tell ours from the user's
+    local rule=""
+    [[ "$relative_dest" != .claude/rules/* ]] || rule="${relative_dest#.claude/}"
+
     # Check if file already exists
     if [[ -f "$dest" ]]; then
         if $keep_existing; then
@@ -384,6 +403,11 @@ copy_file() {
         fi
         if [[ "$action" == "install" ]] && ! $force; then
             log_warning "${MSG_SKIPPING} $relative_dest"
+            ((++files_skipped))
+            return 0
+        fi
+
+        if [[ -n "$rule" ]] && ! may_write_generated "$target_dir" "$rule" "$dry_run" "$(generated_checksum < "$src")"; then
             ((++files_skipped))
             return 0
         fi
@@ -408,6 +432,9 @@ copy_file() {
             log_success "${MSG_CREATING} $relative_dest"
         fi
         ((++files_created))
+    fi
+    if [[ -n "$rule" ]] && ! $dry_run; then
+        record_generated "$target_dir" "$rule"
     fi
 }
 
@@ -794,6 +821,9 @@ install_claude_md() {
             log_warning "${MSG_SKIPPING} .claude/CLAUDE.md (use --force to overwrite)"
             ((++files_skipped))
             return 0
+        elif ! may_write_generated "$target_dir" "CLAUDE.md" "$dry_run"; then
+            ((++files_skipped))
+            return 0
         fi
     fi
 
@@ -884,6 +914,7 @@ install_claude_md() {
         gsub(/\\n/, "\n")
         print
     }' "$src_template" > "$dest_file"
+    record_generated "$target_dir" "CLAUDE.md"
 
     log_success "${MSG_CREATING} .claude/CLAUDE.md"
     ((++files_created))
@@ -1039,6 +1070,7 @@ main() {
         ((++files_skipped))
     fi
 
+    warn_kept_user_files
     print_summary
 
     # Exit code

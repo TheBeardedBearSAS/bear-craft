@@ -1,5 +1,6 @@
 #!/bin/bash
-# Delete retired command files (config/removed-commands.yaml) from <target>/.claude/commands/.
+# Delete retired command files (config/removed-commands.yaml) from <target>/.claude/commands/, after a copy
+# outside the project: only the name is known, the file may be the user's.
 # Usage: prune-removed-commands.sh <target_dir> [manifest]
 
 set -euo pipefail
@@ -11,6 +12,9 @@ commands_dir="$target_dir/.claude/commands"
 
 [[ -f "$manifest" && -d "$commands_dir" ]] || exit 0
 
+# shellcheck source=lib/generated-files.sh
+source "$SCRIPT_DIR/lib/generated-files.sh"
+
 # Entries are list items `  - <namespace>/<command>.md`; anything else is ignored,
 # which also rules out `..` or absolute paths.
 grep -oE '^[[:space:]]*-[[:space:]]+[a-z]+/[a-z0-9-]+\.md' "$manifest" | sed -E 's/^[[:space:]]*-[[:space:]]+//' |
@@ -18,7 +22,7 @@ grep -oE '^[[:space:]]*-[[:space:]]+[a-z]+/[a-z0-9-]+\.md' "$manifest" | sed -E 
         ns="${rel%%/*}"
         # Current layout (bear-<ns>/) and the pre-10.0 one (<ns>/): both are ours to retire.
         for dir in "bear-$rel" "$rel"; do
-            if [[ -f "$commands_dir/$dir" ]]; then
+            if [[ -f "$commands_dir/$dir" ]] && save_outside_project "$target_dir" "commands/$dir"; then
                 rm -f "$commands_dir/$dir"
                 echo "  removed retired command: .claude/commands/$dir"
             fi
