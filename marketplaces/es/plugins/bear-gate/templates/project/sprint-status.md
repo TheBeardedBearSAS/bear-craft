@@ -26,6 +26,9 @@ stories:
     epic_id: "EPIC-002"
     priority: "must"
     dependencies: ["US-001"]
+    acceptance_criteria:
+      total: 4
+      validated: 2
     tasks:
       total: 2
       completed: 1
@@ -68,6 +71,7 @@ routing:
 
 - El contenido (título, descripción, criterios de aceptación, detalle de las tareas) se escribe en los archivos markdown; el estado se escribe únicamente en este archivo.
 - `tasks.completed` es el número de tareas cuyo estado es `done`; `tasks.total` es la longitud de `tasks.list`.
+- `stories.<id>.acceptance_criteria` opcional (`total` y `validated`, enteros >= 0, `validated` <= `total`): `total` es el número de criterios de aceptación de la US (registrado por `/bear-workflow:plan` y `/bear-workflow:start`), `validated` el número de criterios marcados por `/bear-workflow:implement`. La puerta INVEST [V] y la DoD de la story leen estos contadores: si el campo falta, fallan con un mensaje explícito (rellenarlo, o ejecutar `/bear-project:migrate --stories`).
 - Cada transición de story actualiza `status` y `previous_status` y añade una entrada a `history` (`timestamp`, `from`, `to`, `by`, `reason`).
 - Entrada de creación: una story nueva no tiene estado anterior, así que su primera entrada de `history` usa `from: "none"` (nunca `null`) y `to: "backlog"`.
 - Campos opcionales de merge, escritos por `/bear-workflow:implement --sync` cuando se fusiona la PR de una story: `merged_at` (hora UTC del merge, ISO 8601), `merge_sha` (commit de merge) y `review: { pr, approved, approved_by, approved_at }`. El merge equivale a la aprobación (`approved: true`, `approved_by: merge`, `approved_at` = hora del merge); una revisión formal que ya haya fijado `review.approved` prevalece y nunca se sobrescribe.

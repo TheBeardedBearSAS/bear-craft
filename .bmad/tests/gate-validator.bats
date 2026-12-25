@@ -195,3 +195,28 @@ stories:
 EOF
     [[ "$output" == *"[I] Independent: No blocking dependencies"* ]]
 }
+
+@test "backlog INVEST [V] explains the missing acceptance_criteria.total field" {
+    run_backlog_gate <<'EOF'
+stories:
+  US-003:
+    title: "A story without acceptance criteria count"
+    story_points: 3
+EOF
+    [[ "$output" == *"[V] Valuable"* ]]
+    [[ "$output" == *"acceptance_criteria.total missing in sprint-status"* ]]
+    [[ "$output" == *"/bear-project:migrate --stories"* ]]
+}
+
+@test "backlog INVEST [V] keeps the plain failure when the field is present but 0" {
+    run_backlog_gate <<'EOF'
+stories:
+  US-004:
+    title: "A story with zero acceptance criteria"
+    story_points: 3
+    acceptance_criteria:
+      total: 0
+EOF
+    [[ "$output" == *"[V] Valuable: No acceptance criteria"* ]]
+    [[ "$output" != *"missing in sprint-status"* ]]
+}

@@ -61,6 +61,15 @@ export const StoryFrontmatterSchema = z
       .optional()
       .default({ total: 0, completed: 0, list: [] }),
     dependencies: z.array(storyId).optional().default([]),
+    // Read by the INVEST [V] and story-DoD gates (gate-validator.sh). Optional: stays absent when unset.
+    acceptance_criteria: z
+      .object({
+        total: z.number().int().min(0),
+        validated: z.number().int().min(0).default(0),
+      })
+      .passthrough()
+      .refine((ac) => ac.validated <= ac.total, { message: 'validated must be <= total' })
+      .optional(),
   })
   .passthrough();
 

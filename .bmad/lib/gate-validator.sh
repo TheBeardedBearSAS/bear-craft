@@ -318,9 +318,12 @@ validate_backlog_story() {
 
     # Valuable: Has acceptance criteria
     local ac_total=$(yq ".stories.${story_id}.acceptance_criteria.total // 0" "$SPRINT_STATUS_FILE" 2>/dev/null)
+    local ac_present=$(yq ".stories.${story_id}.acceptance_criteria.total != null" "$SPRINT_STATUS_FILE" 2>/dev/null)
     if [[ "$ac_total" -gt 0 ]]; then
         log_success "  [V] Valuable: Has $ac_total acceptance criteria"
         score=$((score + 1))
+    elif [[ "$ac_present" != "true" ]]; then
+        log_error "  [V] Valuable: No acceptance criteria — acceptance_criteria.total missing in sprint-status (run /bear-project:migrate --stories or set it)"
     else
         log_error "  [V] Valuable: No acceptance criteria"
     fi
@@ -435,7 +438,11 @@ validate_story_complete() {
         log_success "All acceptance criteria validated ($ac_validated/$ac_total)"
         score=$((score + 1))
     else
-        log_error "Acceptance criteria not validated ($ac_validated/$ac_total)"
+        if [[ "$(yq ".stories.${story_id}.acceptance_criteria.total != null" "$SPRINT_STATUS_FILE" 2>/dev/null)" != "true" ]]; then
+            log_error "Acceptance criteria not validated — acceptance_criteria.total missing in sprint-status (run /bear-project:migrate --stories or set it)"
+        else
+            log_error "Acceptance criteria not validated ($ac_validated/$ac_total)"
+        fi
     fi
 
     # Check 3: TDD cycle complete
