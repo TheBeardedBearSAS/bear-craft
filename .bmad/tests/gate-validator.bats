@@ -149,3 +149,45 @@ EOF
     [ "$status" -eq 0 ]
     [[ "$output" == *"Tech Spec Gate PASSED"* ]]
 }
+
+# ---------------------------------------------------------------------------
+# INVEST "I" must read `dependencies` (the field the commands, the template and
+# the Kanban schema write), not `blocked_by` (written by nobody).
+# ---------------------------------------------------------------------------
+
+# Run the backlog gate on a copy of the validator next to a fake sprint-status.
+run_backlog_gate() {
+    command -v yq >/dev/null 2>&1 || skip "yq required"
+    local root="$BATS_TEST_TMPDIR/bmad"
+    mkdir -p "$root/lib"
+    cp "$VALIDATOR" "$root/lib/gate-validator.sh"
+    cat > "$root/sprint-status.yaml"
+    run bash "$root/lib/gate-validator.sh" backlog
+}
+
+@test "backlog INVEST [I] fails a story whose dependencies field is non-empty" {
+    run_backlog_gate <<'EOF'
+stories:
+  US-002:
+    title: "A story that waits for another one"
+    story_points: 3
+    dependencies: ["US-001"]
+    acceptance_criteria:
+      total: 2
+EOF
+    [[ "$output" == *"[I] Independent: Has dependencies"* ]]
+    [[ "$output" != *"[I] Independent: No blocking dependencies"* ]]
+}
+
+@test "backlog INVEST [I] passes a story with an empty dependencies list" {
+    run_backlog_gate <<'EOF'
+stories:
+  US-001:
+    title: "A story that waits for nobody"
+    story_points: 3
+    dependencies: []
+    acceptance_criteria:
+      total: 2
+EOF
+    [[ "$output" == *"[I] Independent: No blocking dependencies"* ]]
+}
