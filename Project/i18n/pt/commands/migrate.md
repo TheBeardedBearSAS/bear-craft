@@ -46,6 +46,7 @@ Apenas relatório, nenhum ficheiro é modificado.
 4. **Pontuação INVEST** por story (0-6): Independent (sem dependência bloqueante), Negotiable (tem descrição), Valuable (benefício indicado), Estimable (tem pontos), Small (≤ 8 pontos), Testable (tem CA).
 5. **Lacunas BMAD v6**: acompanhamento da fase TDD, lista de tarefas com progresso, histórico de estados, atribuição a sprint, estado de validação dos CA.
 6. **Relatório**: resumo (totais), estrutura (árvore), tabela INVEST, tabela de lacunas de migração (campo / % de stories afetadas / ação), recomendações.
+7. **IDs duplicados**: detetar duas stories diferentes com o mesmo ID (ex. duas `US-150`). Nunca fundir em silêncio: parar e perguntar. Proposta: manter uma e acrescentar um sufixo à outra (`US-150b`, válido segundo o padrão de ID).
 
 ```
 📊 Relatório de análise do backlog
@@ -61,7 +62,7 @@ Seguinte: /bear-project:migrate
 
 ## Padrão: migração
 
-1. **Validar**: criar `.bmad/` se necessário; avisar se `sprint-status.yaml` existir sem `--force`; a análise já deveria ter sido executada.
+1. **Validar**: criar `.bmad/` se necessário; se `sprint-status.yaml` existir com `stories` não vazio (ou sprints arquivados) e sem `--force`, avisar e parar. Um esqueleto (`stories: {}`, metadados vazios, criado por `/bear-workflow:init`) conta como ausente: preenchê-lo mantendo os blocos `routing`, `gates` e `state_machine`. `--force` só é necessário se existirem stories. A análise já deveria ter sido executada.
 2. **Criar a estrutura**: `.bmad/sprint-status.yaml`, `batch-queue.yaml`, `gates/`, `hooks/`, `lib/`.
 3. **Analisar** cada story: metadados, CA (Gherkin), tarefas relacionadas, estado legado, progresso.
 4. **Converter os estados legados** para o YAML:
@@ -70,9 +71,15 @@ Seguinte: /bear-project:migrate
    |--------|----------------|
    | 🔴 To Do | backlog |
    | 🟡 In Progress | in-progress |
-   | 🟢 Done | done |
+   | 🟢 Done | done se houver prova, senão review (ver abaixo) |
    | ⏸️ Blocked | blocked |
    | Atribuída ao Sprint-X | ready-for-dev |
+
+   **IDs duplicados**: antes de escrever, detetar os IDs usados por duas stories diferentes. Parar e perguntar; proposta: manter uma e acrescentar um sufixo à outra (ex. `US-150b`). Nunca fundir em silêncio.
+
+   **Prova para `done`**: um «🟢 Done» legado passa a `done` apenas com prova: uma PR fundida, ou um commit no ramo principal cujo assunto seja feat/fix/test/refactor/perf e mencione o ID da story. Caso contrário a story passa a `review` com a razão de histórico "Done in legacy markdown, no proof found — validate". Nunca inventar datas, pontos nem histórico.
+
+   **Sprints concluídos**: quando todas as stories de uma pasta de sprint (`project-management/sprints`) estão done, movê-las para `archived_sprints.<pasta-do-sprint>` com `name`, `points_committed`, `points_delivered` e `stories` (`<id>: { status: "done", points }`), como faz `/bear-workflow:retro --close`. As stories por concluir recebem `sprint_id: null`. Manter um único sprint ativo; perguntar em caso de dúvida.
 
 5. **Fase TDD inicial**: 0 % de tarefas concluídas → `red`; 1-99 % → `green`; 100 % → `refactor` ou `done`.
 6. **Gerar `sprint-status.yaml`**, uma entrada por story:

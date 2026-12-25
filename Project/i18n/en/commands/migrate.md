@@ -46,6 +46,7 @@ Report only, no file is modified.
 4. **INVEST score** per story (0-6): Independent (no blocking dependency), Negotiable (has a description), Valuable (benefit stated), Estimable (has points), Small (≤ 8 points), Testable (has AC).
 5. **BMAD v6 gaps**: TDD phase tracking, task list with completion, status history, sprint assignment, AC validation status.
 6. **Report**: summary (counts), structure (tree), INVEST table, migration gaps table (field / % stories missing / action), recommendations.
+7. **Duplicate IDs**: detect two different stories sharing one ID (e.g. two `US-150`). Never merge silently: stop and ask. Proposal: keep one, suffix the other (`US-150b`, valid per the ID pattern).
 
 ```
 📊 Backlog Analysis Report
@@ -61,7 +62,7 @@ Next: /bear-project:migrate
 
 ## Default: migration
 
-1. **Validate**: create `.bmad/` if needed; warn if `sprint-status.yaml` exists and no `--force`; the analysis should have been run.
+1. **Validate**: create `.bmad/` if needed; if `sprint-status.yaml` exists with `stories` non-empty (or archived sprints) and no `--force`, warn and stop. A skeleton (`stories: {}`, empty metadata, as created by `/bear-workflow:init`) counts as absent: fill it and keep its `routing`, `gates` and `state_machine` blocks. `--force` is only needed when stories exist. The analysis should have been run.
 2. **Create the structure**: `.bmad/sprint-status.yaml`, `batch-queue.yaml`, `gates/`, `hooks/`, `lib/`.
 3. **Parse** each story: metadata, AC (Gherkin), related tasks, legacy status, completion.
 4. **Map legacy statuses** into the YAML:
@@ -70,9 +71,15 @@ Next: /bear-project:migrate
    |----------|----------------|
    | 🔴 To Do | backlog |
    | 🟡 In Progress | in-progress |
-   | 🟢 Done | done |
+   | 🟢 Done | done if proof, otherwise review (see below) |
    | ⏸️ Blocked | blocked |
    | Sprint-X assigned | ready-for-dev |
+
+   **Duplicate IDs**: before writing, detect IDs used by two different stories. Stop and ask; proposal: keep one and suffix the other (e.g. `US-150b`). Never merge silently.
+
+   **Proof for `done`**: a legacy "🟢 Done" becomes `done` only with proof: a merged PR, or a commit on the main branch whose subject is a feat/fix/test/refactor/perf mentioning the story ID. Otherwise the story becomes `review` with the history reason "Done in legacy markdown, no proof found — validate". Never invent dates, points or history.
+
+   **Finished sprints**: when every story of a sprint folder (`project-management/sprints`) is done, move them to `archived_sprints.<sprint-folder>` with `name`, `points_committed`, `points_delivered` and `stories` (`<id>: { status: "done", points }`), as `/bear-workflow:retro --close` does. Unfinished stories get `sprint_id: null`. Keep a single active sprint; ask if unsure.
 
 5. **Initial TDD phase**: 0% tasks done → `red`; 1-99% → `green`; 100% → `refactor` or `done`.
 6. **Generate `sprint-status.yaml`**, one entry per story:
