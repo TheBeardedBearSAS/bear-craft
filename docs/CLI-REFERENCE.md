@@ -179,6 +179,8 @@ npx @the-bearded-bear/bear-craft doctor [target-directory] [--fix]
 
 `--fix` migrates the legacy `Read(**/*credentials*)` and `Read(**/.env.*)` deny rules of `.claude/settings.json` (the latter also blocked `.env.dist` / `.env.example`): it saves a backup of `settings.json` outside the project (`~/.cache/bear-craft/backups/`), removes only those rules and adds the narrower replacements (`Read(**/.env.local)`, `Read(**/.env.prod*)`, … and `Read(**/credentials.json)`, `Read(**/.credentials*)`) when missing. Everything else is preserved; invalid JSON is never rewritten; the command is idempotent.
 
+`doctor` also warns when a `.bmad/lib/*.sh` of the project differs from the shipped one; run `update` to refresh it.
+
 ### Description
 
 Checks the development environment for required and recommended tools:
@@ -229,6 +231,8 @@ npx @the-bearded-bear/bear-craft update [target-directory] [options]
 ### Description
 
 Re-runs install scripts with `--force` to refresh all files. Common rules are always refreshed first, then tech-specific rules. If `--tech` is omitted, the command auto-detects installed technologies from `.claude/references/`.
+
+If the project has a `.bmad/` folder, `update` also refreshes its framework files (`lib/`, `gates/`, `hooks/`, `README.md`, `hooks-config.example.json`). The files it replaces are saved outside the project (`~/.cache/bear-craft/backups/`). Project data (`sprint-status.yaml`, `workflow-status.yaml`, `batch-queue.yaml`, `metrics/`, `docs/`) and files you added are never touched.
 
 ### Examples
 

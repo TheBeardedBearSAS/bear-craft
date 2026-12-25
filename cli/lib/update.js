@@ -24,6 +24,7 @@ import { isCopyInstall } from './copy-install.js';
 import { sprintStatusShapeWarnings } from './sprint-status-check.js';
 import { createBackupDir } from './backup-dir.js';
 import { ensureBackupsIgnored } from './backup-ignore.js';
+import { refreshBmadFramework } from './bmad-framework.js';
 
 /**
  * Copy `.claude/` outside the project (see backup-dir.js: a copy left in the work tree is committed by
@@ -255,6 +256,13 @@ function runUpdate(targetPath, options, cliRoot, deps = {}) {
     } catch (err) {
       console.log(`  ${c.red}[FAIL]${c.reset} Plugins: ${err.message}`);
       anyFailed = true;
+    }
+
+    // 3b. .bmad/ scripts, gates and hooks are ours (project data is not): refresh them, keep what they replace.
+    const bmad = refreshBmadFramework(safeTarget, new Date().toISOString().replace(/[:.]/g, '-'), cliRoot);
+    if (bmad.refreshed.length > 0) {
+      console.log(`  ${c.green}[OK]${c.reset} .bmad/ refreshed (${bmad.refreshed.length} file(s))`);
+      if (bmad.backupDir) console.log(`  ${c.dim}Replaced files saved in ${bmad.backupDir}${c.reset}`);
     }
 
     // 4. Existing settings.json is never rewritten: migrate the legacy credentials deny rule (#284).
