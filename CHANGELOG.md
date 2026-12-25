@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`bear-craft doctor`: sprint drift alerts** on `.bmad/sprint-status.yaml`, with the fix for each: empty tracking while `project-management/` has `US-*.md` files or sprint folders (`[WARN]`), overdue sprint with stories not done (`[WARN]`, count), blocked stories without `blocked_reason` (`[WARN]`, IDs), 10 or more stories in `review` (`[INFO]`). `/bear-workflow:status` (5 languages) documents the same four alerts.
 - **`--keep-user-files`, `--keep-claude-md`** (`install-common-rules.sh` and the technology scripts): with `--force`, keep the files of `.claude/` you wrote or edited (`CLAUDE.md`, `INDEX.md`, `context.yaml`, rules, `project-context.md`). `bear-craft update` uses them.
 - Test `tests/content/infra-versions-coherence.test.mjs`: image tags, `PINNER >=` floors, security floors, tables and README must follow `config/versions.yaml` in `.claude/`, `Infra/i18n/<5 languages>` and the README. Source: freshness audit 2026-12-20 (`docs/audit/` is gitignored).
 
