@@ -157,7 +157,11 @@ EOF
 
 # Run the backlog gate on a copy of the validator next to a fake sprint-status.
 run_backlog_gate() {
-    command -v yq >/dev/null 2>&1 || skip "yq required"
+    if ! command -v yq >/dev/null 2>&1; then
+        # Never skip silently in CI: a missing yq would hide the regression.
+        [ "${CI:-}" != "true" ] || { echo "yq is required in CI" >&2; return 1; }
+        skip "yq required"
+    fi
     local root="$BATS_TEST_TMPDIR/bmad"
     mkdir -p "$root/lib"
     cp "$VALIDATOR" "$root/lib/gate-validator.sh"

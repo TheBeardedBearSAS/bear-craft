@@ -131,7 +131,7 @@ test-%: ## Lance les tests bats pour un outil (ex: make test-tools)
 # .bmad/ lives outside Tools/ — mount the repo root so tests can reach
 # .bmad/lib, .bmad/hooks and Dev/scripts. Explicit target overrides test-%.
 test-bmad: ## Lance les tests bats BMAD (gate-validator + garde anti ((var++)))
-	@docker run --rm -v "$(CURDIR):/mnt" bats/bats:latest /mnt/.bmad/tests/
+	@docker run --rm --entrypoint sh -v "$(CURDIR):/mnt" bats/bats:latest -c 'apk add -q yq && bats /mnt/.bmad/tests/'
 
 test-bats: test-MultiAccount test-StatusLine test-RTK test-AgentTeams test-bmad ## Lance tous les tests bats
 
