@@ -10,6 +10,8 @@ test.describe('Accessibility', () => {
     ['landing page', './'],
     ['doc page', 'en/getting-started/quickstart'],
     ['doc page with code blocks', 'en/guides/01-getting-started'],
+    // Sidebar Reference : sous-groupes imbriqués (lien + caret, et « Tooling » sans lien).
+    ['reference page with nested sidebar groups', 'en/reference/hooks'],
   ];
 
   for (const mode of modes) {

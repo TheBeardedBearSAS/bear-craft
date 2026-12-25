@@ -24,6 +24,8 @@ Système visuel aligné sur [the-bearded-bear.com](https://the-bearded-bear.com/
 
 **Boutons primaires** (identiques dans les deux modes) : fond `#d4a574`, libellé `#1a1a1a` (7,8:1), hover `#e0b68a`, actif `#c98a5a`. Un libellé blanc sur `#d4a574` est interdit (2,2:1).
 
+**Texte courant des docs** : 17px / 1,75, largeur commune 34rem (63-77 caractères mesurés) pour paragraphes, listes et citations ; tableaux, code et filets gardent la pleine colonne. `text-wrap: pretty` (paragraphes) et `balance` (titres).
+
 **Coloration syntaxique** : github-light / github-dark, avec remappage des tokens < 4,5:1 (`.vitepress/config.mts`, transformer `wcag-code-contrast`).
 
 ## Typographie

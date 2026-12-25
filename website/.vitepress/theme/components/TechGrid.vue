@@ -54,7 +54,7 @@ const infraTechs = [
       </div>
       <ul class="tech-grid">
         <li v-for="tech in appTechs.slice(0, VISIBLE)" :key="tech.name" class="tech-card">
-          <img :src="tech.logo" alt="" width="40" height="40" class="tech-logo" loading="lazy" />
+          <span class="tech-logo"><img :src="tech.logo" alt="" width="40" height="40" loading="lazy" /></span>
           <h3>{{ tech.name }}</h3>
           <p>{{ tech.desc }}</p>
         </li>
@@ -63,7 +63,7 @@ const infraTechs = [
         <summary>{{ showAllLabel.replace('{n}', String(appTechs.length)) }}</summary>
         <ul class="tech-grid">
           <li v-for="tech in appTechs.slice(VISIBLE)" :key="tech.name" class="tech-card">
-            <img :src="tech.logo" alt="" width="40" height="40" class="tech-logo" loading="lazy" />
+            <span class="tech-logo"><img :src="tech.logo" alt="" width="40" height="40" loading="lazy" /></span>
             <h3>{{ tech.name }}</h3>
             <p>{{ tech.desc }}</p>
           </li>
@@ -73,7 +73,7 @@ const infraTechs = [
       <h3 class="tech-infra-title">Infrastructure</h3>
       <ul class="tech-grid tech-grid-compact">
         <li v-for="tech in infraTechs" :key="tech.name" class="tech-card">
-          <img :src="tech.logo" alt="" width="40" height="40" class="tech-logo" loading="lazy" />
+          <span class="tech-logo"><img :src="tech.logo" alt="" width="40" height="40" loading="lazy" /></span>
           <h3>{{ tech.name }}</h3>
           <p>{{ tech.desc }}</p>
         </li>
@@ -105,12 +105,24 @@ const infraTechs = [
 .tech-card:hover {
   border-color: var(--bb-accent-border);
 }
-/* Logos monochromes dans la palette (F4), y compris au survol : la couleur
-   d'origine rendrait les logos blancs (Vercel) invisibles sur fond crème. */
+/* Logos monochromes (F4), y compris au survol : la couleur d'origine rendrait les
+   logos blancs (Vercel) invisibles sur crème. Le filtre s'appliquant aussi au fond,
+   la pastille du mode sombre (--bb-logo-chip) est portée par le conteneur, pas par l'img. */
 .tech-logo {
   grid-row: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
+  box-sizing: border-box;
+  padding: var(--bb-logo-pad, 0);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-logo-chip);
+}
+.tech-logo img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   filter: var(--bb-logo-filter);
 }

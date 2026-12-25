@@ -79,6 +79,7 @@
   --bb-glow-1: rgba(212, 165, 116, 0.22);
   --bb-glow-2: rgba(139, 87, 42, 0.1);
   --bb-logo-filter: grayscale(1) brightness(0.45);
+  --bb-logo-chip: transparent;
 
   /* Invariants des deux modes : remplissage d'accent (boutons, curseur) + libellé foncé (7,8:1) */
   --bb-accent-fill: #d4a574;
@@ -143,7 +144,10 @@
   --bb-accent-border: rgba(212, 165, 116, 0.3);
   --bb-glow-1: rgba(212, 165, 116, 0.12);
   --bb-glow-2: rgba(139, 87, 42, 0.18);
-  --bb-logo-filter: grayscale(1) brightness(2.4) contrast(0.8);
+  /* Sombre : le noir ne s'éclaircit pas par filtre → pastille crème + même logo foncé. */
+  --bb-logo-filter: grayscale(1) brightness(0.45);
+  --bb-logo-chip: #e8e0d4;
+  --bb-logo-pad: 0.3rem;
 }
 
 .dark {
@@ -469,7 +473,9 @@ div[class*='language-'] > span.lang {
   .landing-page .nav-mobile-actions { display: flex; }
   .landing-page .grid-3col { grid-template-columns: 1fr; gap: 1rem; }
   .landing-page .grid-2col { grid-template-columns: 1fr; gap: 2.5rem; }
-  .landing-page .cmd { padding-left: 0.875rem; font-size: 0.8125rem; }
+  .landing-page .cmd { flex-wrap: wrap; padding: 0.75rem 0.875rem; font-size: 0.8125rem; }
+  .landing-page .cmd code { flex-basis: calc(100% - 1.5rem); white-space: normal; overflow-wrap: anywhere; }
+  .landing-page .cmd-copy { flex-basis: 100%; }
   .landing-page .hero-ctas .btn { flex: 1 1 100%; }
   .landing-page .method { grid-template-columns: 1fr; gap: 0.5rem; }
   .landing-page .footer-top,
@@ -483,10 +489,12 @@ div[class*='language-'] > span.lang {
    Docs — typographie (critique F15/F16) et finitions (F12)
    ========================================================================== */
 /* Source Sans 3 est plus étroite qu'Inter : à 16px la colonne de 688px donnait
-   94-101 caractères par ligne. 17px + une largeur commune de 37rem (~75 caractères)
+   94-101 caractères par ligne. 17px + une largeur commune de 34rem (mesuré : 63-77 caractères)
    pour le texte courant ; tableaux, code et filets gardent la pleine colonne. */
-.vp-doc p,
-.vp-doc li {
+/* Enfants directs seulement : les blocs ::: tip / warning gardent leur 14px. */
+.vp-doc > div > p,
+.vp-doc > div > ul > li,
+.vp-doc > div > ol > li {
   font-size: 1.0625rem;
   line-height: 1.75;
 }
@@ -494,7 +502,7 @@ div[class*='language-'] > span.lang {
 .vp-doc > div > ul,
 .vp-doc > div > ol,
 .vp-doc > div > blockquote {
-  max-width: 37rem;
+  max-width: 34rem;
 }
 .vp-doc p,
 .vp-doc li {
