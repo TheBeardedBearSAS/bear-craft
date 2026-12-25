@@ -18,6 +18,7 @@ All installation scripts support these options:
 | `--update` | Update existing files only |
 | `--force` | Overwrite all files |
 | `--preserve-config` | Keep CLAUDE.md and project context |
+| `--keep-user-files` | With `--force`, keep the files of `.claude/` you wrote or edited: `CLAUDE.md`, `INDEX.md`, `context.yaml`, rules, `project-context.md` (common and technology scripts) |
 | `--dry-run` | Simulate without changes |
 | `--backup` | Create backup before changes |
 | `--interactive` | Guided installation |

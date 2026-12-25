@@ -261,7 +261,7 @@ cp -r Dev/i18n/$RULES_LANG/Symfony/agents/* ~/my-project/.claude/agents/
 cp -r Dev/i18n/$RULES_LANG/Symfony/commands/* ~/my-project/.claude/commands/bear-symfony/
 ```
 
-The install scripts also generate `CLAUDE.md`, `INDEX.md`, and `context.yaml` automatically.
+The install scripts also generate `CLAUDE.md`, `INDEX.md`, and `context.yaml` automatically. If your project already has its own `.claude/CLAUDE.md`, `INDEX.md` or `context.yaml`, it is kept and the installer tells you so. The files Bear Craft wrote, rules and `project-context.md` included, are listed with their checksum in `.claude/.bear-craft-generated` (commit it): once you edit one, it is yours and `install` and `update` no longer replace it.
 
 ## Installation Result
 

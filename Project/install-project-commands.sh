@@ -14,6 +14,8 @@ lang="en"
 source "${SCRIPT_DIR}/../Dev/scripts/lib/shell-ui.sh"
 source "${SCRIPT_DIR}/../Dev/scripts/lib/stack-profiles.sh"
 source "${SCRIPT_DIR}/../Dev/scripts/lib/legacy-commands.sh"
+source "${SCRIPT_DIR}/../Dev/scripts/lib/generated-files.sh"
+log_warning() { ui_warning "$@"; }
 
 # Parse arguments
 PROJECT_DIR="."
@@ -52,6 +54,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 CLAUDE_DIR="$PROJECT_DIR/.claude"
+if $force; then OVERWRITE_USER_FILES=true; fi
 
 # Get i18n source directory
 get_source_dir() {
@@ -78,6 +81,7 @@ echo ""
 
 # Créer la structure .claude
 if [[ "$plugin_mode" != "true" ]]; then
+    detect_unrecorded_copy "$PROJECT_DIR" project
     mkdir -p "$CLAUDE_DIR/commands/bear-project"
     mkdir -p "$CLAUDE_DIR/commands/bear-gate"
     mkdir -p "$CLAUDE_DIR/agents"
@@ -101,6 +105,7 @@ if [[ "$plugin_mode" != "true" ]]; then
     if ls "$CLAUDE_DIR/commands/"*.md 1>/dev/null 2>&1; then
         ui_info "Migration des anciennes commandes vers commands/bear-project/..."
         mv "$CLAUDE_DIR/commands/"*.md "$CLAUDE_DIR/commands/bear-project/" 2>/dev/null || true
+        UNRECORDED_COPY=true
         ui_success "Migration effectuée"
     fi
 
@@ -110,18 +115,16 @@ if [[ "$plugin_mode" != "true" ]]; then
         CMD_SRC="$SCRIPT_DIR/claude-commands"
     fi
     if [[ -d "$CMD_SRC" ]]; then
-        cp "$CMD_SRC/"*.md "$CLAUDE_DIR/commands/bear-project/" 2>/dev/null || true
-        COMMANDS_COUNT=$(ls -1 "$CMD_SRC/"*.md 2>/dev/null | wc -l)
-        ui_success "$COMMANDS_COUNT project commands copied"
+        copy_shipped_dir "$PROJECT_DIR" commands/bear-project "$CMD_SRC"
+        ui_success "$COPIED_COUNT project commands copied"
     fi
 
 
     # Copy gate commands from i18n source
     GATE_CMD_SRC="$SRC_DIR/Gate/commands"
     if [[ -d "$GATE_CMD_SRC" ]]; then
-        cp "$GATE_CMD_SRC/"*.md "$CLAUDE_DIR/commands/bear-gate/" 2>/dev/null || true
-        GATE_COUNT=$(ls -1 "$GATE_CMD_SRC/"*.md 2>/dev/null | wc -l)
-        ui_success "$GATE_COUNT gate commands copied"
+        copy_shipped_dir "$PROJECT_DIR" commands/bear-gate "$GATE_CMD_SRC"
+        ui_success "$COPIED_COUNT gate commands copied"
     fi
 
     # Delete commands retired from the distribution (config/removed-commands.yaml)
@@ -129,6 +132,7 @@ if [[ "$plugin_mode" != "true" ]]; then
     migrate_legacy_commands "$PROJECT_DIR" project gate
 
     if [[ "$commands_only" = "true" ]]; then
+        warn_kept_user_files "this script again"
         ui_success "Commands refreshed (--commands-only)"
         exit 0
     fi
@@ -139,9 +143,8 @@ if [[ "$plugin_mode" != "true" ]]; then
         AGT_SRC="$SCRIPT_DIR/claude-agents"
     fi
     if [[ -d "$AGT_SRC" ]]; then
-        cp "$AGT_SRC/"*.md "$CLAUDE_DIR/agents/" 2>/dev/null || true
-        AGENTS_COUNT=$(ls -1 "$AGT_SRC/"*.md 2>/dev/null | wc -l)
-        ui_success "$AGENTS_COUNT agents copied"
+        copy_shipped_dir "$PROJECT_DIR" agents "$AGT_SRC"
+        ui_success "$COPIED_COUNT agents copied"
     fi
 
     # Copy templates from i18n source
@@ -150,10 +153,10 @@ if [[ "$plugin_mode" != "true" ]]; then
         TPL_SRC="$SCRIPT_DIR/templates"
     fi
     if [[ -d "$TPL_SRC" ]]; then
-        cp "$TPL_SRC/"*.md "$CLAUDE_DIR/templates/project/" 2>/dev/null || true
-        TEMPLATES_COUNT=$(ls -1 "$TPL_SRC/"*.md 2>/dev/null | wc -l)
-        ui_success "$TEMPLATES_COUNT templates copied"
+        copy_shipped_dir "$PROJECT_DIR" templates/project "$TPL_SRC"
+        ui_success "$COPIED_COUNT templates copied"
     fi
+    warn_kept_user_files "this script again"
 fi
 
 # Render the CLAUDE.md scaffold placeholders from the --tech stack profiles

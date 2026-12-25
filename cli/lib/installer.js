@@ -21,6 +21,7 @@ import {
   resolveInfra,
 } from './plugin-install.js';
 import { migrateLegacyInstall } from './migrate-legacy.js';
+import { isCopyInstall } from './copy-install.js';
 
 /**
  * Detect the preferred language from environment locale variables.
@@ -290,6 +291,9 @@ export async function runInstallation(cli, { CLI_ROOT, VERSION, execFn }) {
     const claudeVersion = ensureClaude(deps);
     console.log(`  ${c.green}[OK]${c.reset} Claude Code ${claudeVersion}`);
 
+    // Before the scripts: on a first installation, a file named like one of ours is the user's.
+    const copyInstall = isCopyInstall(target);
+
     // 1. What the plugins do not carry: rules, references, CLAUDE.md, settings, scaffold…
     let step = 1;
     const total = 2 + installTechs.length + (cli.config.includeProject ? 1 : 0) + (cli.config.includeRtk ? 1 : 0);
@@ -304,11 +308,16 @@ export async function runInstallation(cli, { CLI_ROOT, VERSION, execFn }) {
       ...installTechs.filter((t) => baseLayers.includes(t)),
       ...installTechs.filter((t) => !baseLayers.includes(t)),
     ];
+    let previousLayerWritten = false;
     for (const tech of scriptOrder) {
       const scriptPath = path.join(scriptsDir, `install-${tech}-rules.sh`);
       if (!fs.existsSync(scriptPath)) continue;
+      // A script leaves INDEX.md alone when its references exist: --install when a layer before it wrote INDEX.md.
+      const installed = fs.existsSync(path.join(target, '.claude', 'references', tech));
+      const modeArgs = installed && previousLayerWritten ? ['--install'] : [];
+      previousLayerWritten ||= !installed;
       console.log(`${c.cyan}[${step++}/${total}]${c.reset} Copying ${tech} references...`);
-      runScript(scriptPath, [langArg, '--plugin-mode', target], CLI_ROOT);
+      runScript(scriptPath, [langArg, '--plugin-mode', ...modeArgs, target], CLI_ROOT);
     }
     if (cli.config.includeProject) {
       console.log(`${c.cyan}[${step++}/${total}]${c.reset} Creating the project-management scaffold...`);
@@ -320,6 +329,7 @@ export async function runInstallation(cli, { CLI_ROOT, VERSION, execFn }) {
 
     // 2. Copy-based leftovers of 9.x / 10.0 pre-releases: remove our files, keep the user's.
     migrateLegacyInstall({
+      copyInstall,
       target,
       lang,
       cliRoot: CLI_ROOT,

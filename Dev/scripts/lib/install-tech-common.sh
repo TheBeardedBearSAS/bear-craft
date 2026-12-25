@@ -63,6 +63,8 @@ Options:
     --update        Update common rules only
     --force         Overwrite all files (automatic backup)
     --preserve-config  Preserve CLAUDE.md and INDEX.md with --force
+    --keep-user-files  With --force, keep the files you wrote or edited (CLAUDE.md, project-context.md...)
+    --keep-claude-md   With --force, keep an existing CLAUDE.md
     --dry-run       Show actions without executing them
     --backup        Create backup before changes
     --interactive   Prompt for project values
@@ -115,6 +117,12 @@ copy_i18n_files() {
     if [[ -d "$lang_dir" ]]; then
         find "$lang_dir" -maxdepth 1 -name "$pattern" -type f -exec cp {} "$dest/" \; 2>/dev/null || true
     fi
+}
+
+# Same for a folder the user may have files in (agents, commands, skills...): theirs are kept.
+# Usage: copy_shipped_i18n "$target_dir" "PHP/agents" "agents"
+copy_shipped_i18n() {
+    copy_shipped_dir "$1" "$3" "$I18N_DIR/base/$2" "$I18N_DIR/$lang/$2"
 }
 
 # Copy directory recursively from i18n with base fallback
@@ -241,15 +249,11 @@ copy_generic_skills() {
 
     local count=0
     for skill_name in "${!skill_names[@]}"; do
-        local dest_dir="${target_dir}/.claude/skills/${skill_name}"
-
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy skill: skills/${skill_name}/"
         else
-            mkdir -p "$dest_dir"
             # Base first, then lang overlay
-            [[ -d "$base_skills_dir/$skill_name" ]] && cp "$base_skills_dir/$skill_name/"*.md "$dest_dir/" 2>/dev/null || true
-            [[ -d "$lang_skills_dir/$skill_name" ]] && cp "$lang_skills_dir/$skill_name/"*.md "$dest_dir/" 2>/dev/null || true
+            copy_shipped_dir "$target_dir" "skills/$skill_name" "$base_skills_dir/$skill_name" "$lang_skills_dir/$skill_name"
         fi
         ((count++)) || true
     done
@@ -285,14 +289,10 @@ copy_tech_skills() {
 
     local count=0
     for skill_name in "${!skill_names[@]}"; do
-        local dest_dir="${target_dir}/.claude/skills/${skill_name}"
-
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy skill: skills/${skill_name}/"
         else
-            mkdir -p "$dest_dir"
-            [[ -d "$base_skills_dir/$skill_name" ]] && cp "$base_skills_dir/$skill_name/"*.md "$dest_dir/" 2>/dev/null || true
-            [[ -d "$lang_skills_dir/$skill_name" ]] && cp "$lang_skills_dir/$skill_name/"*.md "$dest_dir/" 2>/dev/null || true
+            copy_shipped_dir "$target_dir" "skills/$skill_name" "$base_skills_dir/$skill_name" "$lang_skills_dir/$skill_name"
         fi
         ((count++)) || true
     done
@@ -305,20 +305,19 @@ copy_tech_skills() {
 copy_templates() {
     local target_dir="$1"
     local dry_run="$2"
-    local dest="${target_dir}/.claude/templates"
 
     if i18n_dir_exists "$TECH_NAME/templates"; then
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: templates/*.md"
         else
-            copy_i18n_files "$TECH_NAME/templates" "$dest" "*.md"
+            copy_shipped_i18n "$target_dir" "$TECH_NAME/templates" templates
             log_success "Templates copied"
         fi
     elif [[ -d "${SCRIPT_DIR}/templates" ]]; then
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: templates/*.md"
         else
-            cp "${SCRIPT_DIR}/templates/"*.md "$dest/" 2>/dev/null || true
+            copy_shipped_dir "$target_dir" templates "${SCRIPT_DIR}/templates"
             log_success "Templates copied"
         fi
     fi
@@ -327,20 +326,19 @@ copy_templates() {
 copy_checklists() {
     local target_dir="$1"
     local dry_run="$2"
-    local dest="${target_dir}/.claude/checklists"
 
     if i18n_dir_exists "$TECH_NAME/checklists"; then
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: checklists/*.md"
         else
-            copy_i18n_files "$TECH_NAME/checklists" "$dest" "*.md"
+            copy_shipped_i18n "$target_dir" "$TECH_NAME/checklists" checklists
             log_success "Checklists copied"
         fi
     elif [[ -d "${SCRIPT_DIR}/checklists" ]]; then
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: checklists/*.md"
         else
-            cp "${SCRIPT_DIR}/checklists/"*.md "$dest/" 2>/dev/null || true
+            copy_shipped_dir "$target_dir" checklists "${SCRIPT_DIR}/checklists"
             log_success "Checklists copied"
         fi
     fi
@@ -355,7 +353,7 @@ copy_commands() {
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: commands/bear-${TECH_NAMESPACE}/*.md"
         else
-            copy_i18n_files "$TECH_NAME/commands" "$dest" "*.md"
+            copy_shipped_i18n "$target_dir" "$TECH_NAME/commands" "commands/bear-${TECH_NAMESPACE}"
             local count
             count=$(find "$dest" -name "*.md" -type f 2>/dev/null | wc -l)
             log_success "${count} commands copied (/bear-${TECH_NAMESPACE}:*)"
@@ -364,7 +362,7 @@ copy_commands() {
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: commands/bear-${TECH_NAMESPACE}/*.md"
         else
-            cp "${SCRIPT_DIR}/claude-commands/${TECH_NAMESPACE}/"*.md "$dest/" 2>/dev/null || true
+            copy_shipped_dir "$target_dir" "commands/bear-${TECH_NAMESPACE}" "${SCRIPT_DIR}/claude-commands/${TECH_NAMESPACE}"
             local count
             count=$(ls -1 "${SCRIPT_DIR}/claude-commands/${TECH_NAMESPACE}/"*.md 2>/dev/null | wc -l)
             log_success "${count} commands copied (/bear-${TECH_NAMESPACE}:*)"
@@ -393,20 +391,19 @@ copy_checks() {
 copy_agents() {
     local target_dir="$1"
     local dry_run="$2"
-    local dest="${target_dir}/.claude/agents"
 
     if i18n_dir_exists "$TECH_NAME/agents"; then
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: agents/*.md"
         else
-            copy_i18n_files "$TECH_NAME/agents" "$dest" "*.md"
+            copy_shipped_i18n "$target_dir" "$TECH_NAME/agents" agents
             log_success "Agents copied"
         fi
     elif [[ -d "${SCRIPT_DIR}/claude-agents" ]]; then
         if [[ "$dry_run" = "true" ]]; then
             log_dry_run "Copy: agents/*.md"
         else
-            cp "${SCRIPT_DIR}/claude-agents/"*.md "$dest/" 2>/dev/null || true
+            copy_shipped_dir "$target_dir" agents "${SCRIPT_DIR}/claude-agents"
             log_success "Agents copied"
         fi
     fi
@@ -443,6 +440,9 @@ install_tcl() {
     local skip_common="${6:-false}"
     local src_dir
     src_dir=$(get_source_dir)
+
+    # Before the folders exist: files of an older installation by copy are recognised by its commands
+    detect_unrecorded_copy "$target_dir" "$TECH_NAMESPACE"
 
     # 1. Create TCL directory structure
     create_tcl_directory_structure "$target_dir" "$TECH_NAMESPACE" "$dry_run"
@@ -486,7 +486,10 @@ install_tcl() {
         if [[ -z "$ctx_template" ]]; then
             ctx_template="${src_dir}/rules/00-project-context.md.template"
         fi
-        if [[ -f "$ctx_template" ]]; then
+        local ctx_name="references/${TECH_NAMESPACE}/project-context.md"
+        if [[ "$preserve_config" = "true" ]] && [[ -f "${target_dir}/.claude/${ctx_name}" ]]; then
+            log_info "project-context.md preserved"
+        elif [[ -f "$ctx_template" ]]; then
             # Échapper \, & et # (délimiteur) : "C# 13" cassait sed (installeur C# en échec)
             local sed_name="${project_name//\\/\\\\}" sed_stack="${tech_stack//\\/\\\\}"
             sed_name="${sed_name//&/\\&}"; sed_name="${sed_name//#/\\#}"
@@ -495,8 +498,13 @@ install_tcl() {
             if [[ ${#TECH_EXTRA_SED_ARGS[@]} -gt 0 ]]; then
                 sed_args+=("${TECH_EXTRA_SED_ARGS[@]}")
             fi
-            sed "${sed_args[@]}" "$ctx_template" > "${target_dir}/.claude/references/${TECH_NAMESPACE}/project-context.md"
-            log_success "project-context.md generated"
+            # The team fills this file: only an untouched one is generated again
+            if may_write_generated "$target_dir" "$ctx_name" "$dry_run" \
+                "$(sed "${sed_args[@]}" "$ctx_template" | generated_checksum)"; then
+                sed "${sed_args[@]}" "$ctx_template" > "${target_dir}/.claude/${ctx_name}"
+                record_generated "$target_dir" "$ctx_name"
+                log_success "project-context.md generated"
+            fi
         fi
     fi
 
@@ -526,13 +534,16 @@ install_tcl() {
 
     # 9. Generate context.yaml
     generate_context_yaml "$target_dir" "$FILE_CONTEXTS" "$dry_run" "$preserve_config"
+
+    # 10. Name the files left as is because they are the user's
+    warn_kept_user_files
 }
 
 # ============================================================================
 # MAIN CLI
 # ============================================================================
 main() {
-    local mode="" force="false" dry_run="false" backup="false" interactive="false" preserve_config="false" skip_common="false" target_dir="."
+    local mode="" force="false" dry_run="false" backup="false" interactive="false" preserve_config="false" keep_user_files="false" skip_common="false" target_dir="."
 
     while [[ $# -gt 0 ]]; do
         case $1 in
@@ -540,6 +551,8 @@ main() {
             --update) mode="update"; shift ;;
             --force) force="true"; shift ;;
             --preserve-config) preserve_config="true"; shift ;;
+            --keep-user-files) keep_user_files="true"; shift ;;
+            --keep-claude-md) KEEP_CLAUDE_MD="true"; shift ;;
             --dry-run) dry_run="true"; shift ;;
             --backup) backup="true"; shift ;;
             --skip-common) skip_common="true"; shift ;;
@@ -552,6 +565,10 @@ main() {
             *) target_dir="$1"; shift ;;
         esac
     done
+
+    if [[ "$force" = "true" ]] && [[ "$keep_user_files" = "false" ]]; then
+        OVERWRITE_USER_FILES="true"
+    fi
 
     load_messages
 
@@ -587,7 +604,7 @@ main() {
             ;;
         update)
             if [[ "$force" = "true" ]]; then
-                log_warning "Force mode: ALL files will be overwritten"
+                [[ "$keep_user_files" = "true" ]] || log_warning "Force mode: ALL files will be overwritten"
                 [[ "$interactive" = "true" ]] && prompt_project_info || { PROJECT_NAME="${PROJECT_NAME:-$(basename "$(cd "$target_dir" && pwd)")}"; TECH_STACK="${TECH_STACK:-${DEFAULT_STACK}}"; }
                 install_tcl "$target_dir" "$PROJECT_NAME" "$TECH_STACK" "$dry_run" "$preserve_config" "$skip_common"
             else
