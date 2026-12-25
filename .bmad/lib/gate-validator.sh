@@ -299,8 +299,8 @@ validate_backlog_story() {
     echo "Validating INVEST for $story_id:"
 
     # Independent: No blocking dependencies
-    local blocked_by=$(yq ".stories.${story_id}.blocked_by // []" "$SPRINT_STATUS_FILE" 2>/dev/null)
-    if [[ "$blocked_by" == "[]" || -z "$blocked_by" ]]; then
+    local dependencies=$(yq ".stories.${story_id}.dependencies // []" "$SPRINT_STATUS_FILE" 2>/dev/null)
+    if [[ "$dependencies" == "[]" || -z "$dependencies" ]]; then
         log_success "  [I] Independent: No blocking dependencies"
         score=$((score + 1))
     else

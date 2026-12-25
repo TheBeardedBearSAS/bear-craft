@@ -18,7 +18,7 @@ invest_criteria:
     description: Story can be developed independently
     checks:
       - type: no_blocking_dependencies
-        field: blocked_by
+        field: dependencies
         allowed_empty: true
       - type: no_circular_dependencies
 

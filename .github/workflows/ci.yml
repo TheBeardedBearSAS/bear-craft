@@ -326,11 +326,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned: v7.0.1
 
-      - name: Install bash and bats
-        run: brew install bash bats-core
+      - name: Install bash, bats and yq
+        run: brew install bash bats-core yq
 
       - name: Run the shell lock tests
-        run: bats .bmad/tests/status-lock.bats .bmad/tests/no-bare-arith-increment.bats
+        run: bats .bmad/tests/status-lock.bats .bmad/tests/no-bare-arith-increment.bats .bmad/tests/gate-validator.bats
 
   trivy:
     name: Trivy CVE Scan
