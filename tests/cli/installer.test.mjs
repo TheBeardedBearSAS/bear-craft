@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import path from 'path';
 import { runInstallation } from '../../cli/lib/installer.js';
 import * as pluginInstall from '../../cli/lib/plugin-install.js';
+import { installBmadFramework } from '../../cli/lib/bmad-framework.js';
 import { migrateLegacyInstall } from '../../cli/lib/migrate-legacy.js';
 
 // Mock child_process.spawnSync (the rules scripts)
@@ -15,6 +16,7 @@ vi.mock('../../cli/lib/plugin-install.js', async (importOriginal) => {
   const actual = await importOriginal();
   return { ...actual, installPlugins: vi.fn(() => ({ ids: ['bear-common@bear-craft'], claudeVersion: '2.1.353' })) };
 });
+vi.mock('../../cli/lib/bmad-framework.js', () => ({ installBmadFramework: vi.fn(() => []) }));
 vi.mock('../../cli/lib/migrate-legacy.js', () => ({ migrateLegacyInstall: vi.fn() }));
 
 // Mock fs — existsSync returns true (script paths always resolve)
@@ -46,6 +48,7 @@ describe('runInstallation', () => {
     spawnSyncMock.mockReturnValue({ status: 0, error: null });
     pluginInstall.installPlugins.mockClear();
     migrateLegacyInstall.mockClear();
+    installBmadFramework.mockClear();
     claudeOk.mockClear();
   });
 
@@ -76,6 +79,11 @@ describe('runInstallation', () => {
     expect(first[0]).toBe('bash');
     expect(first[1][0]).toContain('install-common-rules.sh');
     expect(first[1]).toContain('--plugin-mode');
+  });
+
+  it('ships the .bmad/ framework files (scripts, gates, hooks) into the target', async () => {
+    await runInstallation(makeCli(), ctx);
+    expect(installBmadFramework).toHaveBeenCalledWith('/tmp/test-project', '/fake/root');
   });
 
   it('passes --hooks to the common rules script only when set', async () => {

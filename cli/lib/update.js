@@ -258,10 +258,10 @@ function runUpdate(targetPath, options, cliRoot, deps = {}) {
       anyFailed = true;
     }
 
-    // 3b. .bmad/ scripts, gates and hooks are ours (project data is not): refresh them, keep what they replace.
+    // 3b. .bmad/ scripts, gates and hooks are ours (project data is not): refresh or create them, keep what they replace.
     const bmad = refreshBmadFramework(safeTarget, new Date().toISOString().replace(/[:.]/g, '-'), cliRoot);
     if (bmad.refreshed.length > 0) {
-      console.log(`  ${c.green}[OK]${c.reset} .bmad/ refreshed (${bmad.refreshed.length} file(s))`);
+      console.log(`  ${c.green}[OK]${c.reset} .bmad/ updated (${bmad.refreshed.length} file(s))`);
       if (bmad.backupDir) console.log(`  ${c.dim}Replaced files saved in ${bmad.backupDir}${c.reset}`);
     }
 

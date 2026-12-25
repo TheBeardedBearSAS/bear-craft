@@ -54,6 +54,8 @@ The wizard will guide you through:
 npx @the-bearded-bear/bear-craft install <target-directory> [options]
 ```
 
+`install` copies the `.bmad/` framework files (`lib/`, `gates/`, `hooks/`, `README.md`, `hooks-config.example.json`) that the project lacks; existing files and project data (`sprint-status.yaml`, `workflow-status.yaml`, `batch-queue.yaml`, `metrics/`, `docs/`) are never touched.
+
 ### Options
 
 | Option | Short | Description |
@@ -232,7 +234,7 @@ npx @the-bearded-bear/bear-craft update [target-directory] [options]
 
 Re-runs install scripts with `--force` to refresh all files. Common rules are always refreshed first, then tech-specific rules. If `--tech` is omitted, the command auto-detects installed technologies from `.claude/references/`.
 
-If the project has a `.bmad/` folder, `update` also refreshes its framework files (`lib/`, `gates/`, `hooks/`, `README.md`, `hooks-config.example.json`). The files it replaces are saved outside the project (`~/.cache/bear-craft/backups/`). Project data (`sprint-status.yaml`, `workflow-status.yaml`, `batch-queue.yaml`, `metrics/`, `docs/`) and files you added are never touched.
+`update` also refreshes the `.bmad/` framework files, and creates them if the project has none (`lib/`, `gates/`, `hooks/`, `README.md`, `hooks-config.example.json`). The files it replaces are saved outside the project (`~/.cache/bear-craft/backups/`). Project data (`sprint-status.yaml`, `workflow-status.yaml`, `batch-queue.yaml`, `metrics/`, `docs/`) and files you added are never touched.
 
 ### Examples
 

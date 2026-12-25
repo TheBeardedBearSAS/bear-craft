@@ -364,10 +364,13 @@ function runDoctor(targetPath, deps = {}) {
     warned++;
   }
 
-  // 7e. .bmad/lib scripts older than the shipped ones (never refreshed before `update` did) — warning only
+  // 7e. .bmad/lib scripts missing or older than the shipped ones — warning only
   for (const script of staleBmadScripts(targetPath, deps.cliRoot)) {
+    const state = fs.existsSync(path.join(targetPath, '.bmad', script))
+      ? 'differs from the shipped version'
+      : 'is missing';
     console.log(
-      `  ${c.yellow}[WARN]${c.reset} .bmad/${script} differs from the shipped version — run \`bear-craft update\` to refresh it`
+      `  ${c.yellow}[WARN]${c.reset} .bmad/${script} ${state} — run \`bear-craft update\` to ${state === 'is missing' ? 'create' : 'refresh'} it`
     );
     warned++;
   }
