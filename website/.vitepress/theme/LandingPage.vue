@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref, onUnmounted } from 'vue'
-import { withBase } from 'vitepress'
+import { withBase, useData } from 'vitepress'
 import StatsGrid from './components/StatsGrid.vue'
 import FeatureCard from './components/FeatureCard.vue'
 import TechGrid from './components/TechGrid.vue'
@@ -10,9 +10,43 @@ import TerminalAnimation from './components/TerminalAnimation.vue'
 const currentLang = ref('en')
 const mobileMenuOpen = ref(false)
 const availableLangs = ['en', 'fr', 'es', 'de', 'pt']
+const langOptions = [
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'Français' },
+  { code: 'es', label: 'Español' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'pt', label: 'Português' },
+]
+
+// Theme: same source of truth as the doc pages (VitePress isDark + vitepress-theme-appearance).
+const { isDark } = useData()
+function toggleTheme() {
+  isDark.value = !isDark.value
+}
+
+const INSTALL_CMD = 'npx @the-bearded-bear/bear-craft install . --tech=react'
+const copied = ref(false)
+let copiedTimer = null
+async function copyCmd() {
+  try {
+    await navigator.clipboard.writeText(INSTALL_CMD)
+  } catch {
+    return
+  }
+  copied.value = true
+  clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => { copied.value = false }, 2000)
+}
+onUnmounted(() => clearTimeout(copiedTimer))
 
 const translations = {
   en: {
+    cmd_copy: "Copy",
+    cmd_copied: "Copied",
+    tech_show_all: "Show all {n} stacks",
+    theme_toggle: "Toggle dark mode",
+    term_play: "Play",
+    term_pause: "Pause",
     nav_features: "Features",
     nav_tools: "Tools",
     nav_install: "Install",
@@ -26,9 +60,9 @@ const translations = {
     feat_main_title: "What do you need to scale AI coding?",
     feat_main_desc: "Stop prompting from scratch. Equip Claude with context-aware tools.",
     feat_bmad_title: "BMAD v6 Framework",
-    feat_bmad_desc: "9 Agent-as-Code personas, 5 Quality Gates with thresholds, Status-based routing, and batch processing.",
+    feat_bmad_desc: "Run a full sprint, from backlog to merge — 9 Agent-as-Code personas, 5 Quality Gates with thresholds, status-based routing, and batch processing.",
     feat_ralph_title: "Ralph Wiggum v2.0",
-    feat_ralph_desc: "Adaptive circuit breaker, Claude Code hooks, auto-detection, real-time dashboard, and health monitoring.",
+    feat_ralph_desc: "Let Claude loop until the task is truly done — adaptive circuit breaker, Claude Code hooks, auto-detection, real-time dashboard, and health monitoring.",
     feat_1_title: "Multi-Language Support",
     feat_1_desc: "Native support for English, French, Spanish, German, and Portuguese. Install rules in your team's preferred language.",
     feat_2_title: "Specialized Agents",
@@ -65,14 +99,20 @@ const translations = {
     qs_step3_desc: "Start using slash commands and agents immediately.",
     agents_title: "Who are the AI agents in Bear Craft?",
     agents_desc: "Specialized personas ready to assist you.",
-    footer_copyright: "\u00a9 2026 Bear Craft. MIT License. By The Bearded Bear.",
-    footer_built: "Built for Claude Code by Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 MIT License",
+    footer_built: "Open source by The Bearded Bear, for Claude Code.",
     cta_view_github: "View on GitHub",
     trust_stars_alt: "GitHub stars",
     trust_license_alt: "MIT License",
     trust_changelog: "Changelog",
   },
   fr: {
+    cmd_copy: "Copier",
+    cmd_copied: "Copi\u00e9",
+    tech_show_all: "Voir les {n} stacks",
+    theme_toggle: "Basculer le mode sombre",
+    term_play: "Lecture",
+    term_pause: "Pause",
     nav_features: "Fonctionnalit\u00e9s",
     nav_tools: "Outils",
     nav_install: "Installation",
@@ -86,9 +126,9 @@ const translations = {
     feat_main_title: "De quoi avez-vous besoin pour passer \u00e0 l'\u00e9chelle avec l'IA\u00a0?",
     feat_main_desc: "Arr\u00eatez de prompter de z\u00e9ro. \u00c9quipez Claude d'outils conscients du contexte.",
     feat_bmad_title: "Framework BMAD v6",
-    feat_bmad_desc: "9 agents Agent-as-Code, 5 Quality Gates avec seuils, routage par statut et traitement par lot.",
+    feat_bmad_desc: "Menez un sprint complet, du backlog au merge — 9 personas Agent-as-Code, 5 Quality Gates avec seuils, routage par statut et traitement par lot.",
     feat_ralph_title: "Ralph Wiggum v2.0",
-    feat_ralph_desc: "Circuit breaker adaptatif, hooks Claude Code, auto-d\u00e9tection, dashboard temps r\u00e9el et monitoring.",
+    feat_ralph_desc: "Laissez Claude boucler jusqu'\u00e0 ce que la t\u00e2che soit vraiment termin\u00e9e — circuit breaker adaptatif, hooks Claude Code, auto-d\u00e9tection, dashboard temps r\u00e9el et monitoring.",
     feat_1_title: "Support Multi-Langues",
     feat_1_desc: "Support natif pour l'anglais, le fran\u00e7ais, l'espagnol, l'allemand et le portugais.",
     feat_2_title: "Agents Sp\u00e9cialis\u00e9s",
@@ -125,20 +165,26 @@ const translations = {
     qs_step3_desc: "Commencez imm\u00e9diatement \u00e0 utiliser les commandes slash et les agents.",
     agents_title: "Quels sont les agents IA de Bear Craft ?",
     agents_desc: "Des personas sp\u00e9cialis\u00e9s pr\u00eats \u00e0 vous aider.",
-    footer_copyright: "\u00a9 2026 Bear Craft. Licence MIT. Par The Bearded Bear.",
-    footer_built: "Con\u00e7u pour Claude Code par Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 Licence MIT",
+    footer_built: "Open source par The Bearded Bear, pour Claude Code.",
     cta_view_github: "Voir sur GitHub",
     trust_stars_alt: "\u00c9toiles GitHub",
     trust_license_alt: "Licence MIT",
     trust_changelog: "Journal des modifications",
   },
   es: {
+    cmd_copy: "Copiar",
+    cmd_copied: "Copiado",
+    tech_show_all: "Ver los {n} stacks",
+    theme_toggle: "Cambiar modo oscuro",
+    term_play: "Reproducir",
+    term_pause: "Pausa",
     nav_features: "Caracter\u00edsticas", nav_tools: "Herramientas", nav_install: "Instalaci\u00f3n", nav_tech: "Tecnolog\u00edas",
     hero_badge: "v11.2.1 - Claude Code 2.1.353", hero_title_1: "Potencia", hero_title_2: "con Conocimiento Experto",
     hero_desc: "Un marco integral para el desarrollo asistido por IA.", cta_get_started: "Empezar", cta_docs: "Documentaci\u00f3n",
     feat_main_title: "¿Qué necesitas para escalar con IA?", feat_main_desc: "Equipa a Claude con herramientas conscientes del contexto.",
-    feat_bmad_title: "Framework BMAD v6", feat_bmad_desc: "9 agentes Agent-as-Code, 5 Quality Gates.",
-    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Circuit breaker adaptativo, hooks Claude Code.",
+    feat_bmad_title: "Framework BMAD v6", feat_bmad_desc: "Ejecuta un sprint completo, del backlog al merge — 9 agentes Agent-as-Code, 5 Quality Gates.",
+    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Deja que Claude itere hasta que la tarea est\u00e9 realmente terminada — circuit breaker adaptativo, hooks Claude Code.",
     feat_1_title: "Soporte Multi-Idioma", feat_1_desc: "Soporte nativo para 5 idiomas.",
     feat_2_title: "Agentes Especializados", feat_2_desc: "Despliega revisores, arquitectos y entrenadores virtuales.",
     feat_skills_title: "55 Skills", feat_skills_desc: "Mejores pr\u00e1cticas en formato oficial de Claude Code.",
@@ -158,16 +204,22 @@ const translations = {
     qs_lang_note: "Soporta: en, fr, es, de, pt",
     qs_step3_title: "Usar en Claude Code", qs_step3_desc: "Comienza a usar comandos slash.",
     agents_title: "¿Quiénes son los agentes de IA de Bear Craft?", agents_desc: "Personas especializadas.",
-    footer_copyright: "\u00a9 2026 Bear Craft. Licencia MIT. Por The Bearded Bear.", footer_built: "Creado para Claude Code por Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 Licencia MIT", footer_built: "C\u00f3digo abierto por The Bearded Bear, para Claude Code.",
     cta_view_github: "Ver en GitHub", trust_stars_alt: "Estrellas de GitHub", trust_license_alt: "Licencia MIT", trust_changelog: "Registro de cambios",
   },
   de: {
+    cmd_copy: "Kopieren",
+    cmd_copied: "Kopiert",
+    tech_show_all: "Alle {n} Stacks anzeigen",
+    theme_toggle: "Dunkelmodus umschalten",
+    term_play: "Abspielen",
+    term_pause: "Pause",
     nav_features: "Funktionen", nav_tools: "Werkzeuge", nav_install: "Installation", nav_tech: "Technologien",
     hero_badge: "v11.2.1 - Claude Code 2.1.353", hero_title_1: "Laden Sie", hero_title_2: "mit Expertenwissen auf",
     hero_desc: "Ein umfassendes Framework f\u00fcr KI-gest\u00fctzte Entwicklung.", cta_get_started: "Loslegen", cta_docs: "Dokumentation",
     feat_main_title: "Was brauchen Sie, um KI-gest\u00fctzte Entwicklung zu skalieren?", feat_main_desc: "Statten Sie Claude mit kontextbezogenen Tools aus.",
-    feat_bmad_title: "BMAD v6 Framework", feat_bmad_desc: "9 Agent-as-Code Personas, 5 Quality Gates.",
-    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Adaptiver Circuit Breaker, Claude Code Hooks.",
+    feat_bmad_title: "BMAD v6 Framework", feat_bmad_desc: "Ein kompletter Sprint, vom Backlog bis zum Merge — 9 Agent-as-Code Personas, 5 Quality Gates.",
+    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Lassen Sie Claude iterieren, bis die Aufgabe wirklich erledigt ist — adaptiver Circuit Breaker, Claude Code Hooks.",
     feat_1_title: "Mehrsprachige Unterst\u00fctzung", feat_1_desc: "Native Unterst\u00fctzung f\u00fcr 5 Sprachen.",
     feat_2_title: "Spezialisierte Agenten", feat_2_desc: "Virtuelle Reviewer, Architekten und Coaches.",
     feat_skills_title: "55 Skills", feat_skills_desc: "Best Practices im offiziellen Claude Code Format.",
@@ -187,16 +239,22 @@ const translations = {
     qs_lang_note: "Unterst\u00fctzt: en, fr, es, de, pt",
     qs_step3_title: "In Claude Code verwenden", qs_step3_desc: "Slash-Befehle und Agenten nutzen.",
     agents_title: "Wer sind die KI-Agenten von Bear Craft?", agents_desc: "Spezialisierte Personas.",
-    footer_copyright: "\u00a9 2026 Bear Craft. MIT Lizenz. Von The Bearded Bear.", footer_built: "Entwickelt f\u00fcr Claude Code von Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 MIT-Lizenz", footer_built: "Open Source von The Bearded Bear, f\u00fcr Claude Code.",
     cta_view_github: "Auf GitHub ansehen", trust_stars_alt: "GitHub Sterne", trust_license_alt: "MIT-Lizenz", trust_changelog: "\u00c4nderungsprotokoll",
   },
   pt: {
+    cmd_copy: "Copiar",
+    cmd_copied: "Copiado",
+    tech_show_all: "Ver os {n} stacks",
+    theme_toggle: "Alternar modo escuro",
+    term_play: "Reproduzir",
+    term_pause: "Pausar",
     nav_features: "Funcionalidades", nav_tools: "Ferramentas", nav_install: "Instala\u00e7\u00e3o", nav_tech: "Tecnologias",
     hero_badge: "v11.2.1 - Claude Code 2.1.353", hero_title_1: "Turbine o", hero_title_2: "com Conhecimento Especializado",
     hero_desc: "Um framework abrangente para desenvolvimento assistido por IA.", cta_get_started: "Come\u00e7ar", cta_docs: "Documenta\u00e7\u00e3o",
     feat_main_title: "O que você precisa para escalar com IA?", feat_main_desc: "Equipe o Claude com ferramentas conscientes do contexto.",
-    feat_bmad_title: "Framework BMAD v6", feat_bmad_desc: "9 agentes Agent-as-Code, 5 Quality Gates.",
-    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Circuit breaker adaptativo, hooks Claude Code.",
+    feat_bmad_title: "Framework BMAD v6", feat_bmad_desc: "Execute um sprint completo, do backlog ao merge — 9 agentes Agent-as-Code, 5 Quality Gates.",
+    feat_ralph_title: "Ralph Wiggum v2.0", feat_ralph_desc: "Deixe o Claude iterar at\u00e9 a tarefa estar realmente conclu\u00edda — circuit breaker adaptativo, hooks Claude Code.",
     feat_1_title: "Suporte Multi-Idioma", feat_1_desc: "Suporte nativo para 5 idiomas.",
     feat_2_title: "Agentes Especializados", feat_2_desc: "Implante revisores, arquitetos e treinadores virtuais.",
     feat_skills_title: "55 Skills", feat_skills_desc: "Melhores pr\u00e1ticas no formato oficial do Claude Code.",
@@ -216,7 +274,7 @@ const translations = {
     qs_lang_note: "Suporta: en, fr, es, de, pt",
     qs_step3_title: "Usar no Claude Code", qs_step3_desc: "Comece a usar comandos slash.",
     agents_title: "Quem s\u00e3o os agentes de IA do Bear Craft?", agents_desc: "Personas especializadas.",
-    footer_copyright: "\u00a9 2026 Bear Craft. Licen\u00e7a MIT. Por The Bearded Bear.", footer_built: "Constru\u00eddo para Claude Code por Anthropic",
+    footer_copyright: "\u00a9 2026 Bear Craft \u00b7 Licen\u00e7a MIT", footer_built: "C\u00f3digo aberto por The Bearded Bear, para Claude Code.",
     cta_view_github: "Ver no GitHub", trust_stars_alt: "Estrelas do GitHub", trust_license_alt: "Licen\u00e7a MIT", trust_changelog: "Registro de altera\u00e7\u00f5es",
   },
 }
@@ -257,267 +315,229 @@ onMounted(() => {
 
 <template>
   <a href="#main" class="skip-link">Skip to main content</a>
-  <div class="landing-page" style="background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif;">
+  <div class="landing-page">
     <!-- Navigation -->
-    <nav style="position: fixed; width: 100%; z-index: 50; top: 0; left: 0; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(15,23,42,0.8); backdrop-filter: blur(12px);">
-      <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
-        <div style="display: flex; align-items: center; justify-content: space-between; height: 4rem;">
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-            <span style="font-weight: 700; font-size: 1.25rem; letter-spacing: -0.025em;">Bear Craft</span>
-          </div>
-          <div class="nav-links" style="display: flex; align-items: center; gap: 1rem;">
-            <a :href="'#features'" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_features') }}</a>
-            <a :href="'#tools'" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_tools') }}</a>
-            <a :href="'#install'" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_install') }}</a>
-            <a :href="'#technologies'" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('nav_tech') }}</a>
-            <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.75rem;">{{ t('cta_docs') }}</a>
-            <select :value="currentLang" @change="changeLanguage($event.target.value)" aria-label="Select language" style="background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.375rem; padding: 0.25rem 0.5rem; font-size: 0.875rem; cursor: pointer;">
-              <option value="en" style="background: #1e293b;">English</option>
-              <option value="fr" style="background: #1e293b;">Français</option>
-              <option value="es" style="background: #1e293b;">Español</option>
-              <option value="de" style="background: #1e293b;">Deutsch</option>
-              <option value="pt" style="background: #1e293b;">Português</option>
-            </select>
-            <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" aria-label="GitHub repository" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.375rem; color: white; text-decoration: none; font-size: 0.875rem;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              GitHub
-            </a>
-          </div>
-          <button class="mobile-menu-btn" @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Menu" style="display: none; background: none; border: none; color: white; cursor: pointer; padding: 0.5rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    <nav class="nav">
+      <div class="bb-container nav-inner">
+        <a :href="withBase('/')" class="brand">
+          <img :src="withBase('/logo-bear.webp')" alt="" width="32" height="32" />
+          <span>Bear Craft</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">{{ t('nav_features') }}</a>
+          <a href="#tools">{{ t('nav_tools') }}</a>
+          <a href="#install">{{ t('nav_install') }}</a>
+          <a href="#technologies">{{ t('nav_tech') }}</a>
+          <a :href="withBase('/' + currentLang + '/getting-started/quickstart')">{{ t('cta_docs') }}</a>
+          <select :value="currentLang" @change="changeLanguage($event.target.value)" aria-label="Select language" class="lang-select">
+            <option v-for="l in langOptions" :key="l.code" :value="l.code">{{ l.label }}</option>
+          </select>
+          <button type="button" class="icon-btn theme-toggle" :aria-label="t('theme_toggle')" @click="toggleTheme">
+            <svg class="icon-sun" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon-moon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" rel="noopener" aria-label="GitHub repository" class="btn btn-ghost btn-sm">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="nav-mobile-actions">
+          <button type="button" class="icon-btn theme-toggle" :aria-label="t('theme_toggle')" @click="toggleTheme">
+            <svg class="icon-sun" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon-moon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" class="icon-btn mobile-menu-btn" @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Menu" :aria-expanded="mobileMenuOpen">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           </button>
         </div>
       </div>
     </nav>
     <!-- Mobile menu -->
-    <div v-if="mobileMenuOpen" class="mobile-menu" style="position: fixed; top: 4rem; left: 0; right: 0; z-index: 49; background: rgba(15,23,42,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1rem 1.5rem; display: none;">
-      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-        <a href="#features" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_features') }}</a>
-        <a href="#tools" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_tools') }}</a>
-        <a href="#install" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_install') }}</a>
-        <a href="#technologies" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('nav_tech') }}</a>
-        <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" @click="mobileMenuOpen = false" style="color: #94a3b8; text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0;">{{ t('cta_docs') }}</a>
-        <select :value="currentLang" @change="changeLanguage($event.target.value)" aria-label="Select language" style="background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.375rem; padding: 0.5rem; font-size: 0.875rem; cursor: pointer; width: 100%;">
-          <option value="en" style="background: #1e293b;">English</option>
-          <option value="fr" style="background: #1e293b;">Français</option>
-          <option value="es" style="background: #1e293b;">Español</option>
-          <option value="de" style="background: #1e293b;">Deutsch</option>
-          <option value="pt" style="background: #1e293b;">Português</option>
-        </select>
-        <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; color: #94a3b8; text-decoration: none; font-size: 0.875rem;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          GitHub
-        </a>
-      </div>
+    <div v-if="mobileMenuOpen" class="mobile-menu">
+      <a href="#features" @click="mobileMenuOpen = false">{{ t('nav_features') }}</a>
+      <a href="#tools" @click="mobileMenuOpen = false">{{ t('nav_tools') }}</a>
+      <a href="#install" @click="mobileMenuOpen = false">{{ t('nav_install') }}</a>
+      <a href="#technologies" @click="mobileMenuOpen = false">{{ t('nav_tech') }}</a>
+      <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" @click="mobileMenuOpen = false">{{ t('cta_docs') }}</a>
+      <select :value="currentLang" @change="changeLanguage($event.target.value)" aria-label="Select language" class="lang-select">
+        <option v-for="l in langOptions" :key="l.code" :value="l.code">{{ l.label }}</option>
+      </select>
+      <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" rel="noopener">GitHub</a>
     </div>
 
     <main id="main">
-    <!-- Hero Section -->
-    <div style="position: relative; padding: 10rem 0 5rem; overflow: hidden;">
-      <div style="position: absolute; top: 10%; left: 20%; width: 18rem; height: 18rem; background: rgba(124,58,237,0.2); border-radius: 50%; filter: blur(100px);"></div>
-      <div style="position: absolute; bottom: 10%; right: 20%; width: 24rem; height: 24rem; background: rgba(37,99,235,0.1); border-radius: 50%; filter: blur(100px);"></div>
+      <!-- Hero -->
+      <header class="hero">
+        <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+        <div class="bb-container hero-inner">
+          <a :href="withBase('/en/changelog')" class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            {{ t('hero_badge') }}
+          </a>
+          <h1>
+            {{ t('hero_title_1') }} <span class="accent-word">Claude Code</span><br>
+            {{ t('hero_title_2') }}
+          </h1>
+          <p class="hero-desc">{{ t('hero_desc') }}</p>
 
-      <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; text-align: center; position: relative;">
-        <div style="display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; border-radius: 9999px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: #c4b5fd; font-size: 0.75rem; font-weight: 500; margin-bottom: 1.5rem;">
-          <span style="display: flex; height: 0.5rem; width: 0.5rem; border-radius: 50%; background: #a78bfa; margin-right: 0.5rem; animation: pulse 2s infinite;"></span>
-          {{ t('hero_badge') }}
+          <div class="cmd bb-dark-scope">
+            <span class="cmd-prompt" aria-hidden="true">$</span>
+            <code>{{ INSTALL_CMD }}</code>
+            <button type="button" class="cmd-copy" @click="copyCmd">
+              {{ copied ? t('cmd_copied') : t('cmd_copy') }}
+            </button>
+          </div>
+          <p class="sr-only" aria-live="polite">{{ copied ? t('cmd_copied') : '' }}</p>
+
+          <div class="hero-ctas">
+            <a href="#quickstart" class="btn btn-primary btn-lg">
+              {{ t('cta_get_started') }}
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              {{ t('cta_view_github') }}
+            </a>
+          </div>
+
+          <StatsGrid />
         </div>
+      </header>
 
-        <div style="display: flex; justify-content: center; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
-          <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; line-height: 0;">
-            <img src="https://img.shields.io/github/stars/TheBeardedBearSAS/bear-craft?style=social" :alt="t('trust_stars_alt')" width="110" height="20" loading="lazy" style="display: block;" />
-          </a>
-          <a href="https://github.com/TheBeardedBearSAS/bear-craft/blob/main/LICENSE" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; line-height: 0;">
-            <img src="https://img.shields.io/badge/license-MIT-blue" :alt="t('trust_license_alt')" width="86" height="20" loading="lazy" style="display: block;" />
-          </a>
-          <a :href="withBase('/en/changelog')" style="display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; background: rgba(255,255,255,0.05); border-radius: 0.25rem; font-size: 0.75rem; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
-            {{ t('trust_changelog') }}
-          </a>
+      <!-- Features -->
+      <section id="features" class="bb-section bb-section-alt">
+        <div class="bb-container">
+          <div class="bb-section-head">
+            <h2>{{ t('feat_main_title') }}</h2>
+            <p>{{ t('feat_main_desc') }}</p>
+          </div>
+          <div class="grid-3col">
+            <FeatureCard icon="git-branch" color="accent" :title="t('feat_bmad_title')" :desc="t('feat_bmad_desc')" />
+            <FeatureCard icon="repeat" color="clay" :title="t('feat_ralph_title')" :desc="t('feat_ralph_desc')" />
+            <FeatureCard icon="globe" color="sand" :title="t('feat_1_title')" :desc="t('feat_1_desc')" />
+            <FeatureCard icon="bot" color="accent" :title="t('feat_2_title')" :desc="t('feat_2_desc')" />
+            <FeatureCard icon="sparkles" color="success" :title="t('feat_skills_title')" :desc="t('feat_skills_desc')" />
+            <FeatureCard icon="zap" color="clay" :title="t('feat_3_title')" :desc="t('feat_3_desc')" />
+          </div>
         </div>
+      </section>
 
-        <h1 style="font-size: 3.75rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 1.5rem; line-height: 1.1;">
-          {{ t('hero_title_1') }} <span style="background: linear-gradient(to right, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Claude Code</span><br>
-          {{ t('hero_title_2') }}
-        </h1>
-
-        <p style="margin-top: 1rem; max-width: 42rem; margin-left: auto; margin-right: auto; font-size: 1.25rem; color: #94a3b8;">
-          {{ t('hero_desc') }}
-        </p>
-
-        <div style="margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-          <a href="#quickstart" class="hero-cta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0.75rem 2rem; background: #7c3aed; color: white; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 1.125rem; box-shadow: 0 4px 14px rgba(139,92,246,0.3);">
-            {{ t('cta_get_started') }}
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 0.5rem;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-          <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" rel="noopener" class="hero-cta" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; box-sizing: border-box; padding: 0.75rem 2rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #cbd5e1; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 1.125rem; backdrop-filter: blur(4px);">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            {{ t('cta_view_github') }}
-          </a>
-          <a :href="withBase('/' + currentLang + '/getting-started/quickstart')" class="hero-cta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0.75rem 2rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #cbd5e1; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 1.125rem; backdrop-filter: blur(4px);">
-            {{ t('cta_docs') }}
-          </a>
-        </div>
-
-        <StatsGrid />
-      </div>
-    </div>
-
-    <!-- Features -->
-    <section id="features" style="padding: 5rem 0; background: #1e293b;">
-      <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
-        <div style="text-align: center; margin-bottom: 4rem;">
-          <h2 style="font-size: 2.25rem; font-weight: 700; color: white;">{{ t('feat_main_title') }}</h2>
-          <p style="margin-top: 1rem; font-size: 1.25rem; color: #94a3b8;">{{ t('feat_main_desc') }}</p>
-        </div>
-        <div class="grid-3col" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
-          <FeatureCard icon="git-branch" color="cyan" :badge="'v10.0.0'" :title="t('feat_bmad_title')" :desc="t('feat_bmad_desc')" />
-          <FeatureCard icon="repeat" color="orange" :badge="'v10.0.0'" :title="t('feat_ralph_title')" :desc="t('feat_ralph_desc')" />
-          <FeatureCard icon="globe" color="brand" :title="t('feat_1_title')" :desc="t('feat_1_desc')" />
-          <FeatureCard icon="bot" color="blue" :title="t('feat_2_title')" :desc="t('feat_2_desc')" />
-          <FeatureCard icon="sparkles" color="emerald" :title="t('feat_skills_title')" :desc="t('feat_skills_desc')" />
-          <FeatureCard icon="zap" color="pink" :title="t('feat_3_title')" :desc="t('feat_3_desc')" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Developer Tools Section -->
-    <section id="tools" style="padding: 5rem 0; background: #0f172a; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);">
-      <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
-        <div class="grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+      <!-- Developer Tools -->
+      <section id="tools" class="bb-section bb-section-ruled">
+        <div class="bb-container grid-2col">
           <div>
-            <h2 style="font-size: 2.25rem; font-weight: 700; color: white; margin-bottom: 1rem;">{{ t('tools_title') }}</h2>
-            <p style="font-size: 1.25rem; color: #94a3b8; margin-bottom: 2rem;">{{ t('tools_desc') }}</p>
-            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-              <div style="display: flex; gap: 1rem;">
-                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(139,92,246,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
-                </div>
+            <h2 class="section-title">{{ t('tools_title') }}</h2>
+            <p class="section-lead">{{ t('tools_desc') }}</p>
+            <ul class="tool-list">
+              <li>
+                <span class="tool-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span>
                 <div>
-                  <h3 style="font-size: 1.125rem; font-weight: 600; color: white;">{{ t('tool_status_title') }}</h3>
-                  <p style="color: #94a3b8;">{{ t('tool_status_desc') }}</p>
+                  <h3>{{ t('tool_status_title') }}</h3>
+                  <p>{{ t('tool_status_desc') }}</p>
                 </div>
-              </div>
-              <div style="display: flex; gap: 1rem;">
-                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(59,130,246,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
+              </li>
+              <li>
+                <span class="tool-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
                 <div>
-                  <h3 style="font-size: 1.125rem; font-weight: 600; color: white;">{{ t('tool_account_title') }}</h3>
-                  <p style="color: #94a3b8;">{{ t('tool_account_desc') }}</p>
+                  <h3>{{ t('tool_account_title') }}</h3>
+                  <p>{{ t('tool_account_desc') }}</p>
                 </div>
-              </div>
-              <div style="display: flex; gap: 1rem;">
-                <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(249,115,22,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
-                </div>
+              </li>
+              <li>
+                <span class="tool-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
                 <div>
-                  <h3 style="font-size: 1.125rem; font-weight: 600; color: white;">{{ t('tool_ralph_title') }}</h3>
-                  <p style="color: #94a3b8;">{{ t('tool_ralph_desc') }}</p>
+                  <h3>{{ t('tool_ralph_title') }}</h3>
+                  <p>{{ t('tool_ralph_desc') }}</p>
                 </div>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
           <TerminalAnimation :lang="currentLang" :t="t" />
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Quick Start -->
-    <section id="quickstart" style="padding: 6rem 0 3rem; background: #1e293b;">
-      <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
-        <div class="grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+      <!-- Quick Start -->
+      <section id="quickstart" class="bb-section bb-section-alt">
+        <div class="bb-container grid-2col">
           <div>
-            <h2 style="font-size: 2.25rem; font-weight: 700; color: white; margin-bottom: 1.5rem;">{{ t('qs_title') }}</h2>
-            <div style="display: flex; flex-direction: column; gap: 2rem;">
-              <div v-for="(step, i) in [
+            <h2 class="section-title">{{ t('qs_title') }}</h2>
+            <ol class="steps">
+              <li v-for="(step, i) in [
                 { title: t('qs_step1_title'), desc: t('qs_step1_desc') },
                 { title: t('qs_step2_title'), desc: t('qs_step2_desc') },
                 { title: t('qs_step3_title'), desc: t('qs_step3_desc') },
-              ]" :key="i" style="display: flex;">
-                <div style="flex-shrink: 0;">
-                  <div style="display: flex; align-items: center; justify-content: center; height: 2.5rem; width: 2.5rem; border-radius: 50%; background: #7c3aed; color: white; font-weight: 700;">{{ i + 1 }}</div>
-                </div>
-                <div style="margin-left: 1rem;">
-                  <h3 style="font-size: 1.125rem; font-weight: 500; color: white;">{{ step.title }}</h3>
-                  <p style="margin-top: 0.5rem; color: #94a3b8;">{{ step.desc }}</p>
-                  <div v-if="i === 1" style="margin-top: 0.5rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; background: rgba(255,255,255,0.05); border-radius: 0.25rem; font-size: 0.75rem; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.05);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              ]" :key="i">
+                <span class="step-num" aria-hidden="true">{{ i + 1 }}</span>
+                <div>
+                  <h3>{{ step.title }}</h3>
+                  <p>{{ step.desc }}</p>
+                  <span v-if="i === 1" class="chip">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                     {{ t('qs_lang_note') }}
-                  </div>
+                  </span>
                 </div>
-              </div>
-            </div>
+              </li>
+            </ol>
           </div>
-          <!-- Quick Start Terminal -->
-          <div style="position: relative;">
-            <div style="background: #1e1e1e; border: 1px solid #333; border-radius: 0.5rem; overflow: hidden; box-shadow: 0 20px 25px rgba(0,0,0,0.5);">
-              <div style="background: #252526; padding: 0.5rem 0.75rem; border-bottom: 1px solid #333; display: flex; gap: 6px;">
-                <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56;"></div>
-                <div style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></div>
-                <div style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></div>
-              </div>
-              <div style="padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; color: #cbd5e1; min-height: 280px;">
-                <div style="margin-bottom: 0.75rem;">
-                  <span style="color: #94a3b8;">$</span> <span style="color: #e2e8f0;">npx @the-bearded-bear/bear-craft install . --tech=react --lang=fr</span>
-                </div>
-                <div style="color: #4ade80; margin-bottom: 0.25rem;">Installing React rules (French)... Done</div>
-                <div style="color: #94a3b8; margin-bottom: 0.75rem;">Installing Templates... Done</div>
-                <div style="margin-bottom: 0.75rem;">
-                  <span style="color: #94a3b8;">$</span> <span style="color: #e2e8f0;">npx @the-bearded-bear/bear-craft install-tools</span>
-                </div>
-                <div style="color: #4ade80; margin-bottom: 0.75rem;">Installing StatusLine... Done</div>
-                <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(15,23,42,0.8); border-radius: 0.375rem; border: 1px solid rgba(255,255,255,0.1);">
-                  <span style="color: #c084fc;">User:</span> <span style="color: #e2e8f0;">/bear-react:generate-component Button</span><br>
-                  <span style="color: #60a5fa;">Claude:</span> <span style="color: #94a3b8;">I'll generate a Button component using your project's React standards...</span>
-                </div>
+          <div class="window bb-dark-scope">
+            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="window-body">
+              <div class="w-line"><span class="w-prompt">$</span> <span class="w-strong">npx @the-bearded-bear/bear-craft install . --tech=react --lang=fr</span></div>
+              <div class="w-ok">Installing React rules (French)... Done</div>
+              <div class="w-muted w-gap">Installing Templates... Done</div>
+              <div class="w-line"><span class="w-prompt">$</span> <span class="w-strong">npx @the-bearded-bear/bear-craft install-tools</span></div>
+              <div class="w-ok w-gap">Installing StatusLine... Done</div>
+              <div class="w-chat">
+                <span class="w-user">User:</span> <span class="w-strong">/bear-react:generate-component Button</span><br>
+                <span class="w-claude">Claude:</span> <span class="w-muted">I'll generate a Button component using your project's React standards...</span>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Installation Methods -->
-    <section id="install" style="padding: 4rem 0; background: #0f172a; border-top: 1px solid rgba(255,255,255,0.05);">
-      <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
-        <h3 style="font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 2rem; text-align: center;">{{ t('install_methods_title') }}</h3>
-        <div class="grid-3col" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
-          <div v-for="method in [
-            { title: t('install_method_1_title'), desc: t('install_method_1_desc'), cmd: 'make install-symfony TARGET=~/proj', color: '#8b5cf6' },
-            { title: t('install_method_2_title'), desc: t('install_method_2_desc'), cmd: 'make config-install PROJECT=mono', color: '#3b82f6' },
-            { title: t('install_method_3_title'), desc: t('install_method_3_desc'), cmd: './scripts/install-rules.sh ...', color: '#22c55e' },
-          ]" :key="method.title" style="padding: 1.5rem; background: rgba(30,41,59,0.5); border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.05);">
-            <h4 style="font-weight: 700; color: white; margin-bottom: 0.5rem;">{{ method.title }}</h4>
-            <p style="font-size: 0.875rem; color: #94a3b8; margin-bottom: 1rem; min-height: 2.5rem;">{{ method.desc }}</p>
-            <div style="background: rgba(0,0,0,0.5); padding: 0.75rem; border-radius: 0.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #cbd5e1;">
-              {{ method.cmd }}
+      <!-- Installation -->
+      <section id="install" class="bb-section bb-section-ruled">
+        <div class="bb-container install">
+          <h2 class="section-title">{{ t('install_methods_title') }}</h2>
+          <dl class="methods">
+            <div v-for="method in [
+              { title: t('install_method_1_title'), desc: t('install_method_1_desc'), cmd: 'make install-symfony TARGET=~/proj' },
+              { title: t('install_method_2_title'), desc: t('install_method_2_desc'), cmd: 'make config-install PROJECT=mono' },
+              { title: t('install_method_3_title'), desc: t('install_method_3_desc'), cmd: './scripts/install-rules.sh ...' },
+            ]" :key="method.title" class="method">
+              <dt>{{ method.title }}</dt>
+              <dd>
+                <span>{{ method.desc }}</span>
+                <code>{{ method.cmd }}</code>
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Technologies -->
-    <TechGrid :title="t('tech_title')" :desc="t('tech_desc')" />
+      <TechGrid :title="t('tech_title')" :desc="t('tech_desc')" :show-all-label="t('tech_show_all')" />
 
-    <!-- Agents -->
-    <AgentShowcase :title="t('agents_title')" :desc="t('agents_desc')" />
+      <AgentShowcase :title="t('agents_title')" :desc="t('agents_desc')" />
 
     </main>
-    <!-- Footer -->
-    <footer style="background: #0f172a; border-top: 1px solid rgba(255,255,255,0.1); padding: 4rem 0 2rem;">
-      <div style="max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-            <span style="font-weight: 700; font-size: 1.25rem;">Bear Craft</span>
-          </div>
-          <a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" aria-label="GitHub repository" style="color: #94a3b8; text-decoration: none;">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+
+    <footer class="footer">
+      <div class="bb-container">
+        <div class="footer-top">
+          <a :href="withBase('/')" class="brand">
+            <img :src="withBase('/logo-bear.webp')" alt="" width="24" height="24" />
+            <span>Bear Craft</span>
           </a>
+          <ul class="footer-links">
+            <li><a :href="withBase('/' + currentLang + '/getting-started/quickstart')">{{ t('cta_docs') }}</a></li>
+            <li><a href="https://github.com/TheBeardedBearSAS/bear-craft" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a :href="withBase('/en/changelog')">{{ t('trust_changelog') }}</a></li>
+            <li><a href="https://github.com/TheBeardedBearSAS/bear-craft/blob/main/LICENSE" target="_blank" rel="noopener">{{ t('trust_license_alt') }}</a></li>
+          </ul>
         </div>
-        <div class="footer-row" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: #94a3b8;">
+        <div class="footer-row">
           <p>{{ t('footer_copyright') }}</p>
           <p>{{ t('footer_built') }}</p>
         </div>
@@ -527,80 +547,9 @@ onMounted(() => {
 </template>
 
 <style scoped>
-/* Accessibility: skip link */
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  background: #7c3aed;
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  z-index: 9999;
-}
-.skip-link:focus {
-  position: fixed;
-  left: 8px;
-  top: 8px;
-  width: auto;
-  height: auto;
-  overflow: visible;
-}
-
-/* Animations: only play when the user has no motion preference */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-  }
-}
-
 .landing-page :deep(.VPNav),
 .landing-page :deep(.VPSidebar),
 .landing-page :deep(.VPFooter) {
   display: none !important;
-}
-
-@media (max-width: 768px) {
-  .landing-page h1 {
-    font-size: clamp(1.5rem, 7vw, 2rem) !important;
-    line-height: 1.15 !important;
-  }
-  .landing-page h2 {
-    font-size: 1.75rem !important;
-  }
-  .nav-links {
-    display: none !important;
-  }
-  .mobile-menu-btn {
-    display: block !important;
-  }
-  .mobile-menu {
-    display: block !important;
-  }
-  .grid-3col {
-    grid-template-columns: 1fr !important;
-  }
-  .grid-2col {
-    grid-template-columns: 1fr !important;
-    gap: 2rem !important;
-  }
-  .footer-row {
-    flex-direction: column !important;
-    gap: 0.5rem !important;
-    text-align: center !important;
-  }
-  /* WCAG 2.5.5 / Material Design: comfortable tap target above the 48px minimum */
-  .hero-cta {
-    min-height: 48px !important;
-    padding-top: 0.875rem !important;
-    padding-bottom: 0.875rem !important;
-  }
 }
 </style>

@@ -8,9 +8,9 @@ Welcome to Bear-Craft! This guide will help you understand what Bear-Craft is an
 
 Bear-Craft is a comprehensive framework for AI-assisted development with Claude Code. It provides:
 
-- **125 Slash Commands** - Quick actions across 15 namespaces for code generation, analysis, and quality checks
-- **70 AI Agents (31 specialized + 39 infra on-demand)** - Specialized assistants with optimized effort levels and persistent memory
-- **11 Technology Stacks** - From .NET/C# to Vue.js, with dedicated rules and agents
+- **82 Slash Commands** - Quick actions across 18 namespaces for code generation, analysis, and quality checks
+- **33 specialized AI Agents (+39 infra on-demand)** - Specialized assistants with optimized effort levels and persistent memory
+- **17 Technology Stacks** - From .NET/C# to Vue.js, with dedicated rules and agents
 - **55 skills** - Architecture, testing, security best practices
 - **21 Templates** - Ready-to-use code patterns for common components
 - **10 Checklists** - Quality gates for features, releases, and security audits

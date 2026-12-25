@@ -59,3 +59,7 @@ WEEKLY_REPORT.md
 # Internal ops files moved to docs/internal/
 docs/internal/CONTENT_DRAFT_*.md
 docs/internal/USER_RESEARCH_*.md
+
+# Impeccable : cache du hook et snapshots de critique locaux (seule .impeccable/config.json est versionnée)
+.impeccable/hook.cache.json
+website/.impeccable/

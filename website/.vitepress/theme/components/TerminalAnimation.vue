@@ -7,12 +7,14 @@ const props = defineProps<{
 }>()
 
 const accountBadge = ref('acc: personal')
-const accountClass = ref('purple')
+const accountClass = ref('accent')
 const ctxBadge = ref('ctx: 12%')
-const ctxClass = ref('green')
+const ctxClass = ref('success')
 const historyHtml = ref('')
 const typingText = ref('')
 const showCursor = ref(true)
+// WCAG 2.2.2 (Pause, Stop, Hide): the demo loops forever, so it must be pausable.
+const paused = ref(false)
 
 let animationTimer: ReturnType<typeof setTimeout> | null = null
 let cursorTimer: ReturnType<typeof setInterval> | null = null
@@ -20,34 +22,54 @@ let cursorTimer: ReturnType<typeof setInterval> | null = null
 const sequence = [
   {
     text: 'account list',
-    output: 'Available accounts:<br>* <span style="color:white">personal</span> (active)<br>&nbsp; <span style="color:#94a3b8">work-profile</span>',
+    output: 'Available accounts:<br>* <span class="t-strong">personal</span> (active)<br>&nbsp; <span class="t-muted">work-profile</span>',
     action: () => {},
   },
   {
     text: 'account switch work-profile',
-    output: '<span style="color:#4ade80">\u2713</span> Switched to account: <span style="color:white;font-weight:700">work-profile</span>',
+    output: '<span class="t-success">\u2713</span> Switched to account: <span class="t-strong t-bold">work-profile</span>',
     action: () => {
       accountBadge.value = 'acc: work'
-      accountClass.value = 'orange'
+      accountClass.value = 'clay'
     },
   },
   {
     text: '/bear-common:audit',
-    output: '<span style="color:#60a5fa">\u2139</span> Running pre-flight checks...<br><span style="color:#4ade80">\u2713</span> Context usage within limits',
+    output: '<span class="t-sand">\u2139</span> Running pre-flight checks...<br><span class="t-success">\u2713</span> Context usage within limits',
     action: () => {
       ctxBadge.value = 'ctx: 15%'
-      ctxClass.value = 'yellow'
+      ctxClass.value = 'warning'
     },
   },
 ]
 
+const lineHtml = (step: (typeof sequence)[number]) =>
+  `<div class="t-entry"><div class="t-cmd"><span class="t-success">\u279c</span><span class="t-strong">claude</span><span class="t-strong">${step.text}</span></div><div class="t-out">${step.output}</div></div>`
+
 function reset() {
   accountBadge.value = 'acc: personal'
-  accountClass.value = 'purple'
+  accountClass.value = 'accent'
   ctxBadge.value = 'ctx: 12%'
-  ctxClass.value = 'green'
+  ctxClass.value = 'success'
   historyHtml.value = ''
   typingText.value = ''
+}
+
+function stopTimers() {
+  if (animationTimer) clearTimeout(animationTimer)
+  if (cursorTimer) clearInterval(cursorTimer)
+  animationTimer = null
+  cursorTimer = null
+}
+
+// Static, complete end state: shown on pause and under prefers-reduced-motion.
+function renderFinal() {
+  reset()
+  for (const step of sequence) {
+    historyHtml.value += lineHtml(step)
+    step.action()
+  }
+  showCursor.value = true
 }
 
 function runSequence() {
@@ -64,78 +86,200 @@ function runSequence() {
       typingText.value = currentText
       charIdx++
       animationTimer = setTimeout(typeNext, 30 + Math.random() * 40)
-    } else {
-      animationTimer = setTimeout(() => {
-        historyHtml.value += `<div style="margin-bottom:0.5rem;"><div style="display:flex;align-items:center;margin-bottom:0.25rem;"><span style="color:#4ade80;margin-right:0.5rem;">\u279c</span><span style="color:white;margin-right:0.25rem;">claude</span><span style="color:#e2e8f0">${step.text}</span></div><div style="color:#94a3b8;font-size:0.75rem;">${step.output}</div></div>`
-        step.action()
-        currentText = ''
-        typingText.value = ''
-        charIdx = 0
-        stepIdx++
-        if (stepIdx >= sequence.length) {
-          animationTimer = setTimeout(() => {
-            stepIdx = 0
-            runSequence()
-          }, 4000)
-        } else {
-          animationTimer = setTimeout(typeNext, 1000)
-        }
-      }, 400)
+      return
     }
+    animationTimer = setTimeout(() => {
+      historyHtml.value += lineHtml(step)
+      step.action()
+      currentText = ''
+      typingText.value = ''
+      charIdx = 0
+      stepIdx++
+      if (stepIdx >= sequence.length) {
+        animationTimer = setTimeout(() => {
+          stepIdx = 0
+          runSequence()
+        }, 4000)
+      } else {
+        animationTimer = setTimeout(typeNext, 1000)
+      }
+    }, 400)
   }
 
   animationTimer = setTimeout(typeNext, 1000)
 }
 
-onMounted(() => {
-  // Accessibility: respect prefers-reduced-motion — skip all animations if user prefers no motion
-  if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return
-  }
+function play() {
+  paused.value = false
   runSequence()
   cursorTimer = setInterval(() => {
     showCursor.value = !showCursor.value
   }, 530)
-})
-
-onUnmounted(() => {
-  if (animationTimer) clearTimeout(animationTimer)
-  if (cursorTimer) clearInterval(cursorTimer)
-})
-
-const badgeColors: Record<string, { bg: string; text: string; border: string }> = {
-  purple: { bg: 'rgba(88,28,135,0.3)', text: '#c4b5fd', border: 'rgba(139,92,246,0.2)' },
-  orange: { bg: 'rgba(124,45,18,0.3)', text: '#fdba74', border: 'rgba(249,115,22,0.2)' },
-  green: { bg: 'rgba(20,83,45,0.3)', text: '#86efac', border: 'rgba(34,197,94,0.2)' },
-  yellow: { bg: 'rgba(113,63,18,0.3)', text: '#fde047', border: 'rgba(234,179,8,0.2)' },
 }
+
+function togglePause() {
+  if (paused.value) return play()
+  stopTimers()
+  paused.value = true
+  renderFinal()
+}
+
+const reducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+onMounted(() => {
+  if (reducedMotion()) {
+    paused.value = true
+    renderFinal()
+    return
+  }
+  play()
+})
+
+onUnmounted(stopTimers)
 </script>
 
 <template>
-  <div style="background: rgba(30,41,59,0.5); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 0.75rem;">
-    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; margin-bottom: 0.5rem; color: #94a3b8;">{{ t('term_preview_label') }}</div>
-    <div style="background: rgba(0,0,0,0.8); border-radius: 0.5rem; padding: 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; line-height: 1.6; min-height: 220px; display: flex; flex-direction: column; position: relative; overflow: hidden;">
-      <!-- Status Bar -->
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.75rem;">
-        <span style="color: #a78bfa; font-weight: 700; display: flex; align-items: center; gap: 0.25rem;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+  <div class="term-card">
+    <div class="term-head">
+      <span>{{ t('term_preview_label') }}</span>
+      <button type="button" class="term-toggle" :aria-pressed="paused" @click="togglePause">
+        <svg v-if="paused" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <svg v-else aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        {{ paused ? t('term_play') : t('term_pause') }}
+      </button>
+    </div>
+    <div class="term bb-dark-scope">
+      <div class="term-status">
+        <span class="term-brand">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           bear-craft
         </span>
-        <span style="background: rgba(29,78,216,0.3); color: #93c5fd; padding: 0.125rem 0.5rem; border-radius: 0.25rem; font-size: 0.75rem; border: 1px solid rgba(59,130,246,0.2);">git:main</span>
-        <span :style="{ background: badgeColors[ctxClass].bg, color: badgeColors[ctxClass].text, padding: '0.125rem 0.5rem', borderRadius: '0.25rem', fontSize: '0.75rem', border: '1px solid ' + badgeColors[ctxClass].border, transition: 'all 0.3s' }">{{ ctxBadge }}</span>
-        <span :style="{ background: badgeColors[accountClass].bg, color: badgeColors[accountClass].text, padding: '0.125rem 0.5rem', borderRadius: '0.25rem', fontSize: '0.75rem', border: '1px solid ' + badgeColors[accountClass].border, transition: 'all 0.3s' }">{{ accountBadge }}</span>
+        <span class="term-badge">git:main</span>
+        <span class="term-badge" :class="'is-' + ctxClass">{{ ctxBadge }}</span>
+        <span class="term-badge" :class="'is-' + accountClass">{{ accountBadge }}</span>
       </div>
-      <!-- History -->
-      <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end;">
-        <div v-html="historyHtml" style="color: #94a3b8; margin-bottom: 0.5rem;"></div>
-        <!-- Typing line -->
-        <div style="color: #cbd5e1; display: flex; align-items: center;">
-          <span style="color: #4ade80; margin-right: 0.5rem;">&raquo;</span>
-          <span style="color: white; margin-right: 0.25rem;">claude</span>
-          <span style="color: #e2e8f0;">{{ typingText }}</span>
-          <span :style="{ display: 'inline-block', width: '8px', height: '15px', background: '#a78bfa', verticalAlign: 'middle', marginLeft: '2px', opacity: showCursor ? 1 : 0 }"></span>
+      <div class="term-body">
+        <div class="term-history" v-html="historyHtml"></div>
+        <div class="term-line">
+          <span class="t-success">&raquo;</span>
+          <span class="t-strong">claude</span>
+          <span class="t-strong">{{ typingText }}</span>
+          <span class="term-cursor" :class="{ 'is-hidden': !showCursor }"></span>
         </div>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.term-card {
+  background: var(--bb-surface-alpha);
+  border: 1px solid var(--bb-line);
+  padding: 1.5rem;
+  border-radius: var(--bb-radius-lg);
+}
+.term-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.8125rem;
+  color: var(--bb-muted);
+}
+.term-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+  background: transparent;
+  color: var(--bb-text-2);
+  font: inherit;
+  cursor: pointer;
+}
+.term-toggle:hover {
+  border-color: var(--bb-accent-border);
+  color: var(--bb-accent);
+}
+.term {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 1.25rem;
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-bg);
+  color: var(--bb-text-2);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow: hidden;
+}
+.term-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--bb-line);
+}
+.term-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--bb-accent);
+  font-weight: 700;
+}
+.term-badge {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--bb-line);
+  border-radius: 0.25rem;
+  background: rgba(250, 248, 245, 0.08);
+  color: var(--bb-text-2);
+  font-size: 0.8125rem;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.term-badge.is-accent { background: rgba(212, 165, 116, 0.15); color: #e0b68a; border-color: rgba(212, 165, 116, 0.3); }
+.term-badge.is-clay { background: rgba(201, 138, 90, 0.18); color: #e0a070; border-color: rgba(201, 138, 90, 0.35); }
+.term-badge.is-success { background: rgba(72, 187, 120, 0.15); color: #6fd39a; border-color: rgba(72, 187, 120, 0.3); }
+.term-badge.is-warning { background: rgba(217, 119, 6, 0.18); color: #f0a54a; border-color: rgba(217, 119, 6, 0.35); }
+.term-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.term-history {
+  margin-bottom: 0.5rem;
+  color: var(--bb-muted);
+}
+.term-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.term-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  margin-left: -0.25rem;
+  background: var(--bb-accent);
+}
+.term-cursor.is-hidden {
+  opacity: 0;
+}
+/* Classes used by the v-html history (scoped styles do not reach v-html content). */
+.term-history :deep(.t-entry) { margin-bottom: 0.5rem; }
+.term-history :deep(.t-cmd) { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
+.term-history :deep(.t-out) { color: var(--bb-muted); font-size: 0.8125rem; }
+.term :deep(.t-strong) { color: var(--bb-text-1); }
+.term :deep(.t-bold) { font-weight: 700; }
+.term :deep(.t-muted) { color: var(--bb-muted); }
+.term :deep(.t-success) { color: var(--bb-success); }
+.term :deep(.t-sand) { color: var(--bb-accent-hover); }
+</style>

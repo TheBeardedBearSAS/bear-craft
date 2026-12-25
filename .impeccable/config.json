@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-23T00:54:28.771Z",
+        "reason": "Police de marque imposée (the-bearded-bear.com et academy) : cohérence entre les trois sites"
+      }
+    ]
+  }
+}

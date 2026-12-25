@@ -138,9 +138,13 @@ export default defineConfig({
   base: '/bear-craft/',
 
   head: [
-    ['link', { rel: 'icon', href: '/bear-craft/favicon.ico' }],
-    // Fonts are self-hosted (Inter via VitePress theme, JetBrains Mono in public/fonts/).
-    // No external Google Fonts request — removes a render-path round-trip and a third-party dependency.
+    ['link', { rel: 'icon', type: 'image/png', href: '/bear-craft/favicon.png' }],
+    ['link', { rel: 'icon', href: '/bear-craft/favicon.ico', sizes: 'any' }],
+    ['meta', { name: 'theme-color', content: '#2d2926' }],
+    // Fonts are self-hosted (public/fonts/): Montserrat (titres), Source Sans 3 (corps), JetBrains Mono (code).
+    // Les deux polices de lecture sont préchargées (comme sur the-bearded-bear.com) ; aucune requête tierce.
+    ['link', { rel: 'preload', href: '/bear-craft/fonts/montserrat-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' }],
+    ['link', { rel: 'preload', href: '/bear-craft/fonts/source-sans-3-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' }],
   ],
 
   // SEO: per-page canonical tag + JSON-LD (WebSite, SoftwareApplication, BreadcrumbList)
@@ -188,21 +192,32 @@ export default defineConfig({
   ignoreDeadLinks: true,
 
   markdown: {
-    // WCAG AA: the default github-dark Shiki comment color (#6A737D) only reaches
-    // 3.0:1 on our code-block background — below the 4.5:1 threshold. Lift it to
-    // #9198A1 (>=5:1) at build time without altering any other syntax token.
+    // WCAG AA : github-light/github-dark ne passent pas 4.5:1 sur les fonds de code de la marque
+    // (crème #f5f0e8 en clair, brun #201d1b en sombre). On remappe uniquement les tokens fautifs,
+    // par variable (--shiki-light / --shiki-dark) pour ne pas contaminer l'autre mode.
+    // Ratios mesurés : clair >= 4.6:1 sur #f5f0e8 ; sombre commentaire #9198A1 = 5.75:1 sur #201d1b.
     codeTransformers: [
       {
-        name: 'wcag-comment-contrast',
+        name: 'wcag-code-contrast',
         postprocess(html: string) {
-          return html.replace(/#6A737D/gi, '#9198A1')
+          const light: Record<string, string> = {
+            '#6A737D': '#565E67', // commentaire
+            '#D73A49': '#B02A38', // mot-clé
+            '#E36209': '#A34700', // nombre / constante
+            '#22863A': '#17692B', // balise / chaîne
+          }
+          let out = html
+          for (const [from, to] of Object.entries(light)) {
+            out = out.replace(new RegExp('--shiki-light:' + from, 'gi'), '--shiki-light:' + to)
+          }
+          return out.replace(/--shiki-dark:#6A737D/gi, '--shiki-dark:#9198A1')
         },
       },
     ],
   },
 
   themeConfig: {
-    logo: '/logo.svg',
+    logo: { src: '/logo-bear.webp', alt: '' },
     siteTitle: 'Bear Craft',
 
     search: {
@@ -298,20 +313,36 @@ export default defineConfig({
           ],
         },
         {
+          // Distill (critique F8): 6 entries instead of 11; the single-page "full" references
+          // nest under their overview, the tooling pages under one sub-group.
           text: 'Reference',
-          collapsed: false,
+          collapsed: true,
           items: [
             { text: 'CLI', link: '/en/reference/cli' },
-            { text: 'Commands', link: '/en/reference/commands' },
-            { text: 'Commands (Full)', link: '/en/reference/commands-full' },
-            { text: 'Agents', link: '/en/reference/agents' },
-            { text: 'Agents (Full)', link: '/en/reference/agents-full' },
+            {
+              text: 'Commands',
+              link: '/en/reference/commands',
+              collapsed: true,
+              items: [{ text: 'All commands, one page', link: '/en/reference/commands-full' }],
+            },
+            {
+              text: 'Agents',
+              link: '/en/reference/agents',
+              collapsed: true,
+              items: [{ text: 'All agents, one page', link: '/en/reference/agents-full' }],
+            },
             { text: 'Skills', link: '/en/reference/skills' },
             { text: 'Technologies', link: '/en/reference/technologies' },
-            { text: 'Makefile', link: '/en/reference/makefile' },
-            { text: 'Scripts', link: '/en/reference/scripts' },
-            { text: 'Hooks', link: '/en/reference/hooks' },
-            { text: 'MCP', link: '/en/reference/mcp' },
+            {
+              text: 'Tooling',
+              collapsed: true,
+              items: [
+                { text: 'Makefile', link: '/en/reference/makefile' },
+                { text: 'Scripts', link: '/en/reference/scripts' },
+                { text: 'Hooks', link: '/en/reference/hooks' },
+                { text: 'MCP', link: '/en/reference/mcp' },
+              ],
+            },
           ],
         },
         {
