@@ -193,6 +193,9 @@ Checks the development environment for required and recommended tools:
 | `.claude/` structure | `[OK]` / `[WARN]` |
 | Shell script permissions | `[OK]` / `[WARN]` |
 | i18n directories | `[OK]` / `[WARN]` |
+| Sprint drift in `.bmad/sprint-status.yaml` | `[WARN]` / `[INFO]` |
+
+Sprint drift alerts (each prints its fix): empty tracking while `project-management/` holds `US-*.md` files or sprint folders (`[WARN]`), overdue sprint with stories not done (`[WARN]`), blocked stories without `blocked_reason` (`[WARN]`, IDs listed), 10 or more stories in `review` (`[INFO]`). The same alerts appear in `/bear-workflow:status`.
 
 ### Examples
 

@@ -311,6 +311,17 @@ Für ein einzelnes Gate direkt `/bear-gate:check <gate>` verwenden.
 
 Setzt Stories in `review`, deren PR gemergt ist, auf `done`, mit den Merge-Feldern und der durch den Merge implizierten Freigabe. Die vollständige Prozedur ist nur einmal spezifiziert, in `/bear-workflow:implement --sync`: Diese Ansicht führt sie aus und zeigt danach die Standardansicht mit aktuellen Status. Mit `--dry-run` wird nichts geschrieben.
 
+## Drift-Warnungen
+
+Die Standardansicht meldet auch diese Warnungen aus `.bmad/sprint-status.yaml` (dieselben Prüfungen wie `bear-craft doctor`), jeweils mit der Korrektur:
+
+| Warnung | Bedingung | Korrektur |
+|---------|-----------|-----------|
+| ⚠️ Leeres Tracking | `stories` leer und nichts archiviert, obwohl `project-management/` Dateien `US-*.md` oder Sprint-Ordner enthält | `/bear-project:migrate` (oder `/bear-workflow:plan --only=backlog`) |
+| ⚠️ Überfälliger Sprint | `metadata.end_date` überschritten, kein `closed_date`, und N Stories des Sprints sind nicht `done` | `/bear-workflow:review N` dann `/bear-workflow:retro N --close`, oder `end_date` verlängern |
+| ⚠️ Blockiert ohne Grund | Story `blocked` mit leerem oder fehlendem `blocked_reason` (IDs aufgelistet) | Grund eintragen |
+| ℹ️ Review-Stau | 10 oder mehr Stories in `review` | `/bear-workflow:implement --sync`, dann validieren |
+
 ## Struktur der Status-Datei
 
 Der Workflow-Status wird aus `project-management/workflow-status.yaml` gelesen und dorthin geschrieben:

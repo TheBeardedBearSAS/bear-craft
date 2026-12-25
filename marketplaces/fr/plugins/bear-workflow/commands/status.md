@@ -311,6 +311,17 @@ Pour une seule gate, utiliser directement `/bear-gate:check <gate>`.
 
 Passe en `done` les stories en `review` dont la PR est mergée, avec les champs de merge et l'approbation par le merge. La procédure complète est spécifiée une seule fois, dans `/bear-workflow:implement --sync` : cette vue l'exécute, puis affiche la vue standard avec les statuts à jour. Avec `--dry-run`, rien n'est écrit.
 
+## Alertes de dérive
+
+La vue par défaut signale aussi ces alertes lues dans `.bmad/sprint-status.yaml` (mêmes contrôles que `bear-craft doctor`), chacune avec sa correction :
+
+| Alerte | Condition | Correction |
+|--------|-----------|------------|
+| ⚠️ Suivi vide | `stories` vide et rien d'archivé, alors que `project-management/` contient des fichiers `US-*.md` ou des dossiers de sprint | `/bear-project:migrate` (ou `/bear-workflow:plan --only=backlog`) |
+| ⚠️ Sprint en retard | `metadata.end_date` dépassée, pas de `closed_date`, et N stories du sprint ne sont pas `done` | `/bear-workflow:review N` puis `/bear-workflow:retro N --close`, ou repousser `end_date` |
+| ⚠️ Bloquée sans motif | story `blocked` avec `blocked_reason` vide ou absent (IDs listés) | Renseigner le motif |
+| ℹ️ Pile en revue | 10 stories ou plus en `review` | `/bear-workflow:implement --sync`, puis valider |
+
 ## Structure du fichier de statut
 
 Le statut du workflow est lu depuis, et écrit dans, `project-management/workflow-status.yaml` :
