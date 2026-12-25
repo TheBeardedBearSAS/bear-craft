@@ -262,7 +262,7 @@ sprint-conductor (Opus)
 
 **Constraints:**
 - Stories must be `ready-for-dev`
-- No blocking dependencies (`blocked_by`)
+- No blocking dependencies (`dependencies`)
 - Maximum 3 parallel workers
 
 **Exercise:** Run a sprint with 5+ stories.

@@ -613,14 +613,14 @@ get_all_ready_stories() {
 
     if [[ -f "$status_file" ]] && command -v yq &>/dev/null; then
         # Get all ready-for-dev stories not already claimed
-        # Also check that blocked_by dependencies are all in "done" or "review" status
+        # Also check that dependencies are all in "done" or "review" status
         yq -r '
             .stories as $stories |
             .stories | to_entries[] |
             select(.value.status == "ready-for-dev") |
             select(.value.claimed_by == null or .value.claimed_by == "") |
             select(
-                [(.value.blocked_by // [])[] |
+                [(.value.dependencies // [])[] |
                     select($stories[.].status != "done" and $stories[.].status != "review")
                 ] | length == 0
             ) |
@@ -635,12 +635,12 @@ get_independent_ready_stories() {
     local status_file="$bmad_dir/sprint-status.yaml"
 
     if [[ -f "$status_file" ]] && command -v yq &>/dev/null; then
-        # Stories with no blocked_by at all (fully independent)
+        # Stories with no dependencies at all (fully independent)
         yq -r '
             .stories | to_entries[] |
             select(.value.status == "ready-for-dev") |
             select(.value.claimed_by == null or .value.claimed_by == "") |
-            select((.value.blocked_by // []) | length == 0) |
+            select((.value.dependencies // []) | length == 0) |
             .key
         ' "$status_file" 2>/dev/null
     fi
