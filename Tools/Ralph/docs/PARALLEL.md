@@ -227,7 +227,7 @@ sessions:
 
   US-002:
     status: waiting
-    blocked_by: ["US-001"]
+    dependencies: ["US-001"]
     queue_position: 1
 
   US-003:

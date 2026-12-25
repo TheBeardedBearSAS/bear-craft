@@ -105,7 +105,7 @@ Validates stories against INVEST (arguments: `[story-id] [--no-gate]`). Default:
 
 | Letter | Criterion | Check |
 |--------|-----------|-------|
-| **I** | Independent | `blocked_by` is empty |
+| **I** | Independent | `dependencies` is empty |
 | **N** | Negotiable | Has a description of reasonable length, not over-specified (task count) |
 | **V** | Valuable | Has acceptance criteria and a benefit statement |
 | **E** | Estimable | Story points > 0 |

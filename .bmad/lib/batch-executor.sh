@@ -229,7 +229,7 @@ add_to_queue() {
     fi
 
     # Get dependencies from sprint-status
-    local deps=$(yq ".stories.${story_id}.blocked_by // []" "$SPRINT_STATUS_FILE" 2>/dev/null || echo "[]")
+    local deps=$(yq ".stories.${story_id}.dependencies // []" "$SPRINT_STATUS_FILE" 2>/dev/null || echo "[]")
 
     yq -i ".queue += [{
         \"story_id\": \"$story_id\",

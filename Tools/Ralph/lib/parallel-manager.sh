@@ -129,7 +129,7 @@ build_dependency_graph() {
         # Get story dependencies
         local deps="[]"
         if [[ "$with_deps" == "true" ]]; then
-            deps=$(STORY_ID="$story_id" yq '.stories[strenv(STORY_ID)].blocked_by // []' "$status_file" 2>/dev/null) || deps="[]"
+            deps=$(STORY_ID="$story_id" yq '.stories[strenv(STORY_ID)].dependencies // []' "$status_file" 2>/dev/null) || deps="[]"
         fi
 
         # Add node (on jq failure, keep the previous value: `next` buffers it)

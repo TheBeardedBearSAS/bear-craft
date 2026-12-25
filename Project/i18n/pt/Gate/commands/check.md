@@ -105,7 +105,7 @@ Valida as stories segundo o INVEST (argumentos: `[story-id] [--no-gate]`). Padr�
 
 | Letra | Critério | Verificação |
 |-------|----------|-------------|
-| **I** | Independent | `blocked_by` está vazio |
+| **I** | Independent | `dependencies` está vazio |
 | **N** | Negotiable | Tem uma descrição de tamanho razoável, sem especificação excessiva (número de tasks) |
 | **V** | Valuable | Tem critérios de aceitação e uma declaração de benefício |
 | **E** | Estimable | Story points > 0 |

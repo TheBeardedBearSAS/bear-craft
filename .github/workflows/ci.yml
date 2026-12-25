@@ -330,7 +330,7 @@ jobs:
         run: brew install bash bats-core yq
 
       - name: Run the shell lock tests
-        run: bats .bmad/tests/status-lock.bats .bmad/tests/no-bare-arith-increment.bats .bmad/tests/gate-validator.bats
+        run: bats .bmad/tests/status-lock.bats .bmad/tests/no-bare-arith-increment.bats .bmad/tests/gate-validator.bats .bmad/tests/batch-executor-dependencies.bats
 
   trivy:
     name: Trivy CVE Scan

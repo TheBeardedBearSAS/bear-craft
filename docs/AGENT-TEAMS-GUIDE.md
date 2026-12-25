@@ -274,7 +274,7 @@ sequenceDiagram
 
 **Constraints:**
 - Maximum 4 agents total (1 leader + 3 workers)
-- Stories must have `status: ready-for-dev` and no `blocked_by` dependencies
+- Stories must have `status: ready-for-dev` and no `dependencies` dependencies
 - Only the sprint-leader writes to `sprint-status.yaml` (single-writer pattern)
 
 ### team-security: Security Review Team
