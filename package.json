@@ -93,6 +93,11 @@
     "vitest": "5.1.2"
   },
   "files": [
+    ".bmad/lib/",
+    ".bmad/gates/",
+    ".bmad/hooks/",
+    ".bmad/README.md",
+    ".bmad/hooks-config.example.json",
     "bundles/",
     "cli/",
     "config/removed-commands.yaml",

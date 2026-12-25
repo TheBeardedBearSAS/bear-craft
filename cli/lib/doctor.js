@@ -17,6 +17,7 @@ import * as yaml from 'js-yaml';
 import { countPlaceholderTimestamps } from '../kanban/shared/timestamps.js';
 import { sprintStatusShapeWarnings, sprintDriftAlerts } from './sprint-status-check.js';
 import { trackedBackups } from './backup-ignore.js';
+import { staleBmadScripts } from './bmad-framework.js';
 
 /**
  * OS-specific yq installation hints. Returned as a list of one-liner instructions
@@ -359,6 +360,14 @@ function runDoctor(targetPath, deps = {}) {
     const shown = tracked.slice(0, 5).join(', ');
     console.log(
       `  ${c.yellow}[WARN]${c.reset} ${tracked.length} backup file(s) tracked by git (${shown}${tracked.length > 5 ? ', …' : ''}) — untrack them with \`git rm -r --cached <path>\` and commit`
+    );
+    warned++;
+  }
+
+  // 7e. .bmad/lib scripts older than the shipped ones (never refreshed before `update` did) — warning only
+  for (const script of staleBmadScripts(targetPath, deps.cliRoot)) {
+    console.log(
+      `  ${c.yellow}[WARN]${c.reset} .bmad/${script} differs from the shipped version — run \`bear-craft update\` to refresh it`
     );
     warned++;
   }
