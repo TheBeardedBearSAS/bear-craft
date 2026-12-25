@@ -1,5 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { chmodSync, existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync, statSync } from 'fs';
+import {
+  chmodSync,
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+  rmSync,
+  statSync,
+} from 'fs';
 import { join } from 'path';
 import { tmpdir } from 'os';
 
@@ -21,6 +31,7 @@ vi.mock('../../cli/lib/plugin-install.js', async (importOriginal) => {
 vi.mock('../../cli/lib/migrate-legacy.js', () => ({ migrateLegacyInstall: vi.fn() }));
 
 import { runUpdate } from '../../cli/lib/update.js';
+import { installBmadFramework } from '../../cli/lib/bmad-framework.js';
 import { runDoctor } from '../../cli/lib/doctor.js';
 
 const write = (root, rel, text) => {
@@ -113,10 +124,14 @@ describe('.bmad framework files (update refreshes, doctor warns)', () => {
       expect(statSync(join(target, '.bmad/lib/status-lock.sh')).mode & 0o111).toBe(0o111);
     });
 
-    it('does not create .bmad/ in a project that has none', () => {
+    it('creates the framework files in a project that has no .bmad/, without any project data', () => {
       rmSync(join(target, '.bmad'), { recursive: true });
       runUpdate(target, { tech: 'react' }, cliRoot);
-      expect(existsSync(join(target, '.bmad'))).toBe(false);
+      expect(read(target, '.bmad/lib/gate-validator.sh')).toContain('NEW');
+      expect(read(target, '.bmad/gates/prd-gate.yaml')).toBe('gate: new\n');
+      expect(read(target, '.bmad/README.md')).toBe('readme new\n');
+      for (const f of ['sprint-status.yaml', 'workflow-status.yaml', 'batch-queue.yaml', 'metrics', 'tests'])
+        expect(existsSync(join(target, '.bmad', f))).toBe(false);
     });
   });
 
@@ -136,10 +151,29 @@ describe('.bmad framework files (update refreshes, doctor warns)', () => {
       expect(out()).not.toMatch(/\.bmad\/lib/);
     });
 
-    it('is silent without .bmad/lib', () => {
+    it('warns when .bmad/lib is missing, with the fix', () => {
       rmSync(join(target, '.bmad'), { recursive: true });
       run();
-      expect(out()).not.toMatch(/\.bmad\/lib/);
+      expect(out()).toMatch(/\[WARN\].*\.bmad\/lib\/gate-validator\.sh.*missing.*bear-craft update/);
+    });
+  });
+
+  describe('install', () => {
+    it('copies the framework files into a project that has none, never project data', () => {
+      rmSync(join(target, '.bmad'), { recursive: true });
+      const created = installBmadFramework(target, cliRoot);
+      expect(created.length).toBe(6);
+      expect(read(target, '.bmad/lib/status-lock.sh')).toContain('LOCK');
+      expect(read(target, '.bmad/hooks/quality-gate.sh')).toContain('HOOK');
+      for (const f of ['sprint-status.yaml', 'workflow-status.yaml', 'batch-queue.yaml', 'metrics', 'tests'])
+        expect(existsSync(join(target, '.bmad', f))).toBe(false);
+    });
+
+    it("does not overwrite a file that already exists (a second install keeps the project's copy)", () => {
+      installBmadFramework(target, cliRoot);
+      expect(read(target, '.bmad/lib/gate-validator.sh')).toContain('((score++))');
+      expect(read(target, '.bmad/sprint-status.yaml')).toBe('mine: sprint\n');
+      expect(read(target, '.bmad/lib/status-lock.sh')).toContain('LOCK');
     });
   });
 });

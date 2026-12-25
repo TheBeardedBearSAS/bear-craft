@@ -11,6 +11,7 @@ vi.mock('../../cli/lib/plugin-install.js', async (importOriginal) => {
     installPlugins: vi.fn(() => ({ ids: [], claudeVersion: '2.1.353' })),
   };
 });
+vi.mock('../../cli/lib/bmad-framework.js', () => ({ installBmadFramework: vi.fn(() => []) }));
 vi.mock('../../cli/lib/migrate-legacy.js', () => ({ migrateLegacyInstall: vi.fn() }));
 
 vi.mock('child_process', () => ({

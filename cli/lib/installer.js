@@ -21,6 +21,7 @@ import {
   resolveInfra,
 } from './plugin-install.js';
 import { migrateLegacyInstall } from './migrate-legacy.js';
+import { installBmadFramework } from './bmad-framework.js';
 import { isCopyInstall } from './copy-install.js';
 
 /**
@@ -326,6 +327,10 @@ export async function runInstallation(cli, { CLI_ROOT, VERSION, execFn }) {
         runScript(projectScript, [langArg, ...stackArgs, '--plugin-mode', target], CLI_ROOT);
       }
     }
+
+    // 1b. Commands call .bmad/lib/*.sh (gate-validator, status-lock…): ship them, never project data.
+    const bmad = installBmadFramework(target, CLI_ROOT);
+    if (bmad.length > 0) console.log(`  ${c.green}[OK]${c.reset} .bmad/ framework files (${bmad.length} file(s))`);
 
     // 2. Copy-based leftovers of 9.x / 10.0 pre-releases: remove our files, keep the user's.
     migrateLegacyInstall({

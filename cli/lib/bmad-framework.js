@@ -31,13 +31,12 @@ function shippedFiles(packageRoot) {
 const sameContent = (a, b) => fs.existsSync(b) && fs.readFileSync(a).equals(fs.readFileSync(b));
 
 /**
- * Shipped `.bmad/lib/*.sh` that differ from the project's copy. Empty when the project has no `.bmad/lib`.
+ * Shipped `.bmad/lib/*.sh` that are missing from the project or differ from its copy.
  * @param {string} target
  * @param {string} [packageRoot]
  * @returns {string[]} Paths relative to `.bmad/`.
  */
 export function staleBmadScripts(target, packageRoot = PACKAGE_ROOT) {
-  if (!fs.existsSync(path.join(target, '.bmad', 'lib'))) return [];
   return shippedFiles(packageRoot).filter(
     (f) =>
       f.startsWith(`lib${path.sep}`) &&
@@ -47,7 +46,23 @@ export function staleBmadScripts(target, packageRoot = PACKAGE_ROOT) {
 }
 
 /**
- * Overwrite the project's framework files with the shipped ones. Skipped when the project has no `.bmad/`.
+ * Copy the shipped framework files the project lacks; existing files are left alone (`install` is additive).
+ * @param {string} target
+ * @param {string} [packageRoot]
+ * @returns {string[]} Paths (relative to `.bmad/`) created.
+ */
+export function installBmadFramework(target, packageRoot = PACKAGE_ROOT) {
+  const missing = shippedFiles(packageRoot).filter((f) => !fs.existsSync(path.join(target, '.bmad', f)));
+  for (const f of missing) {
+    const dest = path.join(target, '.bmad', f);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(packageRoot, '.bmad', f), dest);
+  }
+  return missing;
+}
+
+/**
+ * Overwrite the project's framework files with the shipped ones, creating those it lacks (even without `.bmad/`).
  * The files it replaces are copied first to the backup folder (outside the project).
  * @param {string} target
  * @param {string} stamp
@@ -56,7 +71,6 @@ export function staleBmadScripts(target, packageRoot = PACKAGE_ROOT) {
  */
 export function refreshBmadFramework(target, stamp, packageRoot = PACKAGE_ROOT) {
   const bmad = path.join(target, '.bmad');
-  if (!fs.existsSync(bmad)) return { refreshed: [], backupDir: null };
   const changed = shippedFiles(packageRoot).filter(
     (f) => !sameContent(path.join(packageRoot, '.bmad', f), path.join(bmad, f))
   );
