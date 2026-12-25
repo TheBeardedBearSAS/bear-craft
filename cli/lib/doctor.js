@@ -15,7 +15,7 @@ import { LEGACY_CREDENTIALS_DENY, LEGACY_ENV_DENY, fixLegacyCredentialsDeny } fr
 import { diagnosePlugins, readInstallJson } from './plugin-install.js';
 import * as yaml from 'js-yaml';
 import { countPlaceholderTimestamps } from '../kanban/shared/timestamps.js';
-import { sprintStatusShapeWarnings } from './sprint-status-check.js';
+import { sprintStatusShapeWarnings, sprintDriftAlerts } from './sprint-status-check.js';
 import { trackedBackups } from './backup-ignore.js';
 
 /**
@@ -344,6 +344,13 @@ function runDoctor(targetPath, deps = {}) {
   for (const warning of sprintStatusShapeWarnings(targetPath)) {
     console.log(`  ${c.yellow}[WARN]${c.reset} ${warning}`);
     warned++;
+  }
+
+  // 7c2. Sprint drift (empty tracking, overdue sprint, blocked without reason, review pile-up)
+  for (const alert of sprintDriftAlerts(targetPath, { now: deps.now })) {
+    const warn = alert.level === 'warn';
+    console.log(`  ${warn ? c.yellow : c.cyan}[${warn ? 'WARN' : 'INFO'}]${c.reset} ${alert.message}`);
+    if (warn) warned++;
   }
 
   // 7d. Backups of earlier versions that git tracks (#346) — warning only: ignoring does not untrack
