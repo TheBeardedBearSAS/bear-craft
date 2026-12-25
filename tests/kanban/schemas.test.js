@@ -20,6 +20,27 @@ import {
 describe('StoryFrontmatterSchema', () => {
   const minimal = { id: 'US-001', title: 'Login' };
 
+  describe('acceptance_criteria (optional)', () => {
+    it('stays absent when not provided', () => {
+      expect(StoryFrontmatterSchema.parse(minimal).acceptance_criteria).toBeUndefined();
+    });
+    it('accepts total/validated with validated <= total', () => {
+      const p = StoryFrontmatterSchema.parse({ ...minimal, acceptance_criteria: { total: 3, validated: 2 } });
+      expect(p.acceptance_criteria).toEqual({ total: 3, validated: 2 });
+    });
+    it('defaults validated to 0', () => {
+      const p = StoryFrontmatterSchema.parse({ ...minimal, acceptance_criteria: { total: 3 } });
+      expect(p.acceptance_criteria.validated).toBe(0);
+    });
+    it('rejects validated > total', () => {
+      expect(() => StoryFrontmatterSchema.parse({ ...minimal, acceptance_criteria: { total: 1, validated: 2 } })).toThrow();
+    });
+    it('rejects negative or non-integer counts', () => {
+      expect(() => StoryFrontmatterSchema.parse({ ...minimal, acceptance_criteria: { total: -1, validated: 0 } })).toThrow();
+      expect(() => StoryFrontmatterSchema.parse({ ...minimal, acceptance_criteria: { total: 1.5, validated: 0 } })).toThrow();
+    });
+  });
+
   it('accepts minimal story and applies defaults', () => {
     const parsed = StoryFrontmatterSchema.parse(minimal);
     expect(parsed.status).toBe('backlog');

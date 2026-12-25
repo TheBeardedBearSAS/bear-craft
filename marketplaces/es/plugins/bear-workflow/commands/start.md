@@ -246,7 +246,7 @@ Puntos |
 
 1. Crear `.bmad/` si no existe.
 2. `metadata`: `sprint_id` (el nombre de la carpeta del sprint `sprint-{N}-{slug}`, idéntico al `sprint_id` de las stories, nunca el corto `sprint-{N}`), `name`, `start_date`, `end_date`, `goal`, `capacity_points`, tomados de `sprint-goal.md`.
-3. `stories`: una entrada por US seleccionada: `title`, `status: ready-for-dev`, `story_points`, `epic_id`, `priority` (MoSCoW), `dependencies`, `tasks`, `history: []`.
+3. `stories`: una entrada por US seleccionada: `title`, `status: ready-for-dev`, `story_points`, `epic_id`, `priority` (MoSCoW), `dependencies`, `acceptance_criteria` (`total`, `validated: 0`), `tasks`, `history: []`.
 4. Archivo ya presente para el **mismo** `sprint_id`: conservar los estados existentes (nunca hacer retroceder una story) y añadir solo las nuevas US.
 5. Archivo presente para **otro** sprint: mover primero a `archived_sprints.<sprint_id anterior>` (`status`, `points`) únicamente las stories **terminadas (`done`) de ese sprint anterior** —nunca las stories de backlog registradas por `/bear-workflow:plan`— y luego escribir el nuevo sprint. Las stories no terminadas permanecen en `stories` (con `sprint_id` actualizado si se usa esa clave).
 
@@ -268,6 +268,7 @@ stories:
     epic_id: "EPIC-002"
     priority: "must"
     dependencies: ["US-001"]
+    acceptance_criteria: { total: 4, validated: 0 }
     tasks: { total: 0, completed: 0, list: [] }
     history: []
 archived_sprints:
