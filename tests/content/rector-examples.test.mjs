@@ -65,6 +65,15 @@ describe.each(FILES)('Rector example — %s', (file) => {
     if (usesLaravel) expect(fs.readFileSync(path.join(ROOT, file), 'utf8')).toContain('driftingly/rector-laravel');
   });
 
+  // withPhpSets() pulls in RemoveExtraParametersRector (PHP 7.1 set). It trusts docblocks, so a wrong
+  // @var makes it drop a required argument: the code still lints, and fails only at runtime.
+  it('skips RemoveExtraParametersRector when it uses withPhpSets()', () => {
+    for (const { code } of blocks.filter((b) => b.code.includes('withPhpSets('))) {
+      expect(code).toContain('use Rector\\Php71\\Rector\\FuncCall\\RemoveExtraParametersRector;');
+      expect(code).toMatch(/->withSkip\(\[[^\]]*RemoveExtraParametersRector::class,[^\]]*\]\)/);
+    }
+  });
+
   it('tells the reader what an empty dry-run means', () => {
     for (const { after } of blocks) {
       const firstParagraph = after.replace(/^\n+/, '').split('\n\n')[0];

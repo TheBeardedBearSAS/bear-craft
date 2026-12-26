@@ -221,6 +221,7 @@ XDEBUG_MODE=coverage php artisan test --coverage-clover=coverage/clover.xml
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
 use RectorLaravel\Set\LaravelSetList;
 
 // Requires driftingly/rector-laravel (composer require --dev driftingly/rector-laravel)
@@ -233,6 +234,8 @@ return RectorConfig::configure()
     ->withSkip([
         __DIR__ . '/app/Console/Kernel.php',
         __DIR__ . '/app/Http/Kernel.php',
+        // Trusts docblocks: a wrong @var makes it remove a required argument.
+        RemoveExtraParametersRector::class,
     ])
     ->withPhpSets(php83: true)  // PHP 8.3 minimum requis, 8.5 recommandé
     ->withPreparedSets(

@@ -221,12 +221,17 @@ composer require rector/rector driftingly/rector-laravel --dev
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
 
 return RectorConfig::configure()
     ->withPaths([
         __DIR__ . '/app',
         __DIR__ . '/database',
         __DIR__ . '/tests',
+    ])
+    ->withSkip([
+        // Trusts docblocks: a wrong @var makes it remove a required argument.
+        RemoveExtraParametersRector::class,
     ])
     ->withPhpSets(php83: true)  // PHP 8.3 minimum requis, 8.5 recommandé
     ->withPreparedSets(
