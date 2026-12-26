@@ -217,11 +217,9 @@ XDEBUG_MODE=coverage php artisan test --coverage-clover=coverage/clover.xml
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\LevelSetList;
-use Rector\Laravel\Set\LaravelSetList;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNativeCallRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictTypedPropertyRector;
+use RectorLaravel\Set\LaravelSetList;
 
+// Requires driftingly/rector-laravel (composer require --dev driftingly/rector-laravel)
 return RectorConfig::configure()
     ->withPaths([
         __DIR__ . '/app',
@@ -232,25 +230,22 @@ return RectorConfig::configure()
         __DIR__ . '/app/Console/Kernel.php',
         __DIR__ . '/app/Http/Kernel.php',
     ])
-    ->withSets([
-        LevelSetList::UP_TO_PHP_83,
-        LaravelSetList::LARAVEL_110,
-        LaravelSetList::LARAVEL_CODE_QUALITY,
-        LaravelSetList::LARAVEL_FACADE_ALIASES_TO_FULL_NAMES,
-    ])
+    ->withPhpSets(php83: true)
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
         typeDeclarations: true,
         privatization: true,
-        earlyReturn: true,
-        strictBooleans: true,
+        laravelCodeQuality: true,
     )
-    ->withRules([
-        ReturnTypeFromStrictNativeCallRector::class,
-        ReturnTypeFromStrictTypedPropertyRector::class,
+    // Laravel version sets inferred from the installed laravel/framework
+    ->withComposerBased(laravel: true)
+    ->withSets([
+        LaravelSetList::LARAVEL_FACADE_ALIASES_TO_FULL_NAMES,
     ]);
 ```
+
+If a dry-run reports no change at all, check this configuration and the lower bound of `require.php` in `composer.json` first: `withPhpSets()` ignores the rules above that bound.
 
 ### Running Rector
 
