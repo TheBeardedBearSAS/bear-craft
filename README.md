@@ -32,6 +32,10 @@ Plus **11 stack-specific reviewers** (@symfony-reviewer, @react-reviewer, @pytho
 
 A comprehensive framework for AI-assisted development with [Claude Code](https://claude.ai/code). Install standardized rules, agents, and commands for your projects across multiple technology stacks — **33 specialized agents (+39 infra agents on-demand), 82 commands across 18 namespaces, 55 skills**, all token-optimized via `context: fork` and sub-agent model routing.
 
+## What's New in v11.3.0
+
+**Minor release (2026-12-26, v11.3.0):** update Claude Code to **2.1.353** first: it is the new minimum, and `bear-craft install` and `update` stop below it. `bear-craft doctor` now flags sprint drift in `.bmad/sprint-status.yaml`, `install` and `update` ship and refresh the `.bmad/` framework files, `install` and `update` keep the files you wrote in `.claude/`, and the Rector examples (Symfony, PHP, Laravel) run on Rector 2.9. See the [CHANGELOG](CHANGELOG.md).
+
 ## What's New in v11.2.1
 
 **Patch release (2026-12-15, v11.2.1):** Claude Code 2.1.345 is now recommended and 2.1.347 tested (security minimum unchanged, 2.1.325), `claude-accounts.sh` and `claude-projects.sh` are executable as documented, and the `claude-accounts` menu no longer loops when stdin is closed. See the [CHANGELOG](CHANGELOG.md).

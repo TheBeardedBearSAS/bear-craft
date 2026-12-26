@@ -9,6 +9,7 @@
 # PROCÉDURE DE BUMP : modifier ICI, puis propager dans les fichiers listés, puis
 # `npm run lint:versions` pour garantir l'absence de dérive.
 #
+# 2026-12-26 (release 11.3.0) : Claude Code minimum/recommandé/testé 2.1.353 (PR #371), Vercel CLI 69.6.0 (PR #369), infra PgBouncer 1.26.2 / FrankenPHP 1.14.2 / OpenTofu 1.13.12 / Coolify 4.7.13 (PR #368). Aucun changement de modèles ni de prix.
 # 2026-12-15 (release 11.2.1) : Claude Code recommandé 2.1.345 (PR #366), scripts Tools exécutables (PR #365). Aucun changement de modèles ni de prix.
 # 2026-12-15 (suite de l'audit d'alignement) : Claude Code recommandé 2.1.326 → 2.1.345 (canal `stable`), testé jusqu'à 2.1.347
 # (installation en profil jetable, 9 plugins, doctor) ; minimum inchangé (2.1.325, aucun nouvel avis de sécurité).
