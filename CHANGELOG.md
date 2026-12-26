@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.3.0] - 2026-12-26
+
+> Minor release: `bear-craft doctor` flags sprint drift, `install` and `update` ship and refresh the `.bmad/` framework files and keep your own files in `.claude/`, and the Rector examples run again. **Before upgrading, update Claude Code to 2.1.353 or later**: it is the new minimum, and `bear-craft install` and `update` stop below it.
+
 ### Security
 
 - **PgBouncer 1.26.2**: fixes 10 CVE, including CVE-2026-145678 (CVSS 9.1 per GitHub advisory GHSA-4f26-pxv4-p55p; `auth_query` returning a NULL password makes PgBouncer accept the password `md5` for that role). Security floor raised to 1.26.2. The Docker image tag is `edoburu/pgbouncer:v1.26.2-p0` (`-p1` does not exist for 1.26.2).
@@ -19,6 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`bear-craft doctor`: sprint drift alerts** on `.bmad/sprint-status.yaml`, with the fix for each: empty tracking while `project-management/` has `US-*.md` files or sprint folders (`[WARN]`), overdue sprint with stories not done (`[WARN]`, count), blocked stories without `blocked_reason` (`[WARN]`, IDs), 10 or more stories in `review` (`[INFO]`). `/bear-workflow:status` (5 languages) documents the same four alerts.
 - **`--keep-user-files`, `--keep-claude-md`** (`install-common-rules.sh` and the technology scripts): with `--force`, keep the files of `.claude/` you wrote or edited (`CLAUDE.md`, `INDEX.md`, `context.yaml`, rules, `project-context.md`). `bear-craft update` uses them.
 - Test `tests/content/infra-versions-coherence.test.mjs`: image tags, `PINNER >=` floors, security floors, tables and README must follow `config/versions.yaml` in `.claude/`, `Infra/i18n/<5 languages>` and the README. Source: freshness audit 2026-12-20 (`docs/audit/` is gitignored).
+
+### Changed
+
+- **Claude Code 2.1.353 is the minimum, the recommended and the tested version** (was minimum 2.1.325, recommended 2.1.345, tested up to 2.1.347): it brings the `find -prune -delete`, `xargs` vs `Bash(rm *)` and sandbox hardenings. `bear-craft install` and `update` refuse an older Claude Code. `.claude/COMPATIBILITY.md` documents 2.1.349 to 2.1.353, and `claude-opus-4-5`, now retired, is no longer listed as a legacy model (#371).
+- **Vercel CLI 69.6.0**; **Kubernetes 1.38** upgrade notes in the 5 languages (user-namespace ranges, removed `apidiscovery.k8s.io/v2beta1` and `metrics.k8s.io/v1alpha1`, DRA gates, kubelet env-files). The reference version stays 1.37.4 until 1.38 has a patch release (#369).
+- **React Native**: the stack stays on 0.88 (Expo SDK 58); the Animated guidance now says what changes with 0.89 (layout props on the native driver), and the stale `bridgelessEnabled` key is gone (#370).
+- **Documentation site** in The Bearded Bear brand: warm-brown dark mode by default, cream light mode, self-hosted Montserrat and Source Sans 3, and real agent, command and stack counts guarded by a test (#381).
 
 ### Fixed
 
