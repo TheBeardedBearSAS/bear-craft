@@ -378,11 +378,7 @@ final class Reservation
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
-use Rector\Doctrine\Set\DoctrineSetList;
 use Rector\Symfony\Set\SymfonySetList;
-use Rector\PHPUnit\Set\PHPUnitSetList;
-use Rector\Set\ValueObject\LevelSetList;
-use Rector\Set\ValueObject\SetList;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -392,33 +388,21 @@ return RectorConfig::configure()
     ->withSkip([
         __DIR__ . '/src/Kernel.php',
     ])
-    ->withPhpSets(php82: true)
+    ->withPhpSets(php84: true)
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
         codingStyle: true,
         typeDeclarations: true,
         privatization: true,
-        naming: true,
-        instanceOf: true,
-        earlyReturn: true,
-        strictBooleans: true,
+        phpunitCodeQuality: true,
+        doctrineCodeQuality: true,
+        symfonyCodeQuality: true,
     )
-    ->withComposerBased(symfony: true) // version sets inferred from composer.json (SymfonyLevelSetList removed)
+    // Sets aus den installierten Versionen abgeleitet: nach `composer install` ausführen.
+    ->withComposerBased(doctrine: true, phpunit: true, symfony: true)
     ->withSets([
-        SymfonySetList::SYMFONY_CODE_QUALITY,
         SymfonySetList::SYMFONY_CONSTRUCTOR_INJECTION,
-
-        // ✅ Doctrine ORM 3.x
-        DoctrineSetList::DOCTRINE_CODE_QUALITY,
-        DoctrineSetList::DOCTRINE_ORM_30,
-
-        // ✅ PHPUnit 13 (version-specific sets are inferred via withComposerBased)
-        PHPUnitSetList::PHPUNIT_CODE_QUALITY,
-
-        // ✅ PHP 8.2
-        LevelSetList::UP_TO_PHP_82,
-        SetList::PHP_82,
     ])
     ->withImportNames(
         importNames: true,
@@ -427,6 +411,8 @@ return RectorConfig::configure()
         removeUnusedImports: true,
     );
 ```
+
+Meldet ein Dry-Run keinerlei Änderung, zuerst diese Konfiguration und die Untergrenze von `require.php` in `composer.json` prüfen: `withPhpSets()` ignoriert Regeln oberhalb dieser Grenze.
 
 ### Verwendung
 

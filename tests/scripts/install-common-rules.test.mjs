@@ -153,4 +153,21 @@ describe('install-common-rules.sh', { timeout: 60000 }, () => {
     const agentsMd = fs.readFileSync(path.join(tmpDir, 'AGENTS.md'), 'utf8');
     expect(agentsMd.match(/^- `@[a-z]+-reviewer`/gm)).toHaveLength(13);
   });
+
+  // docs/AGENTS.md exists in the bear-craft repo, not in an installed project; and a plugin install
+  // keeps the agents in the plugins, not in .claude/agents/.
+  it('links AGENTS.md only to places an installed project has', () => {
+    const tmpDir = makeTmpDir();
+    execSync(`bash "${SCRIPT}" --lang=en "${tmpDir}"`, {
+      encoding: 'utf8',
+      timeout: 30000,
+    });
+
+    const agentsMd = fs.readFileSync(path.join(tmpDir, 'AGENTS.md'), 'utf8');
+    expect(agentsMd).not.toContain('docs/AGENTS.md');
+    expect(agentsMd).toMatch(/^- Documentation : https:\/\/github\.com\/TheBeardedBearSAS\/bear-craft$/m);
+    const bullets = agentsMd.match(/^- .+$/gm);
+    expect(new Set(bullets).size).toBe(bullets.length);
+    expect(agentsMd).toContain('.bear-craft/marketplace/plugins/bear-*/agents/');
+  });
 });
