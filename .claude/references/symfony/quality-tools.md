@@ -385,11 +385,7 @@ final class Reservation
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
-use Rector\Doctrine\Set\DoctrineSetList;
 use Rector\Symfony\Set\SymfonySetList;
-use Rector\PHPUnit\Set\PHPUnitSetList;
-use Rector\Set\ValueObject\LevelSetList;
-use Rector\Set\ValueObject\SetList;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -399,33 +395,21 @@ return RectorConfig::configure()
     ->withSkip([
         __DIR__ . '/src/Kernel.php',
     ])
-    ->withPhpSets(php85: true)
+    ->withPhpSets(php84: true)
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
         codingStyle: true,
         typeDeclarations: true,
         privatization: true,
-        naming: true,
-        instanceOf: true,
-        earlyReturn: true,
-        strictBooleans: true,
+        phpunitCodeQuality: true,
+        doctrineCodeQuality: true,
+        symfonyCodeQuality: true,
     )
-    ->withComposerBased(symfony: true) // version sets inferred from composer.json (SymfonyLevelSetList removed)
+    // Sets déduits des versions installées : lancer après `composer install`.
+    ->withComposerBased(doctrine: true, phpunit: true, symfony: true)
     ->withSets([
-        SymfonySetList::SYMFONY_CODE_QUALITY,
         SymfonySetList::SYMFONY_CONSTRUCTOR_INJECTION,
-
-        // ✅ Doctrine 3.x
-        DoctrineSetList::DOCTRINE_CODE_QUALITY,
-        DoctrineSetList::DOCTRINE_ORM_30,
-
-        // ✅ PHPUnit 13 (Pest 5.x requiert PHPUnit ^13.4 ; sets de version déduits via withComposerBased)
-        PHPUnitSetList::PHPUNIT_CODE_QUALITY,
-
-        // ✅ PHP 8.5 (stable depuis nov. 2025)
-        LevelSetList::UP_TO_PHP_85,
-        SetList::PHP_85,
     ])
     ->withImportNames(
         importNames: true,
@@ -434,6 +418,8 @@ return RectorConfig::configure()
         removeUnusedImports: true,
     );
 ```
+
+Si un dry-run n'annonce aucun changement, vérifiez d'abord cette configuration et la borne basse de `require.php` dans `composer.json` : `withPhpSets()` ignore les règles au-dessus de cette borne.
 
 ### Usage
 

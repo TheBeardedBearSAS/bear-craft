@@ -6,8 +6,8 @@
 ## Comment utiliser
 
 - Invoque un agent dans Claude Code : `@nom-agent <ta demande>`
-- Liste complete : voir `.claude/agents/`
-- Documentation : voir `docs/AGENTS.md`
+- Liste complete : `/agents` dans Claude Code (fichiers dans `.bear-craft/marketplace/plugins/bear-*/agents/` pour une installation par plugins, `.claude/agents/` pour une installation par copie)
+- Documentation : https://github.com/TheBeardedBearSAS/bear-craft
 
 ## Agents par categorie
 
@@ -87,6 +87,5 @@ context: fork                # isoler le contexte (skills lourds)
 
 ## En savoir plus
 
-- Documentation complete : [docs/AGENTS.md](docs/AGENTS.md)
 - Standard AGENTS.md : https://agents.md
 - bear-craft : https://github.com/TheBeardedBearSAS/bear-craft

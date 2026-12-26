@@ -267,10 +267,6 @@ vendor/bin/phpstan analyse --memory-limit=1G
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\LevelSetList;
-use Rector\Set\ValueObject\SetList;
-use Rector\Php83\Rector\ClassMethod\AddOverrideAttributeToOverriddenMethodsRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\AddVoidReturnTypeWhereNoReturnRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -283,16 +279,13 @@ return RectorConfig::configure()
         codeQuality: true,
         typeDeclarations: true,
         privatization: true,
-        earlyReturn: true,
     )
-    ->withRules([
-        AddVoidReturnTypeWhereNoReturnRector::class,
-        AddOverrideAttributeToOverriddenMethodsRector::class,
-    ])
     ->withSkip([
         // Ignorer des fichiers ou règles spécifiques
     ]);
 ```
+
+Si un dry-run n'annonce aucun changement, vérifiez d'abord cette configuration et la borne basse de `require.php` dans `composer.json` : `withPhpSets()` ignore les règles au-dessus de cette borne.
 
 ### Commandes
 
