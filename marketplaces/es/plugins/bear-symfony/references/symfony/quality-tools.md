@@ -378,6 +378,7 @@ final class Reservation
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
 use Rector\Symfony\Set\SymfonySetList;
 
 return RectorConfig::configure()
@@ -387,6 +388,8 @@ return RectorConfig::configure()
     ])
     ->withSkip([
         __DIR__ . '/src/Kernel.php',
+        // Se fía de los docblocks: un @var erróneo le hace eliminar un argumento obligatorio.
+        RemoveExtraParametersRector::class,
     ])
     ->withPhpSets(php84: true)
     ->withPreparedSets(

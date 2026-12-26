@@ -340,6 +340,7 @@ vendor/bin/phpstan analyse --memory-limit=1G
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -355,6 +356,8 @@ return RectorConfig::configure()
     )
     ->withSkip([
         // Skip specific files or rules
+        // Trusts docblocks: a wrong @var makes it remove a required argument.
+        RemoveExtraParametersRector::class,
     ]);
 ```
 
