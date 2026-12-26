@@ -205,7 +205,7 @@ php artisan ide-helper:meta          # PhpStorm meta file
 
 ```bash
 # Install
-composer require rector/rector --dev
+composer require rector/rector driftingly/rector-laravel --dev
 
 # Run
 ./vendor/bin/rector process
@@ -213,10 +213,12 @@ composer require rector/rector --dev
 ```
 
 ```php
+<?php
 // rector.php
+
+declare(strict_types=1);
+
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\LevelSetList;
-use Rector\Laravel\Set\LaravelSetList;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -224,16 +226,17 @@ return RectorConfig::configure()
         __DIR__ . '/database',
         __DIR__ . '/tests',
     ])
-    ->withSets([
-        LevelSetList::UP_TO_PHP_83,
-        LaravelSetList::LARAVEL_110,
-    ])
+    ->withPhpSets(php83: true)
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
         typeDeclarations: true,
-    );
+    )
+    // Laravel version sets inferred from the installed laravel/framework (driftingly/rector-laravel)
+    ->withComposerBased(laravel: true);
 ```
+
+If a dry-run reports no change at all, check this configuration and the lower bound of `require.php` in `composer.json` first: `withPhpSets()` ignores the rules above that bound.
 
 ## Essential Packages
 
@@ -244,6 +247,7 @@ return RectorConfig::configure()
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.9",
         "barryvdh/laravel-ide-helper": "^3.0",
+        "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.23",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.26",

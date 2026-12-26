@@ -13,6 +13,10 @@ const FILES = [
   ...LANGS.map((l) => `Dev/i18n/${l}/PHP/rules/06-tooling.md`),
   '.claude/references/symfony/quality-tools.md',
   '.claude/references/php/tooling.md',
+  'Dev/i18n/base/Laravel/rules/06-tooling.md',
+  'Dev/i18n/base/Laravel/rules/08-quality-tools.md',
+  '.claude/references/laravel/tooling.md',
+  '.claude/references/laravel/quality-tools.md',
 ];
 
 const OBSOLETE = [
@@ -24,6 +28,10 @@ const OBSOLETE = [
   'instanceOf:',
   'naming:',
   'AddOverrideAttribute',
+  // rector-laravel: the namespace is RectorLaravel\, and the version sets are deprecated
+  // in favour of withComposerBased(laravel: true).
+  'Rector\\Laravel\\',
+  'LaravelSetList::LARAVEL_1',
 ];
 
 // Every ```php block that configures Rector, with the lines that follow it.
@@ -50,6 +58,11 @@ describe.each(FILES)('Rector example — %s', (file) => {
     for (const { code } of blocks) {
       for (const token of OBSOLETE) expect(code).not.toContain(token);
     }
+  });
+
+  it('names the package that provides the Laravel sets', () => {
+    const usesLaravel = blocks.some(({ code }) => /RectorLaravel|laravel: true|laravelCodeQuality/.test(code));
+    if (usesLaravel) expect(fs.readFileSync(path.join(ROOT, file), 'utf8')).toContain('driftingly/rector-laravel');
   });
 
   it('tells the reader what an empty dry-run means', () => {
