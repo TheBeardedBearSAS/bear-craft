@@ -108,7 +108,8 @@ check_reactnative() {
   step "Expo SDK ${EXPO_SDK} application"
   npm install --ignore-scripts --prefix "$dir/tools" create-expo-app@5 expo-doctor
   export PATH="$PWD/my-app/node_modules/.bin:$dir/tools/node_modules/.bin:$PATH"
-  create-expo-app my-app --template "blank-typescript@sdk-${EXPO_SDK}"
+  # without this variable, create-expo-app picks yarn when it is installed
+  npm_config_user_agent=npm create-expo-app my-app --template "blank-typescript@sdk-${EXPO_SDK}"
   cd my-app
   expo install react-native-reanimated react-native-worklets
   npm install --ignore-scripts react-native-mmkv react-native-nitro-modules
