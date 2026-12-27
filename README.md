@@ -32,6 +32,10 @@ Plus **11 stack-specific reviewers** (@symfony-reviewer, @react-reviewer, @pytho
 
 A comprehensive framework for AI-assisted development with [Claude Code](https://claude.ai/code). Install standardized rules, agents, and commands for your projects across multiple technology stacks — **33 specialized agents (+39 infra agents on-demand), 82 commands across 18 namespaces, 55 skills**, all token-optimized via `context: fork` and sub-agent model routing.
 
+## What's New in v11.3.2
+
+**Patch release (2026-12-27, v11.3.2):** every language is now shipped in its own language, with the same structure and the same code in the 5 versions, and the infrastructure, WordPress, Paperclip, Rust and mobile examples were executed for real, then corrected. Claude Code 2.1.352 (`stable` channel) is accepted again. No breaking change. See the [CHANGELOG](CHANGELOG.md).
+
 ## What's New in v11.3.1
 
 **Patch release (2026-12-27, v11.3.1):** security floors raised (Node 26.15.1, FrankenPHP 1.14.3, OpenTofu 1.13.13, PHP 8.5.14 / 8.6.1, Angular 22.3.4), more than 800 broken links repaired in the installed stack rules, and the code examples found broken by a full freshness audit fixed in the five languages. Run `bear-craft update` to get them. See the [CHANGELOG](CHANGELOG.md).
