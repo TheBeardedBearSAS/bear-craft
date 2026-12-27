@@ -1,21 +1,21 @@
 ---
-description: "Scaffold uma extensao Paperclip (plugin via create-paperclip-plugin, ou adapter built-in)"
+description: "Scaffold uma extensão Paperclip (plugin via create-paperclip-plugin, ou adapter built-in)"
 argument-hint: "[name] [kind]"
 ---
 
-# Gerar uma Extensao Paperclip
+# Gerar uma Extensão Paperclip
 
 ## Argumentos
 
-1. `name` (obrigatorio) — nome kebab-case (ex. `linear-sync`, `custom-claude`)
-2. `kind` (obrigatorio) — um de `plugin` | `adapter`
+1. `name` (obrigatório) — nome kebab-case (ex. `linear-sync`, `custom-claude`)
+2. `kind` (obrigatório) — um de `plugin` | `adapter`
 
 ## Qual usar?
 
 | Necessidade | Use |
 |---|---|
-| Adicionar features, integracoes, jobs, UI slots, ou novo widget dashboard | **plugin** |
-| Adicionar uma nova opcao **runtime AI** (novo agente CLI, novo runtime remoto) | **adapter** |
+| Adicionar features, integrações, jobs, UI slots, ou novo widget dashboard | **plugin** |
+| Adicionar uma nova opção **runtime AI** (novo agente CLI, novo runtime remoto) | **adapter** |
 
 Se em duvida: comece com um plugin.
 
@@ -26,11 +26,13 @@ Se em duvida: comece com um plugin.
 Paperclip envia um scaffolder first-party.
 
 ```bash
-# Em um diretorio vazio (ou raiz monorepo)
-npx @paperclipai/create-paperclip-plugin my-plugin
-# ou
-paperclipai plugin init my-plugin
+# A partir de um checkout do Paperclip na tag da versão, após `pnpm install`
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins
+# depois, na pasta gerada (pnpm 9.15.x)
+cd /path/to/plugins/my-plugin && corepack pnpm@9.15.0 install
 ```
+
+Na 2026.1221.0 os scaffolders instalados pelo npm não funcionam: `npx @paperclipai/create-paperclip-plugin` termina com código 0 sem criar nada, e `paperclipai plugin init` falha com `Package package.json not found`. Mantenha o pnpm 9.15.x na pasta gerada: o pnpm 12 ignora os `pnpm.overrides` dela, obtém `@paperclipai/shared` do registro e os testes falham.
 
 Saída (template padrão):
 
@@ -47,7 +49,7 @@ Saída (template padrão):
 └── README.md
 ```
 
-Worker minimo:
+Worker mínimo:
 
 ```ts
 import { definePlugin, runWorker, z } from "@paperclipai/plugin-sdk";
@@ -80,7 +82,7 @@ runWorker(plugin, import.meta.url);
 
 ### Essenciais do Manifesto
 
-Declare **apenas** as capacidades que voce precisa:
+Declare **apenas** as capacidades que você precisa:
 
 ```ts
 import type { PaperclipPluginManifestV1 } from "@paperclipai/plugin-sdk";
@@ -97,7 +99,7 @@ const manifest: PaperclipPluginManifestV1 = {
   capabilities: ["http.outbound", "events.subscribe", "jobs.schedule", "secrets.read-ref"],  // escopo estreito!
   instanceConfigSchema: { /* JSON Schema de zod */ },
   jobs: [{ jobKey: "hello", displayName: "Hello" }],
-  // webhooks, launchers, ui slots, tools — adicione apenas o que voce envia
+  // webhooks, launchers, ui slots, tools — adicione apenas o que você envia
 };
 
 export default manifest;
@@ -131,7 +133,7 @@ paperclipai plugin inspect <pluginKey>
 
 ---
 
-## `kind = adapter` (avancado)
+## `kind = adapter` (avançado)
 
 Adapters built-in vivem no monorepo Paperclip sob `packages/adapters/<name>/`. Criar um significa contribuir para o projeto Paperclip (ou um fork).
 
@@ -143,12 +145,12 @@ packages/adapters/<name>/
 ├── src/
 │   ├── index.ts               # exports: type, label, models, agentConfigurationDoc
 │   ├── server/index.ts        # lifecycle processo, logica spawn
-│   ├── ui/index.ts            # contribuicoes UI opcionais
+│   ├── ui/index.ts            # contribuições UI opcionais
 │   └── cli/index.ts           # subcomandos CLI opcionais
 └── CHANGELOG.md
 ```
 
-`src/index.ts` minimo:
+`src/index.ts` mínimo:
 
 ```ts
 export const type = "<name>_local";
@@ -166,11 +168,15 @@ Registre o adapter server-side em boot:
 
 ```ts
 // server/src/adapters/index.ts
-import * as myAdapter from "@paperclipai/adapter-<name>/server";
-registerServerAdapter(myAdapter);
+// adicione também "@paperclipai/adapter-<name>": "workspace:*" em server/package.json
+import { type, models, agentConfigurationDoc } from "@paperclipai/adapter-<name>";
+import { execute, testEnvironment } from "@paperclipai/adapter-<name>/server";
+import { registerServerAdapter } from "./registry.js";
+
+registerServerAdapter({ type, execute, testEnvironment, models, agentConfigurationDoc });
 ```
 
-Adapters **nao** computam orcamentos ou aprovacoes. Governanca e trabalho do server — o adapter apenas spawna e supervisiona o processo agente.
+Adapters **nao** computam orçamentos ou aprovações. Governança e trabalho do server — o adapter apenas spawna e supervisiona o processo agente.
 
 ---
 
@@ -178,11 +184,11 @@ Adapters **nao** computam orcamentos ou aprovacoes. Governanca e trabalho do ser
 
 | Fazer | Nao Fazer |
 |---|---|
-| Declare o conjunto de capacidade minimo | Solicitar `network` amplamente |
-| Resolver secrets com `ctx.secrets.resolve(ref)` | Passar chaves raw em codigo plugin |
-| Usar `ctx.state` para persistencia por escopo | Escrever arquivos em disco |
+| Declare o conjunto de capacidade mínimo | Solicitar `network` amplamente |
+| Resolver secrets com `ctx.secrets.resolve(ref)` | Passar chaves raw em código plugin |
+| Usar `ctx.state` para persistência por escopo | Escrever arquivos em disco |
 | Registrar handlers sincronamente em `setup()` | Fazer trabalho async dentro de path retorno `setup()` |
-| Manter versao manifest em sincronia com `package.json` | Enviar versoes desencontradas |
+| Manter versão manifest em sincronia com `package.json` | Enviar versões desencontradas |
 
 ## Checklist pos-scaffold
 
@@ -190,4 +196,4 @@ Adapters **nao** computam orcamentos ou aprovacoes. Governanca e trabalho do ser
 - [ ] `pnpm typecheck` + `pnpm test` verde
 - [ ] Manifesto declara apenas as capacidades requeridas
 - [ ] README cobre: proposito, config, secrets/capacidades requeridos, eventos tratados
-- [ ] Para adapters: `type` e estavel, `models` verdadeiro, `agentConfigurationDoc` corresponde campos reais
+- [ ] Para adapters: `type` e estável, `models` verdadeiro, `agentConfigurationDoc` corresponde campos reais

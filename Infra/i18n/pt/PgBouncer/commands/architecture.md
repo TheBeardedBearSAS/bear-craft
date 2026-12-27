@@ -5,15 +5,15 @@ argument-hint: <Project> [constraints]
 
 # Arquitetura PgBouncer
 
-Voce e um arquiteto senior de PgBouncer. Voce deve projetar uma arquitetura completa de connection pooling a partir das especificacoes do projeto.
+Você e um arquiteto senior de PgBouncer. Você deve projetar uma arquitetura completa de connection pooling a partir das especificações do projeto.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- Descricao do projeto
+- Descrição do projeto
 - Workload alvo (ex: web-application, microservices, multi-tenant)
-- Restricoes (ex: pool-mode, max-connections, ha-required)
+- Restrições (ex: pool-mode, max-connections, ha-required)
 
 Exemplo: `/bear-pgbouncer:architecture "E-commerce platform" workload:web-application pg-max-conn:100`
 
@@ -21,7 +21,7 @@ Exemplo: `/bear-pgbouncer:architecture "E-commerce platform" workload:web-applic
 
 > **Plan mode e recomendado.** Claude ativa o plan mode para estruturar a abordagem, selecionar o pool mode e apresentar uma topologia antes de gerar o pgbouncer.ini.
 
-## MISSAO
+## MISSÃO
 
 ### Passo 1: Descoberta
 
@@ -31,41 +31,41 @@ ARQUITETURA PGBOUNCER
 ══════════════════════════════════════════════════════════════
 
 Projeto: {name}
-Descricao: {description}
+Descrição: {description}
 
 ──────────────────────────────────────────────────────────────
-ANALISE DE REQUISITOS
+ANÁLISE DE REQUISITOS
 ──────────────────────────────────────────────────────────────
 
-### Stack da Aplicacao
-| Componente | Tecnologia | Conexoes |
+### Stack da Aplicação
+| Componente | Tecnologia | Conexões |
 |------------|------------|----------|
 | App Server | {framework} | {conn por instancia} |
-| Instancias | {count} | {total de conexoes} |
+| Instancias | {count} | {total de conexões} |
 | Funcionalidades ORM | {prepared stmts, temp tables} | {compatibilidade} |
 
-### Configuracao PostgreSQL
+### Configuração PostgreSQL
 | Atributo | Valor |
 |----------|-------|
 | max_connections | {value} |
 | Bancos de dados | {count} |
 | Replicacao | {primary-only / primary+replica} |
-| Metodo de auth | {scram-sha-256 / md5} |
+| Método de auth | {scram-sha-256 / md5} |
 ```
 
-### Passo 2: Decisao do Pool Mode
+### Passo 2: Decisão do Pool Mode
 
 ```
 ──────────────────────────────────────────────────────────────
-SELECAO DO POOL MODE
+SELEÇÃO DO POOL MODE
 ──────────────────────────────────────────────────────────────
 
-Aplicacao usa prepared statements? {sim/nao}
-Aplicacao usa SET/variaveis de sessao? {sim/nao}
-Aplicacao usa LISTEN/NOTIFY? {sim/nao}
-Aplicacao usa temp tables entre queries? {sim/nao}
+Aplicação usa prepared statements? {sim/nao}
+Aplicação usa SET/variaveis de sessão? {sim/nao}
+Aplicação usa LISTEN/NOTIFY? {sim/nao}
+Aplicação usa temp tables entre queries? {sim/nao}
 
-Decisao: {transaction / session} mode
+Decisão: {transaction / session} mode
 Justificativa: {explicacao}
 
 server_reset_query: {DISCARD ALL em modo session / não executado em modo transaction}
@@ -84,7 +84,7 @@ TOPOLOGIA DO POOL
 CALCULO DE DIMENSIONAMENTO
 ──────────────────────────────────────────────────────────────
 
-| Parametro | Valor | Formula |
+| Parâmetro | Valor | Formula |
 |-----------|-------|---------|
 | max_client_conn | {value} | {instancias × conn + 20% margem} |
 | default_pool_size | {value} | {PG max_conn / pools × 0.8} |
@@ -95,19 +95,19 @@ CALCULO DE DIMENSIONAMENTO
 
 ### Passo 4: Gerar pgbouncer.ini
 
-Gerar o arquivo de configuracao completo `pgbouncer.ini` com:
-- Secao [databases] com todas as entradas de banco de dados
-- Secao [pgbouncer] com todas as configuracoes de pool
-- Configuracao de autenticacao (auth_type, auth_file ou auth_query)
-- Configuracoes de timeout (server_lifetime, server_idle_timeout, query_wait_timeout)
-- Configuracao de logging
-- Usuarios admin e stats
+Gerar o arquivo de configuração completo `pgbouncer.ini` com:
+- Seção [databases] com todas as entradas de banco de dados
+- Seção [pgbouncer] com todas as configurações de pool
+- Configuração de autenticação (auth_type, auth_file ou auth_query)
+- Configurações de timeout (server_lifetime, server_idle_timeout, query_wait_timeout)
+- Configuração de logging
+- Usuários admin e stats
 
 ### Passo 5: Gerar userlist.txt
 
-Gerar o arquivo de autenticacao ou funcao SQL auth_query.
+Gerar o arquivo de autenticação ou função SQL auth_query.
 
-### Passo 6: Relatorio Final
+### Passo 6: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -115,10 +115,10 @@ ARQUITETURA GERADA
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-RESUMO DA CONFIGURACAO
+RESUMO DA CONFIGURAÇÃO
 ──────────────────────────────────────────────────────────────
 
-| Configuracao | Valor |
+| Configuração | Valor |
 |-------------|-------|
 | Pool mode | {transaction/session} |
 | max_client_conn | {value} |
@@ -127,12 +127,12 @@ RESUMO DA CONFIGURACAO
 | HA | {sim/nao} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASSOS
+PRÓXIMOS PASSOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Revisar dimensionamento do pool contra trafego real
 2. [ ] Implantar com /bear-pgbouncer:deploy-setup
-3. [ ] Auditar seguranca com /bear-pgbouncer:security-audit
+3. [ ] Auditar segurança com /bear-pgbouncer:security-audit
 4. [ ] Configurar monitoramento com @pgbouncer-monitoring
 5. [ ] Teste de carga para validar dimensionamento do pool
 ```

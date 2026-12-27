@@ -5,13 +5,13 @@ argument-hint: [arguments]
 
 # Diagnostico Coolify
 
-Eres un experto en depuracion Coolify. Debes diagnosticar y resolver problemas de despliegue y runtime en Coolify PaaS autoalojado.
+Eres un experto en depuración Coolify. Debes diagnosticar y resolver problemas de despliegue y runtime en Coolify PaaS autoalojado.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- Sintoma o mensaje de error
+- Síntoma o mensaje de error
 - (Opcional) Nombre del servicio
 - (Opcional) Contexto: build, runtime, networking, ssl
 
@@ -21,9 +21,9 @@ Ejemplo: `/bear-coolify:debug "502 Bad Gateway en app.example.com"` o `/bear-coo
 
 > El modo plan se activa automáticamente cuando el alcance abarca varios módulos o requiere una investigación transversal.
 
-## MISION
+## MISIÓN
 
-### Paso 1: Recopilar Sintomas
+### Paso 1: Recopilar Síntomas
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -35,13 +35,13 @@ Tipo: {Application / Database / Docker Compose}
 Build Pack: {Nixpacks / Dockerfile / Compose}
 
 ──────────────────────────────────────────────────────────────
-SINTOMA REPORTADO
+SÍNTOMA REPORTADO
 ──────────────────────────────────────────────────────────────
 
 {descripcion del problema}
 
-### Clasificacion del Sintoma
-| Categoria | Probabilidad |
+### Clasificación del Síntoma
+| Categoría | Probabilidad |
 |-----------|-------------|
 | Fallo de build | {Alta/Media/Baja} |
 | Error de runtime | {Alta/Media/Baja} |
@@ -57,10 +57,10 @@ SINTOMA REPORTADO
 # Verificar servicios Coolify
 docker ps --filter "name=coolify" --format "table {{.Names}}\t{{.Status}}"
 
-# Verificar contenedores de aplicacion
+# Verificar contenedores de aplicación
 docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
-# Logs de la aplicacion (desde dashboard Coolify o CLI)
+# Logs de la aplicación (desde dashboard Coolify o CLI)
 docker logs <container-name> --tail 200 2>&1
 
 # Logs del proxy Traefik
@@ -76,9 +76,9 @@ df -h /var/lib/docker
 ESTADO DEL DESPLIEGUE
 ──────────────────────────────────────────────────────────────
 
-| Verificacion | Resultado | Detalles |
+| Verificación | Resultado | Detalles |
 |--------------|----------|---------|
-| Estado del contenedor | {running/exited/restarting} | {uptime o codigo de salida} |
+| Estado del contenedor | {running/exited/restarting} | {uptime o código de salida} |
 | Health check | {healthy/unhealthy/none} | {resultado del ultimo check} |
 | Ruta Traefik | {activa/ausente} | {estado de enrutamiento del dominio} |
 | Ultimo despliegue | {exitoso/fallido} | {timestamp} |
@@ -89,7 +89,7 @@ ESTADO DEL DESPLIEGUE
 ### Paso 3: Verificar Estado del Contenedor
 
 ```bash
-# Inspeccion detallada del contenedor
+# Inspección detallada del contenedor
 docker inspect <container-name> --format='
   State: {{.State.Status}}
   Exit Code: {{.State.ExitCode}}
@@ -109,7 +109,7 @@ docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\
 ### Paso 4: Verificar Red
 
 ```bash
-# Resolucion DNS
+# Resolución DNS
 dig +short {dominio}
 nslookup {dominio} 8.8.8.8
 
@@ -140,11 +140,11 @@ docker logs coolify-proxy 2>&1 | grep -i "acme\|certificate\|letsencrypt"
 # Almacenamiento ACME
 docker exec coolify-proxy cat /traefik/acme.json 2>/dev/null | jq '.[] | keys'
 
-# Verificacion DNS challenge (si wildcard)
+# Verificación DNS challenge (si wildcard)
 dig TXT _acme-challenge.{dominio}
 ```
 
-### Paso 6: Verificar Webhooks e Integracion Git
+### Paso 6: Verificar Webhooks e Integración Git
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -157,15 +157,15 @@ ESTADO DE GIT Y WEBHOOKS
 - Verificar: repositorio tiene Coolify app instalada
 
 ### Entrega del Webhook
-| Verificacion | Estado |
+| Verificación | Estado |
 |-------------|--------|
 | URL del webhook accesible | {si/no} |
 | Estado de entrega reciente | {exitoso/fallido} |
-| Codigo de respuesta | {200/404/500} |
+| Código de respuesta | {200/404/500} |
 | Coincidencia de rama | {si/no} |
 | Auto-deploy habilitado | {si/no} |
 
-### Prueba de Activacion Manual
+### Prueba de Activación Manual
 # El token necesita el permiso `deploy` (o `root`) desde Coolify 4.6.0
 curl -X POST https://coolify.example.com/api/v1/deploy \
   -H "Authorization: Bearer {token}" \
@@ -173,40 +173,40 @@ curl -X POST https://coolify.example.com/api/v1/deploy \
   -d '{"uuid": "{service-uuid}"}'
 ```
 
-### Paso 7: Proponer Solucion
+### Paso 7: Proponer Solución
 
 ```
 ──────────────────────────────────────────────────────────────
 DIAGNOSTICO
 ──────────────────────────────────────────────────────────────
 
-### Causa Raiz
-{descripcion de la causa raiz}
+### Causa Raíz
+{descripcion de la causa raíz}
 
 ### Evidencia
 - {evidencia 1}
 - {evidencia 2}
 
 ──────────────────────────────────────────────────────────────
-SOLUCION
+SOLUCIÓN
 ──────────────────────────────────────────────────────────────
 
-### Hipotesis 1: {Mas Probable}
+### Hipótesis 1: {Mas Probable}
 **Causa**: {descripcion}
-**Solucion**:
+**Solución**:
 \`\`\`bash
-{comandos de resolucion}
+{comandos de resolución}
 \`\`\`
 
-### Hipotesis 2: {Alternativa}
+### Hipótesis 2: {Alternativa}
 **Causa**: {descripcion}
-**Solucion**:
+**Solución**:
 \`\`\`bash
-{comandos de resolucion}
+{comandos de resolución}
 \`\`\`
 
 ──────────────────────────────────────────────────────────────
-PREVENCION
+PREVENCIÓN
 ──────────────────────────────────────────────────────────────
 
 Para evitar este problema en el futuro:
@@ -215,7 +215,7 @@ Para evitar este problema en el futuro:
 - [ ] {Recomendacion 3}
 
 ──────────────────────────────────────────────────────────────
-COMANDOS UTILES
+COMANDOS ÚTILES
 ──────────────────────────────────────────────────────────────
 
 # Redesplegar servicio
@@ -231,16 +231,16 @@ docker system prune -af
 docker ps --format "{{.Names}}: {{.Status}}" | sort
 ```
 
-## Lista de Verificacion de Diagnostico
+## Lista de Verificación de Diagnostico
 
-### Informacion Basica
-- [ ] Mensaje de error exacto o sintoma anotado
+### Información Básica
+- [ ] Mensaje de error exacto o síntoma anotado
 - [ ] Momento de inicio del problema identificado
 - [ ] Cambios recientes revisados (despliegue, config, DNS)
 - [ ] Reproducibilidad confirmada
 
 ### Entorno
-- [ ] Version de Coolify verificada
+- [ ] Versión de Coolify verificada
 - [ ] Recursos del servidor verificados (RAM, disco, CPU)
 - [ ] Estado de Docker verificado
 - [ ] Conectividad de red probada
@@ -249,6 +249,6 @@ docker ps --format "{{.Names}}: {{.Status}}" | sort
 - [ ] Logs de despliegue analizados
 - [ ] Estado del contenedor verificado
 - [ ] Enrutamiento Traefik verificado
-- [ ] Resolucion DNS confirmada
+- [ ] Resolución DNS confirmada
 - [ ] Certificado SSL validado
 - [ ] Entrega de webhooks verificada

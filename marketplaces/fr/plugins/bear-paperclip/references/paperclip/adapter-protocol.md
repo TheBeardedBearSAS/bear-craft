@@ -16,7 +16,7 @@ Paperclip expose **deux points d'extension**. Ne pas les mélanger.
 | SDK | aucun requis pour les built-ins ; peut utiliser `@paperclipai/adapter-utils` | `@paperclipai/plugin-sdk` |
 | Forme d'entrée | `export const type, label, models, agentConfigurationDoc` + sous-chemins `./server`, `./ui`, `./cli` | `definePlugin({ setup(ctx) })` + `runWorker(...)` |
 | Transport | En processus + processus enfants générés par exécution | JSON-RPC 2.0 sur stdio entre hôte et worker |
-| Échafaudé via | Copier un adaptateur existant (`claude-local`, `pi-local`) comme modèle | `npx @paperclipai/create-paperclip-plugin <name>` |
+| Échafaudé via | Copier un adaptateur existant (`claude-local`, `pi-local`) comme modèle | `pnpm paperclipai plugin init <name>` |
 
 ---
 
@@ -88,10 +88,13 @@ Les plugins ajoutent des **fonctionnalités** — intégrations, tâches de sync
 ### Échafaudage
 
 ```bash
-npx @paperclipai/create-paperclip-plugin my-plugin
-# ou
-paperclipai plugin init my-plugin
+# Depuis un checkout Paperclip au tag de la version, après `pnpm install`
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins
+# puis, dans le dossier généré (pnpm 9.15.x)
+cd /path/to/plugins/my-plugin && corepack pnpm@9.15.0 install
 ```
+
+En 2026.1221.0, les échafaudeurs installés depuis npm ne fonctionnent pas : `npx @paperclipai/create-paperclip-plugin` se termine avec le code 0 sans rien créer, et `paperclipai plugin init` échoue avec `Package package.json not found`. Gardez pnpm 9.15.x dans le dossier généré : pnpm 12 ignore ses `pnpm.overrides`, prend `@paperclipai/shared` sur le registre et les tests échouent.
 
 ### Entrée
 
@@ -229,7 +232,7 @@ L'auteur de l'adaptateur/plugin **NE DOIT PAS** essayer d'appliquer ceux-ci loca
 
 ## Checklist — Nouveau plugin
 
-- [ ] Échafaudé avec `npx @paperclipai/create-paperclip-plugin <name>`
+- [ ] Échafaudé avec `pnpm paperclipai plugin init <name>`
 - [ ] Le manifeste déclare jobs / webhooks / outils / lanceurs
 - [ ] Seules les capacités dont vous avez besoin sont déclarées
 - [ ] `setup(ctx)` enregistre les gestionnaires, s'abonne aux événements, retourne de manière synchrone

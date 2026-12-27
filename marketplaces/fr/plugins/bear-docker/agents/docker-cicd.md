@@ -286,7 +286,7 @@ scan:
 deploy_staging:
   stage: deploy
   script:
-    - deploy_to_staging.sh
+    - echo "Deploying to staging..."
   environment:
     name: staging
   only:
@@ -295,7 +295,7 @@ deploy_staging:
 deploy_prod:
   stage: deploy
   script:
-    - deploy_to_prod.sh
+    - echo "Deploying to production..."
   environment:
     name: production
   when: manual

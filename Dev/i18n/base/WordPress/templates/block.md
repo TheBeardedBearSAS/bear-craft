@@ -237,13 +237,15 @@ test( 'edit renders the preview text', () => {
 } );
 ```
 
-`vitest.config.mjs` (without it, Node rejects the JSON imports of the WordPress packages):
+`vitest.config.mjs` (without it, Node rejects the JSON imports of the WordPress packages, and Vitest collects the Playwright specs of `tests/e2e/`):
 
 ```js
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig( {
 	test: {
+		// Playwright specs run with `playwright test`, not Vitest.
+		exclude: [ ...configDefaults.exclude, 'tests/e2e/**' ],
 		server: { deps: { inline: [ /@wordpress\// ] } },
 	},
 } );

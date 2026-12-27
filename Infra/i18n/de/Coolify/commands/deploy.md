@@ -23,7 +23,7 @@ Beispiel: `/bear-coolify:deploy "my-app" env:production branch:main` oder `/bear
 
 ## MISSION
 
-### Schritt 1: Voraussetzungen prufen
+### Schritt 1: Voraussetzungen prüfen
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -58,22 +58,22 @@ Provider: {GitHub / GitLab / Bitbucket}
 
 ### GitHub App (Empfohlen)
 1. Coolify Dashboard > Sources > Add
-2. "GitHub App" auswahlen
+2. "GitHub App" auswählen
 3. Coolify GitHub App autorisieren
-4. Repositories fur Zugriff auswahlen
+4. Repositories fur Zugriff auswählen
 5. Webhook-Zustellung verifizieren: GitHub > Settings > GitHub Apps > Recent deliveries
 
 ### GitLab (Deploy Key)
 1. Coolify Dashboard > Sources > Add
-2. "GitLab" auswahlen
-3. Generierten offentlichen SSH-Schlussel kopieren
+2. "GitLab" auswählen
+3. Generierten öffentlichen SSH-Schlussel kopieren
 4. GitLab > Repository > Settings > Repository > Deploy Keys > Add
 5. Webhook konfigurieren:
    - URL: https://coolify.example.com/webhooks/source/gitlab/events/manual
    - Secret: {aus Coolify}
    - Triggers: Push-Events, Merge-Request-Events
 
-Status: {konfiguriert / Einrichtung notig}
+Status: {konfiguriert / Einrichtung nötig}
 ```
 
 ### Schritt 3: Umgebungsvariablen setzen
@@ -100,11 +100,11 @@ REDIS_URL=redis://{host}:6379
 {SECRET_NAME}={Anweisung zur Generierung}
 → openssl rand -hex 32
 
-### Gemeinsame Variablen (uber Umgebungen hinweg)
+### Gemeinsame Variablen (über Umgebungen hinweg)
 Konfigurieren unter: Settings > Shared Variables
 ```
 
-### Schritt 4: Build-Pack wahlen und konfigurieren
+### Schritt 4: Build-Pack wählen und konfigurieren
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -156,7 +156,7 @@ DOMAIN- & SSL-KONFIGURATION
 Methode: {Let's Encrypt HTTP / Let's Encrypt DNS / Custom}
 
 Fur HTTP-Challenge (Standard):
-- Automatisch, keine zusatzliche Konfiguration notig
+- Automatisch, keine zusätzliche Konfiguration nötig
 - Port 80 muss erreichbar sein
 
 Fur DNS-Challenge (Wildcard):
@@ -194,7 +194,7 @@ Option C: API
 
 ### Health-Verifizierung
 # Auf Deployment-Abschluss warten
-# Deployment-Logs im Coolify-Dashboard prufen
+# Deployment-Logs im Coolify-Dashboard prüfen
 
 # Anwendungs-Health verifizieren
 curl -s -o /dev/null -w "%{http_code}" https://{domain}/health
@@ -223,7 +223,7 @@ DEPLOYMENT-STATUS
 | Build | {ERFOLG / FEHLGESCHLAGEN} |
 | Deploy | {ERFOLG / FEHLGESCHLAGEN} |
 | Health Check | {BESTANDEN / FEHLGESCHLAGEN} |
-| SSL | {GULTIG / UNGULTIG} |
+| SSL | {GULTIG / UNGÜLTIG} |
 
 ──────────────────────────────────────────────────────────────
 URLS
@@ -241,18 +241,18 @@ ROLLBACK-ANWEISUNGEN
 
 Bei Problemen:
 1. Dashboard > Service > Deployments
-2. Vorheriges erfolgreiches Deployment auswahlen
+2. Vorheriges erfolgreiches Deployment auswählen
 3. "Rollback" klicken
 
-Oder uber Git:
+Oder über Git:
   git revert HEAD
   git push origin {branch}
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Alle Endpunkte auf Funktionalitat prufen
+1. [ ] Alle Endpunkte auf Funktionalität prüfen
 2. [ ] Datenbank-Migrationen ausfuhren (falls zutreffend)
 3. [ ] Monitoring mit /bear-coolify:backup konfigurieren
 4. [ ] Preview-Deployments einrichten (falls noch nicht geschehen)

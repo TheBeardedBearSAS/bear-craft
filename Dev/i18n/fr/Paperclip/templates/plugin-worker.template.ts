@@ -1,5 +1,5 @@
 // Template : Entrée de worker de plugin Paperclip
-// Généré par `npx @paperclipai/create-paperclip-plugin <name>` ou /bear-paperclip:generate-adapter <nom> plugin.
+// Généré par `pnpm paperclipai plugin init <name>` ou /bear-paperclip:generate-adapter <nom> plugin.
 // Docs : https://docs.paperclip.ing/  SDK : @paperclipai/plugin-sdk
 
 import { definePlugin, runWorker, z } from "@paperclipai/plugin-sdk";

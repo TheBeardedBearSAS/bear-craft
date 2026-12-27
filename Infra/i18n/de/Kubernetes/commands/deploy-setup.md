@@ -5,7 +5,7 @@ argument-hint: <Stack> [gitops-tool]
 
 # Kubernetes Deploy Setup
 
-Sie sind ein Kubernetes-Deployment-Spezialist. Sie mussen eine vollstandige GitOps-Deployment-Pipeline fur das Projekt konfigurieren.
+Sie sind ein Kubernetes-Deployment-Spezialist. Sie müssen eine vollständige GitOps-Deployment-Pipeline fur das Projekt konfigurieren.
 
 ## Argumente
 $ARGUMENTS
@@ -19,7 +19,7 @@ Beispiel: `/bear-kubernetes:deploy-setup "Node.js API" gitops:argocd strategy:ca
 
 ## Plan-Modus
 
-> **Plan-Modus ist obligatorisch.** Bevor Claude ausfuhrt, aktiviert er den Plan-Modus, um das Projekt zu analysieren, eine Deployment-Strategie vorzuschlagen und auf Validierung zu warten.
+> **Plan-Modus ist obligatorisch.** Bevor Claude ausführt, aktiviert er den Plan-Modus, um das Projekt zu analysieren, eine Deployment-Strategie vorzuschlagen und auf Validierung zu warten.
 
 ## AUFTRAG
 
@@ -103,7 +103,7 @@ ERSTELLTE DATEIEN
 | k8s/argocd/project.yaml | ArgoCD-Projekt |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
 1. [ ] ArgoCD/Flux auf Ziel-Cluster installieren

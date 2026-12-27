@@ -5,7 +5,7 @@ argument-hint: <Projet> [contraintes]
 
 # PgBouncer Architecture
 
-Vous etes un architecte PgBouncer senior. Vous devez concevoir une architecture complete de connection pooling a partir des specifications du projet.
+Vous êtes un architecte PgBouncer senior. Vous devez concevoir une architecture complete de connection pooling a partir des specifications du projet.
 
 ## Arguments
 $ARGUMENTS
@@ -19,11 +19,11 @@ Exemple : `/bear-pgbouncer:architecture "Plateforme e-commerce" workload:web-app
 
 ## Plan Mode
 
-> **Le plan mode est recommande.** Claude active le plan mode pour structurer l'approche, selectionner le pool mode et presenter une topologie avant de generer le pgbouncer.ini.
+> **Le plan mode est recommande.** Claude active le plan mode pour structurer l'approche, sélectionner le pool mode et presenter une topologie avant de générer le pgbouncer.ini.
 
 ## MISSION
 
-### Etape 1 : Decouverte
+### Étape 1 : Découverte
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -42,18 +42,18 @@ ANALYSE DES EXIGENCES
 |-----------|-------------|------------|
 | Serveur applicatif | {framework} | {conn par instance} |
 | Instances | {nombre} | {total connexions} |
-| Fonctionnalites ORM | {prepared stmts, temp tables} | {compatibilite} |
+| Fonctionnalités ORM | {prepared stmts, temp tables} | {compatibilite} |
 
 ### Configuration PostgreSQL
 | Attribut | Valeur |
 |----------|--------|
 | max_connections | {valeur} |
-| Bases de donnees | {nombre} |
+| Bases de données | {nombre} |
 | Replication | {primary-only / primary+replica} |
-| Methode d'auth | {scram-sha-256 / md5} |
+| Méthode d'auth | {scram-sha-256 / md5} |
 ```
 
-### Etape 2 : Decision du pool mode
+### Étape 2 : Décision du pool mode
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -63,15 +63,15 @@ SELECTION DU POOL MODE
 L'application utilise des prepared statements ? {oui/non}
 L'application utilise SET/variables de session ? {oui/non}
 L'application utilise LISTEN/NOTIFY ? {oui/non}
-L'application utilise des temp tables entre requetes ? {oui/non}
+L'application utilise des temp tables entre requêtes ? {oui/non}
 
-Decision : mode {transaction / session}
+Décision : mode {transaction / session}
 Justification : {explication}
 
 server_reset_query : {DISCARD ALL en mode session / non exécuté en mode transaction}
 ```
 
-### Etape 3 : Conception de la topologie
+### Étape 3 : Conception de la topologie
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -93,25 +93,25 @@ CALCUL DU DIMENSIONNEMENT
 | reserve_pool_timeout | {valeur} | {secondes} |
 ```
 
-### Etape 4 : Generer le pgbouncer.ini
+### Étape 4 : Générer le pgbouncer.ini
 
-Generer le fichier de configuration `pgbouncer.ini` complet avec :
-- Section [databases] avec toutes les entrees de bases de donnees
+Générer le fichier de configuration `pgbouncer.ini` complet avec :
+- Section [databases] avec toutes les entrees de bases de données
 - Section [pgbouncer] avec tous les parametres de pool
 - Configuration d'authentification (auth_type, auth_file ou auth_query)
 - Parametres de timeout (server_lifetime, server_idle_timeout, query_wait_timeout)
 - Configuration de journalisation
 - Utilisateurs admin et stats
 
-### Etape 5 : Generer le userlist.txt
+### Étape 5 : Générer le userlist.txt
 
-Generer le fichier d'authentification ou la fonction SQL auth_query.
+Générer le fichier d'authentification ou la fonction SQL auth_query.
 
-### Etape 6 : Rapport final
+### Étape 6 : Rapport final
 
 ```
 ══════════════════════════════════════════════════════════════
-ARCHITECTURE GENEREE
+ARCHITECTURE GÉNÉRÉE
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
@@ -123,16 +123,16 @@ RESUME DE LA CONFIGURATION
 | Pool mode | {transaction/session} |
 | max_client_conn | {valeur} |
 | default_pool_size | {valeur} |
-| Bases de donnees | {nombre} |
+| Bases de données | {nombre} |
 | HA | {oui/non} |
 
 ──────────────────────────────────────────────────────────────
-PROCHAINES ETAPES
+PROCHAINES ÉTAPES
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Verifier le dimensionnement du pool par rapport au trafic reel
-2. [ ] Deployer avec /bear-pgbouncer:deploy-setup
-3. [ ] Auditer la securite avec /bear-pgbouncer:security-audit
+1. [ ] Vérifier le dimensionnement du pool par rapport au trafic reel
+2. [ ] Déployer avec /bear-pgbouncer:deploy-setup
+3. [ ] Auditer la sécurité avec /bear-pgbouncer:security-audit
 4. [ ] Configurer le monitoring avec @pgbouncer-monitoring
 5. [ ] Effectuer un test de charge pour valider le dimensionnement du pool
 ```

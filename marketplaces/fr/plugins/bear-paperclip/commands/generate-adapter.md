@@ -26,11 +26,13 @@ En cas de doute : commencer par un plugin.
 Paperclip fournit un échafaudeur officiel.
 
 ```bash
-# Dans un répertoire vide (ou racine de monorepo)
-npx @paperclipai/create-paperclip-plugin my-plugin
-# ou
-paperclipai plugin init my-plugin
+# Depuis un checkout Paperclip au tag de la version, après `pnpm install`
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins
+# puis, dans le dossier généré (pnpm 9.15.x)
+cd /path/to/plugins/my-plugin && corepack pnpm@9.15.0 install
 ```
+
+En 2026.1221.0, les échafaudeurs installés depuis npm ne fonctionnent pas : `npx @paperclipai/create-paperclip-plugin` se termine avec le code 0 sans rien créer, et `paperclipai plugin init` échoue avec `Package package.json not found`. Gardez pnpm 9.15.x dans le dossier généré : pnpm 12 ignore ses `pnpm.overrides`, prend `@paperclipai/shared` sur le registre et les tests échouent.
 
 Sortie (modèle par défaut) :
 
@@ -166,8 +168,12 @@ Enregistrer l'adaptateur côté serveur au démarrage :
 
 ```ts
 // server/src/adapters/index.ts
-import * as myAdapter from "@paperclipai/adapter-<nom>/server";
-registerServerAdapter(myAdapter);
+// ajoutez aussi "@paperclipai/adapter-<nom>": "workspace:*" à server/package.json
+import { type, models, agentConfigurationDoc } from "@paperclipai/adapter-<nom>";
+import { execute, testEnvironment } from "@paperclipai/adapter-<nom>/server";
+import { registerServerAdapter } from "./registry.js";
+
+registerServerAdapter({ type, execute, testEnvironment, models, agentConfigurationDoc });
 ```
 
 Les adaptateurs ne calculent **pas** les budgets ou approbations. La gouvernance est le travail du serveur — l'adaptateur génère et supervise simplement le processus de l'agent.

@@ -17,11 +17,11 @@ Example: `/bear-frankenphp:security-audit scope:full`
 
 ## Plan Mode
 
-> **Plan mode es condicional.** Se activa automaticamente cuando el scope es "full" para presentar el plan de auditoria antes de proceder.
+> **Plan mode es condicional.** Se activa automáticamente cuando el scope es "full" para presentar el plan de auditoria antes de proceder.
 
-## MISION
+## MISIÓN
 
-### Paso 1: Definicion de Alcance
+### Paso 1: Definición de Alcance
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -34,9 +34,9 @@ Alcance: {tls, headers, caddyfile, container, php, admin, full}
 ALCANCE DE AUDITORIA
 ──────────────────────────────────────────────────────────────
 
-| Categoria | Incluida | Peso |
+| Categoría | Incluida | Peso |
 |-----------|----------|------|
-| Configuracion TLS | {si/no} | 25% |
+| Configuración TLS | {si/no} | 25% |
 | Headers de Seguridad | {si/no} | 20% |
 | Hardening de Caddyfile | {si/no} | 20% |
 | Seguridad de Contenedor | {si/no} | 15% |
@@ -48,13 +48,13 @@ ALCANCE DE AUDITORIA
 
 ```
 ──────────────────────────────────────────────────────────────
-CONFIGURACION TLS
+CONFIGURACIÓN TLS
 ──────────────────────────────────────────────────────────────
 
-| Verificacion | Estado | Detalles |
+| Verificación | Estado | Detalles |
 |-------------|--------|----------|
 | Auto-HTTPS habilitado | {si/no/proxy} | {configuracion} |
-| Version de protocolo TLS | {1.3/1.2} | {recomendacion} |
+| Versión de protocolo TLS | {1.3/1.2} | {recomendacion} |
 | Header HSTS | {establecido/faltante} | {max-age, preload} |
 | Validez del certificado | {valido/expirando/expirado} | {dias restantes} |
 | HTTP/3 habilitado | {si/no} | {estado UDP 443} |
@@ -88,7 +88,7 @@ HEADERS DE SEGURIDAD
 HARDENING DE CADDYFILE
 ──────────────────────────────────────────────────────────────
 
-| Verificacion | Estado | Detalles |
+| Verificación | Estado | Detalles |
 |-------------|--------|----------|
 | Rate limiting configurado | {si/no} | {limites} |
 | Filtrado de IP (si necesario) | {si/no} | {reglas} |
@@ -106,10 +106,10 @@ HARDENING DE CADDYFILE
 SEGURIDAD DE CONTENEDOR
 ──────────────────────────────────────────────────────────────
 
-| Verificacion | Estado | Detalles |
+| Verificación | Estado | Detalles |
 |-------------|--------|----------|
 | Usuario non-root | {si/no} | {usuario} |
-| Capabilities minimas | {si/no} | {capabilities} |
+| Capabilities mínimas | {si/no} | {capabilities} |
 | Filesystem read-only | {si/no} | {rutas escribibles} |
 | Sin secretos en capas | {si/no} | {evaluacion} |
 | Escaneo de vulnerabilidades de imagen | {pasa/falla} | {conteo CVE} |
@@ -122,12 +122,12 @@ SEGURIDAD DE CONTENEDOR
 SEGURIDAD PHP
 ──────────────────────────────────────────────────────────────
 
-| Verificacion | Estado | Detalles |
+| Verificación | Estado | Detalles |
 |-------------|--------|----------|
 | disable_functions | {establecido/vacio} | {funciones} |
 | open_basedir | {establecido/vacio} | {rutas} |
 | expose_php | {off/on} | {recomendacion} |
-| Cookies de sesion seguras | {si/no} | {httpOnly, secure, sameSite} |
+| Cookies de sesión seguras | {si/no} | {httpOnly, secure, sameSite} |
 | allow_url_include | {off/on} | {recomendacion} |
 ```
 
@@ -139,12 +139,12 @@ INFORME DE AUDITORIA DE SEGURIDAD
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-PUNTUACION
+PUNTUACIÓN
 ──────────────────────────────────────────────────────────────
 
-| Categoria | Puntuacion | Estado |
+| Categoría | Puntuación | Estado |
 |-----------|-----------|--------|
-| Configuracion TLS | {x}/100 | {pasa/advertencia/falla} |
+| Configuración TLS | {x}/100 | {pasa/advertencia/falla} |
 | Headers de Seguridad | {x}/100 | {pasa/advertencia/falla} |
 | Hardening de Caddyfile | {x}/100 | {pasa/advertencia/falla} |
 | Seguridad de Contenedor | {x}/100 | {pasa/advertencia/falla} |
@@ -153,11 +153,11 @@ PUNTUACION
 | **General** | **{x}/100** | **{estado}** |
 
 ──────────────────────────────────────────────────────────────
-HALLAZGOS CRITICOS
+HALLAZGOS CRÍTICOS
 ──────────────────────────────────────────────────────────────
 
-1. [ ] {hallazgo critico 1}
-2. [ ] {hallazgo critico 2}
+1. [ ] {hallazgo crítico 1}
+2. [ ] {hallazgo crítico 2}
 
 ──────────────────────────────────────────────────────────────
 RECOMENDACIONES
@@ -169,6 +169,6 @@ Prioridad 1 (Inmediata):
 Prioridad 2 (Este sprint):
 - [ ] {recomendacion}
 
-Prioridad 3 (Proximo trimestre):
+Prioridad 3 (Próximo trimestre):
 - [ ] {recomendacion}
 ```

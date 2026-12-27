@@ -1,11 +1,11 @@
 # Testing — Paperclip
 
 > Meta de cobertura: **80%+**. Cada adaptador traz seus próprios testes (o upstream não tem suíte de contrato compartilhada).
-> Framework: **Vitest** (veja `vitest.config.ts` no repositorio Paperclip).
+> Framework: **Vitest** (veja `vitest.config.ts` no repositório Paperclip).
 
 ## Piramide
 
-| Camada | Participacao | Velocidade | Onde |
+| Camada | Participação | Velocidade | Onde |
 |---|---|---|---|
 | Unit | 65% | < 50ms | `server/src/**/*.test.ts`, `ui/src/**/*.test.tsx`, `packages/**/*.test.ts` |
 | Integration | 25% | < 2s | `server/src/**/*.integration.test.ts` |
@@ -14,7 +14,7 @@
 
 ---
 
-## Configuracao Vitest
+## Configuração Vitest
 
 `vitest.config.ts` na raiz do workspace:
 
@@ -45,9 +45,9 @@ Web usa um segundo workspace config com `environment: 'jsdom'` ou Vitest Browser
 
 ---
 
-## Testes Unitarios — Server
+## Testes Unitários — Server
 
-Servicos e logica de dominio sao os principais alvos de unit test. **Mock o repositorio**, nunca o DB.
+Serviços e logica de domínio sao os principais alvos de unit test. **Mock o repositório**, nunca o DB.
 
 ```ts
 import { describe, it, expect, vi } from 'vitest';
@@ -74,12 +74,12 @@ describe('ApprovalService.approve', () => {
 
 **Regras:**
 - Um comportamento por teste. Sem mega-testes "faz tudo".
-- Assevere resultados (atividade emitida, escrita DB, codigo erro) — nao ordem de chamada interna a menos que ordem seja parte do contrato.
-- Fakes frescos por teste; sem estado mutavel compartilhado.
+- Assevere resultados (atividade emitida, escrita DB, código erro) — nao ordem de chamada interna a menos que ordem seja parte do contrato.
+- Fakes frescos por teste; sem estado mutável compartilhado.
 
 ---
 
-## Testes de Integracao — Server
+## Testes de Integração — Server
 
 Execute contra um **PostgreSQL real** (testcontainers ou DB local descartavel). Nunca mock o DB aqui.
 
@@ -105,14 +105,14 @@ describe('agents module (integration)', () => {
 ```
 
 **Regras:**
-- Testes possuem suas proprias fixtures; sem DB de teste com seed global.
-- Envolva cada teste em uma transacao e rollback, OU use `TRUNCATE … RESTART IDENTITY` entre testes.
+- Testes possuem suas próprias fixtures; sem DB de teste com seed global.
+- Envolva cada teste em uma transação e rollback, OU use `TRUNCATE … RESTART IDENTITY` entre testes.
 
 ---
 
-## Testes de Extensao
+## Testes de Extensão
 
-**Adapters built-in** (`packages/adapters/*`) sao testados como qualquer pacote TypeScript: unit-test logica spawn, wiring env, e quaisquer code paths `./server` / `./cli`. Nao ha "contract suite" central de adapter — correcao e garantida pelo shape do adapter (`type`, `label`, `models`, `agentConfigurationDoc`) e pela tipagem do registro server-side.
+**Adapters built-in** (`packages/adapters/*`) sao testados como qualquer pacote TypeScript: unit-test logica spawn, wiring env, e quaisquer code paths `./server` / `./cli`. Nao ha "contract suite" central de adapter — correção e garantida pelo shape do adapter (`type`, `label`, `models`, `agentConfigurationDoc`) e pela tipagem do registro server-side.
 
 **Plugins** usam o harness first-party:
 
@@ -139,16 +139,16 @@ describe("my plugin", () => {
 
 ## Testes de UI Web
 
-Use Vitest + React Testing Library para componentes; Playwright para fluxos E2E (aprovacoes, contratacao de agentes, visualizacao de custo).
+Use Vitest + React Testing Library para componentes; Playwright para fluxos E2E (aprovações, contratação de agentes, visualização de custo).
 
-**Nao** teste logica de governanca na UI — ela vive no server. Testes UI asseveram renderizacao, interacao, e chamadas cliente API.
+**Nao** teste logica de governança na UI — ela vive no server. Testes UI asseveram renderização, interação, e chamadas cliente API.
 
 ---
 
 ## Dados de Teste
 
-- Factories ao inves de fixtures: `makeAgent({ budgetMonthlyCents: 100 })` em vez de arquivos JSON.
-- IDs deterministicos (`crypto.randomUUID` em producao, seeded em testes).
+- Factories ao invés de fixtures: `makeAgent({ budgetMonthlyCents: 100 })` em vez de arquivos JSON.
+- IDs determinísticos (`crypto.randomUUID` em produção, seeded em testes).
 - Sem sleeps. Injete o clock. Use `vi.useFakeTimers()` para testes de intervalo de heartbeat.
 
 ---
@@ -156,14 +156,14 @@ Use Vitest + React Testing Library para componentes; Playwright para fluxos E2E 
 ## Proibido
 
 - Sleeping para esperar trabalho async (use `await` ou fake timers).
-- Testes que dependem de ordem de execucao.
+- Testes que dependem de ordem de execução.
 - Mock da unidade sob teste.
 - `.skip` / `.only` merged para main.
-- Comparar contra snapshots sem revisao humana — snapshots apodrecem.
+- Comparar contra snapshots sem revisão humana — snapshots apodrecem.
 
 ---
 
-## Execucao
+## Execução
 
 ```bash
 pnpm test                    # Tudo
@@ -175,14 +175,14 @@ pnpm test:e2e                # Playwright
 
 ---
 
-## Protocolo Bug-Fix (Regressao)
+## Protocolo Bug-Fix (Regressão)
 
 1. Escreva um teste que falha reproduzindo o bug.
 2. Commit o teste que falha (opcional, mas legal).
-3. Corrija o codigo.
+3. Corrija o código.
 4. Teste passa. Merge.
 
-Sem correcao sem teste de regressao.
+Sem correção sem teste de regressão.
 
 ---
 
@@ -190,10 +190,10 @@ Sem correcao sem teste de regressao.
 
 - [ ] Vitest configurado, cobertura ≥ 80%
 - [ ] Cada adaptador alterado tem testes verdes
-- [ ] Testes de integracao batem em DB real
-- [ ] Factories usados ao inves de fixtures
+- [ ] Testes de integração batem em DB real
+- [ ] Factories usados ao invés de fixtures
 - [ ] Sem sleeps, sem `.only` / `.skip` em main
 
 ---
 
-**Ultima atualizacao:** 2026-04 | **Versao:** 1.0.0 | **Autor:** The Bearded Bear
+**Ultima atualização:** 2026-04 | **Versão:** 1.0.0 | **Autor:** The Bearded Bear

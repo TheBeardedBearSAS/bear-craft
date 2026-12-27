@@ -26,11 +26,13 @@ Im Zweifel: Beginnen Sie mit einem Plugin.
 Paperclip liefert einen First-Party-Scaffolder.
 
 ```bash
-# In einem leeren Verzeichnis (oder Monorepo-Root)
-npx @paperclipai/create-paperclip-plugin my-plugin
-# oder
-paperclipai plugin init my-plugin
+# Aus einem Paperclip-Checkout am Release-Tag, nach `pnpm install`
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins
+# danach im erzeugten Ordner (pnpm 9.15.x)
+cd /path/to/plugins/my-plugin && corepack pnpm@9.15.0 install
 ```
+
+In 2026.1221.0 funktionieren die über npm installierten Scaffolder nicht: `npx @paperclipai/create-paperclip-plugin` endet mit Code 0, ohne etwas anzulegen, und `paperclipai plugin init` scheitert mit `Package package.json not found`. Bleiben Sie im erzeugten Ordner bei pnpm 9.15.x: pnpm 12 ignoriert dessen `pnpm.overrides`, lädt `@paperclipai/shared` aus der Registry und die Tests schlagen fehl.
 
 Ausgabe (Standardvorlage):
 
@@ -166,8 +168,12 @@ Registrieren Sie den Adapter server-seitig beim Boot:
 
 ```ts
 // server/src/adapters/index.ts
-import * as myAdapter from "@paperclipai/adapter-<name>/server";
-registerServerAdapter(myAdapter);
+// ergänzen Sie außerdem "@paperclipai/adapter-<name>": "workspace:*" in server/package.json
+import { type, models, agentConfigurationDoc } from "@paperclipai/adapter-<name>";
+import { execute, testEnvironment } from "@paperclipai/adapter-<name>/server";
+import { registerServerAdapter } from "./registry.js";
+
+registerServerAdapter({ type, execute, testEnvironment, models, agentConfigurationDoc });
 ```
 
 Adapter berechnen **nicht** Budgets oder Approvals. Governance ist die Aufgabe des Servers — der Adapter spawnt und überwacht nur den Agent-Prozess.

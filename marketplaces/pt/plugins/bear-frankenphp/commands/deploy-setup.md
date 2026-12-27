@@ -5,23 +5,23 @@ argument-hint: <Platform> [method]
 
 # FrankenPHP Deploy Setup
 
-Voce e um especialista em deployment FrankenPHP. Voce deve configurar um deployment completo para FrankenPHP no ambiente alvo.
+Você e um especialista em deployment FrankenPHP. Você deve configurar um deployment completo para FrankenPHP no ambiente alvo.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- Descricao da plataforma
-- (Opcional) Metodo: docker-compose, kubernetes, standalone-binary (padrao: docker-compose)
-- (Opcional) Framework: symfony, laravel, php (padrao: auto-detect)
+- Descrição da plataforma
+- (Opcional) Método: docker-compose, kubernetes, standalone-binary (padrão: docker-compose)
+- (Opcional) Framework: symfony, laravel, php (padrão: auto-detect)
 
 Exemplo: `/bear-frankenphp:deploy-setup "Production API" method:kubernetes framework:symfony`
 
 ## Plan Mode
 
-> **Plan mode e obrigatorio.** Antes de executar, Claude ativa o plan mode para analisar o ambiente alvo, propor uma estrategia de deployment e aguardar validacao.
+> **Plan mode e obrigatório.** Antes de executar, Claude ativa o plan mode para analisar o ambiente alvo, propor uma estrategia de deployment e aguardar validação.
 
-## MISSAO
+## MISSÃO
 
 ### Passo 1: Analisar Ambiente
 
@@ -33,7 +33,7 @@ FRANKENPHP DEPLOY SETUP
 Projeto: {name}
 
 ──────────────────────────────────────────────────────────────
-DETECCAO DE AMBIENTE
+DETECÇÃO DE AMBIENTE
 ──────────────────────────────────────────────────────────────
 
 | Componente | Detectado | Detalhes |
@@ -52,13 +52,13 @@ DETECCAO DE AMBIENTE
 ESTRATEGIA DE DEPLOYMENT
 ──────────────────────────────────────────────────────────────
 
-Metodo: {Docker Compose / Kubernetes / Binario Standalone}
+Método: {Docker Compose / Kubernetes / Binário Standalone}
 Imagem: dunglas/frankenphp:1.14.3-php8.5-bookworm
 Worker mode: {sim/nao}
 
-| Decisao | Escolha | Justificativa |
+| Decisão | Escolha | Justificativa |
 |---------|---------|---------------|
-| Metodo de deployment | {metodo} | {razao} |
+| Método de deployment | {metodo} | {razao} |
 | Replicas | {contagem} | {razao} |
 | Health check | {HTTP /healthz} | {razao} |
 | Terminacao TLS | {FrankenPHP/proxy} | {razao} |
@@ -66,20 +66,20 @@ Worker mode: {sim/nao}
 
 ### Passo 3: Gerar Arquivos de Deployment
 
-Gerar todos os arquivos de configuracao de deployment:
-- Dockerfile (multi-stage, otimizado para producao)
-- docker-compose.yml (se metodo Docker)
-- Manifestos Kubernetes: Deployment, Service, HPA (se metodo K8s)
+Gerar todos os arquivos de configuração de deployment:
+- Dockerfile (multi-stage, otimizado para produção)
+- docker-compose.yml (se método Docker)
+- Manifestos Kubernetes: Deployment, Service, HPA (se método K8s)
 - Caddyfile para o ambiente
-- Configuracao PHP (opcache, seguranca)
+- Configuração PHP (opcache, segurança)
 - Endpoint de health check
 
 ### Passo 4: Gerar Health Check
 
 Gerar health check apropriado para o alvo de deployment:
-- Docker: Instrucao HEALTHCHECK
+- Docker: Instrução HEALTHCHECK
 - Kubernetes: livenessProbe + readinessProbe (HTTP)
-- Standalone: Verificacao systemd
+- Standalone: Verificação systemd
 
 ### Passo 5: Gerar Script de Reload
 
@@ -87,31 +87,31 @@ Gerar script de reload sem tempo de inatividade:
 ```bash
 #!/bin/bash
 # reload-frankenphp.sh
-# Recarrega workers FrankenPHP sem derrubar conexoes (POST /frankenphp/workers/restart)
+# Recarrega workers FrankenPHP sem derrubar conexões (POST /frankenphp/workers/restart)
 ```
 
-### Passo 6: Relatorio Final
+### Passo 6: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RELATORIO DE SETUP
+RELATÓRIO DE SETUP
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 ARQUIVOS CRIADOS
 ──────────────────────────────────────────────────────────────
 
-| Arquivo | Descricao |
+| Arquivo | Descrição |
 |---------|-----------|
 | {file} | {descricao} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASSOS
+PRÓXIMOS PASSOS
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Configurar variaveis de ambiente (SERVER_NAME, secrets)
+1. [ ] Configurar variáveis de ambiente (SERVER_NAME, secrets)
 2. [ ] Construir e implantar imagem FrankenPHP
 3. [ ] Verificar health checks passando
-4. [ ] Auditar seguranca com /bear-frankenphp:security-audit
+4. [ ] Auditar segurança com /bear-frankenphp:security-audit
 5. [ ] Otimizar performance com /bear-frankenphp:optimize
 ```

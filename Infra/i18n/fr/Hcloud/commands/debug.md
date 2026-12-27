@@ -7,13 +7,13 @@ argument-hint: <Symptom> [resource]
 
 > ⚠️ **`datacenter` supprimé (2026-07-01)** : remplacé par `location` ; les endpoints `datacenter` renvoient HTTP 410 depuis le 2026-10-01. Utiliser `location = "fsn1"` au lieu de `datacenter`. Provider Terraform Hetzner Cloud >= 1.70.2. Source : https://docs.hetzner.cloud/changelog et https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
-Vous etes un specialiste du troubleshooting Hetzner Cloud. Vous devez diagnostiquer et resoudre systematiquement les problemes d'infrastructure a partir des symptomes donnes.
+Vous êtes un spécialiste du troubleshooting Hetzner Cloud. Vous devez diagnostiquer et résoudre systématiquement les problèmes d'infrastructure a partir des symptômes donnes.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
-- Description du symptome (ex. "serveur injoignable", "echec du health check du load balancer", "volume ne se montant pas")
+- Description du symptôme (ex. "serveur injoignable", "échec du health check du load balancer", "volume ne se montant pas")
 - (Optionnel) Nom ou type de la ressource
 - (Optionnel) Location
 
@@ -21,18 +21,18 @@ Exemple : `/bear-hcloud:debug "Connexion SSH refusee sur web-01" resource:server
 
 ## Plan Mode
 
-> **Le mode plan n'est pas requis.** Il s'agit d'une commande de diagnostic qui procede immediatement a l'investigation.
+> **Le mode plan n'est pas requis.** Il s'agit d'une commande de diagnostic qui procède immédiatement a l'investigation.
 
 ## MISSION
 
-### Etape 1 : Collecter les informations
+### Étape 1 : Collecter les informations
 
 ```
 ══════════════════════════════════════════════════════════════
 HCLOUD DEBUG
 ══════════════════════════════════════════════════════════════
 
-Symptome : {description}
+Symptôme : {description}
 Ressource : {resource}
 Localisation : {location}
 
@@ -47,7 +47,7 @@ Executer les commandes de diagnostic :
 hcloud server describe {resource}
 hcloud api "/servers/$(hcloud server describe {resource} -o json | jq -r '.id')/actions"
 
-# Statut reseau
+# Statut réseau
 hcloud server describe {resource} -o json | jq '.private_net'
 hcloud network list
 
@@ -62,49 +62,49 @@ hcloud volume list -o columns=name,size,server,location | grep -w {resource}
 hcloud load-balancer list
 ```
 
-### Etape 2 : Analyse de la cause racine
+### Étape 2 : Analyse de la cause racine
 
 ```
 ──────────────────────────────────────────────────────────────
 DIAGNOSTIC
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | Statut serveur | {running/off/rebuilding} | {details} |
 | IP publique | {assignee/manquante} | {adresse ip} |
-| Regles firewall | {ok/bloquant} | {details} |
-| Reseau prive | {attache/detache} | {details} |
+| Règles firewall | {ok/bloquant} | {details} |
+| Réseau prive | {attache/detache} | {details} |
 | Montage volume | {ok/echoue} | {details} |
 | Cloud-init | {termine/en cours/echoue} | {details} |
 | Cle SSH | {deployee/manquante} | {details} |
 
 ──────────────────────────────────────────────────────────────
-ARBRE DE DECISION
+ARBRE DE DÉCISION
 ──────────────────────────────────────────────────────────────
 
-Symptome : {symptome}
-  ├── Probleme serveur ?
-  │   ├── Non demarre → Verifier hcloud server describe, demarrer
+Symptôme : {symptome}
+  ├── Problème serveur ?
+  │   ├── Non demarre → Vérifier hcloud server describe, démarrer
   │   ├── Bloque en reconstruction → Attendre ou contacter le support
-  │   └── Cloud-init echoue → Activer le rescue, verifier les logs
-  ├── Probleme reseau ?
-  │   ├── Pas d'IP publique → Verifier l'assignation de primary IP
-  │   ├── Firewall bloquant → Revoir les regles avec hcloud firewall describe
-  │   └── Reseau prive → Verifier l'attachement et le sous-reseau
-  ├── Probleme volume ?
+  │   └── Cloud-init echoue → Activer le rescue, vérifier les logs
+  ├── Problème réseau ?
+  │   ├── Pas d'IP publique → Vérifier l'assignation de primary IP
+  │   ├── Firewall bloquant → Revoir les règles avec hcloud firewall describe
+  │   └── Réseau prive → Vérifier l'attachement et le sous-reseau
+  ├── Problème volume ?
   │   ├── Non attache → hcloud volume attach
-  │   ├── Echec de montage → Verifier le systeme de fichiers, /dev/disk/by-id/
-  │   └── Mauvaise localisation → Le volume doit etre dans la meme location
-  └── Probleme load balancer ?
-      ├── Echec health check → Verifier le port, le chemin, les codes de statut
-      ├── Pas de cibles → Verifier le label selector
-      └── Erreur TLS → Verifier le certificat
+  │   ├── Échec de montage → Vérifier le système de fichiers, /dev/disk/by-id/
+  │   └── Mauvaise localisation → Le volume doit être dans la même location
+  └── Problème load balancer ?
+      ├── Échec health check → Vérifier le port, le chemin, les codes de statut
+      ├── Pas de cibles → Vérifier le label selector
+      └── Erreur TLS → Vérifier le certificat
 
 Cause racine : {explication}
 ```
 
-### Etape 3 : Resolution
+### Étape 3 : Resolution
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -113,28 +113,28 @@ CORRECTIF
 ```
 
 Fournir :
-1. **Correctif immediat** -- Commandes hcloud exactes ou modifications de configuration pour resoudre le probleme maintenant
-2. **Explication** -- Pourquoi cela s'est produit, incluant les specificites Hetzner Cloud
-3. **Prevention** -- Regles de firewall, scripts cloud-init ou monitoring pour empecher la recurrence
+1. **Correctif immédiat** -- Commandes hcloud exactes ou modifications de configuration pour résoudre le problème maintenant
+2. **Explication** -- Pourquoi cela s'est produit, incluant les spécificités Hetzner Cloud
+3. **Prevention** -- Règles de firewall, scripts cloud-init ou monitoring pour empêcher la recurrence
 
-### Etape 4 : Verification
+### Étape 4 : Vérification
 
 ```bash
-# Verifier que le serveur fonctionne
+# Vérifier que le serveur fonctionne
 hcloud server describe {resource}
 
-# Verifier la connectivite
+# Vérifier la connectivité
 ssh root@{server-ip} echo "OK"
 
-# Verifier les health checks (si LB)
+# Vérifier les health checks (si LB)
 hcloud load-balancer describe {lb-name} -o json | jq '.targets[].health_status'
 ```
 
-### Etape 5 : Rapport final
+### Étape 5 : Rapport final
 
 ```
 ══════════════════════════════════════════════════════════════
-RAPPORT DE DEBOGAGE
+RAPPORT DE DÉBOGAGE
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
@@ -143,17 +143,17 @@ RESUME
 
 | Element | Valeur |
 |---------|--------|
-| Symptome | {symptome} |
+| Symptôme | {symptome} |
 | Cause racine | {cause} |
 | Correctif applique | {correctif} |
-| Statut | Resolu / Action necessaire |
+| Statut | Résolu / Action nécessaire |
 
 ──────────────────────────────────────────────────────────────
 PREVENTION
 ──────────────────────────────────────────────────────────────
 
 - [ ] Ajouter du monitoring pour {condition}
-- [ ] Mettre a jour cloud-init pour prevenir {probleme}
-- [ ] Ajouter une verification CI pour {validation}
-- [ ] Documenter le correctif dans le runbook pour reference @hcloud-debug
+- [ ] Mettre a jour cloud-init pour prévenir {probleme}
+- [ ] Ajouter une vérification CI pour {validation}
+- [ ] Documenter le correctif dans le runbook pour référence @hcloud-debug
 ```

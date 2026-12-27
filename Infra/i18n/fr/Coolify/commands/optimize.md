@@ -5,7 +5,7 @@ argument-hint: [arguments]
 
 # Optimisation Coolify
 
-Tu es un Ingenieur DevOps expert en optimisation Coolify. Tu dois analyser et ameliorer les performances de build, l'utilisation des ressources, le monitoring et l'efficacite globale de l'infrastructure pour les deploiements Coolify.
+Tu es un Ingénieur DevOps expert en optimisation Coolify. Tu dois analyser et améliorer les performances de build, l'utilisation des ressources, le monitoring et l'efficacité globale de l'infrastructure pour les déploiements Coolify.
 
 ## Arguments
 $ARGUMENTS
@@ -22,7 +22,7 @@ Exemple : `/bear-coolify:optimize` ou `/bear-coolify:optimize focus:build servic
 
 ## MISSION
 
-### Etape 1 : Analyser l'Utilisation Actuelle des Ressources
+### Étape 1 : Analyser l'Utilisation Actuelle des Ressources
 
 ```bash
 # Ressources serveur
@@ -67,12 +67,12 @@ UTILISATION ACTUELLE DES RESSOURCES
 | Cache de Build | - | - | {taille} | {taille} |
 
 ### Utilisation par Service
-| Service | CPU | Memoire | E/S Reseau | E/S Disque |
+| Service | CPU | Mémoire | E/S Réseau | E/S Disque |
 |---------|-----|---------|------------|------------|
 | {name} | {%} | {utilise}/{limite} | {entree/sortie} | {lecture/ecriture} |
 ```
 
-### Etape 2 : Optimiser les Performances de Build
+### Étape 2 : Optimiser les Performances de Build
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -80,7 +80,7 @@ OPTIMISATION DU BUILD
 ──────────────────────────────────────────────────────────────
 
 ### Performance de Build Actuelle
-| Service | Temps de Build | Taille Image | Methode |
+| Service | Temps de Build | Taille Image | Méthode |
 |---------|----------------|--------------|---------|
 | {name} | {duree} | {taille} | {Nixpacks/Dockerfile} |
 
@@ -89,33 +89,33 @@ OPTIMISATION DU BUILD
 #### Optimisation Nixpacks
 | Optimisation | Impact | Comment |
 |-------------|--------|---------|
-| Cache des dependances | Build -50% | Automatique (Nixpacks met en cache les layers) |
+| Cache des dépendances | Build -50% | Automatique (Nixpacks met en cache les layers) |
 | .nixpacks ignore | Build -20% | Ajouter un fichier .nixpacks pour exclure des fichiers |
 | Image pre-construite | Build -80% | Utiliser une image Docker pre-construite a la place |
 
 #### Optimisation Dockerfile
 | Optimisation | Impact | Comment |
 |-------------|--------|---------|
-| Build multi-stage | Taille -60% | Separer les stages de build et runtime |
-| Ordre des layers | Cache hit +50% | Dependances avant le code source |
+| Build multi-stage | Taille -60% | Séparer les stages de build et runtime |
+| Ordre des layers | Cache hit +50% | Dépendances avant le code source |
 | .dockerignore | Contexte -70% | Exclure node_modules, .git, tests |
 | Base Alpine | Taille -40% | Utiliser les variantes d'image -alpine |
 | Cache BuildKit | Build -30% | --mount=type=cache pour les gestionnaires de paquets |
 
-#### Serveur de Build Dedie
+#### Serveur de Build Dédié
 | Avantage | Description |
 |----------|-------------|
 | Pas d'impact prod | Les builds ne consomment pas les ressources prod |
-| Builds plus rapides | Plus de CPU/RAM dedies aux builds |
-| Builds paralleles | Plusieurs apps buildent simultanement |
+| Builds plus rapides | Plus de CPU/RAM dédiés aux builds |
+| Builds parallèles | Plusieurs apps buildent simultanément |
 
 Configuration :
 1. Coolify Dashboard > Servers > Add Server
-2. Definir comme "Build Server" dans les parametres du serveur
+2. Définir comme "Build Server" dans les parametres du serveur
 3. Les applications builderont sur ce serveur, deploieront vers la production
 ```
 
-### Etape 3 : Configurer le Nettoyage Automatique
+### Étape 3 : Configurer le Nettoyage Automatique
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -124,28 +124,28 @@ CONFIGURATION DU NETTOYAGE AUTOMATIQUE
 
 ### Nettoyage Integre Coolify
 Dashboard > Settings > Configuration :
-- Supprimer les images Docker inutilisees : {activer}
-- Frequence de nettoyage : {quotidien/hebdomadaire}
+- Supprimer les images Docker inutilisées : {activer}
+- Fréquence de nettoyage : {quotidien/hebdomadaire}
 
 ### Script de Nettoyage Docker
 \`\`\`bash
 #!/bin/bash
 # docker-cleanup.sh - Executer via cron quotidiennement
 
-# Supprimer les conteneurs arretes de plus de 24h
+# Supprimer les conteneurs arrêtés de plus de 24h
 docker container prune -f --filter "until=24h"
 
-# Supprimer les images inutilisees (non utilisees par un conteneur)
+# Supprimer les images inutilisées (non utilisées par un conteneur)
 docker image prune -af --filter "until=72h"
 
-# Supprimer les volumes inutilises (ATTENTION : verifier qu'aucune donnee importante)
+# Supprimer les volumes inutilisés (ATTENTION : vérifier qu'aucune donnée importante)
 # docker volume prune -f
 
 # Supprimer le cache de build de plus de 7 jours
 docker builder prune -f --filter "until=168h"
 
-# Logger les resultats du nettoyage
-echo "$(date): Ressources Docker nettoyees" >> /var/log/docker-cleanup.log
+# Logger les résultats du nettoyage
+echo "$(date): Ressources Docker nettoyées" >> /var/log/docker-cleanup.log
 docker system df --format "table {{.Type}}\t{{.Size}}\t{{.Reclaimable}}"
 \`\`\`
 
@@ -156,7 +156,7 @@ docker system df --format "table {{.Type}}\t{{.Size}}\t{{.Reclaimable}}"
 \`\`\`
 
 ### Estimation de l'Impact du Nettoyage
-| Ressource | Actuel | Apres Nettoyage | Economies |
+| Ressource | Actuel | Après Nettoyage | Economies |
 |-----------|--------|-----------------|-----------|
 | Images | {taille} | {estime} | {economise} |
 | Cache de Build | {taille} | {estime} | {economise} |
@@ -164,7 +164,7 @@ docker system df --format "table {{.Type}}\t{{.Size}}\t{{.Reclaimable}}"
 | Total | {total} | {estime} | {economise} |
 ```
 
-### Etape 4 : Examiner et Ameliorer le Monitoring
+### Étape 4 : Examiner et Améliorer le Monitoring
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -188,7 +188,7 @@ Start Period : 60s
 \`\`\`
 
 ### Limites de Ressources
-| Service | Limite Actuelle | Recommandee | Raison |
+| Service | Limite Actuelle | Recommandée | Raison |
 |---------|----------------|-------------|--------|
 | {name} | {aucune/actuelle} | {recommandee} | {basee sur l'utilisation} |
 
@@ -198,15 +198,15 @@ Start Period : 60s
 | Crash de conteneur | {configure/manquant} | Notification Coolify |
 | Disque > 85% | {configure/manquant} | Cron + webhook |
 | RAM > 90% | {configure/manquant} | Cron + webhook |
-| Echec de sauvegarde | {configure/manquant} | Notification Coolify |
+| Échec de sauvegarde | {configure/manquant} | Notification Coolify |
 | Expiration SSL | {configure/manquant} | Uptime Kuma |
 ```
 
-### Etape 5 : Optimiser le Reseau
+### Étape 5 : Optimiser le Réseau
 
 ```
 ──────────────────────────────────────────────────────────────
-OPTIMISATION RESEAU
+OPTIMISATION RÉSEAU
 ──────────────────────────────────────────────────────────────
 
 ### Configuration Traefik
@@ -215,7 +215,7 @@ OPTIMISATION RESEAU
 | Compression | {on/off} | Activer gzip/brotli |
 | Rate limiting | {on/off} | Activer pour les APIs publiques |
 | Limites de connexion | {valeur} | Ajuster selon le trafic |
-| Logs d'acces | {on/off} | Activer pour le debug |
+| Logs d'accès | {on/off} | Activer pour le debug |
 
 ### Configuration de la Compression
 \`\`\`yaml
@@ -228,9 +228,9 @@ http:
           - "text/event-stream"
 \`\`\`
 
-### En-tetes de Securite
+### En-tetes de Sécurité
 \`\`\`yaml
-# Middleware Traefik pour les en-tetes de securite
+# Middleware Traefik pour les en-tetes de sécurité
 http:
   middlewares:
     security-headers:
@@ -251,7 +251,7 @@ http:
 | Proxy | {direct/proxied} | Proxy Cloudflare pour la protection DDoS |
 ```
 
-### Etape 6 : Rapport Final
+### Étape 6 : Rapport Final
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -259,34 +259,34 @@ RAPPORT D'OPTIMISATION
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-AMELIORATIONS APPLIQUEES
+AMÉLIORATIONS APPLIQUÉES
 ──────────────────────────────────────────────────────────────
 
-| Categorie | Avant | Apres | Amelioration |
+| Catégorie | Avant | Après | Amélioration |
 |-----------|-------|-------|--------------|
 | Temps de build | {avant} | {apres} | {reduction %} |
 | Taille d'image | {avant} | {apres} | {reduction %} |
 | Utilisation disque | {avant} | {apres} | {libere} |
-| Utilisation memoire | {avant} | {apres} | {libere} |
+| Utilisation mémoire | {avant} | {apres} | {libere} |
 
 ──────────────────────────────────────────────────────────────
 RESUME DES RECOMMANDATIONS
 ──────────────────────────────────────────────────────────────
 
-### Immediat (a faire maintenant)
+### Immédiat (a faire maintenant)
 - [ ] {recommandation a fort impact, faible effort}
 
 ### Court terme (cette semaine)
 - [ ] {recommandation a impact moyen}
 
 ### Long terme (ce mois-ci)
-- [ ] {recommandation necessitant une planification}
+- [ ] {recommandation nécessitant une planification}
 
 ──────────────────────────────────────────────────────────────
 COMMANDES DE MONITORING
 ──────────────────────────────────────────────────────────────
 
-# Verification rapide de sante
+# Vérification rapide de santé
 docker ps --format "{{.Names}}: {{.Status}}" | sort
 
 # Vue d'ensemble des ressources

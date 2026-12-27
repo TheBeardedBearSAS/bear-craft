@@ -118,6 +118,8 @@ kind: PrometheusRule
 metadata:
   name: my-app-alerts
   namespace: monitoring
+  labels:
+    release: prometheus
 spec:
   groups:
     - name: my-app
@@ -177,7 +179,7 @@ data:
 
     loki.write "default" {
       endpoint {
-        url = "http://loki-gateway.monitoring:3100/loki/api/v1/push"
+        url = "http://loki-gateway.monitoring/loki/api/v1/push"
       }
     }
 ```
@@ -192,7 +194,8 @@ metadata:
   namespace: app-prod
 spec:
   exporter:
-    endpoint: http://otel-collector.monitoring:4317
+    # 4318 = OTLP/HTTP, lo que envían por defecto los SDK de auto-instrumentación (4317 es gRPC)
+    endpoint: http://otel-collector.monitoring:4318
   propagators:
     - tracecontext
     - baggage

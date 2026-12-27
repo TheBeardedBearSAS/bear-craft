@@ -429,9 +429,9 @@ import { timingSafeEqual } from 'node:crypto';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const auth = req.headers.authorization ?? '';
   const expected = `Bearer ${process.env.CRON_SECRET}`;
-  const ok =
-    auth.length === expected.length &&
-    timingSafeEqual(Buffer.from(auth), Buffer.from(expected));
+  const a = Buffer.from(auth);
+  const b = Buffer.from(expected);
+  const ok = a.length === b.length && timingSafeEqual(a, b); // byte lengths, not string lengths
   if (!ok) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
@@ -616,7 +616,7 @@ describe('api/cron/daily', () => {
 |---------|----------|--------------|
 | Cache-Control | `s-maxage` + `stale-while-revalidate` on cacheable routes | No cache directive on cacheable content |
 | Cache ownership | vercel.json headers only for routes the framework doesn't manage | vercel.json headers overriding framework ISR revalidation |
-| Cache verification | `x-vercel-cache` checked (HIT/STALE/MISS) | Cache behavior assumed, never observed |
+| Cache vérification | `x-vercel-cache` checked (HIT/STALE/MISS) | Cache behavior assumed, never observed |
 | Handler tests | Happy + validation-failure + auth-failure paths | Happy-path-only tests |
 | Coverage | >= 80% on handler/business logic | Untested handlers shipped to prod |
 
@@ -651,7 +651,7 @@ describe('api/cron/daily', () => {
 
 ### Phase 2: vercel.json deep audit (10 min)
 
-1. Check `functions` glob overlaps and runtime/maxDuration coherence
+1. Check `functions` glob overlaps and runtime/maxDuration cohérence
 2. Check rewrites vs redirects usage, header duplication with middleware
 3. Check `regions` pinning justification
 4. Check `crons` schedule format and count against the plan tier in use

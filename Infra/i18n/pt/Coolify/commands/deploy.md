@@ -5,13 +5,13 @@ argument-hint: [arguments]
 
 # Coolify Deploy
 
-Voce e um especialista em deploy Coolify. Voce deve guiar o deploy de uma aplicacao em uma instancia Coolify PaaS auto-hospedada.
+Você e um especialista em deploy Coolify. Você deve guiar o deploy de uma aplicação em uma instancia Coolify PaaS auto-hospedada.
 
 ## Arguments
 $ARGUMENTS
 
 Argumentos:
-- Nome ou repositorio da aplicacao
+- Nome ou repositório da aplicação
 - (Opcional) Ambiente: production, staging, preview
 - (Opcional) Branch: main, develop, feature/*
 
@@ -21,7 +21,7 @@ Exemplo: `/bear-coolify:deploy "my-app" env:production branch:main` ou `/bear-co
 
 > **O modo plano é obrigatório.** Antes de executar, Claude ativa o modo plano para analisar o código impactado, propor um plano de implementação e aguardar sua validação antes de realizar qualquer alteração.
 
-## MISSAO
+## MISSÃO
 
 ### Etapa 1: Verificar Pre-requisitos
 
@@ -30,12 +30,12 @@ Exemplo: `/bear-coolify:deploy "my-app" env:production branch:main` ou `/bear-co
 DEPLOY COOLIFY
 ══════════════════════════════════════════════════════════════
 
-Aplicacao: {name}
+Aplicação: {name}
 Ambiente: {production/staging/preview}
 Branch: {branch}
 
 ──────────────────────────────────────────────────────────────
-VERIFICACAO DE PRE-REQUISITOS
+VERIFICAÇÃO DE PRE-REQUISITOS
 ──────────────────────────────────────────────────────────────
 
 | Pre-requisito | Status | Detalhes |
@@ -44,14 +44,14 @@ VERIFICACAO DE PRE-REQUISITOS
 | Git provider | {OK/FALHA} | {GitHub/GitLab/Bitbucket} |
 | Registros DNS | {OK/FALHA} | {dominio} → {ip} |
 | Capacidade SSL | {OK/FALHA} | {Let's Encrypt / custom} |
-| Configuracao de build | {OK/FALHA} | {Nixpacks/Dockerfile/Compose} |
+| Configuração de build | {OK/FALHA} | {Nixpacks/Dockerfile/Compose} |
 ```
 
-### Etapa 2: Configurar Conexao do Git Provider
+### Etapa 2: Configurar Conexão do Git Provider
 
 ```
 ──────────────────────────────────────────────────────────────
-CONFIGURACAO DO GIT PROVIDER
+CONFIGURAÇÃO DO GIT PROVIDER
 ──────────────────────────────────────────────────────────────
 
 Provedor: {GitHub / GitLab / Bitbucket}
@@ -60,7 +60,7 @@ Provedor: {GitHub / GitLab / Bitbucket}
 1. Coolify Dashboard > Sources > Add
 2. Selecionar "GitHub App"
 3. Autorizar Coolify GitHub App
-4. Selecionar repositorios para conceder acesso
+4. Selecionar repositórios para conceder acesso
 5. Verificar entrega de webhook: GitHub > Settings > GitHub Apps > Recent deliveries
 
 ### GitLab (Deploy Key)
@@ -73,26 +73,26 @@ Provedor: {GitHub / GitLab / Bitbucket}
    - Secret: {do Coolify}
    - Triggers: Push events, Merge request events
 
-Status: {configurado / necessita configuracao}
+Status: {configurado / necessita configuração}
 ```
 
-### Etapa 3: Definir Variaveis de Ambiente
+### Etapa 3: Definir Variáveis de Ambiente
 
 ```
 ──────────────────────────────────────────────────────────────
-VARIAVEIS DE AMBIENTE
+VARIÁVEIS DE AMBIENTE
 ──────────────────────────────────────────────────────────────
 
-### Variaveis Obrigatorias
-| Variavel | Valor | Tipo |
+### Variáveis Obrigatórias
+| Variável | Valor | Tipo |
 |----------|-------|------|
-| {VAR_NAME} | {valor ou instrucao} | Build / Runtime |
+| {VAR_NAME} | {valor ou instrução} | Build / Runtime |
 
-### Conexao com Banco de Dados
+### Conexão com Banco de Dados
 DATABASE_URL=postgresql://{user}:{password}@{host}:5432/{database}
 → Copiar a “URL (internal)” do recurso de banco de dados (não $SERVICE_URL_*)
 
-### Conexao com Cache
+### Conexão com Cache
 REDIS_URL=redis://{host}:6379
 → Copiar a “URL (internal)” do recurso de banco de dados (não $SERVICE_URL_*)
 
@@ -100,7 +100,7 @@ REDIS_URL=redis://{host}:6379
 {SECRET_NAME}={instrucao para gerar}
 → openssl rand -hex 32
 
-### Variaveis Compartilhadas (entre ambientes)
+### Variáveis Compartilhadas (entre ambientes)
 Configurar em: Settings > Shared Variables
 ```
 
@@ -108,13 +108,13 @@ Configurar em: Settings > Shared Variables
 
 ```
 ──────────────────────────────────────────────────────────────
-CONFIGURACAO DE BUILD
+CONFIGURAÇÃO DE BUILD
 ──────────────────────────────────────────────────────────────
 
 Build Pack: {Nixpacks / Dockerfile / Docker Compose}
 
-### Configuracao Nixpacks
-| Configuracao | Valor |
+### Configuração Nixpacks
+| Configuração | Valor |
 |--------------|-------|
 | Base Directory | {/} |
 | Build Command | {auto-detectado ou custom} |
@@ -122,51 +122,51 @@ Build Pack: {Nixpacks / Dockerfile / Docker Compose}
 | Install Command | {auto-detectado ou custom} |
 | Port | {auto-detectado ou custom} |
 
-### Configuracao Dockerfile
-| Configuracao | Valor |
+### Configuração Dockerfile
+| Configuração | Valor |
 |--------------|-------|
 | Dockerfile Location | {./Dockerfile} |
 | Build Target | {production} |
 | Build Args | {KEY=value} |
 | Port | {do EXPOSE ou manual} |
 
-### Configuracao Docker Compose
-| Configuracao | Valor |
+### Configuração Docker Compose
+| Configuração | Valor |
 |--------------|-------|
 | Compose File | {./docker-compose.yml} |
-| Services | {lista de servicos para deploy} |
+| Services | {lista de serviços para deploy} |
 ```
 
-### Etapa 5: Configurar Dominio e SSL
+### Etapa 5: Configurar Domínio e SSL
 
 ```
 ──────────────────────────────────────────────────────────────
-CONFIGURACAO DE DOMINIO & SSL
+CONFIGURAÇÃO DE DOMÍNIO & SSL
 ──────────────────────────────────────────────────────────────
 
-### Configuracao de Dominio
-| Configuracao | Valor |
+### Configuração de Domínio
+| Configuração | Valor |
 |--------------|-------|
-| Dominio | {app.example.com} |
+| Domínio | {app.example.com} |
 | Force HTTPS | Sim |
 | WWW Redirect | {Sim/Nao} |
-| Port | {porta da aplicacao} |
+| Port | {porta da aplicação} |
 
 ### Certificado SSL
-Metodo: {Let's Encrypt HTTP / Let's Encrypt DNS / Custom}
+Método: {Let's Encrypt HTTP / Let's Encrypt DNS / Custom}
 
-Para HTTP challenge (padrao):
-- Automatico, sem configuracao extra necessaria
-- Porta 80 deve estar acessivel
+Para HTTP challenge (padrão):
+- Automático, sem configuração extra necessária
+- Porta 80 deve estar acessível
 
 Para DNS challenge (wildcard):
 - Provedor: {Cloudflare / DigitalOcean / Hetzner}
-- Token da API: {configurado nas configuracoes do Coolify}
-- Dominio wildcard: *.example.com
+- Token da API: {configurado nas configurações do Coolify}
+- Domínio wildcard: *.example.com
 
 ### Deployments de Preview (opcional)
 - Habilitar: {Sim/Nao}
-- Padrao de dominio: pr-{{PR_NUMBER}}.preview.example.com
+- Padrão de domínio: pr-{{PR_NUMBER}}.preview.example.com
 - DNS: *.preview.example.com → {server-ip}
 ```
 
@@ -177,41 +177,41 @@ Para DNS challenge (wildcard):
 DEPLOY
 ──────────────────────────────────────────────────────────────
 
-### Metodo de Deploy
-Opcao A: Git Push (automatico)
+### Método de Deploy
+Opção A: Git Push (automático)
   git push origin {branch}
   → Webhook aciona build + deploy no Coolify
 
-Opcao B: Manual (Dashboard Coolify)
+Opção B: Manual (Dashboard Coolify)
   Dashboard > Service > Deploy
 
-Opcao C: API
+Opção C: API
   # O token precisa da permissão `deploy` (ou `root`) desde o Coolify 4.6.0
   curl -X POST https://coolify.example.com/api/v1/deploy \
     -H "Authorization: Bearer {api-token}" \
     -H "Content-Type: application/json" \
     -d '{"uuid": "{service-uuid}"}'
 
-### Verificacao de Saude
-# Aguardar conclusao do deploy
+### Verificação de Saúde
+# Aguardar conclusão do deploy
 # Verificar logs de deploy no Dashboard Coolify
 
-# Verificar saude da aplicacao
+# Verificar saúde da aplicação
 curl -s -o /dev/null -w "%{http_code}" https://{dominio}/health
 
 # Verificar certificado SSL
 openssl s_client -connect {dominio}:443 -servername {dominio} 2>/dev/null | \
   openssl x509 -noout -dates
 
-# Smoke test rapido
+# Smoke test rápido
 curl -s https://{dominio}/
 ```
 
-### Etapa 7: Relatorio Final
+### Etapa 7: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RELATORIO DE DEPLOY
+RELATÓRIO DE DEPLOY
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
@@ -231,12 +231,12 @@ URLS
 
 | Ambiente | URL |
 |----------|-----|
-| Producao | https://{dominio} |
+| Produção | https://{dominio} |
 | Dashboard Coolify | https://coolify.example.com |
 | Logs de Deploy | https://coolify.example.com/project/... |
 
 ──────────────────────────────────────────────────────────────
-INSTRUCOES DE ROLLBACK
+INSTRUÇÕES DE ROLLBACK
 ──────────────────────────────────────────────────────────────
 
 Se problemas forem encontrados:
@@ -249,11 +249,11 @@ Ou via Git:
   git push origin {branch}
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASSOS
+PRÓXIMOS PASSOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Verificar todos os endpoints funcionais
-2. [ ] Executar migracoes de banco de dados (se aplicavel)
+2. [ ] Executar migrações de banco de dados (se aplicável)
 3. [ ] Configurar monitoramento com /bear-coolify:backup
 4. [ ] Configurar deployments de preview (se nao feito)
 5. [ ] Documentar deploy no README do projeto

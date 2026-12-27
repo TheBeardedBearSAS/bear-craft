@@ -26,6 +26,13 @@ Prefer the native `Request`/`Response` signature for new handlers under Fluid Co
 
 ## Testing a Node.js Runtime Handler (native `Request`/`Response`)
 
+Test files co-located in `api/` are built as public Functions (`api/hello.test.ts` becomes `/api/hello.test`): exclude them with a `.vercelignore` at the project root.
+
+```text
+# .vercelignore
+**/*.test.ts
+```
+
 ```typescript
 // api/hello.ts
 export default async function handler(req: Request): Promise<Response> {
@@ -72,7 +79,7 @@ When a handler still uses the `@vercel/node` callback-style types, mock the mini
 // api/legacy-status.ts
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 
-export default function handler(req: VercelRequest, res: VercelResponse) {
+export default function handler(_req: VercelRequest, res: VercelResponse) {
   res.status(200).json({ status: 'ok' })
 }
 ```

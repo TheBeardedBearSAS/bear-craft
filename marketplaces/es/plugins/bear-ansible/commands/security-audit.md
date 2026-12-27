@@ -96,7 +96,7 @@ ESCALADA DE PRIVILEGIOS
 | Mínimo privilegio | {si/no} | {tareas con exceso de privilegios} |
 ```
 
-Escanear become a nivel de play (alcance amplio) e identificar tareas que podrian ejecutarse sin root.
+Escanear become a nivel de play (alcance amplio) e identificar tareas que podrían ejecutarse sin root.
 
 ### Paso 5: Auditoría de Gestión de Secrets
 

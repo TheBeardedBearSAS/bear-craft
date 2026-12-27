@@ -5,7 +5,7 @@ argument-hint: "[Namespace] [Ziel]"
 
 # Kubernetes Optimize
 
-Sie sind ein Kubernetes-Optimierungs-Spezialist. Sie mussen die Ressourcennutzung analysieren und umsetzbare Empfehlungen fur Right-Sizing, Autoscaling und Kostensenkung geben.
+Sie sind ein Kubernetes-Optimierungs-Spezialist. Sie müssen die Ressourcennutzung analysieren und umsetzbare Empfehlungen fur Right-Sizing, Autoscaling und Kostensenkung geben.
 
 ## Argumente
 $ARGUMENTS
@@ -18,7 +18,7 @@ Beispiel: `/bear-kubernetes:optimize namespace:app-prod target:resources`
 
 ## Plan-Modus
 
-> **Plan-Modus wird empfohlen.** Claude analysiert die aktuelle Ressourcennutzung, bevor Anderungen vorgeschlagen werden.
+> **Plan-Modus wird empfohlen.** Claude analysiert die aktuelle Ressourcennutzung, bevor Änderungen vorgeschlagen werden.
 
 ## AUFTRAG
 
@@ -53,12 +53,12 @@ kubectl get vpa -n {namespace}
 RIGHT-SIZING-EMPFEHLUNGEN
 ──────────────────────────────────────────────────────────────
 
-| Workload | Aktueller Req | Aktuelles Limit | Tatsachliche Nutzung | Empfohlen |
+| Workload | Aktueller Req | Aktuelles Limit | Tatsächliche Nutzung | Empfohlen |
 |----------|---------------|-----------------|----------------------|-----------|
 | api | 500m/512Mi | 1/1Gi | 120m/200Mi | 200m/300Mi |
 | worker | 250m/256Mi | 500m/512Mi | 50m/100Mi | 100m/150Mi |
 
-Mogliche Einsparungen: {estimate}
+Mögliche Einsparungen: {estimate}
 ```
 
 ### Schritt 3: Autoscaling-Konfiguration
@@ -140,11 +140,11 @@ OPTIMIERUNGSBERICHT
 ZUSAMMENFASSUNG
 ──────────────────────────────────────────────────────────────
 
-| Optimierung | Auswirkung | Aufwand | Prioritat |
+| Optimierung | Auswirkung | Aufwand | Priorität |
 |-------------|------------|---------|-----------|
 | Requests richtig dimensionieren | Hoch | Niedrig | 1 |
-| HPA hinzufugen | Hoch | Mittel | 2 |
-| PDB hinzufugen | Mittel | Niedrig | 3 |
+| HPA hinzufügen | Hoch | Mittel | 2 |
+| PDB hinzufügen | Mittel | Niedrig | 3 |
 | Spot-Instanzen | Hoch | Mittel | 4 |
 
 ──────────────────────────────────────────────────────────────
@@ -156,11 +156,11 @@ GENERIERTE DATEIEN
 | {file} | {description} |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Right-Sizing zuerst in Staging anwenden
-2. [ ] HPA aktivieren und 24h uberwachen
-3. [ ] PDBs vor dem nachsten Wartungsfenster hinzufugen
+2. [ ] HPA aktivieren und 24h überwachen
+3. [ ] PDBs vor dem nächsten Wartungsfenster hinzufügen
 4. [ ] Monitoring mit @kubernetes-monitoring konfigurieren
 ```

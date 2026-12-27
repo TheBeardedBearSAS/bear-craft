@@ -5,15 +5,15 @@ argument-hint: [arguments]
 
 # Coolify Setup
 
-Voce e um especialista em deploy Coolify. Voce deve analisar o projeto e prepara-lo para deploy em uma instancia Coolify PaaS auto-hospedada.
+Você e um especialista em deploy Coolify. Você deve analisar o projeto e prepara-lo para deploy em uma instancia Coolify PaaS auto-hospedada.
 
 ## Arguments
 $ARGUMENTS
 
 Argumentos:
-- Descricao ou caminho do projeto
+- Descrição ou caminho do projeto
 - (Opcional) Build pack alvo: nixpacks, dockerfile, compose
-- (Opcional) Servicos necessarios: postgres, redis, mysql, mongodb
+- (Opcional) Serviços necessários: postgres, redis, mysql, mongodb
 
 Exemplo: `/bear-coolify:setup "API Node.js com PostgreSQL e Redis"` ou `/bear-coolify:setup . buildpack:dockerfile services:postgres,redis`
 
@@ -21,7 +21,7 @@ Exemplo: `/bear-coolify:setup "API Node.js com PostgreSQL e Redis"` ou `/bear-co
 
 > **O modo plano é obrigatório.** Antes de executar, Claude ativa o modo plano para analisar o código impactado, propor um plano de implementação e aguardar sua validação antes de realizar qualquer alteração.
 
-## MISSAO
+## MISSÃO
 
 ### Etapa 1: Analisar Stack do Projeto
 
@@ -32,32 +32,32 @@ ls -la package.json composer.json requirements.txt go.mod Cargo.toml Gemfile *.c
 # Verificar arquivos Docker existentes
 ls -la Dockerfile* docker-compose*.yml .dockerignore nixpacks.toml 2>/dev/null
 
-# Verificar configuracao de ambiente
+# Verificar configuração de ambiente
 ls -la .env .env.example .env.local 2>/dev/null
 
-# Identificar servicos a partir do codigo
+# Identificar serviços a partir do código
 grep -r "DATABASE_URL\|REDIS_URL\|MONGODB_URI\|MYSQL_" .env* 2>/dev/null
 ```
 
 ```
 ══════════════════════════════════════════════════════════════
-COOLIFY - CONFIGURACAO DO PROJETO
+COOLIFY - CONFIGURAÇÃO DO PROJETO
 ══════════════════════════════════════════════════════════════
 
 Projeto: {name}
 Caminho: {path}
 
 ──────────────────────────────────────────────────────────────
-DETECCAO DE STACK
+DETECÇÃO DE STACK
 ──────────────────────────────────────────────────────────────
 
-| Componente | Detectado | Versao |
+| Componente | Detectado | Versão |
 |------------|-----------|--------|
 | Linguagem | {language} | {version} |
 | Framework | {framework} | {version} |
 | Gerenciador de pacotes | {npm/yarn/pnpm/composer/pip} | {version} |
 
-| Servico | Detectado | Fonte |
+| Serviço | Detectado | Fonte |
 |---------|-----------|-------|
 | {database} | {sim/nao} | {variavel de ambiente / arquivo de config} |
 | {cache} | {sim/nao} | {variavel de ambiente / arquivo de config} |
@@ -68,7 +68,7 @@ DETECCAO DE STACK
 
 ```
 ──────────────────────────────────────────────────────────────
-RECOMENDACAO DE BUILD PACK
+RECOMENDAÇÃO DE BUILD PACK
 ──────────────────────────────────────────────────────────────
 
 Recomendado: {Nixpacks / Dockerfile / Docker Compose}
@@ -80,17 +80,17 @@ Justificativa:
 | Build Pack | Vantagens | Desvantagens |
 |------------|-----------|--------------|
 | Nixpacks | Zero-config, auto-detect | Menos controle |
-| Dockerfile | Controle total, reproduzivel | Configuracao manual |
+| Dockerfile | Controle total, reproduzível | Configuração manual |
 | Docker Compose | Multi-servico, setup existente | Mais complexo |
 
 Selecionado: {build pack}
 ```
 
-### Etapa 3: Gerar/Validar Configuracao
+### Etapa 3: Gerar/Validar Configuração
 
 Para Nixpacks:
 ```toml
-# nixpacks.toml (se customizacao necessaria)
+# nixpacks.toml (se customizacao necessária)
 [phases.setup]
 nixPkgs = ["..."]
 
@@ -113,26 +113,26 @@ Para Dockerfile (se nao presente):
 Para Docker Compose (validar existente):
 ```yaml
 # Validar docker-compose.yml para compatibilidade com Coolify
-# Verificar conflitos de porta, definicoes de volume, configuracao de rede
+# Verificar conflitos de porta, definições de volume, configuração de rede
 ```
 
 ### Etapa 4: Criar Template de Ambiente
 
 ```
 ──────────────────────────────────────────────────────────────
-VARIAVEIS DE AMBIENTE
+VARIÁVEIS DE AMBIENTE
 ──────────────────────────────────────────────────────────────
 ```
 
 Gerar template `.env.coolify`:
 ```bash
 # =============================================================================
-# Template de Variaveis de Ambiente Coolify
+# Template de Variáveis de Ambiente Coolify
 # =============================================================================
-# Copie estas variaveis para a configuracao do servico Coolify
+# Copie estas variáveis para a configuração do serviço Coolify
 # Dashboard > Service > Environment Variables
 
-# Aplicacao
+# Aplicação
 NODE_ENV=production
 APP_URL=https://{seu-dominio}
 PORT=3000
@@ -143,11 +143,11 @@ DATABASE_URL={postgres-internal-url}
 # Cache: copiar a “URL (internal)” do recurso Redis gerenciado pelo Coolify
 REDIS_URL={redis-internal-url}
 
-# Secrets (gerar valores unicos)
+# Secrets (gerar valores únicos)
 SECRET_KEY={gerar-com: openssl rand -hex 32}
 JWT_SECRET={gerar-com: openssl rand -hex 64}
 
-# Servicos Externos (configurar conforme necessario)
+# Serviços Externos (configurar conforme necessário)
 # SMTP_HOST=
 # SMTP_PORT=587
 # S3_ENDPOINT=
@@ -163,62 +163,62 @@ CHECKLIST DE DEPLOY
 
 ### Pre-requisitos do Servidor
 - [ ] VPS provisionado (min 4 GB RAM, 2 vCPU, 50 GB SSD)
-- [ ] Coolify instalado: curl -fsSL https://cdn.coolify.io/install.sh | bash
+- [ ] Coolify instalado: curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 - [ ] Firewall configurado: portas 22, 80, 443 abertas
-- [ ] Autenticacao por chave SSH habilitada
+- [ ] Autenticação por chave SSH habilitada
 
-### Configuracao de DNS
+### Configuração de DNS
 - [ ] Registro A: {dominio} → {server-ip}
 - [ ] (Opcional) Wildcard: *.{dominio} → {server-ip}
-- [ ] Propagacao DNS verificada: dig +short {dominio}
+- [ ] Propagação DNS verificada: dig +short {dominio}
 
-### Configuracao do Coolify
+### Configuração do Coolify
 - [ ] Fonte Git conectada (GitHub App / deploy key)
 - [ ] Projeto criado no dashboard Coolify
 - [ ] Ambiente criado (producao/staging)
-- [ ] Servico de aplicacao adicionado
+- [ ] Serviço de aplicação adicionado
 
-### Configuracao do Servico
+### Configuração do Serviço
 - [ ] Build pack selecionado: {recomendacao}
 - [ ] Comandos de build/start verificados
 - [ ] Porta configurada: {porta}
-- [ ] Variaveis de ambiente definidas
-- [ ] Dominio configurado com SSL
+- [ ] Variáveis de ambiente definidas
+- [ ] Domínio configurado com SSL
 - [ ] Endpoint de health check: /health
 
-### Configuracao de Banco de Dados (se aplicavel)
-- [ ] Servico de banco de dados criado no Coolify
-- [ ] URL de conexao definida nas variaveis de ambiente
+### Configuração de Banco de Dados (se aplicável)
+- [ ] Serviço de banco de dados criado no Coolify
+- [ ] URL de conexão definida nas variáveis de ambiente
 - [ ] Migracao/seed inicial prontos
 - [ ] Agendamento de backup configurado
 
 ### Pos-Deploy
 - [ ] Health check respondendo
 - [ ] Certificado SSL valido
-- [ ] Aplicacao funcional
+- [ ] Aplicação funcional
 - [ ] Monitoramento configurado
 ```
 
-### Etapa 6: Relatorio Final
+### Etapa 6: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RELATORIO DE CONFIGURACAO
+RELATÓRIO DE CONFIGURAÇÃO
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 ARQUIVOS CRIADOS/VERIFICADOS
 ──────────────────────────────────────────────────────────────
 
-| Arquivo | Status | Descricao |
+| Arquivo | Status | Descrição |
 |---------|--------|-----------|
 | {arquivo} | {criado/verificado/modificado} | {descricao} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASSOS
+PRÓXIMOS PASSOS
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Revisar .env.coolify e definir valores de producao
+1. [ ] Revisar .env.coolify e definir valores de produção
 2. [ ] Completar checklist de pre-requisitos do servidor
 3. [ ] Configurar registros DNS
 4. [ ] Fazer deploy com /bear-coolify:deploy

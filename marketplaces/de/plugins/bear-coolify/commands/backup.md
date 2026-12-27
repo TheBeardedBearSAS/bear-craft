@@ -23,16 +23,16 @@ Beispiel: `/bear-coolify:backup audit` oder `/bear-coolify:backup configure prov
 
 ## MISSION
 
-### Schritt 1: Aktuellen Backup-Zustand prufen
+### Schritt 1: Aktuellen Backup-Zustand prüfen
 
 ```bash
 # Alle Services inventarisieren
 docker ps --format "table {{.Names}}\t{{.Status}}" | sort
 
 # Datenbanken identifizieren
-docker ps --filter "ancestor=postgres" --filter "ancestor=mysql" --filter "ancestor=mongo" --filter "ancestor=redis" --format "{{.Names}}"
+docker ps --format "{{.Names}}\t{{.Image}}" | grep -Ei 'postgres|mysql|mariadb|mongo|redis'
 
-# Vorhandene Volumes prufen
+# Vorhandene Volumes prüfen
 docker volume ls --format "table {{.Name}}\t{{.Driver}}"
 
 # Aktuelle Festplattennutzung
@@ -78,7 +78,7 @@ S3-SPEICHER-KONFIGURATION
 
 | Anbieter | Monatliche Kosten (50GB) | Egress | Optimal fur |
 |----------|--------------------------|--------|-------------|
-| Backblaze B2 | 0,35 $ | Kostenlos uber CF | Budget |
+| Backblaze B2 | 0,35 $ | Kostenlos über CF | Budget |
 | Wasabi | 7,99 $ (1 TB min.) | Kostenlos | Keine Egress-Gebuhren |
 | Hetzner | 6,49 € (1 TB inklusive) | 1 TB inklusive | EU-Compliance |
 | AWS S3 | 1,15 $ | 0,09 $/GB | AWS-Okosystem |
@@ -98,7 +98,7 @@ Dashboard > Settings > S3 Storage > Add New:
 
 ### Verbindung testen
 → "Test Connection" im Coolify-Dashboard klicken
-→ Verifizieren: Testdatei wurde erfolgreich hochgeladen und geloscht
+→ Verifizieren: Testdatei wurde erfolgreich hochgeladen und gelöscht
 ```
 
 ### Schritt 3: Backup-Zeitplan und Aufbewahrung setzen
@@ -112,32 +112,32 @@ BACKUP-ZEITPLAN
 Fur jeden Datenbank-Service:
 Dashboard > Database > Backups
 
-| Datenbank | Haufigkeit | Aufbewahrung | S3-Ziel |
+| Datenbank | Häufigkeit | Aufbewahrung | S3-Ziel |
 |-----------|------------|-------------|---------|
 | {PostgreSQL} | {Cron-Ausdruck} | {N Backups} | {Speichername} |
 | {MySQL} | {Cron-Ausdruck} | {N Backups} | {Speichername} |
 | {Redis} | {Cron-Ausdruck} | {N Backups} | {Speichername} |
 
-Haufige Zeitplane:
-- Kleines Projekt: 0 3 * * *        (taglich um 3 Uhr)
+Häufige Zeitplane:
+- Kleines Projekt: 0 3 * * *        (täglich um 3 Uhr)
 - Produktion:      0 */6 * * *      (alle 6 Stunden)
 - Kritisch:        0 * * * *        (stundlich)
 
 ### Volume-Backups (Benutzerdefiniert)
-Uber Coolify Scheduled Task oder Cron konfigurieren:
+Über Coolify Scheduled Task oder Cron konfigurieren:
 
-| Volume | Haufigkeit | Aufbewahrung | Methode |
+| Volume | Häufigkeit | Aufbewahrung | Methode |
 |--------|------------|-------------|---------|
-| {uploads} | Taglich | 14 Tage | tar + S3 |
-| {config} | Wochentlich | 4 Wochen | tar + S3 |
+| {uploads} | Täglich | 14 Tage | tar + S3 |
+| {config} | Wöchentlich | 4 Wochen | tar + S3 |
 
 ### Aufbewahrungsrichtlinie
 
-| Backup-Typ | Behalten | Geschatzter Speicher |
+| Backup-Typ | Behalten | Geschätzter Speicher |
 |------------|----------|---------------------|
 | Stundliche DB | 24 Backups | {Grossenschatzung} |
-| Tagliche DB | 30 Backups | {Grossenschatzung} |
-| Wochentliche Volumes | 4 Backups | {Grossenschatzung} |
+| Tägliche DB | 30 Backups | {Grossenschatzung} |
+| Wöchentliche Volumes | 4 Backups | {Grossenschatzung} |
 | Monatliches Vollbackup | 3 Backups | {Grossenschatzung} |
 | Gesamt | - | {Gesamtschatzung} |
 | Monatliche Kosten | - | {Kostenschatzung} |
@@ -152,20 +152,20 @@ BACKUP-VERIFIZIERUNG
 
 ### 1. Backup-Existenz verifizieren
 \`\`\`bash
-# Kurzliche Backups in S3 auflisten
+# Kürzliche Backups in S3 auflisten
 aws s3 ls s3://{bucket}/databases/ --recursive --human-readable | tail -5
 
-# Oder uber Coolify-Dashboard
+# Oder über Coolify-Dashboard
 # Database > Backups > Liste anzeigen
 \`\`\`
 
-### 2. Herunterladen und Integritat verifizieren
+### 2. Herunterladen und Integrität verifizieren
 \`\`\`bash
 # Letztes Backup herunterladen
 aws s3 cp s3://{bucket}/databases/postgresql/{latest}.sql.gz /tmp/
 
 # Verifizieren, dass Datei nicht beschadigt ist
-gunzip -t /tmp/{latest}.sql.gz && echo "Integritat OK" || echo "BESCHADIGT"
+gunzip -t /tmp/{latest}.sql.gz && echo "Integrität OK" || echo "BESCHADIGT"
 \`\`\`
 
 ### 3. Datenbank-Wiederherstellung testen
@@ -224,13 +224,13 @@ Dashboard > Settings > Notifications:
 ### Backup-Uberwachungsskript
 \`\`\`bash
 #!/bin/bash
-# check-backups.sh - Taglich uber Cron ausfuhren
+# check-backups.sh - Täglich über Cron ausfuhren
 
 BUCKET="s3://{bucket}"
 MAX_AGE_HOURS=24
 WEBHOOK_URL="{slack-webhook-url}"
 
-# Alter des letzten PostgreSQL-Backups prufen
+# Alter des letzten PostgreSQL-Backups prüfen
 LATEST=$(aws s3 ls ${BUCKET}/databases/postgresql/ | sort | tail -1 | awk '{print $1" "$2}')
 LATEST_EPOCH=$(date -d "$LATEST" +%s 2>/dev/null || echo 0)
 NOW_EPOCH=$(date +%s)
@@ -265,8 +265,8 @@ WIEDERHERSTELLUNGSVERFAHREN
 
 ### Einzelne Service-Wiederherstellung
 1. Ausgefallenen Service im Coolify-Dashboard identifizieren
-2. Deployment-Logs auf Fehler prufen
-3. Redeployen oder auf vorherige Version zurucksetzen
+2. Deployment-Logs auf Fehler prüfen
+3. Redeployen oder auf vorherige Version zurücksetzen
 4. Bei Datenproblem: Datenbank aus S3-Backup wiederherstellen
 Dauer: 15-30 Minuten
 
@@ -292,12 +292,12 @@ BACKUP-ZUSAMMENFASSUNG
 | {volumes} | {haufigkeit} | {tage/anzahl} | {s3://pfad} |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Backup-Zeitplan verifiziert und aktiv
 2. [ ] Wiederherstellungsverfahren erfolgreich getestet
 3. [ ] Alarm-Benachrichtigungen verifiziert
 4. [ ] DR-Plan mit dem Team geteilt
-5. [ ] Nachster Wiederherstellungstest geplant: {datum}
+5. [ ] Nächster Wiederherstellungstest geplant: {datum}
 ```

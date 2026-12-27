@@ -3,15 +3,15 @@ description: Optimize Coolify deployment
 argument-hint: [arguments]
 ---
 
-# Optimizacion Coolify
+# Optimización Coolify
 
-Eres un Ingeniero DevOps experto en optimizacion Coolify. Debes analizar y mejorar el rendimiento de builds, uso de recursos, monitoreo y eficiencia general de la infraestructura para despliegues Coolify.
+Eres un Ingeniero DevOps experto en optimización Coolify. Debes analizar y mejorar el rendimiento de builds, uso de recursos, monitoreo y eficiencia general de la infraestructura para despliegues Coolify.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- (Opcional) Area de enfoque: build, resources, cleanup, network, all
+- (Opcional) Área de enfoque: build, resources, cleanup, network, all
 - (Opcional) Nombre del servicio
 
 Ejemplo: `/bear-coolify:optimize` o `/bear-coolify:optimize focus:build service:api` o `/bear-coolify:optimize focus:cleanup`
@@ -20,7 +20,7 @@ Ejemplo: `/bear-coolify:optimize` o `/bear-coolify:optimize focus:build service:
 
 > **El modo plan es recomendado.** Claude activa el modo plan para estructurar el enfoque, identificar dependencias y presentar una estrategia de generación antes de crear artefactos.
 
-## MISION
+## MISIÓN
 
 ### Paso 1: Analizar Uso Actual de Recursos
 
@@ -37,13 +37,13 @@ docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\
 # Desglose de uso de disco Docker
 docker system df -v
 
-# Numero de imagenes, contenedores, volumenes
+# Número de imágenes, contenedores, volúmenes
 docker system df --format "table {{.Type}}\t{{.TotalCount}}\t{{.Active}}\t{{.Size}}\t{{.Reclaimable}}"
 ```
 
 ```
 ══════════════════════════════════════════════════════════════
-ANALISIS DE OPTIMIZACION COOLIFY
+ANÁLISIS DE OPTIMIZACIÓN COOLIFY
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
@@ -59,11 +59,11 @@ USO ACTUAL DE RECURSOS
 | Swap | {usado} | {total} | {OK/ADVERTENCIA/CRITICO} |
 
 ### Recursos Docker
-| Tipo | Cantidad | Activos | Tamano | Recuperable |
+| Tipo | Cantidad | Activos | Tamaño | Recuperable |
 |------|---------|---------|--------|-------------|
-| Imagenes | {n} | {n} | {tamano} | {tamano} |
+| Imágenes | {n} | {n} | {tamano} | {tamano} |
 | Contenedores | {n} | {n} | {tamano} | {tamano} |
-| Volumenes | {n} | {n} | {tamano} | {tamano} |
+| Volúmenes | {n} | {n} | {tamano} | {tamano} |
 | Build Cache | - | - | {tamano} | {tamano} |
 
 ### Uso por Servicio
@@ -76,55 +76,55 @@ USO ACTUAL DE RECURSOS
 
 ```
 ──────────────────────────────────────────────────────────────
-OPTIMIZACION DE BUILD
+OPTIMIZACIÓN DE BUILD
 ──────────────────────────────────────────────────────────────
 
 ### Rendimiento Actual de Build
-| Servicio | Tiempo de Build | Tamano Imagen | Metodo |
+| Servicio | Tiempo de Build | Tamaño Imagen | Método |
 |----------|----------------|---------------|--------|
 | {nombre} | {duracion} | {tamano} | {Nixpacks/Dockerfile} |
 
 ### Recomendaciones
 
-#### Optimizacion Nixpacks
-| Optimizacion | Impacto | Como |
+#### Optimización Nixpacks
+| Optimización | Impacto | Como |
 |-------------|---------|------|
-| Cache de dependencias | Build -50% | Automatico (Nixpacks cachea capas) |
+| Cache de dependencias | Build -50% | Automático (Nixpacks cachea capas) |
 | .nixpacks ignore | Build -20% | Agregar archivo .nixpacks para excluir archivos |
 | Imagen pre-construida | Build -80% | Usar imagen Docker pre-construida en su lugar |
 
-#### Optimizacion Dockerfile
-| Optimizacion | Impacto | Como |
+#### Optimización Dockerfile
+| Optimización | Impacto | Como |
 |-------------|---------|------|
-| Build multi-stage | Tamano -60% | Separar etapas de build y runtime |
-| Orden de capas | Cache hit +50% | Dependencias antes del codigo fuente |
+| Build multi-stage | Tamaño -60% | Separar etapas de build y runtime |
+| Orden de capas | Cache hit +50% | Dependencias antes del código fuente |
 | .dockerignore | Contexto -70% | Excluir node_modules, .git, tests |
-| Base Alpine | Tamano -40% | Usar variantes de imagen -alpine |
+| Base Alpine | Tamaño -40% | Usar variantes de imagen -alpine |
 | BuildKit cache | Build -30% | --mount=type=cache para gestores de paquetes |
 
 #### Servidor de Build Dedicado
-| Beneficio | Descripcion |
+| Beneficio | Descripción |
 |-----------|-------------|
 | Sin impacto en prod | Builds no consumen recursos de prod |
-| Builds mas rapidos | Mas CPU/RAM dedicados a builds |
+| Builds mas rápidos | Mas CPU/RAM dedicados a builds |
 | Builds paralelos | Multiples apps se construyen simultaneamente |
 
-Configuracion:
+Configuración:
 1. Coolify Dashboard > Servers > Add Server
-2. Establecer como "Build Server" en configuracion del servidor
-3. Las aplicaciones se construiran en este servidor, se desplegaran en produccion
+2. Establecer como "Build Server" en configuración del servidor
+3. Las aplicaciones se construiran en este servidor, se desplegaran en producción
 ```
 
 ### Paso 3: Configurar Auto-Limpieza
 
 ```
 ──────────────────────────────────────────────────────────────
-CONFIGURACION DE AUTO-LIMPIEZA
+CONFIGURACIÓN DE AUTO-LIMPIEZA
 ──────────────────────────────────────────────────────────────
 
 ### Limpieza Integrada de Coolify
 Dashboard > Settings > Configuration:
-- Eliminar imagenes Docker no usadas: {habilitar}
+- Eliminar imágenes Docker no usadas: {habilitar}
 - Frecuencia de limpieza: {diaria/semanal}
 
 ### Script de Limpieza Docker
@@ -135,13 +135,13 @@ Dashboard > Settings > Configuration:
 # Eliminar contenedores detenidos de mas de 24h
 docker container prune -f --filter "until=24h"
 
-# Eliminar imagenes no usadas (no usadas por ningun contenedor)
+# Eliminar imágenes no usadas (no usadas por ningún contenedor)
 docker image prune -af --filter "until=72h"
 
-# Eliminar volumenes no usados (ADVERTENCIA: verificar que no hay datos importantes)
+# Eliminar volúmenes no usados (ADVERTENCIA: verificar que no hay datos importantes)
 # docker volume prune -f
 
-# Eliminar build cache de mas de 7 dias
+# Eliminar build cache de mas de 7 días
 docker builder prune -f --filter "until=168h"
 
 # Registrar resultados de limpieza
@@ -149,16 +149,16 @@ echo "$(date): Recursos Docker limpiados" >> /var/log/docker-cleanup.log
 docker system df --format "table {{.Type}}\t{{.Size}}\t{{.Reclaimable}}"
 \`\`\`
 
-### Configuracion Cron
+### Configuración Cron
 \`\`\`bash
 # Agregar a crontab: crontab -e
 0 4 * * * /opt/scripts/docker-cleanup.sh >> /var/log/docker-cleanup.log 2>&1
 \`\`\`
 
-### Estimacion de Impacto de Limpieza
-| Recurso | Actual | Despues de Limpieza | Ahorro |
+### Estimación de Impacto de Limpieza
+| Recurso | Actual | Después de Limpieza | Ahorro |
 |---------|--------|---------------------|--------|
-| Imagenes | {tamano} | {estimado} | {ahorrado} |
+| Imágenes | {tamano} | {estimado} | {ahorrado} |
 | Build Cache | {tamano} | {estimado} | {ahorrado} |
 | Contenedores | {tamano} | {estimado} | {ahorrado} |
 | Total | {total} | {estimado} | {ahorrado} |
@@ -168,7 +168,7 @@ docker system df --format "table {{.Type}}\t{{.Size}}\t{{.Reclaimable}}"
 
 ```
 ──────────────────────────────────────────────────────────────
-REVISION DE MONITOREO
+REVISIÓN DE MONITOREO
 ──────────────────────────────────────────────────────────────
 
 ### Auditoria de Health Check
@@ -188,38 +188,38 @@ Start Period: 60s
 \`\`\`
 
 ### Limites de Recursos
-| Servicio | Limite Actual | Recomendado | Razon |
+| Servicio | Limite Actual | Recomendado | Razón |
 |----------|--------------|-------------|-------|
 | {nombre} | {ninguno/actual} | {recomendado} | {basado en uso} |
 
 ### Brechas de Alertas
 | Alerta | Estado | Recomendado |
 |--------|--------|-------------|
-| Crash de contenedor | {configurado/faltante} | Notificacion Coolify |
+| Crash de contenedor | {configurado/faltante} | Notificación Coolify |
 | Disco > 85% | {configurado/faltante} | Cron + webhook |
 | RAM > 90% | {configurado/faltante} | Cron + webhook |
-| Fallo de backup | {configurado/faltante} | Notificacion Coolify |
-| Expiracion SSL | {configurado/faltante} | Uptime Kuma |
+| Fallo de backup | {configurado/faltante} | Notificación Coolify |
+| Expiración SSL | {configurado/faltante} | Uptime Kuma |
 ```
 
 ### Paso 5: Optimizar Red
 
 ```
 ──────────────────────────────────────────────────────────────
-OPTIMIZACION DE RED
+OPTIMIZACIÓN DE RED
 ──────────────────────────────────────────────────────────────
 
-### Configuracion Traefik
+### Configuración Traefik
 | Ajuste | Actual | Recomendado |
 |--------|--------|-------------|
-| Compresion | {on/off} | Habilitar gzip/brotli |
+| Compresión | {on/off} | Habilitar gzip/brotli |
 | Rate limiting | {on/off} | Habilitar para APIs publicas |
-| Limites de conexion | {valor} | Ajustar segun trafico |
-| Access logs | {on/off} | Habilitar para depuracion |
+| Limites de conexión | {valor} | Ajustar según trafico |
+| Access logs | {on/off} | Habilitar para depuración |
 
-### Configuracion de Compresion
+### Configuración de Compresión
 \`\`\`yaml
-# Middleware Traefik para compresion
+# Middleware Traefik para compresión
 http:
   middlewares:
     compress:
@@ -243,29 +243,29 @@ http:
         referrerPolicy: "strict-origin-when-cross-origin"
 \`\`\`
 
-### Optimizacion DNS
+### Optimización DNS
 | Ajuste | Actual | Recomendado |
 |--------|--------|-------------|
-| TTL | {valor} | 300s (prod), 60s (durante migracion) |
-| CDN | {ninguno/Cloudflare} | Cloudflare (plan gratuito) para activos estaticos |
-| Proxy | {directo/proxied} | Proxy Cloudflare para proteccion DDoS |
+| TTL | {valor} | 300s (prod), 60s (durante migración) |
+| CDN | {ninguno/Cloudflare} | Cloudflare (plan gratuito) para activos estáticos |
+| Proxy | {directo/proxied} | Proxy Cloudflare para protección DDoS |
 ```
 
 ### Paso 6: Reporte Final
 
 ```
 ══════════════════════════════════════════════════════════════
-REPORTE DE OPTIMIZACION
+REPORTE DE OPTIMIZACIÓN
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 MEJORAS APLICADAS
 ──────────────────────────────────────────────────────────────
 
-| Categoria | Antes | Despues | Mejora |
+| Categoría | Antes | Después | Mejora |
 |-----------|-------|---------|--------|
 | Tiempo de build | {antes} | {despues} | {reduccion %} |
-| Tamano de imagen | {antes} | {despues} | {reduccion %} |
+| Tamaño de imagen | {antes} | {despues} | {reduccion %} |
 | Uso de disco | {antes} | {despues} | {liberado} |
 | Uso de memoria | {antes} | {despues} | {liberado} |
 
@@ -280,13 +280,13 @@ RESUMEN DE RECOMENDACIONES
 - [ ] {recomendacion con impacto medio}
 
 ### Largo plazo (este mes)
-- [ ] {recomendacion que requiere planificacion}
+- [ ] {recomendacion que requiere planificación}
 
 ──────────────────────────────────────────────────────────────
 COMANDOS DE MONITOREO
 ──────────────────────────────────────────────────────────────
 
-# Verificacion rapida de salud
+# Verificación rápida de salud
 docker ps --format "{{.Names}}: {{.Status}}" | sort
 
 # Resumen de recursos

@@ -3,15 +3,15 @@ description: Audit PgBouncer security posture
 argument-hint: [scope]
 ---
 
-# Auditoria de Seguranca PgBouncer
+# Auditoria de Segurança PgBouncer
 
-Voce e um especialista em seguranca PgBouncer. Voce deve realizar uma auditoria de seguranca abrangente do deployment PgBouncer.
+Você e um especialista em segurança PgBouncer. Você deve realizar uma auditoria de segurança abrangente do deployment PgBouncer.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- (Opcional) Escopo: auth, tls, access, admin, network, full (padrao: full)
+- (Opcional) Escopo: auth, tls, access, admin, network, full (padrão: full)
 
 Exemplo: `/bear-pgbouncer:security-audit scope:full`
 
@@ -19,13 +19,13 @@ Exemplo: `/bear-pgbouncer:security-audit scope:full`
 
 > **Plan mode e condicional.** Ativa automaticamente quando o escopo e "full" para apresentar o plano de auditoria antes de prosseguir.
 
-## MISSAO
+## MISSÃO
 
-### Passo 1: Definicao do Escopo
+### Passo 1: Definição do Escopo
 
 ```
 ══════════════════════════════════════════════════════════════
-AUDITORIA DE SEGURANCA PGBOUNCER
+AUDITORIA DE SEGURANÇA PGBOUNCER
 ══════════════════════════════════════════════════════════════
 
 Escopo: {auth, tls, access, admin, network, full}
@@ -34,31 +34,31 @@ Escopo: {auth, tls, access, admin, network, full}
 ESCOPO DA AUDITORIA
 ──────────────────────────────────────────────────────────────
 
-| Categoria | Incluida | Peso |
+| Categoria | Incluída | Peso |
 |-----------|----------|------|
-| Autenticacao | {sim/nao} | 25% |
+| Autenticação | {sim/nao} | 25% |
 | Criptografia TLS | {sim/nao} | 25% |
 | Controle de Acesso | {sim/nao} | 20% |
-| Seguranca Admin | {sim/nao} | 15% |
-| Seguranca de Rede | {sim/nao} | 15% |
+| Segurança Admin | {sim/nao} | 15% |
+| Segurança de Rede | {sim/nao} | 15% |
 ```
 
-### Passo 2: Auditoria de Autenticacao
+### Passo 2: Auditoria de Autenticação
 
 ```
 ──────────────────────────────────────────────────────────────
-AUTENTICACAO
+AUTENTICAÇÃO
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|---------|
 | auth_type | {scram/md5/trust} | {recomendacao} |
-| Permissoes auth_file | {0600/outro} | {proprietario} |
-| auth_query usado | {sim/nao} | {nome da funcao} |
+| Permissões auth_file | {0600/outro} | {proprietario} |
+| auth_query usado | {sim/nao} | {nome da função} |
 | auth_query verifica VALID UNTIL (CVE-2025-2291) | {sim/nao} | {consulta} |
 | auth_hba_file | {sim/nao} | {contagem de regras} |
 | Forca da senha | {forte/fraca} | {politica} |
-| Rotacao de credenciais | {agendada/nenhuma} | {frequencia} |
+| Rotação de credenciais | {agendada/nenhuma} | {frequencia} |
 ```
 
 ### Passo 3: Auditoria TLS
@@ -68,13 +68,13 @@ AUTENTICACAO
 CRIPTOGRAFIA TLS
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|---------|
 | Modo TLS cliente | {require/prefer/disable} | {configuracao} |
 | Modo TLS servidor | {verify-full/require/disable} | {configuracao} |
-| Versao protocolo TLS | {1.3/1.2/1.1} | {recomendacao} |
+| Versão protocolo TLS | {1.3/1.2/1.1} | {recomendacao} |
 | Validade do certificado | {valido/expirando/expirado} | {dias restantes} |
-| Permissoes do key file | {0600/outro} | {proprietario} |
+| Permissões do key file | {0600/outro} | {proprietario} |
 | Forca do cipher | {HIGH/MEDIUM/LOW} | {lista de ciphers} |
 ```
 
@@ -85,76 +85,76 @@ CRIPTOGRAFIA TLS
 CONTROLE DE ACESSO
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|---------|
 | auth_hba_file configurado | {sim/nao} | {caminho} |
-| Restricoes por IP | {sim/nao} | {regras} |
-| Limites de conexao por usuario | {sim/nao} | {max_user_connections} |
-| Limites de conexao por banco | {sim/nao} | {max_db_connections} |
+| Restrições por IP | {sim/nao} | {regras} |
+| Limites de conexão por usuário | {sim/nao} | {max_user_connections} |
+| Limites de conexão por banco | {sim/nao} | {max_db_connections} |
 | Acesso wildcard a banco | {restrito/aberto} | {config} |
 ```
 
-### Passo 5: Auditoria de Seguranca Admin
+### Passo 5: Auditoria de Segurança Admin
 
 ```
 ──────────────────────────────────────────────────────────────
-SEGURANCA ADMIN
+SEGURANÇA ADMIN
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|---------|
 | admin_users restrito | {sim/nao} | {usuarios} |
 | stats_users restrito | {sim/nao} | {usuarios} |
 | Admin apenas localhost | {sim/nao} | {listen_addr} |
 | Forca da senha admin | {forte/fraca} | {avaliacao} |
-| Log de conexoes habilitado | {sim/nao} | {configuracao} |
+| Log de conexões habilitado | {sim/nao} | {configuracao} |
 ```
 
-### Passo 6: Auditoria de Seguranca de Rede
+### Passo 6: Auditoria de Segurança de Rede
 
 ```
 ──────────────────────────────────────────────────────────────
-SEGURANCA DE REDE
+SEGURANÇA DE REDE
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|---------|
 | listen_addr restrito | {sim/nao} | {interfaces} |
 | Firewall na porta 6432 | {sim/nao} | {regras} |
-| Unix socket disponivel | {sim/nao} | {permissoes} |
+| Unix socket disponível | {sim/nao} | {permissoes} |
 | Processo roda como nao-root | {sim/nao} | {usuario} |
-| Permissoes do config file | {0600/outro} | {proprietario} |
+| Permissões do config file | {0600/outro} | {proprietario} |
 ```
 
-### Passo 7: Relatorio Final
+### Passo 7: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RELATORIO DE AUDITORIA DE SEGURANCA
+RELATÓRIO DE AUDITORIA DE SEGURANÇA
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-PONTUACAO
+PONTUAÇÃO
 ──────────────────────────────────────────────────────────────
 
-| Categoria | Pontuacao | Status |
+| Categoria | Pontuação | Status |
 |-----------|-----------|--------|
-| Autenticacao | {x}/100 | {pass/warn/fail} |
+| Autenticação | {x}/100 | {pass/warn/fail} |
 | Criptografia TLS | {x}/100 | {pass/warn/fail} |
 | Controle de Acesso | {x}/100 | {pass/warn/fail} |
-| Seguranca Admin | {x}/100 | {pass/warn/fail} |
-| Seguranca de Rede | {x}/100 | {pass/warn/fail} |
+| Segurança Admin | {x}/100 | {pass/warn/fail} |
+| Segurança de Rede | {x}/100 | {pass/warn/fail} |
 | **Geral** | **{x}/100** | **{status}** |
 
 ──────────────────────────────────────────────────────────────
-DESCOBERTAS CRITICAS
+DESCOBERTAS CRÍTICAS
 ──────────────────────────────────────────────────────────────
 
-1. [ ] {descoberta critica 1}
-2. [ ] {descoberta critica 2}
+1. [ ] {descoberta crítica 1}
+2. [ ] {descoberta crítica 2}
 
 ──────────────────────────────────────────────────────────────
-RECOMENDACOES
+RECOMENDAÇÕES
 ──────────────────────────────────────────────────────────────
 
 Prioridade 1 (Imediata):
@@ -163,6 +163,6 @@ Prioridade 1 (Imediata):
 Prioridade 2 (Este sprint):
 - [ ] {recomendacao}
 
-Prioridade 3 (Proximo trimestre):
+Prioridade 3 (Próximo trimestre):
 - [ ] {recomendacao}
 ```

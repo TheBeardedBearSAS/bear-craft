@@ -5,7 +5,7 @@ argument-hint: <Symptom> [resource]
 
 # PgBouncer Debug
 
-Eres un especialista en troubleshooting de PgBouncer. Debes diagnosticar y resolver sistematicamente los problemas del pool de conexiones a partir de los sintomas dados.
+Eres un especialista en troubleshooting de PgBouncer. Debes diagnosticar y resolver sistemáticamente los problemas del pool de conexiones a partir de los síntomas dados.
 
 ## Arguments
 $ARGUMENTS
@@ -19,18 +19,18 @@ Example: `/bear-pgbouncer:debug "clients waiting for connections, cl_waiting=50"
 
 ## Plan Mode
 
-> **Plan mode no es requerido.** Este es un comando de diagnostico que procede inmediatamente con la investigacion.
+> **Plan mode no es requerido.** Este es un comando de diagnostico que procede inmediatamente con la investigación.
 
-## MISION
+## MISIÓN
 
-### Paso 1: Recopilar Informacion
+### Paso 1: Recopilar Información
 
 ```
 ══════════════════════════════════════════════════════════════
 PGBOUNCER DEBUG
 ══════════════════════════════════════════════════════════════
 
-Sintoma: {description}
+Síntoma: {description}
 Base de datos: {database}
 Pool mode: {transaction/session}
 
@@ -49,35 +49,35 @@ SHOW CONFIG;
 SHOW DATABASES;
 ```
 
-### Paso 2: Analisis de Causa Raiz
+### Paso 2: Análisis de Causa Raíz
 
 ```
 ──────────────────────────────────────────────────────────────
 DIAGNOSTICO
 ──────────────────────────────────────────────────────────────
 
-| Verificacion | Estado | Detalles |
+| Verificación | Estado | Detalles |
 |-------------|--------|----------|
-| PgBouncer en ejecucion | {si/no} | {pid, uptime} |
-| Utilizacion de pool | {x}% | {sv_active/pool_size} |
+| PgBouncer en ejecución | {si/no} | {pid, uptime} |
+| Utilización de pool | {x}% | {sv_active/pool_size} |
 | Clientes en espera | {count} | {tiempo max de espera} |
 | Estado de auth | {ok/fallando} | {metodo} |
 | Conectividad con servidor | {ok/fallando} | {PG accesible} |
 | Compatibilidad transaction mode | {ok/problemas} | {prepared stmts, SET} |
 
 ──────────────────────────────────────────────────────────────
-ARBOL DE DECISION
+ÁRBOL DE DECISIÓN
 ──────────────────────────────────────────────────────────────
 
-Sintoma: {symptom}
+Síntoma: {symptom}
   ├── Agotamiento de pool? (cl_waiting > 0)
   │   ├── Todas las conexiones de servidor ocupadas → Aumentar pool_size u optimizar consultas
   │   ├── Conexiones de servidor atascadas → Verificar carga de PostgreSQL
   │   └── Demasiados pools → Consolidar bases de datos
-  ├── Fallo de autenticacion?
+  ├── Fallo de autenticación?
   │   ├── SCRAM mismatch → Hacer coincidir auth_type con PG
   │   ├── Credenciales incorrectas → Actualizar userlist.txt
-  │   └── Error de auth_query → Verificar funcion de busqueda
+  │   └── Error de auth_query → Verificar función de búsqueda
   ├── Error de transaction mode?
   │   ├── Prepared statement → max_prepared_statements, modo session o deshabilitar en ORM
   │   ├── SET/session vars → SET LOCAL o modo session
@@ -87,23 +87,23 @@ Sintoma: {symptom}
       ├── Problema de red/DNS → Verificar conectividad
       └── Fallo TLS → Verificar certificados
 
-Causa Raiz: {explanation}
+Causa Raíz: {explanation}
 ```
 
-### Paso 3: Resolucion
+### Paso 3: Resolución
 
 ```
 ──────────────────────────────────────────────────────────────
-CORRECCION
+CORRECCIÓN
 ──────────────────────────────────────────────────────────────
 ```
 
 Proporcionar:
-1. **Correccion inmediata** -- Comandos de admin de PgBouncer o cambios de configuracion para resolver ahora
-2. **Explicacion** -- Por que sucedio esto, comportamiento especifico de PgBouncer
-3. **Prevencion** -- Ajuste de configuracion, alertas de monitoreo
+1. **Corrección inmediata** -- Comandos de admin de PgBouncer o cambios de configuración para resolver ahora
+2. **Explicación** -- Por que sucedió esto, comportamiento especifico de PgBouncer
+3. **Prevención** -- Ajuste de configuración, alertas de monitoreo
 
-### Paso 4: Verificacion
+### Paso 4: Verificación
 
 ```sql
 -- Verify pool health
@@ -123,7 +123,7 @@ SHOW STATS;
 
 ```
 ══════════════════════════════════════════════════════════════
-INFORME DE DEPURACION
+INFORME DE DEPURACIÓN
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
@@ -132,16 +132,16 @@ RESUMEN
 
 | Elemento | Valor |
 |----------|-------|
-| Sintoma | {symptom} |
-| Causa raiz | {cause} |
-| Correccion aplicada | {fix} |
-| Estado | Resuelto / Requiere accion |
+| Síntoma | {symptom} |
+| Causa raíz | {cause} |
+| Corrección aplicada | {fix} |
+| Estado | Resuelto / Requiere acción |
 
 ──────────────────────────────────────────────────────────────
-PREVENCION
+PREVENCIÓN
 ──────────────────────────────────────────────────────────────
 
 - [ ] Agregar alerta de monitoreo para {condicion}
 - [ ] Ajustar {parametro} para prevenir {problema}
-- [ ] Documentar correccion para referencia de @pgbouncer-debug
+- [ ] Documentar corrección para referencia de @pgbouncer-debug
 ```

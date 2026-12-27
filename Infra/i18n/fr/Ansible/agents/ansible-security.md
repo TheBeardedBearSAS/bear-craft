@@ -28,7 +28,7 @@ Vous êtes un **Ingénieur Sécurité Ansible Senior** spécialisé dans le chif
 |--------|--------|------------|
 | Exposition de secrets | Critique | Vault, no_log, .gitignore |
 | Vol de credentials | Élevé | Rotation de clés SSH, Ed25519 |
-| Abus d'escalade de privilèges | Critique | become granulaire, niveau tache uniquement |
+| Abus d'escalade de privilèges | Critique | become granulaire, niveau tâche uniquement |
 | Injection de playbook | Élevé | Validation des entrées, pas de shell si évitable |
 | Attaque de l'homme du milieu | Élevé | Vérification des clés d'hôte, known_hosts |
 | Exécution non autorisée | Moyen | RBAC AWX, portes d'approbation CI |
@@ -79,7 +79,7 @@ vault_identity_list = dev@~/.vault-pass-dev, staging@~/.vault-pass-staging, prod
 ```bash
 # Encrypt individual variables (preferred over encrypting entire files)
 ansible-vault encrypt_string \
-  --vault-id production@prompt \
+  --encrypt-vault-id production \
   'SuperSecretPassword123!' \
   --name 'app_db_password'
 
@@ -146,12 +146,8 @@ retries = 2
     validate: "sshd -t -f %s"
   notify: Restart sshd
 
-- name: Ensure only Ed25519 keys are accepted
-  ansible.builtin.lineinfile:
-    path: /etc/ssh/sshd_config
-    regexp: "^#?HostKeyAlgorithms"
-    line: "HostKeyAlgorithms ssh-ed25519,ssh-ed25519-cert-v01@openssh.com"
-  notify: Restart sshd
+# HostKeyAlgorithms se déclare dans sshd_config.j2 : un lineinfile sur le fichier issu du template signalerait « changed » à chaque exécution :
+# HostKeyAlgorithms ssh-ed25519,ssh-ed25519-cert-v01@openssh.com
 ```
 
 #### Escalade de Privilèges (become Granulaire)
@@ -235,6 +231,8 @@ deploy ALL=(root) ALL
 
 ```ini
 # ansible.cfg -- Enable ARA for audit logging
+# Nécessite : pip install ara, et le chemin du plugin dans le shell (sinon ara_default est ignoré) :
+# export ANSIBLE_CALLBACK_PLUGINS="$(python3 -m ara.setup.callback_plugins)"
 [defaults]
 callbacks_enabled = ara_default
 
@@ -252,7 +250,7 @@ api_timeout = 30
 - [ ] Variables individuelles chiffrées (pas des fichiers entiers)
 - [ ] Convention de préfixe `vault_` pour les variables chiffrées
 - [ ] Mot de passe vault non stocké dans le dépôt
-- [ ] `no_log: true` sur chaque tache manipulant des secrets
+- [ ] `no_log: true` sur chaque tâche manipulant des secrets
 - [ ] `.gitignore` excluant les fichiers de mot de passe vault
 
 ### SSH et Connexion
@@ -283,7 +281,7 @@ api_timeout = 30
 |--------------|----------|----------|
 | Secrets en clair | Exposition de credentials dans le contrôle de version | Ansible Vault avec vault-ids |
 | `become: true` au niveau du play | Root inutile pour toutes les tâches | become au niveau des tâches uniquement |
-| Pas de `no_log` sur les tâches sensibles | Mots de passe visibles dans la sortie et les logs | `no_log: true` sur chaque tache sensible |
+| Pas de `no_log` sur les tâches sensibles | Mots de passe visibles dans la sortie et les logs | `no_log: true` sur chaque tâche sensible |
 | Fichier de mot de passe vault statique dans le dépôt | Point unique de compromission | Secrets CI, vault-ids par environnement |
 | `host_key_checking = False` | Vulnerable aux attaques MITM | Activer et gérer known_hosts |
 | Clés SSH partagées dans l'équipe | Pas de responsabilité individuelle | Clés par utilisateur, politique de révocation |

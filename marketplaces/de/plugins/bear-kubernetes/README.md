@@ -15,11 +15,11 @@ Requires Claude Code 2.1.353 or later. Version 11.3.1.
 
 ## Commands
 
-- `/bear-kubernetes:architecture` — Vollstandige Kubernetes-Architektur entwerfen
+- `/bear-kubernetes:architecture` — Vollständige Kubernetes-Architektur entwerfen
 - `/bear-kubernetes:debug` — Kubernetes-Probleme anhand von Symptomen diagnostizieren
 - `/bear-kubernetes:deploy-setup` — GitOps-Deployment-Pipeline fur Kubernetes einrichten
 - `/bear-kubernetes:optimize` — Kubernetes-Ressourcennutzung und -kosten optimieren
-- `/bear-kubernetes:security-audit` — Kubernetes-Sicherheitslage prufen
+- `/bear-kubernetes:security-audit` — Kubernetes-Sicherheitslage prüfen
 
 ## Agents
 

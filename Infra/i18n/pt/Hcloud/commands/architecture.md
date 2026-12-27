@@ -7,15 +7,15 @@ argument-hint: <Project> [constraints]
 
 > ⚠️ **`datacenter` removido (2026-07-01)**: substituído por `location`; os endpoints `datacenter` retornam HTTP 410 desde 2026-10-01. Usar `location = "fsn1"` em vez de `datacenter`. Provider Terraform da Hetzner Cloud >= 1.70.2. Fonte: https://docs.hetzner.cloud/changelog e https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
-Voce e um arquiteto senior de Hetzner Cloud. Voce deve projetar uma arquitetura completa de infraestrutura em nuvem a partir das especificacoes do projeto.
+Você e um arquiteto senior de Hetzner Cloud. Você deve projetar uma arquitetura completa de infraestrutura em nuvem a partir das especificações do projeto.
 
 ## Arguments
 $ARGUMENTS
 
 Argumentos:
-- Descricao do projeto
+- Descrição do projeto
 - Workload alvo (ex: web-application, microservices, database-cluster)
-- Restricoes (ex: budget, location, compliance)
+- Restrições (ex: budget, location, compliance)
 
 Exemplo: `/bear-hcloud:architecture "Plataforma E-commerce" workload:web-application location:fsn1 budget:100eur`
 
@@ -39,7 +39,7 @@ Description: {description}
 REQUIREMENTS ANALYSIS
 ──────────────────────────────────────────────────────────────
 
-### Stack da Aplicacao
+### Stack da Aplicação
 | Component | Technology | Requirements |
 |-----------|------------|-------------|
 | Web Server | {tech} | {cpu/ram needs} |
@@ -117,20 +117,20 @@ Os Cloud Firewalls não filtram a rede privada. Nos servidores de banco de dados
 ### Passo 4: Gerar Comandos hcloud CLI
 
 Gerar o script de provisionamento completo com comandos hcloud CLI para:
-- Criacao de rede e sub-redes
+- Criação de rede e sub-redes
 - Regras de firewall com label selectors
 - Registro de chave SSH
-- Grupos de posicionamento para servicos criticos
-- Criacao de servidores com cloud-init
-- Criacao e anexacao de volumes
+- Grupos de posicionamento para serviços críticos
+- Criação de servidores com cloud-init
+- Criação e anexação de volumes
 - Load balancer com health checks
-- Atribuicao de floating IP (se necessario)
+- Atribuição de floating IP (se necessário)
 
 ### Passo 5: Gerar Cloud-Init
 
-Gerar templates `cloud-init.yml` para cada funcao de servidor com instalacao de pacotes, hardening de seguranca (fail2ban, UFW) e setup da aplicacao.
+Gerar templates `cloud-init.yml` para cada função de servidor com instalação de pacotes, hardening de segurança (fail2ban, UFW) e setup da aplicação.
 
-### Passo 6: Relatorio Final
+### Passo 6: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -153,8 +153,8 @@ RESOURCE SUMMARY
 NEXT STEPS
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Revisar tipos de servidor e ajustar para orcamento
-2. [ ] Auditar postura de seguranca com /bear-hcloud:security-audit
+1. [ ] Revisar tipos de servidor e ajustar para orçamento
+2. [ ] Auditar postura de segurança com /bear-hcloud:security-audit
 3. [ ] Configurar pipeline CI/CD com /bear-hcloud:deploy-setup
 4. [ ] Otimizar custos com @hcloud-cost
 5. [ ] Configurar monitoramento e alertas

@@ -13,7 +13,7 @@ $ARGUMENTS
 Argumente:
 - Projektbeschreibung oder Pfad
 - (Optional) Ziel-Build-Pack: nixpacks, dockerfile, compose
-- (Optional) Benotigte Services: postgres, redis, mysql, mongodb
+- (Optional) Benötigte Services: postgres, redis, mysql, mongodb
 
 Beispiel: `/bear-coolify:setup "Node.js API mit PostgreSQL und Redis"` oder `/bear-coolify:setup . buildpack:dockerfile services:postgres,redis`
 
@@ -29,10 +29,10 @@ Beispiel: `/bear-coolify:setup "Node.js API mit PostgreSQL und Redis"` oder `/be
 # Projekttyp erkennen
 ls -la package.json composer.json requirements.txt go.mod Cargo.toml Gemfile *.csproj 2>/dev/null
 
-# Vorhandene Docker-Dateien prufen
+# Vorhandene Docker-Dateien prüfen
 ls -la Dockerfile* docker-compose*.yml .dockerignore nixpacks.toml 2>/dev/null
 
-# Umgebungskonfiguration prufen
+# Umgebungskonfiguration prüfen
 ls -la .env .env.example .env.local 2>/dev/null
 
 # Services aus dem Code identifizieren
@@ -73,7 +73,7 @@ BUILD-PACK-EMPFEHLUNG
 
 Empfohlen: {Nixpacks / Dockerfile / Docker Compose}
 
-Begrundung:
+Begründung:
 - {Grund 1}
 - {Grund 2}
 
@@ -83,14 +83,14 @@ Begrundung:
 | Dockerfile | Volle Kontrolle, reproduzierbar | Manuelle Konfiguration |
 | Docker Compose | Multi-Service, bestehendes Setup | Komplexer |
 
-Ausgewahlt: {Build-Pack}
+Ausgewählt: {Build-Pack}
 ```
 
 ### Schritt 3: Konfiguration generieren/validieren
 
 Fur Nixpacks:
 ```toml
-# nixpacks.toml (falls Anpassung notig)
+# nixpacks.toml (falls Anpassung nötig)
 [phases.setup]
 nixPkgs = ["..."]
 
@@ -113,7 +113,7 @@ Fur Dockerfile (falls nicht vorhanden):
 Fur Docker Compose (Bestehendes validieren):
 ```yaml
 # docker-compose.yml auf Coolify-Kompatibilitat validieren
-# Port-Konflikte, Volume-Definitionen, Netzwerk-Konfiguration prufen
+# Port-Konflikte, Volume-Definitionen, Netzwerk-Konfiguration prüfen
 ```
 
 ### Schritt 4: Umgebungsvorlage erstellen
@@ -163,7 +163,7 @@ DEPLOYMENT-CHECKLISTE
 
 ### Server-Voraussetzungen
 - [ ] VPS bereitgestellt (min. 4 GB RAM, 2 vCPU, 50 GB SSD)
-- [ ] Coolify installiert: curl -fsSL https://cdn.coolify.io/install.sh | bash
+- [ ] Coolify installiert: curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 - [ ] Firewall konfiguriert: Ports 22, 80, 443 offen
 - [ ] SSH-Schlussel-basierte Authentifizierung aktiviert
 
@@ -176,10 +176,10 @@ DEPLOYMENT-CHECKLISTE
 - [ ] Git-Quelle verbunden (GitHub App / Deploy Key)
 - [ ] Projekt im Coolify-Dashboard erstellt
 - [ ] Umgebung erstellt (production/staging)
-- [ ] Anwendungs-Service hinzugefugt
+- [ ] Anwendungs-Service hinzugefügt
 
 ### Service-Konfiguration
-- [ ] Build-Pack ausgewahlt: {empfehlung}
+- [ ] Build-Pack ausgewählt: {empfehlung}
 - [ ] Build-/Start-Befehle verifiziert
 - [ ] Port konfiguriert: {port}
 - [ ] Umgebungsvariablen gesetzt
@@ -194,7 +194,7 @@ DEPLOYMENT-CHECKLISTE
 
 ### Nach dem Deploy
 - [ ] Health Check antwortet
-- [ ] SSL-Zertifikat gultig
+- [ ] SSL-Zertifikat gültig
 - [ ] Anwendung funktional
 - [ ] Monitoring konfiguriert
 ```
@@ -215,7 +215,7 @@ ERSTELLTE/VERIFIZIERTE DATEIEN
 | {datei} | {erstellt/verifiziert/geandert} | {beschreibung} |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
 1. [ ] .env.coolify uberprufent und Produktionswerte setzen

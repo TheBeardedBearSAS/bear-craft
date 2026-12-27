@@ -15,7 +15,7 @@ Une "nouvelle extension" est soit un **adaptateur intégré** (runtime IA sous `
 ### 1. Échafaudage
 
 ```bash
-npx @paperclipai/create-paperclip-plugin <name>
+pnpm paperclipai plugin init <name> --output /path/to/plugins
 ```
 
 - [ ] Le répertoire de sortie contient `src/worker.ts`, `src/manifest.ts`, `tests/`

@@ -38,7 +38,7 @@ paperclip/
 ├── cli/                       # paperclipai CLI (commander.js)
 │   └── src/commands/          # onboard, doctor, company, agent, approval, ...
 ├── packages/
-│   ├── shared/                # @paperclipai/shared — types + schemas
+│   ├── shared/                # @paperclipai/shared — types + schémas
 │   ├── db/                    # @paperclipai/db — schema, migrations
 │   ├── mcp-server/            # @paperclipai/mcp-server
 │   ├── adapter-utils/         # @paperclipai/adapter-utils
@@ -104,7 +104,7 @@ Plugins are the extension mechanism for Paperclip. They add features, UI slots, 
 
 ```bash
 # Scaffold a new plugin
-npx @paperclipai/create-paperclip-plugin my-plugin
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins   # from a Paperclip checkout; the npm scaffolders are broken at 2026.1221.0
 
 # Manage plugins on a running instance
 paperclipai plugin list

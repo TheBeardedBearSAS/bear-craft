@@ -1,6 +1,6 @@
 # Tooling — Paperclip
 
-> Referencia autoritativa para ferramentas Paperclip. Veja tambem `docs.paperclip.ing/cli` e `docs.paperclip.ing/deployment`.
+> Referencia autoritativa para ferramentas Paperclip. Veja também `docs.paperclip.ing/cli` e `docs.paperclip.ing/deployment`.
 
 ## Runtime & Package Manager
 
@@ -9,9 +9,9 @@
 | Node.js | 24.11+ LTS | Mínimo do Paperclip (`paperclipai` `engines`: `>=24.11.0`) |
 | pnpm | 9.15+ | Gerenciador oficial de workspaces |
 | tsx | latest | Executar arquivos TS durante dev |
-| PostgreSQL | 15+ (or embedded) | Store primario |
+| PostgreSQL | 15+ (or embedded) | Store primário |
 
-**Corepack habilita a versao fixa do pnpm:**
+**Corepack habilita a versão fixa do pnpm:**
 
 ```bash
 corepack enable
@@ -22,7 +22,7 @@ corepack prepare pnpm@9.15.0 --activate
 
 ## Project Scripts
 
-Inspecionados do repositorio Paperclip (adapte se seu projeto for diferente):
+Inspecionados do repositório Paperclip (adapte se seu projeto for diferente):
 
 ```bash
 # Instalação
@@ -57,7 +57,7 @@ pnpm paperclipai onboard   # Equivalente a `npx paperclipai onboard`
 
 ## Paperclip CLI (`paperclipai`)
 
-Da documentacao: https://docs.paperclip.ing/cli
+Da documentação: https://docs.paperclip.ing/cli
 
 ```bash
 # First-time onboarding
@@ -90,13 +90,13 @@ paperclipai activity list -C <companyId>
 paperclipai worktree ...
 ```
 
-> A CLI e um cliente leve sobre a API control-plane. Qualquer coisa que ela faz pode tambem ser feita via HTTP contra a spec OpenAPI.
+> A CLI e um cliente leve sobre a API control-plane. Qualquer coisa que ela faz pode também ser feita via HTTP contra a spec OpenAPI.
 
 ---
 
 ## Editor
 
-- VS Code com estas extensoes:
+- VS Code com estas extensões:
   - ESLint (`dbaeumer.vscode-eslint`) — flat-config aware
   - Prettier (`esbenp.prettier-vscode`)
   - Vitest (`vitest.explorer`)
@@ -108,7 +108,7 @@ paperclipai worktree ...
 
 ## Linting & Formatting
 
-**ESLint flat config** (`eslint.config.js`) — template minimo:
+**ESLint flat config** (`eslint.config.js`) — template mínimo:
 
 ```js
 import tseslint from 'typescript-eslint';
@@ -203,7 +203,7 @@ jobs:
 Paperclip vem com um Dockerfile (veja `docs.paperclip.ing/deployment/docker`). Para deploys customizados:
 
 - Build multi-stage (builder → runtime).
-- Usuario nao-root na imagem runtime.
+- Usuário nao-root na imagem runtime.
 - Endpoint health check: `/api/health`.
 - Expor apenas a porta API; web e servido do mesmo processo Node.
 - Montar secrets via env ou volume de secrets, nunca incluir na imagem.
@@ -217,8 +217,8 @@ Paperclip vem com um Dockerfile (veja `docs.paperclip.ing/deployment/docker`). P
 - [ ] Hook pre-commit executa lint-staged
 - [ ] CI executa lint, typecheck, test, build
 - [ ] Sem churn de lockfile (`pnpm install --frozen-lockfile` passa)
-- [ ] CLI `paperclipai` instalado ou acessivel via `npx`
+- [ ] CLI `paperclipai` instalado ou acessível via `npx`
 
 ---
 
-**Ultima atualizacao:** 2026-04 | **Versao:** 1.0.0 | **Autor:** The Bearded Bear
+**Ultima atualização:** 2026-04 | **Versão:** 1.0.0 | **Autor:** The Bearded Bear

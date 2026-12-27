@@ -16,7 +16,7 @@ Paperclip exposes **two extension points**. Don't mix them up.
 | SDK | none required for built-ins; can use `@paperclipai/adapter-utils` | `@paperclipai/plugin-sdk` |
 | Entry shape | `export const type, label, models, agentConfigurationDoc` + `./server`, `./ui`, `./cli` subpaths | `definePlugin({ setup(ctx) })` + `runWorker(...)` |
 | Transport | In-process + spawned child processes per run | JSON-RPC 2.0 over stdio between host and worker |
-| Scaffolded via | Copy an existing adapter (`claude-local`, `pi-local`) as template | `npx @paperclipai/create-paperclip-plugin <name>` |
+| Scaffolded via | Copy an existing adapter (`claude-local`, `pi-local`) as template | `pnpm paperclipai plugin init <name>` |
 
 ---
 
@@ -88,10 +88,13 @@ Plugins add **features** — integrations, sync jobs, dashboards, launchers, too
 ### Scaffolding
 
 ```bash
-npx @paperclipai/create-paperclip-plugin my-plugin
-# or
-paperclipai plugin init my-plugin
+# From a Paperclip checkout at the release tag, after `pnpm install`
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins
+# then, in the generated folder (pnpm 9.15.x)
+cd /path/to/plugins/my-plugin && corepack pnpm@9.15.0 install
 ```
+
+At 2026.1221.0 the npm-installed scaffolders do not work: `npx @paperclipai/create-paperclip-plugin` exits 0 without creating anything, and `paperclipai plugin init` fails with `Package package.json not found`. Keep pnpm 9.15.x in the generated folder: pnpm 12 ignores its `pnpm.overrides`, takes `@paperclipai/shared` from the registry and the tests fail.
 
 ### Entry
 
@@ -229,7 +232,7 @@ The adapter/plugin author **MUST NOT** try to enforce these locally. Never cache
 
 ## Checklist — New Plugin
 
-- [ ] Scaffolded with `npx @paperclipai/create-paperclip-plugin <name>`
+- [ ] Scaffolded with `pnpm paperclipai plugin init <name>`
 - [ ] Manifest declares jobs / webhooks / tools / launchers
 - [ ] Only the capabilities you need are declared
 - [ ] `setup(ctx)` registers handlers, subscribes events, returns synchronously

@@ -167,6 +167,11 @@ spec:
               name: http
             - containerPort: 8443
               name: https
+          # Keep serving while the endpoint is removed (else refused connections on rollout)
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
           env:
             - name: SERVER_NAME
               value: ":8080"
