@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Les performances sont critiques pour l'expérience utilisateur mobile. Target: **60 FPS** sur toutes les interactions.
+Performance is critical for the mobile user experience. Target: **60 FPS** on all interactions.
 
 ---
 
@@ -183,7 +183,7 @@ const getItemLayout = (data: any, index: number) => ({
 
 ## Image Optimization
 
-### 1. expo-image (Recommandé)
+### 1. expo-image (Recommended)
 
 ```bash
 npx expo install expo-image
@@ -354,12 +354,13 @@ Animated.timing(fadeAnim, {
 ### 2. React Native Reanimated
 
 ```bash
-npx expo install react-native-reanimated
+npx expo install react-native-reanimated react-native-worklets
 ```
 
 ```typescript
-// hooks/useAnimatedValue.ts
-import { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+// components/AnimatedBox.tsx
+import { Button, StyleSheet, View } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 
 export const AnimatedBox = () => {
   const offset = useSharedValue(0);
@@ -377,10 +378,14 @@ export const AnimatedBox = () => {
   return (
     <View>
       <Animated.View style={[styles.box, animatedStyles]} />
-      <Button onPress={handlePress}>Move</Button>
+      <Button title="Move" onPress={handlePress} />
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  box: { width: 100, height: 100, backgroundColor: 'tomato' },
+});
 ```
 
 ### 3. LayoutAnimation
@@ -706,31 +711,31 @@ if (__DEV__ && Platform.OS !== 'web') {
 ## Performance Checklist
 
 ### Images
-- [ ] expo-image utilisé
-- [ ] Images redimensionnées
+- [ ] expo-image used
+- [ ] Images resized
 - [ ] Blurhash placeholders
-- [ ] Lazy loading implémenté
+- [ ] Lazy loading implemented
 
 ### Lists
-- [ ] FlatList optimisé (windowSize, etc.)
+- [ ] FlatList optimized (windowSize, etc.)
 - [ ] getItemLayout si hauteur fixe
 - [ ] renderItem memoized
-- [ ] Pagination pour grandes listes
+- [ ] Pagination for large lists
 
 ### Animations
 - [ ] useNativeDriver: true
-- [ ] Reanimated pour animations complexes
-- [ ] LayoutAnimation pour layout changes
+- [ ] Reanimated for complex animations
+- [ ] LayoutAnimation for layout changes
 
 ### Code
-- [ ] React.memo pour composants coûteux
-- [ ] useMemo pour calculs coûteux
-- [ ] useCallback pour fonctions
+- [ ] React.memo for expensive components
+- [ ] useMemo for expensive computations
+- [ ] useCallback for functions
 - [ ] Pas de inline functions/styles
-- [ ] Debounce pour inputs
+- [ ] Debounce for inputs
 
 ### Network
-- [ ] React Query avec cache
+- [ ] React Query with cache
 - [ ] Request batching
 - [ ] Pagination
 - [ ] Retry logic

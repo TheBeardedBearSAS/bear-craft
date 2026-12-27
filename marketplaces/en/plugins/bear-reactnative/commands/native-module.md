@@ -80,7 +80,7 @@ export interface Spec extends TurboModule {
   getConstant(): string;
 
   // Asynchronous methods
-  authenticate(options: {[key: string]: unknown}): Promise<{[key: string]: unknown}>;
+  authenticate(options: {timeout?: number}): Promise<{success: boolean; data?: string; error?: string}>;
   isSupported(): Promise<boolean>;
 
   // Events
@@ -121,7 +121,7 @@ Add the Codegen config to `package.json`:
 
 ```typescript
 // src/native/{ModuleName}/index.ts
-import { useEffect, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Native{ModuleName}, {ModuleName}EventEmitter } from './NativeModule';
 import type {
   {ModuleName}Result,
@@ -158,7 +158,7 @@ export function use{ModuleName}Events(
   useEffect(() => {
     const subscription = {ModuleName}EventEmitter.addListener(
       '{moduleName}Event',
-      onEvent
+      (event) => onEvent(event as {ModuleName}Event)
     );
 
     return () => {
@@ -357,11 +357,11 @@ class {ModuleName}Package : ReactPackage {
 ```
 
 ```kotlin
-// Add to MainApplication.kt
-override fun getPackages(): List<ReactPackage> =
-    PackageList(this).packages.apply {
-        add({ModuleName}Package())
-    }
+// MainApplication.kt: import com.{package}.{modulename}.{ModuleName}Package,
+// then add the package inside the existing list
+PackageList(this).packages.apply {
+    add({ModuleName}Package())
+}
 ```
 
 ### Step 4: iOS Module (Swift)
