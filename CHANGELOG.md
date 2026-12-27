@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.3.1] - 2026-12-27
+
+> Patch release: result of a full freshness audit of the 17 stacks, the infrastructure tools and the shared rules. No breaking change. Run `bear-craft update` to refresh an installed project.
+
+### Security
+
+- **Node.js 26.15.1** is the floor of the 26 line (CVE-2026-143945, critical, `JSON.parse`). 24.24.0 and 22.24.0 are not affected.
+- **FrankenPHP 1.14.3**, with Mercure 1.1.10 (GHSA-rfxm-m5vr-5j49, high: a subscriber can block publishing for the whole hub). The documented hub accepted anonymous subscribers from any origin; it no longer does.
+- **OpenTofu 1.13.13** (GHSA-3mc8-9hxh-qf8w, moderate, `tofu init`).
+- **PHP 8.5.14 / 8.6.1** and **Angular 22.3.4 / 21.2.28** (GHSA-c5gg-3qwv-2g5v, high, SSR XSS) are the new floors in the stack rules.
+- **Ansible**: the staging deployment example disabled SSH host key checking. It now checks a known host.
+- **Security guidance**: OWASP Top 10:2025 numbering everywhere, RS256 no longer reported as a weak algorithm, and the ESLint security scan of `/bear-team:security` now enables its rules (it reported nothing before).
+
+### Changed
+
+- **Vercel CLI 69.10.0** and **Paperclip 2026.1221.0**. React Native 0.88, Kubernetes 1.37.4 and Rust 1.100 stay the reference; what changes in 0.89, 1.38 and 1.101 is documented.
+- The Python, React and Paperclip plugins now embed the reference files their skills cite.
+- The freshness audit also reads the base layer and the shared agents.
+
+### Fixed
+
+- **Broken links in the installed stack rules**: the installers write the rules of a stack to `.claude/references/<stack>/<name>.md`, but the files linked to `rules/NN-*.md`, which an installed project does not have. More than 800 links repaired in the 17 stacks. Test `tests/content/rule-links.test.mjs`.
+- **Code examples that did not compile or run**, in the stacks, the infrastructure guides and the shared agents. They were executed in Docker where possible; mobile builds, cloud deployments and store publication were not.
+- **PHPUnit examples** used docblock annotations (`@test`, `@covers`, `@dataProvider`), ignored since PHPUnit 12: they now use attributes. Test `tests/content/outdated-patterns.test.mjs`.
+- **FrankenPHP Compose healthcheck** stayed healthy while PHP was down: port 80 answers 308, which `curl -f` accepts. It now checks an internal HTTP address.
+- **`devops-engineer` agent**: the file contained a copy of itself. A test now checks every agent.
+- **WCAG 2.2 criteria** 2.4.11 and 2.4.13 were mixed up in the accessibility commands.
+
 ## [11.3.0] - 2026-12-26
 
 > Minor release: `bear-craft doctor` flags sprint drift, `install` and `update` ship and refresh the `.bmad/` framework files and keep your own files in `.claude/`, and the Rector examples run again. **Before upgrading, update Claude Code to 2.1.353 or later**: it is the new minimum, and `bear-craft install` and `update` stop below it.

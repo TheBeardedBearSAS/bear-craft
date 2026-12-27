@@ -9,6 +9,7 @@
 # PROCÉDURE DE BUMP : modifier ICI, puis propager dans les fichiers listés, puis
 # `npm run lint:versions` pour garantir l'absence de dérive.
 #
+# 2026-12-27 (release 11.3.1) : aucun changement de modèles, de prix ni de versions Claude Code.
 # 2026-12-27 (audit de fraîcheur --full) : FrankenPHP 1.14.3 et OpenTofu 1.13.13 (patchs de sécurité), Vercel CLI 69.10.0, Paperclip 2026.1221.0. Références inchangées : React Native 0.88 (Expo SDK 59 en bêta), Kubernetes 1.37.4 (Helm 4.3 ne liste pas 1.38), Rust 1.100 (pas d'image Docker 1.101).
 # 2026-12-26 (release 11.3.0) : Claude Code minimum/recommandé/testé 2.1.353 (PR #371), Vercel CLI 69.6.0 (PR #369), infra PgBouncer 1.26.2 / FrankenPHP 1.14.2 / OpenTofu 1.13.12 / Coolify 4.7.13 (PR #368). Aucun changement de modèles ni de prix.
 # 2026-12-15 (release 11.2.1) : Claude Code recommandé 2.1.345 (PR #366), scripts Tools exécutables (PR #365). Aucun changement de modèles ni de prix.
