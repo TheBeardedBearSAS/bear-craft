@@ -1,278 +1,223 @@
-# Checklist: Nova Feature React Native
+# Checklist de nova funcionalidade
 
-Use este checklist ao implementar qualquer nova feature em uma aplicação React Native.
-
----
-
-## 📋 Planejamento
-
-### Análise de Requisitos
-- [ ] Requisitos claramente definidos e documentados
-- [ ] Casos de uso identificados
-- [ ] User stories escritas (se aplicável)
-- [ ] Critérios de aceitação definidos
-- [ ] Mockups/designs recebidos e revisados
-- [ ] Discussão de decisões técnicas com a equipe
-
-### Análise Técnica
-- [ ] Componentes/telas necessários identificados
-- [ ] Estrutura de dados planejada
-- [ ] APIs/endpoints necessários identificados
-- [ ] Dependências de terceiros avaliadas
-- [ ] Considerações de performance analisadas
-- [ ] Requisitos específicos de plataforma (iOS/Android) identificados
+Fluxo completo para desenvolver uma nova funcionalidade.
 
 ---
 
-## 🏗️ Arquitetura
+## Fase 1: Análise (OBRIGATÓRIA)
 
-### Estrutura de Pastas
-- [ ] Pasta de feature criada em `src/features/[feature-name]`
-- [ ] Subpastas organizadas (components, hooks, services, types)
-- [ ] Arquivos de barrel export (index.ts) criados
+Veja [01-workflow-analysis.md](../rules/01-workflow-analysis.md)
 
-### Tipos TypeScript
-- [ ] Interfaces/types definidos em `types/`
-- [ ] DTOs para chamadas de API
-- [ ] Props de componentes tipadas
-- [ ] Tipos de resposta de API definidos
-- [ ] Strict mode do TypeScript respeitado (sem `any`)
+- [ ] Necessidade claramente compreendida
+- [ ] User stories definidas
+- [ ] Critérios de aceitação listados
+- [ ] Restrições técnicas identificadas
+- [ ] Casos de uso documentados
 
 ---
 
-## 🎨 UI Components
+## Fase 2: Design
 
-### Criação de Componentes
-- [ ] Componentes divididos em smart/presentational
-- [ ] Componentes funcionais com hooks
-- [ ] Props decompostas adequadamente
-- [ ] Default props definidas quando necessário
-- [ ] Componentes memorizados (React.memo) se apropriado
+### Arquitetura
 
-### Estilização
-- [ ] StyleSheet.create usado (não inline objects)
-- [ ] Tema integrado (colors, spacing, typography)
-- [ ] Estilos específicos de plataforma gerenciados (iOS/Android)
-- [ ] Estilos responsivos para diferentes tamanhos de tela
-- [ ] Dark mode suportado (se aplicável)
+- [ ] Camadas impactadas identificadas (Data, Logic, UI)
+- [ ] Novos arquivos e pastas planejados
+- [ ] Dependências externas identificadas
+- [ ] Impacto no código existente avaliado
+- [ ] Padrão de projeto escolhido (e justificado)
+
+### Modelagem de dados
+
+- [ ] Tipos TypeScript definidos
+- [ ] Interfaces criadas
+- [ ] DTOs definidos (se houver API)
+- [ ] Esquemas de validação (Zod) criados
+
+### Decisões técnicas
+
+- [ ] Gerenciamento de estado escolhido (Query/Zustand/State)
+- [ ] Estratégia de navegação definida
+- [ ] Endpoints da API definidos
+- [ ] Estratégia de armazenamento definida
+- [ ] Desempenho considerado
+
+---
+
+## Fase 3: Preparação
+
+### Branch e ticket
+
+- [ ] Ticket/issue criado
+- [ ] Branch criada (`feature/feature-name`)
+- [ ] Branch atualizada em relação à develop
+
+### Dependências
+
+- [ ] Novas dependências instaladas
+- [ ] Versões compatíveis verificadas
+- [ ] `npx expo install --fix` executado
+
+---
+
+## Fase 4: Implementação
+
+### Desenvolvimento de baixo para cima
+
+#### 1. Camada de dados
+
+- [ ] Tipos criados em `types/`
+- [ ] Serviço de API criado em `services/api/`
+- [ ] Serviço de armazenamento criado (se necessário)
+- [ ] Repository criado (se a lógica for complexa)
+- [ ] Testes dos serviços escritos
+
+#### 2. Camada de lógica
+
+- [ ] Hooks personalizados criados em `hooks/`
+- [ ] Store criada (se houver estado global)
+- [ ] Lógica de negócio implementada
+- [ ] Testes dos hooks escritos
+
+#### 3. Componentes de UI
+
+- [ ] Componentes básicos de UI criados
+- [ ] Componentes reutilizáveis criados
+- [ ] Estilos criados (StyleSheet)
+- [ ] Testes de componentes escritos
+
+#### 4. Telas
+
+- [ ] Tela criada em `app/` (Expo Router)
+- [ ] Navegação configurada
+- [ ] Integração dos componentes
+- [ ] Testes de telas escritos
+
+#### 5. Integração
+
+- [ ] Funcionalidade integrada ao app
+- [ ] Fluxos de navegação testados
+- [ ] Deep links configurados (se necessário)
+- [ ] Testes E2E escritos
+
+---
+
+## Fase 5: Garantia de qualidade
+
+### Qualidade do código
+
+- [ ] ESLint: 0 erros, 0 avisos
+- [ ] TypeScript: 0 erros (modo strict)
+- [ ] Prettier: código formatado
+- [ ] Autorrevisão do código feita
+- [ ] Refatoração aplicada se necessário
+
+### Testes
+
+- [ ] Testes unitários: cobertura > 80%
+- [ ] Testes de componentes: todos os cenários
+- [ ] Testes de integração: caminho feliz + erros
+- [ ] Testes E2E: fluxos de usuário completos
+- [ ] Testes passam localmente
+
+### Desempenho
+
+- [ ] Impacto no tamanho do bundle < 100kb
+- [ ] Imagens otimizadas
+- [ ] FlatLists otimizadas
+- [ ] Animações a 60 FPS
+- [ ] Vazamentos de memória verificados
+- [ ] Chamadas de rede otimizadas
+
+### Segurança
+
+- [ ] Validação de entradas
+- [ ] Dados sensíveis protegidos
+- [ ] Chamadas de API protegidas
+- [ ] Nenhum segredo exposto
+- [ ] Auditoria de dependências limpa
 
 ### Acessibilidade
-- [ ] Propriedades accessible adicionadas
-- [ ] accessibilityLabel fornecido para elementos interativos
-- [ ] accessibilityHint adicionado quando necessário
-- [ ] accessibilityRole definido apropriadamente
-- [ ] Navegação por teclado testada (se aplicável)
-- [ ] Leitor de tela testado (TalkBack/VoiceOver)
+
+- [ ] Rótulos de acessibilidade adicionados
+- [ ] Testado com leitor de tela
+- [ ] Contraste de cores suficiente
+- [ ] Áreas de toque de 44x44 ou mais
 
 ---
 
-## 🔧 Lógica de Negócio
+## Fase 6: Documentação
 
-### Hooks Customizados
-- [ ] Hooks nomeados com prefixo `use`
-- [ ] Lógica reutilizável extraída em hooks
-- [ ] Regras dos hooks respeitadas (não condicionais)
-- [ ] Arrays de dependências corretos (sem warnings)
-- [ ] Cleanup implementado em useEffect quando necessário
-
-### Gerenciamento de Estado
-- [ ] Estado local com useState/useReducer para estado de componente
-- [ ] Estado global com Zustand para estado compartilhado
-- [ ] React Query para estado do servidor (data fetching)
-- [ ] Estado persistido com MMKV quando necessário
-- [ ] Estado síncrono entre componentes quando necessário
-
-### Data Fetching
-- [ ] React Query/TanStack Query usado para chamadas de API
-- [ ] Query keys definidas apropriadamente
-- [ ] Cache configurado (staleTime, cacheTime)
-- [ ] Invalidação de queries implementada
-- [ ] Mutations para create/update/delete
-- [ ] Optimistic updates implementados (se aplicável)
-
----
-
-## 🌐 Serviços e API
-
-### API Services
-- [ ] Serviço criado em `services/`
-- [ ] Métodos HTTP (GET, POST, PUT, DELETE) implementados
-- [ ] Interceptors configurados (auth, error handling)
-- [ ] Tratamento de timeout implementado
-- [ ] Tipos de resposta definidos
-
-### Tratamento de Erros
-- [ ] Try-catch para código assíncrono
-- [ ] Tipos de erro customizados criados se necessário
-- [ ] Mensagens de erro amigáveis ao usuário
-- [ ] Logging de erros para monitoramento
-- [ ] Retry logic para falhas de rede (se aplicável)
-
----
-
-## 🧭 Navegação
-
-### Expo Router
-- [ ] Telas adicionadas em `app/`
-- [ ] Rota dinâmica configurada (se necessário)
-- [ ] Layout compartilhado criado (se aplicável)
-- [ ] Navegação typesafe implementada
-- [ ] Deep linking configurado (se necessário)
-- [ ] Parâmetros de rota tipados
-- [ ] Back navigation gerenciada adequadamente
-
----
-
-## ⚡ Performance
-
-### Otimização de Componentes
-- [ ] React.memo aplicado a componentes caros
-- [ ] useCallback para funções passadas como props
-- [ ] useMemo para cálculos caros
-- [ ] Evitar renderizações desnecessárias
-
-### Otimização de Listas
-- [ ] FlatList usado para listas longas (não ScrollView)
-- [ ] keyExtractor fornecido
-- [ ] renderItem memoizado
-- [ ] getItemLayout implementado (se tamanho fixo)
-- [ ] initialNumToRender configurado
-- [ ] maxToRenderPerBatch ajustado
-- [ ] windowSize otimizado
-
-### Otimização de Imagens
-- [ ] Fast Image usado para múltiplas imagens
-- [ ] Placeholder/skeleton durante carregamento
-- [ ] Tamanhos de imagem otimizados
-- [ ] Lazy loading implementado
-- [ ] Cache configurado
-
----
-
-## 🔒 Segurança
-
-### Armazenamento de Dados
-- [ ] Dados sensíveis no SecureStore (não AsyncStorage)
-- [ ] Tokens armazenados com segurança
-- [ ] Dados criptografados quando necessário
-- [ ] Permissões solicitadas adequadamente
-
-### Validação
-- [ ] Validação de entrada implementada
-- [ ] Sanitização de dados de API
-- [ ] XSS prevenido (escaping de user input)
-- [ ] Validação de formulários implementada
-
-### API Security
-- [ ] HTTPS usado para todas as chamadas de API
-- [ ] Tokens de auth renovados automaticamente
-- [ ] Rate limiting gerenciado
-- [ ] Credenciais sensíveis em variáveis de ambiente
-
----
-
-## 🧪 Testes
-
-### Testes Unitários
-- [ ] Hooks testados
-- [ ] Utils testados
-- [ ] Serviços testados
-- [ ] Casos extremos cobertos
-- [ ] Cobertura > 80%
-
-### Testes de Componentes
-- [ ] React Native Testing Library usado
-- [ ] Renderização de componentes testada
-- [ ] Interações do usuário testadas
-- [ ] Estados condicionais testados
-- [ ] Props testadas
-- [ ] Snapshot tests criados (se apropriado)
-
-### Testes de Integração
-- [ ] Fluxos críticos testados end-to-end
-- [ ] Navegação testada
-- [ ] Data fetching testado com mocks
-- [ ] Tratamento de erros testado
-
-### Testes Manuais
-- [ ] Testado em iOS
-- [ ] Testado em Android
-- [ ] Testado em diferentes tamanhos de tela
-- [ ] Testado dark mode (se aplicável)
-- [ ] Testado cenários offline (se aplicável)
-- [ ] Testado em dispositivos reais
-
----
-
-## 📚 Documentação
-
-### Código
-- [ ] JSDoc para funções públicas
-- [ ] Comentários para lógica complexa
-- [ ] README atualizado (se necessário)
+- [ ] JSDoc nas funções públicas
+- [ ] Comentários na lógica complexa
+- [ ] README atualizado
 - [ ] CHANGELOG atualizado
-
-### Componentes
-- [ ] Props documentadas
-- [ ] Exemplos de uso fornecidos
-- [ ] Storybook stories criadas (se aplicável)
+- [ ] ADR criado (se houver decisão importante)
 
 ---
 
-## 🔍 Revisão de Código
+## Fase 7: Testes manuais
 
-### Auto-revisão
-- [ ] Código formatado (Prettier)
-- [ ] Sem warnings de ESLint
-- [ ] Sem warnings de TypeScript
-- [ ] Sem console.logs esquecidos
-- [ ] Sem código comentado
-- [ ] Imports organizados
+### Funcionais
 
-### Princípios
-- [ ] SOLID principles respeitados
-- [ ] DRY (Don't Repeat Yourself)
-- [ ] KISS (Keep It Simple, Stupid)
-- [ ] YAGNI (You Aren't Gonna Need It)
-- [ ] Código autodocumentado
+- [ ] Caminho feliz testado
+- [ ] Casos extremos testados
+- [ ] Casos de erro testados
+- [ ] Comportamento offline testado (se aplicável)
 
-### Performance
-- [ ] Sem memory leaks
-- [ ] Sem renderizações infinitas
-- [ ] Bundle size não aumentado significativamente
-- [ ] Tempo de carregamento aceitável
+### Plataformas
+
+- [ ] iOS testado
+- [ ] Android testado
+- [ ] Tablet testado (se suportado)
+- [ ] Diferentes tamanhos de tela
+
+### UX
+
+- [ ] Animações fluidas
+- [ ] Estados de carregamento claros
+- [ ] Mensagens de erro úteis
+- [ ] Feedback adequado ao usuário
 
 ---
 
-## 🚀 Deployment
+## Fase 8: Code review
 
-### Pré-deployment
-- [ ] Feature testada em dev/staging
-- [ ] Feature flags implementadas (se necessário)
-- [ ] Rollback plan preparado
-- [ ] Monitoramento configurado
+- [ ] Pull request criado
+- [ ] Descrição clara com capturas de tela
+- [ ] Revisores atribuídos
+- [ ] Verificações de CI/CD aprovadas
+- [ ] Comentários tratados
+- [ ] Aprovado por pelo menos 1 revisor
 
-### Pós-deployment
-- [ ] Feature monitorada em produção
+---
+
+## Fase 9: Merge e deploy
+
+- [ ] Branch mesclada na develop
+- [ ] Testes passam na develop
+- [ ] Deploy em staging
+- [ ] Testes em staging
+- [ ] Deploy em produção (se aprovado)
+- [ ] Monitoramento pós-deploy
+
+---
+
+## Fase 10: Limpeza
+
+- [ ] Branch da funcionalidade excluída
+- [ ] Branches locais limpas
+- [ ] Ticket/issue fechado
+- [ ] Documentação finalizada
+
+---
+
+## Pós-lançamento
+
 - [ ] Métricas coletadas
-- [ ] Feedback do usuário monitorado
-- [ ] Bugs críticos resolvidos imediatamente
+- [ ] Feedback dos usuários coletado
+- [ ] Bugs/issues triados
+- [ ] Retrospectiva (se for uma funcionalidade importante)
 
 ---
 
-## ✅ Critérios de Aceitação
-
-- [ ] Todos os requisitos funcionais implementados
-- [ ] Todos os testes passando
-- [ ] Cobertura de testes adequada (>80%)
-- [ ] Code review aprovado
-- [ ] Documentação completa
-- [ ] Performance aceitável
-- [ ] Sem regressões
-- [ ] UI/UX conforme design
-- [ ] Acessibilidade implementada
-- [ ] Funciona em iOS e Android
-
----
-
-**Use este checklist como guia. Nem todos os itens se aplicam a todas as features. Adapte conforme necessário.**
+**Fluxo completo: Análise → Design → Implementação → QA → Revisão → Deploy → Monitoramento**

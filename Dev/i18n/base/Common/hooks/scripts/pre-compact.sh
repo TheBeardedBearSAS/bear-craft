@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# PreCompact (optionnel, projets BMAD) : sauvegarde l'état du sprint/de la story/de la
-# session de recette avant la compaction. Le stdout d'un hook PreCompact est lu comme
-# consignes de compaction : on émet donc du TEXTE BRUT (pas de JSON). Non branché par
-# défaut : la réinjection de context-essentials.md est déjà assurée par le fragment
-# `default` (PreCompact + SessionStart compact).
+# PreCompact (optional, BMAD projects): saves the state of the sprint/story/acceptance
+# testing session before compaction. The stdout of a PreCompact hook is read as
+# compaction instructions: so we emit PLAIN TEXT (no JSON). Not wired by
+# default: the re-injection of context-essentials.md is already handled by the
+# `default` fragment (PreCompact + SessionStart compact).
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"
@@ -18,12 +18,12 @@ STAMP=$(date -u +%Y%m%d%H%M%S)
 mkdir -p .claude/logs
 log() { printf '[%s] [COMPACT] %s\n' "$NOW" "$1" >>.claude/logs/session.log; }
 
-# backup <fichier> <dossier> <nom> : copie horodatée, journalisée.
+# backup <file> <directory> <name>: timestamped copy, logged.
 backup() {
   mkdir -p "$2" && cp "$1" "$2/$3-$STAMP.yaml" && log "Backed up $1"
 }
 
-# Ne garde que les 10 sauvegardes les plus récentes d'un dossier.
+# Keeps only the 10 most recent backups of a directory.
 prune() {
   local f i=0
   while IFS= read -r f; do

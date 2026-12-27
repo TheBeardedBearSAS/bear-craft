@@ -31,38 +31,38 @@ class SecureStorageService {
 }
 ```
 
-### L DON'T DO
+### ❌ QUÉ NO HACER
 
 ```dart
-// L SharedPreferences for sensitive data
+// ❌ SharedPreferences para datos sensibles
 final prefs = await SharedPreferences.getInstance();
-prefs.setString('password', password); // NOT ENCRYPTED!
+prefs.setString('password', password); // ¡SIN CIFRAR!
 
-// L Hardcode secrets
+// ❌ Secretos hardcodeados
 const apiKey = 'sk_live_<REDACTED>'; // NEVER!
 
-// L Store in clear text
+// ❌ Guardar en texto claro
 final file = File('token.txt');
-file.writeAsString(token); // NOT ENCRYPTED!
+file.writeAsString(token); // ¡SIN CIFRAR!
 ```
 
 ---
 
-## API Keys & Secrets
+## Claves de API y secretos
 
-### Environment Variables
+### Variables de entorno
 
 ```dart
 // .env
 API_KEY=your_api_key_here
 API_SECRET=your_secret_here
 
-// DO NOT commit .env
+// NO hacer commit de .env
 // .gitignore
 .env
 *.env
 
-// Load with flutter_dotenv
+// Cargar con flutter_dotenv
 dependencies:
   flutter_dotenv: ^6.0.2
 
@@ -70,17 +70,17 @@ dependencies:
 await dotenv.load();
 final apiKey = dotenv.env['API_KEY'];
 
-// Or dart-define
+// O con dart-define
 flutter run --dart-define=API_KEY=your_key
 
-// In code
+// En el código
 const apiKey = String.fromEnvironment('API_KEY');
 ```
 
 ### Obfuscation
 
 ```bash
-# Build with obfuscation
+# Compilar con ofuscación
 flutter build apk --obfuscate --split-debug-info=build/app/outputs/symbols
 
 flutter build ios --obfuscate --split-debug-info=build/ios/symbols
@@ -88,7 +88,7 @@ flutter build ios --obfuscate --split-debug-info=build/ios/symbols
 
 ---
 
-## HTTPS & Certificate Pinning
+## HTTPS y certificate pinning
 
 ```dart
 import 'dart:io';
@@ -96,11 +96,11 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 
-// Certificate pinning with Dio: only the embedded CA is trusted.
-// badCertificateCallback cannot pin: it is not called for a certificate the system already trusts.
-// Checked with dart:io on Linux (not for web): test that a wrong CA is rejected on each target.
+// Certificate pinning con Dio: solo se confía en la CA embebida.
+// badCertificateCallback no puede hacer pinning: no se invoca para un certificado en el que el sistema ya confía.
+// Comprobado con dart:io en Linux (no para web): probar en cada plataforma que una CA errónea se rechaza.
 class SecureApiClient {
-  // pinnedCaPem: PEM bytes of the CA that issues the server certificate.
+  // pinnedCaPem: bytes PEM de la CA que emite el certificado del servidor.
   SecureApiClient(List<int> pinnedCaPem) {
     dio.httpClientAdapter = IOHttpClientAdapter(
       createHttpClient: () {
@@ -119,16 +119,16 @@ class SecureApiClient {
 
 ---
 
-## Input Validation
+## Validación de entradas
 
 ```dart
 class InputValidator {
-  // SQL Injection prevention
+  // Prevención de inyección SQL
   static String sanitize(String input) {
     return input.replaceAll(RegExp(r'[^\w\s]'), '');
   }
 
-  // XSS prevention
+  // Prevención de XSS
   static String escapeHtml(String input) {
     return input
         .replaceAll('&', '&amp;')
@@ -138,7 +138,7 @@ class InputValidator {
         .replaceAll("'", '&#x27;');
   }
 
-  // Email validation
+  // Validación del correo
   static bool isValidEmail(String email) {
     final regex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
     return regex.hasMatch(email);
@@ -151,7 +151,7 @@ class InputValidator {
 ## Authentication
 
 ```dart
-// JWT Token management
+// Gestión del token JWT
 class AuthService {
   final SecureStorageService _storage;
   final Dio _dio;
@@ -164,7 +164,7 @@ class AuthService {
 
     final token = response.data['token'];
 
-    // Store securely
+    // Guardar de forma segura
     await _storage.saveToken(token);
   }
 
@@ -180,7 +180,7 @@ class AuthService {
   }
 }
 
-// Interceptor to add token
+// Interceptor para añadir el token
 class AuthInterceptor extends Interceptor {
   final SecureStorageService _storage;
 

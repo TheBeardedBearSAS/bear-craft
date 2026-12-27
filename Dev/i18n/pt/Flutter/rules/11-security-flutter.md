@@ -48,7 +48,7 @@ file.writeAsString(token); // NÃO CRIPTOGRAFADO!
 
 ---
 
-## API Keys & Secrets
+## Chaves de API e segredos
 
 ### Variáveis de Ambiente
 
@@ -88,7 +88,7 @@ flutter build ios --obfuscate --split-debug-info=build/ios/symbols
 
 ---
 
-## HTTPS & Certificate Pinning
+## HTTPS e certificate pinning
 
 ```dart
 import 'dart:io';

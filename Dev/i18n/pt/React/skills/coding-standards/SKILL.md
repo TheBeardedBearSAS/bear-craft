@@ -5,6 +5,6 @@ description: Padrões de Codificação React TypeScript. Use when reviewing code
 
 # Padrões de Codificação React TypeScript
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/react/coding-standards.md for detailed documentation.
+Consulte ../../references/react/coding-standards.md para a documentação detalhada.

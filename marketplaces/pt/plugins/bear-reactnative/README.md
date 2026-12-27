@@ -11,13 +11,13 @@ Inside Claude Code:
 /plugin install bear-reactnative@bear-craft
 ```
 
-Requires Claude Code 2.1.353 or later. Version 11.3.1.
+Requires Claude Code 2.1.352 or later. Version 11.3.1.
 
 ## Commands
 
 - `/bear-reactnative:app-size` — Análise do Tamanho da Aplicação React Native
 - `/bear-reactnative:check` — Auditoria React Native por eixo: architecture, code-quality, security, testing ou all (com nota)
-- `/bear-reactnative:deep-link` — Comando: Implementar Deep Linking
+- `/bear-reactnative:deep-link` — Configuração de deep linking no React Native
 - `/bear-reactnative:generate-screen` — Geração de Tela React Native
 - `/bear-reactnative:native-module` — Guia de Criação de Módulo Nativo React Native
 - `/bear-reactnative:store-prepare` — Lista de Verificação para Publicação React Native nas Lojas

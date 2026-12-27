@@ -11,32 +11,32 @@
 ### Estrutura do projeto
 ```
 src/
-├── assets/           # Assets estaticos
+├── assets/           # Assets estáticos
 ├── components/       # Componentes compartilhados
-├── composables/      # Funcoes de composicao
-├── modules/          # Modulos de features
+├── composables/      # Funções de composição
+├── modules/          # Módulos de features
 ├── router/           # Vue Router
 ├── stores/           # Pinia stores
-├── services/         # Servicos API
+├── services/         # Serviços API
 ├── types/            # Tipos TypeScript
-└── utils/            # Utilitarios
+└── utils/            # Utilitários
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: {{ARCHITECTURE_PATTERN}}
-- **Composition API**: `<script setup>` obrigatorio
+- **Composition API**: `<script setup>` obrigatório
 - **TypeScript**: Strict mode
 - **Estado**: Pinia stores
 - **Componentes**: Multi-word, PascalCase
 
-Ver `.claude/references/vuejs/architecture.md` para padroes.
+Ver `.claude/references/vuejs/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
-| Composition API | `<script setup>` obrigatorio |
+| Composition API | `<script setup>` obrigatório |
 | TypeScript | Strict mode, interfaces para props |
 | Naming | `use` prefix para composables |
 | Testes | 80% cobertura minima |
@@ -46,7 +46,7 @@ Ver `.claude/references/vuejs/architecture.md` para padroes.
 ### Comandos de desenvolvimento
 ```bash
 pnpm dev              # Servidor de desenvolvimento
-pnpm build            # Build producao
+pnpm build            # Build produção
 pnpm preview          # Preview do build
 ```
 
@@ -73,7 +73,7 @@ pnpm format           # Prettier
 | Standards | `.claude/references/vuejs/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
-| Seguranca | `rules/11-security.md` |
+| Segurança | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

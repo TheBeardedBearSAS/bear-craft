@@ -1,8 +1,8 @@
-# Estructura Clean Architecture + DDD - Atoll Tourisme
+# Estructura Clean Architecture + DDD
 
 ## Descripción General
 
-Este documento presenta la estructura **completa** de directorios para una migración hacia Clean Architecture + DDD del proyecto Atoll Tourisme.
+Este documento presenta la estructura **completa** de directorios para una migración hacia Clean Architecture + DDD del proyecto Acme Travel.
 
 > **Referencias:**
 > - `.claude/references/symfony/architecture.md` - Arquitectura global

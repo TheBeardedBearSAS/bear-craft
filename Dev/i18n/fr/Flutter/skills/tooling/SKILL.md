@@ -5,6 +5,6 @@ description: Tooling Flutter - Outils et Commandes. Use when working with toolin
 
 # Tooling Flutter - Outils et Commandes
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ../../references/flutter/tooling.md for detailed documentation.
+Voir ../../references/flutter/tooling.md pour la documentation détaillée.

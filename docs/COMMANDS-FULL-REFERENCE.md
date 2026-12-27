@@ -71,7 +71,7 @@
 | [`/bear-common:getting-started`](../.claude/commands/bear-common/getting-started.md) | Interactive 10-minute guided tour for new Bear Craft users |
 | [`/bear-common:init`](../.claude/commands/bear-common/init.md) | Bootstrap the Bear-Craft structure for a new project, or analyze the codebase and configure the project context (--context) |
 | [`/bear-common:pack-repo`](../.claude/commands/bear-common/pack-repo.md) | Pack la codebase en un fichier AI-friendly (Repomix wrapper + fallback shell). Token counting inclus. |
-| [`/bear-common:ralph-run`](../.claude/commands/bear-common/ralph-run.md) | Executer Claude en boucle continue jusqu'a completion de la tache (Ralph Wiggum v2.0) |
+| [`/bear-common:ralph-run`](../.claude/commands/bear-common/ralph-run.md) | Executer Claude en boucle continue jusqu'a completion de la tâche (Ralph Wiggum v2.0) |
 | [`/bear-common:search`](../.claude/commands/bear-common/search.md) | Search commands, skills and agents by keyword |
 | [`/bear-common:setup-ci`](../.claude/commands/bear-common/setup-ci.md) | Configuration CI/CD |
 | [`/bear-common:setup-rtk`](../.claude/commands/bear-common/setup-rtk.md) | Configure RTK and token optimization for Claude Code |
@@ -217,9 +217,9 @@
 
 | Command | Description |
 |---------|-------------|
-| [`/bear-qa:fix`](../.claude/commands/bear-qa/fix.md) | Correction automatisee des bugs identifies par la QA Recette |
+| [`/bear-qa:fix`](../.claude/commands/bear-qa/fix.md) | Correction automatisée des bugs identifies par la QA Recette |
 | [`/bear-qa:recette`](../.claude/commands/bear-qa/recette.md) | Tests d'acceptance automatises avec Claude in Chrome |
-| [`/bear-qa:regression`](../.claude/commands/bear-qa/regression.md) | Voir et gerer le registre de tests de regression QA Recette |
+| [`/bear-qa:regression`](../.claude/commands/bear-qa/regression.md) | Voir et gérer le registre de tests de régression QA Recette |
 | [`/bear-qa:status`](../.claude/commands/bear-qa/status.md) | Afficher le statut et la progression des sessions QA Recette, ou générer des rapports (--report) |
 | [`/bear-qa:tdd`](../.claude/commands/bear-qa/tdd.md) | Correction de Bug en Mode TDD/BDD |
 

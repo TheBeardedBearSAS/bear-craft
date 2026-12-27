@@ -1,6 +1,6 @@
-# Flutter Security
+# Flutter-Sicherheit
 
-## Secure Storage
+## Sichere Speicherung
 
 ### flutter_secure_storage
 
@@ -31,38 +31,38 @@ class SecureStorageService {
 }
 ```
 
-### L DON'T DO
+### ❌ NICHT TUN
 
 ```dart
-// L SharedPreferences for sensitive data
+// ❌ SharedPreferences für sensible Daten
 final prefs = await SharedPreferences.getInstance();
-prefs.setString('password', password); // NOT ENCRYPTED!
+prefs.setString('password', password); // NICHT VERSCHLÜSSELT!
 
-// L Hardcode secrets
+// ❌ Secrets fest codieren
 const apiKey = 'sk_live_<REDACTED>'; // NEVER!
 
-// L Store in clear text
+// ❌ Im Klartext speichern
 final file = File('token.txt');
-file.writeAsString(token); // NOT ENCRYPTED!
+file.writeAsString(token); // NICHT VERSCHLÜSSELT!
 ```
 
 ---
 
-## API Keys & Secrets
+## API-Keys und Secrets
 
-### Environment Variables
+### Umgebungsvariablen
 
 ```dart
 // .env
 API_KEY=your_api_key_here
 API_SECRET=your_secret_here
 
-// DO NOT commit .env
+// .env NICHT committen
 // .gitignore
 .env
 *.env
 
-// Load with flutter_dotenv
+// Mit flutter_dotenv laden
 dependencies:
   flutter_dotenv: ^6.0.2
 
@@ -70,17 +70,17 @@ dependencies:
 await dotenv.load();
 final apiKey = dotenv.env['API_KEY'];
 
-// Or dart-define
+// Oder per dart-define
 flutter run --dart-define=API_KEY=your_key
 
-// In code
+// Im Code
 const apiKey = String.fromEnvironment('API_KEY');
 ```
 
 ### Obfuscation
 
 ```bash
-# Build with obfuscation
+# Mit Obfuskation bauen
 flutter build apk --obfuscate --split-debug-info=build/app/outputs/symbols
 
 flutter build ios --obfuscate --split-debug-info=build/ios/symbols
@@ -88,7 +88,7 @@ flutter build ios --obfuscate --split-debug-info=build/ios/symbols
 
 ---
 
-## HTTPS & Certificate Pinning
+## HTTPS und Certificate Pinning
 
 ```dart
 import 'dart:io';
@@ -96,11 +96,11 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 
-// Certificate pinning with Dio: only the embedded CA is trusted.
-// badCertificateCallback cannot pin: it is not called for a certificate the system already trusts.
-// Checked with dart:io on Linux (not for web): test that a wrong CA is rejected on each target.
+// Certificate Pinning mit Dio: Nur der eingebetteten CA wird vertraut.
+// badCertificateCallback eignet sich nicht zum Pinning: Für ein Zertifikat, dem das System bereits vertraut, wird er nicht aufgerufen.
+// Mit dart:io unter Linux geprüft (nicht für Web): Auf jedem Zielsystem testen, dass eine falsche CA abgelehnt wird.
 class SecureApiClient {
-  // pinnedCaPem: PEM bytes of the CA that issues the server certificate.
+  // pinnedCaPem: PEM-Bytes der CA, die das Serverzertifikat ausstellt.
   SecureApiClient(List<int> pinnedCaPem) {
     dio.httpClientAdapter = IOHttpClientAdapter(
       createHttpClient: () {
@@ -119,16 +119,16 @@ class SecureApiClient {
 
 ---
 
-## Input Validation
+## Validierung der Eingaben
 
 ```dart
 class InputValidator {
-  // SQL Injection prevention
+  // Schutz vor SQL-Injection
   static String sanitize(String input) {
     return input.replaceAll(RegExp(r'[^\w\s]'), '');
   }
 
-  // XSS prevention
+  // Schutz vor XSS
   static String escapeHtml(String input) {
     return input
         .replaceAll('&', '&amp;')
@@ -138,7 +138,7 @@ class InputValidator {
         .replaceAll("'", '&#x27;');
   }
 
-  // Email validation
+  // E-Mail-Validierung
   static bool isValidEmail(String email) {
     final regex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
     return regex.hasMatch(email);
@@ -151,7 +151,7 @@ class InputValidator {
 ## Authentication
 
 ```dart
-// JWT Token management
+// Verwaltung des JWT-Tokens
 class AuthService {
   final SecureStorageService _storage;
   final Dio _dio;
@@ -164,7 +164,7 @@ class AuthService {
 
     final token = response.data['token'];
 
-    // Store securely
+    // Sicher speichern
     await _storage.saveToken(token);
   }
 
@@ -180,7 +180,7 @@ class AuthService {
   }
 }
 
-// Interceptor to add token
+// Interceptor, der das Token ergänzt
 class AuthInterceptor extends Interceptor {
   final SecureStorageService _storage;
 
@@ -231,7 +231,7 @@ class PermissionService {
 
 ---
 
-## Security Checklist
+## Sicherheits-Checkliste
 
 - [ ] Sensible Daten in flutter_secure_storage
 - [ ] API-Schlüssel in Umgebungsvariablen

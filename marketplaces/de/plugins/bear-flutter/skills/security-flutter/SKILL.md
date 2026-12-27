@@ -1,12 +1,12 @@
 ---
 name: security-flutter
-description: Flutter Security. Use when reviewing security, implementing auth, or hardening code.
+description: Flutter-Sicherheit. Use when reviewing security, implementing auth, or hardening code.
 ---
 
-# Flutter Security
+# Flutter-Sicherheit
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/flutter/security.md for detailed documentation.
+Ausführliche Dokumentation siehe ${CLAUDE_PLUGIN_ROOT}/references/flutter/security.md.
 
 **Mobile Standards:** OWASP MASVS und MASTG ([mas.owasp.org](https://mas.owasp.org/)).

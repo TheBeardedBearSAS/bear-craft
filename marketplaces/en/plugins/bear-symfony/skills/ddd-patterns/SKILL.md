@@ -1,9 +1,9 @@
 ---
 name: ddd-patterns
-description: Patterns DDD - Atoll Tourisme. Use when implementing DDD patterns.
+description: DDD Patterns. Use when implementing DDD patterns.
 ---
 
-# Patterns DDD - Atoll Tourisme
+# DDD Patterns
 
 This skill provides guidelines and best practices.
 

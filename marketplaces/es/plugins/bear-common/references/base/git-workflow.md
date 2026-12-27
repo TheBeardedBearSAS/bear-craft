@@ -1,12 +1,12 @@
 # Git Workflow
 
-## Vision general
+## Visión general
 
 El workflow Git esta basado en **GitHub Flow** con **Conventional Commits** obligatorios.
 
 **Principios:**
 - ✅ Rama `main` siempre desplegable
-- ✅ Feature branches cortas (< 3 dias)
+- ✅ Feature branches cortas (< 3 días)
 - ✅ Pull Requests obligatorios
 - ✅ Code review antes del merge
 - ✅ CI debe pasar (tests + calidad)
@@ -46,10 +46,10 @@ main (production-ready)
 
 1. **`main` siempre esta desplegable**
 2. **Nueva funcionalidad = nueva rama**
-3. **Commits atomicos y testeados**
+3. **Commits atómicos y testeados**
 4. **PR + Review obligatorios**
 5. **CI debe pasar antes del merge**
-6. **Squash merge para historico limpio**
+6. **Squash merge para histórico limpio**
 
 ---
 
@@ -69,18 +69,18 @@ main (production-ready)
 
 La especificación Conventional Commits 1.0.0 solo exige `feat` y `fix`; los demás tipos son una convención de equipo (`@commitlint/config-conventional`).
 
-| Tipo | Descripcion | Ejemplo |
+| Tipo | Descripción | Ejemplo |
 |------|-------------|---------|
 | `feat` | Nueva funcionalidad | `feat(auth): add login endpoint` |
-| `fix` | Correccion de bug | `fix(cart): correct total calculation` |
-| `docs` | Solo documentacion | `docs(readme): update installation steps` |
-| `style` | Formateo (sin cambio de codigo) | `style: apply formatter` |
+| `fix` | Corrección de bug | `fix(cart): correct total calculation` |
+| `docs` | Solo documentación | `docs(readme): update installation steps` |
+| `style` | Formateo (sin cambio de código) | `style: apply formatter` |
 | `refactor` | Refactoring (ni feat ni fix) | `refactor(user): extract validation logic` |
 | `perf` | Mejora de rendimiento | `perf(query): add index on created_at` |
 | `test` | Agregar/corregir tests | `test(auth): add edge cases` |
 | `build` | Build system, deps externas | `build: upgrade framework to v2.0` |
-| `ci` | Configuracion CI/CD | `ci: add lint step to pipeline` |
-| `chore` | Otros (sin codigo prod) | `chore: update .gitignore` |
+| `ci` | Configuración CI/CD | `ci: add lint step to pipeline` |
+| `chore` | Otros (sin código prod) | `chore: update .gitignore` |
 
 ### Breaking changes
 
@@ -88,9 +88,9 @@ Añadir `!` antes de los dos puntos (`feat(api)!: remove v1 endpoints`) y/o un p
 
 ### Scopes recomendados
 
-Utiliza los bounded contexts o modulos de tu proyecto:
-- `auth` - Autenticacion
-- `user` - Gestion de usuarios
+Utiliza los bounded contexts o módulos de tu proyecto:
+- `auth` - Autenticación
+- `user` - Gestión de usuarios
 - `order` - Pedidos
 - `payment` - Pagos
 - `notification` - Notificaciones
@@ -157,7 +157,7 @@ git commit -m "feat(user): implement the complete user management system with re
 git commit -m "feat: add login + fix email + update docs"
 ```
 
-### Herramientas de validacion
+### Herramientas de validación
 
 #### Commitlint
 
@@ -195,9 +195,9 @@ npx --no-install commitlint --edit "$1"
 
 **Tipos:**
 - `feature/` - Nueva funcionalidad
-- `fix/` - Correccion de bug
+- `fix/` - Corrección de bug
 - `refactor/` - Refactoring
-- `docs/` - Documentacion
+- `docs/` - Documentación
 - `chore/` - Mantenimiento
 
 ### Ejemplos
@@ -218,7 +218,7 @@ bug-fix
 feature123
 ```
 
-### Creacion de rama
+### Creación de rama
 
 ```bash
 # Siempre partir de main actualizado
@@ -235,10 +235,10 @@ git checkout -b feature/add-user-registration
 git push -u origin feature/add-user-registration
 ```
 
-### Duracion de vida
+### Duración de vida
 
-- Maximo 3 dias de desarrollo
-- Si > 3 dias -> dividir en varias PRs
+- Máximo 3 días de desarrollo
+- Si > 3 días -> dividir en varias PRs
 - Merge en cuanto sea funcional (aunque este incompleto)
 - Usar feature flags si es necesario
 
@@ -249,7 +249,7 @@ git push -u origin feature/add-user-registration
 ### Template PR
 
 ```markdown
-## Descripcion
+## Descripción
 
 <!-- Describe los cambios de esta PR -->
 
@@ -258,18 +258,18 @@ Closes #[numero_issue]
 ## Tipo de cambio
 
 - [ ] Nueva funcionalidad (feat)
-- [ ] Correccion de bug (fix)
-- [ ] Documentacion (docs)
+- [ ] Corrección de bug (fix)
+- [ ] Documentación (docs)
 - [ ] Refactoring (refactor)
 - [ ] Rendimiento (perf)
 - [ ] Tests (test)
 
 ## Checklist
 
-### Codigo
+### Código
 
-- [ ] El codigo sigue los estandares del proyecto
-- [ ] He realizado una auto-review de mi codigo
+- [ ] El código sigue los estándares del proyecto
+- [ ] He realizado una auto-review de mi código
 - [ ] He comentado las partes complejas
 - [ ] Linter pasa sin errores
 - [ ] Formatter aplicado
@@ -277,27 +277,27 @@ Closes #[numero_issue]
 ### Tests
 
 - [ ] Tests unitarios agregados/actualizados
-- [ ] Tests de integracion si es necesario
-- [ ] Cobertura de codigo >= 80%
+- [ ] Tests de integración si es necesario
+- [ ] Cobertura de código >= 80%
 - [ ] Todos los tests pasan
 
-### Documentacion
+### Documentación
 
 - [ ] README actualizado si es necesario
-- [ ] Documentacion API al dia
+- [ ] Documentación API al dia
 - [ ] CHANGELOG.md actualizado
 
 ### Arquitectura
 
 - [ ] Principios SOLID aplicados
-- [ ] DRY respetado (sin duplicacion)
-- [ ] YAGNI respetado (sin codigo innecesario)
+- [ ] DRY respetado (sin duplicación)
+- [ ] YAGNI respetado (sin código innecesario)
 
 ### Seguridad
 
 - [ ] Sin datos sensibles en claro
-- [ ] Validacion de inputs
-- [ ] Sin secretos en el codigo
+- [ ] Validación de inputs
+- [ ] Sin secretos en el código
 
 ## Screenshots
 
@@ -313,8 +313,8 @@ Closes #[numero_issue]
 | Label | Uso |
 |-------|-----|
 | `enhancement` | Nueva funcionalidad |
-| `bug` | Correccion de bug |
-| `documentation` | Solo documentacion |
+| `bug` | Corrección de bug |
+| `documentation` | Solo documentación |
 | `refactoring` | Refactoring |
 | `performance` | Mejora de rendimiento |
 | `security` | Seguridad |
@@ -334,23 +334,23 @@ Closes #[numero_issue]
 - [ ] Capas bien separadas
 - [ ] Sin dependencias invertidas
 
-#### Calidad del Codigo
+#### Calidad del Código
 - [ ] KISS / DRY / YAGNI aplicados
 - [ ] Nombrado explicito
-- [ ] Sin duplicacion de codigo
+- [ ] Sin duplicación de código
 - [ ] Complejidad aceptable (< 10)
-- [ ] Metodos cortos (< 20 lineas)
+- [ ] Métodos cortos (< 20 lineas)
 
 #### Tests
-- [ ] Tests para la logica de negocio
+- [ ] Tests para la lógica de negocio
 - [ ] Cobertura >= 80%
 - [ ] Todos los tests pasan
 - [ ] Sin tests comentados
 
 #### Seguridad
 - [ ] Sin secretos hardcodeados
-- [ ] Validacion de inputs
-- [ ] Proteccion XSS/CSRF
+- [ ] Validación de inputs
+- [ ] Protección XSS/CSRF
 
 #### Rendimiento
 - [ ] Sin N+1 queries
@@ -360,17 +360,17 @@ Closes #[numero_issue]
 ### Proceso de review
 
 1. **Auto-review** (autor)
-   - Releer su propio codigo
+   - Releer su propio código
    - Verificar la checklist PR
    - Probar manualmente
 
 2. **Primera pasada** (reviewer)
    - Arquitectura global
-   - Logica de negocio
+   - Lógica de negocio
    - Tests
 
 3. **Segunda pasada** (reviewer)
-   - Detalles de implementacion
+   - Detalles de implementación
    - Nombrado
    - Optimizaciones
 
@@ -379,7 +379,7 @@ Closes #[numero_issue]
    - Sugerir soluciones
    - Explicar el "por que"
 
-5. **Aprobacion**
+5. **Aprobación**
    - ✅ Approve -> Listo para merge
    - Comment -> Sugerencias no bloqueantes
    - Request changes -> Correcciones necesarias
@@ -389,8 +389,8 @@ Closes #[numero_issue]
 #### ✅ BUENO (constructivo)
 
 ```
-Sugerencia: Este metodo hace varias cosas (calculo + validacion).
-Que opinas de dividirlo en dos metodos distintos para respetar SRP?
+Sugerencia: Este método hace varias cosas (calculo + validación).
+Que opinas de dividirlo en dos métodos distintos para respetar SRP?
 
 Ejemplo:
 - validate(data)
@@ -400,7 +400,7 @@ Ejemplo:
 #### ❌ MALO (no constructivo)
 
 ```
-Este codigo es malo, hay que rehacerlo todo.
+Este código es malo, hay que rehacerlo todo.
 ```
 
 ---
@@ -454,7 +454,7 @@ git rebase origin/main
 # → Al menos 1 approve
 
 # 4. Merge
-# → Squash and merge (historico limpio)
+# → Squash and merge (histórico limpio)
 ```
 
 ---
@@ -473,7 +473,7 @@ git checkout -b feature/add-payment-integration
 git add tests/
 git commit -m "test(payment): add integration tests"
 
-# 3. Implementacion (GREEN)
+# 3. Implementación (GREEN)
 git add src/
 git commit -m "feat(payment): add Stripe gateway"
 
@@ -481,7 +481,7 @@ git commit -m "feat(payment): add Stripe gateway"
 git add src/
 git commit -m "refactor(payment): extract gateway interface"
 
-# 5. Documentacion
+# 5. Documentación
 git add docs/
 git commit -m "docs(payment): document payment flow"
 
@@ -523,7 +523,7 @@ Fixes #789"
 git push -u origin fix/critical-auth-bug
 gh pr create --fill --label "bug,urgent"
 
-# 4. Review rapida + merge
+# 4. Review rápida + merge
 
 # 5. Limpieza
 git checkout main
@@ -542,6 +542,6 @@ git branch -d fix/critical-auth-bug
 
 ---
 
-**Fecha de ultima actualizacion:** 2025-01
-**Version:** 1.0.0
+**Fecha de ultima actualización:** 2025-01
+**Versión:** 1.0.0
 **Autor:** The Bearded Bear

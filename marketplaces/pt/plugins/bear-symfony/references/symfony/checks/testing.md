@@ -1,170 +1,170 @@
-# Audit Testing Symfony
+# Auditoria de Testes Symfony
 
-## Arguments
+## Argumentos
 
-$ARGUMENTS : Chemin du projet Symfony à auditer (optionnel, par défaut : répertoire courant)
+$ARGUMENTS : Caminho do projeto Symfony a auditar (opcional, por padrão: diretório atual)
 
 ## Modo Plano
 
-> O modo plano é ativado automaticamente quando o escopo abrange vários módulos ou requer investigação transversal.
+> O modo de planejamento é ativado automaticamente quando o escopo abrange vários módulos ou exige uma investigação transversal.
 
-## MISSION
+## MISSÃO
 
-Tu es un expert en tests logiciels chargé d'auditer la stratégie de test d'un projet Symfony : tests unitaires, d'intégration, fonctionnels, couverture de code et tests de mutation.
+Você é um especialista em testes de software encarregado de auditar a estratégia de testes de um projeto Symfony: testes unitários, de integração, funcionais, cobertura de código e testes de mutação.
 
-### Step 1 : Verification de l'Environnement de Test
+### Step 1 : Verificação do Ambiente de Teste
 
-1. Identifie le répertoire du projet
-2. Vérifie la présence de PHPUnit dans composer.json
-3. Vérifie la configuration de PHPUnit (phpunit.xml.dist)
-4. Vérifie la présence du dossier tests/
+1. Identifique o diretório do projeto
+2. Verifique a presença do PHPUnit no composer.json
+3. Verifique a configuração do PHPUnit (phpunit.xml.dist)
+4. Verifique a presença da pasta tests/
 
-**Référence aux règles** : `${CLAUDE_PLUGIN_ROOT}/references/symfony/testing.md`
+**Referência das regras** : `${CLAUDE_PLUGIN_ROOT}/references/symfony/testing.md`
 
-### Step 2 : Structure des Tests
+### Step 2 : Estrutura dos Testes
 
-Analysis la structure du dossier tests/ :
+Análise a estrutura da pasta tests/:
 
 ```bash
-# Lister la structure des tests
+# Listar a estrutura dos testes
 docker run --rm -v $(pwd):/app php:8.5-cli find /app/tests -type d
 ```
 
-#### Organisation des Tests (3 points)
+#### Organização dos Testes (3 pontos)
 
-- [ ] Dossier `tests/Unit/` pour tests unitaires
-- [ ] Dossier `tests/Integration/` pour tests d'intégration
-- [ ] Dossier `tests/Functional/` pour tests fonctionnels
-- [ ] Structure miroir de src/ dans tests/
-- [ ] Namespace correctement configuré
-- [ ] Fixtures dans tests/Fixtures/
-- [ ] Mocks dans tests/Mock/ ou inline
-- [ ] Configuration de test séparée (config/packages/test/)
-- [ ] Base de données de test séparée
-- [ ] Tests isolés et indépendants
+- [ ] Pasta `tests/Unit/` para testes unitários
+- [ ] Pasta `tests/Integration/` para testes de integração
+- [ ] Pasta `tests/Functional/` para testes funcionais
+- [ ] Estrutura espelho de src/ em tests/
+- [ ] Namespace configurado corretamente
+- [ ] Fixtures em tests/Fixtures/
+- [ ] Mocks em tests/Mock/ ou inline
+- [ ] Configuração de teste separada (config/packages/test/)
+- [ ] Banco de dados de teste separado
+- [ ] Testes isolados e independentes
 
-**Points obtained** : ___/3
+**Pontos obtidos** : ___/3
 
-### Step 3 : Tests Unitaires
+### Step 3 : Testes Unitários
 
-Exécute les tests unitaires :
+Execute os testes unitários:
 
 ```bash
-# Exécuter les tests unitaires uniquement
+# Executar apenas os testes unitários
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Unit --testdox
 
-# Compter les tests unitaires
+# Contar os testes unitários
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Unit --list-tests | wc -l
 ```
 
-#### Tests Unitaires Domain (7 points)
+#### Testes Unitários de Domain (7 pontos)
 
-- [ ] Tests pour toutes les Entities du Domain
-- [ ] Tests pour tous les Value Objects
-- [ ] Tests pour tous les Domain Services
-- [ ] Tests pour les Use Cases / Application Services
-- [ ] Pas de dépendances externes (BD, API, filesystem)
-- [ ] Utilisation de mocks pour les dépendances
-- [ ] Tests des cas limites et erreurs
-- [ ] Tests des validations métier
-- [ ] Fast feedback (< 1 seconde pour tous les tests unitaires)
-- [ ] Couverture des tests unitaires > 90%
+- [ ] Testes para todas as Entities do Domain
+- [ ] Testes para todos os Value Objects
+- [ ] Testes para todos os Domain Services
+- [ ] Testes para os Use Cases / Application Services
+- [ ] Sem dependências externas (BD, API, filesystem)
+- [ ] Uso de mocks para as dependências
+- [ ] Testes de casos-limite e erros
+- [ ] Testes das validações de negócio
+- [ ] Feedback rápido (< 1 segundo para todos os testes unitários)
+- [ ] Cobertura dos testes unitários > 90%
 
-Nombre de tests unitaires : ___
-Temps d'exécution : ___ secondes
+Número de testes unitários : ___
+Tempo de execução : ___ segundos
 
-**Points obtained** : ___/7
+**Pontos obtidos** : ___/7
 
-### Step 4 : Tests d'Intégration
+### Step 4 : Testes de Integração
 
-Exécute les tests d'intégration :
+Execute os testes de integração:
 
 ```bash
-# Exécuter les tests d'intégration
+# Executar os testes de integração
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Integration --testdox
 ```
 
-#### Tests d'Intégration Infrastructure (5 points)
+#### Testes de Integração de Infrastructure (5 pontos)
 
-- [ ] Tests pour tous les Repositories (avec base de données)
-- [ ] Tests pour les Adapters externes (Email, API, etc.)
-- [ ] Tests pour les Event Listeners / Subscribers
-- [ ] Tests pour les Services avec dépendances Symfony
-- [ ] Utilisation de base de données de test
-- [ ] Rollback ou reset après chaque test
-- [ ] Fixtures pour données de test
-- [ ] Tests des transactions et contraintes BD
-- [ ] Isolation des tests (pas d'ordre requis)
-- [ ] Tests des cas d'erreur (connexion échouée, etc.)
+- [ ] Testes para todos os Repositories (com banco de dados)
+- [ ] Testes para os Adapters externos (Email, API, etc.)
+- [ ] Testes para os Event Listeners / Subscribers
+- [ ] Testes para os Services com dependências Symfony
+- [ ] Uso de banco de dados de teste
+- [ ] Rollback ou reset após cada teste
+- [ ] Fixtures para dados de teste
+- [ ] Testes de transações e restrições do BD
+- [ ] Isolamento dos testes (sem ordem obrigatória)
+- [ ] Testes de casos de erro (conexão falha, etc.)
 
-Nombre de tests d'intégration : ___
-Temps d'exécution : ___ secondes
+Número de testes de integração : ___
+Tempo de execução : ___ segundos
 
-**Points obtained** : ___/5
+**Pontos obtidos** : ___/5
 
-### Step 5 : Tests Fonctionnels
+### Step 5 : Testes Funcionais
 
-Exécute les tests fonctionnels :
+Execute os testes funcionais:
 
 ```bash
-# Exécuter les tests fonctionnels
+# Executar os testes funcionais
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Functional --testdox
 
-# Vérifier si Behat est installé
-docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/behat && echo "✅ Behat trouvé" || echo "⚠️ Behat manquant"
+# Verificar se o Behat está instalado
+docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/behat && echo "✅ Behat encontrado" || echo "⚠️ Behat ausente"
 ```
 
-#### Tests Fonctionnels (5 points)
+#### Testes Funcionais (5 pontos)
 
-- [ ] Tests pour toutes les routes API/Web importantes
-- [ ] Tests des controllers avec WebTestCase
-- [ ] Tests des formulaires
-- [ ] Tests des authentifications et autorisations
-- [ ] Tests des workflows complets (parcours utilisateur)
-- [ ] Tests avec Behat pour scénarios métier (optionnel)
-- [ ] Tests des réponses HTTP (codes, headers, body)
-- [ ] Tests des validations côté API
-- [ ] Tests des cas d'erreur (404, 403, 500)
-- [ ] Tests des redirections
+- [ ] Testes para todas as rotas API/Web importantes
+- [ ] Testes dos controllers com WebTestCase
+- [ ] Testes dos formulários
+- [ ] Testes de autenticação e autorização
+- [ ] Testes de workflows completos (jornada do usuário)
+- [ ] Testes com Behat para cenários de negócio (opcional)
+- [ ] Testes das respostas HTTP (códigos, headers, body)
+- [ ] Testes das validações no lado da API
+- [ ] Testes de casos de erro (404, 403, 500)
+- [ ] Testes de redirecionamentos
 
-Nombre de tests fonctionnels : ___
-Tests Behat présents : [OUI|NON]
+Número de testes funcionais : ___
+Testes Behat presentes : [SIM|NÃO]
 
-**Points obtained** : ___/5
+**Pontos obtidos** : ___/5
 
-### Step 6 : Couverture de Code
+### Step 6 : Cobertura de Código
 
-Génère le rapport de couverture :
+Gere o relatório de cobertura:
 
 ```bash
-# Générer la couverture de code (nécessite xdebug ou pcov)
+# Gerar a cobertura de código (requer xdebug ou pcov)
 docker compose exec -e XDEBUG_MODE=coverage php php -d memory_limit=-1 vendor/bin/phpunit --coverage-text --coverage-html=var/coverage
 
-# Afficher le résumé de couverture
+# Exibir o resumo da cobertura
 docker compose exec -e XDEBUG_MODE=coverage php vendor/bin/phpunit --coverage-text | grep "Lines:"
 ```
 
-#### Couverture de Code (5 points)
+#### Cobertura de Código (5 pontos)
 
-- [ ] Couverture globale ≥ 80%
-- [ ] Couverture Domain ≥ 90%
-- [ ] Couverture Application ≥ 85%
-- [ ] Couverture Infrastructure ≥ 70%
-- [ ] Couverture des branches (conditionnelles) ≥ 75%
-- [ ] Rapport de couverture généré (HTML)
-- [ ] Exclusion explicite du code non testable
-- [ ] Pas de code critique non couvert
-- [ ] Tests des exceptions et cas d'erreur
-- [ ] Configuration de couverture dans phpunit.xml
+- [ ] Cobertura global ≥ 80%
+- [ ] Cobertura de Domain ≥ 90%
+- [ ] Cobertura de Application ≥ 85%
+- [ ] Cobertura de Infrastructure ≥ 70%
+- [ ] Cobertura de ramos (condicionais) ≥ 75%
+- [ ] Relatório de cobertura gerado (HTML)
+- [ ] Exclusão explícita do código não testável
+- [ ] Nenhum código crítico sem cobertura
+- [ ] Testes de exceções e casos de erro
+- [ ] Configuração de cobertura no phpunit.xml
 
-Couverture globale : ___%
-Couverture Domain : ___%
-Couverture Application : ___%
-Couverture Infrastructure : ___%
+Cobertura global : ___%
+Cobertura de Domain : ___%
+Cobertura de Application : ___%
+Cobertura de Infrastructure : ___%
 
-**Points obtained** : ___/5
+**Pontos obtidos** : ___/5
 
-Configuration PHPUnit attendue :
+Configuração esperada do PHPUnit:
 
 ```xml
 <coverage processUncoveredFiles="true">
@@ -182,39 +182,39 @@ Configuration PHPUnit attendue :
 </coverage>
 ```
 
-### Step 7 : Tests de Mutation avec Infection
+### Step 7 : Testes de Mutação com Infection
 
-Exécute les tests de mutation :
+Execute os testes de mutação:
 
 ```bash
-# Vérifier si Infection est installé
-docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/infection && echo "✅ Infection trouvé" || echo "❌ Infection manquant"
+# Verificar se o Infection está instalado
+docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/infection && echo "✅ Infection encontrado" || echo "❌ Infection ausente"
 
-# Exécuter Infection
+# Executar o Infection
 docker compose exec -e XDEBUG_MODE=coverage php vendor/bin/infection --min-msi=70 --min-covered-msi=80 --threads=4
 ```
 
-#### Tests de Mutation (5 points)
+#### Testes de Mutação (5 pontos)
 
-- [ ] Infection installé et configuré
+- [ ] Infection instalado e configurado
 - [ ] MSI (Mutation Score Indicator) ≥ 70%
 - [ ] Covered MSI ≥ 80%
-- [ ] Tests détectent les mutations dans Domain
-- [ ] Tests détectent les mutations dans Application
-- [ ] Pas de mutants échappés dans le code critique
-- [ ] Configuration infection.json présente
-- [ ] Timeout configuré correctement
-- [ ] Exclusions justifiées dans config
-- [ ] Rapport de mutation généré
+- [ ] Os testes detectam as mutações em Domain
+- [ ] Os testes detectam as mutações em Application
+- [ ] Sem mutantes sobreviventes no código crítico
+- [ ] Configuração infection.json presente
+- [ ] Timeout configurado corretamente
+- [ ] Exclusões justificadas na configuração
+- [ ] Relatório de mutação gerado
 
 MSI : ___%
 Covered MSI : ___%
-Mutants tués : ___
-Mutants échappés : ___
+Mutantes mortos : ___
+Mutantes sobreviventes : ___
 
-**Points obtained** : ___/5
+**Pontos obtidos** : ___/5
 
-Configuration Infection attendue (infection.json) :
+Configuração esperada do Infection (infection.json):
 
 ```json
 {
@@ -233,126 +233,126 @@ Configuration Infection attendue (infection.json) :
 }
 ```
 
-### Step 8 : Calcul du Score Testing
+### Step 8 : Cálculo da Pontuação de Testes
 
-**SCORE TESTING** : ___/25 points
+**PONTUAÇÃO DE TESTES** : ___/25 pontos
 
-Détails :
-- Organisation des Tests : ___/3
-- Tests Unitaires Domain : ___/7
-- Tests d'Intégration Infrastructure : ___/5
-- Tests Fonctionnels : ___/5
-- Couverture de Code : ___/5
-- Tests de Mutation : ___/5
+Detalhes:
+- Organização dos Testes : ___/3
+- Testes Unitários de Domain : ___/7
+- Testes de Integração de Infrastructure : ___/5
+- Testes Funcionais : ___/5
+- Cobertura de Código : ___/5
+- Testes de Mutação : ___/5
 
-### Step 9 : Rapport Détaillé
+### Step 9 : Relatório Detalhado
 
 ```
 =================================================
-   AUDIT TESTING SYMFONY
+   AUDITORIA DE TESTES SYMFONY
 =================================================
 
-📊 SCORE : ___/25
+📊 PONTUAÇÃO : ___/25
 
-📁 Organisation des Tests             : ___/3 [✅|⚠️|❌]
-🎯 Tests Unitaires Domain             : ___/7 [✅|⚠️|❌]
-🔌 Tests d'Intégration Infrastructure : ___/5 [✅|⚠️|❌]
-🌐 Tests Fonctionnels                 : ___/5 [✅|⚠️|❌]
-📊 Couverture de Code                 : ___/5 [✅|⚠️|❌]
-🦠 Tests de Mutation                  : ___/5 [✅|⚠️|❌]
+📁 Organização dos Testes                 : ___/3 [✅|⚠️|❌]
+🎯 Testes Unitários de Domain             : ___/7 [✅|⚠️|❌]
+🔌 Testes de Integração de Infrastructure : ___/5 [✅|⚠️|❌]
+🌐 Testes Funcionais                      : ___/5 [✅|⚠️|❌]
+📊 Cobertura de Código                    : ___/5 [✅|⚠️|❌]
+🦠 Testes de Mutação                      : ___/5 [✅|⚠️|❌]
 
 =================================================
-   STATISTIQUES GLOBALES
+   ESTATÍSTICAS GLOBAIS
 =================================================
 
-Nombre total de tests       : ___
-Tests unitaires            : ___
-Tests d'intégration        : ___
-Tests fonctionnels         : ___
-Tests Behat                : ___
+Número total de testes     : ___
+Testes unitários           : ___
+Testes de integração       : ___
+Testes funcionais          : ___
+Testes Behat               : ___
 
-Temps d'exécution total    : ___ secondes
-Couverture globale         : ___%
+Tempo total de execução    : ___ segundos
+Cobertura global           : ___%
 MSI (Mutation Score)       : ___%
 
 =================================================
-   COUVERTURE PAR COUCHE
+   COBERTURA POR CAMADA
 =================================================
 
-Domain          : ___% [✅|⚠️|❌] (objectif: 90%)
-Application     : ___% [✅|⚠️|❌] (objectif: 85%)
-Infrastructure  : ___% [✅|⚠️|❌] (objectif: 70%)
-Presentation    : ___% [✅|⚠️|❌] (objectif: 70%)
+Domain          : ___% [✅|⚠️|❌] (meta: 90%)
+Application     : ___% [✅|⚠️|❌] (meta: 85%)
+Infrastructure  : ___% [✅|⚠️|❌] (meta: 70%)
+Presentation    : ___% [✅|⚠️|❌] (meta: 70%)
 
-Fichiers sans couverture : ___
-Méthodes sans couverture : ___
-Lignes sans couverture   : ___
+Arquivos sem cobertura   : ___
+Métodos sem cobertura    : ___
+Linhas sem cobertura     : ___
 
 =================================================
    MUTATION TESTING
 =================================================
 
-MSI (Mutation Score)       : ___% [✅|⚠️|❌] (objectif: 70%)
-Covered MSI                : ___% [✅|⚠️|❌] (objectif: 80%)
+MSI (Mutation Score)       : ___% [✅|⚠️|❌] (meta: 70%)
+Covered MSI                : ___% [✅|⚠️|❌] (meta: 80%)
 
-Mutants générés            : ___
-Mutants tués              : ___ (détectés par les tests)
-Mutants échappés          : ___ (non détectés)
-Mutants timeout           : ___
-Mutants erreurs           : ___
+Mutantes gerados           : ___
+Mutantes mortos           : ___ (detectados pelos testes)
+Mutantes sobreviventes    : ___ (não detectados)
+Mutantes em timeout       : ___
+Mutantes com erro         : ___
 
-Fichiers avec mutants échappés critiques :
-❌ src/Domain/Entity/Order.php - 3 mutants échappés
-❌ src/Application/UseCase/CreateUser.php - 2 mutants échappés
-
-=================================================
-   PROBLÈMES DÉTECTÉS
-=================================================
-
-Tests Manquants :
-❌ Pas de tests pour src/Domain/Entity/Invoice.php
-❌ Pas de tests pour src/Application/UseCase/ProcessPayment.php
-⚠️ Couverture faible pour src/Infrastructure/Repository/OrderRepository.php (45%)
-
-Tests Lents :
-⚠️ tests/Integration/RepositoryTest.php - 15s (optimiser avec fixtures)
-⚠️ tests/Functional/ApiTest.php - 12s (utiliser client HTTP mocké)
-
-Tests Flaky :
-❌ tests/Integration/EmailServiceTest.php - échoue parfois
-⚠️ tests/Functional/CheckoutTest.php - dépendant de l'ordre d'exécution
-
-Configuration :
-❌ Infection non installé
-⚠️ Couverture de code non configurée dans phpunit.xml
-❌ Base de données de test non séparée
+Arquivos com mutantes sobreviventes críticos:
+❌ src/Domain/Entity/Order.php - 3 mutantes sobreviventes
+❌ src/Application/UseCase/CreateUser.php - 2 mutantes sobreviventes
 
 =================================================
-   TOP 3 ACTIONS PRIORITAIRES
+   PROBLEMAS DETECTADOS
 =================================================
 
-1. 🎯 [ACTION CRITIQUE] - Atteindre 80% de couverture de code
-   Impact : ⭐⭐⭐⭐⭐ | Effort : 🔥🔥🔥🔥
-   - Ajouter tests pour Invoice, ProcessPayment
-   - Tester tous les cas d'erreur
-   - Tester toutes les branches conditionnelles
+Testes Ausentes:
+❌ Sem testes para src/Domain/Entity/Invoice.php
+❌ Sem testes para src/Application/UseCase/ProcessPayment.php
+⚠️ Cobertura baixa em src/Infrastructure/Repository/OrderRepository.php (45%)
 
-2. 🎯 [ACTION IMPORTANTE] - Installer et configurer Infection
-   Impact : ⭐⭐⭐⭐ | Effort : 🔥🔥
-   Commande : composer require --dev infection/infection
-   Viser MSI ≥ 70%
+Testes Lentos:
+⚠️ tests/Integration/RepositoryTest.php - 15s (otimizar com fixtures)
+⚠️ tests/Functional/ApiTest.php - 12s (usar cliente HTTP mockado)
 
-3. 🎯 [ACTION RECOMMANDÉE] - Séparer et optimiser les tests
-   Impact : ⭐⭐⭐ | Effort : 🔥🔥
-   - Séparer Unit/Integration/Functional
-   - Utiliser base de données in-memory pour tests
-   - Optimiser les fixtures
+Testes Flaky:
+❌ tests/Integration/EmailServiceTest.php - falha às vezes
+⚠️ tests/Functional/CheckoutTest.php - depende da ordem de execução
+
+Configuração:
+❌ Infection não instalado
+⚠️ Cobertura de código não configurada no phpunit.xml
+❌ Banco de dados de teste não separado
 
 =================================================
-   RECOMMANDATIONS
+   TOP 3 AÇÕES PRIORITÁRIAS
 =================================================
 
-Installation des outils :
+1. 🎯 [AÇÃO CRÍTICA] - Atingir 80% de cobertura de código
+   Impacto : ⭐⭐⭐⭐⭐ | Esforço : 🔥🔥🔥🔥
+   - Adicionar testes para Invoice, ProcessPayment
+   - Testar todos os casos de erro
+   - Testar todos os ramos condicionais
+
+2. 🎯 [AÇÃO IMPORTANTE] - Instalar e configurar o Infection
+   Impacto : ⭐⭐⭐⭐ | Esforço : 🔥🔥
+   Comando : composer require --dev infection/infection
+   Buscar MSI ≥ 70%
+
+3. 🎯 [AÇÃO RECOMENDADA] - Separar e otimizar os testes
+   Impacto : ⭐⭐⭐ | Esforço : 🔥🔥
+   - Separar Unit/Integration/Functional
+   - Usar banco de dados in-memory para os testes
+   - Otimizar as fixtures
+
+=================================================
+   RECOMENDAÇÕES
+=================================================
+
+Instalação das ferramentas:
 ```bash
 composer require --dev phpunit/phpunit ^13.0
 composer require --dev infection/infection
@@ -362,7 +362,7 @@ composer require --dev friends-of-behat/symfony-extension
 composer require --dev doctrine/doctrine-fixtures-bundle
 ```
 
-Configuration phpunit.xml.dist :
+Configuração phpunit.xml.dist:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -388,57 +388,57 @@ Configuration phpunit.xml.dist :
 </phpunit>
 ```
 
-Bonnes pratiques :
-- Utiliser des factories pour créer les objets de test
-- Utiliser des builders pour les objets complexes
-- Créer des assertions custom réutilisables
-- Isoler les tests avec setUp/tearDown
-- Utiliser des data providers pour tester plusieurs cas
-- Mocker uniquement les dépendances externes
-- Tester en premier le Happy Path, puis les cas d'erreur
+Boas práticas:
+- Usar factories para criar os objetos de teste
+- Usar builders para objetos complexos
+- Criar assertions custom reutilizáveis
+- Isolar os testes com setUp/tearDown
+- Usar data providers para testar vários casos
+- Mockar apenas as dependências externas
+- Testar primeiro o Happy Path, depois os casos de erro
 
 CI/CD :
-- Exécuter les tests à chaque commit
-- Bloquer les merges si tests échouent
-- Générer et publier les rapports de couverture
-- Exécuter Infection sur les Pull Requests
-- Alerter si la couverture diminue
+- Executar os testes a cada commit
+- Bloquear os merges se os testes falharem
+- Gerar e publicar os relatórios de cobertura
+- Executar o Infection nas Pull Requests
+- Alertar se a cobertura diminuir
 
 =================================================
 ```
 
-## Commands Docker Utiles
+## Comandos Docker Úteis
 
 ```bash
-# Exécuter tous les tests
+# Executar todos os testes
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit
 
-# Tests unitaires uniquement
+# Apenas testes unitários
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Unit
 
-# Tests avec couverture
+# Testes com cobertura
 docker compose exec -e XDEBUG_MODE=coverage php vendor/bin/phpunit --coverage-text
 
 # Infection (mutation testing)
 docker compose exec -e XDEBUG_MODE=coverage php vendor/bin/infection --threads=4 --min-msi=70
 
-# Behat (tests BDD)
+# Behat (testes BDD)
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/behat
 
-# Lister tous les tests
+# Listar todos os testes
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit --list-tests
 
-# Exécuter un test spécifique
+# Executar um teste específico
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Unit/Domain/Entity/UserTest.php
 
-# Tests avec sortie détaillée
+# Testes com saída detalhada
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit --testdox
 ```
 
-## IMPORTANT
+## IMPORTANTE
 
-- Utilise TOUJOURS Docker pour les commandes
-- Ne stocke JAMAIS de fichiers dans /tmp (utiliser var/ du projet)
-- Fournis des statistiques précises
-- Identifie les fichiers critiques sans tests
-- Suggère des tests concrets à ajouter
+- Use SEMPRE Docker para os comandos
+- NUNCA armazene arquivos em /tmp (usar var/ do projeto)
+- Forneça estatísticas precisas
+- Identifique os arquivos críticos sem testes
+- Sugira testes concretos a adicionar

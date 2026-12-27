@@ -29,7 +29,7 @@ agrège » — c'est un workflow. Si N ≤ 4 et une seule passe suffit, reste su
 
 - **Fan-out & synthesize** — N lecteurs en parallèle sur des sous-systèmes disjoints → un agent
   synthétise. (audit, cartographie de code)
-- **Adversarial verification** — chaque finding passé à ≥1 sceptique chargé de le **réfuter** ;
+- **Adversarial vérification** — chaque finding passé à ≥1 sceptique chargé de le **réfuter** ;
   ne garder que les `CONFIRMED`. *Le pattern qualité le plus important pour la génération autonome.*
 - **Generate-and-filter** — générer large (idées, candidats), puis filtrer par un juge.
 - **Classify-and-act** — un classifieur route chaque item vers le traitement adapté.

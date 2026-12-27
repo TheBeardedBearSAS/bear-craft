@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# PostToolUse(Bash|Grep|Glob) : sortie volumineuse => conseil de synthèse envoyé
-# au modèle via additionalContext (un echo sur stdout ne lui parvient pas).
+# PostToolUse(Bash|Grep|Glob): large output => summarization hint sent
+# to the model through additionalContext (an echo on stdout does not reach it).
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"

@@ -1,12 +1,12 @@
-# MCP Quick Start Guide
+# Guía de inicio rápido de MCP
 
-Model Context Protocol (MCP) extends Claude Code with external tools and data sources.
+El Model Context Protocol (MCP) amplía Claude Code con herramientas y fuentes de datos externas.
 
-## Quick Setup
+## Configuración rápida
 
-### 1. Context7 (Recommended - Up-to-date Documentation)
+### 1. Context7 (recomendado: documentación actualizada)
 
-Create `.mcp.json` in your project root:
+Cree `.mcp.json` en la raíz de su proyecto:
 
 ```json
 {
@@ -19,9 +19,9 @@ Create `.mcp.json` in your project root:
 }
 ```
 
-Usage: Add "use context7" to any prompt for up-to-date library documentation.
+Uso: añada «use context7» a cualquier prompt para obtener documentación actualizada de las bibliotecas.
 
-### 2. GitHub Integration
+### 2. Integración con GitHub
 
 ```json
 {
@@ -37,9 +37,9 @@ Usage: Add "use context7" to any prompt for up-to-date library documentation.
 }
 ```
 
-Set your token: `export GITHUB_TOKEN=ghp_xxx`
+Defina su token: `export GITHUB_TOKEN=ghp_xxx`
 
-### 3. Database (PostgreSQL)
+### 3. Base de datos (PostgreSQL)
 
 ```json
 {
@@ -55,39 +55,39 @@ Set your token: `export GITHUB_TOKEN=ghp_xxx`
 }
 ```
 
-## Available Templates
+## Plantillas disponibles
 
-| Template | Servers Included |
-|----------|------------------|
-| `context7.mcp.json` | Context7 documentation |
-| `github.mcp.json` | GitHub integration |
-| `postgres.mcp.json` | PostgreSQL database |
-| `slack.mcp.json` | Slack messaging |
-| `full-stack.mcp.json` | All of the above |
+| Plantilla | Servidores incluidos |
+|-----------|----------------------|
+| `context7.mcp.json` | Documentación de Context7 |
+| `github.mcp.json` | Integración con GitHub |
+| `postgres.mcp.json` | Base de datos PostgreSQL |
+| `slack.mcp.json` | Mensajería de Slack |
+| `full-stack.mcp.json` | Todos los anteriores |
 
-## Example Usage
+## Ejemplo de uso
 
 ```
 You: use context7 to help me implement Symfony forms
 
-Claude: [Fetches current Symfony 7.2 form documentation]
-        Here's how to create forms in Symfony 7.2...
+Claude: [Obtiene la documentación actual de formularios de Symfony 8.2]
+        Así se crean formularios en Symfony 8.2...
 ```
 
 ## Seguridad
 
 ### Variables de entorno
-- **Nunca** commitear archivos `.mcp.json` que contengan tokens reales en el control de versiones
-- Agregue `.mcp.json` a su `.gitignore`
-- Use referencias de variables de entorno (`${VAR_NAME}`) en las plantillas
-- Almacene los tokens en su perfil de shell (`~/.bashrc`, `~/.zshrc`) o en un gestor de secretos
+- **Nunca** incluya en el control de versiones archivos `.mcp.json` que contengan tokens reales
+- Añada `.mcp.json` a su `.gitignore`
+- Use referencias a variables de entorno (`${VAR_NAME}`) en las plantillas
+- Guarde los tokens en su perfil de shell (`~/.bashrc`, `~/.zshrc`) o en un gestor de secretos
 
 ### Variables de entorno requeridas
 
-| Plantilla | Variable | Descripcion |
+| Plantilla | Variable | Descripción |
 |-----------|----------|-------------|
 | GitHub | `GITHUB_TOKEN` | Token de acceso personal con alcance repo |
-| PostgreSQL | `DATABASE_URL` | Cadena de conexion (ej: `postgresql://user:pass@host:5432/db`) |
+| PostgreSQL | `DATABASE_URL` | Cadena de conexión (p. ej. `postgresql://user:pass@host:5432/db`) |
 | Slack | `SLACK_BOT_TOKEN` | Token de bot que comienza con `xoxb-` |
 | Slack | `SLACK_TEAM_ID` | ID de equipo del workspace |
 
@@ -95,11 +95,11 @@ Claude: [Fetches current Symfony 7.2 form documentation]
 
 | Servidor | Permisos requeridos |
 |----------|---------------------|
-| GitHub | Alcance `repo` (acceso lectura/escritura al repositorio) |
-| PostgreSQL | Acceso de solo lectura recomendado por seguridad |
-| Filesystem | Limitado al directorio del proyecto unicamente |
-| Context7 | No requiere autenticacion |
+| GitHub | Alcance `repo` (acceso de lectura y escritura al repositorio) |
+| PostgreSQL | Se recomienda acceso de solo lectura por seguridad |
+| Filesystem | Limitado únicamente al directorio del proyecto |
+| Context7 | No requiere autenticación |
 
-## More Information
+## Más información
 
-See the full documentation: [docs/MCP.md](/docs/MCP.md)
+Consulte la documentación completa: [docs/MCP.md](/docs/MCP.md)

@@ -42,7 +42,7 @@ Good documentation is **essential** for project maintainability. It must be up t
 
 ### Recommended Structure
 
-```markdown
+````markdown
 # Project Name
 
 Short description (1-2 sentences).
@@ -97,13 +97,13 @@ Link to CONTRIBUTING.md.
 ## License
 
 MIT License
-```
+````
 
 ### Examples
 
 #### GOOD
 
-```markdown
+````markdown
 # E-Commerce API
 
 REST API for e-commerce order management.
@@ -122,7 +122,7 @@ make install
 make dev
 # API available at http://localhost:8080
 ```
-```
+````
 
 #### BAD
 
@@ -469,7 +469,7 @@ PR Checklist:
 
 ### Mermaid (integrated GitHub/GitLab)
 
-```markdown
+````markdown
 ```mermaid
 graph LR
     A[Client] --> B[API Gateway]
@@ -478,11 +478,11 @@ graph LR
     C --> E[(Database)]
     D --> E
 ```
-```
+````
 
 ### Architecture Decision
 
-```markdown
+````markdown
 ```mermaid
 flowchart TD
     subgraph Presentation
@@ -511,7 +511,7 @@ flowchart TD
     F --> D
     G --> C
 ```
-```
+````
 
 ---
 

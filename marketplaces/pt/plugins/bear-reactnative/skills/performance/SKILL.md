@@ -5,6 +5,6 @@ description: Otimização de Performance - React Native. Use when optimizing per
 
 # Otimização de Performance - React Native
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/performance.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/reactnative/performance.md para a documentação detalhada.

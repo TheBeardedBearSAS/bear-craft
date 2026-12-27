@@ -1,8 +1,8 @@
-# Arquitectura Clean + DDD + Hexagonal - Atoll Tourisme
+# Arquitectura Clean + DDD + Hexagonal
 
 ## Descripción General
 
-Este documento define la arquitectura **obligatoria** del proyecto Atoll Tourisme, basada en:
+Este documento define la arquitectura **obligatoria** del proyecto, basada en:
 - **Clean Architecture** (Uncle Bob)
 - **Domain-Driven Design** (Eric Evans)
 - **Arquitectura Hexagonal / Puertos y Adaptadores** (Alistair Cockburn)
@@ -76,7 +76,7 @@ Cada capa debe ser testable **independientemente**:
 
 ## Estructura de directorios
 
-### Estructura actual Atoll Tourisme
+### Estructura actual
 
 ```
 src/
@@ -263,7 +263,7 @@ src/
 
 ## Bounded Contexts
 
-El sistema Atoll Tourisme está dividido en 3 **Bounded Contexts** principales:
+El sistema está dividido en 3 **Bounded Contexts** principales:
 
 ### 1. Catalog (Catálogo)
 
@@ -945,7 +945,7 @@ final class Reservation
 vendor/bin/phpstan analyse -l max src/
 ```
 
-### Architecture Decision Records
+### Architecture Decisión Records
 
 Documentar las decisiones arquitectónicas importantes en `docs/adr/`:
 

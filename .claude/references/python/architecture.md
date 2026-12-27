@@ -119,7 +119,7 @@ myproject/
 │       │   │   │   ├── __init__.py
 │       │   │   │   ├── users.py
 │       │   │   │   └── orders.py
-│       │   │   └── schemas/             # Pydantic schemas (API)
+│       │   │   └── schemas/             # Pydantic schémas (API)
 │       │   │       ├── __init__.py
 │       │   │       ├── user_schema.py
 │       │   │       └── order_schema.py

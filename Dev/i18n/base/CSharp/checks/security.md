@@ -98,7 +98,7 @@ else
     app.UseHsts();
 }
 
-// ✅ Security headers — X-XSS-Protection est déprécié, s'appuyer sur CSP Level 3
+// ✅ Security headers — X-XSS-Protection is deprecated, rely on CSP Level 3
 app.Use(async (context, next) =>
 {
     context.Response.Headers.Append("X-Content-Type-Options", "nosniff");

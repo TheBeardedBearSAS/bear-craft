@@ -5,6 +5,6 @@ description: Outils de Qualité de Code. Use when setting up quality tools or CI
 
 # Outils de Qualité de Code
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ../../references/react/quality-tools.md for detailed documentation.
+Voir ../../references/react/quality-tools.md pour la documentation détaillée.

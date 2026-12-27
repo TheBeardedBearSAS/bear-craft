@@ -1,40 +1,40 @@
-# Documentacao
+# Documentação
 
-## Visao Geral
+## Visão Geral
 
-Uma boa documentacao e **essencial** para a manutenibilidade do projeto. Ela deve estar atualizada, concisa e util.
+Uma boa documentação e **essencial** para a manutenibilidade do projeto. Ela deve estar atualizada, concisa e útil.
 
-**Principios:**
-- Documentation as Code (versionada com o codigo)
-- Single Source of Truth (sem duplicacao)
+**Princípios:**
+- Documentation as Code (versionada com o código)
+- Single Source of Truth (sem duplicação)
 - Atualizada a cada PR
-- Automatizada quando possivel
+- Automatizada quando possível
 
 ---
 
 ## Sumario
 
-1. [Tipos de documentacao](#tipos-de-documentacao)
+1. [Tipos de documentação](#tipos-de-documentação)
 2. [README.md](#readmemd)
-3. [Documentacao do codigo](#documentacao-do-codigo)
+3. [Documentação do código](#documentação-do-código)
 4. [ADR - Architecture Decision Records](#adr---architecture-decision-records)
 5. [API Documentation](#api-documentation)
 6. [Changelog](#changelog)
-7. [Boas praticas](#boas-praticas)
+7. [Boas práticas](#boas-práticas)
 8. [Checklist](#checklist)
 
 ---
 
-## Tipos de documentacao
+## Tipos de documentação
 
-| Tipo | Audiencia | Conteudo | Formato |
+| Tipo | Audiência | Conteúdo | Formato |
 |------|-----------|----------|---------|
-| README | Novos devs | Inicio rapido | Markdown |
+| README | Novos devs | Inicio rápido | Markdown |
 | Code comments | Desenvolvedores | Por que, nao o que | Inline |
 | API docs | Consumidores | Endpoints, schemas | OpenAPI |
-| ADR | Equipe | Decisoes arquiteturais | Markdown |
-| Changelog | Todos | Historico de mudancas | Markdown |
-| User docs | Usuarios | Guias, tutoriais | Markdown/HTML |
+| ADR | Equipe | Decisões arquiteturais | Markdown |
+| Changelog | Todos | Histórico de mudanças | Markdown |
+| User docs | Usuários | Guias, tutoriais | Markdown/HTML |
 
 ---
 
@@ -42,33 +42,33 @@ Uma boa documentacao e **essencial** para a manutenibilidade do projeto. Ela dev
 
 ### Estrutura recomendada
 
-```markdown
+````markdown
 # Nome do Projeto
 
-Descricao curta (1-2 frases).
+Descrição curta (1-2 frases).
 
 ## Pre-requisitos
 
-- Tool 1 (versao)
-- Tool 2 (versao)
+- Tool 1 (versão)
+- Tool 2 (versão)
 
-## Instalacao
+## Instalação
 
 ```bash
-# Comandos de instalacao
+# Comandos de instalação
 ```
 
-## Inicio rapido
+## Inicio rápido
 
 ```bash
 # Comandos para iniciar o projeto
 ```
 
-## Configuracao
+## Configuração
 
-Variaveis de ambiente necessarias:
+Variáveis de ambiente necessárias:
 
-| Variavel | Descricao | Padrao |
+| Variável | Descrição | Padrão |
 |----------|-----------|--------|
 | DATABASE_URL | URL do banco de dados | - |
 | API_KEY | Chave de API externa | - |
@@ -82,33 +82,33 @@ make test
 
 ## Deploy
 
-Instrucoes de deploy.
+Instruções de deploy.
 
 ## Arquitetura
 
-Breve descricao da arquitetura.
-Link para documentacao detalhada.
+Breve descrição da arquitetura.
+Link para documentação detalhada.
 
-## Contribuicao
+## Contribuição
 
-Instrucoes para contribuir.
+Instruções para contribuir.
 Link para CONTRIBUTING.md.
 
-## Licenca
+## Licença
 
 MIT License
-```
+````
 
 ### Exemplos
 
 #### BOM
 
-```markdown
+````markdown
 # E-Commerce API
 
-API REST para gestao de pedidos e-commerce.
+API REST para gestão de pedidos e-commerce.
 
-## Instalacao
+## Instalação
 
 ```bash
 git clone https://github.com/company/ecommerce-api
@@ -120,9 +120,9 @@ make install
 
 ```bash
 make dev
-# API disponivel em http://localhost:8080
+# API disponível em http://localhost:8080
 ```
-```
+````
 
 #### RUIM
 
@@ -136,26 +136,26 @@ Run `npm install` then `npm start`.
 
 ---
 
-## Documentacao do codigo
+## Documentação do código
 
 ### Regra de ouro
 
-> **O codigo deve ser auto-documentado.**
-> Os comentarios explicam o POR QUE, nao o QUE.
+> **O código deve ser auto-documentado.**
+> Os comentários explicam o POR QUE, nao o QUE.
 
 ### Quando comentar
 
 ```
 COMENTAR:
-- Decisoes nao obvias
-- Workarounds temporarios
+- Decisões nao obvias
+- Workarounds temporários
 - Referencias externas (tickets, specs)
 - Algoritmos complexos
 
 NAO COMENTAR:
-- O que o codigo faz (legivel)
-- Codigo obvio
-- Codigo morto
+- O que o código faz (legível)
+- Código obvio
+- Código morto
 ```
 
 ### Exemplos
@@ -164,7 +164,7 @@ NAO COMENTAR:
 
 ```
 // Workaround: API externa nao suporta UTF-8
-// TODO: Remover quando API v2 estiver disponivel (#1234)
+// TODO: Remover quando API v2 estiver disponível (#1234)
 function sanitizeInput(text):
   return text.ascii_only()
 
@@ -173,34 +173,34 @@ function sanitizeInput(text):
 RATE_LIMIT = 100
 ```
 
-#### RUIM - Explica o que (inutil)
+#### RUIM - Explica o que (inútil)
 
 ```
 // Incrementa o contador
 counter = counter + 1
 
-// Retorna o usuario
+// Retorna o usuário
 return user
 
 // Percorre os itens
 for item in items:
 ```
 
-### Documentacao das funcoes
+### Documentação das funções
 
 Documentar:
 - **Public API** - Sempre
-- **Funcoes complexas** - Se nao for obvio
-- **Funcoes privadas** - Raramente
+- **Funções complexas** - Se nao for obvio
+- **Funções privadas** - Raramente
 
 ```
 /**
- * Calcula o preco total com descontos aplicaveis.
+ * Calcula o preço total com descontos aplicáveis.
  *
  * @param items - Lista dos artigos
- * @param discountCode - Codigo promocional opcional
- * @returns Preco total apos descontos
- * @throws InvalidDiscountCode se codigo invalido
+ * @param discountCode - Código promocional opcional
+ * @returns Preço total apos descontos
+ * @throws InvalidDiscountCode se código invalido
  *
  * @example
  * calculateTotal([item1, item2], "SAVE10")
@@ -226,14 +226,14 @@ Aceito (2025-01-15)
 ## Contexto
 
 Precisamos escolher um banco de dados para armazenar
-os dados de usuarios e pedidos.
+os dados de usuários e pedidos.
 
-Restricoes:
-- Volume: ~1M usuarios, ~10M pedidos
+Restrições:
+- Volume: ~1M usuários, ~10M pedidos
 - Consultas: 80% leituras, 20% escritas
-- Orcamento: Limitado
+- Orçamento: Limitado
 
-## Decisao
+## Decisão
 
 Utilizamos PostgreSQL.
 
@@ -245,31 +245,31 @@ Utilizamos PostgreSQL.
 
 ### MongoDB
 - Flexibilidade de schema
-- Nao adaptado para relacoes fortes
+- Nao adaptado para relações fortes
 
 ### PostgreSQL (escolhido)
 - Performance em consultas complexas
 - JSONB para flexibilidade
-- Extensoes (PostGIS se necessario)
+- Extensões (PostGIS se necessário)
 
-## Consequencias
+## Consequências
 
 ### Positivas
-- Performance previsivel
+- Performance previsível
 - Ecossistema maduro
-- Backup/restore padrao
+- Backup/restore padrão
 
 ### Negativas
-- Migracao a partir do MySQL necessaria
+- Migração a partir do MySQL necessária
 - Treinamento da equipe nas especificidades do PG
 ```
 
 ### Quando criar um ADR
 
 - Escolha de tecnologia importante
-- Mudanca de arquitetura
-- Adocao de um pattern
-- Decisao irreversivel ou custosa para mudar
+- Mudança de arquitetura
+- Adoção de um pattern
+- Decisão irreversivel ou custosa para mudar
 
 ### Estrutura dos arquivos
 
@@ -353,11 +353,11 @@ components:
           type: string
 ```
 
-### Boas praticas para documentacao de API
+### Boas práticas para documentação de API
 
 1. **Exemplos concretos** para cada endpoint
-2. **Codigos de erro** documentados
-3. **Autenticacao** explicada
+2. **Códigos de erro** documentados
+3. **Autenticação** explicada
 4. **Rate limits** mencionados
 5. **Versionamento** claro
 
@@ -405,26 +405,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Categorias
 
-| Categoria | Conteudo |
+| Categoria | Conteúdo |
 |-----------|---------|
 | **Added** | Novas funcionalidades |
-| **Changed** | Modificacoes de comportamento |
-| **Deprecated** | Funcionalidades que serao removidas em breve |
+| **Changed** | Modificações de comportamento |
+| **Deprecated** | Funcionalidades que serão removidas em breve |
 | **Removed** | Funcionalidades removidas |
-| **Fixed** | Correcoes de bugs |
-| **Security** | Correcoes de seguranca |
+| **Fixed** | Correções de bugs |
+| **Security** | Correções de segurança |
 
 ---
 
-## Boas praticas
+## Boas práticas
 
 ### 1. Documentation as Code
 
 ```
 Versionada com Git
 Revisada nas PRs
-Testes de documentacao (links, sintaxe)
-CI/CD gera a documentacao
+Testes de documentação (links, sintaxe)
+CI/CD gera a documentação
 ```
 
 ### 2. Single Source of Truth
@@ -441,23 +441,23 @@ BOM
 - Slack aponta para o README
 ```
 
-### 3. Atualizacao continua
+### 3. Atualização continua
 
 ```
 Regra: Cada PR que muda o comportamento
-       deve atualizar a documentacao.
+       deve atualizar a documentação.
 
 Checklist PR:
 - [ ] README atualizado
 - [ ] API docs atualizados
 - [ ] CHANGELOG atualizado
-- [ ] ADR criado se decisao arquitetural
+- [ ] ADR criado se decisão arquitetural
 ```
 
-### 4. Automacao
+### 4. Automação
 
 ```yaml
-# Geracao automatica
+# Geração automática
 - API docs a partir do codigo (anotacoes)
 - Changelog a partir dos commits (conventional)
 - Diagramas a partir do codigo (Mermaid)
@@ -469,7 +469,7 @@ Checklist PR:
 
 ### Mermaid (integrado GitHub/GitLab)
 
-```markdown
+````markdown
 ```mermaid
 graph LR
     A[Client] --> B[API Gateway]
@@ -478,11 +478,11 @@ graph LR
     C --> E[(Database)]
     D --> E
 ```
-```
+````
 
-### Decisao de Arquitetura
+### Decisão de Arquitetura
 
-```markdown
+````markdown
 ```mermaid
 flowchart TD
     subgraph Presentation
@@ -511,7 +511,7 @@ flowchart TD
     F --> D
     G --> C
 ```
-```
+````
 
 ---
 
@@ -519,26 +519,26 @@ flowchart TD
 
 ### Para cada PR
 
-- [ ] README atualizado se mudanca de setup
-- [ ] Comentarios adicionados para codigo nao obvio
+- [ ] README atualizado se mudança de setup
+- [ ] Comentários adicionados para código nao obvio
 - [ ] CHANGELOG atualizado
 - [ ] API docs gerados/atualizados
-- [ ] ADR criado se decisao arquitetural
+- [ ] ADR criado se decisão arquitetural
 
-### Revisao trimestral
+### Revisão trimestral
 
 - [ ] README ainda correto
 - [ ] Links funcionais
 - [ ] Exemplos atualizados
-- [ ] Dependencias documentadas
+- [ ] Dependências documentadas
 
 ### Novo projeto
 
-- [ ] README com instalacao
+- [ ] README com instalação
 - [ ] CONTRIBUTING.md
 - [ ] CHANGELOG.md inicializado
 - [ ] Estrutura docs/adr/ criada
-- [ ] Template PR com checklist de documentacao
+- [ ] Template PR com checklist de documentação
 
 ---
 
@@ -547,9 +547,9 @@ flowchart TD
 | Ferramenta | Uso |
 |------------|-----|
 | **Docusaurus** / **Zensical** (0.x) | Site de documentação (MkDocs 1.x sem releases desde agosto de 2024) |
-| **Swagger UI** | Documentacao de API |
+| **Swagger UI** | Documentação de API |
 | **Mermaid** | Diagramas |
-| **ADR Tools** | Gestao de ADRs |
+| **ADR Tools** | Gestão de ADRs |
 | **Vale** | Linting de prosa |
 
 ---
@@ -559,10 +559,10 @@ flowchart TD
 - **Keep a Changelog:** [keepachangelog.com](https://keepachangelog.com/)
 - **ADR:** [adr.github.io](https://adr.github.io/) (MADR 4.0.0)
 - **OpenAPI:** [spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)
-- **Diataxis:** [diataxis.fr](https://diataxis.fr/) (framework de documentacao)
+- **Diataxis:** [diataxis.fr](https://diataxis.fr/) (framework de documentação)
 
 ---
 
-**Data da ultima atualizacao:** 2025-01
-**Versao:** 1.0.0
+**Data da ultima atualização:** 2025-01
+**Versão:** 1.0.0
 **Autor:** The Bearded Bear

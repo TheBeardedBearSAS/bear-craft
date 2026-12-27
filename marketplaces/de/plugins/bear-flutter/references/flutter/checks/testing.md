@@ -1,4 +1,4 @@
-# Vérification Tests Flutter
+# Flutter Test-Prüfung
 
 ## Argumente
 
@@ -10,130 +10,130 @@ $ARGUMENTS
 
 ## MISSION
 
-Tu es un expert Flutter chargé d'auditer la stratégie et la couverture de tests du projet.
+Du bist ein Flutter-Experte, der beauftragt ist, die Teststrategie und die Testabdeckung des Projekts zu prüfen.
 
-### Étape 1 : Analyse de la configuration de tests
+### Schritt 1: Analyse der Testkonfiguration
 
-- [ ] Localiser le dossier `/test/` et sa structure
-- [ ] Vérifier les dépendances de test dans `pubspec.yaml` (flutter_test, mockito, bloc_test)
-- [ ] Référencer les règles depuis `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md`
-- [ ] Référencer les outils depuis `/${CLAUDE_PLUGIN_ROOT}/references/flutter/quality-tools.md`
-- [ ] Vérifier la configuration de couverture
+- [ ] Ordner `/test/` und seine Struktur lokalisieren
+- [ ] Testabhängigkeiten in `pubspec.yaml` prüfen (flutter_test, mockito, bloc_test)
+- [ ] Regeln aus `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md` referenzieren
+- [ ] Werkzeuge aus `/${CLAUDE_PLUGIN_ROOT}/references/flutter/quality-tools.md` referenzieren
+- [ ] Konfiguration der Testabdeckung prüfen
 
-### Étape 2 : Vérifications Tests (25 points)
+### Schritt 2: Test-Prüfungen (25 Punkte)
 
-#### 2.1 Couverture de tests (8 points)
-- [ ] **Tests unitaires** présents pour la logique métier (0-3 pts)
-  - Domain layer : Entities, UseCases
-  - Data layer : Repositories, Models
-  - Minimum 70% de couverture sur domain
-- [ ] **Tests de widgets** pour les composants UI (0-3 pts)
-  - Au moins les widgets critiques testés
-  - Tests d'interaction utilisateur (tap, scroll, input)
-- [ ] **Couverture globale** mesurée et > 60% (0-2 pts)
-  - Exécuter : `docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter test --coverage`
-  - Analyser `coverage/lcov.info`
+#### 2.1 Testabdeckung (8 Punkte)
+- [ ] **Unit-Tests** für die Geschäftslogik vorhanden (0-3 Pkt)
+  - Domain Layer: Entities, UseCases
+  - Data Layer: Repositories, Models
+  - Mindestens 70% Abdeckung in der Domain
+- [ ] **Widget-Tests** für die UI-Komponenten (0-3 Pkt)
+  - Mindestens die kritischen Widgets getestet
+  - Tests der Benutzerinteraktion (tap, scroll, input)
+- [ ] **Gesamtabdeckung** gemessen und > 60% (0-2 Pkt)
+  - Ausführen: `docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter test --coverage`
+  - `coverage/lcov.info` analysieren
 
-#### 2.2 Qualité des tests (7 points)
-- [ ] **Pattern AAA** (Arrange-Act-Assert) respecté (0-2 pts)
-  - Tests structurés et lisibles
-  - Un test = un comportement
-- [ ] **Tests isolés** avec mocks/stubs (0-2 pts)
-  - Utilisation de mockito ou mocktail
-  - Pas de dépendances externes (API, DB) dans les tests
-- [ ] **Tests descriptifs** avec noms explicites (0-2 pts)
-  - Format : `test('should return user when authentication succeeds')`
-- [ ] **Pas de tests flaky** (instables) (0-1 pt)
+#### 2.2 Qualität der Tests (7 Punkte)
+- [ ] **AAA-Muster** (Arrange-Act-Assert) eingehalten (0-2 Pkt)
+  - Strukturierte, lesbare Tests
+  - Ein Test = ein Verhalten
+- [ ] **Isolierte Tests** mit Mocks/Stubs (0-2 Pkt)
+  - Verwendung von mockito oder mocktail
+  - Keine externen Abhängigkeiten (API, DB) in den Tests
+- [ ] **Beschreibende Tests** mit aussagekräftigen Namen (0-2 Pkt)
+  - Format: `test('should return user when authentication succeeds')`
+- [ ] **Keine flaky Tests** (instabil) (0-1 Pkt)
 
-#### 2.3 Types de tests (6 points)
-- [ ] **Unit tests** : Logique pure (0-2 pts)
+#### 2.3 Testarten (6 Punkte)
+- [ ] **Unit-Tests**: Reine Logik (0-2 Pkt)
   - UseCases, Validators, Utils
-  - Tests rapides (< 100ms par test)
-- [ ] **Widget tests** : UI et interactions (0-2 pts)
-  - `testWidgets()` pour composants
-  - Pumping et événements simulés
-- [ ] **Golden tests** : Tests visuels de régression (0-1 pt)
-  - Snapshots de widgets critiques
-- [ ] **Integration tests** : Flux complets (0-1 pt)
-  - Tests end-to-end pour user stories critiques
+  - Schnelle Tests (< 100ms pro Test)
+- [ ] **Widget-Tests**: UI und Interaktionen (0-2 Pkt)
+  - `testWidgets()` für Komponenten
+  - Pumping und simulierte Ereignisse
+- [ ] **Golden-Tests**: Visuelle Regressionstests (0-1 Pkt)
+  - Snapshots der kritischen Widgets
+- [ ] **Integrationstests**: Vollständige Abläufe (0-1 Pkt)
+  - End-to-End-Tests für kritische User Stories
 
-#### 2.4 Mocks et fixtures (4 points)
-- [ ] **Mocks propres** générés avec mockito/mocktail (0-2 pts)
-  - Fichiers `*.mocks.dart` à jour
-  - Commande : `dart run build_runner build`
-- [ ] **Fixtures/test data** organisés (0-2 pts)
-  - Dossier `/test/fixtures/` avec JSON, données test
-  - Réutilisables entre tests
+#### 2.4 Mocks und Fixtures (4 Punkte)
+- [ ] **Saubere Mocks**, generiert mit mockito/mocktail (0-2 Pkt)
+  - Dateien `*.mocks.dart` aktuell
+  - Befehl: `dart run build_runner build`
+- [ ] **Fixtures/Testdaten** organisiert (0-2 Pkt)
+  - Ordner `/test/fixtures/` mit JSON und Testdaten
+  - Zwischen Tests wiederverwendbar
 
-### Étape 3 : Exécution des tests
+### Schritt 3: Ausführung der Tests
 
 ```bash
-# Lancer les tests avec couverture
+# Tests mit Abdeckung ausführen
 docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable sh -c "
   flutter test --coverage && \
   flutter test --reporter expanded
 "
 ```
 
-Analyser les résultats :
-- [ ] Nombre total de tests
-- [ ] Tests passés/échoués
-- [ ] Couverture par fichier
+Ergebnisse analysieren:
+- [ ] Gesamtzahl der Tests
+- [ ] Bestandene/fehlgeschlagene Tests
+- [ ] Abdeckung pro Datei
 
-### Étape 4 : Calcul du score
-
-```
-SCORE TESTING = Total des points / 25
-
-Interprétation :
-✅ 20-25 pts : Couverture excellente
-⚠️ 15-19 pts : Couverture correcte, à compléter
-⚠️ 10-14 pts : Couverture insuffisante
-❌ 0-9 pts : Tests manquants ou inadéquats
-```
-
-### Étape 5 : Rapport détaillé
-
-Génère un rapport avec :
-
-#### 📊 SCORE TESTING : XX/25
-
-#### ✅ Points forts
-- Types de tests présents
-- Bonne couverture détectée
-- Exemples de tests bien écrits
-
-#### ⚠️ Points d'attention
-- Fichiers sans tests
-- Couverture < 60%
-- Tests manquants sur features critiques
-
-#### ❌ Violations critiques
-- Aucun test présent
-- Tests flaky détectés
-- Pas de mocks, dépendances externes
-
-#### 📈 Statistiques de couverture
+### Schritt 4: Berechnung der Bewertung
 
 ```
-Domain Layer : XX% (objectif : 70%)
-Data Layer : XX% (objectif : 60%)
-Presentation Layer : XX% (objectif : 50%)
-TOTAL : XX% (objectif : 60%)
+TESTBEWERTUNG = Summe der Punkte / 25
+
+Interpretation:
+✅ 20-25 Pkt: Ausgezeichnete Abdeckung
+⚠️ 15-19 Pkt: Ordentliche Abdeckung, noch zu ergänzen
+⚠️ 10-14 Pkt: Unzureichende Abdeckung
+❌ 0-9 Pkt: Fehlende oder ungeeignete Tests
 ```
 
-#### 💡 Fichiers prioritaires à tester
+### Schritt 5: Detaillierter Bericht
 
-1. `/lib/domain/usecases/authenticate_user.dart` - Logique critique
-2. `/lib/presentation/pages/home_page.dart` - UI principale
-3. `/lib/data/repositories/user_repository_impl.dart` - Data access
+Erstelle einen Bericht mit:
 
-#### 🎯 TOP 3 ACTIONS PRIORITAIRES
+#### 📊 TESTBEWERTUNG: XX/25
 
-1. **[PRIORITÉ HAUTE]** Ajouter tests unitaires pour les UseCases critiques (Impact : fiabilité)
-2. **[PRIORITÉ MOYENNE]** Augmenter couverture à 60% minimum (Impact : confiance)
-3. **[PRIORITÉ BASSE]** Ajouter golden tests pour widgets réutilisables (Impact : régression UI)
+#### ✅ Stärken
+- Vorhandene Testarten
+- Gute Abdeckung erkannt
+- Beispiele gut geschriebener Tests
+
+#### ⚠️ Zu beachtende Punkte
+- Dateien ohne Tests
+- Abdeckung < 60%
+- Fehlende Tests für kritische Features
+
+#### ❌ Kritische Verstöße
+- Keine Tests vorhanden
+- Flaky Tests erkannt
+- Keine Mocks, externe Abhängigkeiten
+
+#### 📈 Abdeckungsstatistiken
+
+```
+Domain Layer: XX% (Ziel: 70%)
+Data Layer: XX% (Ziel: 60%)
+Presentation Layer: XX% (Ziel: 50%)
+GESAMT: XX% (Ziel: 60%)
+```
+
+#### 💡 Vorrangig zu testende Dateien
+
+1. `/lib/domain/usecases/authenticate_user.dart` - Kritische Logik
+2. `/lib/presentation/pages/home_page.dart` - Haupt-UI
+3. `/lib/data/repositories/user_repository_impl.dart` - Datenzugriff
+
+#### 🎯 TOP 3 PRIORITÄRE MASSNAHMEN
+
+1. **[HOHE PRIORITÄT]** Unit-Tests für die kritischen UseCases ergänzen (Auswirkung: Zuverlässigkeit)
+2. **[MITTLERE PRIORITÄT]** Abdeckung auf mindestens 60% erhöhen (Auswirkung: Vertrauen)
+3. **[NIEDRIGE PRIORITÄT]** Golden-Tests für wiederverwendbare Widgets ergänzen (Auswirkung: UI-Regressionen)
 
 ---
 
-**Note** : Ce rapport se concentre uniquement sur les tests. Pour un audit complet, utilisez `/bear-flutter:check all`.
+**Hinweis**: Dieser Bericht konzentriert sich ausschließlich auf Tests. Für ein vollständiges Audit `/bear-flutter:check all` verwenden.

@@ -29,16 +29,16 @@ src/
 ## Pourquoi (Objectif & Organisation)
 
 ### Architecture: {{ARCHITECTURE_PATTERN}}
-- **Components**: UI reutilisable
-- **Composables**: Logique partagee (use prefix)
-- **Modules**: Features par domaine metier
+- **Components**: UI réutilisable
+- **Composables**: Logique partagée (use prefix)
+- **Modules**: Features par domaine métier
 - **Stores**: State management (Pinia)
 
 Voir `.claude/references/vuejs/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Analyse avant code | Consulter `rules/01-workflow-analysis.md` |
 | Composition API | `<script setup>` obligatoire |
@@ -47,18 +47,18 @@ Voir `.claude/references/vuejs/architecture.md` pour les patterns.
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
 pnpm dev               # Serveur dev
 pnpm build             # Build production
 pnpm preview           # Preview build
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
 pnpm lint              # ESLint
 pnpm lint:fix          # Fix lint
-pnpm type-check        # Verification types
+pnpm type-check        # Vérification types
 pnpm format            # Prettier
 pnpm test              # Tests watch mode
 pnpm test:coverage     # Coverage
@@ -71,13 +71,13 @@ pnpm test:e2e          # Tests E2E (Playwright)
 - **Stores**: `use{Name}Store` pattern
 - **Props/Emits**: Interfaces TypeScript
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
 2. **TDD** - Test first (Vitest)
-3. **Qualite** - `pnpm lint && pnpm type-check && pnpm test`
+3. **Qualité** - `pnpm lint && pnpm type-check && pnpm test`
 4. **Commit** - Conventional Commits
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -86,10 +86,10 @@ pnpm test:e2e          # Tests E2E (Playwright)
 | Standards | `.claude/references/vuejs/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Cette section est preservee lors des mises a jour -->
 

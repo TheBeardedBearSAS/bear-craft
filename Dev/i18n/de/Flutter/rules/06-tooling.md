@@ -1,19 +1,19 @@
-# Flutter Tooling - Tools and Commands
+# Flutter-Tooling - Werkzeuge und Befehle
 
 ## Flutter CLI
 
-### Essential Commands
+### Wichtige Befehle
 
 ```bash
-# Create new project
+# Neues Projekt erstellen
 flutter create my_app
 flutter create --org com.company my_app
 
-# Run app
+# App starten
 flutter run
 flutter run -d chrome        # Web
-flutter run -d emulator-5554 # Android emulator
-flutter run --release        # Release mode
+flutter run -d emulator-5554 # Android-Emulator
+flutter run --release        # Release-Modus
 
 # Build
 flutter build apk           # Android APK
@@ -26,34 +26,34 @@ flutter test
 flutter test --coverage
 flutter test test/unit/specific_test.dart
 
-# Analysis and format
+# Analyse und Formatierung
 flutter analyze
 dart format lib/ test/
-dart fix --dry-run          # See possible fixes
-dart fix --apply            # Apply fixes
+dart fix --dry-run          # Mögliche Korrekturen anzeigen
+dart fix --apply            # Korrekturen anwenden
 
 # Cleaning
 flutter clean
 flutter pub cache clean
 ```
 
-### Pub commands
+### Pub-Befehle
 
 ```bash
-# Dependency management
-flutter pub get              # Download dependencies
+# Verwaltung der Abhängigkeiten
+flutter pub get              # Abhängigkeiten herunterladen
 flutter pub upgrade          # Update
-flutter pub outdated         # See outdated packages
-flutter pub deps             # Dependency tree
+flutter pub outdated         # Veraltete Pakete anzeigen
+flutter pub deps             # Abhängigkeitsbaum
 
-# Code generation
+# Codegenerierung
 dart run build_runner build --delete-conflicting-outputs
-dart run build_runner watch  # Watch mode
+dart run build_runner watch  # Watch-Modus
 ```
 
 ---
 
-## Docker for Flutter
+## Docker für Flutter
 
 ### Dockerfile
 
@@ -146,7 +146,7 @@ build-appbundle: build-apk ## App Bundle bauen (über Dockerfile.android)
 build-web: ## Build Web
 	$(FLUTTER) build web --release
 
-test: ## Run all tests
+test: ## Alle Tests ausführen
 	$(FLUTTER) test
 
 test-unit: ## Unit tests only
@@ -199,7 +199,7 @@ outdated: ## Check outdated dependencies
 docker-build: ## Build Docker image
 	docker build -t $(IMAGE) -f Dockerfile.flutter .
 
-docker-run: run ## Run in Docker
+docker-run: run ## In Docker ausführen
 
 docker-test: test ## Tests in Docker
 
@@ -221,22 +221,22 @@ ci: analyze format-check test ## Complete CI pipeline
 brew tap leoafarias/fvm
 brew install fvm
 
-# Or with pub
+# Oder mit pub
 dart pub global activate fvm
 ```
 
 ### Configuration
 
 ```bash
-# Initialize FVM in project
+# FVM im Projekt initialisieren
 fvm install stable
 fvm use stable
 
-# Specific versions
+# Bestimmte Versionen
 fvm install 3.50.4
 fvm use 3.50.4
 
-# List versions
+# Versionen auflisten
 fvm list
 fvm releases
 ```
@@ -249,10 +249,10 @@ fvm releases
 }
 ```
 
-### Modify Makefile for FVM
+### Makefile für FVM anpassen
 
 ```makefile
-# Use FVM if available
+# FVM verwenden, falls vorhanden
 FLUTTER_CMD := $(shell command -v fvm 2> /dev/null)
 ifdef FLUTTER_CMD
     FLUTTER := fvm flutter
@@ -265,7 +265,7 @@ endif
 
 ---
 
-## Useful Scripts
+## Nützliche Skripte
 
 ### scripts/setup.sh
 
@@ -275,7 +275,7 @@ set -e
 
 echo "🚀 Flutter project setup..."
 
-# Check Flutter
+# Flutter prüfen
 if ! command -v flutter &> /dev/null; then
     echo "❌ Flutter is not installed"
     exit 1
@@ -445,7 +445,7 @@ build:web:
 
 ---
 
-## VS Code Configuration
+## VS-Code-Konfiguration
 
 ### .vscode/settings.json
 
@@ -505,46 +505,46 @@ build:web:
 
 ## DevTools
 
-### Launch DevTools
+### DevTools starten
 
 ```bash
-# From running app
+# Aus der laufenden App
 dart devtools
 
-# Or in app
+# Oder in der App
 # 1. flutter run
-# 2. Press 'v' to open DevTools
+# 2. 'v' drücken, um DevTools zu öffnen
 ```
 
-### DevTools Features
+### Funktionen der DevTools
 
-- **Inspector**: Widget tree, layout explorer
-- **Performance**: Frame rendering, timeline
-- **Memory**: Heap snapshot, memory tracking
-- **Network**: HTTP requests monitoring
-- **Logging**: Console logs
-- **App size**: App size analysis
+- **Inspector**: Widget-Baum, Layout Explorer
+- **Performance**: Frame-Rendering, Timeline
+- **Memory**: Heap-Snapshot, Speicherverfolgung
+- **Network**: Überwachung der HTTP-Anfragen
+- **Logging**: Konsolen-Logs
+- **App size**: Analyse der App-Größe
 
 ---
 
-## Daily Useful Commands
+## Nützliche Befehle für den Alltag
 
 ```bash
-# Daily development workflow
+# Täglicher Entwicklungsablauf
 
-# 1. Update dependencies
+# 1. Abhängigkeiten aktualisieren
 make setup
 
-# 2. Generate code
+# 2. Code generieren
 make generate
 
-# 3. Run app
+# 3. App starten
 make run
 
-# 4. Tests during dev
+# 4. Tests während der Entwicklung
 make test-unit
 
-# 5. Before commit
+# 5. Vor dem Commit
 make ci
 
 # 6. Build release
@@ -604,7 +604,7 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-bin.zip
 
 **Xcode (Flutter 3.47):** `flutter doctor` verlangt mindestens Xcode 15 und empfiehlt Xcode 16 (`packages/flutter_tools/lib/src/macos/xcode.dart`, Tag 3.47.0); die offizielle Dokumentation verlangt „die neueste Version“ und erwähnt Xcode 27 (Simulator in Device Hub umbenannt). **Kompatibilität `freezed` 4.0.3 / `json_serializable` 6.15.2:** kompatibel (pub.dev), gemeinsames `analyzer` 14.x (`>=14.0.0 <15.0.0` bei freezed, `>=10.0.0 <15.0.0` bei json_serializable), `source_gen` 4.x, `build` 4-5 und `json_annotation` 4.12.x.
 
-### Material / Cupertino Deprecations (Flutter 3.44)
+### Deprecations in Material / Cupertino (Flutter 3.44)
 
 Mehrere Legacy-Komponenten sind veraltet:
 

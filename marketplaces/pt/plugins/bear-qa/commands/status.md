@@ -3,20 +3,20 @@ description: "Mostrar o status e progresso das sessões QA Recette, ou gerar rel
 argument-hint: "[--session=<id>|--all] [--scope=<story|sprint>] [--status=<running|completed|paused|failed>] [--report] [--format=<md|html|json>] [--output=<path>] [--compare=<id>]"
 ---
 
-# QA Recette Status - Status e Progresso das Sessoes
+# QA Recette Status - Status e Progresso das Sessões
 
-Exibe o status e progresso das sessoes QA Recette. Consulte os detalhes de uma sessao individual ou liste todas as sessoes com filtragem.
+Exibe o status e progresso das sessões QA Recette. Consulte os detalhes de uma sessão individual ou liste todas as sessões com filtragem.
 
 ## Argumentos
 
 **$ARGUMENTS**
 
-- `--session=<id>` : Mostrar status detalhado de uma sessao especifica (ex: REC-20260130-143022)
-- `--all` : Listar todas as sessoes com resumo
+- `--session=<id>` : Mostrar status detalhado de uma sessão especifica (ex: REC-20260130-143022)
+- `--all` : Listar todas as sessões com resumo
 - `--scope=<type>` : Filtrar por escopo (story, sprint)
 - `--status=<status>` : Filtrar por status (running, completed, paused, failed)
-- `--format=<type>` : Formato de saida (table, yaml, json) — padrao: table
-- `--watch` : Modo de atualizacao ao vivo (a cada 5 segundos)
+- `--format=<type>` : Formato de saída (table, yaml, json) — padrão: table
+- `--watch` : Modo de atualização ao vivo (a cada 5 segundos)
 - `--report`: Modo relatório (antigo `/bear-qa:status --report`): gerar um relatório a partir de uma sessão; requer `--session=<id>`
 - `--format=<type>`: com `--report`: md, html, json (padrão: md)
 - `--output=<path>`: com `--report`: caminho de saída personalizado (padrão: `.recette/reports/`)
@@ -25,36 +25,36 @@ Exibe o status e progresso das sessoes QA Recette. Consulte os detalhes de uma s
 
 ## Funcionalidades Principais
 
-| Funcionalidade | Descricao |
+| Funcionalidade | Descrição |
 |----------------|-----------|
-| **Lista de Sessoes** | Listar todas as sessoes com status, progresso e datas |
-| **Vista Detalhada** | Sessao individual com detalhamento de testes, erros, tempos |
-| **Barras de Progresso** | Indicadores visuais de progresso para sessoes em execucao |
+| **Lista de Sessões** | Listar todas as sessões com status, progresso e datas |
+| **Vista Detalhada** | Sessão individual com detalhamento de testes, erros, tempos |
+| **Barras de Progresso** | Indicadores visuais de progresso para sessões em execução |
 | **Filtragem** | Filtrar por escopo, status ou intervalo de datas |
 | **Modo ao Vivo** | Modo watch para monitoramento em tempo real |
-| **Estado de Correcao** | Mostra o status fix-state.yaml se recette-fix foi executado |
+| **Estado de Correção** | Mostra o status fix-state.yaml se recette-fix foi executado |
 
 ## Processo
 
-### 1. Descoberta de Sessoes
+### 1. Descoberta de Sessões
 
 ```
 ┌─────────────────────────────────────────┐
 │  1. scan_sessions()                     │
 │     - Ler .recette/sessions/            │
-│     - Carregar state.yaml por sessao    │
+│     - Carregar state.yaml por sessão    │
 │     - Carregar fix-state.yaml se pres.  │
 │     - Aplicar filtros                   │
 └─────────────────────────────────────────┘
 ```
 
-### 2. Lista de Sessoes (--all)
+### 2. Lista de Sessões (--all)
 
 Exibe uma tabela resumo:
 
 ```
 ┌──────────────────────┬────────┬──────────┬───────────┬──────────┬────────────┐
-│ ID Sessao            │ Scope  │ Alvo     │ Status    │ Progresso│ Data       │
+│ ID Sessão            │ Scope  │ Alvo     │ Status    │ Progresso│ Data       │
 ├──────────────────────┼────────┼──────────┼───────────┼──────────┼────────────┤
 │ REC-20260130-143022  │ story  │ US-001   │ completed │ 15/15    │ 2026-01-30 │
 │ REC-20260131-091500  │ sprint │ Sprint-3 │ paused    │ 8/23     │ 2026-01-31 │
@@ -62,17 +62,17 @@ Exibe uma tabela resumo:
 └──────────────────────┴────────┴──────────┴───────────┴──────────┴────────────┘
 ```
 
-### 3. Detalhe de uma Sessao (--session=<id>)
+### 3. Detalhe de uma Sessão (--session=<id>)
 
-Exibe informacoes completas:
+Exibe informações completas:
 
 ```
-Sessao:   REC-20260130-143022
+Sessão:   REC-20260130-143022
 Status:   completed
 Scope:    story → US-001
 Inicio:   2026-01-30 14:30:22
 Fim:      2026-01-30 14:45:10
-Duracao:  14m 48s
+Duração:  14m 48s
 
 Testes:
   Total:     15
@@ -81,11 +81,11 @@ Testes:
   Ignorados:  1  █░░░░░░░░░░░░░░   7%
 
 Erros:
-  - ERR-001: Validacao de formulario login nao exibida (visual)
+  - ERR-001: Validação de formulário login nao exibida (visual)
   - ERR-002: Timeout API em /api/users (api)
 
-Testes de Regressao Gerados: 3
-Estado de Correcao: completed (2/2 bugs corrigidos)
+Testes de Regressão Gerados: 3
+Estado de Correção: completed (2/2 bugs corrigidos)
 ```
 
 ## Uso
@@ -212,46 +212,46 @@ Compara duas execuções: diferenças de métricas, erros resolvidos, novos erro
 
 ## Fontes de Dados
 
-| Fonte | Caminho | Descricao |
+| Fonte | Caminho | Descrição |
 |-------|---------|-----------|
-| Estado da sessao | `.recette/sessions/{id}/state.yaml` | Progresso e resultados |
-| Estado de correcao | `.recette/sessions/{id}/fix-state.yaml` | Progresso das correcoes |
+| Estado da sessão | `.recette/sessions/{id}/state.yaml` | Progresso e resultados |
+| Estado de correção | `.recette/sessions/{id}/fix-state.yaml` | Progresso das correções |
 | Capturas de tela | `.recette/sessions/{id}/screenshots/` | Capturas de erros |
-| Logs | `.recette/sessions/{id}/logs/` | Logs de execucao detalhados |
+| Logs | `.recette/sessions/{id}/logs/` | Logs de execução detalhados |
 
 ## Exemplos
 
 ```bash
-# Listar todas as sessoes
+# Listar todas as sessões
 /bear-qa:status --all
 
-# Mostrar status detalhado de uma sessao
+# Mostrar status detalhado de uma sessão
 /bear-qa:status --session=REC-20260130-143022
 
-# Filtrar sessoes em execucao
+# Filtrar sessões em execução
 /bear-qa:status --all --status=running
 
 # Filtrar por escopo
 /bear-qa:status --all --scope=sprint
 
-# Monitoramento ao vivo de uma sessao
+# Monitoramento ao vivo de uma sessão
 /bear-qa:status --session=REC-20260130-143022 --watch
 
-# Saida em YAML
+# Saída em YAML
 /bear-qa:status --session=REC-20260130-143022 --format=yaml
 
-# Saida em JSON (para scripting)
+# Saída em JSON (para scripting)
 /bear-qa:status --all --format=json
 ```
 
-## Estrutura de Saida
+## Estrutura de Saída
 
 ```
 .recette/
 ├── sessions/
 │   ├── REC-20260130-143022/
-│   │   ├── state.yaml          # Estado da sessao (lido por este comando)
-│   │   ├── fix-state.yaml      # Progresso correcoes (se recette-fix executado)
+│   │   ├── state.yaml          # Estado da sessão (lido por este comando)
+│   │   ├── fix-state.yaml      # Progresso correções (se recette-fix executado)
 │   │   ├── screenshots/
 │   │   ├── checkpoints/
 │   │   └── logs/
@@ -262,28 +262,28 @@ Compara duas execuções: diferenças de métricas, erros resolvidos, novos erro
 
 ## Comandos Relacionados
 
-| Comando | Descricao |
+| Comando | Descrição |
 |---------|-----------|
-| `/bear-qa:recette` | Executar testes de aceitacao |
-| `/bear-qa:fix` | Corrigir bugs de uma sessao |
-| `/bear-qa:regression` | Ver testes de regressao |
+| `/bear-qa:recette` | Executar testes de aceitação |
+| `/bear-qa:fix` | Corrigir bugs de uma sessão |
+| `/bear-qa:regression` | Ver testes de regressão |
 | `/bear-qa:status --report` | Gerar relatório (`--report`) |
 
 ## Mensagens de Erro
 
-| Erro | Solucao |
+| Erro | Solução |
 |------|---------|
-| "Nenhuma sessao encontrada" | Execute `/bear-qa:recette` primeiro para criar uma sessao |
-| "Sessao nao encontrada" | Verifique o ID de sessao em `.recette/sessions/` |
-| "Nenhuma sessao corresponde ao filtro" | Ajuste os criterios de filtragem |
+| "Nenhuma sessão encontrada" | Execute `/bear-qa:recette` primeiro para criar uma sessão |
+| "Sessão nao encontrada" | Verifique o ID de sessão em `.recette/sessions/` |
+| "Nenhuma sessão corresponde ao filtro" | Ajuste os critérios de filtragem |
 
-## Melhores Praticas
+## Melhores Práticas
 
-1. **Use --all primeiro** : Obtenha uma visao geral antes de mergulhar em uma sessao
-2. **Monitore com --watch** : Use o modo ao vivo para sessoes em execucao
-3. **Verifique o estado de correcao** : Confirme que os bugs foram corrigidos apos recette-fix
-4. **Use JSON para automacao** : Direcione a saida JSON para outras ferramentas
-5. **Filtre por status** : Concentre-se em sessoes pausadas/falhadas que precisam de atencao
+1. **Use --all primeiro** : Obtenha uma visão geral antes de mergulhar em uma sessão
+2. **Monitore com --watch** : Use o modo ao vivo para sessões em execução
+3. **Verifique o estado de correção** : Confirme que os bugs foram corrigidos apos recette-fix
+4. **Use JSON para automação** : Direcione a saída JSON para outras ferramentas
+5. **Filtre por status** : Concentre-se em sessões pausadas/falhadas que precisam de atenção
 
 ## Próximo passo
 

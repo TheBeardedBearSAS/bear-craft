@@ -497,12 +497,12 @@ const MyForm = () => {
 };
 ```
 
-### 4. Compound Components
+### 4. Compound components
 
 ```typescript
-import { FC, createContext, useContext, ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 
-// Context pour partager l'état
+// Contexte pour partager l'état
 interface TabsContextValue {
   activeTab: string;
   setActiveTab: (tab: string) => void;
@@ -518,57 +518,22 @@ const useTabs = () => {
   return context;
 };
 
-// Composant parent
-interface TabsProps {
-  defaultTab: string;
-  children: ReactNode;
-}
-
-export const Tabs: FC<TabsProps> & {
-  List: typeof TabList;
-  Tab: typeof Tab;
-  Panel: typeof TabPanel;
-} = ({ defaultTab, children }) => {
-  const [activeTab, setActiveTab] = useState(defaultTab);
-
-  return (
-    <TabsContext.Provider value={{ activeTab, setActiveTab }}>
-      {children}
-    </TabsContext.Provider>
-  );
-};
-
 // Sous-composants
-const TabList: FC<{ children: ReactNode }> = ({ children }) => {
-  return <div role="tablist">{children}</div>;
-};
+const TabList = ({ children }: { children: ReactNode }) => (
+  <div role="tablist">{children}</div>
+);
 
-interface TabProps {
-  value: string;
-  children: ReactNode;
-}
-
-const Tab: FC<TabProps> = ({ value, children }) => {
+const Tab = ({ value, children }: { value: string; children: ReactNode }) => {
   const { activeTab, setActiveTab } = useTabs();
-  const isActive = activeTab === value;
 
   return (
-    <button
-      role="tab"
-      aria-selected={isActive}
-      onClick={() => setActiveTab(value)}
-    >
+    <button role="tab" aria-selected={activeTab === value} onClick={() => setActiveTab(value)}>
       {children}
     </button>
   );
 };
 
-interface TabPanelProps {
-  value: string;
-  children: ReactNode;
-}
-
-const TabPanel: FC<TabPanelProps> = ({ value, children }) => {
+const TabPanel = ({ value, children }: { value: string; children: ReactNode }) => {
   const { activeTab } = useTabs();
 
   if (activeTab !== value) return null;
@@ -576,12 +541,21 @@ const TabPanel: FC<TabPanelProps> = ({ value, children }) => {
   return <div role="tabpanel">{children}</div>;
 };
 
-// Attachement des sous-composants
-Tabs.List = TabList;
-Tabs.Tab = Tab;
-Tabs.Panel = TabPanel;
+// Composant parent
+const TabsRoot = ({ defaultTab, children }: { defaultTab: string; children: ReactNode }) => {
+  const [activeTab, setActiveTab] = useState(defaultTab);
 
-// Usage
+  return (
+    <TabsContext value={{ activeTab, setActiveTab }}>
+      {children}
+    </TabsContext>
+  );
+};
+
+// Rattachement des sous-composants
+export const Tabs = Object.assign(TabsRoot, { List: TabList, Tab, Panel: TabPanel });
+
+// Utilisation
 const App = () => (
   <Tabs defaultTab="tab1">
     <Tabs.List>
@@ -594,22 +568,19 @@ const App = () => (
 );
 ```
 
-### 5. Render Props Pattern
+### 5. Pattern Render Props
 
 ```typescript
-interface RenderPropsProps<T> {
+import type { ReactNode } from 'react';
+
+interface DataRendererProps<T> {
   data: T[];
   isLoading: boolean;
   render: (data: T[]) => ReactNode;
   renderLoading?: () => ReactNode;
 }
 
-export function DataRenderer<T>({
-  data,
-  isLoading,
-  render,
-  renderLoading
-}: RenderPropsProps<T>) {
+export function DataRenderer<T>({ data, isLoading, render, renderLoading }: DataRendererProps<T>) {
   if (isLoading) {
     return <>{renderLoading?.() ?? <Spinner />}</>;
   }
@@ -617,9 +588,9 @@ export function DataRenderer<T>({
   return <>{render(data)}</>;
 }
 
-// Usage
+// Utilisation
 const App = () => {
-  const { data, isLoading } = useUsers();
+  const { data = [], isLoading } = useUsers();
 
   return (
     <DataRenderer
@@ -638,71 +609,57 @@ const App = () => {
 };
 ```
 
-## Gestion des Props
+## Gestion des props
 
-### 1. Props Destructuring
+### 1. Déstructuration des props
 
 ```typescript
-// ✅ Bon - Destructuration dans les paramètres
-export const Button: FC<ButtonProps> = ({
-  variant = 'primary',
-  size = 'md',
-  children,
-  ...rest
-}) => {
+// ✅ Bon - Déstructuration dans les paramètres
+export const Button = ({ variant = 'primary', size = 'md', children, ...rest }: ButtonProps) => {
   return <button className={`btn-${variant} btn-${size}`} {...rest}>{children}</button>;
 };
 
 // ❌ Mauvais - Accès via props.
-export const Button: FC<ButtonProps> = (props) => {
-  return (
-    <button className={`btn-${props.variant}`}>
-      {props.children}
-    </button>
-  );
+export const LegacyButton = (props: ButtonProps) => {
+  return <button className={`btn-${props.variant}`}>{props.children}</button>;
 };
 ```
 
-### 2. Rest Props
+### 2. Rest props
 
 ```typescript
+import type { ButtonHTMLAttributes } from 'react';
+
 // Étendre les props HTML natives
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary';
 }
 
-export const Button: FC<ButtonProps> = ({ variant, children, ...rest }) => {
-  return (
-    <button className={`btn-${variant}`} {...rest}>
-      {children}
-    </button>
-  );
+export const Button = ({ variant = 'primary', children, ...rest }: ButtonProps) => {
+  return <button className={`btn-${variant}`} {...rest}>{children}</button>;
 };
 
-// Usage - tous les attributs HTML standards fonctionnent
-<Button variant="primary" onClick={handleClick} disabled aria-label="Submit">
-  Submit
-</Button>
+// Utilisation - tous les attributs HTML standard fonctionnent
+const SubmitButton = () => (
+  <Button variant="primary" type="submit" disabled aria-label="Submit">
+    Submit
+  </Button>
+);
 ```
 
-### 3. Required vs Optional Props
+### 3. Props obligatoires ou optionnelles
 
 ```typescript
-// Props optionnelles avec '?'
+// Les props optionnelles prennent '?'
 interface UserProfileProps {
-  userId: string;           // Required
-  showEmail?: boolean;      // Optional
-  onUpdate?: (user: User) => void;  // Optional
-  className?: string;       // Optional
+  userId: string;                   // Obligatoire
+  showEmail?: boolean;              // Optionnelle
+  onUpdate?: (user: User) => void;  // Optionnelle
+  className?: string;               // Optionnelle
 }
 
-// Avec valeurs par défaut
-export const UserProfile: FC<UserProfileProps> = ({
-  userId,
-  showEmail = false,
-  onUpdate,
-  className = ''
-}) => {
+// Avec des valeurs par défaut
+export const UserProfile = ({ userId, showEmail = false, onUpdate, className = '' }: UserProfileProps) => {
   // ...
 };
 ```
@@ -739,7 +696,7 @@ export { Button } from './Button';
 export type { ButtonProps } from './Button';
 ```
 
-### Composant Complexe
+### Composant complexe
 
 ```
 DataTable/
@@ -787,11 +744,11 @@ export const Button: FC<ButtonProps> = ({ variant, children, ...rest }) => {
 };
 ```
 
-### Documenter les Hooks
+### Documenter les hooks
 
 ```typescript
 /**
- * Hook personnalisé pour gérer l'authentification utilisateur.
+ * Hook personnalisé gérant l'authentification de l'utilisateur.
  *
  * @returns Objet contenant l'état d'authentification et les méthodes
  *
@@ -804,18 +761,18 @@ export const Button: FC<ButtonProps> = ({ variant, children, ...rest }) => {
  * };
  * ```
  *
- * @throws {AuthError} Si les credentials sont invalides
+ * @throws {AuthError} Si les identifiants sont invalides
  */
 export const useAuth = (): UseAuthReturn => {
-  // Implementation
+  // Implémentation
 };
 ```
 
-### Documenter les Types
+### Documenter les types
 
 ```typescript
 /**
- * Représente un utilisateur dans le système.
+ * Représente un utilisateur du système.
  */
 export interface User {
   /** Identifiant unique de l'utilisateur */
@@ -824,7 +781,7 @@ export interface User {
   /** Nom complet de l'utilisateur */
   name: string;
 
-  /** Adresse email (doit être unique) */
+  /** Adresse e-mail (doit être unique) */
   email: string;
 
   /** Rôle de l'utilisateur dans le système */

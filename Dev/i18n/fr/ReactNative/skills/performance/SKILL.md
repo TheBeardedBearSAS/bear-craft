@@ -1,10 +1,10 @@
 ---
 name: performance
-description: Performance Optimization - React Native. Use when optimizing performance or profiling code.
+description: Optimisation des performances - React Native. Use when optimizing performance or profiling code.
 ---
 
-# Performance Optimization - React Native
+# Optimisation des performances - React Native
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ../../references/reactnative/performance.md for detailed documentation.
+Voir ../../references/reactnative/performance.md pour la documentation détaillée.

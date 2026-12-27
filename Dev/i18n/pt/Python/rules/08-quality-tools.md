@@ -4,25 +4,25 @@
 
 ## Ruff - Linter e formatador rápido de Python
 
-### Instalacao
+### Instalação
 
 ```bash
 pip install ruff
-# Ou com pipx para instalacao global
+# Ou com pipx para instalação global
 pipx install ruff
 ```
 
-### Configuracao pyproject.toml
+### Configuração pyproject.toml
 
 ```toml
 [tool.ruff]
-# Versao alvo do Python
+# Versão alvo do Python
 target-version = "py314"
 
 # Comprimento de linha
 line-length = 88
 
-# Diretorios excluidos
+# Diretórios excluídos
 exclude = [
     ".git",
     "__pycache__",
@@ -48,9 +48,9 @@ select = [
     "ARG",    # flake8-unused-arguments
     "SIM",    # flake8-simplify
     "PTH",    # flake8-use-pathlib
-    "ERA",    # eradicate (codigo comentado)
+    "ERA",    # eradicate (código comentado)
     "RUF",    # Regras especificas do Ruff
-    "S",      # flake8-bandit (seguranca)
+    "S",      # flake8-bandit (segurança)
     "T20",    # flake8-print
     "PL",     # Pylint
     "TRY",    # tryceratops
@@ -61,30 +61,30 @@ select = [
 # Regras ignoradas
 ignore = [
     "E501",   # Linha muito longa (tratado pelo formatador)
-    "S101",   # Uso de assert (necessario para testes)
+    "S101",   # Uso de assert (necessário para testes)
     "PLR0913", # Muitos argumentos
 ]
 
-# Excecoes por arquivo
+# Exceções por arquivo
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = [
     "S101",   # Permitir assert em testes
     "ARG",    # Permitir argumentos nao utilizados em fixtures
-    "PLR2004", # Valores magicos em testes
+    "PLR2004", # Valores mágicos em testes
 ]
 "**/migrations/**/*.py" = [
-    "ALL",    # Ignorar migracoes
+    "ALL",    # Ignorar migrações
 ]
 
 [tool.ruff.lint.isort]
-# Configuracao de ordenacao de imports
+# Configuração de ordenação de imports
 known-first-party = ["src", "app"]
 section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
 force-single-line = false
 combine-as-imports = true
 
 [tool.ruff.format]
-# Opcoes de formatacao
+# Opções de formatação
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false
@@ -100,19 +100,19 @@ ruff check .
 # Corrigir problemas auto-corrigiveis
 ruff check --fix .
 
-# Formatar codigo
+# Formatar código
 ruff format .
 
-# Verificar formatacao sem modificar
+# Verificar formatação sem modificar
 ruff format --check .
 
-# Modo de vigilancia para desenvolvimento
+# Modo de vigilância para desenvolvimento
 ruff check --watch .
 ```
 
-## mypy - Verificacao estatica de tipos
+## mypy - Verificação estática de tipos
 
-### Instalacao
+### Instalação
 
 ```bash
 pip install mypy
@@ -120,7 +120,7 @@ pip install mypy
 pip install types-requests types-python-dateutil types-redis
 ```
 
-### Configuracao pyproject.toml
+### Configuração pyproject.toml
 
 ```toml
 [tool.mypy]
@@ -159,10 +159,10 @@ ignore_errors = true
 ### Comandos CLI
 
 ```bash
-# Executar verificacao de tipos
+# Executar verificação de tipos
 mypy src/
 
-# Gerar relatorio
+# Gerar relatório
 mypy src/ --html-report mypy-report
 
 # Verificar arquivo especifico
@@ -174,13 +174,13 @@ mypy --strict src/
 
 ## pytest - Framework de testes
 
-### Instalacao
+### Instalação
 
 ```bash
 pip install pytest pytest-cov pytest-asyncio pytest-xdist httpx
 ```
 
-### Configuracao pyproject.toml
+### Configuração pyproject.toml
 
 ```toml
 [tool.pytest.ini_options]
@@ -224,7 +224,7 @@ pytest --cov=src --cov-report=html
 # Executar arquivo de teste especifico
 pytest tests/test_user.py
 
-# Executar testes que correspondam a um padrao
+# Executar testes que correspondam a um padrão
 pytest -k "test_user"
 
 # Executar em paralelo
@@ -233,13 +233,13 @@ pytest -n auto
 # Executar apenas testes falhados
 pytest --lf
 
-# Saida detalhada
+# Saída detalhada
 pytest -vv
 ```
 
 ## pre-commit - Hooks do Git
 
-### Instalacao
+### Instalação
 
 ```bash
 pip install pre-commit
@@ -312,15 +312,15 @@ pre-commit autoupdate
 git commit --no-verify -m "message"
 ```
 
-## Bandit - Linter de seguranca
+## Bandit - Linter de segurança
 
-### Instalacao
+### Instalação
 
 ```bash
 pip install bandit[toml]
 ```
 
-### Configuracao pyproject.toml
+### Configuração pyproject.toml
 
 ```toml
 [tool.bandit]
@@ -334,19 +334,19 @@ skips = ["*_test.py", "test_*.py"]
 ### Comandos CLI
 
 ```bash
-# Executar analise de seguranca
+# Executar análise de segurança
 bandit -c pyproject.toml -r src/
 
-# Saida para arquivo
+# Saída para arquivo
 bandit -c pyproject.toml -r src/ -f json -o bandit-report.json
 
 # Filtro por severidade
-bandit -c pyproject.toml -r src/ -ll  # Apenas medio e alto
+bandit -c pyproject.toml -r src/ -ll  # Apenas médio e alto
 ```
 
-## Coverage.py - Cobertura de codigo
+## Coverage.py - Cobertura de código
 
-### Configuracao pyproject.toml
+### Configuração pyproject.toml
 
 ```toml
 [tool.coverage.run]
@@ -401,7 +401,7 @@ indent_size = 2
 indent_style = tab
 ```
 
-## Configuracao do VS Code
+## Configuração do VS Code
 
 ### .vscode/settings.json
 
@@ -536,40 +536,40 @@ quality: format lint test security
 	@echo "Todas as verificacoes de qualidade passaram!"
 ```
 
-## Lista de verificacao de qualidade
+## Lista de verificação de qualidade
 
 ### Antes de cada commit
 
-- [ ] Codigo formatado com Ruff
+- [ ] Código formatado com Ruff
 - [ ] Sem erros de linting
 - [ ] Sem erros de tipos (mypy)
 - [ ] Testes passam
-- [ ] Sem problemas de seguranca (bandit)
+- [ ] Sem problemas de segurança (bandit)
 - [ ] Mensagem de commit segue Conventional Commits
 
 ### Antes de cada push
 
 - [ ] Todos os testes passam
 - [ ] Cobertura >= 80%
-- [ ] Sem TODO/FIXME no codigo commitado
-- [ ] Documentacao atualizada
+- [ ] Sem TODO/FIXME no código commitado
+- [ ] Documentação atualizada
 
-### Objetivos de metricas de qualidade
+### Objetivos de métricas de qualidade
 
 - **Cobertura de testes**: >= 80%
 - **Cobertura de tipos**: 100%
 - **Erros de linting**: 0
-- **Problemas de seguranca**: 0
-- **Complexidade ciclomatica**: < 10 por funcao
+- **Problemas de segurança**: 0
+- **Complexidade ciclomática**: < 10 por função
 
-## Conclusao
+## Conclusão
 
 As ferramentas de qualidade permitem:
 
-1. **Consistencia**: Codigo uniforme em toda a equipe
-2. **Qualidade**: Deteccao precoce de erros
-3. **Seguranca**: Deteccao de vulnerabilidades
-4. **Manutenibilidade**: Codigo facil de manter
-5. **Confianca**: Deploy com confianca
+1. **Consistência**: Código uniforme em toda a equipe
+2. **Qualidade**: Detecção precoce de erros
+3. **Segurança**: Detecção de vulnerabilidades
+4. **Manutenibilidade**: Código fácil de manter
+5. **Confiança**: Deploy com confiança
 
-**Regra de ouro**: A qualidade do codigo deve ser automatizada e nao negociavel.
+**Regra de ouro**: A qualidade do código deve ser automatizada e nao negociável.

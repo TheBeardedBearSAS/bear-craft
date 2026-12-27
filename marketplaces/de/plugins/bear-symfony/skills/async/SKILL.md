@@ -5,6 +5,6 @@ description: "Regel 10: Async-First mit Symfony Messenger. Use when working with
 
 # Regel 10: Async-First mit Symfony Messenger
 
-This skill provides guidelines and best practices.
+Dieser Skill enthält Richtlinien und Best Practices.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/async.md for detailed documentation.
+Die ausführliche Dokumentation steht in ${CLAUDE_PLUGIN_ROOT}/references/symfony/async.md.

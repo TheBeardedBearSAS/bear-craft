@@ -10,13 +10,13 @@
 ### Structure du projet
 ```
 src/
-├── Domain/           # Logique metier (aucune dependance externe)
+├── Domain/           # Logique métier (aucune dépendance externe)
 │   ├── Entities/     # Aggregates roots
 │   ├── ValueObjects/ # Types immuables
 │   ├── Events/       # Domain events
 │   └── Interfaces/   # Contrats repositories
 ├── Application/      # Use cases, CQRS
-│   ├── Commands/     # Operations d'ecriture
+│   ├── Commands/     # Operations d'écriture
 │   ├── Queries/      # Operations de lecture
 │   └── Behaviors/    # Pipeline MediatR
 ├── Infrastructure/   # Concerns externes
@@ -29,60 +29,60 @@ src/
 ## Pourquoi (Objectif & Organisation)
 
 ### Architecture: Clean Architecture + CQRS + DDD
-- **Domain**: Modeles riches, aggregates, value objects
+- **Domain**: Modèles riches, aggregates, value objects
 - **Application**: Orchestration via MediatR
 - **Infrastructure**: EF Core, services externes
 - **WebAPI**: Minimal API ou Controllers
 
 Voir `.claude/references/csharp/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Analyse avant code | Consulter `rules/01-workflow-analysis.md` |
 | Nullable refs | `<Nullable>enable</Nullable>` |
-| CancellationToken | Toujours passer aux methodes async |
+| CancellationToken | Toujours passer aux méthodes async |
 | Coverage 80%+ | Domain et Application prioritaires |
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
 dotnet build           # Build
 dotnet run             # Run
 dotnet watch run       # Hot reload
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
 dotnet test                              # Tests
 dotnet test --collect:"XPlat Code Coverage" # Coverage
 dotnet format --verify-no-changes        # Format check
 ```
 
-### Base de donnees
+### Base de données
 ```bash
-dotnet ef migrations add [Name]          # Creer migration
+dotnet ef migrations add [Name]          # Créer migration
 dotnet ef database update                # Appliquer migrations
 ```
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
 2. **TDD** - Test first (xUnit + FluentAssertions)
-3. **Qualite** - `dotnet build -warnaserror && dotnet test`
+3. **Qualité** - `dotnet build -warnaserror && dotnet test`
 4. **Commit** - Conventional Commits
 
 ## Commandes disponibles
 
-- `/bear-csharp:check all` - Audit conformite complet
+- `/bear-csharp:check all` - Audit conformité complet
 - `/bear-csharp:check architecture` - Validation architecture
-- `/bear-csharp:check code-quality` - Analyse qualite code
+- `/bear-csharp:check code-quality` - Analyse qualité code
 - `/bear-csharp:check testing` - Analyse couverture tests
-- `/bear-csharp:check security` - Audit securite (OWASP)
-- `/bear-csharp:generate-feature` - Generer feature CQRS
+- `/bear-csharp:check security` - Audit sécurité (OWASP)
+- `/bear-csharp:generate-feature` - Générer feature CQRS
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -91,11 +91,11 @@ dotnet ef database update                # Appliquer migrations
 | Standards | `.claude/references/csharp/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 | Aspire | `.claude/references/csharp/aspire.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Cette section est preservee lors des mises a jour -->
 

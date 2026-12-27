@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Ce document couvre les outils essentiels pour le développement React Native avec Expo.
+This document covers the essential tools for React Native development with Expo.
 
 ---
 
@@ -60,11 +60,11 @@ npx expo
 ### Commandes Essentielles
 
 ```bash
-# Créer nouveau projet
+# Create a new project
 npx create-expo-app my-app --template
 npx create-expo-app my-app --template blank-typescript
 
-# Démarrer dev server
+# Start the dev server
 npx expo start
 npx expo start --clear  # Clear cache
 npx expo start --tunnel # Expose via tunnel (LAN)
@@ -387,9 +387,9 @@ npx expo install expo-camera@latest
 ## Checklist Tooling
 
 - [ ] Node.js >= 22.13 installed
-- [ ] Expo CLI installé
-- [ ] EAS CLI configuré
-- [ ] Metro config optimisé
+- [ ] Expo CLI installed
+- [ ] EAS CLI configured
+- [ ] Metro config optimized
 - [ ] Debugger configured (React Native DevTools — default since RN 0.85+, no flag required, press `j` in Metro or use dev menu)
 - [ ] Metro TLS configured if local HTTPS required (deep links, secure origins)
 - [ ] VS Code extensions installed

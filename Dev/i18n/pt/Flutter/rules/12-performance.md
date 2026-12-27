@@ -1,6 +1,6 @@
 # Performance Flutter
 
-## const Widgets
+## Widgets const
 
 ```dart
 // BOM - const
@@ -162,7 +162,7 @@ class _MyTabState extends State<MyTab>
 
 ---
 
-## DevTools Profiling
+## Profiling com DevTools
 
 ```bash
 # 1. Executar app em modo profile
@@ -197,10 +197,10 @@ MaterialApp(
 
 ---
 
-## Lazy Loading & Code Splitting
+## Lazy loading e code splitting
 
 ```dart
-// Deferred loading
+// Carregamento adiado
 import 'package:myapp/heavy_feature.dart' deferred as heavy;
 
 // Carregar quando necessário

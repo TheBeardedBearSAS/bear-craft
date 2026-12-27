@@ -1,18 +1,18 @@
-# Règle 04 : Value Objects
+# Regra 04: Value Objects
 
-## Définition
+## Definição
 
-Un Value Object représente un concept métier **immuable** et **sans identité**. Deux VOs avec les mêmes valeurs sont considérés égaux.
+Um Value Object representa um conceito de negócio **imutável** e **sem identidade**. Dois VOs com os mesmos valores são considerados iguais.
 
-## Caractéristiques obligatoires
+## Características obrigatórias
 
-1. **Immutable** - Aucune modification après création
-2. **Final + Readonly** - Classes non extensibles
-3. **Validation dans constructeur** - Fail-fast
-4. **Égalité par valeur** - Méthode `equals()`
-5. **Type-safe** - Pas de valeurs primitives dans Domain
+1. **Imutável** - Nenhuma modificação após a criação
+2. **Final + Readonly** - Classes não extensíveis
+3. **Validação no construtor** - Fail-fast
+4. **Igualdade por valor** - Método `equals()`
+5. **Type-safe** - Sem valores primitivos no Domain
 
-## Template de base
+## Template base
 
 ```php
 <?php
@@ -69,10 +69,10 @@ final readonly class Email
 }
 ```
 
-## Value Objects courants
+## Value Objects comuns
 
 ### 1. Email
-Voir template ci-dessus
+Ver o template acima
 
 ### 2. Money
 
@@ -80,7 +80,7 @@ Voir template ci-dessus
 final readonly class Money
 {
     public function __construct(
-        private int $amountInCents,  // Stocker en centimes !
+        private int $amountInCents,  // Armazenar em centavos!
         private Currency $currency
     ) {
         if ($amountInCents < 0) {
@@ -171,7 +171,7 @@ enum Currency: string
 }
 ```
 
-### 3. IDs typés (UUID)
+### 3. IDs tipados (UUID)
 
 ```php
 final readonly class ClientId
@@ -236,7 +236,7 @@ final readonly class PhoneNumber
 
     public function getFormattedForCountry(Country $country): string
     {
-        // Logique de formatage par pays
+        // Lógica de formatação por país
         return match ($country) {
             Country::FR => $this->formatFrench(),
             Country::DE => $this->formatGerman(),
@@ -251,7 +251,7 @@ final readonly class PhoneNumber
 
     private static function normalize(string $value): string
     {
-        // Retirer espaces, tirets, parenthèses
+        // Remover espaços, hifens e parênteses
         return preg_replace('/[^0-9+]/', '', $value);
     }
 
@@ -318,7 +318,7 @@ final readonly class PostalCode
 }
 ```
 
-### 6. CompanyIdentifier (SIRET/TVA)
+### 6. CompanyIdentifier (SIRET/IVA)
 
 ```php
 final readonly class CompanyIdentifier
@@ -378,18 +378,18 @@ final readonly class CompanyIdentifier
 
     private function validateSiret(): void
     {
-        // Algorithme Luhn pour SIRET français
+        // Algoritmo de Luhn para o SIRET francês
         if (!preg_match('/^[0-9]{14}$/', $this->value)) {
             throw new InvalidSiretException($this->value);
         }
 
-        // Calcul checksum Luhn
+        // Cálculo do checksum de Luhn
         // ...
     }
 
     private function validateVAT(): void
     {
-        // Validation par pays
+        // Validação por país
         $pattern = match ($this->country) {
             Country::FR => '/^FR[0-9A-Z]{2}[0-9]{9}$/',
             Country::DE => '/^DE[0-9]{9}$/',
@@ -410,7 +410,7 @@ enum CompanyIdentifierType
 }
 ```
 
-## Collections de Value Objects
+## Coleções de Value Objects
 
 ```php
 final readonly class EmailCollection
@@ -510,7 +510,7 @@ final class EmailType extends StringType
 }
 ```
 
-Enregistrement :
+Registro:
 ```yaml
 # config/packages/doctrine.yaml
 doctrine:
@@ -524,12 +524,12 @@ doctrine:
 ## Checklist Value Objects
 
 - [ ] Classe `final readonly`
-- [ ] Validation dans le constructeur
-- [ ] Factory method `fromXxx()` statique
-- [ ] Méthode `getValue()` ou getters spécifiques
-- [ ] Méthode `equals()` pour comparaison
-- [ ] Méthode `__toString()` si pertinent
-- [ ] Aucun setter (immutabilité)
-- [ ] Type Doctrine custom créé
-- [ ] Tests unitaires couvrant validation
-- [ ] Documentation des formats attendus
+- [ ] Validação no construtor
+- [ ] Factory method `fromXxx()` estático
+- [ ] Método `getValue()` ou getters específicos
+- [ ] Método `equals()` para comparação
+- [ ] Método `__toString()` se for relevante
+- [ ] Nenhum setter (imutabilidade)
+- [ ] Tipo Doctrine customizado criado
+- [ ] Testes unitários cobrindo a validação
+- [ ] Documentação dos formatos esperados

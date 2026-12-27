@@ -1,10 +1,10 @@
 ---
 name: security-react
-description: React Security. Use when reviewing security, implementing auth, or hardening code.
+description: React-Sicherheit. Use when reviewing security, implementing auth, or hardening code.
 ---
 
-# React Security
+# React-Sicherheit
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ../../references/react/security.md for detailed documentation.
+Ausführliche Dokumentation siehe ../../references/react/security.md.

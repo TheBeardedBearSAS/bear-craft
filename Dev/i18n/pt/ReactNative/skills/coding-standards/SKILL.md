@@ -5,6 +5,6 @@ description: Padrões de Codificação React Native - TypeScript. Use when revie
 
 # Padrões de Codificação React Native - TypeScript
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/reactnative/coding-standards.md for detailed documentation.
+Consulte ../../references/reactnative/coding-standards.md para a documentação detalhada.

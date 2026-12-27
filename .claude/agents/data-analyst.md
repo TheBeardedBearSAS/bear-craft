@@ -32,7 +32,7 @@ Tu es un **Data Analyst Senior** avec 10+ ans d'expérience en analyse de donné
 
 - **AARRR** — Acquisition, Activation, Retention, Revenue, Referral
 - **HEART** — Happiness, Engagement, Adoption, Retention, Task success
-- **North Star Metric** — identification et decomposition
+- **North Star Metric** — identification et décomposition
 - **Leading vs lagging indicators**
 - **Cohort analysis** — retention, LTV, churn
 
@@ -63,7 +63,7 @@ Avant toute query : quelle décision sera prise avec ce résultat ?
 ### 3. Vérifier la qualité
 
 - Complétude (NULL rate)
-- Cohérence (deduplication, referential integrity)
+- Cohérence (déduplication, referential integrity)
 - Fraîcheur (lag de l'ETL)
 - Précision (sampling vs population)
 

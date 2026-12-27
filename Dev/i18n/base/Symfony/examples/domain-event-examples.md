@@ -1,57 +1,57 @@
-# Exemples de Domain Events - Atoll Tourisme
+# Domain Event Examples
 
-## Vue d'ensemble
+## Overview
 
-Ce document présente des **implémentations complètes** de Domain Events et leurs Event Handlers pour le projet Atoll Tourisme.
+This document presents **complete implementations** of Domain Events and their Event Handlers for the Acme Travel project.
 
-> **Références:**
-> - `.claude/references/symfony/ddd-patterns.md` - Patterns DDD
+> **References:**
+> - `.claude/references/symfony/ddd-patterns.md` - DDD patterns
 > - `.claude/references/symfony/architecture.md` - Architecture
 > - `.claude/examples/aggregate-examples.md` - Aggregates
 
 ---
 
-## Table des matières
+## Table of Contents
 
-1. [Principes des Domain Events](#principes-des-domain-events)
-2. [Interface DomainEvent](#interface-domainevent)
-3. [Events Reservation](#events-reservation)
-4. [Events Catalog](#events-catalog)
-5. [Events Notification](#events-notification)
+1. [Domain Event Principles](#domain-event-principles)
+2. [DomainEvent Interface](#domainevent-interface)
+3. [Reservation Events](#reservation-events)
+4. [Catalog Events](#catalog-events)
+5. [Notification Events](#notification-events)
 6. [Event Handlers](#event-handlers)
-7. [Intégration Symfony EventDispatcher](#intégration-symfony-eventdispatcher)
-8. [Workflow complet](#workflow-complet)
+7. [Symfony EventDispatcher Integration](#symfony-eventdispatcher-integration)
+8. [Complete workflow](#complete-workflow)
 
 ---
 
-## Principes des Domain Events
+## Domain Event Principles
 
-### Caractéristiques obligatoires
+### Mandatory Characteristics
 
-1. **Immutabilité:** `readonly` class
-2. **Passé:** Nommé avec verbe au passé (ReservationCreated, not CreateReservation)
-3. **Timestamp:** Propriété `occurredOn` (\DateTimeImmutable)
-4. **Données essentielles:** Seulement les données nécessaires
-5. **Pas de logique métier:** Juste un DTO
+1. **Immutability:** `readonly` class
+2. **Past tense:** Named with a past-tense verb (ReservationCreated, not CreateReservation)
+3. **Timestamp:** `occurredOn` property (\DateTimeImmutable)
+4. **Essential data:** Only the necessary data
+5. **No business logic:** Just a DTO
 
-### Quand créer un Domain Event?
+### When to Create a Domain Event?
 
-- ✅ Changement d'état important de l'Aggregate
-- ✅ Événement intéressant pour d'autres Bounded Contexts
-- ✅ Déclencheur de processus asynchrone (email, notification)
-- ✅ Audit/traçabilité
+- ✅ Significant state change of the Aggregate
+- ✅ Event of interest to other Bounded Contexts
+- ✅ Trigger of an asynchronous process (email, notification)
+- ✅ Audit/traceability
 
-### Quand NE PAS créer de Domain Event?
+### When NOT to Create a Domain Event?
 
 - ❌ Simple getter/setter
-- ❌ Changement purement technique
-- ❌ Modification interne à l'Aggregate sans impact externe
+- ❌ Purely technical change
+- ❌ Change internal to the Aggregate with no external impact
 
 ---
 
-## Interface DomainEvent
+## DomainEvent Interface
 
-**Localisation:** `src/Domain/Shared/Interface/DomainEventInterface.php`
+**Location:** `src/Domain/Shared/Interface/DomainEventInterface.php`
 
 ```php
 <?php
@@ -61,12 +61,12 @@ declare(strict_types=1);
 namespace App\Domain\Shared\Interface;
 
 /**
- * Interface pour tous les Domain Events
+ * Interface for all Domain Events
  */
 interface DomainEventInterface
 {
     /**
-     * Date/heure de survenance de l'événement
+     * Date/time at which the event occurred
      */
     public function getOccurredOn(): \DateTimeImmutable;
 }
@@ -74,18 +74,18 @@ interface DomainEventInterface
 
 ---
 
-## Events Reservation
+## Reservation Events
 
 ### ReservationCreatedEvent
 
-**Localisation:** `src/Domain/Reservation/Event/ReservationCreatedEvent.php`
+**Location:** `src/Domain/Reservation/Event/ReservationCreatedEvent.php`
 
-**Déclenché:** Lors de la création d'une nouvelle réservation
+**Triggered:** When a new booking is created
 
 **Handlers:**
-- Envoyer email de confirmation au client
-- Notifier admin d'une nouvelle réservation
-- Mettre à jour statistiques
+- Send a confirmation email to the customer
+- Notify the admin of a new booking
+- Update statistics
 
 ```php
 <?php
@@ -133,15 +133,15 @@ final readonly class ReservationCreatedEvent implements DomainEventInterface
 
 ### ReservationConfirmedEvent
 
-**Localisation:** `src/Domain/Reservation/Event/ReservationConfirmedEvent.php`
+**Location:** `src/Domain/Reservation/Event/ReservationConfirmedEvent.php`
 
-**Déclenché:** Lors de la confirmation d'une réservation par l'admin
+**Triggered:** When the admin confirms a booking
 
 **Handlers:**
-- Envoyer email de confirmation au client avec détails
-- Mettre à jour capacité du séjour
-- Créer facture
-- Déclencher processus paiement
+- Send a confirmation email with details to the customer
+- Update the trip capacity
+- Create the invoice
+- Trigger the payment process
 
 ```php
 <?php
@@ -189,15 +189,15 @@ final readonly class ReservationConfirmedEvent implements DomainEventInterface
 
 ### ReservationCancelledEvent
 
-**Localisation:** `src/Domain/Reservation/Event/ReservationCancelledEvent.php`
+**Location:** `src/Domain/Reservation/Event/ReservationCancelledEvent.php`
 
-**Déclenché:** Lors de l'annulation d'une réservation
+**Triggered:** When a booking is cancelled
 
 **Handlers:**
-- Envoyer email d'annulation au client
-- Libérer places dans le séjour
-- Notifier admin
-- Déclencher remboursement si applicable
+- Send a cancellation email to the customer
+- Release places on the trip
+- Notify the admin
+- Trigger a refund if applicable
 
 ```php
 <?php
@@ -238,13 +238,13 @@ final readonly class ReservationCancelledEvent implements DomainEventInterface
 
 ### ParticipantAddedEvent
 
-**Localisation:** `src/Domain/Reservation/Event/ParticipantAddedEvent.php`
+**Location:** `src/Domain/Reservation/Event/ParticipantAddedEvent.php`
 
-**Déclenché:** Ajout d'un participant à une réservation
+**Triggered:** A participant is added to a booking
 
 **Handlers:**
-- Recalculer prix total
-- Vérifier capacité séjour
+- Recalculate the total price
+- Check the trip capacity
 
 ```php
 <?php
@@ -286,12 +286,12 @@ final readonly class ParticipantAddedEvent implements DomainEventInterface
 
 ### ParticipantRemovedEvent
 
-**Localisation:** `src/Domain/Reservation/Event/ParticipantRemovedEvent.php`
+**Location:** `src/Domain/Reservation/Event/ParticipantRemovedEvent.php`
 
-**Déclenché:** Suppression d'un participant d'une réservation
+**Triggered:** A participant is removed from a booking
 
 **Handlers:**
-- Recalculer prix total
+- Recalculate the total price
 
 ```php
 <?php
@@ -331,18 +331,18 @@ final readonly class ParticipantRemovedEvent implements DomainEventInterface
 
 ---
 
-## Events Catalog
+## Catalog Events
 
 ### SejourPublishedEvent
 
-**Localisation:** `src/Domain/Catalog/Event/SejourPublishedEvent.php`
+**Location:** `src/Domain/Catalog/Event/SejourPublishedEvent.php`
 
-**Déclenché:** Publication d'un nouveau séjour
+**Triggered:** A new trip is published
 
 **Handlers:**
-- Invalider cache catalogue
-- Envoyer newsletter aux abonnés
-- Mettre à jour sitemap
+- Invalidate the catalog cache
+- Send the newsletter to subscribers
+- Update the sitemap
 
 ```php
 <?php
@@ -388,13 +388,13 @@ final readonly class SejourPublishedEvent implements DomainEventInterface
 
 ### SejourUnpublishedEvent
 
-**Localisation:** `src/Domain/Catalog/Event/SejourUnpublishedEvent.php`
+**Location:** `src/Domain/Catalog/Event/SejourUnpublishedEvent.php`
 
-**Déclenché:** Retrait d'un séjour de la vente
+**Triggered:** A trip is withdrawn from sale
 
 **Handlers:**
-- Invalider cache
-- Notifier clients avec réservations EN_ATTENTE
+- Invalidate the cache
+- Notify customers with EN_ATTENTE bookings
 
 ```php
 <?php
@@ -434,13 +434,13 @@ final readonly class SejourUnpublishedEvent implements DomainEventInterface
 
 ### SejourCapacityChangedEvent
 
-**Localisation:** `src/Domain/Catalog/Event/SejourCapacityChangedEvent.php`
+**Location:** `src/Domain/Catalog/Event/SejourCapacityChangedEvent.php`
 
-**Déclenché:** Modification de la capacité d'un séjour
+**Triggered:** The capacity of a trip changes
 
 **Handlers:**
-- Invalider cache
-- Notifier clients sur liste d'attente si augmentation
+- Invalidate the cache
+- Notify customers on the waiting list if it increases
 
 ```php
 <?php
@@ -489,17 +489,17 @@ final readonly class SejourCapacityChangedEvent implements DomainEventInterface
 
 ---
 
-## Events Notification
+## Notification Events
 
 ### NotificationSentEvent
 
-**Localisation:** `src/Domain/Notification/Event/NotificationSentEvent.php`
+**Location:** `src/Domain/Notification/Event/NotificationSentEvent.php`
 
-**Déclenché:** Envoi réussi d'une notification
+**Triggered:** A notification is sent successfully
 
 **Handlers:**
-- Logger pour audit
-- Mettre à jour statistiques d'envoi
+- Log for audit
+- Update delivery statistics
 
 ```php
 <?php
@@ -553,14 +553,14 @@ final readonly class NotificationSentEvent implements DomainEventInterface
 
 ### NotificationFailedEvent
 
-**Localisation:** `src/Domain/Notification/Event/NotificationFailedEvent.php`
+**Location:** `src/Domain/Notification/Event/NotificationFailedEvent.php`
 
-**Déclenché:** Échec d'envoi d'une notification
+**Triggered:** A notification fails to send
 
 **Handlers:**
-- Logger erreur
-- Programmer ré-essai
-- Alerter admin si échecs multiples
+- Log the error
+- Schedule a retry
+- Alert the admin in case of repeated failures
 
 ```php
 <?php
@@ -616,9 +616,9 @@ final readonly class NotificationFailedEvent implements DomainEventInterface
 
 ### SendConfirmationEmailOnReservationCreated
 
-**Localisation:** `src/Application/Reservation/EventHandler/SendConfirmationEmailOnReservationCreated.php`
+**Location:** `src/Application/Reservation/EventHandler/SendConfirmationEmailOnReservationCreated.php`
 
-**Responsabilité:** Envoyer email de confirmation au client après création réservation
+**Responsibility:** Send a confirmation email to the customer after a booking is created
 
 ```php
 <?php
@@ -634,7 +634,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 /**
- * Event Handler: Envoyer email de confirmation client
+ * Event Handler: Send a confirmation email to the customer
  */
 #[AsMessageHandler]
 final readonly class SendConfirmationEmailOnReservationCreated
@@ -653,10 +653,10 @@ final readonly class SendConfirmationEmailOnReservationCreated
         ]);
 
         try {
-            // Récupérer la réservation complète
+            // Retrieve the complete booking
             $reservation = $this->reservationRepository->findById($event->getReservationId());
 
-            // Envoyer email de confirmation au client
+            // Send the confirmation email to the customer
             $this->notificationService->sendReservationCreatedConfirmation($reservation);
 
             $this->logger->info('Confirmation email sent successfully', [
@@ -669,7 +669,7 @@ final readonly class SendConfirmationEmailOnReservationCreated
                 'error' => $e->getMessage(),
             ]);
 
-            // Ne pas re-throw: l'échec d'envoi d'email ne doit pas bloquer la réservation
+            // Do not re-throw: a failed email must not block the booking
         }
     }
 }
@@ -679,9 +679,9 @@ final readonly class SendConfirmationEmailOnReservationCreated
 
 ### SendAdminNotificationOnReservationCreated
 
-**Localisation:** `src/Application/Reservation/EventHandler/SendAdminNotificationOnReservationCreated.php`
+**Location:** `src/Application/Reservation/EventHandler/SendAdminNotificationOnReservationCreated.php`
 
-**Responsabilité:** Notifier admin d'une nouvelle réservation
+**Responsibility:** Notify the admin of a new booking
 
 ```php
 <?php
@@ -697,7 +697,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 /**
- * Event Handler: Notifier admin nouvelle réservation
+ * Event Handler: Notify the admin of a new booking
  */
 #[AsMessageHandler]
 final readonly class SendAdminNotificationOnReservationCreated
@@ -713,7 +713,7 @@ final readonly class SendAdminNotificationOnReservationCreated
         try {
             $reservation = $this->reservationRepository->findById($event->getReservationId());
 
-            // Envoyer notification admin
+            // Send the admin notification
             $this->notificationService->sendAdminNewReservationNotification($reservation);
 
             $this->logger->info('Admin notification sent', [
@@ -733,9 +733,9 @@ final readonly class SendAdminNotificationOnReservationCreated
 
 ### UpdateSejourCapacityOnReservationConfirmed
 
-**Localisation:** `src/Application/Reservation/EventHandler/UpdateSejourCapacityOnReservationConfirmed.php`
+**Location:** `src/Application/Reservation/EventHandler/UpdateSejourCapacityOnReservationConfirmed.php`
 
-**Responsabilité:** Décrémenter capacité du séjour après confirmation
+**Responsibility:** Decrement the trip capacity after confirmation
 
 ```php
 <?php
@@ -750,7 +750,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 /**
- * Event Handler: Mettre à jour capacité séjour
+ * Event Handler: Update the trip capacity
  */
 #[AsMessageHandler]
 final readonly class UpdateSejourCapacityOnReservationConfirmed
@@ -768,8 +768,8 @@ final readonly class UpdateSejourCapacityOnReservationConfirmed
         ]);
 
         try {
-            // Note: Nécessite récupération de sejourId depuis Reservation
-            // (via repository ou ajout sejourId dans l'event)
+            // Note: requires retrieving sejourId from Reservation
+            // (via the repository, or by adding sejourId to the event)
 
             // $sejour = $this->sejourRepository->findById($sejourId);
             // $sejour->decrementAvailableCapacity($event->getParticipantCount());
@@ -781,7 +781,7 @@ final readonly class UpdateSejourCapacityOnReservationConfirmed
                 'error' => $e->getMessage(),
             ]);
 
-            // Re-throw: la capacité DOIT être mise à jour
+            // Re-throw: the capacity MUST be updated
             throw $e;
         }
     }
@@ -792,9 +792,9 @@ final readonly class UpdateSejourCapacityOnReservationConfirmed
 
 ### UpdateStatisticsOnReservationCreated
 
-**Localisation:** `src/Application/Reservation/EventHandler/UpdateStatisticsOnReservationCreated.php`
+**Location:** `src/Application/Reservation/EventHandler/UpdateStatisticsOnReservationCreated.php`
 
-**Responsabilité:** Mettre à jour statistiques (dashboard, métriques)
+**Responsibility:** Update statistics (dashboard, metrics)
 
 ```php
 <?php
@@ -808,14 +808,14 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 /**
- * Event Handler: Mettre à jour statistiques
+ * Event Handler: Update statistics
  */
 #[AsMessageHandler]
 final readonly class UpdateStatisticsOnReservationCreated
 {
     public function __construct(
         private LoggerInterface $logger,
-        // private StatisticsServiceInterface $statisticsService, // Futur
+        // private StatisticsServiceInterface $statisticsService, // Future
     ) {}
 
     public function __invoke(ReservationCreatedEvent $event): void
@@ -825,9 +825,9 @@ final readonly class UpdateStatisticsOnReservationCreated
         ]);
 
         try {
-            // Incrémenter compteurs
-            // - Nombre de réservations aujourd'hui
-            // - Nombre de réservations par séjour
+            // Increment counters
+            // - Number of bookings today
+            // - Number of bookings per trip
             // - etc.
 
             // $this->statisticsService->incrementReservationCount($event->getSejourId());
@@ -838,7 +838,7 @@ final readonly class UpdateStatisticsOnReservationCreated
                 'error' => $e->getMessage(),
             ]);
 
-            // Ne pas re-throw: statistiques non critiques
+            // Do not re-throw: statistics are not critical
         }
     }
 }
@@ -848,9 +848,9 @@ final readonly class UpdateStatisticsOnReservationCreated
 
 ### InvalidateCacheOnSejourPublished
 
-**Localisation:** `src/Application/Catalog/EventHandler/InvalidateCacheOnSejourPublished.php`
+**Location:** `src/Application/Catalog/EventHandler/InvalidateCacheOnSejourPublished.php`
 
-**Responsabilité:** Invalider cache catalogue après publication séjour
+**Responsibility:** Invalidate the catalog cache after a trip is published
 
 ```php
 <?php
@@ -865,7 +865,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 /**
- * Event Handler: Invalider cache catalogue
+ * Event Handler: Invalidate the catalog cache
  */
 #[AsMessageHandler]
 final readonly class InvalidateCacheOnSejourPublished
@@ -882,10 +882,10 @@ final readonly class InvalidateCacheOnSejourPublished
         ]);
 
         try {
-            // Invalider cache liste séjours
+            // Invalidate the trip list cache
             $this->cache->deleteItem('sejours_list');
 
-            // Invalider cache détails séjour
+            // Invalidate the trip details cache
             $this->cache->deleteItem('sejour_' . $event->getSejourId());
 
             $this->logger->info('Cache invalidated successfully');
@@ -900,11 +900,11 @@ final readonly class InvalidateCacheOnSejourPublished
 
 ---
 
-## Intégration Symfony EventDispatcher
+## Symfony EventDispatcher Integration
 
-### Configuration services.yaml
+### services.yaml Configuration
 
-**Localisation:** `config/services.yaml`
+**Location:** `config/services.yaml`
 
 ```yaml
 services:
@@ -917,7 +917,7 @@ services:
 
 ### EventBus Adapter
 
-**Localisation:** `src/Infrastructure/EventBus/SymfonyEventBusAdapter.php`
+**Location:** `src/Infrastructure/EventBus/SymfonyEventBusAdapter.php`
 
 ```php
 <?php
@@ -930,7 +930,7 @@ use App\Domain\Shared\Interface\DomainEventInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 /**
- * Adapter Symfony Messenger pour Domain Events
+ * Symfony Messenger adapter for Domain Events
  */
 final readonly class SymfonyEventBusAdapter
 {
@@ -957,52 +957,52 @@ final readonly class SymfonyEventBusAdapter
 
 ---
 
-## Workflow complet
+## Complete Workflow
 
-### 1. Création d'une réservation
+### 1. Creating a Booking
 
 ```php
 // Use Case: CreateReservationUseCase
 
 public function execute(CreateReservationCommand $command): ReservationId
 {
-    // 1. Créer l'Aggregate
+    // 1. Create the Aggregate
     $reservation = Reservation::create(...);
-    // → Enregistre ReservationCreatedEvent
+    // → Records ReservationCreatedEvent
 
-    // 2. Ajouter participants
+    // 2. Add participants
     foreach ($command->participants as $data) {
         $participant = Participant::create(...);
         $reservation->addParticipant($participant);
-        // → Enregistre ParticipantAddedEvent
+        // → Records ParticipantAddedEvent
     }
 
-    // 3. Calculer prix
+    // 3. Calculate the price
     $totalAmount = $this->pricingService->calculateTotalPrice($reservation);
     $reservation->setTotalAmount($totalAmount);
 
-    // 4. Sauvegarder
+    // 4. Save
     $this->reservationRepository->save($reservation);
 
-    // 5. Dispatcher événements
+    // 5. Dispatch events
     foreach ($reservation->pullDomainEvents() as $event) {
         $this->eventBus->dispatch($event);
-        // → ReservationCreatedEvent dispatché
-        // → ParticipantAddedEvent x N dispatchés
+        // → ReservationCreatedEvent dispatched
+        // → ParticipantAddedEvent x N dispatched
     }
 
     return $reservation->getId();
 }
 ```
 
-### 2. Traitement asynchrone (Symfony Messenger)
+### 2. Asynchronous Processing (Symfony Messenger)
 
 ```
-ReservationCreatedEvent dispatché
+ReservationCreatedEvent dispatched
     ↓
 Symfony Messenger Queue
     ↓
-Event Handlers (parallèle):
+Event Handlers (in parallel):
     ├─> SendConfirmationEmailOnReservationCreated
     │   └─> Envoie email client
     │
@@ -1010,12 +1010,12 @@ Event Handlers (parallèle):
     │   └─> Envoie email admin
     │
     └─> UpdateStatisticsOnReservationCreated
-        └─> Met à jour compteurs
+        └─> Updates counters
 ```
 
-### 3. Configuration Messenger
+### 3. Messenger Configuration
 
-**Localisation:** `config/packages/messenger.yaml`
+**Location:** `config/packages/messenger.yaml`
 
 ```yaml
 framework:
@@ -1023,7 +1023,7 @@ framework:
         failure_transport: failed
 
         transports:
-            # Transport asynchrone (Redis/RabbitMQ/Doctrine)
+            # Asynchronous transport (Redis/RabbitMQ/Doctrine)
             async:
                 dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
                 retry_strategy:
@@ -1031,19 +1031,19 @@ framework:
                     delay: 1000
                     multiplier: 2
 
-            # Transport synchrone pour events critiques
+            # Synchronous transport for critical events
             sync: 'sync://'
 
-            # Transport failed messages
+            # Failed messages transport
             failed: 'doctrine://default?queue_name=failed'
 
         routing:
-            # Domain Events → Asynchrone
+            # Domain Events → Asynchronous
             App\Domain\Reservation\Event\ReservationCreatedEvent: async
             App\Domain\Reservation\Event\ReservationConfirmedEvent: async
             App\Domain\Reservation\Event\ReservationCancelledEvent: async
 
-            # Events critiques → Synchrone
+            # Critical events → Synchronous
             App\Domain\Catalog\Event\SejourCapacityChangedEvent: sync
 ```
 
@@ -1051,41 +1051,41 @@ framework:
 
 ## Checklist Domain Events
 
-### Création d'un Event
+### Creating an Event
 
-- [ ] **Immutable:** Classe `readonly`
-- [ ] **Nommage:** Verbe au passé (ReservationCreated)
-- [ ] **Interface:** Implémente `DomainEventInterface`
-- [ ] **Timestamp:** Propriété `occurredOn`
-- [ ] **Données:** Seulement les données essentielles
-- [ ] **Documentation:** PHPDoc avec usage et handlers
+- [ ] **Immutable:** `readonly` class
+- [ ] **Naming:** Past-tense verb (ReservationCreated)
+- [ ] **Interface:** Implements `DomainEventInterface`
+- [ ] **Timestamp:** `occurredOn` property
+- [ ] **Data:** Only the essential data
+- [ ] **Documentation:** PHPDoc with usage and handlers
 
-### Création d'un Event Handler
+### Creating an Event Handler
 
-- [ ] **Responsabilité unique:** Un handler = une tâche
+- [ ] **Single responsibility:** One handler = one task
 - [ ] **Attribute:** `#[AsMessageHandler]`
-- [ ] **Readonly:** Classe `readonly`
-- [ ] **Logging:** Logger succès et erreurs
-- [ ] **Exceptions:** Ne pas bloquer si non critique
-- [ ] **Tests:** Test unitaire avec event mocké
+- [ ] **Readonly:** `readonly` class
+- [ ] **Logging:** Log successes and errors
+- [ ] **Exceptions:** Do not block if not critical
+- [ ] **Tests:** Unit test with a mocked event
 
 ### Configuration
 
-- [ ] **Routing:** Async ou Sync selon criticité
-- [ ] **Retry:** Stratégie de retry configurée
-- [ ] **Failed transport:** Transport pour échecs
-- [ ] **Monitoring:** Logs et métriques
+- [ ] **Routing:** Async or Sync depending on criticality
+- [ ] **Retry:** Retry strategy configured
+- [ ] **Failed transport:** Transport for failures
+- [ ] **Monitoring:** Logs and metrics
 
 ---
 
-## Ressources
+## Resources
 
-- **Livre:** *Domain-Driven Design* - Eric Evans
+- **Book:** *Domain-Driven Design* - Eric Evans
 - **Article:** [Domain Events Pattern](https://martinfowler.com/eaaDev/DomainEvent.html) - Martin Fowler
-- **Doc Symfony:** [Messenger Component](https://symfony.com/doc/current/messenger.html)
+- **Symfony docs:** [Messenger Component](https://symfony.com/doc/current/messenger.html)
 
 ---
 
-**Date de création:** 2025-11-26
+**Creation date:** 2025-11-26
 **Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Author:** The Bearded Bear

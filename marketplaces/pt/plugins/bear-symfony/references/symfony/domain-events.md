@@ -1,10 +1,10 @@
-# Règle 06 : Domain Events
+# Regra 06: Domain Events
 
-## Définition
+## Definição
 
-Un **Domain Event** représente quelque chose qui s'est passé dans le domaine et qui intéresse d'autres parties du système.
+Um **Domain Event** representa algo que aconteceu no domínio e que interessa a outras partes do sistema.
 
-## Structure d'un Event
+## Estrutura de um Event
 
 ```php
 <?php
@@ -48,10 +48,10 @@ final readonly class ClientCreated implements DomainEvent
 }
 ```
 
-## Enregistrement des Events
+## Registro dos Events
 
 ```php
-// Dans l'Aggregate Root
+// Na Aggregate Root
 class Client extends AggregateRoot
 {
     public function activate(): void
@@ -101,10 +101,10 @@ final readonly class SendWelcomeEmailOnClientCreated
 }
 ```
 
-## Dispatch des Events
+## Dispatch dos Events
 
 ```php
-// Dans le Command Handler
+// No Command Handler
 final class CreateClientHandler
 {
     public function __invoke(CreateClientCommand $command): void
@@ -112,7 +112,7 @@ final class CreateClientHandler
         $client = Client::create(...);
         $this->repository->save($client);
 
-        // Dispatcher tous les événements
+        // Despachar todos os eventos
         foreach ($client->releaseEvents() as $event) {
             $this->eventBus->dispatch($event);
         }
@@ -150,10 +150,10 @@ Crie a tabela previamente (`messenger:setup-transports`) e desative `auto_setup`
 ## Checklist Domain Events
 
 - [ ] Classe `final readonly`
-- [ ] Implements `DomainEvent`
-- [ ] Nom au passé (`ClientCreated`, `EmailUpdated`)
-- [ ] Contient données minimales nécessaires
-- [ ] `occurredOn` timestamp
-- [ ] Méthode `toArray()` pour serialization
-- [ ] Handler dans Application layer
-- [ ] Async via Symfony Messenger si approprié
+- [ ] Implementa `DomainEvent`
+- [ ] Nome no passado (`ClientCreated`, `EmailUpdated`)
+- [ ] Contém os dados mínimos necessários
+- [ ] Timestamp `occurredOn`
+- [ ] Método `toArray()` para serialização
+- [ ] Handler na Application layer
+- [ ] Async via Symfony Messenger quando apropriado

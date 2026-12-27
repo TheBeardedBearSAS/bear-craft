@@ -1,9 +1,9 @@
 ---
 name: coding-standards
-description: Standards de Code. Use when reviewing code style or formatting.
+description: Coding Standards. Use when reviewing code style or formatting.
 ---
 
-# Standards de Code
+# Coding Standards
 
 This skill provides guidelines and best practices.
 

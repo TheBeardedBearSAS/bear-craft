@@ -1,10 +1,10 @@
 ---
 name: testing-react
-description: Estrategia de Testes React. Use when writing tests, reviewing test coverage, or setting up testing.
+description: Estratégia de Testes React. Use when writing tests, reviewing test coverage, or setting up testing.
 ---
 
-# Estrategia de Testes React
+# Estratégia de Testes React
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/react/testing.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/react/testing.md para a documentação detalhada.

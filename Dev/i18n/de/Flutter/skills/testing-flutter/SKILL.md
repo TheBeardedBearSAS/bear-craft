@@ -5,6 +5,6 @@ description: Flutter-Teststrategie. Use when writing tests, reviewing test cover
 
 # Flutter-Teststrategie
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ../../references/flutter/testing.md for detailed documentation.
+Ausführliche Dokumentation siehe ../../references/flutter/testing.md.

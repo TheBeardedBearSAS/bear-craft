@@ -66,11 +66,11 @@ export interface UseCustomHookReturn {
  * ```tsx
  * const { value, update, isLoading } = useCustomHook({
  *   initialValue: 'default',
- *   onSuccess: (data) => console.log('Success:', data)
+ *   onSuccess: (data) => console.log('Succès :', data)
  * });
  *
  * // Utiliser dans le composant
- * await update('new value');
+ * await update('nouvelle valeur');
  * ```
  *
  * @throws {ValidationError} Si la valeur est invalide
@@ -288,7 +288,7 @@ export const useUserManagement = () => {
     selectedUser,
     setSelectedUser,
 
-    // Loading states
+    // États de chargement
     isLoading,
     isCreating: createUser.isPending,
     isUpdating: updateUser.isPending,

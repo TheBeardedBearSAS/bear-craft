@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# PostToolUse (Edit|Write) : formate/lint le fichier modifié selon son extension.
-# Payload JSON lu sur stdin ; informatif, ne bloque jamais.
+# PostToolUse (Edit|Write): formats/lints the modified file according to its extension.
+# JSON payload read from stdin; informational, never blocks.
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"

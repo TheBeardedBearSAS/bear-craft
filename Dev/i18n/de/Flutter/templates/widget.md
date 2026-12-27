@@ -1,11 +1,11 @@
-# Widget Templates
+# Widget-Templates
 
 ## Stateless Widget
 
 ```dart
 import 'package:material_ui/material_ui.dart';
 
-/// Widget description
+/// Beschreibung des Widgets
 class MyWidget extends StatelessWidget {
   const MyWidget({
     super.key,
@@ -30,7 +30,7 @@ class MyWidget extends StatelessWidget {
 ```dart
 import 'package:material_ui/material_ui.dart';
 
-/// Widget description
+/// Beschreibung des Widgets
 class MyStatefulWidget extends StatefulWidget {
   const MyStatefulWidget({
     super.key,
@@ -54,7 +54,7 @@ class _MyStatefulWidgetState extends State<MyStatefulWidget> {
 
   @override
   void dispose() {
-    // Clean up
+    // Ressourcen freigeben
     super.dispose();
   }
 

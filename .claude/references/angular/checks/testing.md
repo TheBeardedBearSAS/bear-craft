@@ -285,4 +285,4 @@ Stores:     15 tests (5 files)
 - [ ] Async tests use fakeAsync or async/await
 - [ ] Tests clean up after themselves
 - [ ] Edge cases covered
-- [ ] Error scenarios tested
+- [ ] Error scénarios tested

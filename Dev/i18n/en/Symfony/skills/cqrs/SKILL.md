@@ -1,9 +1,9 @@
 ---
 name: cqrs
-description: "Règle 07 : CQRS - Command Query Responsibility Segregation. Use when implementing DDD patterns."
+description: "Rule 07: CQRS - Command Query Responsibility Segregation. Use when implementing DDD patterns."
 ---
 
-# Règle 07 : CQRS - Command Query Responsibility Segregation
+# Rule 07: CQRS - Command Query Responsibility Segregation
 
 This skill provides guidelines and best practices.
 

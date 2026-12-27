@@ -5,6 +5,6 @@ description: Architecture React Native - Principes. Use when designing architect
 
 # Architecture React Native - Principes et Organisation
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md for detailed documentation.
+Voir ${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md pour la documentation détaillée.

@@ -1,35 +1,35 @@
-# KISS, DRY, YAGNI — Quick Reference
+# KISS, DRY, YAGNI — Quick Référence
 
 Ces principes sont **obligatoires** pour maintenir un code simple et maintenable.
 
 ## KISS — Keep It Simple
 
-| Metrique | Cible | Limite |
+| Métrique | Cible | Limite |
 |----------|-------|--------|
-| **Cognitive Complexity** (metrique primaire) | < 7 | < 10 |
-| Lignes par methode | < 10 | < 20 |
-| Complexite cyclomatique | < 5 | < 10 |
+| **Cognitive Complexity** (métrique primaire) | < 7 | < 10 |
+| Lignes par méthode | < 10 | < 20 |
+| Complexité cyclomatique | < 5 | < 10 |
 | Profondeur d'indentation | 2 | 3 max |
-| Parametres par methode | 3 | 4 max |
+| Parametres par méthode | 3 | 4 max |
 
 > **Seuils < 7 / < 10 = choix interne du projet**, volontairement plus strict que le défaut de la règle Sonar S3776 (15 par fonction) : à relâcher si le contexte de l'équipe l'exige.
 >
-> **Cognitive Complexity** (SonarQube) est la metrique primaire retenue ici : elle mesure la difficulte humaine de comprehension et prevaut sur la stricte limite de 20 lignes. Source : [Sonar, Cognitive Complexity (livre blanc)](https://www.sonarsource.com/docs/CognitiveComplexity.pdf).
+> **Cognitive Complexity** (SonarQube) est la métrique primaire retenue ici : elle mesure la difficulté humaine de comprehension et prévaut sur la stricte limite de 20 lignes. Source : [Sonar, Cognitive Complexity (livre blanc)](https://www.sonarsource.com/docs/CognitiveComplexity.pdf).
 
-**Regles :** Early returns (guard clauses), pas de else imbrique, nommage explicite, composition > heritage.
+**Règles :** Early returns (guard clauses), pas de else imbrique, nommage explicite, composition > heritage.
 
 ## DRY — Don't Repeat Yourself
 
-- Chaque regle metier en **un seul endroit** (Value Objects pour validation)
-- **Regle des 3 :** Ne pas abstraire avant 3 occurrences
-- Duplication acceptable : tests (clarte), config par env, types differents
+- Chaque règle métier en **un seul endroit** (Value Objects pour validation)
+- **Règle des 3 :** Ne pas abstraire avant 3 occurrences
+- Duplication acceptable : tests (clarté), config par env, types différents
 
 ## YAGNI — You Aren't Gonna Need It
 
 Avant d'ajouter : est-ce requis MAINTENANT ? Est-ce dans le ticket ? Le client l'a demande ?
 Si NON → **ne pas implementer**.
 
-**Anti-patterns :** Optimisation prematuree, Gold Plating, Speculative Generality, Lasagna Code.
+**Anti-patterns :** Optimisation prématurée, Gold Plating, Speculative Generality, Lasagna Code.
 
 ## Extension AI-Era : Principes Karpathy
 

@@ -1,6 +1,6 @@
-# React Testing Strategy
+# React-Teststrategie
 
-## Test Pyramid
+## Testpyramide
 
 ```
               /\
@@ -15,13 +15,13 @@
      /------------------\
 ```
 
-### Recommended Distribution
+### Empfohlene Verteilung
 
-- **70%**: Unit tests (components, hooks, utils)
-- **20%**: Integration tests (complete features)
-- **10%**: E2E tests (critical user journeys)
+- **70 %**: Unit-Tests (Komponenten, Hooks, Utils)
+- **20 %**: Integrationstests (vollständige Features)
+- **10 %**: E2E-Tests (kritische Benutzerabläufe)
 
-## Vitest - Testing Framework
+## Vitest - Test-Framework
 
 ### Installation
 
@@ -31,7 +31,7 @@ npm install -D @testing-library/user-event jsdom
 npm install -D @vitest/coverage-v8
 ```
 
-### vitest.config.ts Configuration
+### Konfiguration vitest.config.ts
 
 ```typescript
 import { defineConfig } from 'vitest/config';
@@ -74,19 +74,19 @@ export default defineConfig({
 });
 ```
 
-### Setup File (src/test/setup.ts)
+### Setup-Datei (src/test/setup.ts)
 
 ```typescript
 import { expect, afterEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 
-// Cleanup after each test
+// Nach jedem Test aufräumen
 afterEach(() => {
   cleanup();
 });
 
-// Mock window.matchMedia
+// window.matchMedia mocken
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({
@@ -101,7 +101,7 @@ Object.defineProperty(window, 'matchMedia', {
   }))
 });
 
-// Mock IntersectionObserver
+// IntersectionObserver mocken
 global.IntersectionObserver = class IntersectionObserver {
   constructor() {}
   disconnect() {}
@@ -113,9 +113,9 @@ global.IntersectionObserver = class IntersectionObserver {
 } as any;
 ```
 
-## Unit Tests - React Testing Library
+## Unit-Tests - React Testing Library
 
-### Simple Component Test
+### Test einer einfachen Komponente
 
 ```typescript
 // Button.test.tsx
@@ -164,7 +164,7 @@ describe('Button', () => {
 });
 ```
 
-### Component Test with State
+### Test einer Komponente mit State
 
 ```typescript
 // Counter.test.tsx
@@ -211,7 +211,7 @@ describe('Counter', () => {
 });
 ```
 
-### Form Test
+### Formulartest
 
 ```typescript
 // LoginForm.test.tsx
@@ -292,7 +292,7 @@ describe('LoginForm', () => {
 });
 ```
 
-## Custom Hooks Tests
+## Tests für Custom Hooks
 
 ### @testing-library/react-hooks
 
@@ -349,7 +349,7 @@ describe('useCounter', () => {
 });
 ```
 
-### Hook Test with Dependencies
+### Hook-Test mit Abhängigkeiten
 
 ```typescript
 // useAuth.test.tsx
@@ -359,7 +359,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useAuth } from './useAuth';
 import { authService } from '@/services/auth.service';
 
-// Mock service
+// Service mocken
 vi.mock('@/services/auth.service');
 
 const createWrapper = () => {
@@ -417,14 +417,14 @@ describe('useAuth', () => {
       wrapper: createWrapper()
     });
 
-    // Login first
+    // Zuerst anmelden
     result.current.login({ email: 'user@example.com', password: 'password' });
 
     await waitFor(() => {
       expect(result.current.isAuthenticated).toBe(true);
     });
 
-    // Then logout
+    // Danach abmelden
     result.current.logout();
 
     await waitFor(() => {
@@ -435,7 +435,7 @@ describe('useAuth', () => {
 });
 ```
 
-## MSW (Mock Service Worker) - API Mocking
+## MSW (Mock Service Worker) - API-Mocking
 
 ### Installation
 
@@ -445,7 +445,7 @@ npm install -D msw
 
 > MSW 3 ist reines ESM und verlangt Node ≥ 22; `onUnhandledRequest` heißt jetzt `onUnhandledFrame` (die alte Option wird stillschweigend ignoriert).
 
-### Configuration (src/test/mocks/handlers.ts)
+### Konfiguration (src/test/mocks/handlers.ts)
 
 ```typescript
 import { http, HttpResponse } from 'msw';
@@ -496,14 +496,14 @@ export const handlers = [
     return new HttpResponse(null, { status: 204 });
   }),
 
-  // Error handling
+  // Fehlerbehandlung
   http.get('/api/error', () => {
     return new HttpResponse(null, { status: 500 });
   })
 ];
 ```
 
-### Server Setup (src/test/mocks/server.ts)
+### Server-Setup (src/test/mocks/server.ts)
 
 ```typescript
 import { setupServer } from 'msw/node';
@@ -512,24 +512,24 @@ import { handlers } from './handlers';
 export const server = setupServer(...handlers);
 ```
 
-### Configuration in setup.ts
+### Konfiguration in setup.ts
 
 ```typescript
 // src/test/setup.ts
 import { beforeAll, afterEach, afterAll } from 'vitest';
 import { server } from './mocks/server';
 
-// Start server before all tests
+// Server vor allen Tests starten
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 
-// Reset handlers after each test
+// Handler nach jedem Test zurücksetzen
 afterEach(() => server.resetHandlers());
 
-// Clean up after all tests
+// Nach allen Tests aufräumen
 afterAll(() => server.close());
 ```
 
-### Usage in Tests
+### Verwendung in Tests
 
 ```typescript
 // UserList.test.tsx
@@ -569,7 +569,7 @@ describe('UserList', () => {
   });
 
   it('should display error message on fetch error', async () => {
-    // Override handler for this test
+    // Handler für diesen Test überschreiben
     server.use(
       http.get('/api/users', () => {
         return new HttpResponse(null, { status: 500 });
@@ -599,7 +599,7 @@ describe('UserList', () => {
 });
 ```
 
-## Integration Tests
+## Integrationstests
 
 ```typescript
 // UserManagement.integration.test.tsx
@@ -627,22 +627,22 @@ describe('UserManagement Integration', () => {
     const user = userEvent.setup();
     render(<UserManagement />, { wrapper: createWrapper() });
 
-    // Wait for initial load
+    // Auf das erste Laden warten
     await waitFor(() => {
       expect(screen.getByText('John Doe')).toBeInTheDocument();
     });
 
-    // Click add user button
+    // Auf die Schaltfläche zum Hinzufügen klicken
     await user.click(screen.getByRole('button', { name: /add user/i }));
 
-    // Fill form
+    // Formular ausfüllen
     await user.type(screen.getByLabelText(/name/i), 'New User');
     await user.type(screen.getByLabelText(/email/i), 'newuser@example.com');
 
     // Submit
     await user.click(screen.getByRole('button', { name: /save/i }));
 
-    // Verify user was added
+    // Prüfen, dass der Benutzer hinzugefügt wurde
     await waitFor(() => {
       expect(screen.getByText('New User')).toBeInTheDocument();
       expect(screen.getByText('newuser@example.com')).toBeInTheDocument();
@@ -653,16 +653,16 @@ describe('UserManagement Integration', () => {
     const user = userEvent.setup();
     render(<UserManagement />, { wrapper: createWrapper() });
 
-    // Wait for initial load
+    // Auf das erste Laden warten
     await waitFor(() => {
       expect(screen.getByText('John Doe')).toBeInTheDocument();
     });
 
-    // Click edit on first user
+    // Beim ersten Benutzer auf Bearbeiten klicken
     const editButtons = screen.getAllByRole('button', { name: /edit/i });
     await user.click(editButtons[0]);
 
-    // Modify name
+    // Namen ändern
     const nameInput = screen.getByLabelText(/name/i);
     await user.clear(nameInput);
     await user.type(nameInput, 'Updated Name');
@@ -670,7 +670,7 @@ describe('UserManagement Integration', () => {
     // Submit
     await user.click(screen.getByRole('button', { name: /save/i }));
 
-    // Verify user was updated
+    // Prüfen, dass der Benutzer aktualisiert wurde
     await waitFor(() => {
       expect(screen.getByText('Updated Name')).toBeInTheDocument();
       expect(screen.queryByText('John Doe')).not.toBeInTheDocument();
@@ -681,19 +681,19 @@ describe('UserManagement Integration', () => {
     const user = userEvent.setup();
     render(<UserManagement />, { wrapper: createWrapper() });
 
-    // Wait for initial load
+    // Auf das erste Laden warten
     await waitFor(() => {
       expect(screen.getByText('John Doe')).toBeInTheDocument();
     });
 
-    // Click delete on first user
+    // Beim ersten Benutzer auf Löschen klicken
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i });
     await user.click(deleteButtons[0]);
 
-    // Confirm deletion
+    // Löschen bestätigen
     await user.click(screen.getByRole('button', { name: /confirm/i }));
 
-    // Verify user was deleted
+    // Prüfen, dass der Benutzer gelöscht wurde
     await waitFor(() => {
       expect(screen.queryByText('John Doe')).not.toBeInTheDocument();
     });
@@ -701,7 +701,7 @@ describe('UserManagement Integration', () => {
 });
 ```
 
-## Playwright - E2E Tests
+## Playwright - E2E-Tests
 
 > **Aktuelle Version: Playwright 1.65.2** — Wichtige Funktionen: komposable Fixtures, `toMatchAriaSnapshot()` für Barrierefreiheits-Assertions, MCP-Server für Claude Code Integration.
 
@@ -712,7 +712,7 @@ npm install -D @playwright/test   # @1.65.2
 npx playwright install
 ```
 
-### Configuration (playwright.config.ts)
+### Konfiguration (playwright.config.ts)
 
 ```typescript
 import { defineConfig, devices } from '@playwright/test';
@@ -758,7 +758,7 @@ export default defineConfig({
 });
 ```
 
-### E2E Test Example
+### Beispiel für einen E2E-Test
 
 ```typescript
 // e2e/auth.spec.ts
@@ -770,20 +770,20 @@ test.describe('Authentication', () => {
   });
 
   test('should login successfully', async ({ page }) => {
-    // Click login button
+    // Auf die Anmeldeschaltfläche klicken
     await page.click('text=Login');
 
-    // Fill form
+    // Formular ausfüllen
     await page.fill('input[name="email"]', 'user@example.com');
     await page.fill('input[name="password"]', 'password123');
 
     // Submit
     await page.click('button[type="submit"]');
 
-    // Verify redirect to dashboard
+    // Weiterleitung zum Dashboard prüfen
     await expect(page).toHaveURL('/dashboard');
 
-    // Verify user is logged in
+    // Prüfen, dass der Benutzer angemeldet ist
     await expect(page.locator('text=Welcome back')).toBeVisible();
   });
 
@@ -795,15 +795,15 @@ test.describe('Authentication', () => {
 
     await page.click('button[type="submit"]');
 
-    // Verify error message
+    // Fehlermeldung prüfen
     await expect(page.locator('text=Invalid credentials')).toBeVisible();
 
-    // Verify still on login page
+    // Prüfen, dass man noch auf der Anmeldeseite ist
     await expect(page).toHaveURL('/login');
   });
 
   test('should logout successfully', async ({ page }) => {
-    // Login first
+    // Zuerst anmelden
     await page.click('text=Login');
     await page.fill('input[name="email"]', 'user@example.com');
     await page.fill('input[name="password"]', 'password123');
@@ -815,18 +815,18 @@ test.describe('Authentication', () => {
     await page.click('button[aria-label="User menu"]');
     await page.click('text=Logout');
 
-    // Verify redirect to home
+    // Weiterleitung zur Startseite prüfen
     await expect(page).toHaveURL('/');
 
-    // Verify login button is visible
+    // Prüfen, dass die Anmeldeschaltfläche sichtbar ist
     await expect(page.locator('text=Login')).toBeVisible();
   });
 });
 ```
 
-## Test Utilities and Helpers
+## Test-Utilities und Helfer
 
-### Custom Render
+### Eigene Render-Funktion
 
 ```typescript
 // src/test/utils/customRender.tsx
@@ -858,7 +858,7 @@ export * from '@testing-library/react';
 export { customRender as render };
 ```
 
-### Test Data Factories
+### Testdaten-Factories
 
 ```typescript
 // src/test/factories/user.factory.ts
@@ -884,14 +884,14 @@ export const createUsers = (count: number): User[] => {
 };
 ```
 
-## Test Organization
+## Testorganisation
 
 ```
 src/
 ├── components/
 │   └── Button/
 │       ├── Button.tsx
-│       ├── Button.test.tsx         # Unit tests
+│       ├── Button.test.tsx         # Unit-Tests
 │       └── Button.stories.tsx      # Storybook
 │
 ├── features/
@@ -902,25 +902,25 @@ src/
 │       │       └── UserList.test.tsx
 │       ├── hooks/
 │       │   └── useUsers.test.ts
-│       └── UserManagement.integration.test.tsx  # Integration tests
+│       └── UserManagement.integration.test.tsx  # Integrationstests
 │
 ├── test/
-│   ├── setup.ts                    # Global configuration
+│   ├── setup.ts                    # Globale Konfiguration
 │   ├── mocks/
-│   │   ├── handlers.ts             # MSW handlers
-│   │   └── server.ts               # MSW server
+│   │   ├── handlers.ts             # MSW-Handler
+│   │   └── server.ts               # MSW-Server
 │   ├── utils/
-│   │   └── customRender.tsx        # Test helpers
+│   │   └── customRender.tsx        # Test-Helfer
 │   └── factories/
-│       └── user.factory.ts         # Data factories
+│       └── user.factory.ts         # Daten-Factories
 │
-└── e2e/                            # E2E Playwright tests
+└── e2e/                            # E2E-Tests mit Playwright
     ├── auth.spec.ts
     ├── users.spec.ts
     └── dashboard.spec.ts
 ```
 
-## Test Scripts
+## Test-Skripte
 
 ```json
 {
@@ -939,7 +939,7 @@ src/
 
 ## Best Practices
 
-### 1. AAA Pattern (Arrange, Act, Assert)
+### 1. AAA-Muster (Arrange, Act, Assert)
 
 ```typescript
 it('should increment counter', async () => {
@@ -955,16 +955,16 @@ it('should increment counter', async () => {
 });
 ```
 
-### 2. Test User Behavior, Not Implementation
+### 2. Benutzerverhalten testen, nicht die Implementierung
 
 ```typescript
-// ❌ Bad - Tests implementation
+// ❌ Schlecht - Testet die Implementierung
 it('should call setState with count + 1', () => {
   const setStateSpy = vi.spyOn(React, 'useState');
   // ...
 });
 
-// ✅ Good - Tests user behavior
+// ✅ Gut - Testet das Benutzerverhalten
 it('should display incremented count when button clicked', async () => {
   const user = userEvent.setup();
   render(<Counter />);
@@ -975,31 +975,31 @@ it('should display incremented count when button clicked', async () => {
 });
 ```
 
-### 3. Query Priority
+### 3. Priorität der Queries
 
 ```typescript
-// 1. Accessible to everyone (best)
+// 1. Für alle zugänglich (am besten)
 screen.getByRole('button', { name: /submit/i });
 screen.getByLabelText(/email/i);
 screen.getByPlaceholderText(/search/i);
 screen.getByText(/welcome/i);
 
-// 2. Semantic queries
+// 2. Semantische Queries
 screen.getByAltText(/profile picture/i);
 screen.getByTitle(/close/i);
 
-// 3. Test IDs (last resort)
+// 3. Test-IDs (letztes Mittel)
 screen.getByTestId('custom-element');
 ```
 
 ## Conclusion
 
-A complete testing strategy ensures:
+Eine vollständige Teststrategie sorgt für:
 
-1. ✅ **Confidence**: Code works as expected
-2. ✅ **Documentation**: Tests document behavior
-3. ✅ **Refactoring**: Modify without breaking
-4. ✅ **Quality**: Detect bugs early
-5. ✅ **Regression**: Prevent regressions
+1. ✅ **Vertrauen**: Der Code funktioniert wie erwartet
+2. ✅ **Dokumentation**: Tests dokumentieren das Verhalten
+3. ✅ **Refactoring**: Ändern, ohne etwas zu zerstören
+4. ✅ **Qualität**: Fehler früh erkennen
+5. ✅ **Regression**: Regressionen verhindern
 
-**Golden rule**: Write tests that test user behavior, not technical implementation.
+**Goldene Regel**: Schreiben Sie Tests, die das Verhalten der Benutzer prüfen, nicht die technische Implementierung.

@@ -4,7 +4,7 @@ description: Análise do Tamanho do Bundle
 
 # Análise do Tamanho do Bundle
 
-Analise o bundle de produção para identificar oportunidades de otimização.
+Análise o bundle de produção para identificar oportunidades de otimização.
 
 ## O Que Este Comando Faz
 

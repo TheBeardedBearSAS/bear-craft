@@ -10,6 +10,7 @@ tools:
   - Grep
   - Edit
   - Write
+  - Bash
   - Agent
   - WebFetch
   - WebSearch

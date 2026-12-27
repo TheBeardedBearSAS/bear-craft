@@ -1,10 +1,10 @@
 ---
 name: tooling
-description: Flutter Tooling - Herramientas y Comandos. Use when working with tooling.
+description: Herramientas Flutter - Herramientas y Comandos. Use when working with tooling.
 ---
 
-# Flutter Tooling - Herramientas y Comandos
+# Herramientas Flutter - Herramientas y Comandos
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/flutter/tooling.md for detailed documentation.
+Consulte ../../references/flutter/tooling.md para la documentación detallada.

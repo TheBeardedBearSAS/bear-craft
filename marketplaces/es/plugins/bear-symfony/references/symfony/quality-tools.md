@@ -1,4 +1,4 @@
-# Herramientas de Calidad - Atoll Tourisme
+# Herramientas de Calidad
 
 ## Descripción general
 
@@ -36,7 +36,7 @@ El uso de herramientas de calidad es **OBLIGATORIO** para garantizar un código 
 ### Configuración phpstan.neon
 
 ```neon
-# phpstan.neon - Configuración estricta para Atoll Tourisme
+# phpstan.neon - Configuración estricta para Acme Travel
 
 parameters:
     # ✅ OBLIGATORIO: Nivel máximo

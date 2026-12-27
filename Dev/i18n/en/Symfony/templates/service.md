@@ -1,24 +1,24 @@
 # Template: Service (Application/Domain)
 
-> **Pattern DDD** - Service contenant la logique métier ou orchestration
+> **DDD Pattern** - Service holding business logic or orchestration
 > Reference: `.claude/references/symfony/architecture.md`
 
-## Types de services
+## Types of Services
 
 ### Domain Service
-- Logique métier qui ne relève pas d'une entité spécifique
-- Opérations sur plusieurs aggregates
-- Pur domaine (pas de dépendances infra)
+- Business logic that does not belong to a specific entity
+- Operations across several aggregates
+- Pure domain (no infrastructure dependencies)
 
 ### Application Service
-- Orchestration de use cases
+- Use case orchestration
 - Transaction management
-- Appel de domain services
-- Interaction avec repositories
+- Calls to domain services
+- Interaction with repositories
 
 ---
 
-## Template PHP 8.2+
+## PHP 8.2+ Template
 
 ```php
 <?php
@@ -33,17 +33,17 @@ use App\Domain\Exception\[DomainException];
 use Psr\Log\LoggerInterface;
 
 /**
- * Service: [NomService]
+ * Service: [ServiceName]
  *
- * Responsabilité: [Description de la responsabilité unique]
+ * Responsibility: [Description of the single responsibility]
  *
  * Use cases:
  * - [Use case 1]
  * - [Use case 2]
  *
- * @see [Lien vers documentation métier si applicable]
+ * @see [Link to business documentation if applicable]
  */
-final readonly class [NomService]
+final readonly class [ServiceName]
 {
     /**
      * Constructor injection (Symfony autowiring)
@@ -51,57 +51,57 @@ final readonly class [NomService]
     public function __construct(
         private [Entity]RepositoryInterface $[entity]Repository,
         private LoggerInterface $logger,
-        // Autres dépendances...
+        // Other dependencies...
     ) {
     }
 
     /**
-     * [Description de la méthode]
+     * [Method description]
      *
-     * @param array<string, mixed> $data Données d'entrée
-     * @return [Entity] Entité créée/modifiée
-     * @throws [DomainException] Si [condition d'erreur]
+     * @param array<string, mixed> $data Input data
+     * @return [Entity] Created/modified entity
+     * @throws [DomainException] If [error condition]
      */
     public function [nomMethode](array $data): [Entity]
     {
-        // 1. Validation des données d'entrée
+        // 1. Validate the input data
         $this->validateData($data);
 
-        // 2. Logique métier
+        // 2. Business logic
         $entity = $this->buildEntity($data);
 
-        // 3. Persistance
+        // 3. Persistence
         $this->[entity]Repository->save($entity, true);
 
         // 4. Logging
-        $this->logger->info('[Action effectuée]', [
+        $this->logger->info('[Action performed]', [
             'entity_id' => $entity->getId(),
             'context' => 'additional_info',
         ]);
 
-        // 5. Retour
+        // 5. Return
         return $entity;
     }
 
     /**
-     * Validation des données métier
+     * Business data validation
      *
      * @throws [DomainException]
      */
     private function validateData(array $data): void
     {
         if (/* condition invalide */) {
-            throw new [DomainException]('Message d\'erreur métier');
+            throw new [DomainException]('Business error message');
         }
     }
 
     /**
-     * Construction de l'entité
+     * Entity construction
      */
     private function buildEntity(array $data): [Entity]
     {
         $entity = new [Entity]();
-        // Hydratation...
+        // Hydration...
         return $entity;
     }
 }
@@ -130,15 +130,15 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 
 /**
- * Service: Gestion des réservations
+ * Service: Booking management
  *
- * Responsabilité: Orchestrer la création/modification de réservations
+ * Responsibility: Orchestrate the creation/modification of bookings
  *
  * Use cases:
- * - Créer une réservation avec participants
- * - Valider la disponibilité du séjour
- * - Envoyer les emails de confirmation
- * - Calculer le prix total
+ * - Create a booking with participants
+ * - Validate trip availability
+ * - Send the confirmation emails
+ * - Calculate the total price
  */
 final readonly class ReservationService
 {
@@ -152,7 +152,7 @@ final readonly class ReservationService
     }
 
     /**
-     * Crée une nouvelle réservation
+     * Creates a new booking
      *
      * @param array{
      *     sejour_id: int,
@@ -161,61 +161,61 @@ final readonly class ReservationService
      *     participants: array<array{nom: string, prenom: string, date_naissance: string}>
      * } $data
      *
-     * @throws SejourCompletException Si pas assez de places
-     * @throws ParticipantInvalideException Si participant invalide
+     * @throws SejourCompletException If not enough places
+     * @throws ParticipantInvalideException If a participant is invalid
      */
     public function createReservation(array $data): Reservation
     {
-        // 1. Récupérer le séjour
+        // 1. Retrieve the trip
         $sejour = $this->sejourRepository->find($data['sejour_id']);
         if (!$sejour) {
-            throw new \InvalidArgumentException('Séjour non trouvé');
+            throw new \InvalidArgumentException('Trip not found');
         }
 
-        // 2. Vérifier la disponibilité
+        // 2. Check availability
         $nbParticipants = count($data['participants']);
         if (!$sejour->hasAvailablePlaces($nbParticipants)) {
             throw new SejourCompletException(
                 sprintf(
-                    'Séjour complet: %d places demandées, %d disponibles',
+                    'Trip full: %d places requested, %d available',
                     $nbParticipants,
                     $sejour->getPlacesRestantes()
                 )
             );
         }
 
-        // 3. Transaction pour garantir la cohérence
+        // 3. Transaction to guarantee consistency
         $this->entityManager->beginTransaction();
 
         try {
-            // 4. Créer la réservation
+            // 4. Create the booking
             $reservation = new Reservation();
             $reservation->setSejour($sejour);
             $reservation->setEmailContact($data['email_contact']);
             $reservation->setTelephoneContact($data['telephone_contact']);
             $reservation->setStatut('en_attente');
 
-            // 5. Ajouter les participants
+            // 5. Add the participants
             foreach ($data['participants'] as $participantData) {
                 $participant = $this->createParticipant($participantData);
                 $reservation->addParticipant($participant);
             }
 
-            // 6. Calculer le prix total
+            // 6. Calculate the total price
             $reservation->calculerMontantTotal();
 
-            // 7. Sauvegarder
+            // 7. Save
             $this->reservationRepository->save($reservation, true);
 
             // 8. Commit transaction
             $this->entityManager->commit();
 
-            // 9. Envoyer emails (hors transaction)
+            // 9. Send emails (outside the transaction)
             $this->mailer->sendConfirmationClient($reservation);
             $this->mailer->sendNotificationAdmin($reservation);
 
             // 10. Log
-            $this->logger->info('Réservation créée avec succès', [
+            $this->logger->info('Booking created successfully', [
                 'reservation_id' => $reservation->getId(),
                 'sejour_id' => $sejour->getId(),
                 'nb_participants' => $nbParticipants,
@@ -225,7 +225,7 @@ final readonly class ReservationService
 
         } catch (\Exception $e) {
             $this->entityManager->rollback();
-            $this->logger->error('Erreur création réservation', [
+            $this->logger->error('Booking creation error', [
                 'error' => $e->getMessage(),
                 'sejour_id' => $data['sejour_id'],
             ]);
@@ -234,7 +234,7 @@ final readonly class ReservationService
     }
 
     /**
-     * Confirme une réservation (paiement reçu)
+     * Confirms a booking (payment received)
      */
     public function confirmReservation(Reservation $reservation): void
     {
@@ -245,21 +245,21 @@ final readonly class ReservationService
 
         $this->mailer->sendReservationConfirmee($reservation);
 
-        $this->logger->info('Réservation confirmée', [
+        $this->logger->info('Booking confirmed', [
             'reservation_id' => $reservation->getId(),
         ]);
     }
 
     /**
-     * Annule une réservation
+     * Cancels a booking
      */
     public function cancelReservation(Reservation $reservation, string $motif): void
     {
-        // Libérer les places
+        // Release the places
         $sejour = $reservation->getSejour();
         $sejour->libererPlaces($reservation->getNbParticipants());
 
-        // Marquer comme annulée
+        // Mark as cancelled
         $reservation->setStatut('annulee');
         $reservation->setMotifAnnulation($motif);
         $reservation->setDateAnnulation(new \DateTimeImmutable());
@@ -268,14 +268,14 @@ final readonly class ReservationService
 
         $this->mailer->sendReservationAnnulee($reservation);
 
-        $this->logger->warning('Réservation annulée', [
+        $this->logger->warning('Booking cancelled', [
             'reservation_id' => $reservation->getId(),
             'motif' => $motif,
         ]);
     }
 
     /**
-     * Crée un participant à partir des données
+     * Creates a participant from the data
      *
      * @throws ParticipantInvalideException
      */
@@ -283,15 +283,15 @@ final readonly class ReservationService
     {
         // Validation
         if (empty($data['nom']) || empty($data['prenom'])) {
-            throw new ParticipantInvalideException('Nom et prénom obligatoires');
+            throw new ParticipantInvalideException('Last name and first name are required');
         }
 
-        // Validation âge (exemple: majeur uniquement)
+        // Age validation (example: adults only)
         $dateNaissance = new \DateTimeImmutable($data['date_naissance']);
         $age = $dateNaissance->diff(new \DateTimeImmutable())->y;
 
         if ($age < 18) {
-            throw new ParticipantInvalideException('Participant doit être majeur');
+            throw new ParticipantInvalideException('Participant must be an adult');
         }
 
         $participant = new Participant();
@@ -347,7 +347,7 @@ class ReservationServiceTest extends KernelTestCase
     public function it_throws_exception_when_sejour_full(): void
     {
         // ARRANGE
-        $sejour = $this->createSejour('Martinique', 1); // 1 seule place
+        $sejour = $this->createSejour('Martinique', 1); // only 1 place
         $data = [
             'sejour_id' => $sejour->getId(),
             'email_contact' => 'client@example.com',
@@ -360,7 +360,7 @@ class ReservationServiceTest extends KernelTestCase
 
         // ASSERT
         $this->expectException(SejourCompletException::class);
-        $this->expectExceptionMessage('Séjour complet: 2 places demandées, 1 disponibles');
+        $this->expectExceptionMessage('Trip full: 2 places requested, 1 available');
 
         // ACT
         $this->service->createReservation($data);
@@ -379,7 +379,7 @@ class ReservationServiceTest extends KernelTestCase
         // ASSERT
         $this->assertEmailCount(2); // Client + Admin
         $this->assertEmailAddressContains($emails[0], 'to', 'client@example.com');
-        $this->assertEmailAddressContains($emails[1], 'to', 'admin@atoll-tourisme.com');
+        $this->assertEmailAddressContains($emails[1], 'to', 'admin@example.com');
     }
 }
 ```
@@ -399,19 +399,19 @@ use App\Domain\Entity\Reservation;
 use App\Domain\ValueObject\Money;
 
 /**
- * Service: Calcul du prix des réservations
+ * Service: Booking price calculation
  *
- * Responsabilité: Calculer le prix total selon les règles métier
+ * Responsibility: Calculate the total price according to the business rules
  *
- * Règles:
- * - Prix de base × nombre de participants
- * - + Supplément single si 1 participant
- * - + Options (assurance, etc.)
- * - - Réduction code promo
+ * Rules:
+ * - Base price × number of participants
+ * - + Single supplement if 1 participant
+ * - + Options (insurance, etc.)
+ * - - Promo code discount
  */
 final readonly class PrixCalculatorService
 {
-    private const SUPPLEMENT_SINGLE_PERCENT = 30; // +30% si 1 participant
+    private const SUPPLEMENT_SINGLE_PERCENT = 30; // +30% if 1 participant
 
     public function calculate(Reservation $reservation): Money
     {
@@ -466,13 +466,13 @@ final readonly class PrixCalculatorService
 
 ---
 
-## Principes SOLID
+## SOLID Principles
 
 ### Single Responsibility Principle (SRP)
-✅ Un service = une responsabilité métier
+✅ One service = one business responsibility
 
 ```php
-// ❌ MAUVAIS: Service fourre-tout
+// ❌ BAD: Catch-all service
 class ReservationManager {
     public function create() {}
     public function sendEmail() {}
@@ -480,15 +480,15 @@ class ReservationManager {
     public function calculatePrice() {}
 }
 
-// ✅ BON: Services séparés
-class ReservationService {} // Gestion réservations
-class ReservationMailer {} // Envoi emails
-class PdfGenerator {} // Génération PDF
-class PrixCalculator {} // Calcul prix
+// ✅ GOOD: Separate services
+class ReservationService {} // Booking management
+class ReservationMailer {} // Email sending
+class PdfGenerator {} // PDF generation
+class PrixCalculator {} // Price calculation
 ```
 
 ### Dependency Inversion Principle (DIP)
-✅ Dépendre d'interfaces, pas d'implémentations
+✅ Depend on interfaces, not implementations
 
 ```php
 // Interface (domain)
@@ -496,14 +496,14 @@ interface ReservationRepositoryInterface {
     public function save(Reservation $reservation): void;
 }
 
-// Service dépend de l'interface
+// The service depends on the interface
 class ReservationService {
     public function __construct(
-        private ReservationRepositoryInterface $repository // Interface, pas implémentation
+        private ReservationRepositoryInterface $repository // Interface, not implementation
     ) {}
 }
 
-// Implémentation (infrastructure)
+// Implementation (infrastructure)
 class DoctrineReservationRepository implements ReservationRepositoryInterface {
     public function save(Reservation $reservation): void {
         // Doctrine ORM
@@ -513,15 +513,15 @@ class DoctrineReservationRepository implements ReservationRepositoryInterface {
 
 ---
 
-## Checklist Service
+## Service Checklist
 
-- [ ] Classe `final readonly`
-- [ ] Constructor injection uniquement
-- [ ] Une seule responsabilité (SRP)
-- [ ] Pas de logique métier dans le constructeur
-- [ ] Méthodes publiques documentées (PHPDoc)
-- [ ] Gestion des exceptions métier
-- [ ] Logging des opérations importantes
-- [ ] Transactions pour garantir la cohérence
-- [ ] Tests unitaires + intégration (>80% coverage)
-- [ ] Dépendances injectées via interfaces (DIP)
+- [ ] `final readonly` class
+- [ ] Constructor injection only
+- [ ] A single responsibility (SRP)
+- [ ] No business logic in the constructor
+- [ ] Public methods documented (PHPDoc)
+- [ ] Business exception handling
+- [ ] Logging of important operations
+- [ ] Transactions to guarantee consistency
+- [ ] Unit + integration tests (>80% coverage)
+- [ ] Dependencies injected via interfaces (DIP)

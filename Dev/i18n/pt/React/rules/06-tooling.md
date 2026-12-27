@@ -1,10 +1,10 @@
-# Ferramentas React - Configuracao e Otimizacao
+# Ferramentas React - Configuração e Otimização
 
 ## Ferramentas de Build
 
 ### Vite - Recomendado para Novos Projetos
 
-#### Instalacao e Configuracao
+#### Instalação e Configuração
 
 ```bash
 # Criar um novo projeto
@@ -35,7 +35,7 @@ export default defineConfig({
     }
   },
 
-  // Configuracao do servidor de desenvolvimento
+  // Configuração do servidor de desenvolvimento
   server: {
     port: 3000,
     open: true,
@@ -48,7 +48,7 @@ export default defineConfig({
     }
   },
 
-  // Otimizacao de build
+  // Otimização de build
   build: {
     outDir: 'dist',
     sourcemap: true,
@@ -63,16 +63,16 @@ export default defineConfig({
         }
       }
     },
-    // Aumentar limite de tamanho se necessario
+    // Aumentar limite de tamanho se necessário
     chunkSizeWarningLimit: 1000
   },
 
-  // Variaveis de ambiente
+  // Variáveis de ambiente
   define: {
     __APP_VERSION__: JSON.stringify(process.env.npm_package_version)
   },
 
-  // Configuracao CSS
+  // Configuração CSS
   dev: { sourcemap: { css: true } },
   css: {
     modules: {
@@ -94,10 +94,10 @@ VITE_API_BASE_URL=https://api.production.com
 VITE_FEATURE_NEW_DASHBOARD=false
 
 # .env.local (gitignored - segredos)
-VITE_API_KEY=chave-secreta-aqui
+VITE_API_KEY=chave-publica-aqui
 ```
 
-#### Uso de Variaveis de Ambiente
+#### Uso de Variáveis de Ambiente
 
 ```typescript
 // src/config/env.ts
@@ -109,7 +109,7 @@ export const env = {
   mode: import.meta.env.MODE
 } as const;
 
-// Validacao de variaveis de ambiente
+// Validação de variáveis de ambiente
 const requiredEnvVars = ['VITE_API_BASE_URL'] as const;
 
 requiredEnvVars.forEach((envVar) => {
@@ -121,7 +121,7 @@ requiredEnvVars.forEach((envVar) => {
 
 ### Next.js - Framework Full-Stack
 
-#### Instalacao
+#### Instalação
 
 ```bash
 npx create-next-app@latest my-app --typescript --tailwind --app
@@ -133,10 +133,10 @@ cd my-app
 ```javascript
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // React strict mode
+  // Modo estrito do React
   reactStrictMode: true,
 
-  // Otimizacao de imagens
+  // Otimização de imagens
   images: {
     domains: ['example.com', 'cdn.example.com'],
     formats: ['image/avif', 'image/webp']
@@ -172,12 +172,12 @@ const nextConfig = {
     ];
   },
 
-  // Variaveis de ambiente expostas
+  // Variáveis de ambiente expostas
   env: {
     CUSTOM_KEY: process.env.CUSTOM_KEY
   },
 
-  // Configuracao webpack personalizada
+  // Configuração webpack personalizada
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback = {
@@ -198,16 +198,16 @@ export default nextConfig;
 ### NPM
 
 ```bash
-# Instalacao
+# Instalação
 npm install
 
-# Adicionar dependencia
+# Adicionar dependência
 npm install react-query
 
-# Adicionar dependencia de dev
+# Adicionar dependência de dev
 npm install -D @types/node
 
-# Atualizar dependencias
+# Atualizar dependências
 npm update
 
 # Auditar vulnerabilidades
@@ -221,24 +221,24 @@ npm cache clean --force
 ### PNPM - Recomendado
 
 **Vantagens**:
-- Mais rapido que npm
-- Usa menos espaco em disco (symlinks)
-- Gerenciamento rigoroso de dependencias
+- Mais rápido que npm
+- Usa menos espaço em disco (symlinks)
+- Gerenciamento rigoroso de dependências
 
 ```bash
-# Instalacao global
+# Instalação global
 npm install -g pnpm
 
 # Inicializar projeto
 pnpm create vite my-app -- --template react-ts
 
-# Instalacao
+# Instalação
 pnpm install
 
-# Adicionar dependencia
+# Adicionar dependência
 pnpm add react-query
 
-# Adicionar dependencia de dev
+# Adicionar dependência de dev
 pnpm add -D @types/node
 
 # Scripts
@@ -247,7 +247,7 @@ pnpm build
 pnpm test
 ```
 
-#### .npmrc (Configuracao PNPM)
+#### .npmrc (Configuração PNPM)
 
 ```
 # .npmrc
@@ -259,13 +259,13 @@ auto-install-peers=true
 ### Yarn
 
 ```bash
-# Instalacao
+# Instalação
 yarn install
 
-# Adicionar dependencia
+# Adicionar dependência
 yarn add react-query
 
-# Adicionar dependencia de dev
+# Adicionar dependência de dev
 yarn add -D @types/node
 
 # Scripts
@@ -274,20 +274,20 @@ yarn build
 yarn test
 ```
 
-## Configuracao Docker
+## Configuração Docker
 
 ### Dockerfile (Build Multi-estagio)
 
 ```dockerfile
 # Dockerfile
-# Estagio 1: Dependencias
+# Estagio 1: Dependências
 FROM node:22-alpine AS deps
 WORKDIR /app
 
-# Copiar arquivos de dependencia
+# Copiar arquivos de dependência
 COPY package.json pnpm-lock.yaml ./
 
-# Instalar pnpm e dependencias
+# Instalar pnpm e dependências
 RUN npm install -g pnpm@latest
 RUN pnpm install --frozen-lockfile
 
@@ -295,7 +295,7 @@ RUN pnpm install --frozen-lockfile
 FROM node:22-alpine AS builder
 WORKDIR /app
 
-# Copiar dependencias
+# Copiar dependências
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
@@ -303,14 +303,14 @@ COPY . .
 ARG VITE_API_BASE_URL
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 
-# Construir aplicacao
+# Construir aplicação
 RUN npm install -g pnpm@latest
 RUN pnpm build
 
-# Estagio 3: Runner (Producao)
+# Estagio 3: Runner (Produção)
 FROM nginx:alpine AS runner
 
-# Copiar configuracao nginx
+# Copiar configuração nginx
 COPY nginx.conf /etc/nginx/nginx.conf
 
 # Copiar arquivos construidos
@@ -338,7 +338,7 @@ http {
     include /etc/nginx/mime.types;
     default_type application/octet-stream;
 
-    # Compressao
+    # Compressão
     gzip on;
     gzip_vary on;
     gzip_min_length 1024;
@@ -363,7 +363,7 @@ http {
         root /usr/share/nginx/html;
         index index.html;
 
-        # Headers de seguranca — X-XSS-Protection está obsoleto, basear-se em CSP Level 3
+        # Headers de segurança — X-XSS-Protection está obsoleto, basear-se em CSP Level 3
         add_header Content-Security-Policy "default-src 'self'; script-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests;" always;
         add_header X-Frame-Options "DENY" always;
         add_header X-Content-Type-Options "nosniff" always;
@@ -377,7 +377,7 @@ http {
             try_files $uri $uri/ /index.html;
         }
 
-        # Cache de assets estaticos
+        # Cache de assets estáticos
         location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
             expires 1y;
             add_header Cache-Control "public, immutable";
@@ -458,12 +458,12 @@ coverage
 .husky
 ```
 
-## Makefile para Automacao
+## Makefile para Automação
 
 ### Makefile Completo
 
 ```makefile
-# Variaveis
+# Variáveis
 DOCKER_COMPOSE = docker-compose
 DOCKER_EXEC = $(DOCKER_COMPOSE) exec frontend
 NPM = pnpm
@@ -479,7 +479,7 @@ help: ## Exibir ajuda
 	@echo "$(BLUE)Comandos disponiveis:$(NC)"
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(GREEN)%-20s$(NC) %s\n", $$1, $$2}'
 
-# Instalacao
+# Instalação
 .PHONY: install
 install: ## Instalar dependencias
 	@echo "$(BLUE)Instalando dependencias...$(NC)"
@@ -527,7 +527,7 @@ test-e2e: ## Executar testes E2E
 	@echo "$(BLUE)Executando testes E2E...$(NC)"
 	$(NPM) run test:e2e
 
-# Qualidade de codigo
+# Qualidade de código
 .PHONY: lint
 lint: ## Executar linter
 	@echo "$(BLUE)Executando linter...$(NC)"
@@ -588,7 +588,7 @@ docker-clean: ## Limpar Docker (containers, imagens, volumes)
 	@echo "$(YELLOW)Limpando Docker...$(NC)"
 	$(DOCKER_COMPOSE) down -v --rmi all
 
-# Utilitarios
+# Utilitários
 .PHONY: clean
 clean: ## Limpar arquivos gerados
 	@echo "$(BLUE)Limpando...$(NC)"
@@ -619,7 +619,7 @@ pre-commit: lint-fix format test ## Hook pre-commit
 ci: install-ci quality build ## Pipeline CI completo
 	@echo "$(GREEN)✓ Pipeline CI concluido$(NC)"
 
-# Producao
+# Produção
 .PHONY: deploy-staging
 deploy-staging: ## Deploy para staging
 	@echo "$(BLUE)Fazendo deploy para staging...$(NC)"
@@ -644,12 +644,12 @@ analyze-bundle: ## Analisar bundle
 make help
 
 # Desenvolvimento
-make install      # Instalar dependencias
+make install      # Instalar dependências
 make dev          # Iniciar servidor dev
-make build        # Construir aplicacao
+make build        # Construir aplicação
 
 # Testes e qualidade
-make test         # Testes unitarios
+make test         # Testes unitários
 make test-e2e     # Testes E2E
 make lint         # Linter
 make format       # Formatar
@@ -665,9 +665,9 @@ make docker-logs  # Ver logs
 make ci           # Pipeline completo
 ```
 
-## Otimizacao de Build
+## Otimização de Build
 
-### Code Splitting
+### Divisão de código (code splitting)
 
 ```typescript
 // Lazy loading de rotas
@@ -693,7 +693,7 @@ export const App = () => {
 };
 ```
 
-### Analise de Bundle
+### Análise de Bundle
 
 ```bash
 # Instalar plugin
@@ -763,14 +763,14 @@ import * as utils from '@/utils';
 }
 ```
 
-## Conclusao
+## Conclusão
 
 Boas ferramentas permitem:
 
-1. ✅ **Desenvolvimento rapido**: HMR, TypeScript, ESLint
-2. ✅ **Build otimizado**: Code splitting, tree shaking, compressao
-3. ✅ **Qualidade**: Testes automaticos, linting, formatacao
-4. ✅ **Deployment**: Docker, CI/CD, multiplos ambientes
-5. ✅ **Manutencao**: Makefile, scripts NPM, documentacao
+1. ✅ **Desenvolvimento rápido**: HMR, TypeScript, ESLint
+2. ✅ **Build otimizado**: Code splitting, tree shaking, compressão
+3. ✅ **Qualidade**: Testes automáticos, linting, formatação
+4. ✅ **Deployment**: Docker, CI/CD, múltiplos ambientes
+5. ✅ **Manutenção**: Makefile, scripts NPM, documentação
 
-**Regra de ouro**: Invista tempo na configuracao de ferramentas no inicio do projeto para economizar muito tempo depois.
+**Regra de ouro**: Invista tempo na configuração de ferramentas no inicio do projeto para economizar muito tempo depois.

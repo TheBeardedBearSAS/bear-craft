@@ -1,36 +1,36 @@
-# Sécurité & RGPD - Atoll Tourisme
+# Security & GDPR
 
 ## Overview
 
-La **sécurité** et le **respect du RGPD** sont **OBLIGATOIRES** et critiques pour Atoll Tourisme.
+**Security** and **GDPR compliance** are **MANDATORY** and critical for this project.
 
-**Objectifs:**
-- ✅ Protection OWASP Top 10
-- ✅ Conformité RGPD stricte
-- ✅ Chiffrement données sensibles (allergies, traitements médicaux)
-- ✅ Validation et sanitization systématiques
+**Goals:**
+- ✅ OWASP Top 10 protection
+- ✅ Strict GDPR compliance
+- ✅ Encryption of sensitive data (allergies, medical treatments)
+- ✅ Systematic validation and sanitization
 - ✅ CSP headers
-- ✅ Audit trail pour données personnelles
+- ✅ Audit trail for personal data
 
-> **Rappel RGPD:**
-> Les données médicales (allergies, traitements) des participants sont des **données sensibles**
-> nécessitant un **chiffrement** et des **mesures de protection renforcées**.
+> **GDPR reminder:**
+> The medical data (allergies, treatments) of participants is **sensitive data**
+> requiring **encryption** and **reinforced protection measures**.
 
-> **Références:**
-> - `03-coding-standards.md` - Validation inputs
-> - `01-symfony-best-practices.md` - Security Symfony
+> **References:**
+> - `03-coding-standards.md` - Input validation
+> - `01-symfony-best-practices.md` - Symfony Security
 
 ---
 
-## Table des matières
+## Table of contents
 
 1. [OWASP Top 10 Protections](#owasp-top-10-protections)
-2. [RGPD Compliance](#rgpd-compliance)
-3. [Chiffrement données sensibles](#chiffrement-données-sensibles)
-4. [Validation et sanitization](#validation-et-sanitization)
+2. [GDPR Compliance](#gdpr-compliance)
+3. [Sensitive data encryption](#sensitive-data-encryption)
+4. [Validation and sanitization](#validation-and-sanitization)
 5. [Security Headers](#security-headers)
 6. [Audit Trail](#audit-trail)
-7. [Checklist sécurité](#checklist-sécurité)
+7. [Security checklist](#security-checklist)
 
 ---
 
@@ -43,25 +43,25 @@ La **sécurité** et le **respect du RGPD** sont **OBLIGATOIRES** et critiques p
 ```php
 <?php
 
-// ❌ DANGEREUX: Concaténation SQL
+// ❌ DANGEROUS: SQL concatenation
 $sql = "SELECT * FROM reservation WHERE email = '" . $_POST['email'] . "'";
 $result = $connection->query($sql);
 
-// ✅ SÛR: Requêtes préparées (Doctrine ORM/DQL)
+// ✅ SAFE: prepared statements (Doctrine ORM/DQL)
 $query = $entityManager->createQuery(
     'SELECT r FROM App\Entity\Reservation r WHERE r.email = :email'
 );
-$query->setParameter('email', $email); // ✅ Paramètre bindé
+$query->setParameter('email', $email); // ✅ Bound parameter
 $result = $query->getResult();
 
-// ✅ ENCORE MIEUX: Repository + QueryBuilder
+// ✅ EVEN BETTER: Repository + QueryBuilder
 final class DoctrineReservationRepository
 {
     public function findByEmail(Email $email): array
     {
         return $this->createQueryBuilder('r')
             ->where('r.email = :email')
-            ->setParameter('email', (string) $email) // ✅ Automatiquement échappé
+            ->setParameter('email', (string) $email) // ✅ Automatically escaped
             ->getQuery()
             ->getResult();
     }
@@ -71,15 +71,15 @@ final class DoctrineReservationRepository
 #### XSS (Cross-Site Scripting)
 
 ```twig
-{# ❌ DANGEREUX: Affichage brut #}
+{# ❌ DANGEROUS: raw output #}
 {{ userInput|raw }}
 <div>{{ comment|raw }}</div>
 
-{# ✅ SÛR: Auto-escape Twig (par défaut) #}
+{# ✅ SAFE: Twig auto-escaping (default) #}
 {{ userInput }}
 <div>{{ comment }}</div>
 
-{# ✅ Escape explicite si raw nécessaire #}
+{# ✅ Explicit escaping if raw is needed #}
 {{ userInput|escape('html') }}
 {{ userInput|e }}
 ```
@@ -87,15 +87,15 @@ final class DoctrineReservationRepository
 ```php
 <?php
 
-// ❌ DANGEREUX: echo direct
+// ❌ DANGEROUS: direct echo
 echo $_POST['name'];
 
-// ✅ SÛR: htmlspecialchars
+// ✅ SAFE: htmlspecialchars
 echo htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
 
-// ✅ ENCORE MIEUX: Utiliser Twig pour l'affichage
+// ✅ EVEN BETTER: use Twig for output
 return $this->render('reservation/show.html.twig', [
-    'name' => $name, // Auto-escaped par Twig
+    'name' => $name, // Auto-escaped by Twig
 ]);
 ```
 
@@ -104,15 +104,15 @@ return $this->render('reservation/show.html.twig', [
 ```php
 <?php
 
-// ❌ DANGEREUX: shell_exec avec input utilisateur
+// ❌ DANGEROUS: shell_exec with user input
 shell_exec('convert ' . $_POST['filename'] . ' output.pdf');
 
-// ✅ SÛR: Utiliser ProcessBuilder Symfony
+// ✅ SAFE: use the Symfony Process component
 use Symfony\Component\Process\Process;
 
 $process = new Process([
     'convert',
-    $filename, // ✅ Argument séparé (pas d'injection possible)
+    $filename, // ✅ Separate argument (no injection possible)
     'output.pdf',
 ]);
 $process->run();
@@ -123,12 +123,12 @@ $process->run();
 ```php
 <?php
 
-// ❌ DANGEREUX: Comparaison simple mot de passe
+// ❌ DANGEROUS: plain password comparison
 if ($inputPassword === $storedPassword) {
     // Login
 }
 
-// ✅ SÛR: Utiliser PasswordHasher Symfony
+// ✅ SAFE: use the Symfony PasswordHasher
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final readonly class AuthenticationService
@@ -139,13 +139,13 @@ final readonly class AuthenticationService
 
     public function verifyPassword(User $user, string $plainPassword): bool
     {
-        // ✅ Utilise bcrypt/argon2 (timing-attack safe)
+        // ✅ Uses bcrypt/argon2 (timing-attack safe)
         return $this->passwordHasher->isPasswordValid($user, $plainPassword);
     }
 
     public function hashPassword(User $user, string $plainPassword): string
     {
-        // ✅ Hash sécurisé avec salt automatique
+        // ✅ Secure hash with automatic salt
         return $this->passwordHasher->hashPassword($user, $plainPassword);
     }
 }
@@ -156,24 +156,24 @@ final readonly class AuthenticationService
 ```php
 <?php
 
-// ❌ DANGEREUX: Données sensibles en clair
+// ❌ DANGEROUS: sensitive data in clear text
 #[ORM\Column(type: 'text')]
-private string $allergies; // ❌ RGPD violation!
+private string $allergies; // ❌ GDPR violation!
 
-// ✅ SÛR: Chiffrement Doctrine (voir section Chiffrement)
+// ✅ SAFE: Doctrine encryption (see the Encryption section)
 #[ORM\Column(type: 'encrypted_text')]
 private ?EncryptedData $allergies = null;
 
-// ❌ DANGEREUX: Logs avec données sensibles
+// ❌ DANGEROUS: logs with sensitive data
 $this->logger->info('User login', [
     'email' => $user->getEmail(),
-    'password' => $password, // ❌ JAMAIS logger les mots de passe!
+    'password' => $password, // ❌ NEVER log passwords!
 ]);
 
-// ✅ SÛR: Logs sans données sensibles
+// ✅ SAFE: logs without sensitive data
 $this->logger->info('User login attempt', [
     'user_id' => $user->getId(),
-    // Pas d'email, pas de mot de passe
+    // No email, no password
 ]);
 ```
 
@@ -182,21 +182,21 @@ $this->logger->info('User login attempt', [
 ```php
 <?php
 
-// ✅ SÛR: libxml 2.9+ (défaut depuis PHP 7/2013) désactive les entités externes par défaut.
-// Ne PAS passer LIBXML_NOENT ni LIBXML_DTDLOAD avec de la saisie utilisateur.
-$xml = simplexml_load_string($userInput);  // safe — aucun flag supplémentaire
+// ✅ SAFE: libxml 2.9+ (default since PHP 7/2013) disables external entities by default.
+// Do NOT pass LIBXML_NOENT or LIBXML_DTDLOAD with user input.
+$xml = simplexml_load_string($userInput);  // safe — no extra flag
 
-// ✅ SÛR (défense en profondeur, si libxml >= 2.13.0) : LIBXML_NO_XXE explicite
-// Disponible seulement si libxml >= 2.13.0 (vérifier : LIBXML_DOTTED_VERSION >= '2.13.0')
+// ✅ SAFE (defence in depth, if libxml >= 2.13.0): explicit LIBXML_NO_XXE
+// Only available if libxml >= 2.13.0 (check: LIBXML_DOTTED_VERSION >= '2.13.0')
 if (defined('LIBXML_NO_XXE')) {
     $xml = simplexml_load_string($userInput, null, LIBXML_NO_XXE);
 }
 
-// ❌ DANGEREUX: LIBXML_NOENT active la substitution d'entités ;
-//               LIBXML_DTDLOAD charge les DTD externes — combinaison XXE classique
+// ❌ DANGEROUS: LIBXML_NOENT enables entity substitution;
+//               LIBXML_DTDLOAD loads external DTDs — the classic XXE combination
 $xml = simplexml_load_string($userInput, 'SimpleXMLElement', LIBXML_NOENT | LIBXML_DTDLOAD);
 
-// ❌ DÉPRÉCIÉ depuis PHP 8.0 + DANGEREUX: la fonction deprecated n'annule pas les flags ci-dessous
+// ❌ DEPRECATED since PHP 8.0 + DANGEROUS: the deprecated function does not cancel the flags below
 libxml_disable_entity_loader(true);
 $xml = simplexml_load_string($userInput, 'SimpleXMLElement', LIBXML_NOENT | LIBXML_DTDLOAD);
 ```
@@ -206,21 +206,21 @@ $xml = simplexml_load_string($userInput, 'SimpleXMLElement', LIBXML_NOENT | LIBX
 ```php
 <?php
 
-// ❌ DANGEREUX: Pas de vérification de droits
+// ❌ DANGEROUS: no permission check
 public function show(int $id): Response
 {
     $reservation = $this->repository->find($id);
 
     return $this->render('reservation/show.html.twig', [
-        'reservation' => $reservation, // ❌ N'importe qui peut voir!
+        'reservation' => $reservation, // ❌ Anyone can see it!
     ]);
 }
 
-// ✅ SÛR: Vérification via Voter Symfony
+// ✅ SAFE: check through a Symfony Voter
 #[Route('/reservations/{id}', name: 'reservation_show')]
 public function show(Reservation $reservation): Response
 {
-    // ✅ Vérifie que l'utilisateur peut voir cette réservation
+    // ✅ Checks that the user may view this reservation
     $this->denyAccessUnlessGranted('VIEW', $reservation);
 
     return $this->render('reservation/show.html.twig', [
@@ -232,7 +232,7 @@ public function show(Reservation $reservation): Response
 ```php
 <?php
 
-// Voter pour vérifier les droits
+// Voter to check permissions
 namespace App\Security\Voter;
 
 use App\Entity\Reservation;
@@ -274,14 +274,14 @@ final class ReservationVoter extends Voter
 
     private function canView(Reservation $reservation, UserInterface $user): bool
     {
-        // ✅ L'utilisateur peut voir ses propres réservations
+        // ✅ Users can view their own reservations
         return $reservation->getClient()->getEmail() === $user->getUserIdentifier()
             || in_array('ROLE_ADMIN', $user->getRoles());
     }
 
     private function canEdit(Reservation $reservation, UserInterface $user): bool
     {
-        // ✅ Seul le propriétaire ou admin peut modifier
+        // ✅ Only the owner or an admin can edit
         return $reservation->getClient()->getEmail() === $user->getUserIdentifier()
             || in_array('ROLE_ADMIN', $user->getRoles());
     }
@@ -294,7 +294,7 @@ final class ReservationVoter extends Voter
 # config/packages/security.yaml
 
 security:
-    # ✅ Password hasher sécurisé : sodium = Argon2id via libsodium (OWASP 2026)
+    # ✅ Secure password hasher: sodium = Argon2id through libsodium (OWASP 2026)
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
             algorithm: sodium      # Argon2id via libsodium (always present PHP 8.4+)
@@ -305,7 +305,7 @@ security:
             algorithm: bcrypt
             migrate_from: [App\Security\LegacyBcryptHasher]
 
-    # ✅ Firewalls configurés
+    # ✅ Configured firewalls
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
@@ -317,19 +317,19 @@ security:
             form_login:
                 login_path: login
                 check_path: login
-                enable_csrf: true # ✅ Protection CSRF
+                enable_csrf: true # ✅ CSRF protection
 
             logout:
                 path: logout
                 target: home
 
-            # ✅ Remember me sécurisé
+            # ✅ Secure remember me
             remember_me:
                 secret: '%kernel.secret%'
-                lifetime: 604800 # 7 jours
-                secure: true     # HTTPS uniquement
-                httponly: true   # Pas accessible JS
-                samesite: lax    # Protection CSRF
+                lifetime: 604800 # 7 days
+                secure: true     # HTTPS only
+                httponly: true   # Not accessible from JS
+                samesite: lax    # CSRF protection
 
     # ✅ Access control
     access_control:
@@ -337,20 +337,20 @@ security:
         - { path: ^/reservations, roles: ROLE_USER }
 ```
 
-### 7. XSS (déjà couvert dans Injection)
+### 7. XSS (already covered under Injection)
 
 ### 8. Insecure Deserialization
 
 ```php
 <?php
 
-// ❌ DANGEREUX: Unserialize input utilisateur
+// ❌ DANGEROUS: unserialize on user input
 $data = unserialize($_POST['data']); // ❌ Remote Code Execution!
 
-// ✅ SÛR: Utiliser JSON
+// ✅ SAFE: use JSON
 $data = json_decode($_POST['data'], true, 512, JSON_THROW_ON_ERROR);
 
-// ✅ Valider après désérialisation
+// ✅ Validate after deserialization
 if (!isset($data['email']) || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
     throw new InvalidArgumentException('Invalid data');
 }
@@ -359,7 +359,7 @@ if (!isset($data['email']) || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)
 ### 9. Using Components with Known Vulnerabilities
 
 ```bash
-# ✅ Scanner les dépendances régulièrement
+# ✅ Scan dependencies regularly
 make security-check
 
 # composer audit
@@ -371,7 +371,7 @@ docker-compose exec php composer audit
 #   CVE-2024-XXXX: Potential XSS vulnerability
 #   Upgrade to 6.4.3
 
-# ✅ Mettre à jour
+# ✅ Update
 make composer-update
 ```
 
@@ -420,30 +420,30 @@ final readonly class SecurityEventLogger
 
 ---
 
-## RGPD Compliance
+## GDPR Compliance
 
-### Données personnelles collectées
+### Personal data collected
 
-| Donnée | Type | Base légale | Durée conservation |
+| Data | Type | Legal basis | Retention period |
 |--------|------|-------------|-------------------|
-| Nom, Prénom | Identité | Contrat | 3 ans après séjour |
-| Email | Contact | Contrat | 3 ans après séjour |
-| Téléphone | Contact | Contrat | 3 ans après séjour |
-| **Allergies** | **Santé (sensible)** | **Consentement explicite** | **Durée du séjour + suppression** |
-| **Traitements médicaux** | **Santé (sensible)** | **Consentement explicite** | **Durée du séjour + suppression** |
-| Adresse | Localisation | Contrat | 3 ans après séjour |
-| Date de naissance | Identité | Contrat | 3 ans après séjour |
+| Last name, first name | Identity | Contract | 3 years after the trip |
+| Email | Contact | Contract | 3 years after the trip |
+| Phone | Contact | Contract | 3 years after the trip |
+| **Allergies** | **Health (sensitive)** | **Explicit consent** | **Duration of the trip + deletion** |
+| **Medical treatments** | **Health (sensitive)** | **Explicit consent** | **Duration of the trip + deletion** |
+| Address | Location | Contract | 3 years after the trip |
+| Date of birth | Identity | Contract | 3 years after the trip |
 
-### Droits des utilisateurs (RGPD)
+### User rights (GDPR)
 
-1. **Droit d'accès:** Voir ses données personnelles
-2. **Droit de rectification:** Corriger ses données
-3. **Droit à l'effacement:** Supprimer ses données
-4. **Droit à la portabilité:** Exporter ses données
-5. **Droit d'opposition:** Refuser traitement données
-6. **Droit à la limitation:** Limiter l'utilisation
+1. **Right of access:** see their personal data
+2. **Right to rectification:** correct their data
+3. **Right to erasure:** delete their data
+4. **Right to data portability:** export their data
+5. **Right to object:** refuse data processing
+6. **Right to restriction:** limit the use
 
-### Implementation des droits
+### Implementing the rights
 
 ```php
 <?php
@@ -452,15 +452,17 @@ namespace App\Application\RGPD\UseCase;
 
 use App\Domain\Client\Repository\ClientRepositoryInterface;
 use App\Domain\Client\ValueObject\ClientId;
+use App\Infrastructure\Encryption\EncryptionService;
 
 final readonly class ExportClientDataUseCase
 {
     public function __construct(
         private ClientRepositoryInterface $clientRepository,
+        private EncryptionService $encryptionService,
     ) {}
 
     /**
-     * Export all personal data for a client (RGPD right to portability).
+     * Export all personal data for a client (GDPR right to portability).
      */
     public function execute(ExportClientDataCommand $command): array
     {
@@ -468,7 +470,7 @@ final readonly class ExportClientDataUseCase
             ClientId::fromString($command->clientId)
         );
 
-        // ✅ Export TOUTES les données personnelles
+        // ✅ Export ALL personal data
         return [
             'identite' => [
                 'nom' => $client->getNom(),
@@ -489,7 +491,7 @@ final readonly class ExportClientDataUseCase
 
     private function exportReservations(Client $client): array
     {
-        // Export des réservations avec participants (y compris données médicales chiffrées)
+        // Export reservations with participants (including encrypted medical data)
         return array_map(
             fn (Reservation $r) => [
                 'id' => (string) $r->getId(),
@@ -508,9 +510,9 @@ final readonly class ExportClientDataUseCase
             fn (Participant $p) => [
                 'nom' => $p->getNom(),
                 'age' => $p->getAge(),
-                // ✅ Données sensibles déchiffrées pour export utilisateur
-                'allergies' => $p->getAllergies()?->getDecrypted(),
-                'traitements_medicaux' => $p->getTraitementsMedicaux()?->getDecrypted(),
+                // ✅ Sensitive data decrypted for the user's export
+                'allergies' => $p->getAllergies()?->getDecrypted($this->encryptionService),
+                'traitements_medicaux' => $p->getTraitementsMedicaux()?->getDecrypted($this->encryptionService),
             ],
             $reservation->getParticipants()->toArray()
         );
@@ -526,23 +528,23 @@ namespace App\Application\RGPD\UseCase;
 final readonly class DeleteClientDataUseCase
 {
     /**
-     * Delete all personal data for a client (RGPD right to erasure).
+     * Delete all personal data for a client (GDPR right to erasure).
      */
     public function execute(DeleteClientDataCommand $command): void
     {
         $client = $this->clientRepository->findById($command->clientId);
 
-        // ✅ Vérifier que les réservations sont terminées
+        // ✅ Check that the reservations are over
         if ($client->hasActiveReservations()) {
             throw new CannotDeleteClientException(
                 'Client has active reservations. Cannot delete data.'
             );
         }
 
-        // ✅ Anonymiser les données au lieu de supprimer (traçabilité comptable)
+        // ✅ Anonymize the data instead of deleting it (accounting traceability)
         $client->anonymize();
 
-        // ✅ Supprimer les données sensibles (allergies, traitements)
+        // ✅ Delete sensitive data (allergies, treatments)
         foreach ($client->getReservations() as $reservation) {
             foreach ($reservation->getParticipants() as $participant) {
                 $participant->deleteSensitiveData();
@@ -562,9 +564,9 @@ final readonly class DeleteClientDataUseCase
 
 ---
 
-## Chiffrement données sensibles
+## Sensitive data encryption
 
-### Configuration Halite (chiffrement)
+### Halite configuration (encryption)
 
 ```php
 <?php
@@ -581,16 +583,16 @@ services:
 
 ```bash
 # .env
-# ⚠️ Générer une clé forte (32 bytes hex = 64 chars)
+# ⚠️ Generate a strong key (32 bytes hex = 64 chars)
 ENCRYPTION_KEY=your-64-character-hex-encryption-key-here
 ```
 
 ```bash
-# Générer une clé sécurisée
+# Generate a secure key
 php -r "echo bin2hex(random_bytes(32)) . PHP_EOL;"
 ```
 
-### Service de chiffrement
+### Encryption service
 
 ```php
 <?php
@@ -628,7 +630,7 @@ final readonly class EncryptionService
 }
 ```
 
-### Value Object pour données chiffrées
+### Value Object for encrypted data
 
 ```php
 <?php
@@ -668,7 +670,7 @@ final readonly class EncryptedData
 }
 ```
 
-### Entity avec données chiffrées
+### Entity with encrypted data
 
 ```php
 <?php
@@ -702,7 +704,7 @@ final class Participant
     }
 
     /**
-     * Delete sensitive data (RGPD right to erasure).
+     * Delete sensitive data (GDPR right to erasure).
      */
     public function deleteSensitiveData(): void
     {
@@ -712,7 +714,7 @@ final class Participant
 }
 ```
 
-### Doctrine Type pour chiffrement automatique
+### Doctrine Type for automatic encryption
 
 ```php
 <?php
@@ -743,7 +745,7 @@ final class EncryptedTextType extends Type
             throw new \InvalidArgumentException('Expected EncryptedData');
         }
 
-        // ✅ Stocke la valeur CHIFFRÉE dans la BDD
+        // ✅ Stores the ENCRYPTED value in the database
         return $value->getEncrypted();
     }
 
@@ -753,7 +755,7 @@ final class EncryptedTextType extends Type
             return null;
         }
 
-        // ✅ Retourne l'objet EncryptedData (PAS déchiffré automatiquement)
+        // ✅ Returns the EncryptedData object (NOT decrypted automatically)
         return EncryptedData::fromEncrypted($value);
     }
 
@@ -764,14 +766,14 @@ final class EncryptedTextType extends Type
 }
 ```
 
-### Mapping Doctrine
+### Doctrine mapping
 
 ```xml
 <!-- Infrastructure/Persistence/Doctrine/Mapping/Participant.orm.xml -->
 <entity name="App\Domain\Reservation\Entity\Participant" table="participant">
     <id name="id" type="participant_id"/>
 
-    <!-- ✅ Données sensibles chiffrées -->
+    <!-- ✅ Encrypted sensitive data -->
     <field name="allergies" type="encrypted_text" nullable="true" column="allergies_encrypted"/>
     <field name="traitementsMedicaux" type="encrypted_text" nullable="true" column="traitements_medicaux_encrypted"/>
 </entity>
@@ -779,9 +781,9 @@ final class EncryptedTextType extends Type
 
 ---
 
-## Validation et sanitization
+## Validation and sanitization
 
-### Validation Symfony
+### Symfony validation
 
 ```php
 <?php
@@ -801,21 +803,21 @@ final class ReservationFormType extends AbstractType
             ->add('email', EmailType::class, [
                 'label' => 'Email',
                 'constraints' => [
-                    // ✅ Validation email
+                    // ✅ Email validation
                     new Assert\NotBlank(),
                     new Assert\Email(mode: Assert\Email::VALIDATION_MODE_STRICT),
                     new Assert\Length(max: 255),
                 ],
             ])
             ->add('nom', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'Name',
                 'constraints' => [
-                    // ✅ Validation texte
+                    // ✅ Text validation
                     new Assert\NotBlank(),
                     new Assert\Length(min: 2, max: 100),
                     new Assert\Regex(
                         pattern: '/^[a-zA-ZÀ-ÿ\s\-\']+$/',
-                        message: 'Le nom contient des caractères invalides'
+                        message: 'The name contains invalid characters'
                     ),
                 ],
             ]);
@@ -840,7 +842,7 @@ final readonly class CreateReservationUseCase
             FILTER_SANITIZE_EMAIL
         );
 
-        // ✅ Validate après sanitization
+        // ✅ Validate after sanitization
         if (!filter_var($sanitizedEmail, FILTER_VALIDATE_EMAIL)) {
             throw new InvalidEmailException('Invalid email address');
         }
@@ -856,7 +858,7 @@ final readonly class CreateReservationUseCase
 
 ## Security Headers
 
-### Configuration Symfony
+### Symfony configuration
 
 ```yaml
 # config/packages/nelmio_security.yaml
@@ -956,7 +958,7 @@ final class AuditLog
 }
 ```
 
-### Event Listener pour audit
+### Event Listener for auditing
 
 ```php
 <?php
@@ -979,7 +981,7 @@ final readonly class AuditListener
     {
         $entity = $args->getObject();
 
-        // ✅ Audit uniquement certaines entités
+        // ✅ Audit only some entities
         if (!$this->shouldAudit($entity)) {
             return;
         }
@@ -987,7 +989,7 @@ final readonly class AuditListener
         $changes = [];
 
         foreach ($args->getEntityChangeSet() as $field => $values) {
-            // ✅ Ne pas logger les données sensibles en clair!
+            // ✅ Never log sensitive data in clear text!
             if ($this->isSensitiveField($field)) {
                 $changes[$field] = ['old' => '[ENCRYPTED]', 'new' => '[ENCRYPTED]'];
             } else {
@@ -1025,42 +1027,42 @@ final readonly class AuditListener
 
 ---
 
-## Checklist sécurité
+## Security checklist
 
-### Before chaque commit
+### Before each commit
 
-- [ ] **SQL Injection:** Requêtes préparées (Doctrine ORM)
-- [ ] **XSS:** Auto-escape Twig activé
-- [ ] **CSRF:** Tokens CSRF sur formulaires
-- [ ] **Authentication:** PasswordHasher Symfony
-- [ ] **Access Control:** Voters pour vérification droits
-- [ ] **Données sensibles:** Chiffrées (allergies, traitements)
-- [ ] **Validation:** Contraintes Symfony Validator
-- [ ] **Sanitization:** filter_var() sur inputs
-- [ ] **Secrets:** Pas de secrets en dur (utiliser .env)
-- [ ] **Dependencies:** `composer audit` passe
+- [ ] **SQL Injection:** Prepared statements (Doctrine ORM)
+- [ ] **XSS:** Twig auto-escaping enabled
+- [ ] **CSRF:** CSRF tokens on forms
+- [ ] **Authentication:** Symfony PasswordHasher
+- [ ] **Access Control:** Voters to check permissions
+- [ ] **Sensitive data:** Encrypted (allergies, treatments)
+- [ ] **Validation:** Symfony Validator constraints
+- [ ] **Sanitization:** filter_var() on inputs
+- [ ] **Secrets:** No hard-coded secrets (use .env)
+- [ ] **Dependencies:** `composer audit` passes
 
-### Before chaque release
+### Before each release
 
-- [ ] **OWASP Top 10:** Toutes protections implémentées
-- [ ] **RGPD:** Droits utilisateurs implémentés
-- [ ] **Chiffrement:** Données médicales chiffrées
+- [ ] **OWASP Top 10:** All protections implemented
+- [ ] **GDPR:** User rights implemented
+- [ ] **Encryption:** Medical data encrypted
 - [ ] **Security Headers:** CSP, HSTS, X-Frame-Options
-- [ ] **Audit Trail:** Logs pour données personnelles
-- [ ] **Penetration Testing:** Tests de sécurité effectués
-- [ ] **Consent:** Consentement RGPD collecté et stocké
+- [ ] **Audit Trail:** Logs for personal data
+- [ ] **Penetration Testing:** Security tests performed
+- [ ] **Consent:** GDPR consent collected and stored
 
 ---
 
-## Ressources
+## Resources
 
 - **OWASP Top 10:** https://owasp.org/www-project-top-ten/
-- **RGPD (CNIL):** https://www.cnil.fr/fr/rgpd-de-quoi-parle-t-on
+- **GDPR (CNIL):** https://www.cnil.fr/fr/rgpd-de-quoi-parle-t-on
 - **Symfony Security:** https://symfony.com/doc/current/security.html
 - **Halite (Encryption):** https://github.com/paragonie/halite
 
 ---
 
-**Date de dernière mise à jour:** 2025-01-26
+**Last updated:** 2025-01-26
 **Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Author:** The Bearded Bear

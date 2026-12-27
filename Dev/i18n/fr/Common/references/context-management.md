@@ -2,25 +2,25 @@
 
 ## Vue d'ensemble
 
-La fenetre de contexte est **LA ressource critique** dans Claude Code. Chaque token compte. Une gestion efficace du contexte est la difference entre un assistant productif et un assistant qui perd le fil.
+La fenêtre de contexte est **LA ressource critique** dans Claude Code. Chaque token compte. Une gestion efficace du contexte est la difference entre un assistant productif et un assistant qui perd le fil.
 
 > **Source:** Recommandation #1 Anthropic — "The context window is the single most important resource to manage."
 
 **Principes:**
-- Le contexte est une ressource finie et precieuse
-- CLAUDE.md et les regles competent pour l'attention du modele
+- Le contexte est une ressource finie et précieuse
+- CLAUDE.md et les règles competent pour l'attention du modèle
 - Utiliser des sous-agents pour les investigations
-- Nettoyer le contexte entre les taches
+- Nettoyer le contexte entre les tâches
 
 ---
 
-## Table des matieres
+## Table des matières
 
-1. [Regles de taille CLAUDE.md](#regles-de-taille-claudemd)
+1. [Règles de taille CLAUDE.md](#règles-de-taille-claudemd)
 2. [Nettoyage du contexte](#nettoyage-du-contexte)
 3. [Sous-agents pour les investigations](#sous-agents-pour-les-investigations)
 4. [Context compaction](#context-compaction)
-5. [Boucles de verification](#boucles-de-verification)
+5. [Boucles de vérification](#boucles-de-vérification)
 6. [Plan Mode](#plan-mode)
 7. [Suivi des tokens](#suivi-des-tokens)
 8. [Checklist](#checklist)
@@ -33,18 +33,18 @@ La fenetre de contexte est **LA ressource critique** dans Claude Code. Chaque to
 15. [Nouvelles commandes de contexte](#nouvelles-commandes-de-contexte)
 16. [Agent frontmatter](#agent-frontmatter)
 17. [Managed settings](#managed-settings)
-18. [Monitor et evenements en arriere-plan](#monitor-et-evenements-en-arriere-plan)
+18. [Monitor et événements en arriere-plan](#monitor-et-evenements-en-arriere-plan)
 
 ---
 
-## Regles de taille CLAUDE.md
+## Règles de taille CLAUDE.md
 
-### Limite recommandee
+### Limite recommandée
 
 > **CLAUDE.md principal: moins de 200 lignes (cible Anthropic).**
-> Chaque instruction supplementaire dilue l'attention sur les instructions existantes.
+> Chaque instruction supplémentaire dilue l'attention sur les instructions existantes.
 
-### Strategie de modularite
+### Stratégie de modularité
 
 ```
 .claude/
@@ -64,21 +64,21 @@ La fenetre de contexte est **LA ressource critique** dans Claude Code. Chaque to
 
 | Pratique | Description |
 |----------|-------------|
-| **CLAUDE.md court** | Vue d'ensemble, liens vers les regles |
+| **CLAUDE.md court** | Vue d'ensemble, liens vers les règles |
 | **Rules modulaires** | Un fichier par sujet dans `.claude/rules/` |
-| **References separees** | Documentation technique dans `.claude/references/` |
-| **Skills a la demande** | Competences chargees uniquement quand necessaires |
+| **Références séparées** | Documentation technique dans `.claude/references/` |
+| **Skills a la demande** | Competences chargées uniquement quand nécessaires |
 
 ### Ce qui va dans CLAUDE.md vs Rules
 
 | Contenu | Emplacement |
 |---------|-------------|
-| Technologies supportees | CLAUDE.md |
+| Technologies supportées | CLAUDE.md |
 | Commandes disponibles | CLAUDE.md |
 | Agents disponibles | CLAUDE.md |
-| Compatibilite Claude Code | CLAUDE.md |
-| Principes SOLID detailles | `.claude/rules/04-solid-principles.md` |
-| Regles de securite | `.claude/rules/11-security.md` |
+| Compatibilité Claude Code | CLAUDE.md |
+| Principes SOLID détaillés | `.claude/rules/04-solid-principles.md` |
+| Règles de sécurité | `.claude/rules/11-security.md` |
 | Workflow d'analyse | `.claude/rules/01-workflow-analysis.md` |
 
 ---
@@ -89,25 +89,25 @@ La fenetre de contexte est **LA ressource critique** dans Claude Code. Chaque to
 
 ```
 Utiliser /clear:
-- Entre deux taches NON liees
-- Apres une longue investigation
-- Quand le contexte depasse 50% de la fenetre
+- Entre deux tâches NON liées
+- Après une longue investigation
+- Quand le contexte depasse 50% de la fenêtre
 - Avant de commencer une nouvelle feature
 
 NE PAS utiliser /clear:
-- Au milieu d'une tache en cours
-- Si le contexte precedent est necessaire
-- Juste apres avoir charge des fichiers pertinents
+- Au milieu d'une tâche en cours
+- Si le contexte precedent est nécessaire
+- Juste après avoir charge des fichiers pertinents
 ```
 
 ### Signes de pollution du contexte
 
-- Claude repete des informations deja donnees
-- Les reponses deviennent moins precises
-- Claude confond des elements de taches differentes
-- Les erreurs augmentent malgre des instructions claires
+- Claude repete des informations déjà données
+- Les réponses deviennent moins precises
+- Claude confond des elements de tâches différentes
+- Les erreurs augmentent malgré des instructions claires
 
-### Pattern: Investigation puis implementation
+### Pattern: Investigation puis implémentation
 
 ```
 Session 1: Investigation
@@ -115,8 +115,8 @@ Session 1: Investigation
   -> Documenter les findings
   -> /clear
 
-Session 2: Implementation
-  -> Charger uniquement les fichiers necessaires
+Session 2: Implémentation
+  -> Charger uniquement les fichiers nécessaires
   -> Implementer avec un contexte propre
 ```
 
@@ -126,19 +126,19 @@ Session 2: Implementation
 
 ### Principe
 
-> **Deleguer les recherches aux sous-agents pour garder le contexte principal propre.**
+> **Déléguer les recherches aux sous-agents pour garder le contexte principal propre.**
 
-Les sous-agents (Task tool) ont leur propre fenetre de contexte. Utiliser un sous-agent pour explorer le codebase evite de polluer le contexte principal avec des centaines de lignes de code non pertinentes.
+Les sous-agents (Task tool) ont leur propre fenêtre de contexte. Utiliser un sous-agent pour explorer le codebase evite de polluer le contexte principal avec des centaines de lignes de code non pertinentes.
 
 ### Quand utiliser un sous-agent
 
 | Situation | Action |
 |-----------|--------|
-| Chercher un fichier/pattern specifique | Glob/Grep directement |
+| Chercher un fichier/pattern spécifique | Glob/Grep directement |
 | Explorer une architecture inconnue | Sous-agent Explore |
 | Investigation multi-fichiers (> 3) | Sous-agent Explore |
-| Planifier une implementation | Sous-agent Plan |
-| Tache independante en parallele | Sous-agent general-purpose |
+| Planifier une implémentation | Sous-agent Plan |
+| Tâche indépendante en parallèle | Sous-agent general-purpose |
 
 ### Exemple
 
@@ -146,7 +146,7 @@ Les sous-agents (Task tool) ont leur propre fenetre de contexte. Utiliser un sou
 # Au lieu de lire 20 fichiers dans le contexte principal:
 
 Task(Explore): "Comment fonctionne l'authentification dans ce projet?
-  Liste les fichiers, les patterns, les dependances."
+  Liste les fichiers, les patterns, les dépendances."
 
 # Le sous-agent explore et retourne un resume
 # Le contexte principal reste propre
@@ -154,7 +154,7 @@ Task(Explore): "Comment fonctionne l'authentification dans ce projet?
 
 ### Agent frontmatter (v2.1.78+)
 
-Les agents personnalises supportent des champs frontmatter pour controler leur comportement:
+Les agents personnalises supportent des champs frontmatter pour contrôler leur comportement:
 
 ```yaml
 ---
@@ -166,7 +166,7 @@ disallowedTools:     # Outils interdits
 ---
 ```
 
-Ces champs permettent d'optimiser les couts et le scope des sous-agents.
+Ces champs permettent d'optimiser les coûts et le scope des sous-agents.
 
 ---
 
@@ -174,13 +174,13 @@ Ces champs permettent d'optimiser les couts et le scope des sous-agents.
 
 ### Fonctionnement
 
-Claude Code compacte automatiquement le contexte quand il approche les limites de la fenetre. Les messages anciens sont resumes pour liberer de l'espace.
+Claude Code compacte automatiquement le contexte quand il approche les limites de la fenêtre. Les messages anciens sont resumes pour libérer de l'espace.
 
 > **Historique append-only (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable/Mythos 5.1 et 5.2) :** modifier un message antérieur, reconstruire `system` ou `tools`, ou résumer d'anciens tours sur place invalide les blocs de thinking suivants. Ajouter en fin d'historique plutôt que réécrire. Source : [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Compaction proactive
 
-A partir de 70% de contexte utilise, lancer `/compact` proactivement pour eviter une compaction automatique non maitrisee.
+A partir de 70% de contexte utilise, lancer `/compact` proactivement pour éviter une compaction automatique non maîtrisée.
 
 La commande `/memory` (v2.1.59+) permet de sauvegarder des apprentissages persistants de session qui survivent aux compactions et aux nouvelles sessions.
 
@@ -206,7 +206,7 @@ Utiliser le hook `PreCompact` pour sauvegarder le contexte critique avant une co
 
 ### Hook PostCompact
 
-Utiliser le hook `PostCompact` (v2.1.76+) pour re-injecter le contexte critique apres une compaction:
+Utiliser le hook `PostCompact` (v2.1.76+) pour re-injecter le contexte critique après une compaction:
 
 ```json
 {
@@ -224,11 +224,11 @@ Utiliser le hook `PostCompact` (v2.1.76+) pour re-injecter le contexte critique 
 }
 ```
 
-A partir de v2.1.105, le hook `PreCompact` peut **bloquer** la compaction via le code de sortie 2, permettant de controler quand la compaction se produit.
+A partir de v2.1.105, le hook `PreCompact` peut **bloquer** la compaction via le code de sortie 2, permettant de contrôler quand la compaction se produit.
 
 ### Hooks de re-injection
 
-Utiliser le hook `SessionStart` avec le matcher `compact` pour re-injecter le contexte critique apres une compaction:
+Utiliser le hook `SessionStart` avec le matcher `compact` pour re-injecter le contexte critique après une compaction:
 
 ```json
 {
@@ -246,39 +246,39 @@ Utiliser le hook `SessionStart` avec le matcher `compact` pour re-injecter le co
 }
 ```
 
-### Preparer le contexte essentiel
+### Préparer le contexte essentiel
 
-Creer un fichier `.claude/context-essentials.md` avec:
-- Les decisions architecturales cles
+Créer un fichier `.claude/context-essentials.md` avec:
+- Les decisions architecturales clés
 - Les conventions du projet
-- Les taches en cours
+- Les tâches en cours
 - Les contraintes critiques
 
 ---
 
-## Boucles de verification
+## Boucles de vérification
 
 ### Principe
 
-> **Toujours fournir des moyens de verification: tests, screenshots, outputs attendus.**
+> **Toujours fournir des moyens de vérification: tests, screenshots, outputs attendus.**
 > Source: "2-3x improvement in final result quality" (Anthropic)
 
 ### Pattern: Specification-Implementation-Verification
 
 ```
 1. SPECIFICATION
-   -> Definir le comportement attendu
+   -> Définir le comportement attendu
    -> Fournir des exemples d'input/output
-   -> Ecrire les tests d'abord (TDD)
+   -> Écrire les tests d'abord (TDD)
 
-2. IMPLEMENTATION
+2. IMPLÉMENTATION
    -> Coder la solution
 
-3. VERIFICATION
+3. VÉRIFICATION
    -> Executer les tests
    -> Comparer avec les outputs attendus
-   -> Corriger si necessaire
-   -> Repeter jusqu'a satisfaction
+   -> Corriger si nécessaire
+   -> Répéter jusqu'a satisfaction
 ```
 
 ### Exemples de boucles efficaces
@@ -288,13 +288,13 @@ Boucle TDD:
   test (RED) -> code (GREEN) -> refactor -> test (GREEN)
 
 Boucle UI:
-  screenshot avant -> modification -> screenshot apres -> comparer
+  screenshot avant -> modification -> screenshot après -> comparer
 
 Boucle API:
-  spec OpenAPI -> implementation -> test curl -> comparer reponse
+  spec OpenAPI -> implémentation -> test curl -> comparer réponse
 
 Boucle CI:
-  modifier code -> lancer tests -> corriger echecs -> relancer
+  modifier code -> lancer tests -> corriger échecs -> relancer
 ```
 
 ### Anti-patterns
@@ -302,9 +302,9 @@ Boucle CI:
 ```
 NE PAS faire:
 - Implementer sans tests
-- Supposer que ca fonctionne sans verifier
+- Supposer que ca fonctionne sans vérifier
 - Ignorer les erreurs de tests
-- Passer a la tache suivante sans verification
+- Passer a la tâche suivante sans vérification
 ```
 
 ---
@@ -327,7 +327,7 @@ NE PAS faire:
 - Explorer le codebase avant d'agir
 - Identifier les fichiers impactes
 - Proposer une approche avant d'implementer
-- Eviter le travail a refaire
+- Éviter le travail a refaire
 
 ---
 
@@ -342,17 +342,17 @@ La status line Claude Code affiche le pourcentage de contexte utilise. Surveille
 | Contexte utilise | Action |
 |------------------|--------|
 | < 30% | Normal, continuer |
-| 30-60% | Surveiller, eviter les lectures inutiles |
-| 60-80% | Deleguer aux sous-agents, envisager /clear |
+| 30-60% | Surveiller, éviter les lectures inutiles |
+| 60-80% | Déléguer aux sous-agents, envisager /clear |
 | > 80% | Compaction imminente, sauvegarder le contexte critique |
 
 ### Commande /context (v2.1.74+)
 
-La commande `/context` fournit des suggestions actionnables pour optimiser l'utilisation du contexte. Utiliser regulierement pour identifier les sources de gaspillage.
+La commande `/context` fournit des suggestions actionnables pour optimiser l'utilisation du contexte. Utiliser régulièrement pour identifier les sources de gaspillage.
 
 ### Commande /effort (v2.1.72+)
 
-Ajuster le niveau d'effort du modele selon la complexite de la tache:
+Ajuster le niveau d'effort du modèle selon la complexité de la tâche:
 
 | Commande | Effet | Usage |
 |----------|-------|-------|
@@ -365,59 +365,59 @@ Ajuster le niveau d'effort du modele selon la complexite de la tache:
 > **L'effort ne change pas de modèle :** il règle la profondeur de raisonnement du modèle courant ; le modèle se choisit avec `/model`. Couples conseillés : `low` sur Haiku 5.5, `medium` sur Sonnet 5.5, `high`/`xhigh` sur Opus 5.5.
 
 > **Effort par défaut dans Claude Code :** medium sur Fable 5.2, Opus 5.5, Sonnet 5.5 et Haiku 5.5 ; les modèles plus anciens ont d'autres défauts (voir la documentation « model config »). L'API a ses propres défauts.
-> **Fable 5.2** (`claude-fable-5-2`, 8 $/40 $ par Mtok) est le modèle Fable actuel, adapté aux agents créatifs/narratifs ; Fable 5.1 et Fable 5 restent disponibles (legacy). Sur Fable 5.2 (comme sur Mythos 5.2), la réflexion est toujours active (mode adaptive seul) et, à `high` et au-delà, précède presque chaque réponse : pour la réduire, baisser l'effort — une consigne « réponds directement » ne suffit pas à `medium` et au-delà. **Mythos** est en disponibilité limitée (Cyber Verification Program uniquement). La lecture de cache coûte 5 % du prix d'entrée sur Opus/Sonnet 5.5 et 2,5 % sur Fable/Mythos 5.1 et 5.2 ; 10 % sur les autres modèles, dont Fable 5 et Mythos 5 ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
+> **Fable 5.2** (`claude-fable-5-2`, 8 $/40 $ par Mtok) est le modèle Fable actuel, adapté aux agents créatifs/narratifs ; Fable 5.1 et Fable 5 restent disponibles (legacy). Sur Fable 5.2 (comme sur Mythos 5.2), la réflexion est toujours active (mode adaptive seul) et, à `high` et au-delà, précède presque chaque réponse : pour la réduire, baisser l'effort — une consigne « réponds directement » ne suffit pas à `medium` et au-delà. **Mythos** est en disponibilité limitée (Cyber Vérification Program uniquement). La lecture de cache coûte 5 % du prix d'entrée sur Opus/Sonnet 5.5 et 2,5 % sur Fable/Mythos 5.1 et 5.2 ; 10 % sur les autres modèles, dont Fable 5 et Mythos 5 ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
 
 > **Thinking par défaut et migration API :** sur Sonnet 5.5 et Haiku 5.5 (comme les modèles *legacy* Opus 5 et Sonnet 5), le thinking est actif quand `thinking` est omis : sélectionner les blocs par `type` et non par position, et garder de la marge dans `max_tokens`. Il ne se désactive (`disabled`) que sur Haiku 5.5 et Opus 5, à effort `high` ou moins ; sur Sonnet 5.5 et Opus 5.5, `disabled` renvoie une erreur 400, et seul Sonnet 5.5 accepte `between_tools`, le réglage minimal. `budget_tokens` renvoie une erreur 400 depuis Claude 4.7 (régler l'`effort` à la place), et le préremplissage du dernier tour assistant n'est plus supporté depuis Claude 4.6. Source : [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
-### Alerte d'inactivite (v2.1.84+)
+### Alerte d'inactivité (v2.1.84+)
 
-Apres 75+ minutes d'inactivite, Claude suggere automatiquement `/clear` pour eviter un contexte perime.
+Après 75+ minutes d'inactivité, Claude suggere automatiquement `/clear` pour éviter un contexte perime.
 
-### Strategie multi-session
+### Stratégie multi-session
 
-Pour les taches complexes, diviser le travail en sessions courtes et focalisees. Chaque session utilise un contexte frais, reduisant la consommation de tokens d'environ 55%:
+Pour les tâches complexes, diviser le travail en sessions courtes et focalisées. Chaque session utilise un contexte frais, réduisant la consommation de tokens d'environ 55%:
 
 ```
 Session 1: Investigation (lire, analyser, documenter)
   -> /memory pour sauvegarder les conclusions
   -> /clear
 
-Session 2: Implementation (coder, tester)
+Session 2: Implémentation (coder, tester)
   -> Le /memory precedent est automatiquement charge
   -> Contexte frais, pas de pollution
 ```
 
-### Taches planifiees /loop (v2.1.71+)
+### Tâches planifiées /loop (v2.1.71+)
 
-La commande `/loop` permet de planifier des taches recurrentes:
+La commande `/loop` permet de planifier des tâches récurrentes:
 
 ```bash
-/loop 5m /bear-gate:check commit    # Verifier toutes les 5 minutes
-/loop "Surveiller les tests CI"       # Auto-cadence par le modele
+/loop 5m /bear-gate:check commit    # Vérifier toutes les 5 minutes
+/loop "Surveiller les tests CI"       # Auto-cadence par le modèle
 ```
 
 Alias: `/proactive` (v2.1.105+).
 
 ---
 
-## Worktrees paralleles
+## Worktrees parallèles
 
 ### Principe
 
 > **"Single biggest productivity unlock"** — Boris Cherny (Anthropic)
 
-Utiliser `git worktree` pour travailler sur plusieurs branches simultanement avec des sessions Claude independantes.
+Utiliser `git worktree` pour travailler sur plusieurs branches simultanément avec des sessions Claude indépendantes.
 
 ### Setup
 
-Depuis v2.1.53+, Claude Code supporte le flag natif `--worktree` (`-w`) pour creer et travailler dans des worktrees isoles:
+Depuis v2.1.53+, Claude Code supporte le flag natif `--worktree` (`-w`) pour créer et travailler dans des worktrees isoles:
 
 ```bash
 # Flag natif (v2.1.53+) — cree un worktree isole automatiquement
 claude --worktree "Implementer l'authentification JWT"
 claude -w "Revoir le code d'authentification"
 
-# Methode manuelle (toutes versions)
+# Méthode manuelle (toutes versions)
 git worktree add ../feature-auth feature/auth
 cd ../feature-auth && claude
 
@@ -448,7 +448,7 @@ git worktree remove ../review-auth
 ### Recommandations
 
 - 3-5 worktrees maximum
-- Un worktree = une tache
+- Un worktree = une tâche
 - Supprimer les worktrees termines
 - Ne pas partager de sessions entre worktrees
 
@@ -459,22 +459,22 @@ git worktree remove ../review-auth
 ### Avant chaque session
 
 - [ ] CLAUDE.md < 200 lignes
-- [ ] Regles modulaires dans `.claude/rules/`
-- [ ] Contexte propre (pas de residus de taches precedentes)
+- [ ] Règles modulaires dans `.claude/rules/`
+- [ ] Contexte propre (pas de résidus de tâches précédentes)
 
 ### Pendant la session
 
 - [ ] Surveiller le % de contexte
-- [ ] Deleguer les investigations aux sous-agents
-- [ ] `/clear` entre taches non liees
+- [ ] Déléguer les investigations aux sous-agents
+- [ ] `/clear` entre tâches non liées
 - [ ] Fournir des tests/outputs attendus
 
-### Pour les taches complexes
+### Pour les tâches complexes
 
 - [ ] Utiliser Plan Mode
 - [ ] Decomposer en sous-taches
-- [ ] Worktrees pour le parallelisme
-- [ ] Boucles de verification
+- [ ] Worktrees pour le parallélisme
+- [ ] Boucles de vérification
 
 ---
 
@@ -518,7 +518,7 @@ Lors de la compaction, toujours preserver:
 
 ### Principe
 
-Creer un fichier `CLAUDE.local.md` a la racine du projet (gitignore) pour les preferences personnelles qui ne doivent pas etre partagees avec l'equipe.
+Créer un fichier `CLAUDE.local.md` a la racine du projet (gitignore) pour les preferences personnelles qui ne doivent pas être partagées avec l'équipe.
 
 ```
 projet/
@@ -529,8 +529,8 @@ projet/
 ### Contenu typique
 
 - Preferences de style personnel
-- Chemins locaux specifiques
-- Outils personnels preferes
+- Chemins locaux spécifiques
+- Outils personnels préfères
 
 ### Configuration
 
@@ -545,17 +545,17 @@ CLAUDE.local.md
 
 | Anti-pattern | Description | Solution |
 |-------------|-------------|----------|
-| **Kitchen-sink session** | Tout faire dans une seule session | `/clear` entre taches, sous-agents |
+| **Kitchen-sink session** | Tout faire dans une seule session | `/clear` entre tâches, sous-agents |
 | **CLAUDE.md surcharge** | > 200 lignes dilue l'attention | Modulariser dans `.claude/rules/` |
-| **Over-correcting** | Corrections successives polluent le contexte | Apres 2 echecs, `/clear` et reformuler |
-| **Trust-then-verify gap** | Implementer sans verifier | Boucles TDD, tests avant code |
-| **Exploration infinie** | Lire trop de fichiers sans objectif | Definir le scope avant d'explorer |
+| **Over-correcting** | Corrections successives polluent le contexte | Après 2 échecs, `/clear` et reformuler |
+| **Trust-then-verify gap** | Implementer sans vérifier | Boucles TDD, tests avant code |
+| **Exploration infinie** | Lire trop de fichiers sans objectif | Définir le scope avant d'explorer |
 
 ---
 
 ## Bonnes pratiques de redaction CLAUDE.md
 
-### Preferer les pointeurs aux copies
+### Préférer les pointeurs aux copies
 
 Ne pas copier du code dans CLAUDE.md — il devient obsolète. Attention : les imports `@chemin` sont chargés au lancement avec le fichier importeur : ils évitent la duplication mais ne **réduisent pas** le coût en contexte. Pour un chargement à la demande, citer le chemin sans `@`, ou utiliser une règle avec frontmatter `paths:` / un skill :
 
@@ -565,7 +565,7 @@ Voir @.claude/references/symfony/CLAUDE.md pour les conventions Symfony.   # tou
 Documentation API ponctuelle : docs/API.md                                  # à la demande : chemin simple, sans @
 ```
 
-### Emphase pour les regles critiques
+### Emphase pour les règles critiques
 
 Utiliser `IMPORTANT`, `VOUS DEVEZ`, `JAMAIS` avec parcimonie, réservés aux quelques contraintes réellement non négociables — si tout est mis en emphase, rien ne ressort (recommandation Anthropic) :
 
@@ -575,15 +575,15 @@ VOUS DEVEZ executer les tests avant chaque commit.
 JAMAIS de secrets dans le code source.
 ```
 
-### Hierarchie des fichiers CLAUDE.md
+### Hiérarchie des fichiers CLAUDE.md
 
-| Fichier | Portee | Usage |
+| Fichier | Portée | Usage |
 |---------|--------|-------|
 | `~/.claude/CLAUDE.md` | Global (tous les projets) | Preferences personnelles universelles |
-| `.claude/CLAUDE.md` ou `./CLAUDE.md` | Projet (git) | Conventions d'equipe |
+| `.claude/CLAUDE.md` ou `./CLAUDE.md` | Projet (git) | Conventions d'équipe |
 | `CLAUDE.local.md` | Projet (gitignore) | Preferences personnelles projet |
 
-### Maintenance reguliere
+### Maintenance régulière
 
 - Revoir CLAUDE.md chaque trimestre
 - Pour chaque ligne, se demander: "Si je supprime cette ligne, Claude fera-t-il des erreurs?"
@@ -594,21 +594,21 @@ JAMAIS de secrets dans le code source.
 
 ## Optimisation de performance
 
-### CLI natifs plutot que MCPs
+### CLI natifs plutôt que MCPs
 
-Preferer les outils CLI natifs (Glob, Grep, Read, Edit) aux equivalents MCP. Les serveurs MCP ajoutent des definitions d'outils persistantes a chaque tour, consommant du contexte en permanence.
+Préférer les outils CLI natifs (Glob, Grep, Read, Edit) aux equivalents MCP. Les serveurs MCP ajoutent des definitions d'outils persistantes a chaque tour, consommant du contexte en permanence.
 
-| Approche | Cout contexte |
+| Approche | Coût contexte |
 |----------|--------------|
-| Outil natif (Glob, Grep) | 0 tokens supplementaires |
+| Outil natif (Glob, Grep) | 0 tokens supplémentaires |
 | Serveur MCP | ~500-2000 tokens/outil/tour |
 | CLI externe (gh, aws) | Ponctuel, via Bash |
 
 ### MCP Tool Search (v2.1.80+)
 
-Le `ToolSearch` permet le chargement paresseux (lazy loading) des outils MCP, reduisant la consommation de contexte de **95%**:
+Le `ToolSearch` permet le chargement paresseux (lazy loading) des outils MCP, réduisant la consommation de contexte de **95%**:
 
-| Approche | Cout contexte |
+| Approche | Coût contexte |
 |----------|--------------|
 | MCP classique (tous les outils charges) | ~500-2000 tokens/outil/tour |
 | MCP avec Tool Search (lazy loading) | ~50 tokens au total |
@@ -623,15 +623,15 @@ Pour les appels scriptes avec `-p`, utiliser `--bare` pour ignorer les hooks, LS
 claude --bare -p "Analyser ce fichier" < input.txt
 ```
 
-Reduction significative du temps de demarrage pour l'automatisation.
+Reduction significative du temps de démarrage pour l'automatisation.
 
 ### Monitor tool (v2.1.98+)
 
-L'outil `Monitor` permet de streamer les evenements d'un processus en arriere-plan. Chaque ligne stdout est une notification. Utiliser au lieu de `sleep` + poll pour attendre la fin d'un processus.
+L'outil `Monitor` permet de streamer les événements d'un processus en arriere-plan. Chaque ligne stdout est une notification. Utiliser au lieu de `sleep` + poll pour attendre la fin d'un processus.
 
-### Changement de modele en session
+### Changement de modèle en session
 
-Utiliser `/model` pour changer de modele selon la complexite de la tache:
+Utiliser `/model` pour changer de modèle selon la complexité de la tâche:
 
 | Commande | Modèle | Usage |
 |----------|--------|-------|
@@ -682,12 +682,12 @@ Pour les features complexes, demander a Claude de vous interviewer avant de code
 
 ```
 "Je veux implementer [description]. Interviewe-moi en detail.
-Pose des questions sur l'implementation technique, les edge cases,
+Pose des questions sur l'implémentation technique, les edge cases,
 les contraintes et les compromis. Continue jusqu'a avoir une vision
-complete, puis ecris la specification dans SPEC.md."
+complete, puis écris la specification dans SPEC.md."
 ```
 
-Resultat: specification complete avant implementation, contexte propre.
+Résultat: specification complete avant implémentation, contexte propre.
 
 ### Structure CIF (Context, Intent, Format)
 
@@ -695,13 +695,13 @@ Structurer les prompts pour maximiser la precision:
 
 | Element | Description | Exemple |
 |---------|-------------|---------|
-| **Context** | Situation actuelle | "Dans le module auth, le token JWT expire apres 15min" |
+| **Context** | Situation actuelle | "Dans le module auth, le token JWT expire après 15min" |
 | **Intent** | Objectif precis | "Ajouter le refresh token avec rotation" |
-| **Format** | Format de sortie attendu | "Generer le service + les tests unitaires" |
+| **Format** | Format de sortie attendu | "Générer le service + les tests unitaires" |
 
 ### Pattern Writer/Reviewer
 
-Utiliser deux sessions pour une meilleure qualite (voir aussi [Worktrees paralleles](#worktrees-paralleles)):
+Utiliser deux sessions pour une meilleure qualité (voir aussi [Worktrees parallèles](#worktrees-parallèles)):
 
 - **Session A (Writer):** Implemente la feature
 - **Session B (Reviewer):** Relit avec un contexte frais (pas de biais d'auteur)
@@ -711,19 +711,19 @@ Utiliser deux sessions pour une meilleure qualite (voir aussi [Worktrees paralle
 
 ## Managed settings (v2.1.83+)
 
-### Repertoire managed-settings.d/
+### Répertoire managed-settings.d/
 
-Le repertoire `managed-settings.d/` permet une configuration modulaire par fusion alphabetique:
+Le répertoire `managed-settings.d/` permet une configuration modulaire par fusion alphabétique:
 
 ```
 .claude/
   managed-settings.d/
     00-base.json          <- Configuration de base
-    10-security.json      <- Regles de securite
-    20-team.json          <- Preferences d'equipe
+    10-security.json      <- Règles de sécurité
+    20-team.json          <- Preferences d'équipe
 ```
 
-Les fichiers sont fusionnes par ordre alphabetique, permettant aux equipes de superposer des configurations sans conflits.
+Les fichiers sont fusionnes par ordre alphabétique, permettant aux équipes de superposer des configurations sans conflits.
 
 ---
 
@@ -772,10 +772,44 @@ Pour les 5 agents `opus` (security-auditor, database-architect, migration-specia
 | Frontmatter | Description |
 |-------------|-------------|
 | `context: fork` | Execution dans un contexte isole (pas de pollution) |
-| `disable-model-invocation: true` | Empeche l'invocation automatique par Claude |
-| `claudeMdExcludes` (setting) | Exclure des CLAUDE.md specifiques dans les monorepos |
+| `disable-model-invocation: true` | Empêche l'invocation automatique par Claude |
+| `claudeMdExcludes` (setting) | Exclure des CLAUDE.md spécifiques dans les monorepos |
 
-**Auto-compaction et skills :** Apres compaction, les skills se rechargent (5K tokens/skill, 25K total max).
+**Auto-compaction et skills :** Après compaction, les skills se rechargent (5K tokens/skill, 25K total max).
+
+---
+
+## Optimisation des tokens — Configuration rapide
+
+> **Commande :** `/bear-common:setup-rtk` pour configurer automatiquement toutes les optimisations.
+
+**RTK (Rust Token Killer) :** proxy CLI qui réduit la consommation de tokens de 60 à 90 % sur les commandes de développement. Installation : `rtk init -g`.
+
+**Modèle des sous-agents :** `export CLAUDE_CODE_SUBAGENT_MODEL="claude-sonnet-5-5"` — 40 à 60 % de réduction des coûts.
+
+**Hooks d'optimisation :**
+
+| Hook | Fichier | Impact |
+|------|---------|--------|
+| **PostToolUse** (Bash) | `~/.claude/hooks/post-tool-filter.sh` | Incite Claude à résumer les sorties de plus de 10 Ko |
+| **PostToolUse** (Read) | intégré à settings.json | Alerte quand un fichier lu dépasse 50 Ko — incite à n'extraire que la section utile |
+| **PreCompact** | `~/.claude/hooks/pre-compact.sh` | Préserve le contexte critique avant la compaction |
+| **SessionStart** (compact) | Template `context-reinject.json` | Réinjecte `context-essentials.md` après la compaction |
+
+Templates disponibles dans `.claude/templates/hooks/` : `output-filter.json`, `pre-compact.json`, `context-reinject.json`.
+
+| Optimisation | Économie |
+|---|---|
+| RTK + ultra-compact | 60 à 90 % sur les sorties CLI |
+| SUBAGENT_MODEL=claude-sonnet-5-5 | 40 à 60 % du coût des sous-agents |
+| ENABLE_PROMPT_CACHING_1H | -40 % sur les sessions répétitives (actif par défaut dans settings.json) |
+| fallbackModel | Fiabilité d'Opus — pas d'interruption de session (actif par défaut dans settings.json) |
+| Hook PostToolUse (Bash+Read) | Réduit la pollution du contexte (5K à 50K tokens par session sur les gros fichiers) |
+| Hook PreCompact | Évite la perte de contexte |
+| Skills `context: fork` (plus de 60 lignes) | 2K à 15K tokens par longue session enchaînant plusieurs skills |
+| **Total combiné** | **60 à 75 % de réduction globale** |
+
+> Exemples détaillés et templates : voir `@.claude/references/base/context-management.md`
 
 ---
 
@@ -799,7 +833,7 @@ En complément de RTK et des hooks natifs, l'écosystème Claude Code fournit de
 ## Ressources
 
 - **Anthropic Best Practices:** [code.claude.com](https://code.claude.com/docs/en/overview)
-- **Boris Cherny Workflow:** Parallel worktrees + verification loops
+- **Boris Cherny Workflow:** Parallel worktrees + vérification loops
 - **Claude Code Context Management:** Context compaction, `/clear`, sub-agents
 - **`/init`:** Genere automatiquement un CLAUDE.md a partir de l'analyse du projet
 - **CLAUDE.md Authoring:** [Builder.io Guide](https://www.builder.io/blog/claude-md-guide), [HumanLayer Blog](https://www.humanlayer.dev/blog/writing-a-good-claude-md)
@@ -807,6 +841,6 @@ En complément de RTK et des hooks natifs, l'écosystème Claude Code fournit de
 
 ---
 
-**Date de derniere mise a jour:** 2026-04
+**Date de dernière mise a jour:** 2026-04
 **Version:** 1.2.0
 **Auteur:** The Bearded Bear

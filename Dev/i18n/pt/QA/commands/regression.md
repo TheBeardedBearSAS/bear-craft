@@ -1,34 +1,34 @@
 ---
-description: "Ver e gerenciar o registro de testes de regressao QA Recette"
+description: "Ver e gerenciar o registro de testes de regressão QA Recette"
 argument-hint: "[--list|--stats|--check] [--status=<active|verified|obsolete>] [--source=<story-id>]"
 ---
 
-# QA Recette Regression - Registro de Testes de Regressao
+# QA Recette Regression - Registro de Testes de Regressão
 
-Ver e gerenciar o registro de testes de regressao. Navegar pelos testes registrados, verificar pontuacoes de estabilidade e detectar violacoes da Regra de Ouro. Implementa a **Regra de Ouro**: Um bug corrigido NUNCA deve reaparecer.
+Ver e gerenciar o registro de testes de regressão. Navegar pelos testes registrados, verificar pontuações de estabilidade e detectar violações da Regra de Ouro. Implementa a **Regra de Ouro**: Um bug corrigido NUNCA deve reaparecer.
 
 ## Argumentos
 
 **$ARGUMENTS**
 
-- `--list` : Listar todos os testes de regressao do registro
-- `--stats` : Mostrar pontuacao de estabilidade e analise de tendencia
-- `--check` : Executar testes de regressao e detectar violacoes
+- `--list` : Listar todos os testes de regressão do registro
+- `--stats` : Mostrar pontuação de estabilidade e análise de tendencia
+- `--check` : Executar testes de regressão e detectar violações
 - `--status=<status>` : Filtrar por status (active, verified, obsolete)
 - `--source=<id>` : Filtrar por story/sprint de origem (ex: US-001)
-- `--trend` : Mostrar dados de tendencia historica
-- `--format=<type>` : Formato de saida (table, yaml, json) — padrao: table
+- `--trend` : Mostrar dados de tendencia histórica
+- `--format=<type>` : Formato de saída (table, yaml, json) — padrão: table
 
 ## Funcionalidades Principais
 
-| Funcionalidade | Descricao |
+| Funcionalidade | Descrição |
 |----------------|-----------|
-| **Navegacao do Registro** | Listar todos os testes de regressao com metadados |
-| **Pontuacao de Estabilidade** | Pontuacao de 0-100 baseada na taxa de aprovacao dos testes |
-| **Analise de Tendencia** | Tendencia historica da estabilidade de regressao |
-| **Verificacao Regra de Ouro** | Alerta sobre falhas de testes de regressao |
+| **Navegação do Registro** | Listar todos os testes de regressão com metadados |
+| **Pontuação de Estabilidade** | Pontuação de 0-100 baseada na taxa de aprovação dos testes |
+| **Análise de Tendencia** | Tendencia histórica da estabilidade de regressão |
+| **Verificação Regra de Ouro** | Alerta sobre falhas de testes de regressão |
 | **Filtragem por Origem** | Filtrar testes por story ou sprint de origem |
-| **Gestao de Status** | Acompanhar testes ativos, verificados e obsoletos |
+| **Gestão de Status** | Acompanhar testes ativos, verificados e obsoletos |
 
 ## Processo
 
@@ -50,16 +50,16 @@ Ver e gerenciar o registro de testes de regressao. Navegar pelos testes registra
 ┌──────────┬─────────────────────────────────┬──────────┬──────────────────────────────┬──────────┐
 │ ID       │ Erro                            │ Origem   │ Caminho do Teste             │ Status   │
 ├──────────┼─────────────────────────────────┼──────────┼──────────────────────────────┼──────────┤
-│ REG-001  │ Validacao login nao exibida     │ US-001   │ tests/Unit/Auth/LoginTest.php │ verified │
+│ REG-001  │ Validação login nao exibida     │ US-001   │ tests/Unit/Auth/LoginTest.php │ verified │
 │ REG-002  │ Timeout API em /api/users       │ US-001   │ tests/Func/Api/UsersTest.php  │ active   │
 │ REG-003  │ Erro calculo total carrinho     │ US-015   │ tests/Unit/Cart/TotalTest.php │ active   │
 └──────────┴─────────────────────────────────┴──────────┴──────────────────────────────┴──────────┘
 ```
 
-### 3. Pontuacao de Estabilidade (--stats)
+### 3. Pontuação de Estabilidade (--stats)
 
 ```
-Pontuacao de Estabilidade de Regressao: 94/100
+Pontuação de Estabilidade de Regressão: 94/100
 
   Detalhamento:
     Testes ativos:      12
@@ -67,28 +67,28 @@ Pontuacao de Estabilidade de Regressao: 94/100
     Testes obsoletos:    2
     Total:              22
 
-  Ultimas 5 execucoes:
+  Ultimas 5 execuções:
     ████████████████████  100% (2026-02-01)
     ████████████████░░░░   88% (2026-01-31)
     ████████████████████  100% (2026-01-30)
     ████████████████████  100% (2026-01-29)
     ██████████████░░░░░░   75% (2026-01-28)
 
-  Tendencia: ↑ Melhorando (+6 pts em 5 execucoes)
+  Tendencia: ↑ Melhorando (+6 pts em 5 execuções)
 ```
 
-### 4. Verificacao Regra de Ouro (--check)
+### 4. Verificação Regra de Ouro (--check)
 
 ```
-Verificacao Regra de Ouro: 1 VIOLACAO DETECTADA
+Verificação Regra de Ouro: 1 VIOLAÇÃO DETECTADA
 
   ⚠ REG-002: Timeout API em /api/users
     Origem:  US-001
     Teste:   tests/Functional/Api/UsersTest.php
     Status:  FALHANDO (passava em 2026-01-30)
-    Acao:    Bug reapareceu — correcao imediata necessaria
+    Ação:    Bug reapareceu — correção imediata necessária
 
-  ✓ REG-001: Validacao login — APROVADO
+  ✓ REG-001: Validação login — APROVADO
   ✓ REG-003: Total carrinho — APROVADO
   ...
 
@@ -97,22 +97,22 @@ Verificacao Regra de Ouro: 1 VIOLACAO DETECTADA
 
 ## Fontes de Dados
 
-| Fonte | Caminho | Descricao |
+| Fonte | Caminho | Descrição |
 |-------|---------|-----------|
-| Registro | `.recette/regression/registry.yaml` | Todos os testes de regressao registrados |
+| Registro | `.recette/regression/registry.yaml` | Todos os testes de regressão registrados |
 | Testes | `.recette/regression/tests/` | Arquivos de testes gerados |
-| Historico | `.recette/metrics/history.jsonl` | Dados historicos de execucao |
+| Histórico | `.recette/metrics/history.jsonl` | Dados históricos de execução |
 
 ## Exemplos
 
 ```bash
-# Listar todos os testes de regressao
+# Listar todos os testes de regressão
 /bear-qa:regression --list
 
-# Mostrar pontuacao de estabilidade
+# Mostrar pontuação de estabilidade
 /bear-qa:regression --stats
 
-# Executar verificacao de regressao (detectar violacoes)
+# Executar verificação de regressão (detectar violações)
 /bear-qa:regression --check
 
 # Filtrar por story de origem
@@ -124,49 +124,49 @@ Verificacao Regra de Ouro: 1 VIOLACAO DETECTADA
 # Mostrar tendencia historica
 /bear-qa:regression --stats --trend
 
-# Saida em JSON
+# Saída em JSON
 /bear-qa:regression --list --format=json
 ```
 
-## Estrutura de Saida
+## Estrutura de Saída
 
 ```
 .recette/regression/
-├── registry.yaml          # Registro de testes de regressao
+├── registry.yaml          # Registro de testes de regressão
 └── tests/
-    ├── Unit/              # Testes de regressao unitarios
-    ├── Functional/        # Testes de regressao funcionais
-    └── Behat/             # Features de regressao Behat
+    ├── Unit/              # Testes de regressão unitários
+    ├── Functional/        # Testes de regressão funcionais
+    └── Behat/             # Features de regressão Behat
 
 .recette/metrics/
-└── history.jsonl          # Dados historicos para analise de tendencia
+└── history.jsonl          # Dados históricos para análise de tendencia
 ```
 
 ## Comandos Relacionados
 
-| Comando | Descricao |
+| Comando | Descrição |
 |---------|-----------|
-| `/bear-qa:recette` | Executar testes de aceitacao |
-| `/bear-qa:fix` | Corrigir bugs de uma sessao |
-| `/bear-qa:status` | Mostrar status da sessao |
-| `/bear-qa:status --report` | Gerar relatorio |
+| `/bear-qa:recette` | Executar testes de aceitação |
+| `/bear-qa:fix` | Corrigir bugs de uma sessão |
+| `/bear-qa:status` | Mostrar status da sessão |
+| `/bear-qa:status --report` | Gerar relatório |
 
 ## Mensagens de Erro
 
-| Erro | Solucao |
+| Erro | Solução |
 |------|---------|
 | "Registro nao encontrado" | Execute `/bear-qa:recette` primeiro para gerar um registro |
-| "Sem testes de regressao" | Nenhum erro detectado em execucoes anteriores |
-| "Violacao da Regra de Ouro" | Um bug reapareceu — execute `/bear-qa:fix` |
-| "Arquivo historico ausente" | Execute ao menos 2 sessoes recette para tendencias |
+| "Sem testes de regressão" | Nenhum erro detectado em execuções anteriores |
+| "Violação da Regra de Ouro" | Um bug reapareceu — execute `/bear-qa:fix` |
+| "Arquivo histórico ausente" | Execute ao menos 2 sessões recette para tendencias |
 
-## Melhores Praticas
+## Melhores Práticas
 
 1. **Verifique regularmente** : Execute `--check` antes de cada deploy
 2. **Monitore tendencias** : Use `--stats --trend` para acompanhar a estabilidade
-3. **Corrija violacoes imediatamente** : Violacoes indicam bugs reintroduzidos
+3. **Corrija violações imediatamente** : Violações indicam bugs reintroduzidos
 4. **Limpe testes obsoletos** : Marque como obsoletos testes de funcionalidades removidas
-5. **Filtre por origem** : Examine testes de regressao por story para analise direcionada
+5. **Filtre por origem** : Examine testes de regressão por story para análise direcionada
 
 ## Próximo passo
 

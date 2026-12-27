@@ -1,10 +1,10 @@
 ---
 name: quality-tools
-description: Quality Tools - ESLint, TypeScript, Prettier. Use when setting up quality tools or CI.
+description: Outils de qualité - ESLint, TypeScript, Prettier. Use when setting up quality tools or CI.
 ---
 
-# Quality Tools - ESLint, TypeScript, Prettier
+# Outils de qualité - ESLint, TypeScript, Prettier
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/quality-tools.md for detailed documentation.
+Voir ${CLAUDE_PLUGIN_ROOT}/references/reactnative/quality-tools.md pour la documentation détaillée.

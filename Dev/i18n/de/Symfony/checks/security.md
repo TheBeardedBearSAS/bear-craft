@@ -38,7 +38,7 @@ docker run --rm -v $(pwd):/app php:8.5-cli cat /app/config/packages/security.yam
 - [ ] symfony/security-bundle installiert und aktuell
 - [ ] Firewalls korrekt konfiguriert
 - [ ] Authentifizierungs-Provider definiert
-- [ ] Sichere Passwort-Encoder (bcrypt, argon2i)
+- [ ] Sichere Passwort-Encoder (Argon2id)
 - [ ] Access Control (Autorisierung) konfiguriert
 - [ ] CSRF-Schutz aktiviert
 - [ ] Sichere Remember-Me-Funktion (falls verwendet)
@@ -86,8 +86,8 @@ docker run --rm -v $(pwd):/app php:8.5-cli cat /app/config/packages/security.yam
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "RateLimiter" /app/config --include="*.yaml"
 ```
 
-- [ ] Starker Passwort-Hash (argon2i oder bcrypt mit hohen Kosten)
-- [ ] Starke Passwort-Richtlinie (min. 12 Zeichen, Komplexität)
+- [ ] Starker Passwort-Hash (Argon2id)
+- [ ] Starke Passwort-Richtlinie (min. 15 Zeichen, 8 mit MFA, Sperrliste, ohne Komplexitätsregel)
 - [ ] Rate Limiting bei Login-Versuchen
 - [ ] Schutz gegen Brute Force
 - [ ] Sichere Session-Verwaltung (secure, httponly, samesite)
@@ -500,9 +500,6 @@ nelmio_security:
             '^/.*': DENY
     content_type:
         nosniff: true
-    xss_protection:
-        enabled: true
-        mode_block: true
     csp:
         enabled: true
         report_uri: /csp-report

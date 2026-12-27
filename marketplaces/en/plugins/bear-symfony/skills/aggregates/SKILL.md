@@ -1,9 +1,9 @@
 ---
 name: aggregates
-description: "Règle 05 : Aggregates et Aggregate Roots. Use when implementing DDD patterns."
+description: "Rule 05: Aggregates and Aggregate Roots. Use when implementing DDD patterns."
 ---
 
-# Règle 05 : Aggregates et Aggregate Roots
+# Rule 05: Aggregates and Aggregate Roots
 
 This skill provides guidelines and best practices.
 

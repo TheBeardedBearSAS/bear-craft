@@ -5,6 +5,6 @@ description: Rendimiento Flutter. Use when optimizing performance or profiling c
 
 # Rendimiento Flutter
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/flutter/performance.md for detailed documentation.
+Consulte ../../references/flutter/performance.md para la documentación detallada.

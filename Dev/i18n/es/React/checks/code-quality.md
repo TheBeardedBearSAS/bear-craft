@@ -1,26 +1,26 @@
-# Verificacion de Calidad del Codigo
+# Verificación de Calidad del Código
 
-Realiza un analisis exhaustivo de la calidad del codigo de la aplicacion React.
+Realiza un análisis exhaustivo de la calidad del código de la aplicación React.
 
 ## Que Hace Este Comando
 
-1. **Analisis de Calidad**
+1. **Análisis de Calidad**
    - Ejecutar linting (ESLint)
-   - Verificacion de tipos (TypeScript)
-   - Formato de codigo (Prettier)
-   - Analisis de complejidad
-   - Deteccion de code smells
-   - Verificacion de cobertura de tests
+   - Verificación de tipos (TypeScript)
+   - Formato de código (Prettier)
+   - Análisis de complejidad
+   - Detección de code smells
+   - Verificación de cobertura de tests
 
-2. **Metricas Medidas**
-   - Complejidad ciclomatica
-   - Duplicacion de codigo
+2. **Métricas Medidas**
+   - Complejidad ciclomática
+   - Duplicación de código
    - Cobertura de tests
-   - Deuda tecnica
+   - Deuda técnica
    - Indice de mantenibilidad
 
 3. **Informe Generado**
-   - Puntuacion de calidad
+   - Puntuación de calidad
    - Problemas por severidad
    - Recomendaciones de refactorizacion
    - Tendencias en el tiempo
@@ -28,7 +28,7 @@ Realiza un analisis exhaustivo de la calidad del codigo de la aplicacion React.
 ## Como Usar
 
 ```bash
-# Verificacion completa de calidad
+# Verificación completa de calidad
 npm run quality
 
 # Verificaciones individuales
@@ -50,11 +50,11 @@ npm run test:coverage
 # Verificar errores
 npm run lint
 
-# Corregir errores automaticamente
+# Corregir errores automáticamente
 npm run lint:fix
 ```
 
-**Configuracion**:
+**Configuración**:
 ```javascript
 // eslint.config.mjs
 import js from '@eslint/js';
@@ -81,7 +81,7 @@ export default defineConfig({
 });
 ```
 
-### 2. Verificacion de Tipos (TypeScript)
+### 2. Verificación de Tipos (TypeScript)
 
 ```bash
 # Verificar tipos
@@ -103,14 +103,14 @@ interface User {
 }
 const data: User = fetchData();
 
-// ❌ Mal - Any implicito
+// ❌ Mal - Any implícito
 const handleClick = (event) => {};
 
-// ✅ Bien - Tipos explicitos
+// ✅ Bien - Tipos explícitos
 const handleClick = (event: React.MouseEvent) => {};
 ```
 
-### 3. Formato de Codigo (Prettier)
+### 3. Formato de Código (Prettier)
 
 ```bash
 # Verificar formato
@@ -120,7 +120,7 @@ npm run format:check
 npm run format
 ```
 
-**Configuracion**:
+**Configuración**:
 ```json
 // .prettierrc
 {
@@ -132,7 +132,7 @@ npm run format
 }
 ```
 
-### 4. Analisis de Complejidad
+### 4. Análisis de Complejidad
 
 ```typescript
 // ❌ Mal - Alta complejidad (10+)
@@ -141,7 +141,7 @@ function processUser(user, options) {
     if (user.role === 'admin') {
       if (options.includeStats) {
         if (user.lastLogin) {
-          // ... logica anidada
+          // ... lógica anidada
         }
       }
     }
@@ -159,10 +159,10 @@ function processUser(user, options) {
 }
 ```
 
-### 5. Duplicacion de Codigo
+### 5. Duplicación de Código
 
 ```typescript
-// ❌ Mal - Codigo duplicado
+// ❌ Mal - Código duplicado
 export const UserList = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -206,22 +206,17 @@ export const useFetch = <T>(url: string) => {
 };
 ```
 
-## Metricas de Calidad del Codigo
+## Métricas de Calidad del Código
 
-### Complejidad Ciclomatica
+### Complejidad Ciclomática
 
-**Objetivo**: < 10 por funcion
+**Objetivo**: < 10 por función
 
-```bash
-# Instalar verificador de complejidad
-npm install -D eslint-plugin-complexity
-
-# Anadir a configuracion ESLint
-{
-  "rules": {
-    "complexity": ["error", 10]
-  }
-}
+```javascript
+// eslint.config.mjs — `complexity` es una regla nativa de ESLint, no requiere plugin
+export default [
+  { rules: { complexity: ['error', 10] } },
+];
 ```
 
 ### Cobertura de Tests
@@ -255,15 +250,15 @@ export default defineConfig({
 });
 ```
 
-### Duplicacion de Codigo
+### Duplicación de Código
 
-**Objetivo**: < 3% de duplicacion
+**Objetivo**: < 3% de duplicación
 
 ```bash
 # Instalar jscpd
 npm install -D jscpd
 
-# Ejecutar verificacion de duplicacion
+# Ejecutar verificación de duplicación
 npx jscpd src/
 ```
 
@@ -321,10 +316,10 @@ jobs:
 
 ## Code Smells
 
-### 1. Listas Largas de Parametros
+### 1. Listas Largas de Parámetros
 
 ```typescript
-// ❌ Mal - Demasiados parametros
+// ❌ Mal - Demasiados parámetros
 function createUser(
   name: string,
   email: string,
@@ -334,7 +329,7 @@ function createUser(
   role: string
 ) {}
 
-// ✅ Bien - Usar parametro objeto
+// ✅ Bien - Usar parámetro objeto
 interface CreateUserParams {
   name: string;
   email: string;
@@ -350,12 +345,12 @@ function createUser(params: CreateUserParams) {}
 ### 2. Funciones Grandes
 
 ```typescript
-// ❌ Mal - Funcion demasiado larga (100+ lineas)
+// ❌ Mal - Función demasiado larga (100+ lineas)
 function handleSubmit() {
-  // ... 100 lineas de codigo
+  // ... 100 lineas de código
 }
 
-// ✅ Bien - Dividir en funciones pequenas
+// ✅ Bien - Dividir en funciones pequeñas
 function handleSubmit() {
   validateForm();
   processData();
@@ -363,10 +358,10 @@ function handleSubmit() {
 }
 ```
 
-### 3. Numeros Magicos
+### 3. Números Mágicos
 
 ```typescript
-// ❌ Mal - Numeros magicos
+// ❌ Mal - Números mágicos
 if (user.age > 18 && cart.total > 100) {}
 
 // ✅ Bien - Constantes nombradas
@@ -398,13 +393,13 @@ if (!hasPermission) return;
 // ...
 ```
 
-## Integracion SonarQube
+## Integración SonarQube
 
 ```bash
 # Instalar SonarScanner
 npm install -D sonarqube-scanner
 
-# Ejecutar analisis
+# Ejecutar análisis
 npx sonar-scanner \
   -Dsonar.projectKey=my-project \
   -Dsonar.sources=src \
@@ -414,7 +409,7 @@ npx sonar-scanner \
 
 ## Mejora Continua
 
-### Seguimiento de Metricas a lo Largo del Tiempo
+### Seguimiento de Métricas a lo Largo del Tiempo
 
 ```json
 // .qualityrc
@@ -442,35 +437,35 @@ npx sonar-scanner \
 ### Panel de Calidad
 
 Crear un panel para visualizar:
-- Tendencias de cobertura de codigo
+- Tendencias de cobertura de código
 - Tendencias de complejidad
-- Numero de problemas por severidad
-- Estimacion de deuda tecnica
+- Número de problemas por severidad
+- Estimación de deuda técnica
 
 ## Herramientas
 
-- **ESLint**: Linting de codigo
-- **TypeScript**: Verificacion de tipos
-- **Prettier**: Formato de codigo
+- **ESLint**: Linting de código
+- **TypeScript**: Verificación de tipos
+- **Prettier**: Formato de código
 - **Vitest**: Cobertura de tests
-- **SonarQube**: Plataforma de calidad de codigo
-- **jscpd**: Deteccion de duplicacion
+- **SonarQube**: Plataforma de calidad de código
+- **jscpd**: Detección de duplicación
 - **Lighthouse**: Auditoria de rendimiento
 
-## Mejores Practicas
+## Mejores Prácticas
 
 1. **Ejecutar verificaciones localmente** antes de hacer push
-2. **Automatizar en CI/CD** para forzar estandares
+2. **Automatizar en CI/CD** para forzar estándares
 3. **Establecer puertas de calidad** que deben pasar
 4. **Monitorear tendencias** a lo largo del tiempo
-5. **Refactorizar regularmente** para reducir deuda tecnica
-6. **Documentar estandares** para el equipo
-7. **Revisar metricas** en reuniones de equipo
+5. **Refactorizar regularmente** para reducir deuda técnica
+6. **Documentar estándares** para el equipo
+7. **Revisar métricas** en reuniones de equipo
 8. **Celebrar mejoras**
 
 ## Recursos
 
 - [Reglas ESLint](https://eslint.org/docs/rules/)
 - [Manual de TypeScript](https://www.typescriptlang.org/docs/handbook/intro.html)
-- [Principios de Codigo Limpio](https://github.com/ryanmcdermott/clean-code-javascript)
+- [Principios de Código Limpio](https://github.com/ryanmcdermott/clean-code-javascript)
 - [Refactoring Guru](https://refactoring.guru/)

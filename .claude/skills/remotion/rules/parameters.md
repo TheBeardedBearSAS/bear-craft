@@ -66,7 +66,7 @@ export const RemotionRoot = () => {
 
 Now, the user can edit the parameter visually in the sidebar.
 
-All schemas that are supported by Zod are supported by Remotion.
+All schémas that are supported by Zod are supported by Remotion.
 
 Remotion requires that the top-level type is a z.object(), because the collection of props of a React component is always an object.
 

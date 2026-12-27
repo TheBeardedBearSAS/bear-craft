@@ -1,48 +1,48 @@
-# Agents disponibles pour ce projet
+# Agents available for this project
 
-> Ce fichier liste les agents Claude Code installes via bear-craft.
-> Format compatible avec le standard emergent AGENTS.md (https://agents.md).
+> This file lists the Claude Code agents installed by bear-craft.
+> Format compatible with the emerging AGENTS.md standard (https://agents.md).
 
-## Comment utiliser
+## How to use
 
-- Invoque un agent dans Claude Code : `@nom-agent <ta demande>`
-- Liste complete : `/agents` dans Claude Code (fichiers dans `.bear-craft/marketplace/plugins/bear-*/agents/` pour une installation par plugins, `.claude/agents/` pour une installation par copie)
-- Documentation : https://github.com/TheBeardedBearSAS/bear-craft
+- Invoke an agent in Claude Code: `@agent-name <your request>`
+- Full list: `/agents` in Claude Code (files in `.bear-craft/marketplace/plugins/bear-*/agents/` for a plugin install, `.claude/agents/` for a copy install)
+- Documentation: https://github.com/TheBeardedBearSAS/bear-craft
 
-## Agents par categorie
+## Agents by category
 
-### Architecture et design
+### Architecture and design
 
-- `@api-designer` — Conception API REST/GraphQL, OpenAPI 3.1.1, GraphQL Federation
-- `@database-architect` — Conception et optimisation BDD (PostgreSQL, MySQL, schemas)
-- `@refactoring-specialist` — Refactoring sur, patterns SOLID, extraction methode
+- `@api-designer` — REST/GraphQL API design, OpenAPI 3.1.1, GraphQL Federation
+- `@database-architect` — Database design and optimization (PostgreSQL, MySQL, schemas)
+- `@refactoring-specialist` — Safe refactoring, SOLID patterns, method extraction
 - `@ui-designer` — Design systems, Tailwind, design tokens
-- `@ux-ergonome` — Ergonomie cognitive, user flows, heuristiques
+- `@ux-ergonome` — Cognitive ergonomics, user flows, heuristics
 
-### Code review (par stack)
+### Code review (by stack)
 
-- `@symfony-reviewer` — Symfony 8.1 / PHP 8.4+ (8.5 recommandé), DDD, Doctrine, API Platform
+- `@symfony-reviewer` — Symfony 8.1 / PHP 8.4+ (8.5 recommended), DDD, Doctrine, API Platform
 - `@laravel-reviewer` — Laravel 13 / PHP 8.5, Pest 4/5, Eloquent, Sanctum
 - `@react-reviewer` — React 19.3 + Compiler 1.0, TypeScript, hooks, bundle analysis
 - `@vuejs-reviewer` — Vue 3.5+, Composition API, Pinia 4, Vitest 5
-- `@angular-reviewer` — Angular 22, Signals, Standalone, Zoneless par défaut
+- `@angular-reviewer` — Angular 22, Signals, Standalone, Zoneless by default
 - `@flutter-reviewer` — Flutter 3.47 / Dart 3.13, BLoC v9, Riverpod 3
 - `@reactnative-reviewer` — React Native 0.88 New Architecture (JSI, TurboModules)
 - `@python-reviewer` — Python 3.15 / 3.14+, FastAPI, Pydantic v2, async correctness
 - `@csharp-reviewer` — C# 14 / .NET 10, Clean Architecture, CQRS, EF Core
 - `@php-reviewer` — PHP 8.5, Property Hooks, PER-CS 3.0, PHPStan level max, Pest 5
 - `@paperclip-reviewer` — Paperclip 2026.x, governance-first, Node.js + PostgreSQL
-- `@vite-reviewer` — Vite 8.x framework-agnostic : apps vanilla JS/TS, `build.lib`, multi-pages, Workers/WASM
-- `@vercel-reviewer` — Vercel : `vercel.json`, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage
+- `@vite-reviewer` — Vite 8.x framework-agnostic : vanilla JS/TS apps, `build.lib`, multi-page, Workers/WASM
+- `@vercel-reviewer` — Vercel: `vercel.json`, Functions (Node.js/Fluid Compute), ISR, Cron Jobs, Storage
 
-### Test et qualite
+### Testing and quality
 
-- `@tdd-coach` — Coach TDD/BDD (red/green/refactor), Gherkin
-- `@performance-auditor` — Profilage, optimisation, bundle size, Core Web Vitals
+- `@tdd-coach` — TDD/BDD coach (red/green/refactor), Gherkin
+- `@performance-auditor` — Profiling, optimization, bundle size, Core Web Vitals
 
-### Securite
+### Security
 
-- `@security-auditor` — Audit OWASP Top 10:2025, SAST, secrets detection, authZ/N
+- `@security-auditor` — OWASP Top 10:2025 audit, SAST, secrets detection, authZ/N
 
 ### Operations
 
@@ -52,40 +52,40 @@
 - `@migration-specialist` — Schema migrations zero-downtime, version upgrades
 - `@cost-optimizer` — FinOps, right-sizing, caching, LLM token reduction
 
-### Donnees et ML
+### Data and ML
 
 - `@data-analyst` — SQL optimization, metrics design, BI dashboards
 - `@mlops-engineer` — ML pipelines, MLflow, Kubeflow, feature stores
 
-### Accessibilite
+### Accessibility
 
-- `@accessibility-expert` — Audit WCAG 2.2 AAA, ARIA, keyboard navigation
+- `@accessibility-expert` — WCAG 2.2 AAA audit, ARIA, keyboard navigation
 
 ### Developer experience
 
 - `@devex-engineer` — CLI design, onboarding, tooling, DX metrics
-- `@research-assistant` — Recherche technique, documentation, veille
+- `@research-assistant` — Technical research, documentation, technology watch
 
 ### Orchestration
 
-- `@uiux-orchestrator` — Coordination UI/UX (designer + ergonome + a11y)
-- `@ralph-conductor` — Sessions Ralph Wiggum continues avec DoD adaptative
+- `@uiux-orchestrator` — UI/UX coordination (designer + ergonome + a11y)
+- `@ralph-conductor` — Continuous Ralph Wiggum sessions with an adaptive DoD
 
-## Frontmatter recommande
+## Recommended frontmatter
 
-Pour personnaliser un agent local, override via frontmatter dans `.claude/agents/<nom>.md` :
+To customize a local agent, override it through the frontmatter in `.claude/agents/<name>.md`:
 
 ```yaml
 ---
-model: claude-haiku-5-5  # economiser tokens pour reviewers read-only
-effort: low                  # ou medium / high
-maxTurns: 20                 # limite anti-runaway
-disallowedTools: [Bash]      # securite : pas d execution shell
-context: fork                # isoler le contexte (skills lourds)
+model: claude-haiku-5-5  # save tokens for read-only reviewers
+effort: low                  # or medium / high
+maxTurns: 20                 # anti-runaway limit
+disallowedTools: [Bash]      # security: no shell execution
+context: fork                # isolate the context (heavy skills)
 ---
 ```
 
-## En savoir plus
+## Learn more
 
-- Standard AGENTS.md : https://agents.md
-- bear-craft : https://github.com/TheBeardedBearSAS/bear-craft
+- AGENTS.md standard: https://agents.md
+- bear-craft: https://github.com/TheBeardedBearSAS/bear-craft

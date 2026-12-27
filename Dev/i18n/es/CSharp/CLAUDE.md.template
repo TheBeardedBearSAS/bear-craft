@@ -11,7 +11,7 @@
 ### Estructura del proyecto
 ```
 src/
-├── Domain/           # Logica de negocio core (sin dependencias externas)
+├── Domain/           # Lógica de negocio core (sin dependencias externas)
 │   ├── Entities/     # Modelos de dominio ricos
 │   ├── ValueObjects/ # Tipos de valor inmutables
 │   └── Events/       # Domain events
@@ -21,26 +21,26 @@ src/
 │   └── Behaviors/    # Pipeline behaviors MediatR
 ├── Infrastructure/   # Concerns externos (depende de Domain + Application)
 │   └── Persistence/  # Entity Framework Core
-└── WebAPI/           # Capa presentacion (depende de todos)
+└── WebAPI/           # Capa presentación (depende de todos)
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: Clean Architecture + CQRS + DDD
-- **Domain**: Logica de negocio sin dependencias externas
+- **Domain**: Lógica de negocio sin dependencias externas
 - **Application**: Commands y Queries separados con MediatR
-- **Infrastructure**: Implementaciones tecnicas
+- **Infrastructure**: Implementaciones técnicas
 
 Ver `.claude/references/csharp/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | Nullable types | Referencias nullable habilitadas |
-| CancellationToken | Siempre en metodos async |
-| Cobertura | Minimo 80% |
+| CancellationToken | Siempre en métodos async |
+| Cobertura | Mínimo 80% |
 
 ## Como (Comandos y Flujos de trabajo)
 
@@ -48,20 +48,20 @@ Ver `.claude/references/csharp/architecture.md` para patrones detallados.
 ```bash
 dotnet build                 # Compilar
 dotnet run --project src/WebAPI # Ejecutar API
-dotnet ef migrations add [Name] # Crear migracion
+dotnet ef migrations add [Name] # Crear migración
 ```
 
 ### Pipeline de calidad
 ```bash
 dotnet test                  # Ejecutar tests
 dotnet test --collect:"XPlat Code Coverage" # Con cobertura
-dotnet format                # Formatear codigo
+dotnet format                # Formatear código
 ```
 
 ### Comandos disponibles
 - `/bear-csharp:check all` - Auditoria completa
-- `/bear-csharp:check architecture` - Validacion arquitectura
-- `/bear-csharp:check code-quality` - Analisis calidad codigo
+- `/bear-csharp:check architecture` - Validación arquitectura
+- `/bear-csharp:check code-quality` - Análisis calidad código
 - `/bear-csharp:generate-feature` - Generar feature CQRS
 
 ### Flujo de desarrollo
@@ -76,7 +76,7 @@ dotnet format                # Formatear codigo
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/csharp/architecture.md` |
-| Estandares codigo | `.claude/references/csharp/coding-standards.md` |
+| Estándares código | `.claude/references/csharp/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

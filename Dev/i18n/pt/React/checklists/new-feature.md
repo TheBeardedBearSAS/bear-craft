@@ -1,205 +1,109 @@
-# Checklist: Nova Funcionalidade React
+# Checklist de desenvolvimento de nova funcionalidade - React
 
-## 1. Planejamento e Design
+## Antes de começar
 
-- [ ] Requisitos claramente definidos
-- [ ] Mockups/wireframes aprovados
-- [ ] Casos de uso documentados
-- [ ] Impacto em funcionalidades existentes avaliado
-- [ ] Abordagem tecnica discutida e aprovada
-- [ ] Ticket/Issue criado
+- [ ] A funcionalidade foi discutida e validada com a equipe
+- [ ] As especificações técnicas estão claras
+- [ ] As histórias de usuário estão escritas e aceitas
+- [ ] Os mockups de design estão disponíveis (se aplicável)
+- [ ] Os contratos de API estão definidos (se aplicável)
 
-## 2. Configuracao
-
-- [ ] Branch criada a partir de `develop`
-- [ ] Nomenclatura da branch: `feature/TICKET-descricao`
-- [ ] Dependencias necessarias identificadas
-- [ ] Ambiente de desenvolvimento pronto
-
-## 3. Desenvolvimento
+## Desenvolvimento
 
 ### Arquitetura
 
-- [ ] Componentes organizados por funcionalidade
-- [ ] Separacao de responsabilidades (container/presenter)
-- [ ] Reutilizacao de componentes existentes quando possivel
-- [ ] Props e tipos bem definidos
-- [ ] Hooks personalizados para logica compartilhada
+- [ ] A estrutura de componentes está planejada
+- [ ] O fluxo de dados está definido (props, state, context)
+- [ ] A solução de gerenciamento de estado está escolhida (se necessário)
+- [ ] A estrutura de pastas respeita a arquitetura do projeto
 
-### Componentes
+### Código
 
-- [ ] Componentes funcionais com TypeScript
-- [ ] Props tipadas e documentadas (JSDoc)
-- [ ] Estados gerenciados adequadamente
-- [ ] Efeitos colaterais tratados corretamente
-- [ ] Memoizacao aplicada quando necessario
-- [ ] Acessibilidade implementada (ARIA, roles, labels)
+- [ ] O componente segue os princípios SOLID
+- [ ] O componente está dividido em componentes menores (se necessário)
+- [ ] As props estão corretamente tipadas (TypeScript)
+- [ ] A lógica de negócio está separada da apresentação
+- [ ] Hooks personalizados foram criados para a lógica reutilizável
+- [ ] O código está bem formatado (Prettier)
+- [ ] O código passa no linting sem erros (ESLint)
 
-### State Management
+### Gerenciamento de estado
 
-- [ ] Estado local vs global apropriado
-- [ ] Zustand/Redux/Context bem configurado
-- [ ] Atualizacoes de estado imutaveis
-- [ ] Otimizacao para evitar re-renderizacoes desnecessarias
+- [ ] A escolha entre estado local e global está justificada
+- [ ] O estado está normalizado (sem duplicação)
+- [ ] As atualizações de estado são imutáveis
+- [ ] Os efeitos colaterais são tratados corretamente (useEffect)
 
-### Data Fetching
+### Desempenho
 
-- [ ] React Query/SWR configurado
-- [ ] Estados de loading/error tratados
-- [ ] Cache configurado apropriadamente
-- [ ] Revalidacao implementada
-- [ ] Otimistic updates quando relevante
+- [ ] Os componentes são memoizados se necessário (React.memo, useMemo, useCallback)
+- [ ] Os cálculos pesados estão otimizados
+- [ ] Há lazy loading para os componentes grandes
+- [ ] As imagens estão otimizadas
+- [ ] As chamadas de API usam debounce/throttle se necessário
 
-### Styling
+### Acessibilidade
 
-- [ ] Abordagem consistente com o projeto
-- [ ] Design responsivo implementado
-- [ ] Temas aplicados corretamente
-- [ ] Sem inline styles desnecessarios
-- [ ] Acessibilidade visual (contraste, tamanhos)
+- [ ] É usado HTML semântico
+- [ ] Há rótulos ARIA onde necessário
+- [ ] A navegação por teclado funciona
+- [ ] O contraste de cores é suficiente
+- [ ] Testado com leitor de tela (se possível)
 
-## 4. Qualidade de Codigo
+### Testes
 
-### TypeScript
+- [ ] Os testes unitários estão escritos (componentes, hooks)
+- [ ] A cobertura de testes é suficiente (>80%)
+- [ ] Os casos extremos estão testados
+- [ ] Os testes de integração estão escritos (se necessário)
+- [ ] Há testes E2E para os fluxos críticos
 
-- [ ] Tipagem rigorosa (sem `any`)
-- [ ] Interfaces bem definidas
-- [ ] Type guards quando necessarios
-- [ ] Sem erros de compilacao
+### Segurança
 
-### Linting e Formatacao
+- [ ] As entradas do usuário são validadas e sanitizadas
+- [ ] Não há segredos no código
+- [ ] As vulnerabilidades XSS foram verificadas
+- [ ] A proteção CSRF está implementada (se aplicável)
 
-- [ ] ESLint sem erros
-- [ ] ESLint sem warnings
-- [ ] Prettier aplicado
-- [ ] Codigo limpo e legivel
+### Documentação
 
-### Best Practices
+- [ ] O componente está documentado (JSDoc/TSDoc)
+- [ ] As props estão documentadas
+- [ ] Há exemplos de uso
+- [ ] O README está atualizado (se necessário)
+- [ ] A story do Storybook foi criada (se aplicável)
 
-- [ ] Codigo DRY (sem duplicacao)
-- [ ] Funcoes pequenas e focadas
-- [ ] Nomes descritivos
-- [ ] Comentarios uteis (nao obvios)
-- [ ] Sem console.log/debugger
-- [ ] Sem codigo comentado
+## Antes do commit
 
-## 5. Testes
+- [ ] Todos os testes passam (`npm test`)
+- [ ] O TypeScript compila sem erros (`npm run type-check`)
+- [ ] O código está formatado (`npm run format`)
+- [ ] Não há erros de linting (`npm run lint`)
+- [ ] Não há console.log nem debugger esquecidos
+- [ ] O build funciona (`npm run build`)
+- [ ] As alterações foram testadas localmente
+- [ ] A mensagem de commit é clara e segue as convenções
 
-### Testes Unitarios
+## Revisão de código
 
-- [ ] Componentes principais testados
-- [ ] Hooks personalizados testados
-- [ ] Utilitarios testados
-- [ ] Cobertura > 80%
-- [ ] Casos de borda cobertos
+- [ ] O PR tem uma descrição clara
+- [ ] Há capturas de tela/GIFs (se a UI mudar)
+- [ ] O ticket relacionado está referenciado
+- [ ] Os revisores estão atribuídos
+- [ ] O pipeline de CI/CD passa
+- [ ] As alterações foram aprovadas por pelo menos um revisor
 
-### Testes de Integracao
+## Após o merge
 
-- [ ] Fluxos principais testados
-- [ ] Interacoes entre componentes testados
-- [ ] Estados de loading/error testados
-
-### Testes E2E (quando aplicavel)
-
-- [ ] Jornadas criticas do usuario testadas
-- [ ] Fluxos completos verificados
-
-## 6. Seguranca
-
-- [ ] Input do usuario validado
-- [ ] Dados do usuario sanitizados
-- [ ] XSS prevenido
-- [ ] CSRF protegido
-- [ ] Sem segredos hardcoded
-- [ ] Permissoes verificadas
-
-## 7. Performance
-
-- [ ] Lazy loading implementado
-- [ ] Code splitting aplicado
-- [ ] Imagens otimizadas
-- [ ] Re-renderizacoes minimizadas
-- [ ] Bundle size razoavel
-- [ ] Lighthouse score > 90
-
-## 8. Acessibilidade
-
-- [ ] Navegacao por teclado funcional
-- [ ] Leitores de tela suportados
-- [ ] Atributos ARIA corretos
-- [ ] Contraste de cores adequado
-- [ ] Textos alternativos presentes
-- [ ] Focus management implementado
-
-## 9. Documentacao
-
-- [ ] README atualizado
-- [ ] Componentes documentados (JSDoc)
-- [ ] Storybook criado (quando relevante)
-- [ ] CHANGELOG atualizado
-- [ ] Guias de uso escritos
-- [ ] Diagramas atualizados
-
-## 10. Revisao Pre-Commit
-
-- [ ] Auto-revisao do codigo realizada
-- [ ] Testes locais passando
-- [ ] Build bem-sucedido
-- [ ] Sem conflitos com `develop`
-- [ ] Commits atomicos e bem descritos
-- [ ] Mensagens de commit seguem Conventional Commits
-
-## 11. Pull Request
-
-- [ ] PR criado com descricao completa
-- [ ] Screenshots/videos incluidos (se UI)
-- [ ] Checklist preenchido
-- [ ] Revisores atribuidos
-- [ ] Labels aplicados
-- [ ] Issue linkada
-
-## 12. Revisao de Codigo
-
-- [ ] Feedback de revisao recebido
-- [ ] Mudancas solicitadas implementadas
-- [ ] Discussoes resolvidas
-- [ ] Aprovacao obtida
-
-## 13. Pre-Merge
-
-- [ ] Todos os testes CI passando
-- [ ] Cobertura de codigo mantida/melhorada
-- [ ] Sem warnings no build
-- [ ] Branch atualizada com `develop`
-- [ ] Conflitos resolvidos
-
-## 14. Pos-Merge
-
-- [ ] Feature verificada em staging
-- [ ] Regressoes verificadas
-- [ ] Metricas de performance verificadas
-- [ ] Branch local deletada
-- [ ] Branch remota deletada
-
-## 15. Deployment
-
-- [ ] Deploy para staging bem-sucedido
-- [ ] Testes de aceitacao passando
-- [ ] Deploy para producao agendado
-- [ ] Rollback plan documentado
-- [ ] Monitoramento configurado
-
-## 16. Pos-Deployment
-
-- [ ] Funcionalidade verificada em producao
-- [ ] Metricas monitoradas
-- [ ] Feedback de usuarios coletado
-- [ ] Bugs reportados tratados
-- [ ] Documentacao de usuario atualizada
+- [ ] Funcionalidade implantada em staging
+- [ ] Funcionalidade testada em staging
+- [ ] Funcionalidade validada pelo Product Owner
+- [ ] Funcionalidade implantada em produção
+- [ ] Monitoramento de produção verificado
+- [ ] Documentação atualizada (se necessário)
 
 ## Notas
 
-- Marcar cada item ao completar
-- Adaptar checklist conforme necessidade do projeto
-- Documentar desvios e justificativas
-- Revisar checklist regularmente para melhorias
+- Este checklist é um guia: adapte-o ao seu projeto
+- Alguns itens podem não se aplicar a todas as funcionalidades
+- Use o bom senso para determinar o que é importante

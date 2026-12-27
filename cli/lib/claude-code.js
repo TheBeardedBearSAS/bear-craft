@@ -31,7 +31,7 @@ function loadClaudeCodeVersion(key, fallback) {
 // TOCTOU write (CVE-2026-103435, 2.1.129), managed settings bypass (CVE-2026-103012, 2.1.260),
 // Bash permission and MCP OAuth fixes (2.1.321), Bash/sandbox permission bypasses
 // (2.1.323, 2.1.325) — no GHSA published.
-export const MIN_CLAUDE_CODE = loadClaudeCodeVersion('minimum', '2.1.353');
+export const MIN_CLAUDE_CODE = loadClaudeCodeVersion('minimum', '2.1.352');
 export const RECOMMENDED_CLAUDE_CODE = loadClaudeCodeVersion('recommended', '2.1.353');
 
 /**

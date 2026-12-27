@@ -31,7 +31,7 @@ Une bonne documentation est **essentielle** pour la maintenabilité du projet. E
 |------|----------|---------|--------|
 | README | Nouveaux devs | Démarrage rapide | Markdown |
 | Code comments | Développeurs | Pourquoi, pas quoi | Inline |
-| API docs | Consommateurs | Endpoints, schemas | OpenAPI |
+| API docs | Consommateurs | Endpoints, schémas | OpenAPI |
 | ADR | Équipe | Décisions arch. | Markdown |
 | Changelog | Tous | Historique changes | Markdown |
 | User docs | Utilisateurs | Guides, tutoriels | Markdown/HTML |
@@ -42,7 +42,7 @@ Une bonne documentation est **essentielle** pour la maintenabilité du projet. E
 
 ### Structure recommandée
 
-```markdown
+````markdown
 # Nom du Projet
 
 Description courte (1-2 phrases).
@@ -97,13 +97,13 @@ Lien vers CONTRIBUTING.md.
 ## License
 
 MIT License
-```
+````
 
 ### Exemples
 
 #### ✅ BON
 
-```markdown
+````markdown
 # E-Commerce API
 
 API REST pour la gestion de commandes e-commerce.
@@ -122,7 +122,7 @@ make install
 make dev
 # API disponible sur http://localhost:8080
 ```
-```
+````
 
 #### ❌ MAUVAIS
 
@@ -469,7 +469,7 @@ Checklist PR:
 
 ### Mermaid (intégré GitHub/GitLab)
 
-```markdown
+````markdown
 ```mermaid
 graph LR
     A[Client] --> B[API Gateway]
@@ -478,11 +478,11 @@ graph LR
     C --> E[(Database)]
     D --> E
 ```
-```
+````
 
 ### Architecture Decision
 
-```markdown
+````markdown
 ```mermaid
 flowchart TD
     subgraph Presentation
@@ -511,7 +511,7 @@ flowchart TD
     F --> D
     G --> C
 ```
-```
+````
 
 ---
 

@@ -1,4 +1,4 @@
-# React Native Development Rules for Claude Code
+# React-Native-Entwicklungsregeln für Claude Code
 
 Umfassende Entwicklungsregeln für React Native (TypeScript + Expo) für Claude Code.
 
@@ -40,7 +40,7 @@ ReactNative/
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Schnellstart
 
 ### Für ein Neues Projekt
 
@@ -113,7 +113,7 @@ Siehe: [rules/01-workflow-analysis.md](./rules/01-workflow-analysis.md)
 Siehe: [rules/02-architecture.md](./rules/02-architecture.md)
 
 ### REGEL #3: CODE-STANDARDS
-**TypeScript strict, ESLint, Prettier.**
+**Striktes TypeScript, ESLint, Prettier.**
 
 Siehe: [rules/03-coding-standards.md](./rules/03-coding-standards.md)
 
@@ -128,12 +128,12 @@ Siehe: [rules/04-solid-principles.md](./rules/04-solid-principles.md)
 Siehe: [rules/07-testing.md](./rules/07-testing.md)
 
 ### REGEL #6: SICHERHEIT
-**Security by design.**
+**Security by Design.**
 
 Siehe: [rules/11-security.md](./rules/11-security.md)
 
 ### REGEL #7: LEISTUNG
-**60 FPS target.**
+**Ziel: 60 FPS.**
 
 Siehe: [rules/12-performance.md](./rules/12-performance.md)
 
@@ -141,12 +141,12 @@ Siehe: [rules/12-performance.md](./rules/12-performance.md)
 
 ## 📋 Templates
 
-### Screen Component
+### Screen-Komponente
 Vollständige Vorlage zum Erstellen eines neuen Screens mit Expo Router.
 
 Siehe: [templates/screen.md](./templates/screen.md)
 
-### Reusable Component
+### Wiederverwendbare Komponente
 Vorlage für wiederverwendbare Komponenten mit Typen, Stilen, Tests.
 
 Siehe: [templates/component.md](./templates/component.md)
@@ -156,7 +156,7 @@ Vorlage für Custom Hook mit React Query oder benutzerdefinierter Logik.
 
 Siehe: [templates/hook.md](./templates/hook.md)
 
-### Component Test
+### Komponententest
 Vollständige Test-Vorlage für Komponenten.
 
 Siehe: [templates/test-component.md](./templates/test-component.md)
@@ -165,19 +165,19 @@ Siehe: [templates/test-component.md](./templates/test-component.md)
 
 ## ✅ Checklisten
 
-### Pre-Commit
+### Vor dem Commit
 Validierung vor jedem Commit.
 
 Siehe: [checklists/pre-commit.md](./checklists/pre-commit.md)
 
 **Wichtige Punkte**:
-- Code lint (0 errors)
+- Code-Linting (0 Fehler)
 - Tests bestehen
 - Coverage erhalten
-- Performance OK
-- Security check
+- Performance in Ordnung
+- Sicherheitsprüfung
 
-### New Feature
+### Neues Feature
 Vollständiger Workflow für neue Funktionalität.
 
 Siehe: [checklists/new-feature.md](./checklists/new-feature.md)
@@ -186,12 +186,12 @@ Siehe: [checklists/new-feature.md](./checklists/new-feature.md)
 1. Analysis
 2. Design
 3. Setup
-4. Implementation (bottom-up)
-5. Quality Assurance
+4. Implementierung (bottom-up)
+5. Qualitätssicherung
 6. Documentation
-7. Manual Testing
-8. Code Review
-9. Merge & Deploy
+7. Manuelles Testen
+8. Code-Review
+9. Merge und Deployment
 10. Cleanup
 
 ### Refactoring
@@ -205,15 +205,15 @@ Siehe: [checklists/refactoring.md](./checklists/refactoring.md)
 - Kontinuierlich testen
 - Verhalten bewahren
 
-### Security Audit
+### Sicherheitsaudit
 Vollständiges Sicherheitsaudit.
 
 Siehe: [checklists/security.md](./checklists/security.md)
 
 **Bereiche**:
-- Sensitive data storage
-- API security
-- Input validation
+- Speicherung sensibler Daten
+- API-Sicherheit
+- Eingabevalidierung
 - Authentication
 - Dependencies
 
@@ -228,19 +228,19 @@ Siehe: [checklists/security.md](./checklists/security.md)
 - Node.js
 
 ### Navigation
-- **Expo Router** (file-based routing)
+- **Expo Router** (dateibasiertes Routing)
 
 ### State Management
-- **React Query** (server state)
-- **Zustand** (global client state)
-- **MMKV** (persistence)
+- **React Query** (Server State)
+- **Zustand** (globaler Client State)
+- **MMKV** (Persistenz)
 
 ### UI
-- StyleSheet (native)
-- Reanimated (animations)
+- StyleSheet (nativ)
+- Reanimated (Animationen)
 - Gesture Handler
 
-### Forms & Validation
+### Formulare und Validierung
 - React Hook Form
 - Zod
 
@@ -264,7 +264,7 @@ Siehe: [checklists/security.md](./checklists/security.md)
 In `~/.claude/CLAUDE.md` hinzufügen:
 
 ```markdown
-# React Native Projects
+# React-Native-Projekte
 
 Für React Native Projekte, folgen Sie den Regeln:
 /path/to/ReactNative/CLAUDE.md.template
@@ -296,7 +296,7 @@ Claude Code liest automatisch `.claude/CLAUDE.md`.
 ## 🎓 Philosophie
 
 ### Analyse Zuerst
-**Think First, Code Later**
+**Erst denken, dann coden**
 
 Immer beginnen mit:
 1. Den Bedarf verstehen
@@ -304,14 +304,14 @@ Immer beginnen mit:
 3. Die Lösung entwerfen
 4. DANN codieren
 
-### Architecture Matters
+### Architektur zählt
 **Klare Struktur = Wartbarer Code**
 
-- Feature-based organization
-- Separation of concerns
-- Clean architecture layers
+- Organisation nach Feature
+- Trennung der Zuständigkeiten
+- Schichten der Clean Architecture
 
-### Quality Over Speed
+### Qualität vor Geschwindigkeit
 **Qualitätscode spart Zeit**
 
 - Tests von Anfang an
@@ -322,24 +322,24 @@ Immer beginnen mit:
 ### Security by Design
 **Sicherheit ist keine Option**
 
-- Tokens in SecureStore
-- Input validation
-- HTTPS only
-- Dependencies audit
+- Tokens im SecureStore
+- Eingabevalidierung
+- Nur HTTPS
+- Audit der Abhängigkeiten
 
-### Performance First
-**60 FPS target**
+### Performance zuerst
+**Ziel: 60 FPS**
 
-- Hermes engine
-- Optimizations (memo, FlatList)
-- Images optimized
-- Native driver animations
+- Hermes-Engine
+- Optimierungen (memo, FlatList)
+- Optimierte Bilder
+- Animationen mit Native Driver
 
 ---
 
 ## 🔄 Typischer Workflow
 
-### Feature Development
+### Feature-Entwicklung
 
 ```
 Anforderung erhalten
@@ -377,12 +377,12 @@ Monitor
 
 ### Ziele
 
-- **Code Coverage**: > 80%
-- **ESLint**: 0 errors, 0 warnings
-- **TypeScript**: 0 errors (strict mode)
-- **npm audit**: 0 vulnerabilities
-- **Bundle Size**: < 10MB
-- **Startup Time**: < 3s
+- **Code-Abdeckung**: > 80 %
+- **ESLint**: 0 Fehler, 0 Warnungen
+- **TypeScript**: 0 Fehler (Strict Mode)
+- **npm audit**: 0 Schwachstellen
+- **Bundle-Größe**: < 10 MB
+- **Startzeit**: < 3 s
 - **FPS**: 60 konstant
 
 ---
@@ -432,6 +432,6 @@ MIT
 ---
 
 **Version**: 1.0.0
-**Last Updated**: 2025-12-03
+**Zuletzt aktualisiert**: 2025-12-03
 
 **Remember**: Diese Regeln sind Leitfäden, keine Dogmen. Passen Sie sie an Ihren Kontext an.

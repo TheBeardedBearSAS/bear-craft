@@ -1,20 +1,20 @@
-# Seguranca em Python
+# Segurança em Python
 
-## Principios fundamentais de seguranca
+## Princípios fundamentais de segurança
 
 ### Defesa em profundidade
 
-Aplique multiplas camadas de seguranca:
+Aplique múltiplas camadas de segurança:
 1. Valide tanto no cliente QUANTO no servidor
-2. Higienize os dados do usuario
+2. Higienize os dados do usuário
 3. Use HTTPS em todos os lugares
-4. Implemente limitacao de taxa
+4. Implemente limitação de taxa
 5. Aplique o principio do menor privilegio
-6. Registre eventos de seguranca
+6. Registre eventos de segurança
 
-## Validacao de entrada
+## Validação de entrada
 
-### Pydantic para validacao de dados
+### Pydantic para validação de dados
 
 ```python
 from pydantic import BaseModel, Field, EmailStr, SecretStr, field_validator
@@ -60,7 +60,7 @@ class SearchQuery(BaseModel):
         return re.sub(r"[<>\"';]", "", v).strip()
 ```
 
-### FastAPI com validacao
+### FastAPI com validação
 
 ```python
 from fastapi import FastAPI, HTTPException, Depends, status
@@ -72,7 +72,7 @@ app = FastAPI()
 async def create_user(user: UserCreate) -> dict:
     """Criar usuario com dados validados."""
     # Pydantic valida automaticamente a entrada
-    # Se a validacao falhar, FastAPI retorna 422 Unprocessable Entity
+    # Se a validação falhar, FastAPI retorna 422 Unprocessable Entity
 
     # Fazer hash da senha antes de armazenar
     hashed_password = hash_password(user.password.get_secret_value())
@@ -88,12 +88,12 @@ async def search(query: SearchQuery = Depends()) -> dict:
     return {"results": results}
 ```
 
-## Prevencao de injecao SQL
+## Prevenção de injeção SQL
 
 ### Usar consultas parametrizadas
 
 ```python
-# RUIM - Vulneravel a injecao SQL
+# RUIM - Vulnerável a injeção SQL
 async def get_user_unsafe(user_id: str) -> dict:
     query = f"SELECT * FROM users WHERE id = '{user_id}'"  # PERIGO!
     return await database.fetch_one(query)
@@ -116,7 +116,7 @@ async def get_user_by_email(
     email: str
 ) -> User | None:
     """Consulta segura de usuario por email usando ORM."""
-    # SQLAlchemy lida com parametrizacao automaticamente
+    # SQLAlchemy lida com parametrização automaticamente
     stmt = select(User).where(User.email == email)
     result = await session.execute(stmt)
     return result.scalar_one_or_none()
@@ -138,11 +138,11 @@ async def search_users(
     return list(result.scalars().all())
 ```
 
-## Autenticacao e autorizacao
+## Autenticação e autorização
 
 ### Hash de senha com Argon2id (pwdlib)
 
-> **passlib nao e mantido desde 2020 e e incompativel com Python 3.13+ (o modulo stdlib `crypt` do qual dependia foi removido). bcrypt fica reservado a legacy segundo a regra 11 do projeto (OWASP: Argon2id primeiro; bcrypt apenas se Argon2id/scrypt nao estiverem disponiveis). Use `pwdlib` com Argon2id.**
+> **passlib nao e mantido desde 2020 e e incompatível com Python 3.13+ (o modulo stdlib `crypt` do qual dependia foi removido). bcrypt fica reservado a legacy segundo a regra 11 do projeto (OWASP: Argon2id primeiro; bcrypt apenas se Argon2id/scrypt nao estiverem disponíveis). Use `pwdlib` com Argon2id.**
 
 ```python
 # pip install pwdlib[argon2]
@@ -217,7 +217,7 @@ def decode_token(token: str) -> TokenPayload:
         raise ValueError("Token invalido")
 ```
 
-### Dependencia FastAPI para autenticacao
+### Dependência FastAPI para autenticação
 
 ```python
 from fastapi import Depends, HTTPException, status
@@ -264,9 +264,9 @@ async def list_users(
     return await get_all_users()
 ```
 
-## Gestao de segredos
+## Gestão de segredos
 
-### Variaveis de ambiente
+### Variáveis de ambiente
 
 ```python
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -280,7 +280,7 @@ class Settings(BaseSettings):
     database_url: SecretStr
     database_pool_size: int = 5
 
-    # Autenticacao
+    # Autenticação
     jwt_secret_key: SecretStr
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
@@ -288,7 +288,7 @@ class Settings(BaseSettings):
     # Chaves de API
     api_key: SecretStr
 
-    # Servicos externos
+    # Serviços externos
     redis_url: SecretStr | None = None
 
     model_config = SettingsConfigDict(
@@ -300,7 +300,7 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
-# Acessar segredos com seguranca
+# Acessar segredos com segurança
 db_url = settings.database_url.get_secret_value()
 ```
 
@@ -326,7 +326,7 @@ REDIS_URL=redis://localhost:6379
 secrets/
 ```
 
-## Limitacao de taxa
+## Limitação de taxa
 
 ### FastAPI com slowapi
 
@@ -350,13 +350,13 @@ async def login(request: Request, credentials: LoginCredentials) -> dict:
 
 
 @app.get("/api/search/")
-@limiter.limit("100/minute")  # 100 requisicoes por minuto
+@limiter.limit("100/minute")  # 100 requisições por minuto
 async def search(request: Request, q: str) -> dict:
     """Pesquisa com limitacao de taxa."""
     return await perform_search(q)
 ```
 
-## Configuracao CORS
+## Configuração CORS
 
 ```python
 from fastapi import FastAPI
@@ -378,7 +378,7 @@ app.add_middleware(
 )
 ```
 
-## Cabecalhos de seguranca
+## Cabeçalhos de segurança
 
 ```python
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -392,18 +392,18 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next) -> Response:
         response = await call_next(request)
 
-        # Cabecalhos de seguranca — X-XSS-Protection está obsoleto, basear-se em CSP Level 3
+        # Cabeçalhos de segurança — X-XSS-Protection está obsoleto, basear-se em CSP Level 3
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Strict-Transport-Security"] = (
             "max-age=31536000; includeSubDomains; preload"
         )
-        response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
-        response.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; script-src 'self'; style-src 'self';"
             " frame-ancestors 'none'; upgrade-insecure-requests"
         )
+        response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+        response.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Permissions-Policy"] = (
             "geolocation=(), microphone=(), camera=()"
@@ -423,7 +423,7 @@ import re
 from typing import Any
 
 class SensitiveDataFilter(logging.Filter):
-    """Filtro para redigir dados sensiveis dos logs."""
+    """Filtro para redigir dados sensíveis dos logs."""
 
     SENSITIVE_PATTERNS = [
         (re.compile(r'"password"\s*:\s*"[^"]*"'), '"password": "[REDIGIDO]"'),
@@ -453,14 +453,14 @@ logger.addFilter(SensitiveDataFilter())
 
 # Uso
 def log_login_attempt(email: str, success: bool) -> None:
-    """Registrar tentativa de login sem dados sensiveis."""
+    """Registrar tentativa de login sem dados sensíveis."""
     logger.info(
         f"Tentativa de login para {email}: {'sucesso' if success else 'falha'}"
     )
-    # A senha nunca e registrada!
+    # A senha nunca é registrada!
 ```
 
-## Seguranca de upload de arquivos
+## Segurança de upload de arquivos
 
 ```python
 from fastapi import UploadFile, HTTPException
@@ -481,7 +481,7 @@ MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
 async def validate_upload(file: UploadFile) -> bytes:
     """Validar arquivo enviado para seguranca."""
 
-    # Verificar extensao do arquivo
+    # Verificar extensão do arquivo
     ext = Path(file.filename or "").suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
         raise HTTPException(
@@ -489,7 +489,7 @@ async def validate_upload(file: UploadFile) -> bytes:
             detail=f"Extensao de arquivo {ext} nao permitida"
         )
 
-    # Ler conteudo do arquivo
+    # Ler conteúdo do arquivo
     content = await file.read()
 
     # Verificar tamanho do arquivo
@@ -499,7 +499,7 @@ async def validate_upload(file: UploadFile) -> bytes:
             detail="Arquivo muito grande"
         )
 
-    # Validar tipo MIME usando conteudo do arquivo (nao apenas extensao)
+    # Validar tipo MIME usando conteúdo do arquivo (nao apenas extensão)
     mime_type = magic.from_buffer(content, mime=True)
     if mime_type not in ALLOWED_MIME_TYPES:
         raise HTTPException(
@@ -517,7 +517,7 @@ def generate_safe_filename(original_filename: str, content: bytes) -> str:
     return f"{content_hash}{ext}"
 ```
 
-## Seguranca de dependencias
+## Segurança de dependências
 
 ### Auditorias regulares
 
@@ -530,14 +530,14 @@ pip-audit
 pip install safety
 safety scan  # requer conta
 
-# Atualizar pacotes vulneraveis
+# Atualizar pacotes vulneráveis
 pip-audit --fix
 ```
 
-### Fixacao de versoes
+### Fixação de versões
 
 ```toml
-# pyproject.toml - Fixar versoes para seguranca
+# pyproject.toml - Fixar versões para segurança
 [project]
 dependencies = [
     "fastapi>=0.168.0,<1.0.0",
@@ -550,7 +550,7 @@ dependencies = [
 - **FastAPI:** `strict_content_type=True` é o padrão desde a 0.132 (proteção CSRF): não desativar sem necessidade. Mudanças incompatíveis: 0.137, `app.routes` não achata mais os routers incluídos; 0.143, a configuração do exportador OpenTelemetry é opt-in; 0.162.6 remove o suporte ao Python 3.10.
 - **SQLAlchemy 2.1:** `greenlet` não é mais instalado por padrão, por isso o extra `asyncio`.
 
-### Configuracao do Dependabot
+### Configuração do Dependabot
 
 ```yaml
 # .github/dependabot.yml
@@ -566,46 +566,46 @@ updates:
       - "security"
 ```
 
-## Lista de verificacao de seguranca
+## Lista de verificação de segurança
 
 ### Antes de cada release
 
-- [ ] Auditar dependencias (`pip-audit`, `safety scan`)
-- [ ] Sem segredos codificados no codigo
-- [ ] Todos os endpoints tem autenticacao apropriada
-- [ ] Validacao de entrada em todas as entradas do usuario
-- [ ] Protecao contra injecao SQL (ORM ou consultas parametrizadas)
-- [ ] Limitacao de taxa em endpoints sensiveis
+- [ ] Auditar dependências (`pip-audit`, `safety scan`)
+- [ ] Sem segredos codificados no código
+- [ ] Todos os endpoints tem autenticação apropriada
+- [ ] Validação de entrada em todas as entradas do usuário
+- [ ] Proteção contra injeção SQL (ORM ou consultas parametrizadas)
+- [ ] Limitação de taxa em endpoints sensíveis
 - [ ] CORS configurado corretamente
-- [ ] Cabecalhos de seguranca definidos
-- [ ] Registro seguro (sem dados sensiveis)
+- [ ] Cabeçalhos de segurança definidos
+- [ ] Registro seguro (sem dados sensíveis)
 - [ ] Uploads de arquivos validados
 - [ ] HTTPS forcado
-- [ ] Segredos em variaveis de ambiente
+- [ ] Segredos em variáveis de ambiente
 
-### Conscientizacao OWASP Top 10:2025
+### Conscientização OWASP Top 10:2025
 
 > Lista de referencia: ver `.claude/rules/11-security.md`.
 
-1. **Controle de acesso quebrado** (incl. SSRF): negar por padrao, verificar permissoes em cada requisicao
-2. **Falhas criptograficas**: TLS 1.3, Argon2id para senhas, segredos em vault
-3. **Injecao**: Usar ORMs, consultas parametrizadas, validar todas as entradas
-4. **Design inseguro**: modelagem de ameacas, defesa em profundidade, rate limiting
-5. **Configuracao incorreta de seguranca**: padroes seguros, cabecalhos de seguranca
+1. **Controle de acesso quebrado** (incl. SSRF): negar por padrão, verificar permissões em cada requisição
+2. **Falhas criptográficas**: TLS 1.3, Argon2id para senhas, segredos em vault
+3. **Injeção**: Usar ORMs, consultas parametrizadas, validar todas as entradas
+4. **Design inseguro**: modelagem de ameaças, defesa em profundidade, rate limiting
+5. **Configuração incorreta de segurança**: padrões seguros, cabeçalhos de segurança
 6. **Falhas na cadeia de suprimentos de software** *(novo 2025)*: SLSA 1.0, SBOM, Sigstore, `pip-audit`
-7. **Tratamento inadequado de condicoes excepcionais** *(novo 2025)*: registrar erros, nunca expor stack traces em producao
-8. **Falhas de autenticacao**: MFA, protecao contra forca bruta, invalidar sessoes no logout
-9. **Falhas de registro e monitoramento**: centralizar logs, alertar sobre anomalias, retencao >= 1 ano
-10. **Componentes vulneraveis e desatualizados**: Dependabot/Renovate, `pip-audit`, Trivy
+7. **Tratamento inadequado de condições excepcionais** *(novo 2025)*: registrar erros, nunca expor stack traces em produção
+8. **Falhas de autenticação**: MFA, proteção contra forca bruta, invalidar sessões no logout
+9. **Falhas de registro e monitoramento**: centralizar logs, alertar sobre anomalias, retenção >= 1 ano
+10. **Componentes vulneráveis e desatualizados**: Dependabot/Renovate, `pip-audit`, Trivy
 
-## Conclusao
+## Conclusão
 
-A seguranca em Python requer:
+A segurança em Python requer:
 
-1. **Validacao**: Validacao rigorosa de entrada com Pydantic
-2. **Autenticacao**: Hash seguro de senhas, tratamento JWT
-3. **Autorizacao**: Controle de acesso baseado em funcoes
-4. **Protecao**: Prevencao de injecao SQL, XSS
+1. **Validação**: Validação rigorosa de entrada com Pydantic
+2. **Autenticação**: Hash seguro de senhas, tratamento JWT
+3. **Autorização**: Controle de acesso baseado em funções
+4. **Proteção**: Prevenção de injeção SQL, XSS
 5. **Monitoramento**: Registro seguro, auditorias regulares
 
-**Regra de ouro**: NUNCA confie na entrada do usuario. Sempre valide, higienize e proteja.
+**Regra de ouro**: NUNCA confie na entrada do usuário. Sempre valide, higienize e proteja.

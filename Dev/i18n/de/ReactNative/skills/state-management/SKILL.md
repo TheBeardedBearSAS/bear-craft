@@ -5,6 +5,6 @@ description: State Management - React Query, Zustand, MMKV. Use when managing ap
 
 # State Management - React Query, Zustand, MMKV
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ../../references/reactnative/state-management.md for detailed documentation.
+Ausführliche Dokumentation siehe ../../references/reactnative/state-management.md.

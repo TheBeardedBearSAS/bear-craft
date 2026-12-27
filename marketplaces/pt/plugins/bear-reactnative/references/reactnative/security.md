@@ -77,8 +77,8 @@ const token = secureMMKV.getString('accessToken');
 ```typescript
 // ✅ Armazenar no SecureStore
 // - Access tokens
-// - Refresh tokens
-// - API keys
+// - Tokens de atualização
+// - Chaves de API
 // - Credenciais do usuário
 // - Chaves biométricas
 // - Chaves de encriptação
@@ -667,7 +667,7 @@ const handleDeepLink = (url: string) => {
 <Text>{sanitizeString(userInput)}</Text>
 ```
 
-### 2. SQL Injection (Backend)
+### 2. Injeção de SQL (backend)
 
 ```typescript
 // ❌ VULNERÁVEL (backend)

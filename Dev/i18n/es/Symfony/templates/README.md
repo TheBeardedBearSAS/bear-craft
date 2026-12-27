@@ -1,17 +1,17 @@
 # Registros de Decisiones de Arquitectura (ADR)
 
-> Documentación de las decisiones arquitecturales principales del proyecto Atoll Tourisme
+> Documentación de las decisiones arquitecturales principales del proyecto
 
 ## 📖 ¿Qué es una ADR?
 
-Un **Architecture Decision Record** (ADR) es un documento que captura una decisión arquitectural importante, incluyendo:
+Un **Architecture Decisión Record** (ADR) es un documento que captura una decisión arquitectural importante, incluyendo:
 - El **contexto** y el problema a resolver
 - Las **alternativas** consideradas con sus ventajas/desventajas
 - La **decisión** tomada y su justificación
 - Las **consecuencias** positivas Y negativas
 - Los detalles de **implementación**
 
-**Formato utilizado**: MADR 4.0.0 (Markdown Any Decision Records) en español
+**Formato utilizado**: MADR 4.0.0 (Markdown Any Decisión Records) en español
 
 ---
 
@@ -212,9 +212,9 @@ Antes de enviar una ADR en PR, verificar:
 
 ### Recursos MADR
 
-- [MADR (Markdown Any Decision Records)](https://adr.github.io/madr/) - Formato oficial
+- [MADR (Markdown Any Decisión Records)](https://adr.github.io/madr/) - Formato oficial
 - [ADR Tools](https://github.com/npryce/adr-tools) - CLI para gestionar ADRs
-- [Architecture Decision Records (Michael Nygard)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) - Artículo fundador
+- [Architecture Decisión Records (Michael Nygard)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) - Artículo fundador
 
 ### Ejemplos Proyectos Open Source
 

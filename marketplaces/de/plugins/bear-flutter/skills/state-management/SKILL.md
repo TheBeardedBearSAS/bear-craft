@@ -1,10 +1,10 @@
 ---
 name: state-management
-description: . Use when managing application state.
+description: Flutter State Management. Use when managing application state.
 ---
 
-# 
+# Flutter State Management
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/flutter/state-management.md for detailed documentation.
+Ausführliche Dokumentation siehe ${CLAUDE_PLUGIN_ROOT}/references/flutter/state-management.md.

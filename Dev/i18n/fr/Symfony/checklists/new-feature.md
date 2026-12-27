@@ -389,7 +389,7 @@ make test
 - [ ] Pas de duplication
 - [ ] Noms expressifs (méthodes, variables)
 - [ ] Complexité réduite
-- [ ] PHPStan niveau 8 OK
+- [ ] PHPStan niveau 10 OK
 - [ ] Commit du refactoring
 
 ```bash
@@ -403,7 +403,7 @@ Refactoring TDD sans changement de comportement:
 - Meilleure séparation des responsabilités
 
 Tests: ✅ 8/8 passed (pas de régression)
-PHPStan: niveau 8 OK
+PHPStan: niveau 10 OK
 
 Ref: #42
 "
@@ -420,7 +420,7 @@ Ref: #42
 ```bash
 # PHPStan
 make phpstan
-# ✅ Niveau 8, 0 erreurs
+# ✅ Niveau 10, 0 erreurs
 
 # CS-Fixer
 make cs-fix
@@ -584,7 +584,7 @@ Alignement avec la politique tarifaire des hôtels partenaires.
 ## Checklist
 
 - [x] Tests passent
-- [x] PHPStan niveau 8 OK
+- [x] PHPStan niveau 10 OK
 - [x] Code formaté (PER-CS 3.0)
 - [x] Documentation à jour
 - [x] Pas de breaking changes

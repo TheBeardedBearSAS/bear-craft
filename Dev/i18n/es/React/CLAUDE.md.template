@@ -24,7 +24,7 @@ src/
 └── types/            # Tipos globales
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: Feature-Based + Atomic Design
 - Features aisladas por dominio de negocio
@@ -33,22 +33,22 @@ src/
 
 Ver `.claude/references/react/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | TypeScript strict | `noImplicitAny`, `strictNullChecks` |
-| Cobertura | Minimo 80% en lineas, funciones, branches |
+| Cobertura | Mínimo 80% en lineas, funciones, branches |
 | ESLint | 0 warnings, 0 errors |
 
 ## Como (Comandos y Flujos de trabajo)
 
 ### Comandos de desarrollo
 ```bash
-{{PACKAGE_MANAGER}} install    # Instalacion
+{{PACKAGE_MANAGER}} install    # Instalación
 {{PACKAGE_MANAGER}} run dev    # Servidor desarrollo
-{{PACKAGE_MANAGER}} run build  # Build produccion
+{{PACKAGE_MANAGER}} run build  # Build producción
 ```
 
 ### Pipeline de calidad
@@ -61,7 +61,7 @@ Ver `.claude/references/react/architecture.md` para patrones detallados.
 
 ### Flujo de desarrollo
 1. **Analizar** - `rules/01-workflow-analysis.md`
-2. **TDD** - Tests en paralelo con codigo
+2. **TDD** - Tests en paralelo con código
 3. **Calidad** - `quality` antes de commit
 4. **Commit** - Conventional Commits
 
@@ -71,7 +71,7 @@ Ver `.claude/references/react/architecture.md` para patrones detallados.
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/react/architecture.md` |
-| Estandares codigo | `.claude/references/react/coding-standards.md` |
+| Estándares código | `.claude/references/react/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

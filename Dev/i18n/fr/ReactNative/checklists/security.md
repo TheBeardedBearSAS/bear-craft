@@ -4,7 +4,7 @@ Audit de sécurité complet pour application React Native.
 
 ---
 
-## 1. Sensitive Data Storage
+## 1. Stockage des données sensibles
 
 ### SecureStore / Keychain
 
@@ -27,78 +27,78 @@ Audit de sécurité complet pour application React Native.
 - [ ] MMKV encryption activé (données sensibles)
 - [ ] Pas de PII dans AsyncStorage
 - [ ] Storage cleared au logout
-- [ ] Backup encrypted (iOS/Android)
+- [ ] Sauvegarde chiffrée (iOS/Android)
 
 ---
 
-## 2. API Security
+## 2. Sécurité des API
 
 ### Authentication
 
 - [ ] JWT tokens avec expiration courte
-- [ ] Refresh token mechanism
+- [ ] Mécanisme de jeton de rafraîchissement
 - [ ] Token rotation implémenté
-- [ ] Automatic token refresh
-- [ ] Logout clears all tokens
+- [ ] Rafraîchissement automatique du jeton
+- [ ] La déconnexion efface tous les jetons
 
 ### HTTPS
 
 - [ ] Toutes API calls en HTTPS
 - [ ] Pas de HTTP en production
 - [ ] Certificate pinning (si critique)
-- [ ] TLS 1.2+ minimum
+- [ ] TLS 1.2+ au minimum
 
 ### Headers
 
 - [ ] Authorization header présent
 - [ ] CSRF protection (si applicable)
 - [ ] API version dans headers
-- [ ] Request ID tracking
+- [ ] Suivi des identifiants de requête
 - [ ] User-Agent présent
 
-### Request Security
+### Sécurité des requêtes
 
 - [ ] Timeout configuré (10s max)
 - [ ] Retry logic avec backoff
 - [ ] Rate limiting côté client
-- [ ] Request validation
-- [ ] Response validation
+- [ ] Validation des requêtes
+- [ ] Validation des réponses
 
 ---
 
-## 3. Input Validation
+## 3. Validation des entrées
 
-### User Input
+### Saisie de l'utilisateur
 
 - [ ] Validation avec Zod/Yup
 - [ ] Sanitization avant affichage
-- [ ] Max length enforced
+- [ ] Longueur maximale imposée
 - [ ] Type checking strict
 - [ ] Regex validation secure
 
 ### Forms
 
-- [ ] Email validation
-- [ ] Password strength enforcement
-- [ ] Special characters handled
-- [ ] SQL injection prevented (backend)
-- [ ] XSS prevention
+- [ ] Validation des e-mails
+- [ ] Robustesse des mots de passe imposée
+- [ ] Caractères spéciaux pris en charge
+- [ ] Injection SQL empêchée (backend)
+- [ ] Protection contre le XSS
 
-### URL/Deep Links
+### URL et deep links
 
-- [ ] URL validation
-- [ ] Deep link scheme validation
-- [ ] Parameter sanitization
-- [ ] Whitelist allowed hosts
-- [ ] Redirect validation
+- [ ] Validation des URL
+- [ ] Validation du schéma des deep links
+- [ ] Assainissement des paramètres
+- [ ] Liste blanche des hôtes autorisés
+- [ ] Validation des redirections
 
 ---
 
-## 4. Authentication & Authorization
+## 4. Authentification et autorisation
 
 ### Authentication
 
-- [ ] Secure login flow
+- [ ] Parcours de connexion sécurisé
 - [ ] Biometric authentication (si disponible)
 - [ ] 2FA support (si requis)
 - [ ] Password reset secure
@@ -106,153 +106,153 @@ Audit de sécurité complet pour application React Native.
 
 ### Authorization
 
-- [ ] Role-based access control
+- [ ] Contrôle d'accès basé sur les rôles
 - [ ] Permission checks avant actions
-- [ ] Protected routes implementation
-- [ ] API permissions validated
-- [ ] Resource ownership verified
+- [ ] Routes protégées en place
+- [ ] Permissions d'API validées
+- [ ] Propriété des ressources vérifiée
 
-### Session Management
+### Gestion des sessions
 
 - [ ] Session timeout configuré
 - [ ] Automatic logout inactivity
-- [ ] Concurrent session handling
-- [ ] Session revocation
+- [ ] Gestion des sessions simultanées
+- [ ] Révocation de session
 - [ ] Remember me sécurisé
 
 ---
 
-## 5. Code Security
+## 5. Sécurité du code
 
 ### Dependencies
 
-- [ ] `npm audit` clean (0 vulnerabilities)
+- [ ] `npm audit` propre (0 vulnérabilité)
 - [ ] Dependencies à jour
 - [ ] Pas de packages suspects
-- [ ] Lock file committed
-- [ ] Regular updates scheduled
+- [ ] Fichier de verrouillage commité
+- [ ] Mises à jour régulières planifiées
 
-### Code Quality
+### Qualité du code
 
-- [ ] ESLint security rules
-- [ ] TypeScript strict mode
-- [ ] No `eval()` usage
+- [ ] Règles de sécurité ESLint
+- [ ] Mode strict de TypeScript
+- [ ] Aucun usage de `eval()`
 - [ ] No `dangerouslySetInnerHTML`
 - [ ] Pas de code obfusqué malicieux
 
-### Secrets Management
+### Gestion des secrets
 
 - [ ] Environment variables utilisées
 - [ ] EAS Secrets pour production
-- [ ] Config files gitignored
-- [ ] No secrets in logs
-- [ ] Secrets rotation strategy
+- [ ] Fichiers de configuration ignorés par Git
+- [ ] Aucun secret dans les logs
+- [ ] Stratégie de rotation des secrets
 
 ---
 
-## 6. Platform Security
+## 6. Sécurité de la plateforme
 
 ### iOS
 
-- [ ] Keychain access configured
+- [ ] Accès au Keychain configuré
 - [ ] NSAllowsArbitraryLoads = false
 - [ ] SSL pinning (si critique)
 - [ ] Screenshot prevention (si sensible)
-- [ ] Touch ID / Face ID configured
+- [ ] Touch ID / Face ID configurés
 
 ### Android
 
-- [ ] ProGuard / R8 enabled
-- [ ] Network security config
+- [ ] ProGuard / R8 activé
+- [ ] Configuration de sécurité réseau
 - [ ] Certificate pinning (si critique)
 - [ ] Screenshot prevention (si sensible)
-- [ ] Fingerprint / Face configured
+- [ ] Empreinte digitale / visage configurés
 
 ### Permissions
 
 - [ ] Permissions minimales
-- [ ] Runtime permissions handled
-- [ ] Permission rationale shown
-- [ ] Denied permissions handled
-- [ ] Permissions documented
+- [ ] Permissions à l'exécution gérées
+- [ ] Justification des permissions affichée
+- [ ] Refus de permission géré
+- [ ] Permissions documentées
 
 ---
 
-## 7. Network Security
+## 7. Sécurité réseau
 
 ### Communication
 
-- [ ] HTTPS only
-- [ ] No mixed content
-- [ ] Certificate validation
+- [ ] HTTPS uniquement
+- [ ] Aucun contenu mixte
+- [ ] Validation des certificats
 - [ ] Pinning (haute sécurité)
-- [ ] No clear text traffic
+- [ ] Aucun trafic en clair
 
-### Data Transit
+### Données en transit
 
-- [ ] Sensitive data encrypted
-- [ ] No credentials in URL
+- [ ] Données sensibles chiffrées
+- [ ] Aucun identifiant dans les URL
 - [ ] POST pour sensitive data
-- [ ] File uploads secured
-- [ ] Download validation
+- [ ] Envois de fichiers sécurisés
+- [ ] Validation des téléchargements
 
 ---
 
-## 8. Offline Security
+## 8. Sécurité hors ligne
 
-### Local Data
+### Données locales
 
-- [ ] Sensitive data encrypted
-- [ ] Cache invalidation
-- [ ] Old data cleanup
+- [ ] Données sensibles chiffrées
+- [ ] Invalidation du cache
+- [ ] Nettoyage des anciennes données
 - [ ] Offline auth secure
-- [ ] Sync conflicts handled
+- [ ] Conflits de synchronisation gérés
 
-### Storage Cleanup
+### Nettoyage du stockage
 
-- [ ] Logout clears cache
-- [ ] Temp files deleted
-- [ ] Images cached securely
-- [ ] Database encrypted
-- [ ] Backup encrypted
+- [ ] La déconnexion vide le cache
+- [ ] Fichiers temporaires supprimés
+- [ ] Images mises en cache de façon sécurisée
+- [ ] Base de données chiffrée
+- [ ] Sauvegarde chiffrée
 
 ---
 
-## 9. Error Handling
+## 9. Gestion des erreurs
 
-### Error Messages
+### Messages d'erreur
 
-- [ ] No sensitive info in errors
-- [ ] Generic errors to users
-- [ ] Detailed logs server-side only
-- [ ] Stack traces hidden (production)
-- [ ] Error tracking configured
+- [ ] Aucune information sensible dans les erreurs
+- [ ] Erreurs génériques pour les utilisateurs
+- [ ] Logs détaillés côté serveur uniquement
+- [ ] Stack traces masquées (production)
+- [ ] Suivi des erreurs configuré
 
 ### Logging
 
-- [ ] No credentials logged
-- [ ] No PII logged
-- [ ] Logs sanitized
-- [ ] Log rotation configured
-- [ ] Crash reports secured
+- [ ] Aucun identifiant journalisé
+- [ ] Aucune donnée personnelle (PII) journalisée
+- [ ] Logs assainis
+- [ ] Rotation des logs configurée
+- [ ] Rapports de crash protégés
 
 ---
 
-## 10. Third-Party Security
+## 10. Sécurité des tiers
 
 ### SDKs
 
 - [ ] SDKs trusted sources
-- [ ] Privacy policies reviewed
-- [ ] Data sharing documented
-- [ ] Minimal permissions
-- [ ] Analytics anonymized
+- [ ] Politiques de confidentialité examinées
+- [ ] Partage de données documenté
+- [ ] Permissions minimales
+- [ ] Analytique anonymisée
 
 ### APIs
 
-- [ ] Third-party APIs secured
-- [ ] API keys in secrets
-- [ ] OAuth properly implemented
+- [ ] API tierces sécurisées
+- [ ] Clés d'API dans les secrets
+- [ ] OAuth correctement implémenté
 - [ ] Scope minimal
 - [ ] Tokens revocable
 
@@ -260,31 +260,31 @@ Audit de sécurité complet pour application React Native.
 
 ## 11. WebView Security (si utilisé)
 
-- [ ] HTTPS only
-- [ ] JavaScript injection prevented
-- [ ] File access restricted
-- [ ] Content security policy
-- [ ] Domain whitelist
+- [ ] HTTPS uniquement
+- [ ] Injection JavaScript empêchée
+- [ ] Accès aux fichiers restreint
+- [ ] Content security policy définie
+- [ ] Liste blanche de domaines
 
 ---
 
-## 12. Biometric Security
+## 12. Sécurité biométrique
 
-- [ ] Fallback to passcode
-- [ ] Enrollment verified
-- [ ] Secure element used
-- [ ] Biometric data never stored
-- [ ] Privacy respected
+- [ ] Repli sur le code d'accès
+- [ ] Enrôlement vérifié
+- [ ] Élément sécurisé utilisé
+- [ ] Données biométriques jamais stockées
+- [ ] Vie privée respectée
 
 ---
 
-## 13. Code Obfuscation (Production)
+## 13. Obfuscation du code (production)
 
-- [ ] Code obfuscated (Hermes)
-- [ ] Source maps not included
-- [ ] Debug info removed
-- [ ] Console logs removed
-- [ ] Dead code eliminated
+- [ ] Code obfusqué (Hermes)
+- [ ] Source maps non incluses
+- [ ] Informations de débogage retirées
+- [ ] Logs de console retirés
+- [ ] Code mort éliminé
 
 ---
 
@@ -292,80 +292,80 @@ Audit de sécurité complet pour application React Native.
 
 ### GDPR (si EU)
 
-- [ ] Privacy policy
-- [ ] Consent management
-- [ ] Data export feature
-- [ ] Data deletion feature
-- [ ] Cookie consent
+- [ ] Politique de confidentialité
+- [ ] Gestion du consentement
+- [ ] Fonction d'export des données
+- [ ] Fonction de suppression des données
+- [ ] Consentement aux cookies
 
 ### CCPA (si US/CA)
 
-- [ ] Do not sell option
-- [ ] Data disclosure
-- [ ] Deletion rights
-- [ ] Privacy notice
+- [ ] Option « ne pas vendre mes données »
+- [ ] Information sur la divulgation des données
+- [ ] Droit à la suppression
+- [ ] Mention d'information sur la confidentialité
 
 ### HIPAA (si health data)
 
-- [ ] Encryption at rest
-- [ ] Encryption in transit
-- [ ] Access controls
-- [ ] Audit logging
-- [ ] BAA in place
+- [ ] Chiffrement des données au repos
+- [ ] Chiffrement des données en transit
+- [ ] Contrôles d'accès
+- [ ] Journal d'audit
+- [ ] BAA en place
 
 ---
 
-## 15. Monitoring & Response
+## 15. Surveillance et réponse
 
 ### Monitoring
 
-- [ ] Security incidents tracked
-- [ ] Anomaly detection
-- [ ] Failed auth monitoring
-- [ ] API abuse detection
-- [ ] Performance monitoring
+- [ ] Incidents de sécurité suivis
+- [ ] Détection des anomalies
+- [ ] Surveillance des échecs d'authentification
+- [ ] Détection des abus d'API
+- [ ] Surveillance des performances
 
-### Incident Response
+### Réponse aux incidents
 
-- [ ] Response plan documented
-- [ ] Contact list updated
-- [ ] Rollback procedure
-- [ ] Communication plan
-- [ ] Post-mortem process
+- [ ] Plan de réponse documenté
+- [ ] Liste des contacts à jour
+- [ ] Procédure de retour arrière
+- [ ] Plan de communication
+- [ ] Processus de post-mortem
 
 ---
 
 ## 16. Testing
 
-### Security Tests
+### Tests de sécurité
 
-- [ ] Penetration testing done
-- [ ] OWASP Mobile Top 10 checked
-- [ ] Man-in-the-middle tested
-- [ ] Session hijacking tested
-- [ ] SQL injection tested (backend)
+- [ ] Tests d'intrusion effectués
+- [ ] OWASP Mobile Top 10 vérifié
+- [ ] Man-in-the-middle testé
+- [ ] Détournement de session testé
+- [ ] Injection SQL testée (backend)
 
-### Code Analysis
+### Analyse du code
 
-- [ ] Static analysis ran
-- [ ] Dynamic analysis ran
-- [ ] Dependency scanning
-- [ ] Secret scanning
-- [ ] License compliance
-
----
-
-## Final Check
-
-- [ ] All critical items addressed
-- [ ] High severity fixed
-- [ ] Medium severity planned
-- [ ] Documentation updated
-- [ ] Team trained
+- [ ] Analyse statique exécutée
+- [ ] Analyse dynamique exécutée
+- [ ] Scan des dépendances
+- [ ] Recherche de secrets
+- [ ] Conformité des licences
 
 ---
 
-## Security Score
+## Vérification finale
+
+- [ ] Tous les points critiques traités
+- [ ] Gravité élevée corrigée
+- [ ] Gravité moyenne planifiée
+- [ ] Documentation à jour
+- [ ] Équipe formée
+
+---
+
+## Score de sécurité
 
 - **Critical**: ___ / ___ ✅
 - **High**: ___ / ___ ✅
@@ -374,7 +374,7 @@ Audit de sécurité complet pour application React Native.
 
 ---
 
-**Security is not a feature, it's a requirement.**
+**La sécurité n'est pas une fonctionnalité, c'est une exigence.**
 
-Report generated: {{DATE}}
-Auditor: {{NAME}}
+Rapport généré le : {{DATE}}
+Auditeur : {{NAME}}

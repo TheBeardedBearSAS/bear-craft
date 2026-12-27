@@ -1,52 +1,52 @@
 # Template: Custom Hook
 
-## Basic Structure
+## Grundstruktur
 
 ```typescript
 // useCustomHook.ts
 import { useState, useEffect, useCallback } from 'react';
 
 /**
- * Configuration options for the hook
+ * Konfigurationsoptionen des Hooks
  */
 export interface UseCustomHookOptions {
   /**
-   * Initial value
+   * Anfangswert
    */
   initialValue?: string;
 
   /**
-   * Success callback
+   * Erfolgs-Callback
    */
   onSuccess?: (data: string) => void;
 
   /**
-   * Error callback
+   * Fehler-Callback
    */
   onError?: (error: Error) => void;
 }
 
 /**
- * Hook return value
+ * Rückgabewert des Hooks
  */
 export interface UseCustomHookReturn {
   /**
-   * Current value
+   * Aktueller Wert
    */
   value: string;
 
   /**
-   * Loading indicator
+   * Ladeindikator
    */
   isLoading: boolean;
 
   /**
-   * Potential error
+   * Möglicher Fehler
    */
   error: Error | null;
 
   /**
-   * Update the value
+   * Wert aktualisieren
    */
   update: (newValue: string) => Promise<void>;
 
@@ -57,23 +57,23 @@ export interface UseCustomHookReturn {
 }
 
 /**
- * Custom hook for [feature description].
+ * Custom Hook für [Beschreibung der Funktionalität].
  *
- * @param options - Configuration options
- * @returns State and methods to manage [feature]
+ * @param options - Konfigurationsoptionen
+ * @returns State und Methoden zur Verwaltung von [Funktionalität]
  *
  * @example
  * ```tsx
  * const { value, update, isLoading } = useCustomHook({
  *   initialValue: 'default',
- *   onSuccess: (data) => console.log('Success:', data)
+ *   onSuccess: (data) => console.log('Erfolg:', data)
  * });
  *
- * // Use in component
- * await update('new value');
+ * // Verwendung in einer Komponente
+ * await update('neuer Wert');
  * ```
  *
- * @throws {ValidationError} If value is invalid
+ * @throws {ValidationError} Wenn der Wert ungültig ist
  */
 export const useCustomHook = (
   options: UseCustomHookOptions = {}
@@ -87,7 +87,7 @@ export const useCustomHook = (
 
   // Effects
   useEffect(() => {
-    // Initialization or side effects
+    // Initialisierung oder Seiteneffekte
   }, []);
 
   // Methods
@@ -97,7 +97,7 @@ export const useCustomHook = (
       setError(null);
 
       try {
-        // Update logic
+        // Aktualisierungslogik
         setValue(newValue);
         onSuccess?.(newValue);
       } catch (err) {
@@ -126,7 +126,7 @@ export const useCustomHook = (
 };
 ```
 
-## Hook with React Query
+## Hook mit React Query
 
 ```typescript
 // useUsers.ts
@@ -135,7 +135,7 @@ import { userService } from '@/services/user.service';
 import type { User, CreateUserInput } from '@/types/user.types';
 
 /**
- * Hook to fetch all users
+ * Hook zum Laden aller Benutzer
  */
 export const useUsers = () => {
   return useQuery({
@@ -146,7 +146,7 @@ export const useUsers = () => {
 };
 
 /**
- * Hook to fetch a user by ID
+ * Hook zum Laden eines Benutzers per ID
  */
 export const useUser = (id: string) => {
   return useQuery({
@@ -157,7 +157,7 @@ export const useUser = (id: string) => {
 };
 
 /**
- * Hook to create a user
+ * Hook zum Anlegen eines Benutzers
  */
 export const useCreateUser = () => {
   const queryClient = useQueryClient();
@@ -165,14 +165,14 @@ export const useCreateUser = () => {
   return useMutation({
     mutationFn: (data: CreateUserInput) => userService.create(data),
     onSuccess: () => {
-      // Invalidate cache to refresh data
+      // Cache invalidieren, um die Daten neu zu laden
       queryClient.invalidateQueries({ queryKey: ['users'] });
     }
   });
 };
 
 /**
- * Hook to update a user
+ * Hook zum Aktualisieren eines Benutzers
  */
 export const useUpdateUser = () => {
   const queryClient = useQueryClient();
@@ -188,7 +188,7 @@ export const useUpdateUser = () => {
 };
 
 /**
- * Hook to delete a user
+ * Hook zum Löschen eines Benutzers
  */
 export const useDeleteUser = () => {
   const queryClient = useQueryClient();
@@ -202,7 +202,7 @@ export const useDeleteUser = () => {
 };
 ```
 
-## Hook with Zustand
+## Hook mit Zustand
 
 ```typescript
 // useThemeStore.ts
@@ -216,7 +216,7 @@ interface ThemeState {
 }
 
 /**
- * Global store for application theme
+ * Globaler Store für das Theme der Anwendung
  */
 export const useThemeStore = create<ThemeState>()(
   persist(
@@ -231,13 +231,13 @@ export const useThemeStore = create<ThemeState>()(
         }))
     }),
     {
-      name: 'theme-storage' // localStorage key
+      name: 'theme-storage' // localStorage-Schlüssel
     }
   )
 );
 
 /**
- * Helper hook to access theme
+ * Hilfs-Hook für den Zugriff auf das Theme
  */
 export const useTheme = () => {
   const theme = useThemeStore((state) => state.theme);
@@ -248,7 +248,7 @@ export const useTheme = () => {
 };
 ```
 
-## Composite Hook
+## Zusammengesetzter Hook
 
 ```typescript
 // useUserManagement.ts
@@ -258,7 +258,7 @@ import { useUsers, useCreateUser, useUpdateUser, useDeleteUser } from './useUser
 export const useUserManagement = () => {
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
 
-  // Data fetching
+  // Daten laden
   const { data: users, isLoading, error } = useUsers();
 
   // Mutations
@@ -266,7 +266,7 @@ export const useUserManagement = () => {
   const updateUser = useUpdateUser();
   const deleteUser = useDeleteUser();
 
-  // Composed methods
+  // Zusammengesetzte Methoden
   const handleCreate = async (data: CreateUserInput) => {
     await createUser.mutateAsync(data);
   };
@@ -288,7 +288,7 @@ export const useUserManagement = () => {
     selectedUser,
     setSelectedUser,
 
-    // Loading states
+    // Ladezustände
     isLoading,
     isCreating: createUser.isPending,
     isUpdating: updateUser.isPending,
@@ -308,7 +308,7 @@ export const useUserManagement = () => {
 };
 ```
 
-## Hook Tests
+## Hook-Tests
 
 ```typescript
 // useCustomHook.test.ts
@@ -378,11 +378,11 @@ describe('useCustomHook', () => {
 
 ```
 hooks/
-├── useCustomHook.ts       # Main hook
+├── useCustomHook.ts       # Haupt-Hook
 ├── useCustomHook.test.ts  # Tests
 └── index.ts               # Exports
 
-# For a complex hook with dependencies:
+# Für einen komplexen Hook mit Abhängigkeiten:
 useComplexFeature/
 ├── useComplexFeature.ts
 ├── useComplexFeature.test.ts

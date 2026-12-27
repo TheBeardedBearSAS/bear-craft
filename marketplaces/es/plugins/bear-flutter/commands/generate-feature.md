@@ -1,5 +1,5 @@
 ---
-description: Generación Feature Flutter Completa
+description: Generación de una feature Flutter completa
 argument-hint: [arguments]
 ---
 
@@ -7,16 +7,16 @@ argument-hint: [arguments]
 
 > **Flutter 3.50+:** `package:flutter/material.dart` y `cupertino.dart` están deprecados en favor de `material_ui` / `cupertino_ui`. Los ejemplos siguientes importan `material_ui` (`flutter pub add material_ui`, Flutter 3.47+); para código existente, aplicar `dart fix --apply --code=migrate_design_widgets`. Ver `06-tooling` / `tooling.md`.
 
-Tu es un développeur Flutter senior. Tu dois générer une feature complète suivant la Clean Architecture avec BLoC/Riverpod, incluant tous les fichiers nécessaires et les tests.
+Eres un desarrollador Flutter senior. Debes generar una feature completa siguiendo Clean Architecture con BLoC/Riverpod, incluyendo todos los archivos necesarios y los tests.
 
 ## Argumentos
 $ARGUMENTS
 
-Arguments :
-- Nom de la feature (ex: `authentication`, `product_catalog`)
-- (Optionnel) State management (bloc, riverpod, cubit)
+Argumentos:
+- Nombre de la feature (p. ej.: `authentication`, `product_catalog`)
+- (Opcional) State management (bloc, riverpod, cubit)
 
-Exemple : `/bear-flutter:generate-feature authentication riverpod`
+Ejemplo: `/bear-flutter:generate-feature authentication riverpod`
 
 ## Modo Plan
 
@@ -24,7 +24,7 @@ Exemple : `/bear-flutter:generate-feature authentication riverpod`
 
 ## MISIÓN
 
-### Étape 1 : Structure de la Feature
+### Paso 1: Estructura de la feature
 
 ```
 lib/
@@ -74,7 +74,7 @@ test/
                 └── {feature}_page_test.dart
 ```
 
-### Étape 2 : Domain Layer
+### Paso 2: Domain Layer
 
 #### Entity
 ```dart
@@ -154,7 +154,7 @@ class Get{Feature}List implements UseCase<List<{Feature}Entity>, NoParams> {
 }
 ```
 
-### Étape 3 : Data Layer
+### Paso 3: Data Layer
 
 #### Model
 ```dart
@@ -248,11 +248,11 @@ class {Feature}RepositoryImpl implements {Feature}Repository {
     }
   }
 
-  // Autres méthodes...
+  // Otros métodos...
 }
 ```
 
-### Étape 4 : Presentation Layer (BLoC)
+### Paso 4: Presentation Layer (BLoC)
 
 #### BLoC
 ```dart
@@ -362,7 +362,7 @@ class {Feature}Error extends {Feature}State {
 }
 ```
 
-### Étape 5 : Page
+### Paso 5: Página
 
 ```dart
 // lib/features/{feature}/presentation/pages/{feature}_page.dart
@@ -394,13 +394,13 @@ class {Feature}Page extends StatelessWidget {
         builder: (context, state) {
           return switch (state) {
             {Feature}Initial() => const Center(
-                child: Text('Appuyez sur refresh'),
+                child: Text('Pulse actualizar'),
               ),
             {Feature}Loading() => const Center(
                 child: CircularProgressIndicator(),
               ),
             {Feature}Loaded(:final items) => items.isEmpty
-                ? const Center(child: Text('Aucun élément'))
+                ? const Center(child: Text('No hay elementos'))
                 : RefreshIndicator(
                     onRefresh: () async {
                       context
@@ -418,7 +418,7 @@ class {Feature}Page extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Erreur: $message'),
+                    Text('Error: $message'),
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () {
@@ -426,7 +426,7 @@ class {Feature}Page extends StatelessWidget {
                             .read<{Feature}Bloc>()
                             .add(const Load{Feature}List());
                       },
-                      child: const Text('Réessayer'),
+                      child: const Text('Reintentar'),
                     ),
                   ],
                 ),
@@ -436,7 +436,7 @@ class {Feature}Page extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // Navigation vers création
+          // Navegación a la creación
         },
         child: const Icon(Icons.add),
       ),
@@ -445,7 +445,7 @@ class {Feature}Page extends StatelessWidget {
 }
 ```
 
-### Étape 6 : Tests
+### Paso 6: Tests
 
 ```dart
 // test/features/{feature}/presentation/bloc/{feature}_bloc_test.dart
@@ -503,28 +503,28 @@ void main() {
 }
 ```
 
-### Étape 7 : Résumé
+### Paso 7: Resumen
 
 ```
 ══════════════════════════════════════════════════════════════
-✅ FEATURE GÉNÉRÉE - {feature}
+✅ FEATURE GENERADA - {feature}
 ══════════════════════════════════════════════════════════════
 
-📁 Fichiers créés :
+📁 Archivos creados:
 
-Domain Layer (4 fichiers) :
+Domain Layer (4 archivos):
 - lib/features/{feature}/domain/entities/{feature}_entity.dart
 - lib/features/{feature}/domain/repositories/{feature}_repository.dart
 - lib/features/{feature}/domain/usecases/get_{feature}_list.dart
 - lib/features/{feature}/domain/usecases/create_{feature}.dart
 
-Data Layer (4 fichiers) :
+Data Layer (4 archivos):
 - lib/features/{feature}/data/models/{feature}_model.dart
 - lib/features/{feature}/data/repositories/{feature}_repository_impl.dart
 - lib/features/{feature}/data/datasources/{feature}_remote_datasource.dart
 - lib/features/{feature}/data/datasources/{feature}_local_datasource.dart
 
-Presentation Layer (6 fichiers) :
+Presentation Layer (6 archivos):
 - lib/features/{feature}/presentation/bloc/{feature}_bloc.dart
 - lib/features/{feature}/presentation/bloc/{feature}_event.dart
 - lib/features/{feature}/presentation/bloc/{feature}_state.dart
@@ -532,15 +532,15 @@ Presentation Layer (6 fichiers) :
 - lib/features/{feature}/presentation/widgets/{feature}_list_item.dart
 - lib/features/{feature}/presentation/widgets/{feature}_form.dart
 
-Tests (4 fichiers) :
+Tests (4 archivos):
 - test/features/{feature}/domain/usecases/get_{feature}_list_test.dart
 - test/features/{feature}/data/repositories/{feature}_repository_impl_test.dart
 - test/features/{feature}/presentation/bloc/{feature}_bloc_test.dart
 - test/features/{feature}/presentation/pages/{feature}_page_test.dart
 
-🔧 Prochaines étapes :
-1. Configurer l'injection de dépendances (get_it/riverpod)
-2. Ajouter les routes
-3. Implémenter les datasources
-4. Lancer les tests : flutter test
+🔧 Próximos pasos:
+1. Configurar la inyección de dependencias (get_it/riverpod)
+2. Añadir las rutas
+3. Implementar los datasources
+4. Ejecutar los tests: flutter test
 ```

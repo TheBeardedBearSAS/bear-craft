@@ -1,8 +1,8 @@
-# PHP Code Quality Tools
+# Herramientas de calidad de código PHP
 
-## Static Analysis
+## Análisis estático
 
-### PHPStan Configuration
+### Configuración de PHPStan
 
 ```neon
 # phpstan.neon
@@ -23,37 +23,37 @@ parameters:
         - var/*
         - vendor/*
 
-    # Strict settings
+    # Ajustes estrictos
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
     checkUninitializedProperties: true
 
-    # Custom rules
+    # Reglas personalizadas
     ignoreErrors:
-        # Allow mixed in tests
+        # Permitir mixed en los tests
         - '#Parameter \#\d+ \$callback of function array_map expects callable#'
 
     reportUnmatchedIgnoredErrors: false
 
-    # Bleeding edge features
+    # Funciones bleeding edge
     treatPhpDocTypesAsCertain: false
 ```
 
-### PHPStan Extensions
+### Extensiones de PHPStan
 
 ```bash
-# Install strict rules
+# Instalar las reglas estrictas
 composer require --dev phpstan/phpstan-strict-rules
 
-# Framework-specific
+# Específico de cada framework
 composer require --dev phpstan/phpstan-doctrine
 composer require --dev phpstan/phpstan-symfony
 composer require --dev phpstan/phpstan-phpunit
 
-# Deprecation rules
+# Reglas de deprecación
 composer require --dev phpstan/phpstan-deprecation-rules
 ```
 
-### Psalm Configuration
+### Configuración de Psalm
 
 ```xml
 <?xml version="1.0"?>
@@ -81,7 +81,7 @@ composer require --dev phpstan/phpstan-deprecation-rules
 </psalm>
 ```
 
-### Running Static Analysis
+### Ejecutar el análisis estático
 
 ```bash
 # PHPStan
@@ -95,9 +95,9 @@ vendor/bin/psalm --set-baseline=psalm-baseline.xml
 vendor/bin/psalm --show-info=true
 ```
 
-## Code Style
+## Estilo de código
 
-### PHP-CS-Fixer Configuration
+### Configuración de PHP-CS-Fixer
 
 ```php
 <?php
@@ -119,12 +119,12 @@ return (new PhpCsFixer\Config())
         '@Symfony' => true,
         '@Symfony:risky' => true,
 
-        // Strict mode
+        // Modo estricto
         'declare_strict_types' => true,
         'strict_comparison' => true,
         'strict_param' => true,
 
-        // Modern PHP
+        // PHP moderno
         'modernize_strpos' => true,
         'get_class_to_class_keyword' => true,
         'use_arrow_functions' => true,
@@ -136,7 +136,7 @@ return (new PhpCsFixer\Config())
         ],
         'no_whitespace_before_comma_in_array' => true,
 
-        // Classes
+        // Clases
         'final_class' => true,
         'final_public_method_for_abstract_class' => true,
         'class_definition' => [
@@ -144,7 +144,7 @@ return (new PhpCsFixer\Config())
             'inline_constructor_arguments' => false,
         ],
 
-        // Methods
+        // Métodos
         'method_argument_space' => [
             'on_multiline' => 'ensure_fully_multiline',
             'keep_multiple_spaces_after_comma' => false,
@@ -178,7 +178,7 @@ return (new PhpCsFixer\Config())
         ],
         'no_unused_imports' => true,
 
-        // Operators
+        // Operadores
         'binary_operator_spaces' => [
             'default' => 'single_space',
         ],
@@ -186,7 +186,7 @@ return (new PhpCsFixer\Config())
         'not_operator_with_successor_space' => true,
         'ternary_to_null_coalescing' => true,
 
-        // Control structures
+        // Estructuras de control
         'yoda_style' => false,
         'simplified_if_return' => true,
         'simplified_null_return' => true,
@@ -194,25 +194,25 @@ return (new PhpCsFixer\Config())
     ->setFinder($finder);
 ```
 
-### Commands
+### Comandos
 
 ```bash
-# Check violations
+# Comprobar las infracciones
 vendor/bin/php-cs-fixer fix --dry-run --diff
 
-# Fix all violations
+# Corregir todas las infracciones
 vendor/bin/php-cs-fixer fix
 
-# Fix single file
+# Corregir un solo archivo
 vendor/bin/php-cs-fixer fix src/Domain/Entity/User.php
 
-# Show rules explanation
+# Mostrar la explicación de las reglas
 vendor/bin/php-cs-fixer describe @PER-CS3x0
 ```
 
-## Architecture Testing
+## Tests de arquitectura
 
-### PHPat (Architecture Testing)
+### PHPat (tests de arquitectura)
 
 ```php
 <?php
@@ -233,7 +233,7 @@ final class ArchitectureTest
             ->classes(Selector::inNamespace('App\Domain'))
             ->shouldNotDependOn()
             ->classes(Selector::inNamespace('App\Infrastructure'))
-            ->because('Domain should be independent of infrastructure');
+            ->because('El Domain debe ser independiente de la infraestructura');
     }
 
     public function test_domain_should_not_depend_on_application(): Rule
@@ -242,7 +242,7 @@ final class ArchitectureTest
             ->classes(Selector::inNamespace('App\Domain'))
             ->shouldNotDependOn()
             ->classes(Selector::inNamespace('App\Application'))
-            ->because('Domain should not know about application layer');
+            ->because('El Domain no debe conocer la capa de aplicación');
     }
 
     public function test_application_should_not_depend_on_infrastructure(): Rule
@@ -251,7 +251,7 @@ final class ArchitectureTest
             ->classes(Selector::inNamespace('App\Application'))
             ->shouldNotDependOn()
             ->classes(Selector::inNamespace('App\Infrastructure'))
-            ->because('Application should depend on abstractions, not implementations');
+            ->because('La Application debe depender de abstracciones, no de implementaciones');
     }
 
     public function test_controllers_should_not_use_doctrine_directly(): Rule
@@ -260,7 +260,7 @@ final class ArchitectureTest
             ->classes(Selector::inNamespace('App\Presentation\Controller'))
             ->shouldNotDependOn()
             ->classes(Selector::inNamespace('Doctrine'))
-            ->because('Controllers should use application services, not repositories directly');
+            ->because('Los controladores deben usar servicios de aplicación, no repositories directamente');
     }
 
     public function test_entities_should_be_final(): Rule
@@ -268,7 +268,7 @@ final class ArchitectureTest
         return PHPat::rule()
             ->classes(Selector::inNamespace('App\Domain\Entity'))
             ->shouldBeFinal()
-            ->because('Entities should not be extended');
+            ->because('Las entidades no deben extenderse');
     }
 }
 ```
@@ -286,7 +286,7 @@ services:
             - phpat.test
 ```
 
-### Deptrac (Layer Dependencies)
+### Deptrac (dependencias entre capas)
 
 ```yaml
 # deptrac.yaml
@@ -316,7 +316,7 @@ deptrac:
           value: ^App\\Presentation\\.*
 
   ruleset:
-    Domain: []  # Domain depends on nothing
+    Domain: []  # El Domain no depende de nada
     Application:
       - Domain
     Infrastructure:
@@ -328,11 +328,11 @@ deptrac:
 ```
 
 ```bash
-# Run deptrac
+# Ejecutar deptrac
 vendor/bin/deptrac analyse
 ```
 
-## Code Metrics
+## Métricas de código
 
 ### PHP Insights
 
@@ -374,10 +374,10 @@ return [
 ```
 
 ```bash
-# Run insights
+# Ejecutar insights
 vendor/bin/phpinsights
 
-# With fix
+# Con corrección
 vendor/bin/phpinsights --fix
 ```
 
@@ -393,7 +393,7 @@ vendor/bin/phpinsights --fix
                              http://pmd.sf.net/ruleset_xml_schema.xsd"
          xsi:noNamespaceSchemaLocation="http://pmd.sf.net/ruleset_xml_schema.xsd">
 
-    <description>Project coding rules</description>
+    <description>Reglas de codificación del proyecto</description>
 
     <rule ref="rulesets/cleancode.xml">
         <exclude name="StaticAccess"/>
@@ -408,7 +408,7 @@ vendor/bin/phpinsights --fix
     </rule>
     <rule ref="rulesets/unusedcode.xml"/>
 
-    <!-- Custom thresholds -->
+    <!-- Umbrales personalizados -->
     <rule ref="rulesets/codesize.xml/CyclomaticComplexity">
         <properties>
             <property name="reportLevel" value="10"/>
@@ -423,18 +423,18 @@ vendor/bin/phpinsights --fix
 ```
 
 ```bash
-# Run PHPMD
+# Ejecutar PHPMD
 # En PHP 8.6, PHPMD 3.0.0 falla en modo paralelo: añadir --threads 1
 vendor/bin/phpmd analyze src --format text --ruleset phpmd.xml
 ```
 
-## CI/CD Integration
+## Integración CI/CD
 
 ### GitHub Actions
 
 ```yaml
 # .github/workflows/quality.yml
-name: Code Quality
+name: Calidad del código
 
 on: [push, pull_request]
 
@@ -451,31 +451,31 @@ jobs:
           php-version: '8.5'
           coverage: xdebug
 
-      - name: Install dependencies
+      - name: Instalar dependencias
         run: composer install --prefer-dist --no-progress
 
-      - name: Check code style
+      - name: Comprobar el estilo del código
         run: vendor/bin/php-cs-fixer fix --dry-run --diff
 
-      - name: Run PHPStan
+      - name: Ejecutar PHPStan
         run: vendor/bin/phpstan analyse
 
-      - name: Run Psalm
+      - name: Ejecutar Psalm
         run: vendor/bin/psalm --no-progress
 
-      - name: Run tests with coverage
+      - name: Ejecutar los tests con cobertura
         run: vendor/bin/phpunit --coverage-clover coverage.xml
 
-      - name: Check coverage threshold
+      - name: Comprobar el umbral de cobertura
         run: |
           COVERAGE=$(php -r "echo round(simplexml_load_file('coverage.xml')->project->metrics['coveredstatements'] / simplexml_load_file('coverage.xml')->project->metrics['statements'] * 100);")
-          echo "Coverage: $COVERAGE%"
+          echo "Cobertura: $COVERAGE%"
           if [ "$COVERAGE" -lt 80 ]; then
-            echo "Coverage is below 80%"
+            echo "La cobertura está por debajo del 80%"
             exit 1
           fi
 
-      - name: Upload coverage
+      - name: Subir la cobertura
         uses: codecov/codecov-action@v7
         with:
           files: coverage.xml
@@ -529,26 +529,26 @@ tests:
   coverage: '/^\s*Lines:\s*\d+.\d+\%/'
 ```
 
-## Quality Gates
+## Quality Gates (umbrales de calidad)
 
-### Minimum Thresholds
+### Umbrales mínimos
 
-| Metric | Target | Minimum |
+| Métrica | Objetivo | Mínimo |
 |--------|--------|---------|
-| PHPStan Level | 10 | 9 |
-| Code Coverage | 85% | 80% |
-| Cyclomatic Complexity | < 10 | < 15 |
-| Method Length | < 30 lines | < 50 lines |
-| Class Length | < 200 lines | < 300 lines |
-| PHP Insights Quality | 90 | 80 |
+| Nivel de PHPStan | 10 | 9 |
+| Cobertura de código | 85% | 80% |
+| Complejidad ciclomática | < 10 | < 15 |
+| Longitud de método | < 30 líneas | < 50 líneas |
+| Longitud de clase | < 200 líneas | < 300 líneas |
+| Calidad de PHP Insights | 90 | 80 |
 
-### Quality Checklist
+### Checklist de calidad
 
-- [ ] PHPStan passes at level 10+
-- [ ] No PHP-CS-Fixer violations
-- [ ] Code coverage > 80%
-- [ ] No critical Psalm issues
-- [ ] Architecture tests pass (PHPat/Deptrac)
-- [ ] PHPMD rules pass
-- [ ] No security vulnerabilities (composer audit)
-- [ ] Dependencies up to date
+- [ ] PHPStan pasa en nivel 10+
+- [ ] Ninguna infracción de PHP-CS-Fixer
+- [ ] Cobertura de código > 80%
+- [ ] Ningún problema crítico de Psalm
+- [ ] Los tests de arquitectura pasan (PHPat/Deptrac)
+- [ ] Las reglas de PHPMD pasan
+- [ ] Sin vulnerabilidades de seguridad (composer audit)
+- [ ] Dependencias actualizadas

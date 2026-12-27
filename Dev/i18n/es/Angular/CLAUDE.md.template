@@ -19,10 +19,10 @@ src/app/
 │       ├── services/
 │       └── models/
 ├── layout/         # Componentes layout (header, sidebar, shell)
-└── app.routes.ts   # Routing raiz
+└── app.routes.ts   # Routing raíz
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: Feature-Based con Standalone Components
 - **Standalone Components**: Todos los componentes sin NgModules
@@ -33,21 +33,21 @@ src/app/
 
 Ver `.claude/references/angular/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | TypeScript strict | Modo estricto habilitado |
 | Standalone | Todos los componentes standalone |
-| Cobertura | Minimo 80% |
+| Cobertura | Mínimo 80% |
 
 ## Como (Comandos y Flujos de trabajo)
 
 ### Comandos de desarrollo
 ```bash
 ng serve                     # Servidor desarrollo
-ng build                     # Build produccion
+ng build                     # Build producción
 ng generate component [name]  # Generar componente
 ```
 
@@ -61,7 +61,7 @@ ng e2e                       # Tests E2E
 
 ### Flujo de desarrollo
 1. **Analizar** - `rules/01-workflow-analysis.md`
-2. **TDD** - Tests en paralelo con codigo
+2. **TDD** - Tests en paralelo con código
 3. **Calidad** - Lint + tests antes de commit
 4. **Commit** - Conventional Commits
 
@@ -71,7 +71,7 @@ ng e2e                       # Tests E2E
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/angular/architecture.md` |
-| Estandares codigo | `.claude/references/angular/coding-standards.md` |
+| Estándares código | `.claude/references/angular/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 

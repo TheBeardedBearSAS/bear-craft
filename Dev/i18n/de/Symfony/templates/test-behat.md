@@ -1,52 +1,52 @@
-# Template: Test BDD Behat (Behavior-Driven Development)
+# Template: Behat-BDD-Test (Behavior-Driven Development)
 
-> **Pattern BDD** - Tests fonctionnels en langage naturel (Gherkin)
-> Reference: `.claude/references/symfony/testing.md`
+> **BDD-Pattern** - Funktionale Tests in natürlicher Sprache (Gherkin)
+> Referenz: `.claude/references/symfony/testing.md`
 
-## Qu'est-ce qu'un test Behat ?
+## Was ist ein Behat-Test?
 
-Un test Behat:
-- ✅ **Langage naturel** (Gherkin: Given/When/Then)
-- ✅ **Lisible par métier** (Product Owner, clients)
-- ✅ **Tests bout-en-bout** (UI, API, BDD)
-- ✅ **Spécifications exécutables**
-- ✅ **Living documentation**
+Ein Behat-Test:
+- ✅ **Natürliche Sprache** (Gherkin: Given/When/Then)
+- ✅ **Für die Fachseite lesbar** (Product Owner, Kunden)
+- ✅ **End-to-End-Tests** (UI, API, Datenbank)
+- ✅ **Ausführbare Spezifikationen**
+- ✅ **Lebende Dokumentation**
 
 ---
 
-## Structure d'un test Behat
+## Aufbau eines Behat-Tests
 
 ### 1. Feature File (`.feature`)
 
 ```gherkin
-# features/[nom_feature].feature
-# language: fr
+# features/[feature_name].feature
+# language: de
 
-Fonctionnalité: [Titre de la fonctionnalité]
-  En tant que [rôle]
-  Je veux [action]
-  Afin de [bénéfice métier]
+Funktionalität: [Titel der Funktionalität]
+  Als [Rolle]
+  Möchte ich [Aktion]
+  Damit [fachlicher Nutzen]
 
-  Contexte:
-    Étant donné [préconditions communes à tous les scénarios]
+  Grundlage:
+    Angenommen [gemeinsame Vorbedingungen aller Szenarien]
 
-  Scénario: [Titre du scénario nominal]
-    Étant donné [état initial]
-    Et [autre précondition]
-    Quand [action déclenchée]
-    Et [autre action]
-    Alors [résultat attendu]
-    Et [autre résultat]
+  Szenario: [Titel des Standardszenarios]
+    Angenommen [Ausgangszustand]
+    Und [weitere Vorbedingung]
+    Wenn [ausgelöste Aktion]
+    Und [weitere Aktion]
+    Dann [erwartetes Ergebnis]
+    Und [weiteres Ergebnis]
 
-  Plan du scénario: [Titre du scénario paramétré]
-    Étant donné [état avec <paramètre>]
-    Quand [action avec <paramètre>]
-    Alors [résultat avec <paramètre>]
+  Szenariogrundriss: [Titel des parametrisierten Szenarios]
+    Angenommen [Zustand mit <parameter>]
+    Wenn [Aktion mit <parameter>]
+    Dann [Ergebnis mit <parameter>]
 
-    Exemples:
-      | paramètre1 | paramètre2 | résultat |
-      | valeur1    | valeur2    | attendu1 |
-      | valeur3    | valeur4    | attendu2 |
+    Beispiele:
+      | parameter1 | parameter2 | ergebnis  |
+      | wert1      | wert2      | erwartet1 |
+      | wert3      | wert4      | erwartet2 |
 ```
 
 ### 2. Context Class (PHP)
@@ -67,14 +67,14 @@ use PHPUnit\Framework\Assert;
 /**
  * Behat Context: [Feature]
  *
- * Implémente les steps Gherkin pour [feature]
+ * Implementiert die Gherkin-Steps für [feature]
  */
 final class [Feature]Context implements Context
 {
     private EntityManagerInterface $entityManager;
     private KernelInterface $kernel;
 
-    // État partagé entre les steps
+    // Von den Steps gemeinsam genutzter Zustand
     private mixed $result;
     private ?\Exception $lastException = null;
 
@@ -91,7 +91,7 @@ final class [Feature]Context implements Context
      */
     public function setUp(): void
     {
-        // Démarrer une transaction avant chaque scénario
+        // Vor jedem Szenario eine Transaktion starten
         $this->entityManager->beginTransaction();
     }
 
@@ -100,7 +100,7 @@ final class [Feature]Context implements Context
      */
     public function tearDown(): void
     {
-        // Rollback après chaque scénario
+        // Rollback nach jedem Szenario
         if ($this->entityManager->getConnection()->isTransactionActive()) {
             $this->entityManager->rollback();
         }
@@ -111,82 +111,82 @@ final class [Feature]Context implements Context
      */
     public function stepImplementation(): void
     {
-        // Implémentation du step
+        // Implementierung des Steps
     }
 }
 ```
 
 ---
 
-## Example 1: Réservation de séjour (Feature complète)
+## Beispiel 1: Reisebuchung (vollständiges Feature)
 
 ### Feature File
 
 ```gherkin
 # features/reservation.feature
-# language: fr
+# language: de
 
-Fonctionnalité: Réservation de séjour
-  En tant que client
-  Je veux réserver un séjour avec plusieurs participants
-  Afin de partir en vacances aux Antilles
+Funktionalität: Reisebuchung
+  Als Kunde
+  Möchte ich eine Reise mit mehreren Teilnehmern buchen
+  Damit ich Urlaub auf den Antillen machen kann
 
-  Contexte:
-    Étant donné les séjours suivants:
+  Grundlage:
+    Angenommen folgende Reisen:
       | destination  | date_debut | date_fin   | capacite | prix_ttc |
       | Guadeloupe   | 2025-02-15 | 2025-02-22 | 10       | 1299.99  |
       | Martinique   | 2025-03-10 | 2025-03-17 | 8        | 1499.99  |
       | Saint-Martin | 2025-04-05 | 2025-04-12 | 5        | 1799.99  |
 
-  Scénario: Réservation réussie avec 2 participants
-    Étant donné que je suis sur la page de réservation
-    Quand je sélectionne le séjour "Guadeloupe"
-    Et je remplis mes coordonnées:
+  Szenario: Erfolgreiche Buchung mit 2 Teilnehmern
+    Angenommen ich bin auf der Buchungsseite
+    Wenn ich die Reise "Guadeloupe" auswähle
+    Und ich meine Kontaktdaten ausfülle:
       | email     | client@example.com |
       | telephone | 0612345678         |
-    Et j'ajoute les participants suivants:
+    Und ich folgende Teilnehmer hinzufüge:
       | nom    | prenom | date_naissance |
       | Dupont | Jean   | 1990-01-15     |
       | Martin | Marie  | 1985-05-20     |
-    Et je soumets le formulaire de réservation
-    Alors ma réservation est enregistrée avec le statut "en_attente"
-    Et je reçois un email de confirmation à "client@example.com"
-    Et l'administrateur reçoit une notification
-    Et le montant total est de "2599.98 €"
-    Et il reste "8" places disponibles pour le séjour "Guadeloupe"
+    Und ich das Buchungsformular absende
+    Dann wird meine Buchung mit dem Status "en_attente" gespeichert
+    Und ich erhalte eine Bestätigungs-E-Mail an "client@example.com"
+    Und der Administrator erhält eine Benachrichtigung
+    Und der Gesamtbetrag ist "2599.98 €"
+    Und es sind noch "8" Plätze für die Reise "Guadeloupe" frei
 
-  Scénario: Réservation avec supplément single (1 participant)
-    Étant donné que je suis sur la page de réservation
-    Quand je sélectionne le séjour "Martinique"
-    Et je remplis mes coordonnées:
+  Szenario: Buchung mit Einzelzuschlag (1 Teilnehmer)
+    Angenommen ich bin auf der Buchungsseite
+    Wenn ich die Reise "Martinique" auswähle
+    Und ich meine Kontaktdaten ausfülle:
       | email     | solo@example.com |
       | telephone | 0687654321       |
-    Et j'ajoute les participants suivants:
+    Und ich folgende Teilnehmer hinzufüge:
       | nom    | prenom | date_naissance |
       | Dupont | Jean   | 1990-01-15     |
-    Et je soumets le formulaire de réservation
-    Alors ma réservation est enregistrée
-    Et le montant total est de "1949.99 €"
-    # 1499.99 + 30% supplément single = 1949.99
+    Und ich das Buchungsformular absende
+    Dann wird meine Buchung gespeichert
+    Und der Gesamtbetrag ist "1949.99 €"
+    # 1499.99 + 30 % Einzelzuschlag = 1949.99
 
-  Scénario: Erreur quand le séjour est complet
-    Étant donné que le séjour "Saint-Martin" a 0 places disponibles
-    Quand je tente de réserver le séjour "Saint-Martin" avec 2 participants
-    Alors je vois le message d'erreur "Séjour complet"
-    Et ma réservation n'est pas enregistrée
+  Szenario: Fehler, wenn die Reise ausgebucht ist
+    Angenommen die Reise "Saint-Martin" hat 0 freie Plätze
+    Wenn ich versuche, die Reise "Saint-Martin" mit 2 Teilnehmern zu buchen
+    Dann sehe ich die Fehlermeldung "Reise ausgebucht"
+    Und meine Buchung wird nicht gespeichert
 
-  Scénario: Erreur avec données invalides
-    Étant donné que je suis sur la page de réservation
-    Quand je soumets le formulaire avec un email invalide "pas-un-email"
-    Alors je vois le message d'erreur "Adresse email invalide"
-    Et ma réservation n'est pas enregistrée
+  Szenario: Fehler bei ungültigen Daten
+    Angenommen ich bin auf der Buchungsseite
+    Wenn ich das Formular mit der ungültigen E-Mail "keine-email" absende
+    Dann sehe ich die Fehlermeldung "Ungültige E-Mail-Adresse"
+    Und meine Buchung wird nicht gespeichert
 
-  Plan du scénario: Calcul du prix selon le nombre de participants
-    Étant donné un séjour à "<prix_base>" €
-    Quand je réserve avec "<nb_participants>" participants
-    Alors le montant total est de "<montant_total>" €
+  Szenariogrundriss: Preisberechnung nach Teilnehmerzahl
+    Angenommen eine Reise zum Preis von "<prix_base>" €
+    Wenn ich mit "<nb_participants>" Teilnehmern buche
+    Dann ist der Gesamtbetrag "<montant_total>" €
 
-    Exemples:
+    Beispiele:
       | prix_base | nb_participants | montant_total |
       | 1000.00   | 1               | 1300.00       |
       | 1000.00   | 2               | 2000.00       |
@@ -194,20 +194,20 @@ Fonctionnalité: Réservation de séjour
       | 1500.00   | 1               | 1950.00       |
       | 1500.00   | 2               | 3000.00       |
 
-  Scénario: Confirmation d'une réservation (paiement reçu)
-    Étant donné une réservation en attente avec la référence "RES-001"
-    Quand l'administrateur confirme la réservation "RES-001"
-    Alors le statut de la réservation devient "confirmee"
-    Et la date de confirmation est enregistrée
-    Et le client reçoit un email de confirmation de paiement
-    Et les places sont réservées sur le séjour
+  Szenario: Bestätigung einer Buchung (Zahlung eingegangen)
+    Angenommen eine ausstehende Buchung mit der Referenz "RES-001"
+    Wenn der Administrator die Buchung "RES-001" bestätigt
+    Dann wechselt der Status der Buchung zu "confirmee"
+    Und das Bestätigungsdatum wird gespeichert
+    Und der Kunde erhält eine E-Mail zur Zahlungsbestätigung
+    Und die Plätze werden auf der Reise reserviert
 
-  Scénario: Annulation d'une réservation
-    Étant donné une réservation confirmée avec 2 participants
-    Quand le client annule sa réservation avec le motif "Changement de dates"
-    Alors le statut de la réservation devient "annulee"
-    Et les 2 places sont libérées sur le séjour
-    Et le client reçoit un email d'annulation
+  Szenario: Stornierung einer Buchung
+    Angenommen eine bestätigte Buchung mit 2 Teilnehmern
+    Wenn der Kunde seine Buchung mit dem Grund "Terminänderung" storniert
+    Dann wechselt der Status der Buchung zu "annulee"
+    Und die 2 Plätze werden auf der Reise freigegeben
+    Und der Kunde erhält eine Stornierungs-E-Mail
 ```
 
 ### Context Class
@@ -231,7 +231,7 @@ use PHPUnit\Framework\Assert;
 use Symfony\Component\Mailer\MailerInterface;
 
 /**
- * Behat Context: Réservation
+ * Behat Context: Buchung
  */
 final class ReservationContext implements Context
 {
@@ -239,7 +239,7 @@ final class ReservationContext implements Context
     private ReservationService $reservationService;
     private MailerInterface $mailer;
 
-    // État du scénario
+    // Zustand des Szenarios
     private ?Sejour $currentSejour = null;
     private array $currentData = [];
     private ?Reservation $currentReservation = null;
@@ -277,11 +277,11 @@ final class ReservationContext implements Context
     }
 
     // ========================================
-    // GIVEN (Préconditions)
+    // GIVEN (Vorbedingungen)
     // ========================================
 
     /**
-     * @Given les séjours suivants:
+     * @Given folgende Reisen:
      */
     public function lesSejours(TableNode $table): void
     {
@@ -301,19 +301,19 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Given que je suis sur la page de réservation
+     * @Given ich bin auf der Buchungsseite
      */
     public function queJeSuisSurLaPageDeReservation(): void
     {
-        // Dans un test UI (Mink), ce serait:
+        // In einem UI-Test (Mink) wäre das:
         // $this->visitPath('/reservation/new');
 
-        // En test service, on initialise juste les données
+        // Im Service-Test initialisieren wir nur die Daten
         $this->currentData = [];
     }
 
     /**
-     * @Given que le séjour :destination a :places places disponibles
+     * @Given die Reise :destination hat :places freie Plätze
      */
     public function queLeSejourAPlacesDisponibles(string $destination, int $places): void
     {
@@ -321,14 +321,14 @@ final class ReservationContext implements Context
             ->getRepository(Sejour::class)
             ->findOneBy(['destination' => $destination]);
 
-        Assert::assertNotNull($sejour, "Séjour '$destination' non trouvé");
+        Assert::assertNotNull($sejour, "Reise '$destination' nicht gefunden");
 
         $sejour->setPlacesRestantes($places);
         $this->entityManager->flush();
     }
 
     /**
-     * @Given une réservation en attente avec la référence :reference
+     * @Given eine ausstehende Buchung mit der Referenz :reference
      */
     public function uneReservationEnAttente(string $reference): void
     {
@@ -357,7 +357,7 @@ final class ReservationContext implements Context
     // ========================================
 
     /**
-     * @When je sélectionne le séjour :destination
+     * @When ich die Reise :destination auswähle
      */
     public function jeSelectionneLeSejour(string $destination): void
     {
@@ -365,14 +365,14 @@ final class ReservationContext implements Context
             ->getRepository(Sejour::class)
             ->findOneBy(['destination' => $destination]);
 
-        Assert::assertNotNull($sejour, "Séjour '$destination' non trouvé");
+        Assert::assertNotNull($sejour, "Reise '$destination' nicht gefunden");
 
         $this->currentSejour = $sejour;
         $this->currentData['sejour_id'] = $sejour->getId();
     }
 
     /**
-     * @When je remplis mes coordonnées:
+     * @When ich meine Kontaktdaten ausfülle:
      */
     public function jeRemplisMesCoordonnees(TableNode $table): void
     {
@@ -383,7 +383,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @When j'ajoute les participants suivants:
+     * @When ich folgende Teilnehmer hinzufüge:
      */
     public function jAjouteLesParticipants(TableNode $table): void
     {
@@ -399,7 +399,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @When je soumets le formulaire de réservation
+     * @When ich das Buchungsformular absende
      */
     public function jeSoumetsLeFormulaire(): void
     {
@@ -411,7 +411,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @When je tente de réserver le séjour :destination avec :nb participants
+     * @When ich versuche, die Reise :destination mit :nb Teilnehmern zu buchen
      */
     public function jeTenteDeReserver(string $destination, int $nb): void
     {
@@ -433,7 +433,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @When je soumets le formulaire avec un email invalide :email
+     * @When ich das Formular mit der ungültigen E-Mail :email absende
      */
     public function jeSoumetsAvecEmailInvalide(string $email): void
     {
@@ -447,7 +447,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @When l'administrateur confirme la réservation :reference
+     * @When der Administrator die Buchung :reference bestätigt
      */
     public function lAdministrateurConfirme(string $reference): void
     {
@@ -455,14 +455,14 @@ final class ReservationContext implements Context
             ->getRepository(Reservation::class)
             ->findOneBy(['reference' => $reference]);
 
-        Assert::assertNotNull($reservation, "Réservation '$reference' non trouvée");
+        Assert::assertNotNull($reservation, "Buchung '$reference' nicht gefunden");
 
         $this->reservationService->confirmReservation($reservation);
         $this->currentReservation = $reservation;
     }
 
     /**
-     * @When le client annule sa réservation avec le motif :motif
+     * @When der Kunde seine Buchung mit dem Grund :motif storniert
      */
     public function leClientAnnule(string $motif): void
     {
@@ -474,50 +474,50 @@ final class ReservationContext implements Context
     // ========================================
 
     /**
-     * @Then ma réservation est enregistrée avec le statut :statut
-     * @Then ma réservation est enregistrée
+     * @Then wird meine Buchung mit dem Status :statut gespeichert
+     * @Then wird meine Buchung gespeichert
      */
     public function maReservationEstEnregistree(?string $statut = null): void
     {
-        Assert::assertNotNull($this->currentReservation, 'Aucune réservation créée');
+        Assert::assertNotNull($this->currentReservation, 'Keine Buchung angelegt');
 
         if ($statut) {
             Assert::assertEquals($statut, $this->currentReservation->getStatut());
         }
 
-        // Vérifier en BDD
+        // In der Datenbank prüfen
         $this->entityManager->refresh($this->currentReservation);
         Assert::assertNotNull($this->currentReservation->getId());
     }
 
     /**
-     * @Then je reçois un email de confirmation à :email
+     * @Then ich erhalte eine Bestätigungs-E-Mail an :email
      */
     public function jeRecoisUnEmail(string $email): void
     {
-        // Dans un vrai test, on vérifierait les emails envoyés
-        // via le mailer de test Symfony
+        // In einem echten Test würden wir die gesendeten E-Mails
+        // über den Test-Mailer von Symfony prüfen
         // Assert::assertEmailCount(1);
         // Assert::assertEmailAddressContains($message, 'to', $email);
 
-        // Pour l'exemple, on vérifie juste que l'email de contact correspond
+        // Für das Beispiel prüfen wir nur, ob die Kontakt-E-Mail übereinstimmt
         Assert::assertEquals($email, $this->currentReservation->getEmailContact());
     }
 
     /**
-     * @Then l'administrateur reçoit une notification
+     * @Then der Administrator erhält eine Benachrichtigung
      */
     public function lAdministrateurRecoitUneNotification(): void
     {
-        // Assert::assertEmailCount(2); // Client + Admin
+        // Assert::assertEmailCount(2); // Kunde + Admin
     }
 
     /**
-     * @Then le montant total est de :montant
+     * @Then der Gesamtbetrag ist :montant
      */
     public function leMontantTotalEst(string $montant): void
     {
-        // Supprimer les espaces et le symbole €
+        // Leerzeichen und €-Symbol entfernen
         $expectedAmount = (float) str_replace([' ', '€'], '', $montant);
 
         $actualAmount = $this->currentReservation->getMontantTotal()->toEuros();
@@ -526,7 +526,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Then il reste :places places disponibles pour le séjour :destination
+     * @Then es sind noch :places Plätze für die Reise :destination frei
      */
     public function ilRestePlaces(int $places, string $destination): void
     {
@@ -540,24 +540,24 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Then je vois le message d'erreur :message
+     * @Then sehe ich die Fehlermeldung :message
      */
     public function jeVoisLeMessageErreur(string $message): void
     {
-        Assert::assertNotNull($this->lastException, 'Aucune exception levée');
+        Assert::assertNotNull($this->lastException, 'Keine Exception ausgelöst');
         Assert::assertStringContainsString($message, $this->lastException->getMessage());
     }
 
     /**
-     * @Then ma réservation n'est pas enregistrée
+     * @Then meine Buchung wird nicht gespeichert
      */
     public function maReservationNestPasEnregistree(): void
     {
-        Assert::assertNull($this->currentReservation, 'Une réservation a été créée alors qu\'elle ne devrait pas');
+        Assert::assertNull($this->currentReservation, 'Es wurde eine Buchung angelegt, obwohl dies nicht hätte geschehen dürfen');
     }
 
     /**
-     * @Then le statut de la réservation devient :statut
+     * @Then wechselt der Status der Buchung zu :statut
      */
     public function leStatutDevient(string $statut): void
     {
@@ -566,7 +566,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Then la date de confirmation est enregistrée
+     * @Then das Bestätigungsdatum wird gespeichert
      */
     public function laDateDeConfirmationEstEnregistree(): void
     {
@@ -574,7 +574,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Then les places sont réservées sur le séjour
+     * @Then die Plätze werden auf der Reise reserviert
      */
     public function lesPlacesSontReservees(): void
     {
@@ -586,22 +586,22 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Then les :nb places sont libérées sur le séjour
+     * @Then die :nb Plätze werden auf der Reise freigegeben
      */
     public function lesPlacesSontLiberees(int $nb): void
     {
         $sejour = $this->currentReservation->getSejour();
         $this->entityManager->refresh($sejour);
 
-        // Vérifier que les places ont bien été libérées
-        // (implémentation dépend de la logique métier)
+        // Prüfen, ob die Plätze tatsächlich freigegeben wurden
+        // (die Implementierung hängt von der Fachlogik ab)
     }
 }
 ```
 
 ---
 
-## Configuration Behat
+## Behat-Konfiguration
 
 ```yaml
 # behat.yml
@@ -635,40 +635,40 @@ if (file_exists(dirname(__DIR__).'/config/bootstrap.php')) {
 
 ---
 
-## Lancer les tests Behat
+## Die Behat-Tests ausführen
 
 ```bash
-# Tous les tests
+# Alle Tests
 vendor/bin/behat
 
-# Feature spécifique
+# Bestimmtes Feature
 vendor/bin/behat features/reservation.feature
 
-# Scénario spécifique (par ligne)
+# Bestimmtes Szenario (nach Zeile)
 vendor/bin/behat features/reservation.feature:15
 
-# Avec tag
+# Mit Tag
 vendor/bin/behat --tags=@wip
 
-# Dry-run (vérifier les steps)
+# Dry-Run (Steps prüfen)
 vendor/bin/behat --dry-run
 
-# Format de sortie
+# Ausgabeformat
 vendor/bin/behat --format=pretty
 vendor/bin/behat --format=progress
 ```
 
 ---
 
-## Checklist Test Behat
+## Checkliste Behat-Test
 
-- [ ] Feature file en français (Gherkin)
-- [ ] Scénarios lisibles par le métier
-- [ ] Steps réutilisables (DRY)
-- [ ] Context avec transaction rollback
-- [ ] Assertions PHPUnit dans les Then
-- [ ] Données de test réalistes
-- [ ] Tags pour organiser les tests (@wip, @critical, etc.)
-- [ ] Documentation living (specs exécutables)
-- [ ] Performance acceptable (< 5s par scénario)
-- [ ] Isolation complète entre scénarios
+- [ ] Feature File auf Deutsch (Gherkin)
+- [ ] Für die Fachseite lesbare Szenarien
+- [ ] Wiederverwendbare Steps (DRY)
+- [ ] Context mit Transaktions-Rollback
+- [ ] PHPUnit-Assertions in den Then-Steps
+- [ ] Realistische Testdaten
+- [ ] Tags zur Organisation der Tests (@wip, @critical usw.)
+- [ ] Lebende Dokumentation (ausführbare Specs)
+- [ ] Akzeptable Performance (< 5s pro Szenario)
+- [ ] Vollständige Isolation zwischen den Szenarien

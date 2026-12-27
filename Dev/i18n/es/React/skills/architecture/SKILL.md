@@ -5,6 +5,6 @@ description: Arquitectura React - Organización y Patrones. Use when designing a
 
 # Arquitectura React - Organización y Patrones
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/react/architecture.md for detailed documentation.
+Consulte ../../references/react/architecture.md para la documentación detallada.

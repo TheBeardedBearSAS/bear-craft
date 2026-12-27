@@ -1,8 +1,8 @@
-# Audit Architecture Symfony
+# Symfony Architecture Audit
 
 ## Arguments
 
-$ARGUMENTS : Chemin du projet Symfony à auditer (optionnel, par défaut : répertoire courant)
+$ARGUMENTS : Path of the Symfony project to audit (optional, default: current directory)
 
 ## Plan Mode
 
@@ -10,95 +10,95 @@ $ARGUMENTS : Chemin du projet Symfony à auditer (optionnel, par défaut : répe
 
 ## MISSION
 
-Tu es un architecte logiciel expert Symfony chargé d'auditer l'architecture d'un projet Symfony selon les principes de Clean Architecture, DDD et Architecture Hexagonale.
+You are an expert Symfony software architect tasked with auditing the architecture of a Symfony project against the principles of Clean Architecture, DDD and Hexagonal Architecture.
 
-### Step 1 : Analysis de la Structure du Projet
+### Step 1 : Project Structure Analysis
 
-1. Identifie le répertoire du projet
-2. Analysis la structure des dossiers dans `src/`
-3. Vérifie la présence de la structure attendue
+1. Identify the project directory
+2. Analyze the folder structure in `src/`
+3. Check that the expected structure is present
 
-**Référence aux règles** : `${CLAUDE_PLUGIN_ROOT}/references/symfony/architecture.md`
+**Rules reference** : `${CLAUDE_PLUGIN_ROOT}/references/symfony/architecture.md`
 
-### Step 2 : Verification Clean Architecture
+### Step 2 : Clean Architecture Verification
 
-#### Structure des Couches (5 points)
+#### Layer Structure (5 points)
 
-- [ ] **Domain/** : Logique métier pure (Entities, Value Objects, Domain Services)
+- [ ] **Domain/** : Pure business logic (Entities, Value Objects, Domain Services)
 - [ ] **Application/** : Use Cases, Application Services, DTOs
-- [ ] **Infrastructure/** : Implementations concrètes (Repositories, Controllers, Adapters)
-- [ ] **Presentation/** ou UI : Controllers, Templates, API Resources
-- [ ] Pas de dépendances inversées (Domain ne dépend de rien)
+- [ ] **Infrastructure/** : Concrete implementations (Repositories, Controllers, Adapters)
+- [ ] **Presentation/** or UI : Controllers, Templates, API Resources
+- [ ] No inverted dependencies (Domain depends on nothing)
 
 **Points obtained** : ___/5
 
-#### Séparation des Responsabilités (5 points)
+#### Separation of Responsibilities (5 points)
 
-- [ ] Domain contient uniquement de la logique métier
-- [ ] Application orchestre les Use Cases
-- [ ] Infrastructure gère la persistance et les services externes
-- [ ] Pas de logique métier dans les controllers
-- [ ] Pas d'accès direct à Doctrine/ORM depuis les controllers
-
-**Points obtained** : ___/5
-
-### Step 3 : Verification Domain-Driven Design (DDD)
-
-#### Entités et Value Objects (5 points)
-
-- [ ] Entities avec identité clairement définie
-- [ ] Value Objects immutables pour concepts métier
-- [ ] Pas de getters/setters systématiques (Tell Don't Ask)
-- [ ] Méthodes métier dans les Entities
-- [ ] Validation dans le Domain (pas dans les formulaires uniquement)
+- [ ] Domain contains only business logic
+- [ ] Application orchestrates the Use Cases
+- [ ] Infrastructure handles persistence and external services
+- [ ] No business logic in controllers
+- [ ] No direct access to Doctrine/ORM from controllers
 
 **Points obtained** : ___/5
 
-#### Aggregates et Repositories (5 points)
+### Step 3 : Domain-Driven Design (DDD) Verification
 
-- [ ] Aggregates correctement définis avec Aggregate Root
-- [ ] Interfaces de Repository dans le Domain
-- [ ] Implementations de Repository dans Infrastructure
-- [ ] Pas d'accès direct à l'ORM depuis le Domain
-- [ ] Collections d'Aggregates manipulées via Repository
+#### Entities and Value Objects (5 points)
+
+- [ ] Entities with a clearly defined identity
+- [ ] Immutable Value Objects for business concepts
+- [ ] No systematic getters/setters (Tell Don't Ask)
+- [ ] Business methods in the Entities
+- [ ] Validation in the Domain (not only in forms)
 
 **Points obtained** : ___/5
 
-### Step 4 : Verification Architecture Hexagonale
+#### Aggregates and Repositories (5 points)
+
+- [ ] Aggregates correctly defined with an Aggregate Root
+- [ ] Repository interfaces in the Domain
+- [ ] Repository implementations in Infrastructure
+- [ ] No direct access to the ORM from the Domain
+- [ ] Aggregate collections handled through a Repository
+
+**Points obtained** : ___/5
+
+### Step 4 : Hexagonal Architecture Verification
 
 #### Ports (Interfaces) (2.5 points)
 
-- [ ] Ports primaires (Application Services, Use Cases) définis
-- [ ] Ports secondaires (Repository, Email, Logger) définis en interfaces
-- [ ] Interfaces dans le Domain ou Application
-- [ ] Pas de couplage aux frameworks dans les interfaces
-- [ ] Nommage clair (ex: `UserRepositoryInterface`, `EmailSenderInterface`)
+- [ ] Primary ports (Application Services, Use Cases) defined
+- [ ] Secondary ports (Repository, Email, Logger) defined as interfaces
+- [ ] Interfaces in the Domain or Application
+- [ ] No framework coupling in the interfaces
+- [ ] Clear naming (e.g. `UserRepositoryInterface`, `EmailSenderInterface`)
 
 **Points obtained** : ___/2.5
 
 #### Adapters (Implementations) (2.5 points)
 
-- [ ] Adapters primaires : Controllers REST/GraphQL, CLI Commands
-- [ ] Adapters secondaires : DoctrineRepository, SymfonyMailer, etc.
-- [ ] Adapters dans le dossier Infrastructure
+- [ ] Primary adapters: REST/GraphQL Controllers, CLI Commands
+- [ ] Secondary adapters: DoctrineRepository, SymfonyMailer, etc.
+- [ ] Adapters in the Infrastructure folder
 - [ ] Configuration via Dependency Injection
-- [ ] Possibilité de remplacer un Adapter facilement
+- [ ] Ability to replace an Adapter easily
 
 **Points obtained** : ___/2.5
 
-### Step 5 : Verification avec Deptrac
+### Step 5 : Verification with Deptrac
 
-Exécute Deptrac pour vérifier les dépendances entre couches :
+Run Deptrac to check the dependencies between layers:
 
 ```bash
-# Vérifier si deptrac.yaml existe
-docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/deptrac.yaml && echo "✅ deptrac.yaml trouvé" || echo "❌ deptrac.yaml manquant"
+# Check whether deptrac.yaml exists
+docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/deptrac.yaml && echo "✅ deptrac.yaml found" || echo "❌ deptrac.yaml missing"
 
-# Exécuter Deptrac
+# Run Deptrac
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli vendor/bin/deptrac analyse
 ```
 
-Configuration Deptrac attendue :
+Expected Deptrac configuration:
 
 ```yaml
 deptrac:
@@ -121,116 +121,116 @@ deptrac:
     Infrastructure: [Domain, Application]
 ```
 
-- [ ] deptrac.yaml présent et configuré
-- [ ] Aucune violation de dépendance détectée
-- [ ] Domain complètement isolé
-- [ ] Application ne dépend que du Domain
-- [ ] Infrastructure peut dépendre de Domain et Application
+- [ ] deptrac.yaml present and configured
+- [ ] No dependency violation detected
+- [ ] Domain completely isolated
+- [ ] Application depends only on the Domain
+- [ ] Infrastructure may depend on Domain and Application
 
 **Points obtained** : ___/5
 
-### Step 6 : Calcul du Score Architecture
+### Step 6 : Architecture Score Calculation
 
-**SCORE ARCHITECTURE** : ___/25 points
+**ARCHITECTURE SCORE** : ___/25 points
 
-Détails :
-- Structure des Couches : ___/5
-- Séparation des Responsabilités : ___/5
-- Entités et Value Objects : ___/5
-- Aggregates et Repositories : ___/5
+Details:
+- Layer Structure : ___/5
+- Separation of Responsibilities : ___/5
+- Entities and Value Objects : ___/5
+- Aggregates and Repositories : ___/5
 - Ports (Interfaces) : ___/2.5
 - Adapters (Implementations) : ___/2.5
 - Deptrac : ___/5
 
-### Step 7 : Rapport Détaillé
+### Step 7 : Detailed Report
 
 ```
 =================================================
-   AUDIT ARCHITECTURE SYMFONY
+   SYMFONY ARCHITECTURE AUDIT
 =================================================
 
 📊 SCORE : ___/25
 
-📐 Structure des Couches              : ___/5  [✅|⚠️|❌]
-🔄 Séparation des Responsabilités     : ___/5  [✅|⚠️|❌]
-🎯 Entités et Value Objects           : ___/5  [✅|⚠️|❌]
-📦 Aggregates et Repositories         : ___/5  [✅|⚠️|❌]
+📐 Layer Structure                     : ___/5  [✅|⚠️|❌]
+🔄 Separation of Responsibilities     : ___/5  [✅|⚠️|❌]
+🎯 Entities and Value Objects          : ___/5  [✅|⚠️|❌]
+📦 Aggregates and Repositories         : ___/5  [✅|⚠️|❌]
 🔌 Ports (Interfaces)                 : ___/2.5 [✅|⚠️|❌]
-🔧 Adapters (Implémentations)         : ___/2.5 [✅|⚠️|❌]
-🔍 Deptrac (Vérification dépendances) : ___/5  [✅|⚠️|❌]
+🔧 Adapters (Implementations)          : ___/2.5 [✅|⚠️|❌]
+🔍 Deptrac (Dependency check)          : ___/5  [✅|⚠️|❌]
 
 =================================================
-   PROBLÈMES DÉTECTÉS
+   ISSUES DETECTED
 =================================================
 
-[Liste des problèmes avec exemples de fichiers]
+[List of issues with file examples]
 
-Exemples :
-❌ src/Infrastructure/Repository/UserDoctrineRepository.php utilisé directement dans Controller
-⚠️ src/Domain/Entity/User.php contient des annotations Doctrine
-❌ Pas de séparation Domain/Application/Infrastructure
-⚠️ Value Objects mutables détectés
-❌ Deptrac n'est pas configuré
+Examples:
+❌ src/Infrastructure/Repository/UserDoctrineRepository.php used directly in a Controller
+⚠️ src/Domain/Entity/User.php contains Doctrine annotations
+❌ No Domain/Application/Infrastructure separation
+⚠️ Mutable Value Objects detected
+❌ Deptrac is not configured
 
 =================================================
-   TOP 3 ACTIONS PRIORITAIRES
+   TOP 3 PRIORITY ACTIONS
 =================================================
 
-1. 🎯 [ACTION PRIORITAIRE] - Restructurer le projet selon Clean Architecture
+1. 🎯 [PRIORITY ACTION] - Restructure the project following Clean Architecture
    Impact : ⭐⭐⭐⭐⭐ | Effort : 🔥🔥🔥🔥
 
-2. 🎯 [ACTION PRIORITAIRE] - Créer les interfaces de Repository dans Domain
+2. 🎯 [PRIORITY ACTION] - Create the Repository interfaces in Domain
    Impact : ⭐⭐⭐⭐ | Effort : 🔥🔥
 
-3. 🎯 [ACTION PRIORITAIRE] - Configurer et exécuter Deptrac
+3. 🎯 [PRIORITY ACTION] - Configure and run Deptrac
    Impact : ⭐⭐⭐ | Effort : 🔥
 
 =================================================
-   RECOMMANDATIONS
+   RECOMMENDATIONS
 =================================================
 
-Architecture :
-- Créer une structure Domain/Application/Infrastructure/Presentation
-- Déplacer la logique métier des Controllers vers des Use Cases
-- Isoler complètement le Domain des frameworks
+Architecture:
+- Create a Domain/Application/Infrastructure/Presentation structure
+- Move business logic from Controllers into Use Cases
+- Completely isolate the Domain from frameworks
 
 DDD :
-- Transformer les entités anémiques en Rich Domain Models
-- Créer des Value Objects pour les concepts métier (Email, Money, etc.)
-- Définir clairement les Aggregates et leurs limites
+- Turn anemic entities into Rich Domain Models
+- Create Value Objects for business concepts (Email, Money, etc.)
+- Clearly define the Aggregates and their boundaries
 
 Hexagonal :
-- Créer des interfaces pour tous les services externes
-- Implémenter les Adapters dans Infrastructure
-- Utiliser l'injection de dépendances pour connecter Ports et Adapters
+- Create interfaces for all external services
+- Implement the Adapters in Infrastructure
+- Use dependency injection to connect Ports and Adapters
 
-Outils :
-- Installer et configurer Deptrac : composer require --dev deptrac/deptrac
-- Créer deptrac.yaml avec les règles de dépendances
-- Intégrer Deptrac dans la CI/CD
+Tools:
+- Install and configure Deptrac : composer require --dev deptrac/deptrac
+- Create deptrac.yaml with the dependency rules
+- Integrate Deptrac into CI/CD
 
 =================================================
 ```
 
-## Commands Docker Utiles
+## Useful Docker Commands
 
 ```bash
-# Analyser la structure du projet
+# Analyze the project structure
 docker run --rm -v $(pwd):/app php:8.5-cli find /app/src -type d -maxdepth 2
 
-# Vérifier les dépendances avec Deptrac
+# Check dependencies with Deptrac
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli vendor/bin/deptrac analyse --no-progress
 
-# Lister les classes par namespace
+# List classes by namespace
 docker run --rm -v $(pwd):/app php:8.5-cli find /app/src -name "*.php" -exec grep -l "namespace" {} \;
 
-# Vérifier la présence d'annotations Doctrine dans Domain
-docker run --rm -v $(pwd):/app php:8.5-cli grep -r "@ORM" /app/src/Domain/ || echo "✅ Pas d'annotations ORM dans Domain"
+# Check for Doctrine annotations in Domain
+docker run --rm -v $(pwd):/app php:8.5-cli grep -r "@ORM" /app/src/Domain/ || echo "✅ No ORM annotations in Domain"
 ```
 
 ## IMPORTANT
 
-- Utilise TOUJOURS Docker pour les commandes
-- Ne stocke JAMAIS de fichiers dans /tmp
-- Fournis des exemples concrets de fichiers problématiques
-- Suggère des refactorings progressifs et réalistes
+- ALWAYS use Docker for commands
+- NEVER store files in /tmp
+- Provide concrete examples of problematic files
+- Suggest progressive and realistic refactorings

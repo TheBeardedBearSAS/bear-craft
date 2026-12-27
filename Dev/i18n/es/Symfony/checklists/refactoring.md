@@ -650,11 +650,11 @@ time make test
 **Para refactoring crítico:**
 ```bash
 # Antes del refactoring
-ab -n 1000 -c 10 https://atoll.local/api/reservation
+ab -n 1000 -c 10 https://acme.localhost/api/reservation
 # Requests per second: 150
 
 # Después del refactoring
-ab -n 1000 -c 10 https://atoll.local/api/reservation
+ab -n 1000 -c 10 https://acme.localhost/api/reservation
 # Requests per second: 148  (OK, -1.3%)
 ```
 
@@ -696,7 +696,7 @@ docker compose exec php vendor/bin/phpmetrics src/
 ```bash
 # PHPStan
 make phpstan
-# ✅ Nivel 8, 0 errores (o menos que antes)
+# ✅ Nivel 10, 0 errores (o menos que antes)
 
 # CS-Fixer
 make cs-fix
@@ -746,7 +746,7 @@ Complejidad: 8 → 3
 
 ### ✅ Documentación del refactoring
 
-**Si refactoring importante → ADR (Architecture Decision Record)**
+**Si refactoring importante → ADR (Architecture Decisión Record)**
 
 ```markdown
 # ADR-005: Extracción PrixCalculatorService
@@ -896,7 +896,7 @@ Antes de mergear el refactoring:
 - [ ] Complejidad reducida (métrica medida)
 - [ ] Código más simple (KISS)
 - [ ] SOLID respetado
-- [ ] PHPStan nivel 8 OK
+- [ ] PHPStan nivel 10 OK
 - [ ] Código formateado (PER-CS 3.0)
 - [ ] Commits atómicos (1 cambio = 1 commit)
 - [ ] Mensaje de commit claro

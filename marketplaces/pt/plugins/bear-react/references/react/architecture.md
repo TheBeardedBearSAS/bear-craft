@@ -350,6 +350,165 @@ export const FormField: FC<FormFieldProps> = ({
 };
 ```
 
+```typescript
+// components/molecules/SearchBar/SearchBar.tsx
+import { useState, useEffect } from 'react';
+import { Input } from '@/components/atoms/Input';
+import { Button } from '@/components/atoms/Button';
+import { useDebounce } from '@/hooks/useDebounce';
+
+export interface SearchBarProps {
+  onSearch: (query: string) => void;
+  placeholder?: string;
+  debounceMs?: number;
+}
+
+export const SearchBar = ({ onSearch, placeholder = 'Search...', debounceMs = 300 }: SearchBarProps) => {
+  const [query, setQuery] = useState('');
+  const debouncedQuery = useDebounce(query, debounceMs);
+
+  useEffect(() => {
+    onSearch(debouncedQuery);
+  }, [debouncedQuery, onSearch]);
+
+  return (
+    <div className="relative flex items-center">
+      <Input
+        aria-label={placeholder}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder={placeholder}
+      />
+      {query && (
+        <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>
+          ×
+        </Button>
+      )}
+    </div>
+  );
+};
+```
+
+#### 3. Organisms (organismos)
+
+**Componentes complexos que combinam molecules e atoms.**
+
+```typescript
+// components/organisms/DataTable/DataTable.tsx
+import {
+  useTable,
+  tableFeatures,
+  rowSortingFeature,
+  rowPaginationFeature,
+  createSortedRowModel,
+  createPaginatedRowModel,
+  sortFn_alphanumeric,
+  type ColumnDef,
+  type RowData
+} from '@tanstack/react-table';
+import { Button } from '@/components/atoms/Button';
+
+// TanStack Table v9: apenas as features registradas entram no bundle
+export const features = tableFeatures({
+  rowSortingFeature,
+  rowPaginationFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric }
+});
+
+export interface DataTableProps<TData extends RowData> {
+  data: TData[];
+  columns: ColumnDef<typeof features, TData>[];
+  pageSize?: number;
+}
+
+export function DataTable<TData extends RowData>({ data, columns, pageSize = 10 }: DataTableProps<TData>) {
+  const table = useTable({
+    features,
+    data,
+    columns,
+    initialState: { pagination: { pageIndex: 0, pageSize } }
+  });
+
+  return (
+    <div className="space-y-4">
+      <table className="w-full border-collapse">
+        <thead>
+          {table.getHeaderGroups().map(headerGroup => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map(header => (
+                <th key={header.id}>
+                  <button type="button" onClick={header.column.getToggleSortingHandler()}>
+                    <table.FlexRender header={header} />
+                    {header.column.getIsSorted() === 'asc' && ' ↑'}
+                    {header.column.getIsSorted() === 'desc' && ' ↓'}
+                  </button>
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody>
+          {table.getRowModel().rows.map(row => (
+            <tr key={row.id}>
+              {row.getAllCells().map(cell => (
+                <td key={cell.id}>
+                  <table.FlexRender cell={cell} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <nav aria-label="Pagination" className="flex items-center gap-2">
+        <span>
+          Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
+        </span>
+        <Button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+          Previous
+        </Button>
+        <Button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+          Next
+        </Button>
+      </nav>
+    </div>
+  );
+}
+```
+
+#### 4. Templates
+
+**Layouts de página.**
+
+```typescript
+// components/templates/DashboardTemplate/DashboardTemplate.tsx
+import type { ReactNode } from 'react';
+import { Header } from '@/components/organisms/Header';
+import { Sidebar } from '@/components/organisms/Sidebar';
+
+export interface DashboardTemplateProps {
+  children: ReactNode;
+  title: string;
+}
+
+export const DashboardTemplate = ({ children, title }: DashboardTemplateProps) => {
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 p-6">
+          <h1>{title}</h1>
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+};
+```
+
 ## Padrão Container/Presentational
 
 ### Separação Lógica/Apresentação
@@ -530,6 +689,98 @@ export const useExample = (
 };
 ```
 
+### Hooks por categoria
+
+#### 1. Hooks de busca de dados
+
+```typescript
+// features/users/hooks/useUsers.ts
+import { useQuery } from '@tanstack/react-query';
+import { userService } from '../services/user.service';
+
+export const useUsers = () => {
+  return useQuery({
+    queryKey: ['users'],
+    queryFn: () => userService.getAll(),
+    staleTime: 5 * 60 * 1000 // 5 minutos
+  });
+};
+
+export const useUser = (id: string) => {
+  return useQuery({
+    queryKey: ['users', id],
+    queryFn: () => userService.getById(id),
+    enabled: !!id
+  });
+};
+```
+
+#### 2. Hooks de mutação
+
+```typescript
+// features/users/hooks/useUserMutations.ts
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { userService } from '../services/user.service';
+import type { User, CreateUserInput } from '../types';
+
+export const useCreateUser = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: CreateUserInput) => userService.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+    }
+  });
+};
+
+export const useUpdateUser = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Partial<User> }) =>
+      userService.update(id, data),
+    onSuccess: () => {
+      // O prefixo ['users'] também abrange ['users', id]
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+    }
+  });
+};
+
+export const useDeleteUser = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => userService.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+    }
+  });
+};
+```
+
+#### 3. Hooks de gerenciamento de estado
+
+```typescript
+// features/users/hooks/useUserFilters.ts
+import { useState } from 'react';
+import type { UserFilters } from '../types';
+
+const initialFilters: UserFilters = { search: '', role: null, status: null };
+
+export const useUserFilters = () => {
+  const [filters, setFilters] = useState<UserFilters>(initialFilters);
+
+  const updateFilter = <K extends keyof UserFilters>(key: K, value: UserFilters[K]) => {
+    setFilters(prev => ({ ...prev, [key]: value }));
+  };
+
+  const resetFilters = () => setFilters(initialFilters);
+
+  return { filters, updateFilter, resetFilters };
+};
+```
+
 ## Melhores Práticas de Arquitetura
 
 ### 1. Index Barrels
@@ -633,6 +884,31 @@ export const router = createBrowserRouter([
     )
   }
 ]);
+```
+
+### 4. Feature flags
+
+```typescript
+// config/features.ts
+export const features = {
+  newDashboard: import.meta.env.VITE_FEATURE_NEW_DASHBOARD === 'true',
+  betaFeatures: import.meta.env.VITE_FEATURE_BETA === 'true',
+  analytics: import.meta.env.VITE_FEATURE_ANALYTICS === 'true'
+} as const;
+```
+
+**Uso**:
+```typescript
+// features/dashboard/Dashboard.tsx
+import { features } from '@/config/features';
+
+export const Dashboard = () => {
+  if (features.newDashboard) {
+    return <NewDashboard />;
+  }
+
+  return <LegacyDashboard />;
+};
 ```
 
 ## Conclusão

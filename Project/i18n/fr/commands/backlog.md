@@ -30,10 +30,10 @@ Il n'existe ni `edit task`, ni `move epic` : les statuts d'EPIC sont dérivés. 
 
 $ARGUMENTS : `<action> <entité> [args]`
 
-1. Premier mot = action : `add`, `list`, `edit`, `move` ou `next`
-2. Deuxième mot = entité : `epic`, `story` ou `task` (`move` accepte `task` ou `story`, `next` uniquement `story`)
-3. Le reste est transmis à la section correspondante ci-dessous
-4. Action ou entité manquante ou inconnue : afficher le tableau Usage et s'arrêter. `move epic` : répondre que le statut d'EPIC est dérivé
+1. Le premier mot est l'action : `add`, `list`, `edit`, `move` ou `next`
+2. Le deuxième mot est l'entité : `epic`, `story` ou `task` (`move` accepte `task` ou `story`, `next` seulement pour `story`)
+3. Le reste des arguments est transmis à la section correspondante ci-dessous
+4. Action ou entité manquante ou inconnue : afficher le tableau des usages (section Usage) et s'arrêter. `move epic` : répondre que le statut d'EPIC est dérivé
 
 ## Règles communes
 

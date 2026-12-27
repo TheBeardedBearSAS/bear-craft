@@ -1,10 +1,10 @@
 ---
 name: coding-standards
-description: Standards de Code. Use when reviewing code style or formatting.
+description: Padrões de Código. Use when reviewing code style or formatting.
 ---
 
-# Standards de Code
+# Padrões de Código
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/symfony/coding-standards.md for detailed documentation.
+Consulte ../../references/symfony/coding-standards.md para a documentação detalhada.

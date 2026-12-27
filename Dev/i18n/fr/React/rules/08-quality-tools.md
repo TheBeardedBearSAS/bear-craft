@@ -18,7 +18,7 @@ npm install -D eslint-config-prettier @tanstack/eslint-plugin-query
 ### eslint.config.mjs — Configuration Flat Config
 
 ```javascript
-// eslint.config.mjs (flat config, ESLint 10)
+// eslint.config.mjs (configuration « flat », ESLint 10)
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
@@ -82,7 +82,7 @@ export default defineConfig(
 );
 ```
 
-## Prettier - Code Formatting
+## Prettier - Formatage du code
 
 ### Installation
 
@@ -128,14 +128,14 @@ yarn.lock
 public
 ```
 
-## TypeScript Strict Configuration
+## Configuration TypeScript stricte
 
 ### tsconfig.json
 
 ```json
 {
   "compilerOptions": {
-    // ========== Strict Type-Checking ==========
+    // ========== Vérification stricte des types ==========
     "strict": true,
     "noImplicitAny": true,
     "strictNullChecks": true,
@@ -145,7 +145,7 @@ public
     "noImplicitThis": true,
     "alwaysStrict": true,
 
-    // ========== Additional Checks ==========
+    // ========== Vérifications supplémentaires ==========
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
@@ -156,7 +156,7 @@ public
     "allowUnusedLabels": false,
     "allowUnreachableCode": false,
 
-    // ========== Module Resolution ==========
+    // ========== Résolution des modules ==========
     "target": "ES2020",
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
@@ -175,7 +175,7 @@ public
     "noEmit": true,
     "jsx": "react-jsx",
 
-    // ========== Interop Constraints ==========
+    // ========== Contraintes d'interopérabilité ==========
     "allowSyntheticDefaultImports": true,
     "verbatimModuleSyntax": false,
 
@@ -238,7 +238,7 @@ module.exports = {
   '*.{ts,tsx}': [
     'eslint --fix',
     'prettier --write',
-    () => 'tsc --noEmit' // Type check
+    () => 'tsc --noEmit' // Vérification des types
   ],
   '*.{json,css,md}': ['prettier --write'],
   '*.{test,spec}.{ts,tsx}': ['vitest run --related']
@@ -312,12 +312,12 @@ revert: revert "feat: add user authentication"
 ### Configuration sonar-project.properties
 
 ```properties
-# Project Information
+# Informations sur le projet
 sonar.projectKey=my-react-app
 sonar.projectName=My React App
 sonar.projectVersion=1.0
 
-# Source Code
+# Code source
 sonar.sources=src
 sonar.tests=src
 sonar.test.inclusions=**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx
@@ -326,22 +326,22 @@ sonar.exclusions=**/node_modules/**,**/dist/**,**/build/**,**/coverage/**
 # TypeScript
 sonar.typescript.lcov.reportPaths=coverage/lcov.info
 
-# Code Coverage
+# Couverture de code
 sonar.coverage.exclusions=**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx,**/*.config.ts,**/test/**
 
-# Code Duplication
+# Duplication de code
 sonar.cpd.exclusions=**/*.test.ts,**/*.test.tsx
 
 # Encoding
 sonar.sourceEncoding=UTF-8
 ```
 
-## EditorConfig - Consistency Across IDEs
+## EditorConfig - Cohérence entre les IDE
 
 ### .editorconfig
 
 ```ini
-# EditorConfig is awesome: https://EditorConfig.org
+# EditorConfig est génial : https://EditorConfig.org
 
 root = true
 
@@ -363,7 +363,7 @@ trim_trailing_whitespace = false
 indent_style = tab
 ```
 
-## VS Code Configuration
+## Configuration VS Code
 
 ### .vscode/settings.json
 
@@ -485,7 +485,7 @@ indent_style = tab
 }
 ```
 
-## CI/CD Pipeline - GitHub Actions
+## Pipeline CI/CD - GitHub Actions
 
 ### .github/workflows/ci.yml
 
@@ -565,7 +565,7 @@ jobs:
 
 ### Avant Merge Pull Request
 
-- [ ] Code reviewed
+- [ ] Code relu
 - [ ] Tests E2E passent
 - [ ] Documentation à jour
 - [ ] Pas de code mort

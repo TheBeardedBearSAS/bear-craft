@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# PreToolUse(Bash) : avant un `git [-C dir] commit`, refuse les fichiers sensibles
-# (.env, clés, credentials…) et les secrets à fort signal (clé privée, AWS, GitHub, Slack).
-# La détection du commit se fait ici (position de commande, corps de heredoc ignorés) :
-# un matcher `Bash(git commit:*)` ne correspond jamais au nom d'outil.
-# Si la commande contient aussi `git add` ou `commit -a`, les fichiers modifiés et non
-# suivis sont examinés en plus de l'index (ils seront committés par cette même commande).
+# PreToolUse(Bash): before a `git [-C dir] commit`, rejects sensitive files
+# (.env, keys, credentials…) and high-signal secrets (private key, AWS, GitHub, Slack).
+# The commit is detected here (command position, heredoc bodies ignored):
+# a `Bash(git commit:*)` matcher never matches the tool name.
+# If the command also contains `git add` or `commit -a`, modified and untracked
+# files are examined in addition to the index (this same command will commit them).
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"
@@ -16,7 +16,7 @@ CMD=$(hook_get tool_input.command)
 cwd=$(hook_get cwd)
 [[ -z "$cwd" ]] || cd "$cwd" 2>/dev/null || exit 0
 
-# Lignes émises : `commit`, `all` (commit -a), `add` (git add), `dir <chemin>` (git -C).
+# Emitted lines: `commit`, `all` (commit -a), `add` (git add), `dir <path>` (git -C).
 facts=$(printf '%s\n' "$CMD" | hook_strip_heredocs | tr "'\"" '  ' | awk '
   { buf = buf $0 ";" }
   END {

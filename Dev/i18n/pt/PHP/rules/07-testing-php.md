@@ -1,8 +1,8 @@
-# PHP Testing Standards
+# Padrões de testes PHP
 
-## Testing Frameworks
+## Frameworks de teste
 
-### PHPUnit (Standard)
+### PHPUnit (padrão)
 
 ```php
 <?php
@@ -64,7 +64,7 @@ final class UserTest extends TestCase
 
         // Assert
         $this->expectException(InvalidUserStateException::class);
-        $this->expectExceptionMessage('Only pending users can be activated');
+        $this->expectExceptionMessage('Apenas usuários pendentes podem ser ativados');
 
         // Act
         $user->activate();
@@ -81,7 +81,7 @@ final class UserTest extends TestCase
 }
 ```
 
-### Pest (Modern, Expressive)
+### Pest (moderno e expressivo)
 
 ```php
 <?php
@@ -95,9 +95,9 @@ use App\Domain\Enum\UserStatus;
 use App\Domain\Event\UserCreatedEvent;
 use App\Domain\Exception\InvalidUserStateException;
 
-describe('User Entity', function () {
+describe('Entidade User', function () {
 
-    it('can be created with valid data', function () {
+    it('pode ser criado com dados válidos', function () {
         $id = UserId::generate();
         $email = Email::fromString('john@example.com');
         $name = 'John Doe';
@@ -110,7 +110,7 @@ describe('User Entity', function () {
         expect($user->getStatus())->toBe(UserStatus::PENDING);
     });
 
-    it('can be activated when pending', function () {
+    it('pode ser ativado quando está pendente', function () {
         $user = createPendingUser();
 
         $user->activate();
@@ -118,14 +118,14 @@ describe('User Entity', function () {
         expect($user->getStatus())->toBe(UserStatus::ACTIVE);
     });
 
-    it('cannot be activated twice', function () {
+    it('não pode ser ativado duas vezes', function () {
         $user = createPendingUser();
         $user->activate();
 
         $user->activate();
-    })->throws(InvalidUserStateException::class, 'Only pending users can be activated');
+    })->throws(InvalidUserStateException::class, 'Apenas usuários pendentes podem ser ativados');
 
-    it('records domain events when created', function () {
+    it('registra eventos de domínio ao ser criado', function () {
         $user = createPendingUser();
 
         $events = $user->pullDomainEvents();
@@ -136,7 +136,7 @@ describe('User Entity', function () {
 
 });
 
-// Helper function
+// Função auxiliar
 function createPendingUser(): User
 {
     return User::create(
@@ -147,13 +147,13 @@ function createPendingUser(): User
 }
 ```
 
-## Test Organization
+## Organização dos testes
 
-### Test Directory Structure
+### Estrutura de diretórios dos testes
 
 ```
 tests/
-├── Unit/                           # Isolated unit tests
+├── Unit/                           # Testes unitários isolados
 │   ├── Domain/
 │   │   ├── Entity/
 │   │   │   ├── UserTest.php
@@ -167,7 +167,7 @@ tests/
 │       └── UseCase/
 │           └── CreateUserHandlerTest.php
 │
-├── Integration/                    # Tests with real dependencies
+├── Integration/                    # Testes com dependências reais
 │   ├── Infrastructure/
 │   │   └── Persistence/
 │   │       └── DoctrineUserRepositoryTest.php
@@ -175,39 +175,39 @@ tests/
 │       └── Service/
 │           └── UserServiceIntegrationTest.php
 │
-├── Functional/                     # Full application tests
+├── Functional/                     # Testes da aplicação completa
 │   └── Api/
 │       ├── UserApiTest.php
 │       └── OrderApiTest.php
 │
-├── Fixtures/                       # Test data
+├── Fixtures/                       # Dados de teste
 │   ├── UserFixture.php
 │   └── OrderFixture.php
 │
-└── bootstrap.php                   # Test bootstrap
+└── bootstrap.php                   # Bootstrap dos testes
 ```
 
-### Test Naming Convention
+### Convenção de nomenclatura dos testes
 
 ```php
 <?php
-// Method naming: it_[expected_behavior]_when_[condition]
+// Nome do método: it_[comportamento_esperado]_when_[condição]
 public function it_creates_user_when_data_is_valid(): void {}
 public function it_throws_exception_when_email_is_invalid(): void {}
 public function it_returns_null_when_user_not_found(): void {}
 
-// Or: test_[expected_behavior]
+// Ou: test_[comportamento_esperado]
 public function test_user_can_be_created(): void {}
 public function test_user_activation(): void {}
 
-// Pest style
-it('creates user when data is valid', function () {});
-it('throws exception when email is invalid', function () {});
+// Estilo Pest
+it('cria um usuário quando os dados são válidos', function () {});
+it('lança uma exceção quando o e-mail é inválido', function () {});
 ```
 
-## Mocking with Prophecy/Mockery
+## Mocking com Prophecy/Mockery
 
-### PHPUnit Mocks
+### Mocks do PHPUnit
 
 ```php
 <?php
@@ -302,7 +302,7 @@ final class CreateUserHandlerTest extends TestCase
 }
 ```
 
-### Mockery (Alternative)
+### Mockery (alternativa)
 
 ```php
 <?php
@@ -311,7 +311,7 @@ declare(strict_types=1);
 
 use Mockery as m;
 
-it('creates user successfully with mockery', function () {
+it('cria um usuário com sucesso usando mockery', function () {
     $repository = m::mock(UserRepositoryInterface::class);
 
     $repository
@@ -344,9 +344,9 @@ afterEach(function () {
 });
 ```
 
-## Data Providers
+## Data providers
 
-### PHPUnit DataProvider
+### DataProvider do PHPUnit
 
 ```php
 <?php
@@ -370,11 +370,11 @@ final class EmailTest extends TestCase
 
     public static function validEmailsProvider(): iterable
     {
-        yield 'simple email' => ['john@example.com'];
-        yield 'with subdomain' => ['jane@mail.example.com'];
-        yield 'with plus sign' => ['john+newsletter@example.com'];
-        yield 'with numbers' => ['user123@example.com'];
-        yield 'uppercase' => ['JOHN@EXAMPLE.COM'];
+        yield 'e-mail simples' => ['john@example.com'];
+        yield 'com subdomínio' => ['jane@mail.example.com'];
+        yield 'com sinal de mais' => ['john+newsletter@example.com'];
+        yield 'com números' => ['user123@example.com'];
+        yield 'em maiúsculas' => ['JOHN@EXAMPLE.COM'];
     }
 
     #[Test]
@@ -388,45 +388,45 @@ final class EmailTest extends TestCase
 
     public static function invalidEmailsProvider(): iterable
     {
-        yield 'no at sign' => ['johnexample.com'];
-        yield 'no domain' => ['john@'];
-        yield 'no username' => ['@example.com'];
-        yield 'double at' => ['john@@example.com'];
-        yield 'spaces' => ['john @example.com'];
-        yield 'empty string' => [''];
+        yield 'sem arroba' => ['johnexample.com'];
+        yield 'sem domínio' => ['john@'];
+        yield 'sem nome de usuário' => ['@example.com'];
+        yield 'arroba dupla' => ['john@@example.com'];
+        yield 'com espaços' => ['john @example.com'];
+        yield 'string vazia' => [''];
     }
 }
 ```
 
-### Pest Datasets
+### Datasets do Pest
 
 ```php
 <?php
 
-it('accepts valid emails', function (string $email) {
+it('aceita e-mails válidos', function (string $email) {
     $emailVo = Email::fromString($email);
 
     expect($emailVo->getValue())->toBe(strtolower($email));
 })->with([
-    'simple email' => 'john@example.com',
-    'with subdomain' => 'jane@mail.example.com',
-    'with plus sign' => 'john+newsletter@example.com',
-    'uppercase' => 'JOHN@EXAMPLE.COM',
+    'e-mail simples' => 'john@example.com',
+    'com subdomínio' => 'jane@mail.example.com',
+    'com sinal de mais' => 'john+newsletter@example.com',
+    'em maiúsculas' => 'JOHN@EXAMPLE.COM',
 ]);
 
-it('rejects invalid emails', function (string $invalidEmail) {
+it('rejeita e-mails inválidos', function (string $invalidEmail) {
     Email::fromString($invalidEmail);
 })->throws(InvalidEmailException::class)->with([
-    'no at sign' => 'johnexample.com',
-    'no domain' => 'john@',
-    'no username' => '@example.com',
-    'empty string' => '',
+    'sem arroba' => 'johnexample.com',
+    'sem domínio' => 'john@',
+    'sem nome de usuário' => '@example.com',
+    'string vazia' => '',
 ]);
 ```
 
-## Integration Testing
+## Testes de integração
 
-### Repository Integration Test
+### Teste de integração do Repository
 
 ```php
 <?php
@@ -455,13 +455,13 @@ final class DoctrineUserRepositoryTest extends KernelTestCase
         $this->entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $this->repository = new DoctrineUserRepository($this->entityManager);
 
-        // Start transaction for rollback
+        // Iniciar uma transação para o rollback
         $this->entityManager->beginTransaction();
     }
 
     protected function tearDown(): void
     {
-        // Rollback transaction to clean up
+        // Reverter a transação para limpar
         $this->entityManager->rollback();
         $this->entityManager->close();
 
@@ -500,7 +500,7 @@ final class DoctrineUserRepositoryTest extends KernelTestCase
 }
 ```
 
-### Testcontainers (Docker-based)
+### Testcontainers (baseado em Docker)
 
 ```php
 <?php
@@ -526,13 +526,13 @@ it('persists user to postgres', function () {
     );
     $pdo = new PDO($dsn, 'test', 'test');
 
-    // Run migrations and test
+    // Executar as migrações e testar
 });
 ```
 
-## Functional/API Testing
+## Testes funcionais e de API
 
-### HTTP Tests
+### Testes HTTP
 
 ```php
 <?php
@@ -594,9 +594,9 @@ final class UserApiTest extends WebTestCase
 }
 ```
 
-## Test Coverage
+## Cobertura de testes
 
-### Configuration
+### Configuração
 
 ```xml
 <!-- phpunit.xml -->
@@ -618,37 +618,37 @@ final class UserApiTest extends WebTestCase
 </coverage>
 ```
 
-### Coverage Targets
+### Metas de cobertura
 
-| Layer | Target | Minimum |
+| Camada | Meta | Mínimo |
 |-------|--------|---------|
 | Domain | 90% | 80% |
 | Application | 85% | 75% |
 | Infrastructure | 70% | 60% |
-| Overall | 80% | 70% |
+| Global | 80% | 70% |
 
-### Commands
+### Comandos
 
 ```bash
-# Generate HTML coverage
+# Gerar a cobertura em HTML
 vendor/bin/phpunit --coverage-html coverage
 
-# Text coverage summary
+# Resumo da cobertura em texto
 vendor/bin/phpunit --coverage-text
 
-# Pest coverage
+# Cobertura com Pest
 vendor/bin/pest --coverage --min=80
 ```
 
-## Testing Checklist
+## Checklist de testes
 
-- [ ] Unit tests for all Domain entities and value objects
-- [ ] Unit tests for all Application use case handlers
-- [ ] Integration tests for repository implementations
-- [ ] Functional tests for API endpoints
-- [ ] Data providers for edge cases
-- [ ] Mocks verify expected interactions
-- [ ] Tests are independent and isolated
-- [ ] No test interdependencies
-- [ ] Code coverage > 80%
-- [ ] Tests follow AAA pattern (Arrange-Act-Assert)
+- [ ] Testes unitários para todas as entidades e value objects do Domain
+- [ ] Testes unitários para todos os handlers de casos de uso da Application
+- [ ] Testes de integração para as implementações de repository
+- [ ] Testes funcionais para os endpoints da API
+- [ ] Data providers para casos-limite
+- [ ] Os mocks verificam as interações esperadas
+- [ ] Os testes são independentes e isolados
+- [ ] Sem interdependências entre testes
+- [ ] Cobertura de código > 80%
+- [ ] Os testes seguem o padrão AAA (Arrange-Act-Assert)

@@ -185,8 +185,8 @@ Conversation: [ ] persona  [ ] l'action correspond à l'intention  [ ] le béné
 INVEST: [ ] Independent / Negotiable / Valuable / Estimable / Sized / Testable
 
 ## Acceptance Criteria (Gherkin)
-Scenario: nominal (depuis le cas passant)   Given / When / Then
-Scenario: erreur (depuis la validation)     Given / When / Then
+Scénario: nominal (depuis le cas passant)   Given / When / Then
+Scénario: erreur (depuis la validation)     Given / When / Then
 
 ## Technical Notes
 Entité, règles de validation, exigences d'auth, événements dispatchés

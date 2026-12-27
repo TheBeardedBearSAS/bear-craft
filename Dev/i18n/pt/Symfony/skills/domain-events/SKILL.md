@@ -1,10 +1,10 @@
 ---
 name: domain-events
-description: "Règle 06 : Domain Events. Use when implementing DDD patterns."
+description: "Regra 06: Domain Events. Use when implementing DDD patterns."
 ---
 
-# Règle 06 : Domain Events
+# Regra 06: Domain Events
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/symfony/domain-events.md for detailed documentation.
+Consulte ../../references/symfony/domain-events.md para a documentação detalhada.

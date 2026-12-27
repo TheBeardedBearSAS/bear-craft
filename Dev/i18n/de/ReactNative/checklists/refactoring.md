@@ -90,7 +90,7 @@ Sicherer Prozess für das Refactoring von bestehendem Code.
 - [ ] Fehlerfälle getestet
 - [ ] Performance verglichen
 
-### Code Review
+### Code-Review
 
 - [ ] Vollständiges Selbst-Review
 - [ ] Diff Zeile für Zeile analysiert
@@ -101,7 +101,7 @@ Sicherer Prozess für das Refactoring von bestehendem Code.
 
 ## Phase 5: Deployment
 
-### Pre-Deployment
+### Vor dem Deployment
 
 - [ ] CI/CD Tests bestanden
 - [ ] Code reviewed und genehmigt
@@ -115,7 +115,7 @@ Sicherer Prozess für das Refactoring von bestehendem Code.
 - [ ] Staging überwachen
 - [ ] Auf Produktion deployen (falls OK)
 
-### Post-Deployment
+### Nach dem Deployment
 
 - [ ] Fehler überwachen
 - [ ] Performance-Metriken prüfen
@@ -126,7 +126,7 @@ Sicherer Prozess für das Refactoring von bestehendem Code.
 
 ## Refactoring-Patterns
 
-### Extract Method
+### Methode extrahieren
 
 **Vorher**:
 ```typescript
@@ -166,7 +166,7 @@ const processUser = (user: User) => {
 
 ---
 
-### Extract Component
+### Komponente extrahieren
 
 **Vorher**:
 ```typescript
@@ -218,7 +218,7 @@ const UserProfile = () => (
 
 ---
 
-### Introduce Hook
+### Hook einführen
 
 **Vorher**:
 ```typescript

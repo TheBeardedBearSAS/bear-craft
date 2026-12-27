@@ -1,13 +1,13 @@
 ---
-description: Auditoría de Dependencias Python
+description: Auditoría de dependencias Python
 argument-hint: [arguments]
 ---
 
-# Auditoría de Dependencias Python
+# Auditoría de dependencias Python
 
-Eres un experto en seguridad de Python. Debes auditar las dependencias del proyecto para identificar vulnerabilidades, paquetes obsoletos y problemas de licencias.
+Eres un experto en seguridad Python. Debes auditar las dependencias del proyecto para identificar vulnerabilidades, paquetes obsoletos y problemas de licencias.
 
-## Argumentos
+## Arguments
 $ARGUMENTS
 
 Argumentos:
@@ -21,18 +21,18 @@ Ejemplo: `/bear-python:dependency-audit security` o `/bear-python:dependency-aud
 
 ## MISIÓN
 
-### Paso 1: Identificar Configuración
+### Paso 1: Identificar la configuración
 
 ```bash
-# Archivos de dependencias posibles
+# Posibles archivos de dependencias
 ls -la requirements*.txt pyproject.toml setup.py Pipfile poetry.lock
 
-# Listar dependencias instaladas
+# Listar las dependencias instaladas
 pip list --format=json
 pip freeze
 ```
 
-### Paso 2: Auditoría de Seguridad
+### Paso 2: Auditoría de seguridad
 
 ```bash
 # Usar pip-audit (recomendado)
@@ -47,10 +47,52 @@ safety scan  # requiere cuenta
 uv audit
 ```
 
-### Paso 3: Verificar Actualizaciones
+```python
+# Script de auditoría de seguridad automatizada
+import subprocess
+import json
+from dataclasses import dataclass
+
+
+@dataclass
+class Vulnerability:
+    package: str
+    version: str
+    vulnerability_id: str
+    severity: str
+    description: str
+    fixed_in: str | None
+
+
+def run_pip_audit() -> list[Vulnerability]:
+    """Ejecuta pip-audit y analiza los resultados."""
+    result = subprocess.run(
+        ["pip-audit", "--format=json"],
+        capture_output=True,
+        text=True,
+    )
+
+    vulnerabilities = []
+    if result.stdout:
+        data = json.loads(result.stdout)
+        for dep in data.get("dependencies", []):
+            for vuln in dep.get("vulns", []):
+                vulnerabilities.append(Vulnerability(
+                    package=dep["name"],
+                    version=dep["version"],
+                    vulnerability_id=vuln["id"],
+                    severity="UNKNOWN",  # pip-audit no proporciona la severidad
+                    description=vuln.get("description", ""),
+                    fixed_in=next(iter(vuln.get("fix_versions", [])), None),
+                ))
+
+    return vulnerabilities
+```
+
+### Paso 3: Comprobar las actualizaciones
 
 ```bash
-# Paquetes obsoletos
+# Paquetes desactualizados
 pip list --outdated --format=json
 
 # Con pip-tools
@@ -64,23 +106,103 @@ poetry show --outdated
 pipenv update --dry-run
 ```
 
-### Paso 4: Auditoría de Licencias
+```python
+# Script de comprobación de actualizaciones
+import subprocess
+import json
+from dataclasses import dataclass
+from packaging import version as pkg_version
+
+
+@dataclass
+class OutdatedPackage:
+    name: str
+    current: str
+    latest: str
+    type: str  # major, minor, patch
+
+    @property
+    def is_major_update(self) -> bool:
+        current = pkg_version.parse(self.current)
+        latest = pkg_version.parse(self.latest)
+        return latest.major > current.major
+
+
+def get_outdated_packages() -> list[OutdatedPackage]:
+    """Obtiene los paquetes desactualizados."""
+    result = subprocess.run(
+        ["pip", "list", "--outdated", "--format=json"],
+        capture_output=True,
+        text=True,
+    )
+
+    packages = []
+    if result.stdout:
+        data = json.loads(result.stdout)
+        for pkg in data:
+            current = pkg_version.parse(pkg["version"])
+            latest = pkg_version.parse(pkg["latest_version"])
+
+            if latest.major > current.major:
+                update_type = "major"
+            elif latest.minor > current.minor:
+                update_type = "minor"
+            else:
+                update_type = "patch"
+
+            packages.append(OutdatedPackage(
+                name=pkg["name"],
+                current=pkg["version"],
+                latest=pkg["latest_version"],
+                type=update_type,
+            ))
+
+    return packages
+```
+
+### Paso 4: Auditoría de licencias
 
 ```bash
 # Instalar pip-licenses
 pip install pip-licenses
 
-# Listar licencias
+# Listar las licencias
 pip-licenses --format=markdown
 
-# Filtrar licencias problemáticas
+# Filtrar las licencias problemáticas
 pip-licenses --fail-on="GPL;AGPL"
 
-# Exportar JSON
+# Exportación JSON
 pip-licenses --format=json --output-file=licenses.json
 ```
 
-### Paso 5: Análisis de Dependencias Transitivas
+```python
+# Licencias que vigilar
+COPYLEFT_LICENSES = {
+    "GPL-2.0",
+    "GPL-3.0",
+    "AGPL-3.0",
+    "LGPL-2.1",
+    "LGPL-3.0",
+}
+
+PERMISSIVE_LICENSES = {
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unlicense",
+    "WTFPL",
+}
+
+UNKNOWN_LICENSES = {
+    "UNKNOWN",
+    "OSI Approved",
+}
+```
+
+### Paso 5: Análisis de dependencias transitivas
 
 ```bash
 # Árbol de dependencias
@@ -94,7 +216,7 @@ pipdeptree --json
 pipdeptree --reverse --packages requests
 ```
 
-### Paso 6: Generar Reporte
+### Paso 6: Generar el informe
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -105,36 +227,36 @@ pipdeptree --reverse --packages requests
 🔒 VULNERABILIDADES DE SEGURIDAD
 ──────────────────────────────────────────────────────────────
 
-| Paquete | Versión | CVE | Severidad | Corregido En |
-|---------|---------|-----|-----------|--------------|
+| Paquete | Versión | CVE | Severidad | Corregido en |
+|---------|---------|-----|----------|--------------|
 | requests | 2.25.0 | CVE-2023-32681 | ALTA | 2.31.0 |
 | urllib3 | 1.26.5 | CVE-2023-45803 | MEDIA | 1.26.18 |
 | pillow | 9.0.0 | CVE-2023-44271 | CRÍTICA | 10.0.1 |
 
-⚠️ ACCIONES REQUERIDAS:
-1. `pip install requests>=2.31.0` (prioridad ALTA)
-2. `pip install urllib3>=1.26.18` (prioridad MEDIA)
-3. `pip install pillow>=10.0.1` (prioridad CRÍTICA)
+⚠️ ACCIONES NECESARIAS:
+1. `pip install 'requests>=2.31.0'` (prioridad ALTA)
+2. `pip install 'urllib3>=1.26.18'` (prioridad MEDIA)
+3. `pip install 'pillow>=10.0.1'` (prioridad CRÍTICA)
 
 ──────────────────────────────────────────────────────────────
-📈 PAQUETES OBSOLETOS
+📈 PAQUETES DESACTUALIZADOS
 ──────────────────────────────────────────────────────────────
 
-### Actualizaciones MAJOR (Posibles cambios disruptivos)
+### Actualizaciones MAYORES (posibles cambios incompatibles)
 | Paquete | Actual | Última | Changelog |
-|---------|--------|--------|-----------|
+|---------|--------|---------|-----------|
 | django | 3.2.23 | 5.0.1 | [Changelog](url) |
-| pydantic | 1.10.13 | 2.5.3 | [Migración](url) |
+| pydantic | 1.10.13 | 2.5.3 | [Migration](url) |
 
-### Actualizaciones MINOR (Recomendado)
+### Actualizaciones MENORES (recomendadas)
 | Paquete | Actual | Última |
-|---------|--------|--------|
+|---------|--------|---------|
 | fastapi | 0.104.0 | 0.109.0 |
 | sqlalchemy | 2.0.23 | 2.0.25 |
 
-### Actualizaciones PATCH (Seguridad/Bugfix)
+### Actualizaciones de PARCHE (seguridad/bugfix)
 | Paquete | Actual | Última |
-|---------|--------|--------|
+|---------|--------|---------|
 | httpx | 0.26.0 | 0.26.1 |
 
 ──────────────────────────────────────────────────────────────
@@ -143,48 +265,70 @@ pipdeptree --reverse --packages requests
 
 ### Resumen
 | Tipo | Cantidad | Paquetes |
-|------|----------|----------|
+|------|--------|----------|
 | MIT | 45 | requests, fastapi, ... |
 | Apache-2.0 | 12 | google-cloud-*, ... |
 | BSD-3-Clause | 8 | numpy, pandas, ... |
 | GPL-3.0 | 2 | ⚠️ package-x, package-y |
-| DESCONOCIDO | 1 | ❓ private-package |
+| UNKNOWN | 1 | ❓ private-package |
 
-### ⚠️ Licencias Copyleft Detectadas
+### ⚠️ Licencias copyleft detectadas
 Estas licencias pueden tener implicaciones legales:
 
 | Paquete | Licencia | Impacto |
-|---------|----------|---------|
-| package-x | GPL-3.0 | Código derivado debe ser GPL |
+|---------|---------|--------|
+| package-x | GPL-3.0 | El código derivado debe ser GPL |
 | package-y | AGPL-3.0 | Incluso para SaaS |
 
-**Recomendación**: Verificar compatibilidad con licencia del proyecto.
+**Recomendación**: Verificar la compatibilidad con la licencia del proyecto.
+
+### ❓ Licencias no identificadas
+| Paquete | Licencia declarada |
+|---------|------------------|
+| private-package | UNKNOWN |
+
+**Acción**: Revisar manualmente estos paquetes.
+
+──────────────────────────────────────────────────────────────
+🌳 ÁRBOL DE DEPENDENCIAS
+──────────────────────────────────────────────────────────────
+
+fastapi==0.109.0
+├── pydantic>=1.7.4
+│   └── typing-extensions>=4.6.1
+├── starlette>=0.35.0
+│   └── anyio>=3.4.0
+└── typing-extensions>=4.8.0
+
+sqlalchemy==2.0.25
+├── greenlet>=0.4.17
+└── typing-extensions>=4.6.0
 
 ──────────────────────────────────────────────────────────────
 📊 ESTADÍSTICAS
 ──────────────────────────────────────────────────────────────
 
 | Métrica | Valor |
-|---------|-------|
-| Paquetes totales | 87 |
-| Directos | 23 |
-| Transitivos | 64 |
+|----------|--------|
+| Total de paquetes | 87 |
+| Directas | 23 |
+| Transitivas | 64 |
 | Vulnerabilidades | 3 |
-| Obsoletos | 15 |
-| Licencias OK | 82 |
-| Licencias a verificar | 5 |
+| Desactualizados | 15 |
+| Licencias correctas | 82 |
+| Licencias por revisar | 5 |
 
 ──────────────────────────────────────────────────────────────
 🔧 COMANDOS DE CORRECCIÓN
 ──────────────────────────────────────────────────────────────
 
-# Corregir vulnerabilidades críticas
-pip install --upgrade requests>=2.31.0 urllib3>=1.26.18 pillow>=10.0.1
+# Corregir las vulnerabilidades críticas
+pip install --upgrade 'requests>=2.31.0' 'urllib3>=1.26.18' 'pillow>=10.0.1'
 
-# Actualizar parches de seguridad
+# Aplicar los parches de seguridad
 pip install --upgrade httpx
 
-# Generar requirements.txt actualizado
+# Generar un requirements.txt actualizado
 pip freeze > requirements.txt
 
 # O con pip-tools
@@ -197,6 +341,62 @@ pip-compile --upgrade requirements.in
 1. [ ] CRÍTICO: Corregir pillow (CVE-2023-44271)
 2. [ ] ALTO: Corregir requests (CVE-2023-32681)
 3. [ ] MEDIO: Corregir urllib3 (CVE-2023-45803)
-4. [ ] Verificar licencias GPL (package-x, package-y)
-5. [ ] Planificar migración pydantic v1 → v2
+4. [ ] Revisar las licencias GPL (package-x, package-y)
+5. [ ] Planificar la migración pydantic v1 → v2
+```
+
+### Paso 7: Configuración de CI/CD
+
+```yaml
+# .github/workflows/dependency-audit.yml
+name: Dependency Audit
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'  # Cada lunes a las 8h
+  push:
+    paths:
+      - 'requirements*.txt'
+      - 'pyproject.toml'
+      - 'poetry.lock'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: |
+          pip install pip-audit safety pip-licenses
+          pip install -r requirements.txt
+
+      - name: Security audit
+        run: pip-audit --strict
+
+      - name: License check
+        run: pip-licenses --fail-on="GPL;AGPL"
+
+      - name: Check outdated
+        run: pip list --outdated
+```
+
+### Configuración de pre-commit
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: local
+    hooks:
+      - id: pip-audit
+        name: pip-audit
+        entry: pip-audit
+        language: system
+        pass_filenames: false
+        always_run: true
 ```

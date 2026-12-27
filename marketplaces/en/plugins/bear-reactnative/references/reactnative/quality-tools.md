@@ -109,13 +109,13 @@ npx lint-staged
 
 ## Checklist Quality Tools
 
-- [ ] ESLint configuré et 0 errors
-- [ ] Prettier auto-format activé
+- [ ] ESLint configured and 0 errors
+- [ ] Prettier auto-format enabled
 - [ ] TypeScript strict mode
 - [ ] Husky pre-commit hooks
-- [ ] Scripts npm pour lint/format
+- [ ] npm scripts for lint/format
 - [ ] CI/CD checks quality
 
 ---
 
-**La qualité du code commence par les bons outils.**
+**Code quality starts with the right tools.**

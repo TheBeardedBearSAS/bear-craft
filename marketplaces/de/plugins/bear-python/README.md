@@ -11,16 +11,16 @@ Inside Claude Code:
 /plugin install bear-python@bear-craft
 ```
 
-Requires Claude Code 2.1.353 or later. Version 11.3.1.
+Requires Claude Code 2.1.352 or later. Version 11.3.1.
 
 ## Commands
 
-- `/bear-python:async-check` — Python Async-Prüfung
+- `/bear-python:async-check` — Prüfung der Async-Muster in Python
 - `/bear-python:check` — Python-Audit nach Achse: architecture, code-quality, security, testing oder all (bewertet)
-- `/bear-python:dependency-audit` — Python Dependency-Audit
-- `/bear-python:generate-endpoint` — FastAPI-Endpoint generieren
-- `/bear-python:generate-model` — SQLAlchemy-Modell generieren
-- `/bear-python:type-coverage` — Python Type-Coverage prüfen
+- `/bear-python:dependency-audit` — Audit der Python-Abhängigkeiten
+- `/bear-python:generate-endpoint` — Generierung eines FastAPI-Endpoints
+- `/bear-python:generate-model` — Generierung eines SQLAlchemy-Modells
+- `/bear-python:type-coverage` — Prüfung der Typabdeckung in Python
 
 ## Agents
 

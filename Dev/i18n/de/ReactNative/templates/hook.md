@@ -1,6 +1,6 @@
 # Template: Custom Hook
 
-## Hook Name
+## Name des Hooks
 
 `use{{HOOK_NAME}}.ts`
 
@@ -10,13 +10,13 @@
 // hooks/use{{HOOK_NAME}}.ts
 import { useState, useEffect, useCallback } from 'react';
 
-// Import types
+// Typen importieren
 import type { {{TYPE_NAME}} } from '@/types/{{TYPE_NAME}}.types';
 
 /**
- * {{HOOK_NAME}} Hook
+ * Hook {{HOOK_NAME}}
  *
- * Description: {{DESCRIPTION}}
+ * Beschreibung: {{DESCRIPTION}}
  *
  * @hook
  * @example
@@ -30,10 +30,10 @@ export const use{{HOOK_NAME}} = (param?: ParamType) => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
-  // 2. Refs (if needed)
+  // 2. Refs (falls nötig)
   const ref = useRef<RefType>(null);
 
-  // 3. Other hooks
+  // 3. Weitere Hooks
   const { otherHook } = useOtherHook();
 
   // 4. Effects
@@ -42,7 +42,7 @@ export const use{{HOOK_NAME}} = (param?: ParamType) => {
 
     // Cleanup
     return () => {
-      // Cleanup logic
+      // Aufräumlogik
     };
   }, [param]);
 
@@ -65,7 +65,7 @@ export const use{{HOOK_NAME}} = (param?: ParamType) => {
     fetchData();
   }, [fetchData]);
 
-  // 6. Computed values
+  // 6. Berechnete Werte
   const computedValue = useMemo(() => {
     if (!data) return null;
     return transformData(data);
@@ -81,11 +81,11 @@ export const use{{HOOK_NAME}} = (param?: ParamType) => {
   };
 };
 
-// Return type (for better TypeScript support)
+// Rückgabetyp (für bessere TypeScript-Unterstützung)
 export type Use{{HOOK_NAME}}Return = ReturnType<typeof use{{HOOK_NAME}}>;
 ```
 
-## Example with React Query
+## Beispiel mit React Query
 
 ```typescript
 // hooks/use{{FEATURE_NAME}}.ts
@@ -93,7 +93,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { {{FEATURE_NAME}}Service } from '@/services/{{FEATURE_NAME}}.service';
 
 /**
- * Fetch {{FEATURE_NAME}} data
+ * Daten von {{FEATURE_NAME}} laden
  */
 export const use{{FEATURE_NAME}} = (id?: string) => {
   return useQuery({
@@ -104,7 +104,7 @@ export const use{{FEATURE_NAME}} = (id?: string) => {
 };
 
 /**
- * Create {{FEATURE_NAME}}
+ * {{FEATURE_NAME}} erstellen
  */
 export const useCreate{{FEATURE_NAME}} = () => {
   const queryClient = useQueryClient();
@@ -119,7 +119,7 @@ export const useCreate{{FEATURE_NAME}} = () => {
 };
 
 /**
- * Update {{FEATURE_NAME}}
+ * {{FEATURE_NAME}} aktualisieren
  */
 export const useUpdate{{FEATURE_NAME}} = () => {
   const queryClient = useQueryClient();
@@ -134,7 +134,7 @@ export const useUpdate{{FEATURE_NAME}} = () => {
 };
 
 /**
- * Delete {{FEATURE_NAME}}
+ * {{FEATURE_NAME}} löschen
  */
 export const useDelete{{FEATURE_NAME}} = () => {
   const queryClient = useQueryClient();
@@ -176,7 +176,7 @@ describe('use{{HOOK_NAME}}', () => {
   });
 
   it('handles errors', async () => {
-    // Mock API to throw error
+    // API so mocken, dass sie einen Fehler wirft
     const { result } = await renderHook(() => use{{HOOK_NAME}}('invalid'));
 
     await waitFor(() => {

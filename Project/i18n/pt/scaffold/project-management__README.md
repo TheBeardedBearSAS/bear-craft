@@ -1,196 +1,196 @@
-# Project Management
+# Gestão de projeto
 
-This directory contains the project management.
+Este diretório contém a gestão do projeto.
 
-## Workflow
+## Fluxo de trabalho
 
-1. `/bear-project:backlog add epic` - Create an EPIC
-2. `/bear-project:backlog add story` - Add User Stories
-3. `/bear-project:backlog move story US-XXX sprint-N` - Plan the sprint
-4. `/bear-project:backlog add task` or `/bear-workflow:start` - Create tasks
-5. `/bear-workflow:status --board` - Track progress
-6. `/bear-project:backlog move task` - Update statuses
+1. `/bear-project:backlog add epic` - Criar um EPIC
+2. `/bear-project:backlog add story` - Adicionar User Stories
+3. `/bear-project:backlog move story US-XXX sprint-N` - Planejar o sprint
+4. `/bear-project:backlog add task` ou `/bear-workflow:start` - Criar as tarefas
+5. `/bear-workflow:status --board` - Acompanhar o andamento
+6. `/bear-project:backlog move task` - Atualizar os status
 
-## Statuses
+## Status
 
-| Icon | Status | Description |
+| Ícone | Status | Descrição |
 |------|--------|-------------|
-| 🔴 | To Do | Not started yet |
-| 🟡 | In Progress | In progress |
-| ⏸️ | Blocked | Blocked |
-| 🟢 | Done | Completed |
+| 🔴 | To Do | Ainda não iniciado |
+| 🟡 | In Progress | Em andamento |
+| ⏸️ | Blocked | Bloqueado |
+| 🟢 | Done | Concluído |
 
-## Available agents
+## Agentes disponíveis
 
 ### 🎯 Product Owner (`@po`)
-Expert in backlog management, personas, User Stories and prioritization.
-- CSPO certified (Certified Scrum Product Owner)
-- Skilled in: INVEST, 3C, Gherkin, SMART, MoSCoW, MMF
+Especialista em gestão de backlog, personas, User Stories e priorização.
+- Certificado CSPO (Certified Scrum Product Owner)
+- Domina: INVEST, 3C, Gherkin, SMART, MoSCoW, MMF
 
 ### 🔧 Tech Lead (`@tech`)
-Expert in architecture, technical decomposition and Scrum facilitation.
-- CSM certified (Certified Scrum Master)
-- Skilled in: Hexagonal Architecture
+Especialista em arquitetura, decomposição técnica e facilitação Scrum.
+- Certificado CSM (Certified Scrum Master)
+- Domina: arquitetura hexagonal
 
-## Custom commands
+## Comandos personalizados
 
-### Backlog Generation & Management (`/bear-project:`)
+### Geração e gestão do backlog (`/bear-project:`)
 
-| Command | Description |
+| Comando | Descrição |
 |---------|-------------|
-| `/bear-workflow:plan --only=backlog` | Generate the full backlog |
-| `/bear-workflow:start N` | Break sprint N into tasks |
-| `/bear-project:migrate --analyze` | Analyze the existing backlog |
-| `/bear-project:migrate` | Migrate an existing backlog |
-| `/bear-project:migrate --resync` | Synchronize the backlog index |
+| `/bear-workflow:plan --only=backlog` | Gera o backlog completo |
+| `/bear-workflow:start N` | Decompõe o sprint N em tarefas |
+| `/bear-project:migrate --analyze` | Analisar o backlog existente |
+| `/bear-project:migrate` | Migrar um backlog existente |
+| `/bear-project:migrate --resync` | Sincronizar o índice do backlog |
 
-### EPIC Management (`/bear-project:`)
+### Gestão de EPICs (`/bear-project:`)
 
-| Command | Description |
+| Comando | Descrição |
 |---------|-------------|
-| `/bear-project:backlog add epic "Name"` | Create a new EPIC |
-| `/bear-project:backlog list epic` | List all EPICs |
-| `/bear-project:backlog edit epic EPIC-XXX` | Edit an EPIC |
+| `/bear-project:backlog add epic "Name"` | Criar um novo EPIC |
+| `/bear-project:backlog list epic` | Listar todos os EPICs |
+| `/bear-project:backlog edit epic EPIC-XXX` | Editar um EPIC |
 
-### User Story Management (`/bear-project:`)
+### Gestão de User Stories (`/bear-project:`)
 
-| Command | Description |
+| Comando | Descrição |
 |---------|-------------|
-| `/bear-project:backlog add story EPIC-XXX "Name"` | Create a User Story |
-| `/bear-project:backlog list story` | List User Stories |
-| `/bear-project:backlog edit story US-XXX` | Edit a User Story |
-| `/bear-project:migrate --stories` | Update multiple User Stories |
+| `/bear-project:backlog add story EPIC-XXX "Name"` | Criar uma User Story |
+| `/bear-project:backlog list story` | Listar as User Stories |
+| `/bear-project:backlog edit story US-XXX` | Editar uma User Story |
+| `/bear-project:migrate --stories` | Atualizar várias User Stories |
 
-### Task Management (`/bear-project:`)
+### Gestão de tarefas (`/bear-project:`)
 
-| Command | Description |
+| Comando | Descrição |
 |---------|-------------|
-| `/bear-project:backlog add task US-XXX "[TYPE] Desc" Xh` | Create a task |
-| `/bear-project:backlog list task` | List tasks |
-| `/bear-project:backlog move task TASK-XXX status` | Change status |
+| `/bear-project:backlog add task US-XXX "[TYPE] Desc" Xh` | Criar uma tarefa |
+| `/bear-project:backlog list task` | Listar as tarefas |
+| `/bear-project:backlog move task TASK-XXX status` | Alterar o status |
 
-### Visualization & Execution (`/bear-project:`)
+### Visualização e execução (`/bear-project:`)
 
-| Command | Description |
+| Comando | Descrição |
 |---------|-------------|
-| `/bear-workflow:status --board` | Show the sprint Kanban |
-| `/bear-workflow:status --queue` | Batch status of items |
-| `/bear-workflow:implement N` | Run a full sprint |
-| `/bear-workflow:implement --epic EPIC-XXX` | Run a full EPIC |
-| `/bear-workflow:implement --queue` | Run the queue |
-| `/bear-workflow:plan --only=prd` | Generate the PRD |
-| `/bear-workflow:design` | Generate the technical spec |
+| `/bear-workflow:status --board` | Mostrar o Kanban do sprint |
+| `/bear-workflow:status --queue` | Status em lote dos itens |
+| `/bear-workflow:implement N` | Executar um sprint completo |
+| `/bear-workflow:implement --epic EPIC-XXX` | Executar um EPIC completo |
+| `/bear-workflow:implement --queue` | Executar a fila |
+| `/bear-workflow:plan --only=prd` | Gerar o PRD |
+| `/bear-workflow:design` | Gerar a especificação técnica |
 
 ### Sprint
 
-| Command | Description |
+| Comando | Descrição |
 |---------|-------------|
-| `/bear-workflow:status` | Detailed sprint metrics |
-| `/bear-project:backlog move story US-XXX status` | Change a User Story's status/sprint |
-| `/bear-project:backlog next story` | Next story ready for dev |
-| `/bear-project:backlog move story --auto` | Automatic story routing |
-| `/bear-workflow:implement US-XXX` | Develop a story |
+| `/bear-workflow:status` | Métricas detalhadas do sprint |
+| `/bear-project:backlog move story US-XXX status` | Alterar o status/sprint de uma US |
+| `/bear-project:backlog next story` | Próxima story pronta para desenvolvimento |
+| `/bear-project:backlog move story --auto` | Roteamento automático das stories |
+| `/bear-workflow:implement US-XXX` | Desenvolver uma story |
 
 ### Quality Gates (`/bear-gate:`)
 
-| Command | Description |
+| Comando | Descrição |
 |---------|-------------|
-| `/bear-gate:check backlog` | Validate backlog compliance (score /100) |
-| `/bear-gate:check prd` | Validate the PRD |
-| `/bear-gate:check spec` | Validate the technical spec |
-| `/bear-gate:check story US-XXX` | Validate a User Story (DoD) |
-| `/bear-gate:check sprint N` | Validate a sprint |
-| `/bear-gate:check all` | Full quality report |
+| `/bear-gate:check backlog` | Valida a conformidade do backlog (nota /100) |
+| `/bear-gate:check prd` | Validar o PRD |
+| `/bear-gate:check spec` | Validar a especificação técnica |
+| `/bear-gate:check story US-XXX` | Validar uma User Story (DoD) |
+| `/bear-gate:check sprint N` | Validar um sprint |
+| `/bear-gate:check all` | Relatório de qualidade completo |
 
-## Project structure
+## Estrutura do projeto
 
 ```
 project-management/
-├── README.md                     # Overview
-├── personas.md                   # Persona definitions (min 3)
-├── definition-of-done.md         # Project DoD
-├── dependencies-matrix.md        # Dependencies matrix (Mermaid)
+├── README.md                     # Visão geral
+├── personas.md                   # Definição das personas (mín. 3)
+├── definition-of-done.md         # DoD do projeto
+├── dependencies-matrix.md        # Matriz de dependências (Mermaid)
 ├── backlog/
 │   ├── epics/
-│   │   └── EPIC-XXX-name.md      # With MMF
+│   │   └── EPIC-XXX-name.md      # Com MMF
 │   └── user-stories/
 │       └── US-XXX-name.md        # INVEST + 3C + Gherkin SMART
 └── sprints/
     └── sprint-{N}-{slug}/
-        ├── sprint-goal.md        # Sprint Goal + Ceremonies + Retro
+        ├── sprint-goal.md        # Sprint Goal + cerimônias + retro
         ├── sprint-dependencies.md
         ├── board.md              # Kanban
         └── tasks/
             ├── README.md
-            └── TASK-XXX.md       # One file per task
+            └── TASK-XXX.md       # Um arquivo por tarefa
 ```
 
-## Applied SCRUM standards
+## Padrões SCRUM aplicados
 
-### Fundamentals
-- **3 Pillars**: Transparency, Inspection, Adaptation
-- **Agile Manifesto**: 4 values, 12 principles
-- **Sprint**: fixed 2 weeks
-- **Velocity**: 20-40 points/sprint
+### Fundamentos
+- **3 pilares**: transparência, inspeção, adaptação
+- **Manifesto Ágil**: 4 valores, 12 princípios
+- **Sprint**: 2 semanas fixas
+- **Velocidade**: 20-40 pontos/sprint
 
 ### User Stories
-- Format: "As a [P-XXX]... I want... So that..."
-- **INVEST** validation: Independent, Negotiable, Valuable, Estimable, Sized ≤8pts, Testable
-- The **3 Cs**: Card, Conversation, Confirmation
-- **Vertical Slicing**: UI + API + DB
+- Formato: “Como [P-XXX]... quero... para que...”
+- Validação **INVEST**: independente, negociável, valiosa, estimável, tamanho ≤8 pts, testável
+- Os **3 C**: cartão, conversa, confirmação
+- **Vertical Slicing**: UI + API + banco de dados
 
-### Acceptance Criteria
-- **Gherkin** format: GIVEN [context] / WHEN [actor] [action] / THEN [result]
-- **SMART** validation: Specific, Measurable, Achievable, Realistic, Time-bound
-- Minimum: 1 nominal + 2 alternative + 2 error cases
+### Critérios de aceitação
+- Formato **Gherkin**: GIVEN [contexto] / WHEN [ator] [ação] / THEN [resultado]
+- Validação **SMART**: específico, mensurável, atingível, realista, com prazo
+- Mínimo: 1 nominal + 2 alternativos + 2 de erro
 
 ### Epics
-- **MMF** (Minimum Marketable Feature) mandatory
-- Dependencies with a **Mermaid** graph
+- **MMF** (Minimum Marketable Feature) obrigatório
+- Dependências com um grafo **Mermaid**
 
 ### Sprints
-- Sprint 1 = **Walking Skeleton** (minimal complete feature)
-- **Sprint Goal** in one sentence
-- **Ceremonies**: Planning (Part 1 & 2), Daily, Review, Retro, Refinement
-- Retrospective **Prime Directive** included
+- Sprint 1 = **Walking Skeleton** (funcionalidade completa mínima)
+- **Sprint Goal** em uma frase
+- **Cerimônias**: Planning (partes 1 e 2), Daily, Review, Retro, refinamento
+- **Diretiva Primordial** da retrospectiva incluída
 
-### Tasks
-- Estimation in **hours** (0.5h - 8h max)
-- Types: [DB], [BE], [FE-WEB], [FE-MOB], [TEST], [DOC], [REV], [OPS]
-- Dependencies with a **Mermaid** graph
-- Statuses: 🔲 To Do | 🔄 In Progress | 👀 Review | ✅ Done | 🚫 Blocked
+### Tarefas
+- Estimativa em **horas** (0,5 h - 8 h no máx.)
+- Tipos: [DB], [BE], [FE-WEB], [FE-MOB], [TEST], [DOC], [REV], [OPS]
+- Dependências com um grafo **Mermaid**
+- Status: 🔲 A fazer | 🔄 Em andamento | 👀 Revisão | ✅ Concluído | 🚫 Bloqueado
 
-## Recommended workflow
+## Fluxo de trabalho recomendado
 
 ```bash
-# 1. Initialize the backlog
+# 1. Inicializar o backlog
 /bear-workflow:plan --only=backlog
 
-# 2. Validate compliance
+# 2. Validar a conformidade
 /bear-gate:check backlog
 
-# 3. Plan sprint 1
+# 3. Planejar o sprint 1
 /bear-workflow:start 001
 
-# 4. Get the next story
+# 4. Obter a próxima story
 /bear-project:backlog next story
 
-# 5. Develop a story
+# 5. Desenvolver uma story
 /bear-workflow:implement US-XXX
 
-# 6. Track the sprint
+# 6. Acompanhar o sprint
 /bear-workflow:status
 
-# 7. Prepare the next sprint
+# 7. Preparar o próximo sprint
 /bear-workflow:start 002
 ```
 
-## Naming conventions
+## Convenções de nomenclatura
 
-| Element | Format | Example |
+| Elemento | Formato | Exemplo |
 |---------|--------|---------|
-| Epic | EPIC-XXX-name | EPIC-001-authentication |
-| User Story | US-XXX-name | US-001-signup |
+| Epic | EPIC-XXX-nome | EPIC-001-autenticação |
+| User Story | US-XXX-nome | US-001-cadastro |
 | Persona | P-XXX | P-001 |
 | Sprint | sprint-{N}-{slug} | sprint-1-walking_skeleton |
-| Task | TASK-XXX | TASK-005 |
+| Tarefa | TASK-XXX | TASK-005 |

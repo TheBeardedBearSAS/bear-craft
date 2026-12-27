@@ -147,6 +147,7 @@ pub fn run() {
             commands::notes::read_note,
             commands::notes::save_note,
             commands::notes::set_theme,
+            commands::notes::export_all,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
@@ -156,6 +157,7 @@ pub fn run() {
 ## Streaming Progress with a Channel
 
 ```rust
+// src-tauri/src/commands/notes.rs (same file, after the commands above)
 use serde::Serialize;
 use tauri::ipc::Channel;
 

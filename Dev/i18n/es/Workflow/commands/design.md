@@ -200,7 +200,7 @@ La constitución es la referencia que usa `/bear-gate:check alignment`. Siguient
 | `project-management/architecture/erd.md` | Diagrama entidad-relación |
 | `project-management/architecture/api.md` | Documentación de los endpoints de API |
 | `project-management/architecture/security.md` | Diseño de seguridad |
-| `docs/adr/*.md` | Architecture Decision Records |
+| `docs/adr/*.md` | Architecture Decisión Records |
 
 ## Ejemplo de sesión
 

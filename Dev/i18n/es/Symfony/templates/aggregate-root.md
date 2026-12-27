@@ -12,7 +12,7 @@ Un Aggregate Root es:
 - ✅ **Propietario de sus entidades hijas**
 - ✅ **Referenciado únicamente por su ID** (sin navegación directa)
 
-**Ejemplo Atoll Tourisme:**
+**Ejemplo Acme Travel:**
 - `Reservation` es el Aggregate Root
 - `Participant` es una entidad hija
 - No podemos modificar un `Participant` sin pasar por `Reservation`
@@ -384,7 +384,7 @@ class Reservation
     public function cancel(string $motif): void
     {
         if ($this->statut === 'annulee') {
-            throw new ReservationInvalideException('Réservation déjà annulée');
+            throw new ReservationInvalideException('La reserva ya está cancelada');
         }
 
         // Si está confirmada, liberar las plazas
@@ -442,7 +442,7 @@ class Reservation
     {
         if ($this->participants->isEmpty()) {
             throw new ReservationInvalideException(
-                'Une réservation doit avoir au moins 1 participant'
+                'Una reserva debe tener al menos 1 participante'
             );
         }
     }
@@ -456,7 +456,7 @@ class Reservation
     {
         if ($this->statut === 'confirmee') {
             throw new ReservationInvalideException(
-                'Impossible de modifier une réservation confirmée'
+                'No se puede modificar una reserva confirmada'
             );
         }
     }
@@ -473,7 +473,7 @@ class Reservation
         if (!$this->sejour->hasAvailablePlaces($nbParticipantsActuels + 1)) {
             throw new SejourCompletException(
                 sprintf(
-                    'Séjour %s complet: %d places restantes',
+                    'Estancia %s completa: quedan %d plazas',
                     $this->sejour->getDestination(),
                     $this->sejour->getPlacesRestantes()
                 )
@@ -708,6 +708,7 @@ use App\Domain\Event\ParticipantAdded;
 use App\Domain\Event\ReservationConfirmed;
 use App\Domain\Exception\ReservationInvalideException;
 use App\Domain\Exception\SejourCompletException;
+use App\Domain\ValueObject\Money;
 use PHPUnit\Framework\TestCase;
 
 class ReservationTest extends TestCase
@@ -753,7 +754,7 @@ class ReservationTest extends TestCase
         // ASSERT
         $this->assertCount(1, $reservation->getParticipants());
         // 1299.99 + 30% suplemento individual
-        $this->assertEquals(1689.99, $reservation->getMontantTotal()->toEuros(), '', 0.01);
+        $this->assertEqualsWithDelta(1689.99, $reservation->getMontantTotal()->toEuros(), 0.01);
 
         $events = $reservation->pullDomainEvents();
         $this->assertInstanceOf(ParticipantAdded::class, $events[1]); // events[0] = ReservationCreated
@@ -788,7 +789,7 @@ class ReservationTest extends TestCase
 
         // ASSERT
         $this->expectException(ReservationInvalideException::class);
-        $this->expectExceptionMessage('Une réservation doit avoir au moins 1 participant');
+        $this->expectExceptionMessage('Una reserva debe tener al menos 1 participante');
 
         // ACT
         $reservation->confirm();
@@ -804,7 +805,7 @@ class ReservationTest extends TestCase
 
         // ASSERT
         $this->expectException(ReservationInvalideException::class);
-        $this->expectExceptionMessage('Impossible de modifier une réservation confirmée');
+        $this->expectExceptionMessage('No se puede modificar una reserva confirmada');
 
         // ACT
         $reservation->addParticipant(new Participant());

@@ -116,7 +116,7 @@
 - [ ] **API tests**
   - Functional tests with WebApplicationFactory
   - Happy path tests
-  - Error scenario tests
+  - Error scénario tests
 
 ## Security
 
@@ -163,7 +163,7 @@
   - If needed, feature flag implemented
   - Default state defined
 
-## Final Verification
+## Final Vérification
 
 ```bash
 # Full validation

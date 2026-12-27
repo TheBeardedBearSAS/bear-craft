@@ -350,7 +350,7 @@ const useAuth = () => {
 ```typescript
 import { z } from 'zod';
 
-// Secure validation schemas
+// Secure validation schémas
 export const emailSchema = z
   .string()
   .trim()

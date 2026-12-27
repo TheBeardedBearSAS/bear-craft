@@ -1,135 +1,135 @@
-# ADR-NNNN : [Titre Court de la Décision]
+# ADR-NNNN: [Título Curto da Decisão]
 
-**Statut** : Proposed | Accepted | Deprecated | Superseded by [ADR-YYYY](YYYY-titre.md)
+**Estado**: Proposed | Accepted | Deprecated | Superseded by [ADR-YYYY](YYYY-titulo.md)
 
-**Date** : YYYY-MM-DD
+**Data**: YYYY-MM-DD
 
-**Décideurs** : [Liste des personnes ayant pris la décision]
+**Decisores**: [Lista das pessoas que tomaram a decisão]
 
-**Tags** : `tag1`, `tag2`, `tag3`
-
----
-
-## Context et Problème
-
-[Décrivez le contexte et le problème qui nécessite une décision architecturale. Utilisez 2-3 paragraphes pour expliquer :]
-- Quelle est la situation actuelle ?
-- Quel problème rencontrons-nous ?
-- Quelles sont les contraintes (techniques, business, réglementaires) ?
-- Pourquoi maintenant ? (urgence, opportunité)
-
-## Options Considérées
-
-**Important** : Minimum 2 options doivent être documentées pour démontrer qu'une analyse comparative a été faite.
-
-### Option 1 : [Nom de l'option]
-
-**Description** : [Courte description de l'option]
-
-**Avantages** :
-- ✅ [Avantage 1]
-- ✅ [Avantage 2]
-- ✅ [Avantage 3]
-
-**Inconvénients** :
-- ❌ [Inconvénient 1]
-- ❌ [Inconvénient 2]
-- ❌ [Inconvénient 3]
-
-**Effort** : [Estimation : Faible / Moyen / Élevé]
+**Tags**: `tag1`, `tag2`, `tag3`
 
 ---
 
-### Option 2 : [Nom de l'option]
+## Contexto e Problema
 
-**Description** : [Courte description de l'option]
+[Descreva o contexto e o problema que exige uma decisão de arquitetura. Use 2-3 parágrafos para explicar:]
+- Qual é a situação atual?
+- Que problema enfrentamos?
+- Quais são as restrições (técnicas, de negócio, regulamentares)?
+- Porquê agora? (urgência, oportunidade)
 
-**Avantages** :
-- ✅ [Avantage 1]
-- ✅ [Avantage 2]
+## Opções Consideradas
 
-**Inconvénients** :
-- ❌ [Inconvénient 1]
-- ❌ [Inconvénient 2]
+**Importante**: Devem ser documentadas pelo menos 2 opções para demonstrar que foi feita uma análise comparativa.
 
-**Effort** : [Estimation : Faible / Moyen / Élevé]
+### Opção 1: [Nome da opção]
 
----
+**Descrição**: [Breve descrição da opção]
 
-### Option 3 : [Nom de l'option] (Optionnel)
+**Vantagens**:
+- ✅ [Vantagem 1]
+- ✅ [Vantagem 2]
+- ✅ [Vantagem 3]
 
-**Description** : [Courte description de l'option]
+**Desvantagens**:
+- ❌ [Desvantagem 1]
+- ❌ [Desvantagem 2]
+- ❌ [Desvantagem 3]
 
-**Avantages** :
-- ✅ [Avantage 1]
-
-**Inconvénients** :
-- ❌ [Inconvénient 1]
-
-**Effort** : [Estimation]
-
----
-
-## Décision
-
-**Option choisie** : [Nom de l'option choisie]
-
-**Justification** :
-
-[Expliquez POURQUOI cette option a été choisie. Utilisez 2-4 paragraphes couvrant :]
-- Pourquoi cette option est supérieure aux autres ?
-- Quels critères ont été déterminants ? (performance, maintenabilité, coût, conformité)
-- Quelles hypothèses sous-tendent cette décision ?
-- Comment cette décision s'aligne avec la vision/stratégie globale ?
-
-**Critères de décision** :
-1. [Critère 1 et son importance]
-2. [Critère 2 et son importance]
-3. [Critère 3 et son importance]
+**Esforço**: [Estimativa: Baixo / Médio / Elevado]
 
 ---
 
-## Conséquences
+### Opção 2: [Nome da opção]
 
-### Positives ✅
+**Descrição**: [Breve descrição da opção]
 
-- **[Conséquence positive 1]** : [Explication]
-- **[Conséquence positive 2]** : [Explication]
-- **[Conséquence positive 3]** : [Explication]
+**Vantagens**:
+- ✅ [Vantagem 1]
+- ✅ [Vantagem 2]
 
-### Négatives ⚠️
+**Desvantagens**:
+- ❌ [Desvantagem 1]
+- ❌ [Desvantagem 2]
 
-**Soyez honnête** : Toute décision a des compromis. Documentez-les clairement.
+**Esforço**: [Estimativa: Baixo / Médio / Elevado]
 
-- **[Conséquence négative 1]** : [Explication + mitigation si possible]
-- **[Conséquence négative 2]** : [Explication + mitigation si possible]
-- **[Conséquence négative 3]** : [Explication + mitigation si possible]
+---
 
-### Risques Identifiés 🔴
+### Opção 3: [Nome da opção] (Opcional)
 
-| Risque | Impact | Probabilité | Mitigation |
+**Descrição**: [Breve descrição da opção]
+
+**Vantagens**:
+- ✅ [Vantagem 1]
+
+**Desvantagens**:
+- ❌ [Desvantagem 1]
+
+**Esforço**: [Estimativa]
+
+---
+
+## Decisão
+
+**Opção escolhida**: [Nome da opção escolhida]
+
+**Justificação**:
+
+[Explique PORQUE esta opção foi escolhida. Use 2-4 parágrafos que abordem:]
+- O que a torna superior às outras opções?
+- Que critérios foram determinantes? (desempenho, manutenibilidade, custo, conformidade)
+- Que pressupostos a sustentam?
+- Como é que esta decisão se alinha com a visão/estratégia global?
+
+**Critérios de decisão**:
+1. [Critério 1 e a sua importância]
+2. [Critério 2 e a sua importância]
+3. [Critério 3 e a sua importância]
+
+---
+
+## Consequências
+
+### Positivas ✅
+
+- **[Consequência positiva 1]**: [Explicação]
+- **[Consequência positiva 2]**: [Explicação]
+- **[Consequência positiva 3]**: [Explicação]
+
+### Negativas ⚠️
+
+**Seja honesto**: Qualquer decisão implica compromissos. Documente-os com clareza.
+
+- **[Consequência negativa 1]**: [Explicação + mitigação, se possível]
+- **[Consequência negativa 2]**: [Explicação + mitigação, se possível]
+- **[Consequência negativa 3]**: [Explicação + mitigação, se possível]
+
+### Riscos Identificados 🔴
+
+| Risco | Impacto | Probabilidade | Mitigação |
 |--------|--------|-------------|------------|
-| [Description risque 1] | Élevé/Moyen/Faible | Élevée/Moyenne/Faible | [Actions de mitigation] |
-| [Description risque 2] | Élevé/Moyen/Faible | Élevée/Moyenne/Faible | [Actions de mitigation] |
+| [Descrição do risco 1] | Elevado/Médio/Baixo | Elevada/Média/Baixa | [Ações de mitigação] |
+| [Descrição do risco 2] | Elevado/Médio/Baixo | Elevada/Média/Baixa | [Ações de mitigação] |
 
 ---
 
-## Implementation
+## Implementação
 
-### Fichiers Affectés
+### Ficheiros Afetados
 
-**À créer** :
-- `chemin/vers/fichier1.php` - [Description]
-- `chemin/vers/fichier2.yaml` - [Description]
+**A criar**:
+- `caminho/para/ficheiro1.php` - [Descrição]
+- `caminho/para/ficheiro2.yaml` - [Descrição]
 
-**À modifier** :
-- `chemin/vers/fichier3.php` - [Ce qui change]
-- `chemin/vers/fichier4.yaml` - [Ce qui change]
+**A modificar**:
+- `caminho/para/ficheiro3.php` - [O que muda]
+- `caminho/para/ficheiro4.yaml` - [O que muda]
 
-**À supprimer** :
-- `chemin/vers/ancien-fichier.php` - [Raison]
+**A eliminar**:
+- `caminho/para/ficheiro-antigo.php` - [Motivo]
 
-### Dépendances
+### Dependências
 
 **Composer** :
 ```bash
@@ -142,96 +142,96 @@ npm install package@version
 ```
 
 **Configuration** :
-- Variable d'environnement : `VARIABLE_NAME` (.env)
-- Service Symfony à configurer
-- Migration Doctrine à créer
+- Variável de ambiente: `VARIABLE_NAME` (.env)
+- Serviço Symfony a configurar
+- Migração Doctrine a criar
 
-### Example de Code
+### Exemplo de Código
 
 ```php
 <?php
-// Exemple concret tiré du projet (PAS générique)
+// Exemplo concreto retirado do projeto (NÃO genérico)
 namespace App\Infrastructure\...;
 
-class ExempleImplementation
+class ExemploImplementation
 {
     public function methodeExemple(): void
     {
-        // Code concret montrant l'utilisation
+        // Código concreto que mostra a utilização
     }
 }
 ```
 
-**Utilisation** :
+**Utilização**:
 ```php
-// Dans une entité, un service, etc.
-$exemple = new ExempleImplementation();
-$exemple->methodeExemple();
+// Numa entidade, num serviço, etc.
+$exemplo = new ExemploImplementation();
+$exemplo->methodeExemple();
 ```
 
 ---
 
-## Validation et Tests
+## Validação e Testes
 
-### Criteria d'Acceptation
+### Critérios de Aceitação
 
-- [ ] [Critère 1 testable]
-- [ ] [Critère 2 testable]
-- [ ] [Critère 3 testable]
+- [ ] [Critério testável 1]
+- [ ] [Critério testável 2]
+- [ ] [Critério testável 3]
 
-### Tests Requis
+### Testes Necessários
 
-**Tests unitaires** :
-- `tests/Unit/...Test.php` - [Ce qui est testé]
+**Testes unitários**:
+- `tests/Unit/...Test.php` - [O que é testado]
 
-**Tests d'intégration** :
-- `tests/Integration/...Test.php` - [Ce qui est testé]
+**Testes de integração**:
+- `tests/Integration/...Test.php` - [O que é testado]
 
-**Tests fonctionnels** :
-- `tests/Functional/...Test.php` - [Ce qui est testé]
+**Testes funcionais**:
+- `tests/Functional/...Test.php` - [O que é testado]
 
-### Métriques de Succès
+### Métricas de Sucesso
 
-| Métrique | Avant | Cible | Comment mesurer |
+| Métrica | Antes | Meta | Como medir |
 |----------|-------|-------|-----------------|
-| [Métrique 1] | [Valeur] | [Valeur] | [Outil/Command] |
-| [Métrique 2] | [Valeur] | [Valeur] | [Outil/Command] |
+| [Métrica 1] | [Valor] | [Valor] | [Ferramenta/Command] |
+| [Métrica 2] | [Valor] | [Valor] | [Ferramenta/Command] |
 
 ---
 
-## References
+## Referências
 
-### Règles Internes
-- [Règle `.claude/rules/XX-nom.md`](./../rules/XX-nom.md) - [Description]
-- [Template `.claude/templates/nom.md`](./../templates/nom.md) - [Description]
+### Regras Internas
+- [Regra `.claude/rules/XX-nome.md`](./../rules/XX-nome.md) - [Descrição]
+- [Template `.claude/templates/nome.md`](./../templates/nome.md) - [Descrição]
 
-### Documentation Externe
-- [Titre de la documentation](https://url.com) - [Description]
-- [Article/Blog pertinent](https://url.com) - [Description]
+### Documentação Externa
+- [Título da documentação](https://url.com) - [Descrição]
+- [Artigo/Blog pertinente](https://url.com) - [Descrição]
 
-### ADRs Liées
-- [ADR-XXXX : Titre](XXXX-titre.md) - [Relation : dépend de / remplace / complète]
+### ADRs Relacionados
+- [ADR-XXXX: Título](XXXX-titulo.md) - [Relação: depende de / substitui / complementa]
 
-### Code Source
-- Implementation : `src/chemin/vers/fichier.php:ligne`
-- Tests : `tests/chemin/vers/test.php:ligne`
+### Código-Fonte
+- Implementação: `src/caminho/para/ficheiro.php:linha`
+- Testes: `tests/caminho/para/teste.php:linha`
 - Configuration : `config/packages/package.yaml`
 
 ---
 
-## Historique des Modifications
+## Histórico de Alterações
 
-| Date | Auteur | Modification |
+| Data | Autor | Alteração |
 |------|--------|--------------|
-| YYYY-MM-DD | [Nom] | Création initiale |
-| YYYY-MM-DD | [Nom] | [Description modification] |
+| YYYY-MM-DD | [Nome] | Criação inicial |
+| YYYY-MM-DD | [Nome] | [Descrição da alteração] |
 
 ---
 
-## Notes Complémentaires
+## Notas Complementares
 
-[Section optionnelle pour informations additionnelles qui ne rentrent pas dans les sections précédentes :]
-- Discussions importantes ayant mené à la décision
-- Contexte historique additionnel
-- Références à des POCs ou expérimentations
-- Feedback post-implémentation (à ajouter après mise en prod)
+[Secção opcional para informações adicionais que não cabem nas secções anteriores:]
+- Discussões importantes que conduziram à decisão
+- Contexto histórico adicional
+- Referências a POCs ou experiências
+- Feedback pós-implementação (a adicionar após a entrada em produção)

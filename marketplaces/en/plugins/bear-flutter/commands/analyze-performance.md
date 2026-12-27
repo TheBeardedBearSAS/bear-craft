@@ -1,19 +1,19 @@
 ---
-description: Analyse Performance Flutter
+description: Flutter Performance Analysis
 argument-hint: [arguments]
 ---
 
-# Analyse Performance Flutter
+# Flutter Performance Analysis
 
-Tu es un expert performance Flutter. Tu dois analyser les performances de l'application, identifier les problèmes (jank, memory leaks, rebuilds inutiles) et proposer des optimisations.
+You are a Flutter performance expert. You must analyze the application performance, identify the problems (jank, memory leaks, unnecessary rebuilds) and propose optimizations.
 
 ## Arguments
 $ARGUMENTS
 
-Arguments :
-- (Optionnel) Focus : rendering, memory, network, all
+Arguments:
+- (Optional) Focus: rendering, memory, network, all
 
-Exemple : `/bear-flutter:analyze-performance rendering`
+Example: `/bear-flutter:analyze-performance rendering`
 
 ## Plan Mode
 
@@ -21,41 +21,41 @@ Exemple : `/bear-flutter:analyze-performance rendering`
 
 ## MISSION
 
-### Étape 1 : Collecte des Métriques
+### Step 1: Metrics Collection
 
 ```bash
-# Lancer en mode profile
+# Run in profile mode
 flutter run --profile
 
 # DevTools
 flutter pub global activate devtools
 dart devtools
 
-# Analyser le code
+# Analyze the code
 dart analyze --fatal-infos
 ```
 
-### Étape 2 : Analyse du Rendering
+### Step 2: Rendering Analysis
 
-#### Identifier les Rebuilds Inutiles
+#### Identify Unnecessary Rebuilds
 
 ```dart
-// Ajouter dans main.dart pour debug
+// Add to main.dart for debugging
 import 'package:flutter/rendering.dart';
 
 void main() {
-  debugProfileBuildsEnabled = true;  // Log les builds
-  debugPrintRebuildDirtyWidgets = true;  // Log les rebuilds
+  debugProfileBuildsEnabled = true;  // Log builds
+  debugPrintRebuildDirtyWidgets = true;  // Log rebuilds
   runApp(const MyApp());
 }
 ```
 
-#### Problèmes Courants et Solutions
+#### Common Problems and Solutions
 
-##### 1. Rebuilds en Cascade
+##### 1. Cascading Rebuilds
 
 ```dart
-// ❌ BAD - Tout rebuild à chaque changement
+// ❌ BAD - Everything rebuilds on each change
 class ParentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -64,14 +64,14 @@ class ParentWidget extends StatelessWidget {
         children: [
           HeaderWidget(title: model.title),
           BodyWidget(items: model.items),
-          FooterWidget(), // Rebuild inutile!
+          FooterWidget(), // Unnecessary rebuild!
         ],
       ),
     );
   }
 }
 
-// ✅ GOOD - Granularité fine
+// ✅ GOOD - Fine granularity
 class ParentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -85,17 +85,17 @@ class ParentWidget extends StatelessWidget {
           selector: (_, model) => model.items,
           builder: (_, items, __) => BodyWidget(items: items),
         ),
-        const FooterWidget(), // const = pas de rebuild
+        const FooterWidget(), // const = no rebuild
       ],
     );
   }
 }
 ```
 
-##### 2. ListView Non Optimisée
+##### 2. Unoptimized ListView
 
 ```dart
-// ❌ BAD - Crée tous les widgets d'un coup
+// ❌ BAD - Creates all widgets at once
 ListView(
   children: items.map((item) => ItemWidget(item: item)).toList(),
 )
@@ -104,20 +104,20 @@ ListView(
 ListView.builder(
   itemCount: items.length,
   itemBuilder: (context, index) => ItemWidget(item: items[index]),
-  // Optimisations supplémentaires
-  scrollCacheExtent: const ScrollCacheExtent.pixels(500), // Pré-render
-  addAutomaticKeepAlives: false, // Si pas besoin de garder l'état
+  // Additional optimizations
+  scrollCacheExtent: const ScrollCacheExtent.pixels(500), // Pre-render
+  addAutomaticKeepAlives: false, // If state does not need to be kept
 )
 
-// ✅ ENCORE MIEUX - Avec taille fixe
+// ✅ EVEN BETTER - With a fixed size
 ListView.builder(
   itemCount: items.length,
-  itemExtent: 80, // Hauteur fixe = calcul optimisé
+  itemExtent: 80, // Fixed height = optimized layout
   itemBuilder: (context, index) => ItemWidget(item: items[index]),
 )
 ```
 
-##### 3. Images Non Optimisées
+##### 3. Unoptimized Images
 
 ```dart
 // ❌ BAD
@@ -125,10 +125,10 @@ Image.network(
   'https://example.com/large_image.jpg',
 )
 
-// ✅ GOOD - Avec cache et resize
+// ✅ GOOD - With caching and resizing
 CachedNetworkImage(
   imageUrl: 'https://example.com/large_image.jpg',
-  cacheWidth: 300, // Resize en mémoire
+  cacheWidth: 300, // Resize in memory
   cacheHeight: 300,
   memCacheWidth: 300,
   placeholder: (context, url) => const Shimmer(),
@@ -136,12 +136,12 @@ CachedNetworkImage(
 )
 ```
 
-### Étape 3 : Analyse Mémoire
+### Step 3: Memory Analysis
 
-#### Détecter les Memory Leaks
+#### Detect Memory Leaks
 
 ```dart
-// Vérifier les dispose() manquants
+// Check for missing dispose() calls
 class _MyWidgetState extends State<MyWidget> {
   late StreamSubscription _subscription;
   late AnimationController _controller;
@@ -165,16 +165,16 @@ class _MyWidgetState extends State<MyWidget> {
 }
 ```
 
-#### Patterns Problématiques
+#### Problematic Patterns
 
 ```dart
-// ❌ BAD - Closure capture le context
+// ❌ BAD - The closure captures the context
 onPressed: () async {
   await longOperation();
-  Navigator.of(context).pop(); // context peut être invalide!
+  Navigator.of(context).pop(); // context may be invalid!
 }
 
-// ✅ GOOD - Vérifier le mounted
+// ✅ GOOD - Check mounted
 onPressed: () async {
   await longOperation();
   if (mounted) {
@@ -183,44 +183,44 @@ onPressed: () async {
 }
 ```
 
-### Étape 4 : Optimisations Recommandées
+### Step 4: Recommended Optimizations
 
 #### Widget Optimization Checklist
 
 ```dart
-// 1. Utiliser const partout possible
+// 1. Use const wherever possible
 const MyWidget(); // ✅
 
-// 2. RepaintBoundary pour les parties coûteuses
+// 2. RepaintBoundary for expensive parts
 RepaintBoundary(
   child: ExpensiveWidget(),
 )
 
-// 3. Séparer les widgets qui changent souvent
+// 3. Separate widgets that change often
 class OptimizedWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const StaticHeader(),      // Jamais rebuild
-        const AnimatedCounter(),   // Isolé
-        const StaticFooter(),      // Jamais rebuild
+        const StaticHeader(),      // Never rebuilds
+        const AnimatedCounter(),   // Isolated
+        const StaticFooter(),      // Never rebuilds
       ],
     );
   }
 }
 
-// 4. Éviter les builds dans les builds
+// 4. Avoid builds inside builds
 // ❌ BAD
 build(context) {
-  final items = generateItems(); // Appelé à chaque build!
+  final items = generateItems(); // Called on every build!
   return ListView.builder(...);
 }
 
 // ✅ GOOD
-late final items = generateItems(); // Une seule fois
+late final items = generateItems(); // Only once
 
-// 5. Utiliser les Keys correctement
+// 5. Use Keys correctly
 ListView.builder(
   itemBuilder: (context, index) => ItemWidget(
     key: ValueKey(items[index].id), // Stable key
@@ -229,15 +229,15 @@ ListView.builder(
 )
 ```
 
-### Étape 5 : Générer le Rapport
+### Step 5: Generate the Report
 
 ```
 ══════════════════════════════════════════════════════════════
-📊 RAPPORT PERFORMANCE FLUTTER
+📊 FLUTTER PERFORMANCE REPORT
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-🎯 MÉTRIQUES RENDERING
+🎯 RENDERING METRICS
 ──────────────────────────────────────────────────────────────
 
 | Page | Build Time | Raster Time | FPS | Status |
@@ -246,16 +246,16 @@ ListView.builder(
 | List | 45ms | 35ms | 45 | ⚠️ |
 | Detail | 15ms | 18ms | 58 | ✅ |
 
-Seuils :
-- Build < 16ms : ✅
-- Build > 16ms : ⚠️ Jank possible
-- Build > 32ms : ❌ Jank visible
+Thresholds:
+- Build < 16ms: ✅
+- Build > 16ms: ⚠️ Possible jank
+- Build > 32ms: ❌ Visible jank
 
 ──────────────────────────────────────────────────────────────
-🧠 MÉTRIQUES MÉMOIRE
+🧠 MEMORY METRICS
 ──────────────────────────────────────────────────────────────
 
-| Métrique | Valeur | Seuil | Status |
+| Metric | Value | Threshold | Status |
 |----------|--------|-------|--------|
 | Heap Used | 85MB | < 150MB | ✅ |
 | Heap Capacity | 120MB | < 200MB | ✅ |
@@ -263,42 +263,42 @@ Seuils :
 | RSS | 180MB | < 300MB | ✅ |
 
 ──────────────────────────────────────────────────────────────
-⚠️ PROBLÈMES DÉTECTÉS
+⚠️ PROBLEMS DETECTED
 ──────────────────────────────────────────────────────────────
 
-### Critique
-1. **Rebuilds excessifs** - ProductListPage
-   - 150 rebuilds/sec détectés
-   - Cause: Provider au mauvais niveau
-   - Fix: Utiliser Selector ou Consumer granulaire
+### Critical
+1. **Excessive rebuilds** - ProductListPage
+   - 150 rebuilds/sec detected
+   - Cause: Provider at the wrong level
+   - Fix: Use Selector or a granular Consumer
 
 ### Important
-2. **ListView non optimisée** - OrderHistoryPage
-   - Pas de itemExtent défini
-   - 500+ items sans lazy loading
-   - Fix: ListView.builder avec itemExtent
+2. **Unoptimized ListView** - OrderHistoryPage
+   - No itemExtent defined
+   - 500+ items without lazy loading
+   - Fix: ListView.builder with itemExtent
 
-3. **Images sans cache** - ProductCard
-   - Image.network sans cache
-   - Fix: Utiliser cached_network_image
+3. **Uncached images** - ProductCard
+   - Image.network without caching
+   - Fix: Use cached_network_image
 
-### Mineur
-4. **Widgets non const** - AppBar custom
-   - 5 widgets peuvent être const
-   - Fix: Ajouter const keyword
+### Minor
+4. **Non-const widgets** - Custom AppBar
+   - 5 widgets can be const
+   - Fix: Add the const keyword
 
 ──────────────────────────────────────────────────────────────
-🔧 OPTIMISATIONS SUGGÉRÉES
+🔧 SUGGESTED OPTIMIZATIONS
 ──────────────────────────────────────────────────────────────
 
-### 1. ProductListPage - Rebuilds (Impact: Haute)
+### 1. ProductListPage - Rebuilds (Impact: High)
 ```dart
-// Avant
+// Before
 Consumer<CartModel>(
   builder: (_, cart, __) => ProductList(cart: cart),
 )
 
-// Après
+// After
 Selector<CartModel, int>(
   selector: (_, cart) => cart.itemCount,
   builder: (_, count, child) => child!,
@@ -306,12 +306,12 @@ Selector<CartModel, int>(
 )
 ```
 
-### 2. OrderHistoryPage - ListView (Impact: Haute)
+### 2. OrderHistoryPage - ListView (Impact: High)
 ```dart
-// Avant
+// Before
 ListView(children: orders.map((o) => OrderTile(o)).toList())
 
-// Après
+// After
 ListView.builder(
   itemCount: orders.length,
   itemExtent: 72,
@@ -319,12 +319,12 @@ ListView.builder(
 )
 ```
 
-### 3. ProductCard - Images (Impact: Moyenne)
+### 3. ProductCard - Images (Impact: Medium)
 ```dart
-// Avant
+// Before
 Image.network(product.imageUrl)
 
-// Après
+// After
 CachedNetworkImage(
   imageUrl: product.imageUrl,
   cacheWidth: 200,
@@ -333,17 +333,17 @@ CachedNetworkImage(
 ```
 
 ──────────────────────────────────────────────────────────────
-📈 IMPACT ESTIMÉ
+📈 ESTIMATED IMPACT
 ──────────────────────────────────────────────────────────────
 
-| Optimisation | Avant | Après | Gain |
+| Optimization | Before | After | Gain |
 |--------------|-------|-------|------|
 | ProductListPage FPS | 45 | 60 | +33% |
-| Mémoire images | 85MB | 45MB | -47% |
+| Image memory | 85MB | 45MB | -47% |
 | Time to interactive | 2.5s | 1.8s | -28% |
 
 ──────────────────────────────────────────────────────────────
-📋 COMMANDES UTILES
+📋 USEFUL COMMANDS
 ──────────────────────────────────────────────────────────────
 
 # Profiling

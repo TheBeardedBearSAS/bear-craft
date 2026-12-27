@@ -19,31 +19,31 @@ lib/
 └── main.dart
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: Clean Architecture
 - **Presentation** -> **Domain** <- **Data**
 - Domain nao depende de nada externo
-- Inversao de dependencias via interfaces
+- Inversão de dependências via interfaces
 
-Ver `.claude/references/flutter/architecture.md` para padroes.
+Ver `.claude/references/flutter/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
-| Analise | OBRIGATORIA antes de qualquer codigo |
+| Análise | OBRIGATÓRIA antes de qualquer código |
 | Nomes | snake_case (arquivos), UpperCamelCase (classes) |
-| Const | `const` em todos os widgets possiveis |
+| Const | `const` em todos os widgets possíveis |
 | Testes | 80% cobertura minima |
 
 ## Como (Comandos & Workflows)
 
 ### Comandos de desenvolvimento
 ```bash
-make setup            # Instalar dependencias
+make setup            # Instalar dependências
 make run              # Executar app
-make generate         # Gerar codigo (freezed, json_serializable)
+make generate         # Gerar código (freezed, json_serializable)
 ```
 
 ### Pipeline de qualidade
@@ -69,7 +69,7 @@ make ci               # Pipeline completa
 | Standards | `.claude/references/flutter/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
-| Seguranca | `rules/11-security.md` |
+| Segurança | `rules/11-security.md` |
 | State | `.claude/references/flutter/state-management.md` |
 
 <!-- PROJECT-SPECIFIC-START -->

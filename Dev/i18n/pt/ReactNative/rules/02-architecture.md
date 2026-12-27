@@ -238,7 +238,7 @@ my-app/
 │   └── e2e/
 │
 ├── .expo/                           # Gerado pelo Expo
-├── .husky/                          # Git hooks
+├── .husky/                          # Hooks do Git
 ├── node_modules/
 ├── app.json                         # Configuração do app Expo
 ├── babel.config.js
@@ -987,7 +987,7 @@ if (Platform.OS === 'android' && Platform.Version >= 23) {
 ```typescript
 // src/modules/
 ├── camera/
-│   ├── NativeCameraModule.ts    # Codegen spec (TurboModule)
+│   ├── NativeCameraModule.ts    # Especificação Codegen (TurboModule)
 │   ├── CameraModule.ios.ts      # Implementação iOS
 │   └── CameraModule.android.ts  # Implementação Android
 └── biometrics/
@@ -996,7 +996,7 @@ if (Platform.OS === 'android' && Platform.Version >= 23) {
     └── BiometricsModule.android.ts
 
 // Exemplo de wrapper
-// modules/camera/NativeCameraModule.ts (Codegen spec)
+// modules/camera/NativeCameraModule.ts (especificação Codegen)
 import type { TurboModule } from 'react-native';
 import { TurboModuleRegistry } from 'react-native';
 
@@ -1250,3 +1250,14 @@ export default function ArticlesScreen() {
 ---
 
 **A arquitetura é a base da manutenibilidade. Invista tempo desde o início.**
+
+---
+
+## Ativação da New Architecture (Expo SDK 52+)
+
+| Tipo de projeto | Ativação |
+|--------------|-----------|
+| **Projeto novo (Expo SDK 52+)** | New Architecture **ativada** por padrão. |
+| **Projeto existente (bare RN 0.88)** | A New Architecture é a única desde o RN 0.82: `newArchEnabled=false` / `RCT_NEW_ARCH_ENABLED=0` são ignorados. |
+
+> O Expo SDK 52+ vem com a New Architecture ativada por padrão. `npx create-expo-app` gera projetos com JSI, TurboModules e Fabric ativos desde o início.

@@ -1,306 +1,377 @@
 ---
-description: Generar Hook Personalizado
+description: Generar un hook personalizado
 ---
 
-# Generar Hook Personalizado
+# Generar un hook personalizado
 
-Genera un hook personalizado de React con TypeScript, tests y documentacion.
+Generar un nuevo hook personalizado de React con TypeScript y tests.
 
-## Uso
+## Qué hace este comando
+
+1. **Generación del hook**
+   - Crear el archivo del hook
+   - Generar los tipos TypeScript
+   - Crear el archivo de test
+   - Añadir ejemplos de uso en los comentarios
+
+2. **Plantillas utilizadas**
+   - Función de hook personalizado
+   - Definiciones de tipos
+   - Estructura de test con renderHook
+   - Documentación JSDoc
+
+3. **Archivos generados**
+   ```
+   src/hooks/
+   ├── useHookName.ts
+   └── useHookName.test.ts
+   ```
+
+## Cómo usar
 
 ```bash
-# Generar hook basico
-generate-hook useCounter
+# Generar un hook
+npm run generate:hook useHookName
 
-# Generar con opciones
-generate-hook useAuth --path src/hooks
+# Con una ruta personalizada
+npm run generate:hook features/users/hooks/useUserData
 
-# Con tests
-generate-hook useCounter --with-tests
+# Hook específico de una feature
+npm run generate:hook features/auth/hooks/useLogin
 ```
 
 ## Modo Plan
 
-> **El modo plan es obligatorio.** Antes de ejecutar, Claude activa el modo plan para analizar el código impactado, proponer un plan de implementación y esperar tu validación antes de realizar cualquier cambio.
+> **El modo plan es obligatorio.** Antes de ejecutar, Claude activa el modo plan para analizar el código afectado, proponer un plan de implementación y esperar tu validación antes de hacer cambios.
 
-## Estructura del Hook Generado
+## Plantillas de hooks
 
-```
-useCustomHook/
-├── useCustomHook.ts        # Hook principal
-├── useCustomHook.test.ts   # Tests unitarios
-├── types.ts                # Tipos TypeScript
-└── index.ts                # Exportaciones
-```
-
-## Template: Hook Basico
+### 1. Hook de estado simple
 
 ```typescript
 // useCounter.ts
 import { useState, useCallback } from 'react';
 
 export interface UseCounterOptions {
-  /**
-   * Valor inicial del contador
-   * @default 0
-   */
   initialValue?: number;
-
-  /**
-   * Valor minimo permitido
-   */
   min?: number;
-
-  /**
-   * Valor maximo permitido
-   */
   max?: number;
-
-  /**
-   * Callback cuando el valor cambia
-   */
-  onChange?: (value: number) => void;
 }
 
 export interface UseCounterReturn {
-  /**
-   * Valor actual del contador
-   */
   count: number;
-
-  /**
-   * Incrementar el contador
-   */
   increment: () => void;
-
-  /**
-   * Decrementar el contador
-   */
   decrement: () => void;
-
-  /**
-   * Establecer un valor especifico
-   */
-  setValue: (value: number) => void;
-
-  /**
-   * Reiniciar al valor inicial
-   */
   reset: () => void;
+  setCount: (value: number) => void;
 }
 
 /**
- * Hook personalizado para gestionar un contador
+ * Hook que gestiona el estado de un contador
  *
- * @param options - Opciones de configuracion
- * @returns Estado y metodos para gestionar el contador
+ * @param options - Opciones de configuración
+ * @returns Estado del contador y métodos
  *
  * @example
- * ```tsx
- * const { count, increment, decrement } = useCounter({
- *   initialValue: 0,
- *   min: 0,
- *   max: 10
- * });
- * ```
+ * const { count, increment, decrement } = useCounter({ initialValue: 0 });
  */
 export const useCounter = (
   options: UseCounterOptions = {}
 ): UseCounterReturn => {
-  const { initialValue = 0, min, max, onChange } = options;
-
+  const { initialValue = 0, min, max } = options;
   const [count, setCount] = useState(initialValue);
 
   const increment = useCallback(() => {
     setCount((prev) => {
       const next = prev + 1;
-      if (max !== undefined && next > max) return prev;
-
-      onChange?.(next);
-      return next;
+      return max !== undefined ? Math.min(next, max) : next;
     });
-  }, [max, onChange]);
+  }, [max]);
 
   const decrement = useCallback(() => {
     setCount((prev) => {
       const next = prev - 1;
-      if (min !== undefined && next < min) return prev;
-
-      onChange?.(next);
-      return next;
+      return min !== undefined ? Math.max(next, min) : next;
     });
-  }, [min, onChange]);
-
-  const setValue = useCallback(
-    (value: number) => {
-      if (min !== undefined && value < min) return;
-      if (max !== undefined && value > max) return;
-
-      setCount(value);
-      onChange?.(value);
-    },
-    [min, max, onChange]
-  );
+  }, [min]);
 
   const reset = useCallback(() => {
     setCount(initialValue);
-    onChange?.(initialValue);
-  }, [initialValue, onChange]);
+  }, [initialValue]);
 
   return {
     count,
     increment,
     decrement,
-    setValue,
-    reset
+    reset,
+    setCount
   };
 };
 ```
 
-## Template: Hook con React Query
+### 2. Hook de obtención de datos
 
 ```typescript
-// useUsers.ts
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+// useUser.ts
+import { useQuery } from '@tanstack/react-query';
 import { userService } from '@/services/user.service';
-import type { User, CreateUserInput } from '@/types/user.types';
+import type { User } from '@/types/user.types';
+
+export interface UseUserOptions {
+  enabled?: boolean;
+  refetchInterval?: number;
+}
+
+export interface UseUserReturn {
+  user: User | undefined;
+  isLoading: boolean;
+  error: Error | null;
+  refetch: () => void;
+}
 
 /**
- * Hook para obtener todos los usuarios
+ * Hook que obtiene los datos de un usuario
+ *
+ * @param userId - Identificador del usuario a obtener
+ * @param options - Opciones de la consulta
+ * @returns Datos del usuario y estado de la consulta
+ *
+ * @example
+ * const { user, isLoading } = useUser('123');
  */
-export const useUsers = () => {
-  return useQuery({
-    queryKey: ['users'],
-    queryFn: () => userService.getAll(),
-    staleTime: 5 * 60 * 1000 // 5 minutos
+export const useUser = (
+  userId: string,
+  options: UseUserOptions = {}
+): UseUserReturn => {
+  const { data, isLoading, error, refetch } = useQuery({
+    queryKey: ['user', userId],
+    queryFn: () => userService.getById(userId),
+    enabled: options.enabled !== false,
+    refetchInterval: options.refetchInterval
   });
-};
 
-/**
- * Hook para obtener un usuario por ID
- */
-export const useUser = (id: string) => {
-  return useQuery({
-    queryKey: ['user', id],
-    queryFn: () => userService.getById(id),
-    enabled: !!id
-  });
-};
-
-/**
- * Hook para crear un usuario
- */
-export const useCreateUser = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (data: CreateUserInput) => userService.create(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['users'] });
-    }
-  });
-};
-
-/**
- * Hook para actualizar un usuario
- */
-export const useUpdateUser = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, data }: { id: string; data: Partial<User> }) =>
-      userService.update(id, data),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['user', variables.id] });
-      queryClient.invalidateQueries({ queryKey: ['users'] });
-    }
-  });
-};
-
-/**
- * Hook para eliminar un usuario
- */
-export const useDeleteUser = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: string) => userService.delete(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['users'] });
-    }
-  });
+  return {
+    user: data,
+    isLoading,
+    error: error as Error | null,
+    refetch
+  };
 };
 ```
 
-## Template: Hook con Estado Local
+### 3. Hook de localStorage
 
 ```typescript
 // useLocalStorage.ts
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
+
+export interface UseLocalStorageOptions<T> {
+  serializer?: (value: T) => string;
+  deserializer?: (value: string) => T;
+}
 
 /**
- * Hook para persistir estado en localStorage
+ * Hook que sincroniza el estado con localStorage
  *
- * @param key - Clave localStorage
- * @param initialValue - Valor inicial si no existe en localStorage
- * @returns Estado y setter
+ * @param key - Clave de localStorage
+ * @param initialValue - Valor inicial si la clave no existe
+ * @param options - Opciones de serialización
+ * @returns Valor del estado y función de actualización
  *
  * @example
- * ```tsx
  * const [theme, setTheme] = useLocalStorage('theme', 'light');
- * ```
  */
-export const useLocalStorage = <T>(
+export function useLocalStorage<T>(
   key: string,
-  initialValue: T
-): [T, (value: T | ((val: T) => T)) => void] => {
-  // Obtener valor inicial de localStorage o usar valor por defecto
+  initialValue: T,
+  options: UseLocalStorageOptions<T> = {}
+): [T, (value: T | ((val: T) => T)) => void] {
+  const {
+    serializer = JSON.stringify,
+    deserializer = JSON.parse
+  } = options;
+
+  // Obtener el valor inicial de localStorage o usar initialValue
   const [storedValue, setStoredValue] = useState<T>(() => {
     try {
       const item = window.localStorage.getItem(key);
-      return item ? JSON.parse(item) : initialValue;
+      return item ? deserializer(item) : initialValue;
     } catch (error) {
-      console.error(`Error loading ${key} from localStorage:`, error);
+      console.error(`Error reading localStorage key "${key}":`, error);
       return initialValue;
     }
   });
 
-  // Guardar en localStorage cuando cambia el valor
-  const setValue = useCallback(
-    (value: T | ((val: T) => T)) => {
-      try {
-        const valueToStore =
-          value instanceof Function ? value(storedValue) : value;
-
-        setStoredValue(valueToStore);
-        window.localStorage.setItem(key, JSON.stringify(valueToStore));
-      } catch (error) {
-        console.error(`Error saving ${key} to localStorage:`, error);
-      }
-    },
-    [key, storedValue]
-  );
+  // Actualizar localStorage cuando cambie el valor
+  const setValue = (value: T | ((val: T) => T)) => {
+    try {
+      const valueToStore = value instanceof Function ? value(storedValue) : value;
+      setStoredValue(valueToStore);
+      window.localStorage.setItem(key, serializer(valueToStore));
+    } catch (error) {
+      console.error(`Error setting localStorage key "${key}":`, error);
+    }
+  };
 
   return [storedValue, setValue];
+}
+```
+
+### 4. Hook de formulario
+
+```typescript
+// useForm.ts
+import { useState, useCallback, FormEvent } from 'react';
+
+export interface UseFormOptions<T> {
+  initialValues: T;
+  onSubmit: (values: T) => void | Promise<void>;
+  validate?: (values: T) => Partial<Record<keyof T, string>>;
+}
+
+export interface UseFormReturn<T> {
+  values: T;
+  errors: Partial<Record<keyof T, string>>;
+  isSubmitting: boolean;
+  handleChange: (name: keyof T, value: unknown) => void;
+  handleSubmit: (e: FormEvent) => Promise<void>;
+  reset: () => void;
+}
+
+/**
+ * Hook que gestiona el estado y la validación de un formulario
+ *
+ * @param options - Configuración del formulario
+ * @returns Estado del formulario y manejadores
+ *
+ * @example
+ * const form = useForm({
+ *   initialValues: { email: '', password: '' },
+ *   onSubmit: async (values) => { ... },
+ *   validate: (values) => { ... }
+ * });
+ */
+export function useForm<T extends Record<string, unknown>>(
+  options: UseFormOptions<T>
+): UseFormReturn<T> {
+  const { initialValues, onSubmit, validate } = options;
+
+  const [values, setValues] = useState<T>(initialValues);
+  const [errors, setErrors] = useState<Partial<Record<keyof T, string>>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = useCallback((name: keyof T, value: unknown) => {
+    setValues((prev) => ({ ...prev, [name]: value }));
+    // Borrar el error de este campo
+    setErrors((prev) => ({ ...prev, [name]: undefined }));
+  }, []);
+
+  const handleSubmit = useCallback(
+    async (e: FormEvent) => {
+      e.preventDefault();
+      setIsSubmitting(true);
+
+      // Validar
+      if (validate) {
+        const validationErrors = validate(values);
+        if (Object.keys(validationErrors).length > 0) {
+          setErrors(validationErrors);
+          setIsSubmitting(false);
+          return;
+        }
+      }
+
+      try {
+        await onSubmit(values);
+      } catch (error) {
+        console.error('Form submission error:', error);
+      } finally {
+        setIsSubmitting(false);
+      }
+    },
+    [values, validate, onSubmit]
+  );
+
+  const reset = useCallback(() => {
+    setValues(initialValues);
+    setErrors({});
+    setIsSubmitting(false);
+  }, [initialValues]);
+
+  return {
+    values,
+    errors,
+    isSubmitting,
+    handleChange,
+    handleSubmit,
+    reset
+  };
+}
+```
+
+### 5. Hook de media query
+
+```typescript
+// useMediaQuery.ts
+import { useState, useEffect } from 'react';
+
+/**
+ * Hook que sigue el resultado de una media query
+ *
+ * @param query - La media query
+ * @returns Indica si la media query coincide
+ *
+ * @example
+ * const isMobile = useMediaQuery('(max-width: 768px)');
+ */
+export const useMediaQuery = (query: string): boolean => {
+  const [matches, setMatches] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.matchMedia(query).matches;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(query);
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      setMatches(event.matches);
+    };
+
+    // Establecer el valor inicial
+    setMatches(mediaQuery.matches);
+
+    // Escuchar los cambios
+    mediaQuery.addEventListener('change', handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
+  }, [query]);
+
+  return matches;
 };
 ```
 
-## Template: Tests
+## Plantilla de test
 
 ```typescript
 // useCounter.test.ts
 import { renderHook, act } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { useCounter } from './useCounter';
 
 describe('useCounter', () => {
   it('should initialize with default value', () => {
     const { result } = renderHook(() => useCounter());
+
     expect(result.current.count).toBe(0);
   });
 
   it('should initialize with custom value', () => {
     const { result } = renderHook(() => useCounter({ initialValue: 10 }));
+
     expect(result.current.count).toBe(10);
   });
 
@@ -324,43 +395,8 @@ describe('useCounter', () => {
     expect(result.current.count).toBe(4);
   });
 
-  it('should respect max limit', () => {
-    const { result } = renderHook(() =>
-      useCounter({ initialValue: 10, max: 10 })
-    );
-
-    act(() => {
-      result.current.increment();
-    });
-
-    expect(result.current.count).toBe(10);
-  });
-
-  it('should respect min limit', () => {
-    const { result } = renderHook(() =>
-      useCounter({ initialValue: 0, min: 0 })
-    );
-
-    act(() => {
-      result.current.decrement();
-    });
-
-    expect(result.current.count).toBe(0);
-  });
-
-  it('should call onChange callback', () => {
-    const onChange = vi.fn();
-    const { result } = renderHook(() => useCounter({ onChange }));
-
-    act(() => {
-      result.current.increment();
-    });
-
-    expect(onChange).toHaveBeenCalledWith(1);
-  });
-
   it('should reset to initial value', () => {
-    const { result } = renderHook(() => useCounter({ initialValue: 5 }));
+    const { result } = renderHook(() => useCounter({ initialValue: 0 }));
 
     act(() => {
       result.current.increment();
@@ -368,142 +404,141 @@ describe('useCounter', () => {
       result.current.reset();
     });
 
-    expect(result.current.count).toBe(5);
+    expect(result.current.count).toBe(0);
+  });
+
+  it('should respect max value', () => {
+    const { result } = renderHook(() => useCounter({ initialValue: 9, max: 10 }));
+
+    act(() => {
+      result.current.increment();
+      result.current.increment(); // No debe superar el máximo
+    });
+
+    expect(result.current.count).toBe(10);
+  });
+
+  it('should respect min value', () => {
+    const { result } = renderHook(() => useCounter({ initialValue: 1, min: 0 }));
+
+    act(() => {
+      result.current.decrement();
+      result.current.decrement(); // No debe bajar del mínimo
+    });
+
+    expect(result.current.count).toBe(0);
   });
 });
 ```
 
-## Patrones de Hooks
+## Patrones de hooks
 
-### Hook de Datos (Data Hook)
-
-```typescript
-export const useUserData = (userId: string) => {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    fetchUser(userId)
-      .then(setData)
-      .catch(setError)
-      .finally(() => setLoading(false));
-  }, [userId]);
-
-  return { data, loading, error };
-};
-```
-
-### Hook de UI (UI Hook)
+### Composición
 
 ```typescript
-export const useModal = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const open = useCallback(() => setIsOpen(true), []);
-  const close = useCallback(() => setIsOpen(false), []);
-  const toggle = useCallback(() => setIsOpen((prev) => !prev), []);
-
-  return { isOpen, open, close, toggle };
-};
-```
-
-### Hook Compuesto (Compound Hook)
-
-```typescript
-export const useUserManagement = () => {
-  const { data: users, isLoading } = useUsers();
-  const createUser = useCreateUser();
-  const updateUser = useUpdateUser();
-  const deleteUser = useDeleteUser();
-
-  const [selectedUser, setSelectedUser] = useState(null);
-
-  const handleCreate = useCallback(async (data) => {
-    await createUser.mutateAsync(data);
-  }, []);
-
-  return {
-    users,
-    selectedUser,
-    setSelectedUser,
-    isLoading,
-    handleCreate
-  };
-};
-```
-
-## Mejores Practicas
-
-### 1. Nomenclatura
-
-```typescript
-// ✅ BIEN - Comenzar con "use"
-export const useAuth = () => {};
-export const useLocalStorage = () => {};
-
-// ❌ MAL - No comienza con "use"
-export const authHook = () => {};
-```
-
-### 2. Valores de Retorno
-
-```typescript
-// ✅ BIEN - Objeto para multiples valores
+// useAuth.ts
 export const useAuth = () => {
+  const user = useUser();
+  const permissions = usePermissions(user?.id);
+  const logout = useLogout();
+
   return {
     user,
-    login,
+    permissions,
     logout,
-    isAuthenticated
+    isAuthenticated: !!user
   };
 };
+```
 
-// ✅ BIEN - Tupla para dos valores
-export const useState = () => {
-  return [value, setValue];
+### Inyección de dependencias
+
+```typescript
+// useRepository.ts
+export const useUserRepository = () => {
+  const apiClient = useApiClient();
+
+  return useMemo(
+    () => createUserRepository(apiClient),
+    [apiClient]
+  );
 };
 ```
 
-### 3. Dependencias
+### Manejadores de eventos
 
 ```typescript
-// ✅ BIEN - Especificar todas las dependencias
-useEffect(() => {
-  fetchData(userId, filter);
-}, [userId, filter]);
+// useClickOutside.ts
+export const useClickOutside = (
+  ref: RefObject<HTMLElement>,
+  handler: () => void
+) => {
+  useEffect(() => {
+    const listener = (event: MouseEvent | TouchEvent) => {
+      if (!ref.current || ref.current.contains(event.target as Node)) {
+        return;
+      }
+      handler();
+    };
 
-// ❌ MAL - Omitir dependencias
-useEffect(() => {
-  fetchData(userId, filter);
-}, []);
-```
+    document.addEventListener('mousedown', listener);
+    document.addEventListener('touchstart', listener);
 
-### 4. Callbacks Memorizados
-
-```typescript
-// ✅ BIEN - Usar useCallback
-const handleClick = useCallback(() => {
-  doSomething(value);
-}, [value]);
-
-// ❌ MAL - Funcion nueva en cada render
-const handleClick = () => {
-  doSomething(value);
+    return () => {
+      document.removeEventListener('mousedown', listener);
+      document.removeEventListener('touchstart', listener);
+    };
+  }, [ref, handler]);
 };
 ```
 
-## Index File
+## Script generador
 
 ```typescript
-// index.ts
-export { useCounter } from './useCounter';
-export type { UseCounterOptions, UseCounterReturn } from './useCounter';
+// scripts/generate-hook.ts
+import fs from 'fs/promises';
+import path from 'path';
+
+async function generateHook(name: string, hookPath = 'src/hooks') {
+  const fileName = name.startsWith('use') ? name : `use${name}`;
+  const dir = path.join(hookPath);
+
+  await fs.mkdir(dir, { recursive: true });
+
+  // Generar el archivo del hook
+  await fs.writeFile(
+    path.join(dir, `${fileName}.ts`),
+    getHookTemplate(fileName)
+  );
+
+  // Generar el archivo de test
+  await fs.writeFile(
+    path.join(dir, `${fileName}.test.ts`),
+    getTestTemplate(fileName)
+  );
+
+  console.log(`✅ Hook ${fileName} created at ${dir}`);
+}
+
+// Ejecutar
+const [,, name] = process.argv;
+generateHook(name);
 ```
+
+## Mejores prácticas
+
+1. **Nomenclatura**: empezar siempre con el prefijo `use`
+2. **Responsabilidad única**: un hook, un propósito
+3. **Dependencias**: listar todas las dependencias en useEffect/useCallback
+4. **TypeScript**: tipar de forma estricta valores de retorno y parámetros
+5. **Documentación**: comentarios JSDoc con ejemplos
+6. **Tests**: probar todos los casos de uso y los casos límite
+7. **Memoización**: usar useMemo/useCallback con criterio
+8. **Gestión de errores**: manejar los errores con elegancia
 
 ## Recursos
 
-- [Documentacion React Hooks](https://react.dev/reference/react)
-- [Reglas de Hooks](https://react.dev/warnings/invalid-hook-call-warning)
+- [Documentación de los hooks de React](https://react.dev/reference/react)
+- [Guía de hooks personalizados](https://react.dev/learn/reusing-logic-with-custom-hooks)
+- [Testing Library Hooks](https://react-hooks-testing-library.com/)
 - [usehooks.com](https://usehooks.com/)
-- [useHooks-ts](https://usehooks-ts.com/)

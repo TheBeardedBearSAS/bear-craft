@@ -174,7 +174,7 @@ make install-symfony TARGET=. RULES_LANG=en
 
 ## Claude Code Compatibility
 
-**Minimum Version:** 2.1.353 (CVE-2026-86063 / CVE-2026-103435 / CVE-2026-103012 patched) | **Recommended:** 2.1.353 (Opus 5.5, Sonnet 5.5, Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`) — See `@.claude/COMPATIBILITY.md` for full changelog (v2.1.20+).
+**Minimum Version:** 2.1.352 (CVE-2026-86063 / CVE-2026-103435 / CVE-2026-103012 patched) | **Recommended:** 2.1.353 (Opus 5.5, Sonnet 5.5, Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`) — See `@.claude/COMPATIBILITY.md` for full changelog (v2.1.20+).
 
 ---
 
@@ -187,7 +187,7 @@ See `.claude/rules/12-context-management.md` for detailed guidance.
 | **CLAUDE.md size** | Keep under 200 lines; use `.claude/rules/` for details |
 | **Use `/clear`** | Between unrelated tasks to reset context |
 | **Sub-agents** | Delegate investigations to keep main context clean |
-| **Verification loops** | Always provide tests/expected outputs (2-3x quality improvement) |
+| **Vérification loops** | Always provide tests/expected outputs (2-3x quality improvement) |
 | **Plan Mode** | Invest in planning for complex tasks (> 3 files) |
 | **Parallel worktrees** | Use `git worktree` for concurrent sessions |
 | **Hooks** | CLAUDE.md = suggestions. Hooks = requirements |

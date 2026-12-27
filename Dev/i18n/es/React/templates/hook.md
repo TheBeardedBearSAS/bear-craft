@@ -1,4 +1,4 @@
-# Template: Custom Hook
+# Plantilla: hook personalizado
 
 ## Estructura Básica
 
@@ -66,11 +66,11 @@ export interface UseCustomHookReturn {
  * ```tsx
  * const { value, update, isLoading } = useCustomHook({
  *   initialValue: 'default',
- *   onSuccess: (data) => console.log('Success:', data)
+ *   onSuccess: (data) => console.log('Éxito:', data)
  * });
  *
  * // Usar en componente
- * await update('new value');
+ * await update('nuevo valor');
  * ```
  *
  * @throws {ValidationError} Si el valor es inválido

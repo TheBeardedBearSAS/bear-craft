@@ -1,13 +1,13 @@
-# Gerenciamento de Estado - React Query, Zustand, MMKV
+# Gerenciamento de estado - React Query, Zustand, MMKV
 
 ## Introdução
 
-Estratégia multi-nível para gerenciar o estado em React Native:
-1. **Server State**: React Query
-2. **Global Client State**: Zustand
-3. **Persistent Storage**: MMKV
-4. **URL State**: Expo Router
-5. **Local State**: useState
+Estratégia em vários níveis para gerenciar o estado no React Native:
+1. **Estado do servidor**: React Query
+2. **Estado global do cliente**: Zustand
+3. **Armazenamento persistente**: MMKV
+4. **Estado da URL**: Expo Router
+5. **Estado local**: useState
 
 ---
 
@@ -19,7 +19,7 @@ Estratégia multi-nível para gerenciar o estado em React Native:
 npm install @tanstack/react-query
 ```
 
-### Setup
+### Configuração
 
 ```typescript
 // providers/QueryProvider.tsx
@@ -73,7 +73,7 @@ export const useArticle = (id: string) => {
   return useQuery({
     queryKey: ['article', id],
     queryFn: () => articlesService.getById(id),
-    enabled: !!id, // Somente executar se id existir
+    enabled: !!id, // Executar apenas se o id existir
   });
 };
 
@@ -110,18 +110,18 @@ export const useCreateArticle = () => {
   return useMutation({
     mutationFn: (data: CreateArticleDTO) => articlesService.create(data),
     onSuccess: (newArticle) => {
-      // Invalidar e refazer fetch da lista de artigos
+      // Invalidar e recarregar a lista de artigos
       queryClient.invalidateQueries({ queryKey: ['articles'] });
-
-      // Opcional: Adicionar ao cache diretamente (atualização otimista)
+      
+      // Opcionalmente: adicionar direto ao cache (atualização otimista)
       queryClient.setQueryData(['article', newArticle.id], newArticle);
 
-      // Navegar para novo artigo
+      // Navegar até o novo artigo
       router.push(`/article/${newArticle.id}`);
     },
     onError: (error) => {
-      console.error('Falha ao criar artigo:', error);
-      // Mostrar toast ou mensagem de erro
+      console.error('Failed to create article:', error);
+      // Exibir um toast ou uma mensagem de erro
     },
   });
 };
@@ -143,7 +143,7 @@ const CreateArticleScreen = () => {
 };
 ```
 
-### Atualizações Otimistas
+### Atualizações otimistas
 
 ```typescript
 // hooks/useToggleFavorite.ts
@@ -152,16 +152,16 @@ export const useToggleFavorite = () => {
 
   return useMutation({
     mutationFn: (articleId: string) => favoritesService.toggle(articleId),
-
+    
     // Atualização otimista
     onMutate: async (articleId) => {
-      // Cancelar refetches em andamento
+      // Cancelar os refetches em andamento
       await queryClient.cancelQueries({ queryKey: ['favorites'] });
 
-      // Snapshot do valor anterior
+      // Salvar o valor anterior
       const previousFavorites = queryClient.getQueryData(['favorites']);
 
-      // Atualizar cache otimisticamente
+      // Atualizar o cache de forma otimista
       queryClient.setQueryData(['favorites'], (old: string[]) => {
         if (old?.includes(articleId)) {
           return old.filter((id) => id !== articleId);
@@ -172,12 +172,12 @@ export const useToggleFavorite = () => {
       return { previousFavorites };
     },
 
-    // Rollback em erro
+    // Reverter em caso de erro
     onError: (err, articleId, context) => {
       queryClient.setQueryData(['favorites'], context?.previousFavorites);
     },
 
-    // Refetch em sucesso
+    // Recarregar em caso de sucesso
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['favorites'] });
     },
@@ -185,14 +185,14 @@ export const useToggleFavorite = () => {
 };
 ```
 
-### Infinite Queries (Paginação)
+### Consultas infinitas (paginação)
 
 ```typescript
 // hooks/useInfiniteArticles.ts
 export const useInfiniteArticles = () => {
   return useInfiniteQuery({
     queryKey: ['articles', 'infinite'],
-    queryFn: ({ pageParam = 1 }) =>
+    queryFn: ({ pageParam = 1 }) => 
       articlesService.getAll({ page: pageParam, limit: 20 }),
     getNextPageParam: (lastPage) => lastPage.nextPage,
     initialPageParam: 1,
@@ -232,7 +232,7 @@ const ArticlesListScreen = () => {
 
 ---
 
-## Zustand (Estado Global)
+## Zustand (estado global)
 
 ### Instalação
 
@@ -240,7 +240,7 @@ const ArticlesListScreen = () => {
 npm install zustand
 ```
 
-### Store Básica
+### Store básica
 
 ```typescript
 // stores/theme.store.ts
@@ -258,7 +258,7 @@ export const useThemeStore = create<ThemeState>((set) => ({
   setTheme: (isDark) => set({ isDark }),
 }));
 
-// Uso — seletores individuais (primitivos): sem necessidade de useShallow
+// Uso — seletores individuais (primitivos): useShallow não é necessário
 const SettingsScreen = () => {
   const isDark = useThemeStore((state) => state.isDark);
   const toggleTheme = useThemeStore((state) => state.toggleTheme);
@@ -269,7 +269,7 @@ const SettingsScreen = () => {
 };
 ```
 
-### Store Persistente (MMKV)
+### Store persistente (MMKV)
 
 ```typescript
 // stores/auth.store.ts
@@ -279,7 +279,7 @@ import { createMMKV } from 'react-native-mmkv';
 
 const storage = createMMKV();
 
-// Adaptador MMKV para Zustand
+// Adaptador MMKV para o Zustand
 const mmkvStorage = {
   getItem: (name: string) => {
     const value = storage.getString(name);
@@ -316,7 +316,7 @@ export const useAuthStore = create<AuthState>()(
 );
 ```
 
-### Valores Computados (Seletores)
+### Valores calculados (seletores)
 
 ```typescript
 // stores/cart.store.ts
@@ -329,18 +329,18 @@ interface CartState {
 
 export const useCartStore = create<CartState>((set) => ({
   items: [],
-  addItem: (item) => set((state) => ({
-    items: [...state.items, item]
+  addItem: (item) => set((state) => ({ 
+    items: [...state.items, item] 
   })),
-  removeItem: (id) => set((state) => ({
-    items: state.items.filter((item) => item.id !== id)
+  removeItem: (id) => set((state) => ({ 
+    items: state.items.filter((item) => item.id !== id) 
   })),
   clearCart: () => set({ items: [] }),
 }));
 
 // Seletores
 export const useCartTotal = () => {
-  return useCartStore((state) =>
+  return useCartStore((state) => 
     state.items.reduce((sum, item) => sum + item.price, 0)
   );
 };
@@ -356,36 +356,79 @@ const CartScreen = () => {
 
   return (
     <View>
-      <Text>Itens: {itemCount}</Text>
-      <Text>Total: R$ {total}</Text>
+      <Text>Items: {itemCount}</Text>
+      <Text>Total: ${total}</Text>
     </View>
   );
 };
 ```
 
-### useShallow — Vários campos sem re-renders desnecessários
+### useShallow — vários campos sem re-renderizações desnecessárias
 
-Quando um seletor retorna um **objeto ou array**, uma nova referência é criada a cada chamada, o que provoca um re-render mesmo que os valores não tenham mudado. Use `useShallow` de `zustand/shallow` para uma comparação superficial.
+Quando um seletor retorna um **objeto ou array**, uma nova referência é criada a cada chamada, o que dispara uma re-renderização mesmo sem mudança de valores. Use `useShallow` de `zustand/shallow` para uma comparação superficial.
 
 ```typescript
 import { useShallow } from 'zustand/shallow';
 
-// ❌ Ruim: retorna um novo objeto a cada render → re-render sistemático
+// ❌ Ruim: retorna um novo objeto a cada render → re-renderiza a cada atualização da store
 const { nuts, honey } = useBearStore((state) => ({ nuts: state.nuts, honey: state.honey }));
 
-// ✅ Bom, opção 1: useShallow — comparação superficial do objeto retornado
+// ✅ Boa opção 1: useShallow — comparação superficial do objeto retornado
 const { nuts, honey } = useBearStore(
   useShallow((state) => ({ nuts: state.nuts, honey: state.honey }))
 );
 
-// ✅ Bom, opção 2: seletores primitivos individuais (sem useShallow)
+// ✅ Boa opção 2: seletores primitivos individuais (useShallow desnecessário)
 const nuts = useBearStore((state) => state.nuts);
 const honey = useBearStore((state) => state.honey);
 ```
 
+> **Regra:** para 1 ou 2 campos primitivos, prefira seletores individuais. Para 3 campos ou mais, ou um objeto estruturado, use `useShallow`.
+
+### Padrão Slices
+
+```typescript
+// stores/app.store.ts
+import { create } from 'zustand';
+
+// Slice de usuário
+interface UserSlice {
+  user: User | null;
+  setUser: (user: User | null) => void;
+}
+
+const createUserSlice = (set: any): UserSlice => ({
+  user: null,
+  setUser: (user) => set({ user }),
+});
+
+// Slice de configurações
+interface SettingsSlice {
+  isDark: boolean;
+  language: string;
+  toggleTheme: () => void;
+  setLanguage: (lang: string) => void;
+}
+
+const createSettingsSlice = (set: any): SettingsSlice => ({
+  isDark: false,
+  language: 'en',
+  toggleTheme: () => set((state: any) => ({ isDark: !state.isDark })),
+  setLanguage: (lang) => set({ language: lang }),
+});
+
+// Store combinada
+type AppState = UserSlice & SettingsSlice;
+
+export const useAppStore = create<AppState>((set) => ({
+  ...createUserSlice(set),
+  ...createSettingsSlice(set),
+}));
+```
+
 ---
 
-## MMKV (Armazenamento Rápido)
+## MMKV (armazenamento rápido)
 
 ### Instalação
 
@@ -393,7 +436,7 @@ const honey = useBearStore((state) => state.honey);
 npm install react-native-mmkv react-native-nitro-modules
 ```
 
-### Uso Básico
+### Uso básico
 
 ```typescript
 // services/storage/mmkv.storage.ts
@@ -402,7 +445,7 @@ import { createMMKV } from 'react-native-mmkv';
 export const storage = createMMKV();
 
 // String
-storage.set('username', 'joao_silva');
+storage.set('username', 'john_doe');
 const username = storage.getString('username');
 
 // Number
@@ -413,53 +456,53 @@ const age = storage.getNumber('age');
 storage.set('isDark', true);
 const isDark = storage.getBoolean('isDark');
 
-// Object (JSON)
-storage.set('user', JSON.stringify({ name: 'João', age: 30 }));
+// Objeto (JSON)
+storage.set('user', JSON.stringify({ name: 'John', age: 30 }));
 const user = JSON.parse(storage.getString('user') || '{}');
 
-// Deletar
+// Excluir
 storage.remove('username');
 
 // Limpar tudo
 storage.clearAll();
 
-// Verificar se chave existe
+// Verificar se a chave existe
 const exists = storage.contains('username');
 
 // Obter todas as chaves
 const keys = storage.getAllKeys();
 ```
 
-### Armazenamento Criptografado
+### Armazenamento criptografado
 
 ```typescript
 import { createMMKV } from 'react-native-mmkv';
 
 export const secureStorage = createMMKV({
   id: 'secure-storage',
-  encryptionKey: 'sua-chave-criptografia', // Armazenar chave em Keychain/Keystore
+  encryptionKey: 'your-encryption-key', // Guardar a chave no Keychain/Keystore
 });
 
-// Usar como MMKV regular
+// Usar como um MMKV comum
 secureStorage.set('token', accessToken);
 ```
 
 ---
 
-## Árvore de Decisão de Gerenciamento de Estado
+## Árvore de decisão do gerenciamento de estado
 
 ```
-Dados do servidor?
+Dados vêm do servidor? 
   → SIM → React Query
 
 Estado global do cliente?
   → SIM → Zustand
-    → Precisa persistência? → Zustand + MMKV
+    → Precisa de persistência? → Zustand + MMKV
 
-Estado de URL (filtros, tabs)?
-  → SIM → Expo Router params
+Estado na URL (filtros, abas)?
+  → SIM → parâmetros do Expo Router
 
-Estado local de componente?
+Estado local do componente?
   → SIM → useState
 
 Estado de formulário?
@@ -468,12 +511,12 @@ Estado de formulário?
 
 ---
 
-## Melhores Práticas
+## Boas práticas
 
-### 1. Não Misture Responsabilidades
+### 1. Não misture responsabilidades
 
 ```typescript
-// ❌ RUIM: Dados do servidor no Zustand
+// ❌ RUIM: dados do servidor no Zustand
 const useArticlesStore = create((set) => ({
   articles: [],
   fetchArticles: async () => {
@@ -482,7 +525,7 @@ const useArticlesStore = create((set) => ({
   },
 }));
 
-// ✅ BOM: Dados do servidor no React Query
+// ✅ BOM: dados do servidor no React Query
 export const useArticles = () => {
   return useQuery({
     queryKey: ['articles'],
@@ -491,32 +534,32 @@ export const useArticles = () => {
 };
 ```
 
-### 2. Use Seletores
+### 2. Use seletores
 
 ```typescript
-// ❌ RUIM: Inscrever-se na store inteira
+// ❌ RUIM: assinar a store inteira
 const Component = () => {
-  const store = useCartStore(); // Re-renderiza em QUALQUER mudança da store
+  const store = useCartStore(); // Re-renderiza a QUALQUER mudança da store
   return <Text>{store.items.length}</Text>;
 };
 
-// ✅ BOM: Inscrever-se em valor específico
+// ✅ BOM: assinar um valor específico
 const Component = () => {
   const itemCount = useCartStore((state) => state.items.length);
   return <Text>{itemCount}</Text>;
 };
 ```
 
-### 3. Normalize Dados do Servidor
+### 3. Normalize os dados do servidor
 
 ```typescript
-// ❌ RUIM: Dados duplicados
+// ❌ RUIM: dados duplicados
 const articles = [
-  { id: 1, title: 'A', author: { id: 1, name: 'João' } },
-  { id: 2, title: 'B', author: { id: 1, name: 'João' } }, // Duplicado!
+  { id: 1, title: 'A', author: { id: 1, name: 'John' } },
+  { id: 2, title: 'B', author: { id: 1, name: 'John' } }, // Duplicado!
 ];
 
-// ✅ BOM: Normalizado
+// ✅ BOM: normalizado
 const articles = {
   byId: {
     '1': { id: 1, title: 'A', authorId: 1 },
@@ -527,14 +570,14 @@ const articles = {
 
 const authors = {
   byId: {
-    '1': { id: 1, name: 'João' },
+    '1': { id: 1, name: 'John' },
   },
 };
 ```
 
 ---
 
-## Suporte Offline
+## Suporte offline
 
 ```typescript
 // hooks/useOfflineQuery.ts
@@ -553,7 +596,7 @@ export const useOfflineQuery = <T,>(
     queryFn: async () => {
       if (netInfo.isConnected) {
         const data = await queryFn();
-        // Cache para offline
+        // Cache para uso offline
         await storage.set(cacheKey, JSON.stringify(data));
         return data;
       } else {
@@ -562,7 +605,7 @@ export const useOfflineQuery = <T,>(
         if (cached) {
           return JSON.parse(cached);
         }
-        throw new Error('Nenhum dado em cache disponível');
+        throw new Error('No cached data available');
       }
     },
   });
@@ -571,17 +614,17 @@ export const useOfflineQuery = <T,>(
 
 ---
 
-## Checklist Gerenciamento de Estado
+## Checklist de gerenciamento de estado
 
-- [ ] React Query para server state
-- [ ] Zustand para global client state
+- [ ] React Query para o estado do servidor
+- [ ] Zustand para o estado global do cliente
 - [ ] MMKV para persistência rápida
 - [ ] SecureStore para dados sensíveis
-- [ ] useState para local state
+- [ ] useState para o estado local
 - [ ] Seletores para otimização
-- [ ] Suporte offline se necessário
-- [ ] DevTools configurado
+- [ ] Suporte offline onde necessário
+- [ ] DevTools configuradas
 
 ---
 
-**Escolha a ferramenta certa para o trabalho certo: Server state ≠ Client state.**
+**Escolha a ferramenta certa para cada tarefa: estado do servidor ≠ estado do cliente.**

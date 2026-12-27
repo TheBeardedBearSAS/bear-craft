@@ -1,4 +1,4 @@
-# Claude Code Checklisten - Atoll Tourisme
+# Claude Code Checklisten
 
 > Checklisten zur Sicherstellung von Code-Qualität und Sicherheit
 
@@ -19,7 +19,7 @@ Dieser Ordner enthält 4 wesentliche Checklisten für den Entwicklungsworkflow.
 
 **Automatische Prüfungen:**
 - ✅ Tests bestehen (Unit + Integration + Behat)
-- ✅ PHPStan Level 8 (0 Fehler)
+- ✅ PHPStan Level 10 (0 Fehler)
 - ✅ CS-Fixer (PER-CS 3.0 formatierter Code)
 - ✅ Hadolint (gültiges Dockerfile)
 - ✅ Coverage ≥ 80%
@@ -195,7 +195,7 @@ git commit -m "refactor: rename data variable"
 - [ ] SQL-Injection unmöglich (Doctrine ORM)
 - [ ] Security Headers (CSP, HSTS, X-Frame-Options)
 - [ ] HTTPS erzwungen
-- [ ] Gehashte Passwörter (Bcrypt/Argon2)
+- [ ] Gehashte Passwörter (Argon2id)
 - [ ] Rate Limiting beim Login
 - [ ] Keine committeten Secrets
 
@@ -226,12 +226,12 @@ composer audit
 symfony security:check
 
 # DB-Verschlüsselung prüfen
-docker compose exec db mysql -u root -p atoll
+docker compose exec db mysql -u root -p acme
 SELECT nom FROM participant LIMIT 1;
 # Erwartet: "enc:def502000..." (verschlüsselt)
 
 # Security Headers testen
-curl -I https://atoll-tourisme.com
+curl -I https://example.com
 # Erwartet: CSP, HSTS, X-Frame-Options, etc.
 ```
 
@@ -294,11 +294,11 @@ git push origin feature/my-feature
 - `service.md`, `value-object.md`, etc. → Verwendet in `new-feature.md` Phase 3
 
 ### Zugehörige Regeln
-`.claude/rules/`:
-- `01-architecture-ddd.md` → DDD-Architektur
-- `03-coding-standards.md` → Code-Standards
-- `04-testing-tdd.md` → TDD-Strategie
-- `07-security-rgpd.md` → Sicherheit und DSGVO
+`.claude/references/symfony/`:
+- `architecture.md` → DDD-Architektur
+- `coding-standards.md` → Code-Standards
+- `testing.md` → TDD-Strategie
+- `security.md` → Sicherheit und DSGVO
 
 ---
 
@@ -388,7 +388,7 @@ Cron für DSGVO-Cleanup erstellen:
 
 ### IMMER
 - ✅ Tests vor Commit ausführen
-- ✅ PHPStan Level 8 ohne Fehler
+- ✅ PHPStan Level 10 ohne Fehler
 - ✅ Coverage ≥ 80%
 - ✅ Konforme Commit-Message (Conventional Commits)
 

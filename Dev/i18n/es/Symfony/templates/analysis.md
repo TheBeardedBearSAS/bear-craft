@@ -103,10 +103,10 @@ Si SÍ:
 **Benchmark:**
 ```bash
 # Antes
-ab -n 1000 -c 10 https://atoll.local/api/endpoint
+ab -n 1000 -c 10 https://acme.localhost/api/endpoint
 
 # Después
-ab -n 1000 -c 10 https://atoll.local/api/endpoint
+ab -n 1000 -c 10 https://acme.localhost/api/endpoint
 ```
 
 ### RGPD / Datos personales
@@ -279,7 +279,7 @@ Antes de comenzar la implementación:
 
 ---
 
-## Ejemplo concreto Atoll Tourisme
+## Ejemplo concreto Acme Travel
 
 ### Objetivo
 Agregar la gestión de opciones de pago en las reservas (seguro de cancelación, suplemento individual, etc.)

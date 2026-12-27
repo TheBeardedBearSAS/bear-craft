@@ -132,7 +132,7 @@ const apiKey = import.meta.env.VITE_API_KEY // DON'T DO THIS
 #### Security Headers (Vite Dev Server)
 
 ```typescript
-// vite.config.ts — X-XSS-Protection est déprécié ; s'appuyer sur CSP Level 3
+// vite.config.ts — X-XSS-Protection is deprecated; rely on CSP Level 3
 // Dev server only: Vite injects <style> tags, hence 'unsafe-inline' in style-src
 export default defineConfig({
   server: {

@@ -2,7 +2,7 @@
 
 > Version: stof/doctrine-extensions-bundle v1.15.3
 > Gedmo: doctrine-extensions v3.22.2
-> Compatibilite: Symfony ^7.4 || ^8.0, PHP ^8.4 (gedmo 3.22.2 : PHP ^7.4 || ^8.0, symfony/cache et symfony/string ^5.4 || ^6.4 || ^7.3 || ^8.0)
+> Compatibilité : Symfony ^7.4 || ^8.0, PHP ^8.4 (gedmo 3.22.2 : PHP ^7.4 || ^8.0, symfony/cache et symfony/string ^5.4 || ^6.4 || ^7.3 || ^8.0)
 
 ## Installation
 
@@ -10,7 +10,7 @@
 make composer CMD="require stof/doctrine-extensions-bundle"
 ```
 
-**Dependances installees :**
+**Dépendances installées :**
 - `stof/doctrine-extensions-bundle` v1.15.3
 - `gedmo/doctrine-extensions` v3.22.2
 
@@ -29,9 +29,9 @@ stof_doctrine_extensions:
             blameable: true        # createdBy, updatedBy automatiques
             softdeleteable: true   # Suppression logique (deletedAt)
             translatable: true     # Contenu multilingue
-            loggable: true         # Historique modifications
-            tree: false            # Structures arborescentes (desactive)
-            sortable: false        # Tri automatique (desactive)
+            loggable: true         # Historique des modifications
+            tree: false            # Structures arborescentes (désactivé)
+            sortable: false        # Tri automatique (désactivé)
 ```
 
 ### config/packages/doctrine.yaml
@@ -47,11 +47,11 @@ doctrine:
 
 ## Behaviors OBLIGATOIRES
 
-### Timestampable (OBLIGATOIRE sur toutes les entites)
+### Timestampable (OBLIGATOIRE sur toutes les entités)
 
-Gestion automatique des dates de creation et modification.
+Gestion automatique des dates de création et de modification.
 
-#### ✅ Methode 1 : Trait (RECOMMANDE)
+#### ✅ Méthode 1 : Trait (RECOMMANDÉ)
 
 ```php
 <?php
@@ -79,7 +79,7 @@ class Sejour
 }
 ```
 
-#### ✅ Methode 2 : Annotations manuelles
+#### ✅ Méthode 2 : Attributs manuels
 
 ```php
 <?php
@@ -115,31 +115,31 @@ class Sejour
 }
 ```
 
-**Options avancees :**
+**Options avancées :**
 
 ```php
 <?php
 
-// Timestampable conditionnel (seulement si champ specifique change)
+// Timestampable conditionnel (seulement si un champ spécifique change)
 #[Gedmo\Timestampable(on: 'change', field: 'status')]
 #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
 private ?\DateTimeImmutable $statusChangedAt = null;
 
-// Timestampable sur valeur specifique
+// Timestampable sur une valeur spécifique
 #[Gedmo\Timestampable(on: 'change', field: 'status', value: 'published')]
 #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
 private ?\DateTimeImmutable $publishedAt = null;
 ```
 
-**Regle :** TOUTE entite metier DOIT avoir `createdAt` et `updatedAt`.
+**Règle :** TOUTE entité métier DOIT avoir `createdAt` et `updatedAt`.
 
 ---
 
 ### Blameable (OBLIGATOIRE pour audit)
 
-Tracabilite de qui a cree/modifie l'entite.
+Traçabilité de qui a créé/modifié l'entité.
 
-#### ✅ Methode 1 : Trait (RECOMMANDE)
+#### ✅ Méthode 1 : Trait (RECOMMANDÉ)
 
 ```php
 <?php
@@ -166,7 +166,7 @@ class Reservation
 }
 ```
 
-#### ✅ Methode 2 : Relation User (RECOMMANDE pour Atoll Tourisme)
+#### ✅ Méthode 2 : Relation User (RECOMMANDÉ pour Acme Travel)
 
 ```php
 <?php
@@ -210,7 +210,7 @@ class Reservation
 <?php
 
 // Dans un EventListener ou Security Voter
-use Symfony\Component\Security\Core\Security;
+use Symfony\Bundle\SecurityBundle\Security;
 use Gedmo\Blameable\BlameableListener;
 
 class BlameableUserListener
@@ -235,15 +235,15 @@ class BlameableUserListener
 }
 ```
 
-**Regle :** TOUTE entite modifiable par un utilisateur DOIT avoir `createdBy` et `updatedBy`.
+**Règle :** TOUTE entité modifiable par un utilisateur DOIT avoir `createdBy` et `updatedBy`.
 
 ---
 
-### SoftDeleteable (RECOMMANDE pour donnees critiques)
+### SoftDeleteable (RECOMMANDÉ pour les données critiques)
 
 Suppression logique au lieu de physique.
 
-#### ✅ Methode 1 : Trait (RECOMMANDE)
+#### ✅ Méthode 1 : Trait (RECOMMANDÉ)
 
 ```php
 <?php
@@ -266,11 +266,11 @@ class Participant
     // - deletedAt: ?\DateTimeInterface
     // - getDeletedAt(): ?\DateTimeInterface
     // - setDeletedAt(?\DateTimeInterface): void
-    // - isDeleted(): bool (method custom)
+    // - isDeleted(): bool (méthode personnalisée)
 }
 ```
 
-#### ✅ Methode 2 : Manuel
+#### ✅ Méthode 2 : Manuel
 
 ```php
 <?php
@@ -307,11 +307,11 @@ class Participant
 }
 ```
 
-**Options avancees :**
+**Options avancées :**
 
 - `timeAware: false` - Ne tient pas compte de l'heure dans les comparaisons
-- `hardDelete: false` - Interdit la suppression physique (lance exception)
-- `hardDelete: true` - Permet suppression physique si `deletedAt` deja set
+- `hardDelete: false` - Interdit la suppression physique (lance une exception)
+- `hardDelete: true` - Permet la suppression physique si `deletedAt` est déjà défini
 
 **Utilisation :**
 
@@ -321,15 +321,15 @@ class Participant
 // Suppression logique (standard)
 $entityManager->remove($participant);
 $entityManager->flush();
-// → deletedAt est set a maintenant
+// → deletedAt est défini à maintenant
 
 // Restauration
 $participant->setDeletedAt(null);
 $entityManager->flush();
 
-// Voir entites supprimees
+// Voir les entités supprimées
 $em->getFilters()->disable('softdeleteable');
-$allParticipants = $participantRepository->findAll(); // Inclut supprimes
+$allParticipants = $participantRepository->findAll(); // Inclut les supprimés
 $em->getFilters()->enable('softdeleteable');
 
 // Suppression physique (hard delete)
@@ -339,13 +339,13 @@ $em->remove($participant);
 $em->flush();
 ```
 
-**Regle :** Entites critiques (Reservation, Participant, Sejour) → SoftDeleteable OBLIGATOIRE.
+**Règle :** Entités critiques (Reservation, Participant, Séjour) → SoftDeleteable OBLIGATOIRE.
 
 ---
 
 ### Sluggable (OBLIGATOIRE pour URLs)
 
-Generation automatique de slugs.
+Génération automatique de slugs.
 
 ```php
 <?php
@@ -385,20 +385,20 @@ class Sejour
 }
 ```
 
-**Options avancees :**
+**Options avancées :**
 
 ```php
 <?php
 
-// Slug base sur plusieurs champs
+// Slug basé sur plusieurs champs
 #[Gedmo\Slug(fields: ['titre', 'destination'], separator: '-')]
 private string $slug;
 
-// Slug mis a jour si titre change
+// Slug mis à jour si le titre change
 #[Gedmo\Slug(fields: ['titre'], updatable: true)]
 private string $slug;
 
-// Slug avec prefixe/suffixe
+// Slug avec préfixe/suffixe
 #[Gedmo\Slug(fields: ['titre'], prefix: 'sejour-', suffix: '-2025')]
 private string $slug;
 
@@ -408,16 +408,16 @@ private string $slug;
 #[Gedmo\Slug(fields: ['titre'], style: 'upper')] // UPPERCASE
 ```
 
-**Regles :**
-- `unique: true` → TOUJOURS pour eviter les collisions
-- `updatable: false` → RECOMMANDE pour SEO (URLs stables)
-- Utiliser pour toute entite exposee via URL (Sejour, etc.)
+**Règles :**
+- `unique: true` → TOUJOURS pour éviter les collisions
+- `updatable: false` → RECOMMANDÉ pour le SEO (URLs stables)
+- Utiliser pour toute entité exposée via URL (Séjour, etc.)
 
 ---
 
-### Translatable (pour entites i18n)
+### Translatable (pour les entités i18n)
 
-Traduction des champs d'entites.
+Traduction des champs d'entités.
 
 ```php
 <?php
@@ -472,20 +472,20 @@ class Sejour implements Translatable
 ```php
 <?php
 
-// Creer traductions
+// Créer les traductions
 $sejour = new Sejour();
 $sejour->setTitre('Séjour en Corse');
 $sejour->setDescription('Découvrez la Corse...');
 $em->persist($sejour);
 $em->flush();
 
-// Ajouter traduction anglaise
+// Ajouter la traduction anglaise
 $sejour->setTranslatableLocale('en');
 $sejour->setTitre('Trip in Corsica');
 $sejour->setDescription('Discover Corsica...');
 $em->flush();
 
-// Recuperer traduction
+// Récupérer une traduction
 $sejour->setTranslatableLocale('en');
 $em->refresh($sejour);
 echo $sejour->getTitre(); // "Trip in Corsica"
@@ -505,10 +505,10 @@ $sejours = $query->getResult();
 # config/packages/stof_doctrine_extensions.yaml
 stof_doctrine_extensions:
     default_locale: fr
-    translation_fallback: true  # Fallback vers locale par defaut
+    translation_fallback: true  # Fallback vers la locale par défaut
 ```
 
-**Regle :** Utiliser pour les entites avec contenu multilingue (Sejour, Page, etc.).
+**Règle :** Utiliser pour les entités avec contenu multilingue (Séjour, Page, etc.).
 
 ---
 
@@ -571,19 +571,19 @@ foreach ($logs as $log) {
         $log->getUsername()
     );
 
-    print_r($log->getData()); // Donnees modifiees
+    print_r($log->getData()); // Données modifiées
 }
 
-// Revenir a une version precedente
+// Revenir à une version précédente
 $logRepo->revert($reservation, 3); // Version 3
 $em->flush();
 ```
 
-**Regle :** Utiliser pour les entites necessitant un audit trail (Reservation, etc.).
+**Règle :** Utiliser pour les entités nécessitant un audit trail (Reservation, etc.).
 
 ---
 
-## Trait combine recommande (AuditableEntity)
+## Trait combiné recommandé (AuditableEntity)
 
 ```php
 <?php
@@ -646,7 +646,7 @@ class Reservation
     // - updatedBy: ?string
     // - deletedAt: ?\DateTimeInterface
 
-    // + Getters/Setters associes
+    // + Getters/Setters associés
 }
 ```
 
@@ -836,14 +836,14 @@ final class SejourSlugTest extends KernelTestCase
 
 ---
 
-## Checklist nouvelle entite
+## Checklist nouvelle entité
 
-- [ ] `TimestampableEntity` trait ajoute (ou champs manuels createdAt/updatedAt)
-- [ ] `BlameableEntity` trait ajoute si modifiable par utilisateur
-- [ ] `SoftDeleteable` configure si donnees critiques
-- [ ] `Sluggable` configure si exposee via URL
-- [ ] `Translatable` configure si contenu multilingue
-- [ ] `Loggable` configure si audit trail requis
+- [ ] Trait `TimestampableEntity` ajouté (ou champs manuels createdAt/updatedAt)
+- [ ] Trait `BlameableEntity` ajouté si modifiable par l'utilisateur
+- [ ] `SoftDeleteable` configuré si données critiques
+- [ ] `Sluggable` configuré si exposée via URL
+- [ ] `Translatable` configuré si contenu multilingue
+- [ ] `Loggable` configuré si audit trail requis
 - [ ] Tests des behaviors inclus (timestampable, soft delete, slug)
 - [ ] `make quality` passe sans erreur
 
@@ -858,10 +858,10 @@ make console CMD="debug:config stof_doctrine_extensions"
 # Lister les filtres Doctrine
 make console CMD="doctrine:mapping:info"
 
-# Generer migration
+# Générer la migration
 make console CMD="doctrine:migrations:diff"
 
-# Executer migration
+# Exécuter la migration
 make db-migrate
 
 # Tests
@@ -873,26 +873,26 @@ make test-coverage
 
 ## Troubleshooting
 
-### Probleme : Slug non genere
+### Problème : slug non généré
 
-**Cause :** Listener Sluggable non configure ou champ source vide
+**Cause :** Listener Sluggable non configuré ou champ source vide
 
 **Solution :**
 ```php
-// Verifier que le champ source est rempli
+// Vérifier que le champ source est rempli
 $sejour->setTitre('Mon titre'); // AVANT persist
 
-// Verifier annotation
+// Vérifier l'attribut
 #[Gedmo\Slug(fields: ['titre'])]
 ```
 
-### Probleme : SoftDeleteable ne filtre pas
+### Problème : SoftDeleteable ne filtre pas
 
-**Cause :** Filtre desactive
+**Cause :** Filtre désactivé
 
 **Solution :**
 ```php
-// Verifier doctrine.yaml
+// Vérifier doctrine.yaml
 doctrine:
     orm:
         filters:
@@ -903,9 +903,9 @@ doctrine:
 $em->getFilters()->enable('softdeleteable');
 ```
 
-### Probleme : Blameable ne set pas l'utilisateur
+### Problème : Blameable ne définit pas l'utilisateur
 
-**Cause :** User value non configure
+**Cause :** Valeur utilisateur non configurée
 
 **Solution :**
 ```php
@@ -915,7 +915,7 @@ $blameableListener->setUserValue($user->getUserIdentifier());
 
 ---
 
-## References
+## Références
 
 - [StofDoctrineExtensionsBundle Documentation](https://symfony.com/bundles/StofDoctrineExtensionsBundle/current/index.html)
 - [Gedmo Doctrine Extensions](https://github.com/doctrine-extensions/doctrineextensions)

@@ -37,6 +37,7 @@ android/
 ios/
 └── {AppName}/
     ├── {ModuleName}.swift             # Module Swift
+    ├── {ModuleName}Bridge.m           # Enregistre le module et ses méthodes
     └── {ModuleName}-Bridging-Header.h # Header pour Obj-C bridge
 ```
 
@@ -76,7 +77,7 @@ export interface Spec extends TurboModule {
   getConstant(): string;
 
   // Méthodes asynchrones
-  authenticate(options: {[key: string]: unknown}): Promise<{[key: string]: unknown}>;
+  authenticate(options: {timeout?: number}): Promise<{success: boolean; data?: string; error?: string}>;
   isSupported(): Promise<boolean>;
 
   // Événements (Fabric EventEmitter)
@@ -117,7 +118,7 @@ Ajouter dans `package.json` la config Codegen :
 
 ```typescript
 // src/native/{ModuleName}/index.ts
-import { useEffect, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Native{ModuleName}, {ModuleName}EventEmitter } from './NativeModule';
 import type {
   {ModuleName}Result,
@@ -154,7 +155,7 @@ export function use{ModuleName}Events(
   useEffect(() => {
     const subscription = {ModuleName}EventEmitter.addListener(
       '{moduleName}Event',
-      onEvent
+      (event) => onEvent(event as {ModuleName}Event)
     );
 
     return () => {
@@ -353,11 +354,11 @@ class {ModuleName}Package : ReactPackage {
 ```
 
 ```kotlin
-// Ajouter dans MainApplication.kt
-override fun getPackages(): List<ReactPackage> =
-    PackageList(this).packages.apply {
-        add({ModuleName}Package())
-    }
+// MainApplication.kt : importer com.{package}.{modulename}.{ModuleName}Package,
+// puis ajouter le package dans la liste existante
+PackageList(this).packages.apply {
+    add({ModuleName}Package())
+}
 ```
 
 ### Étape 4 : Module iOS (Swift)
@@ -480,6 +481,12 @@ class {ModuleName}: RCTEventEmitter {
 // ios/{AppName}/{ModuleName}-Bridging-Header.h
 #import <React/RCTBridgeModule.h>
 #import <React/RCTEventEmitter.h>
+```
+
+```objc
+// ios/{AppName}/{ModuleName}Bridge.m
+#import <React/RCTBridgeModule.h>
+#import <React/RCTEventEmitter.h>
 
 // Exposer les méthodes à Objective-C
 @interface RCT_EXTERN_MODULE({ModuleName}, RCTEventEmitter)
@@ -585,6 +592,7 @@ Android (Kotlin) :
 
 iOS (Swift) :
 - ios/{AppName}/{ModuleName}.swift
+- ios/{AppName}/{ModuleName}Bridge.m
 - ios/{AppName}/{ModuleName}-Bridging-Header.h
 
 📝 API exposée :

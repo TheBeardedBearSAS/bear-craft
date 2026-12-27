@@ -1,4 +1,4 @@
-# Vérification Architecture Flutter
+# Flutter Architecture Check
 
 ## Arguments
 
@@ -10,82 +10,82 @@ $ARGUMENTS
 
 ## MISSION
 
-Tu es un expert Flutter chargé d'auditer l'architecture du projet selon les principes de Clean Architecture.
+You are a Flutter expert in charge of auditing the project architecture against Clean Architecture principles.
 
-### Étape 1 : Analyse de la structure du projet
+### Step 1: Project Structure Analysis
 
-- [ ] Identifier la structure des dossiers du projet
-- [ ] Localiser les fichiers `pubspec.yaml` et `analysis_options.yaml`
-- [ ] Référencer les règles depuis `/.claude/references/flutter/architecture.md`
-- [ ] Référencer les principes SOLID depuis `.claude/references/base/solid-principles.md`
+- [ ] Identify the project folder structure
+- [ ] Locate the `pubspec.yaml` and `analysis_options.yaml` files
+- [ ] Refer to the rules in `/.claude/references/flutter/architecture.md`
+- [ ] Refer to the SOLID principles in `.claude/references/base/solid-principles.md`
 
-### Étape 2 : Vérifications Architecture (25 points)
+### Step 2: Architecture Checks (25 points)
 
-#### 2.1 Organisation en couches Clean Architecture (10 points)
-- [ ] **Domain Layer** : Entités et cas d'usage isolés (0-4 pts)
-  - Vérifier `lib/domain/entities/` et `lib/domain/usecases/`
-  - Aucune dépendance vers data ou presentation
-  - Entités pures avec logique métier uniquement
-- [ ] **Data Layer** : Repositories, DataSources, Models (0-3 pts)
-  - Vérifier `lib/data/repositories/`, `lib/data/datasources/`, `lib/data/models/`
-  - Implémentation des interfaces du domain
-  - Séparation remote/local datasources
-- [ ] **Presentation Layer** : UI, States, BLoCs/Providers (0-3 pts)
-  - Vérifier `lib/presentation/pages/`, `lib/presentation/widgets/`, `lib/presentation/blocs/`
-  - Séparation logique UI/Business logic
-  - Widgets réutilisables dans `/widgets/common/`
+#### 2.1 Clean Architecture layer organization (10 points)
+- [ ] **Domain Layer**: Isolated entities and use cases (0-4 pts)
+  - Check `lib/domain/entities/` and `lib/domain/usecases/`
+  - No dependency on data or presentation
+  - Pure entities with business logic only
+- [ ] **Data Layer**: Repositories, DataSources, Models (0-3 pts)
+  - Check `lib/data/repositories/`, `lib/data/datasources/`, `lib/data/models/`
+  - Implementation of the domain interfaces
+  - Separate remote/local datasources
+- [ ] **Presentation Layer**: UI, States, BLoCs/Providers (0-3 pts)
+  - Check `lib/presentation/pages/`, `lib/presentation/widgets/`, `lib/presentation/blocs/`
+  - UI logic separated from business logic
+  - Reusable widgets in `/widgets/common/`
 
-#### 2.2 Injection de dépendances (5 points)
-- [ ] **Container DI** configuré (get_it, injectable, riverpod) (0-3 pts)
-- [ ] **Pas de new()** direct dans les widgets (0-2 pts)
-- [ ] Toutes les dépendances injectées via constructeur
+#### 2.2 Dependency injection (5 points)
+- [ ] **DI container** configured (get_it, injectable, riverpod) (0-3 pts)
+- [ ] **No direct new()** in widgets (0-2 pts)
+- [ ] All dependencies injected through the constructor
 
-#### 2.3 Séparation des responsabilités (5 points)
-- [ ] **Single Responsibility** : Une classe = une responsabilité (0-2 pts)
-- [ ] **Interface Segregation** : Interfaces petites et spécialisées (0-2 pts)
-- [ ] **Dependency Inversion** : Dépend d'abstractions, pas d'implémentations (0-1 pt)
+#### 2.3 Separation of concerns (5 points)
+- [ ] **Single Responsibility**: One class = one responsibility (0-2 pts)
+- [ ] **Interface Segregation**: Small, specialized interfaces (0-2 pts)
+- [ ] **Dependency Inversion**: Depends on abstractions, not implementations (0-1 pt)
 
-#### 2.4 Structure modulaire (5 points)
-- [ ] **Features isolées** : Code organisé par fonctionnalité (0-2 pts)
-- [ ] **Core/Shared** : Utilitaires communs séparés (0-2 pts)
-- [ ] **Pas de couplage** entre features (0-1 pt)
+#### 2.4 Modular structure (5 points)
+- [ ] **Isolated features**: Code organized by feature (0-2 pts)
+- [ ] **Core/Shared**: Common utilities kept separate (0-2 pts)
+- [ ] **No coupling** between features (0-1 pt)
 
-### Étape 3 : Calcul du score
+### Step 3: Score Calculation
 
 ```
-SCORE ARCHITECTURE = Total des points / 25
+ARCHITECTURE SCORE = Total points / 25
 
-Interprétation :
-✅ 20-25 pts : Architecture excellente
-⚠️ 15-19 pts : Architecture correcte, améliorations recommandées
-⚠️ 10-14 pts : Architecture à améliorer
-❌ 0-9 pts : Architecture problématique
+Interpretation:
+✅ 20-25 pts: Excellent architecture
+⚠️ 15-19 pts: Sound architecture, improvements recommended
+⚠️ 10-14 pts: Architecture needs improvement
+❌ 0-9 pts: Problematic architecture
 ```
 
-### Étape 4 : Rapport détaillé
+### Step 4: Detailed Report
 
-Génère un rapport avec :
+Generate a report with:
 
-#### 📊 SCORE ARCHITECTURE : XX/25
+#### 📊 ARCHITECTURE SCORE: XX/25
 
-#### ✅ Points forts
-- Liste des bonnes pratiques détectées
-- Exemples de code bien structuré
+#### ✅ Strengths
+- List of good practices detected
+- Examples of well-structured code
 
-#### ⚠️ Points d'attention
-- Violations détectées avec fichiers et lignes
-- Impact sur la maintenabilité
+#### ⚠️ Points to Watch
+- Violations detected, with files and lines
+- Impact on maintainability
 
-#### ❌ Violations critiques
-- Problèmes architecturaux majeurs
-- Couplage fort, dépendances circulaires
+#### ❌ Critical Violations
+- Major architectural problems
+- Tight coupling, circular dependencies
 
-#### 🎯 TOP 3 ACTIONS PRIORITAIRES
+#### 🎯 TOP 3 PRIORITY ACTIONS
 
-1. **[PRIORITÉ HAUTE]** Action la plus importante avec impact et effort estimé
-2. **[PRIORITÉ MOYENNE]** Deuxième action avec justification
-3. **[PRIORITÉ BASSE]** Troisième action pour amélioration continue
+1. **[HIGH PRIORITY]** Most important action, with estimated impact and effort
+2. **[MEDIUM PRIORITY]** Second action, with justification
+3. **[LOW PRIORITY]** Third action for continuous improvement
 
 ---
 
-**Note** : Ce rapport se concentre uniquement sur l'architecture. Pour un audit complet, utilisez `/bear-flutter:check all`.
+**Note**: This report focuses solely on architecture. For a complete audit, use `/bear-flutter:check all`.

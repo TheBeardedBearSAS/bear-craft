@@ -312,7 +312,7 @@ parameters:
 | 9 | Mixed type, strictest level (legacy) | — |
 | **10** | **Zero mixed, strict generics, strict comparisons** | [PHPStan 2.0 Blog](https://phpstan.org/blog/phpstan-2-0-released-level-10-elephpants) |
 
-**PHPStan Level 10** (PHPStan 2.0+) : zero `mixed` autorise, typage strict sur les generiques, comparaisons strictes enforces.
+**PHPStan Level 10** (PHPStan 2.0+) : zero `mixed` autorise, typage strict sur les génériques, comparaisons strictes enforces.
 
 ### Commands
 
@@ -491,7 +491,7 @@ test('user can login', function () {
 });
 ```
 
-### Architecture Tests (Pest 5 presets ameliores)
+### Architecture Tests (Pest 5 presets améliorés)
 
 ```php
 <?php
@@ -512,7 +512,7 @@ arch('value objects are readonly')
 ### Mutation Testing (Pest 5 + pest-plugin-mutate)
 
 ```bash
-# pest-plugin-mutate est une dependance de Pest 5 (Xdebug 3+ ou PCOV requis)
+# pest-plugin-mutate est une dépendance de Pest 5 (Xdebug 3+ ou PCOV requis)
 vendor/bin/pest --mutate
 ```
 

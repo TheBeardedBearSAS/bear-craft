@@ -145,7 +145,7 @@ app.Use(async (context, next) =>
 {
     context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
     context.Response.Headers.Append("X-Frame-Options", "DENY");
-    // X-XSS-Protection est déprécié — s'appuyer sur CSP Level 3
+    // X-XSS-Protection is deprecated — rely on CSP Level 3
     context.Response.Headers.Append("Referrer-Policy", "strict-origin-when-cross-origin");
     context.Response.Headers.Append(
         "Content-Security-Policy",

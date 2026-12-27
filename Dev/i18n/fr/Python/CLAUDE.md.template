@@ -11,12 +11,12 @@
 ### Structure du projet
 ```
 {{PROJECT_NAME}}/
-├── domain/              # Logique metier pure (aucune dependance)
-│   ├── entities/        # Entites metier
+├── domain/              # Logique métier pure (aucune dépendance)
+│   ├── entities/        # Entités métier
 │   ├── value_objects/   # Objets immuables
 │   └── repositories/    # Interfaces (Protocols)
 ├── application/         # Use cases
-│   ├── commands/        # Operations d'ecriture
+│   ├── commands/        # Operations d'écriture
 │   ├── queries/         # Operations de lecture
 │   └── services/        # Services applicatifs
 └── infrastructure/      # Adaptateurs techniques
@@ -28,17 +28,17 @@
 ## Pourquoi (Objectif & Organisation)
 
 ### Architecture: Clean/Hexagonale
-- **Domain**: Logique metier pure, Protocols pour abstractions
+- **Domain**: Logique métier pure, Protocols pour abstractions
 - **Application**: Orchestration des use cases
-- **Infrastructure**: Adaptateurs vers l'exterieur
+- **Infrastructure**: Adaptateurs vers l'extérieur
 
-Dependances: `Infrastructure -> Application -> Domain`
+Dépendances: `Infrastructure -> Application -> Domain`
 
 Voir `.claude/references/python/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Analyse avant code | Consulter `rules/01-workflow-analysis.md` |
 | Type hints | Obligatoires sur toutes fonctions publiques |
@@ -47,14 +47,14 @@ Voir `.claude/references/python/architecture.md` pour les patterns.
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
 make setup             # Configuration initiale
 make dev               # Lancer environnement dev
 make shell             # Shell dans container
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
 make lint              # Ruff
 make format            # ruff format + imports
@@ -65,20 +65,20 @@ make test-cov          # Tests avec couverture
 make quality           # Tous les checks
 ```
 
-### Base de donnees
+### Base de données
 ```bash
 make db-migrate        # Appliquer migrations
 make db-rollback       # Rollback
 make db-reset          # Reset complet
 ```
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
 2. **TDD** - Test first (pytest)
-3. **Qualite** - `make quality`
+3. **Qualité** - `make quality`
 4. **Commit** - Conventional Commits
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -87,10 +87,10 @@ make db-reset          # Reset complet
 | Standards | `.claude/references/python/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Cette section est preservee lors des mises a jour -->
 

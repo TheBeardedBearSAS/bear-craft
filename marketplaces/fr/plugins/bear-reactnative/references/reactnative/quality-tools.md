@@ -1,6 +1,6 @@
-# Quality Tools - ESLint, TypeScript, Prettier
+# Outils de qualité - ESLint, TypeScript, Prettier
 
-## ESLint Configuration
+## Configuration d'ESLint
 
 ### eslint.config.js
 
@@ -30,7 +30,7 @@ module.exports = defineConfig([
 ]);
 ```
 
-### package.json scripts
+### Scripts de package.json
 
 ```json
 {
@@ -46,7 +46,7 @@ module.exports = defineConfig([
 
 ---
 
-## Prettier Configuration
+## Configuration de Prettier
 
 ### .prettierrc.js
 
@@ -65,18 +65,18 @@ module.exports = {
 
 ## TypeScript
 
-### Strict Mode Benefits
+### Avantages du mode strict
 
-- Catch errors at compile time
-- Better IDE autocomplete
-- Safer refactoring
-- Self-documenting code
+- Détection des erreurs à la compilation
+- Meilleure autocomplétion dans l'IDE
+- Refactoring plus sûr
+- Code autodocumenté
 
 ---
 
 ## Pre-commit Hooks
 
-### Husky Setup
+### Installation de Husky
 
 ```bash
 npm install --save-dev husky lint-staged
@@ -107,14 +107,14 @@ npx lint-staged
 
 ---
 
-## Checklist Quality Tools
+## Checklist des outils de qualité
 
 - [ ] ESLint configuré et 0 errors
 - [ ] Prettier auto-format activé
-- [ ] TypeScript strict mode
+- [ ] Mode strict de TypeScript
 - [ ] Husky pre-commit hooks
 - [ ] Scripts npm pour lint/format
-- [ ] CI/CD checks quality
+- [ ] La CI/CD contrôle la qualité
 
 ---
 

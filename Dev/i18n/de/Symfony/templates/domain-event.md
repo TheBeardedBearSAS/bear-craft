@@ -1,22 +1,22 @@
 # Template: Domain Event (DDD)
 
-> **Pattern DDD** - Événement métier représentant un fait qui s'est produit
-> Reference: `.claude/references/symfony/architecture.md`
+> **DDD-Pattern** - Fachliches Ereignis, das eine eingetretene Tatsache darstellt
+> Referenz: `.claude/references/symfony/architecture.md`
 
-## Qu'est-ce qu'un Domain Event ?
+## Was ist ein Domain Event?
 
-Un Domain Event est:
-- ✅ **Immuable** (readonly class)
-- ✅ **Nommé au passé** (ReservationCreated, not CreateReservation)
-- ✅ **Porte les données nécessaires** (aggregate ID + contexte)
-- ✅ **Horodaté** (occurredOn timestamp)
-- ✅ **Publié par l'aggregate root**
+Ein Domain Event ist:
+- ✅ **Unveränderlich** (readonly class)
+- ✅ **In der Vergangenheitsform benannt** (ReservationCreated, not CreateReservation)
+- ✅ **Trägt die nötigen Daten** (aggregate ID + Kontext)
+- ✅ **Mit Zeitstempel** (occurredOn timestamp)
+- ✅ **Vom Aggregate Root veröffentlicht**
 
-**Pourquoi utiliser des Domain Events ?**
-- Découplage entre aggregates
-- Traçabilité (audit log)
-- Communication asynchrone (message bus)
-- Event Sourcing (optionnel)
+**Warum Domain Events verwenden?**
+- Entkopplung zwischen Aggregates
+- Nachvollziehbarkeit (Audit Log)
+- Asynchrone Kommunikation (Message Bus)
+- Event Sourcing (optional)
 
 ---
 
@@ -32,23 +32,23 @@ namespace App\Domain\Event;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Domain Event: [NomEvent]
+ * Domain Event: [NameEvent]
  *
- * Déclenché quand: [Condition de déclenchement]
+ * Wird ausgelöst, wenn: [Auslösebedingung]
  *
- * Portée: [Description de ce que représente cet événement]
+ * Bedeutung: [Beschreibung dessen, was dieses Ereignis darstellt]
  *
- * Subscribers potentiels:
- * - [Subscriber 1]: [Action effectuée]
- * - [Subscriber 2]: [Action effectuée]
+ * Mögliche Subscriber:
+ * - [Subscriber 1]: [Ausgeführte Aktion]
+ * - [Subscriber 2]: [Ausgeführte Aktion]
  */
-final readonly class [NomEvent]
+final readonly class [EventName]
 {
     private \DateTimeImmutable $occurredOn;
 
     public function __construct(
         private Uuid $aggregateId,
-        // Autres données du contexte...
+        // Weitere Kontextdaten...
     ) {
         $this->occurredOn = new \DateTimeImmutable();
     }
@@ -64,7 +64,7 @@ final readonly class [NomEvent]
     }
 
     /**
-     * Retourne les données de l'événement (pour sérialisation)
+     * Gibt die Ereignisdaten zurück (zur Serialisierung)
      *
      * @return array<string, mixed>
      */
@@ -73,7 +73,7 @@ final readonly class [NomEvent]
         return [
             'aggregate_id' => $this->aggregateId->toRfc4122(),
             'occurred_on' => $this->occurredOn->format(\DateTimeInterface::ATOM),
-            // Autres champs...
+            // Weitere Felder...
         ];
     }
 }
@@ -81,7 +81,7 @@ final readonly class [NomEvent]
 
 ---
 
-## Examples concrets Atoll Tourisme
+## Konkrete Beispiele von Acme Travel
 
 ### 1. ReservationCreated
 
@@ -98,14 +98,14 @@ use Symfony\Component\Uid\Uuid;
 /**
  * Domain Event: ReservationCreated
  *
- * Déclenché quand: Une nouvelle réservation est créée
+ * Wird ausgelöst, wenn: Eine neue Buchung angelegt wird
  *
- * Portée: Représente la création initiale d'une réservation
+ * Bedeutung: Stellt das erstmalige Anlegen einer Buchung dar
  *
- * Subscribers potentiels:
- * - ReservationNotificationSubscriber: Envoie email de confirmation client
- * - AdminNotificationSubscriber: Notifie l'admin d'une nouvelle réservation
- * - AuditLogSubscriber: Enregistre l'événement dans les logs
+ * Mögliche Subscriber:
+ * - ReservationNotificationSubscriber: Sendet dem Kunden eine Bestätigungs-E-Mail
+ * - AdminNotificationSubscriber: Benachrichtigt den Admin über eine neue Buchung
+ * - AuditLogSubscriber: Protokolliert das Ereignis in den Logs
  */
 final readonly class ReservationCreated
 {
@@ -181,7 +181,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
- * Subscriber: Notification client lors de la création d'une réservation
+ * Subscriber: Kundenbenachrichtigung beim Anlegen einer Buchung
  */
 final readonly class ReservationNotificationSubscriber implements EventSubscriberInterface
 {
@@ -201,7 +201,7 @@ final readonly class ReservationNotificationSubscriber implements EventSubscribe
 
     public function onReservationCreated(ReservationCreated $event): void
     {
-        // Récupérer la réservation complète
+        // Vollständige Buchung laden
         $reservation = $this->reservationRepository->find($event->getReservationId());
 
         if (!$reservation) {
@@ -211,10 +211,10 @@ final readonly class ReservationNotificationSubscriber implements EventSubscribe
             return;
         }
 
-        // Envoyer l'email de confirmation
+        // Bestätigungs-E-Mail senden
         $this->mailer->sendConfirmationClient($reservation);
 
-        $this->logger->info('Email de confirmation envoyé', [
+        $this->logger->info('Bestätigungs-E-Mail gesendet', [
             'reservation_id' => $reservation->getId()->toRfc4122(),
             'email' => $event->getEmailContact(),
         ]);
@@ -239,15 +239,15 @@ use Symfony\Component\Uid\Uuid;
 /**
  * Domain Event: ReservationConfirmed
  *
- * Déclenché quand: Le paiement d'une réservation est confirmé
+ * Wird ausgelöst, wenn: Die Zahlung einer Buchung bestätigt wird
  *
- * Portée: Représente la validation définitive de la réservation
+ * Bedeutung: Stellt die endgültige Bestätigung der Buchung dar
  *
- * Subscribers potentiels:
- * - ReservationConfirmedMailer: Envoie email de confirmation paiement
- * - SejourCapacityUpdater: Met à jour les places restantes
- * - InvoiceGenerator: Génère la facture PDF
- * - CalendarSynchronizer: Ajoute au calendrier partagé
+ * Mögliche Subscriber:
+ * - ReservationConfirmedMailer: Sendet eine E-Mail zur Zahlungsbestätigung
+ * - SejourCapacityUpdater: Aktualisiert die verbleibenden Plätze
+ * - InvoiceGenerator: Erzeugt die PDF-Rechnung
+ * - CalendarSynchronizer: Trägt in den gemeinsamen Kalender ein
  */
 final readonly class ReservationConfirmed
 {
@@ -325,14 +325,14 @@ use Symfony\Component\Uid\Uuid;
 /**
  * Domain Event: ReservationCancelled
  *
- * Déclenché quand: Une réservation est annulée
+ * Wird ausgelöst, wenn: Eine Buchung storniert wird
  *
- * Portée: Représente l'annulation d'une réservation (client ou admin)
+ * Bedeutung: Stellt die Stornierung einer Buchung dar (Kunde oder Admin)
  *
- * Subscribers potentiels:
- * - ReservationCancelledMailer: Envoie email d'annulation
- * - SejourCapacityUpdater: Libère les places réservées
- * - RefundProcessor: Traite le remboursement si applicable
+ * Mögliche Subscriber:
+ * - ReservationCancelledMailer: Sendet eine Stornierungs-E-Mail
+ * - SejourCapacityUpdater: Gibt die reservierten Plätze frei
+ * - RefundProcessor: Wickelt gegebenenfalls die Rückerstattung ab
  */
 final readonly class ReservationCancelled
 {
@@ -411,13 +411,13 @@ use Symfony\Component\Uid\Uuid;
 /**
  * Domain Event: ParticipantAdded
  *
- * Déclenché quand: Un participant est ajouté à une réservation
+ * Wird ausgelöst, wenn: Ein Teilnehmer zu einer Buchung hinzugefügt wird
  *
- * Portée: Représente l'ajout d'un participant (impact sur le prix)
+ * Bedeutung: Stellt das Hinzufügen eines Teilnehmers dar (wirkt sich auf den Preis aus)
  *
- * Subscribers potentiels:
- * - PriceRecalculationSubscriber: Recalcule le prix total
- * - ParticipantDataValidator: Valide les données RGPD
+ * Mögliche Subscriber:
+ * - PriceRecalculationSubscriber: Berechnet den Gesamtpreis neu
+ * - ParticipantDataValidator: Validiert die DSGVO-Daten
  */
 final readonly class ParticipantAdded
 {
@@ -488,9 +488,9 @@ final readonly class ParticipantAdded
 
 ---
 
-## Publication des événements (Event Dispatcher)
+## Veröffentlichung der Ereignisse (Event Dispatcher)
 
-### Configuration Symfony
+### Symfony-Konfiguration
 
 ```yaml
 # config/services.yaml
@@ -504,7 +504,7 @@ services:
     Symfony\Contracts\EventDispatcher\EventDispatcherInterface: '@event_dispatcher'
 ```
 
-### Dispatcher dans un service
+### Dispatcher in einem Service
 
 ```php
 <?php
@@ -529,10 +529,10 @@ final readonly class ReservationService
     {
         $reservation = new Reservation(...);
 
-        // Sauvegarder
+        // Speichern
         $this->reservationRepository->save($reservation, true);
 
-        // Publier les événements de domaine
+        // Domain Events veröffentlichen
         foreach ($reservation->pullDomainEvents() as $event) {
             $this->eventDispatcher->dispatch($event);
         }
@@ -542,7 +542,7 @@ final readonly class ReservationService
 }
 ```
 
-### Alternative: Event Listener Doctrine
+### Alternative: Doctrine Event Listener
 
 ```php
 <?php
@@ -556,7 +556,7 @@ use Doctrine\ORM\Events;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
- * Listener Doctrine: Publie automatiquement les domain events après persist
+ * Doctrine-Listener: Veröffentlicht Domain Events nach persist automatisch
  */
 #[AsEntityListener(event: Events::postPersist, entity: Reservation::class)]
 final readonly class ReservationDomainEventPublisher
@@ -568,7 +568,7 @@ final readonly class ReservationDomainEventPublisher
 
     public function postPersist(Reservation $reservation, PostPersistEventArgs $event): void
     {
-        // Publier tous les événements de domaine
+        // Alle Domain Events veröffentlichen
         foreach ($reservation->pullDomainEvents() as $domainEvent) {
             $this->eventDispatcher->dispatch($domainEvent);
         }
@@ -578,7 +578,7 @@ final readonly class ReservationDomainEventPublisher
 
 ---
 
-## Tests des Domain Events
+## Tests der Domain Events
 
 ```php
 <?php
@@ -669,15 +669,15 @@ class ReservationNotificationSubscriberTest extends KernelTestCase
 
 ---
 
-## Checklist Domain Event
+## Checkliste Domain Event
 
-- [ ] Classe `final readonly`
-- [ ] Nommé au passé (ReservationCreated, not CreateReservation)
-- [ ] Propriété `occurredOn` (timestamp)
-- [ ] Référence l'aggregate ID (Uuid)
-- [ ] Constructeur prend the entity complète
-- [ ] Méthode `toArray()` pour sérialisation
-- [ ] Pas de logique métier (juste des données)
-- [ ] Documentation du contexte et subscribers potentiels
-- [ ] Tests unitaires (création, sérialisation)
-- [ ] Tests d'intégration (subscribers)
+- [ ] Klasse `final readonly`
+- [ ] In der Vergangenheitsform benannt (ReservationCreated, not CreateReservation)
+- [ ] Property `occurredOn` (timestamp)
+- [ ] Referenziert die aggregate ID (Uuid)
+- [ ] Konstruktor erhält die vollständige Entität
+- [ ] Methode `toArray()` zur Serialisierung
+- [ ] Keine Fachlogik (nur Daten)
+- [ ] Kontext und mögliche Subscriber dokumentiert
+- [ ] Unit-Tests (Erzeugung, Serialisierung)
+- [ ] Integrationstests (Subscriber)

@@ -8,16 +8,16 @@ Les applications PHP doivent suivre la Clean Architecture avec une séparation c
 
 ```
 src/
-├── Domain/                    # Core business logic (no dependencies)
-│   ├── Entity/                # Business entities
-│   ├── ValueObject/           # Immutable value types
-│   ├── Repository/            # Repository interfaces (contracts)
-│   ├── Service/               # Domain services
-│   ├── Event/                 # Domain events
-│   └── Exception/             # Domain exceptions
+├── Domain/                    # Logique métier centrale (sans dépendances)
+│   ├── Entity/                # Entités métier
+│   ├── ValueObject/           # Types valeur immuables
+│   ├── Repository/            # Interfaces de repository (contrats)
+│   ├── Service/               # Services de domaine
+│   ├── Event/                 # Événements de domaine
+│   └── Exception/             # Exceptions de domaine
 │
-├── Application/               # Use cases & orchestration
-│   ├── UseCase/               # Application use cases
+├── Application/               # Cas d'usage et orchestration
+│   ├── UseCase/               # Cas d'usage applicatifs
 │   │   ├── User/
 │   │   │   ├── CreateUser/
 │   │   │   │   ├── CreateUserCommand.php
@@ -25,26 +25,26 @@ src/
 │   │   │   │   └── CreateUserResponse.php
 │   │   │   └── GetUser/
 │   │   └── Order/
-│   ├── DTO/                   # Data Transfer Objects
-│   ├── Service/               # Application services
-│   └── Exception/             # Application exceptions
+│   ├── DTO/                   # Objets de transfert de données
+│   ├── Service/               # Services applicatifs
+│   └── Exception/             # Exceptions applicatives
 │
-├── Infrastructure/            # External concerns
-│   ├── Persistence/           # Database implementations
-│   │   ├── Doctrine/          # Doctrine ORM repositories
-│   │   └── PDO/               # Raw PDO repositories
-│   ├── Http/                  # HTTP client implementations
-│   ├── Mailer/                # Email service implementations
-│   ├── Cache/                 # Cache implementations
-│   └── Queue/                 # Queue implementations
+├── Infrastructure/            # Préoccupations externes
+│   ├── Persistence/           # Implémentations de base de données
+│   │   ├── Doctrine/          # Repositories Doctrine ORM
+│   │   └── PDO/               # Repositories PDO bruts
+│   ├── Http/                  # Implémentations de clients HTTP
+│   ├── Mailer/                # Implémentations du service e-mail
+│   ├── Cache/                 # Implémentations de cache
+│   └── Queue/                 # Implémentations de files d'attente
 │
-└── Presentation/              # UI & API layer
-    ├── Controller/            # HTTP controllers
-    ├── Console/               # CLI commands
-    ├── Api/                   # API endpoints
+└── Presentation/              # Couche interface utilisateur et API
+    ├── Controller/            # Contrôleurs HTTP
+    ├── Console/               # Commandes CLI
+    ├── Api/                   # Endpoints de l'API
     │   ├── v1/
     │   └── v2/
-    └── Middleware/            # HTTP middleware
+    └── Middleware/            # Middleware HTTP
 ```
 
 ### 2. Règle de dépendance
@@ -54,17 +54,17 @@ src/
 │                   Presentation                       │
 │              (Controllers, Console)                  │
 └────────────────────────┬────────────────────────────┘
-                         │ depends on
+                         │ dépend de
 ┌────────────────────────▼────────────────────────────┐
 │                   Infrastructure                     │
 │         (Doctrine, PDO, HTTP Clients)                │
 └────────────────────────┬────────────────────────────┘
-                         │ depends on
+                         │ dépend de
 ┌────────────────────────▼────────────────────────────┐
 │                    Application                       │
 │           (Use Cases, Services, DTOs)                │
 └────────────────────────┬────────────────────────────┘
-                         │ depends on
+                         │ dépend de
 ┌────────────────────────▼────────────────────────────┐
 │                      Domain                          │
 │     (Entities, Value Objects, Interfaces)            │
@@ -596,21 +596,21 @@ final readonly class SendWelcomeEmailOnUserCreated
 
 ```
 project/
-├── public/                    # Document root
-│   └── index.php              # Single entry point
+├── public/                    # Racine web
+│   └── index.php              # Point d'entrée unique
 │
-├── src/                       # Application source code
+├── src/                       # Code source de l'application
 │   ├── Domain/
 │   ├── Application/
 │   ├── Infrastructure/
 │   └── Presentation/
 │
-├── config/                    # Configuration files
-│   ├── services.php           # DI container config
-│   ├── routes.php             # Route definitions
-│   └── packages/              # Package-specific config
+├── config/                    # Fichiers de configuration
+│   ├── services.php           # Configuration du conteneur de dépendances
+│   ├── routes.php             # Définition des routes
+│   └── packages/              # Configuration propre à chaque package
 │
-├── tests/                     # Test suite
+├── tests/                     # Suite de tests
 │   ├── Unit/
 │   │   ├── Domain/
 │   │   └── Application/
@@ -619,16 +619,16 @@ project/
 │   └── Functional/
 │       └── Presentation/
 │
-├── var/                       # Generated files (gitignored)
+├── var/                       # Fichiers générés (ignorés par git)
 │   ├── cache/
 │   └── log/
 │
-├── vendor/                    # Composer dependencies
+├── vendor/                    # Dépendances Composer
 │
-├── composer.json              # Dependency management
-├── phpunit.xml                # PHPUnit configuration
-├── phpstan.neon               # PHPStan configuration
-└── .php-cs-fixer.php          # PHP-CS-Fixer config
+├── composer.json              # Gestion des dépendances
+├── phpunit.xml                # Configuration PHPUnit
+├── phpstan.neon               # Configuration PHPStan
+└── .php-cs-fixer.php          # Configuration PHP-CS-Fixer
 ```
 
 ## Design patterns

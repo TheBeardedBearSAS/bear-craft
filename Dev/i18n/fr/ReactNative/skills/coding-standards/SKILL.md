@@ -5,6 +5,6 @@ description: Standards de Codage React Native - TypeScript. Use when reviewing c
 
 # Standards de Codage React Native - TypeScript
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ../../references/reactnative/coding-standards.md for detailed documentation.
+Voir ../../references/reactnative/coding-standards.md pour la documentation détaillée.

@@ -122,7 +122,7 @@ final readonly class [NomValueObject]
 
 ---
 
-## Exemples concrets Atoll Tourisme
+## Exemples concrets Acme Travel
 
 ### 1. Money - Montant en euros
 

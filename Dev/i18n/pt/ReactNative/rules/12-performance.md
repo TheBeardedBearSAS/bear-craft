@@ -6,7 +6,7 @@ As performances são críticas para a experiência do usuário móvel. Meta: **6
 
 ---
 
-## Hermes Engine
+## Motor Hermes
 
 > **Hermes é o motor JavaScript PADRÃO desde o RN 0.70.** Não há nada para ativar. Desde o RN 0.84, o Hermes V1 (motor reescrito) é entregue por padrão. Remover qualquer configuração `enableHermes` ou `jsEngine: "hermes"` herdada — ela está obsoleta.
 
@@ -354,12 +354,13 @@ Animated.timing(fadeAnim, {
 ### 2. React Native Reanimated
 
 ```bash
-npx expo install react-native-reanimated
+npx expo install react-native-reanimated react-native-worklets
 ```
 
 ```typescript
-// hooks/useAnimatedValue.ts
-import { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+// components/AnimatedBox.tsx
+import { Button, StyleSheet, View } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 
 export const AnimatedBox = () => {
   const offset = useSharedValue(0);
@@ -377,10 +378,14 @@ export const AnimatedBox = () => {
   return (
     <View>
       <Animated.View style={[styles.box, animatedStyles]} />
-      <Button onPress={handlePress}>Mover</Button>
+      <Button title="Mover" onPress={handlePress} />
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  box: { width: 100, height: 100, backgroundColor: 'tomato' },
+});
 ```
 
 ### 3. LayoutAnimation
@@ -428,7 +433,7 @@ npx react-native-bundle-visualizer
 npx expo export --clear
 ```
 
-### 2. Code Splitting
+### 2. Divisão de código
 
 ```typescript
 // Carregamento lazy de telas
@@ -738,7 +743,7 @@ if (__DEV__ && Platform.OS !== 'web') {
 ### Bundle
 - [ ] Hermes V1 ativo por padrão (RN 0.84+) — nenhuma configuração necessária
 - [ ] Sem flag obsoleto `enableHermes` ou `jsEngine: "hermes"`
-- [ ] Code splitting
+- [ ] Divisão de código
 - [ ] Dependências mínimas
 - [ ] Bundle < 10MB
 

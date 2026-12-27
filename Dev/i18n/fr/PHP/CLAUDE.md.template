@@ -10,14 +10,14 @@
 ### Structure du projet
 ```
 src/
-├── Domain/               # Logique metier (AUCUNE dependance externe)
-│   ├── Entity/           # Entites avec comportement
+├── Domain/               # Logique métier (AUCUNE dépendance externe)
+│   ├── Entity/           # Entités avec comportement
 │   ├── ValueObject/      # Types immuables
 │   ├── Event/            # Domain events
 │   └── Repository/       # Interfaces (contrats)
 ├── Application/          # Use cases (CQRS)
 │   ├── UseCase/
-│   │   ├── Command/      # Operations d'ecriture
+│   │   ├── Command/      # Operations d'écriture
 │   │   └── Query/        # Operations de lecture
 │   └── DTO/              # Data Transfer Objects
 ├── Infrastructure/       # Concerns externes
@@ -30,16 +30,16 @@ src/
 ## Pourquoi (Objectif & Organisation)
 
 ### Architecture: Clean Architecture + CQRS
-- **Domain**: Logique metier pure, interfaces pour inversion
+- **Domain**: Logique métier pure, interfaces pour inversion
 - **Application**: Orchestration des use cases
 - **Infrastructure**: Implementations techniques
 - **Presentation**: Adaptateur HTTP
 
 Voir `.claude/references/php/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Analyse avant code | Consulter `rules/01-workflow-analysis.md` |
 | strict_types | `declare(strict_types=1)` partout |
@@ -48,13 +48,13 @@ Voir `.claude/references/php/architecture.md` pour les patterns.
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
 composer install           # Installation
 {{CACHE_CLEAR_COMMAND}}    # Clear cache
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
 vendor/bin/phpstan analyse          # Analyse statique
 vendor/bin/php-cs-fixer fix         # Fix code style
@@ -63,20 +63,20 @@ vendor/bin/phpunit --coverage-html  # Coverage
 composer quality                    # Full check
 ```
 
-### Base de donnees
+### Base de données
 ```bash
-{{MIGRATION_CREATE_COMMAND}}   # Creer migration
+{{MIGRATION_CREATE_COMMAND}}   # Créer migration
 {{MIGRATION_RUN_COMMAND}}      # Executer migrations
 {{MIGRATION_ROLLBACK_COMMAND}} # Rollback
 ```
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
 2. **TDD** - Test first (PHPUnit/Pest)
-3. **Qualite** - `composer quality`
+3. **Qualité** - `composer quality`
 4. **Commit** - Conventional Commits
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -85,10 +85,10 @@ composer quality                    # Full check
 | Standards | `.claude/references/php/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Cette section est preservee lors des mises a jour -->
 

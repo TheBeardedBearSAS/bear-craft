@@ -3,7 +3,7 @@
 > **Audit de sécurité et conformité RGPD** - À vérifier avant chaque release
 > Référence: `.claude/references/symfony/security.md`
 
-## Contexte Atoll Tourisme
+## Contexte Acme Travel
 
 **Données personnelles collectées:**
 - Participants: Nom, prénom, date de naissance
@@ -64,7 +64,7 @@ class Participant
 **Tester le chiffrement:**
 ```bash
 # Se connecter à la BDD
-docker compose exec db mysql -u root -p atoll
+docker compose exec db mysql -u root -p acme
 
 # Vérifier que les données sont chiffrées
 SELECT nom, prenom FROM participant LIMIT 1;
@@ -404,7 +404,7 @@ nelmio_security:
 **Tester les headers:**
 ```bash
 # Vérifier les headers de sécurité
-curl -I https://atoll-tourisme.com
+curl -I https://example.com
 
 # Attendu:
 # ✅ X-Frame-Options: DENY
@@ -434,7 +434,7 @@ curl -I https://atoll-tourisme.com
 security:
     password_hashers:
         App\Entity\User:
-            algorithm: auto  # ✅ Bcrypt/Argon2
+            algorithm: sodium  # ✅ Argon2id
 
     firewalls:
         main:
@@ -459,11 +459,11 @@ security:
 ```
 
 **Checklist Authentification:**
-- [ ] Mots de passe hashés (Bcrypt/Argon2, pas MD5)
+- [ ] Mots de passe hashés (Argon2id, pas MD5)
 - [ ] CSRF activé sur login/logout
 - [ ] Remember-me secure (HTTPS only, httponly)
 - [ ] Rate limiting sur login (contre brute-force)
-- [ ] Politique mot de passe fort (min 12 caractères)
+- [ ] Politique mot de passe fort (min 15 caractères, 8 avec MFA, liste de blocage, sans règle de complexité)
 - [ ] 2FA recommandé pour admin
 
 **Checklist Autorisation:**
@@ -874,7 +874,7 @@ public function testSqlInjectionProtectionInSearch(): void
 - [ ] SQL Injection impossible (Doctrine ORM)
 - [ ] Security headers configurés (CSP, HSTS, etc.)
 - [ ] HTTPS forcé
-- [ ] Authentification sécurisée (Bcrypt/Argon2)
+- [ ] Authentification sécurisée (Argon2id)
 - [ ] Rate limiting sur login
 - [ ] Pas de secrets committed (.env)
 - [ ] Dépendances à jour (composer audit)

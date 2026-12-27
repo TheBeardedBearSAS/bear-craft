@@ -24,7 +24,7 @@ nvm alias default 22
 
 > Node-Versionen < 22 werden mit RN 0.88 nicht mehr unterstützt. Vor der Migration aktualisieren.
 
-### React Native Gesture Handler 3.0.0 — Breaking Changes
+### React Native Gesture Handler 3.0.0 — Breaking Changes (inkompatible Änderungen)
 
 RNGH 3.0.0 führt Breaking Changes mit RN 0.85 ein:
 

@@ -5,6 +5,6 @@ description: Estándares de Codificación React TypeScript. Use when reviewing c
 
 # Estándares de Codificación React TypeScript
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/react/coding-standards.md for detailed documentation.
+Consulte ../../references/react/coding-standards.md para la documentación detallada.

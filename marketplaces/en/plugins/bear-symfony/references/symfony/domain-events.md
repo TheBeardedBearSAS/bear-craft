@@ -1,10 +1,10 @@
-# Règle 06 : Domain Events
+# Rule 06: Domain Events
 
-## Définition
+## Definition
 
-Un **Domain Event** représente quelque chose qui s'est passé dans le domaine et qui intéresse d'autres parties du système.
+A **Domain Event** represents something that happened in the domain and that matters to other parts of the system.
 
-## Structure d'un Event
+## Structure of an Event
 
 ```php
 <?php
@@ -48,10 +48,10 @@ final readonly class ClientCreated implements DomainEvent
 }
 ```
 
-## Enregistrement des Events
+## Recording Events
 
 ```php
-// Dans l'Aggregate Root
+// In the Aggregate Root
 class Client extends AggregateRoot
 {
     public function activate(): void
@@ -101,10 +101,10 @@ final readonly class SendWelcomeEmailOnClientCreated
 }
 ```
 
-## Dispatch des Events
+## Dispatching Events
 
 ```php
-// Dans le Command Handler
+// In the Command Handler
 final class CreateClientHandler
 {
     public function __invoke(CreateClientCommand $command): void
@@ -112,7 +112,7 @@ final class CreateClientHandler
         $client = Client::create(...);
         $this->repository->save($client);
 
-        // Dispatcher tous les événements
+        // Dispatch all events
         foreach ($client->releaseEvents() as $event) {
             $this->eventBus->dispatch($event);
         }
@@ -147,13 +147,13 @@ $this->entityManager->wrapInTransaction(function () use ($client): void {
 
 Create the table beforehand (`messenger:setup-transports`) and disable `auto_setup`. Handlers must be idempotent (a message can be delivered more than once).
 
-## Checklist Domain Events
+## Domain Events Checklist
 
-- [ ] Classe `final readonly`
+- [ ] `final readonly` class
 - [ ] Implements `DomainEvent`
-- [ ] Nom au passé (`ClientCreated`, `EmailUpdated`)
-- [ ] Contient données minimales nécessaires
+- [ ] Past-tense name (`ClientCreated`, `EmailUpdated`)
+- [ ] Contains the minimum required data
 - [ ] `occurredOn` timestamp
-- [ ] Méthode `toArray()` pour serialization
-- [ ] Handler dans Application layer
-- [ ] Async via Symfony Messenger si approprié
+- [ ] `toArray()` method for serialization
+- [ ] Handler in the Application layer
+- [ ] Async through Symfony Messenger if appropriate

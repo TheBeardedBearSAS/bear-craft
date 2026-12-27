@@ -1,10 +1,10 @@
 ---
 name: coding-standards
-description: Flutter/Dart Coding Standards. Use when reviewing code style or formatting.
+description: Flutter/Dart Coding-Standards. Use when reviewing code style or formatting.
 ---
 
-# Flutter/Dart Coding Standards
+# Flutter/Dart Coding-Standards
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/flutter/coding-standards.md for detailed documentation.
+Ausführliche Dokumentation siehe ${CLAUDE_PLUGIN_ROOT}/references/flutter/coding-standards.md.

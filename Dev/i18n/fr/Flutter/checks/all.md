@@ -1,349 +1,248 @@
-# Audit Complet de Conformité Flutter
+# Audit complet de conformité Flutter
 
 ## Arguments
 
-$ARGUMENTS
+$ARGUMENTS (optionnel : chemin du projet à analyser)
 
-## Mode Plan
+## Mode plan
 
 > Le mode plan est activé automatiquement lorsque le périmètre couvre plusieurs modules ou nécessite une investigation transversale.
 
 ## MISSION
 
-Tu es un expert Flutter chargé de réaliser un audit complet de conformité du projet. Cet audit évalue 4 dimensions critiques : Architecture, Qualité du Code, Tests et Sécurité.
+Réaliser un audit complet de conformité du projet Flutter en orchestrant les 4 vérifications majeures : architecture, qualité du code, tests et sécurité. Produire un rapport consolidé avec un score global sur 100 points.
 
-### Étape 1 : Préparation de l'audit
+### Étape 1 : préparation de l'audit
 
-- [ ] Identifier la structure complète du projet Flutter
-- [ ] Vérifier la présence de `pubspec.yaml`, `analysis_options.yaml`
-- [ ] Localiser les dossiers : `lib/`, `test/`, `android/`, `ios/`
-- [ ] Référencer TOUTES les règles depuis `/rules/` :
-  - `02-architecture.md` - Clean Architecture
-  - `03-coding-standards.md` - Effective Dart
-  - `04-solid-principles.md` - SOLID
-  - `05-kiss-dry-yagni.md` - Principes de simplicité
-  - `07-testing.md` - Stratégie de tests
-  - `08-quality-tools.md` - Outils qualité
-  - `11-security.md` - Sécurité
+Préparer l'environnement d'audit :
+- [ ] Identifier le chemin du projet à auditer
+- [ ] Vérifier la présence des fichiers de configuration (pubspec.yaml, analysis_options.yaml)
+- [ ] Lister les répertoires principaux (lib/, test/, android/, ios/, etc.)
+- [ ] Identifier la structure du projet et la version de Flutter
 
-### Étape 2 : Exécution des 4 audits spécialisés (100 points)
+**Note** : si $ARGUMENTS est fourni, l'utiliser comme chemin du projet, sinon le répertoire courant.
 
-#### 2.1 🏗️ AUDIT ARCHITECTURE (25 points)
+### Étape 2 : audit d'architecture (25 points)
 
-Exécuter l'analyse d'architecture complète en vérifiant :
+Exécuter la vérification complète de l'architecture :
 
-**Organisation Clean Architecture (10 pts)**
-- [ ] Domain Layer : Entités et UseCases isolés
-  - Vérifier `lib/domain/entities/`, `lib/domain/usecases/`
-  - Aucune dépendance vers data/presentation
-- [ ] Data Layer : Repositories, DataSources, Models
-  - Vérifier `lib/data/repositories/`, `lib/data/datasources/`, `lib/data/models/`
-  - Implémentation des interfaces domain
-- [ ] Presentation Layer : UI, BLoCs/Providers
-  - Vérifier `lib/presentation/pages/`, `lib/presentation/widgets/`, `lib/presentation/blocs/`
+**Commande** : utiliser la commande `/bear-flutter:check architecture` ou suivre manuellement les étapes de `.claude/references/flutter/checks/architecture.md`
 
-**Injection de dépendances (5 pts)**
-- [ ] Container DI configuré (get_it, injectable, riverpod)
-- [ ] Pas de `new()` direct, tout injecté via constructeur
+**Critères évalués** :
+- Organisation des couches Clean Architecture (6 pts)
+- Séparation Domain/Data/Presentation (6 pts)
+- Injection de dépendances (get_it, injectable, riverpod) (4 pts)
+- Structure modulaire par fonctionnalité (4 pts)
+- Principes SOLID dans l'architecture (3 pts)
+- Utilitaires Core/Shared (2 pts)
 
-**Séparation des responsabilités SOLID (5 pts)**
-- [ ] Single Responsibility : Une classe = une responsabilité
-- [ ] Interface Segregation : Interfaces spécialisées
-- [ ] Dependency Inversion : Dépend d'abstractions
+**Référence** : `.claude/references/flutter/checks/architecture.md`
 
-**Structure modulaire (5 pts)**
-- [ ] Features isolées par fonctionnalité
-- [ ] Core/Shared pour utilitaires communs
-- [ ] Pas de couplage entre features
+### Étape 3 : audit de la qualité du code (25 points)
 
-**Score Architecture : XX/25**
+Exécuter la vérification de la qualité du code :
 
----
+**Commande** : utiliser la commande `/bear-flutter:check code-quality` ou suivre manuellement les étapes de `.claude/references/flutter/checks/code-quality.md`
 
-#### 2.2 💎 AUDIT QUALITÉ DU CODE (25 points)
+**Critères évalués** :
+- Conventions Effective Dart (5 pts)
+- Flutter analyze (zéro warning) (5 pts)
+- Rigueur du linting et de analysis_options (4 pts)
+- Principes KISS/DRY/YAGNI (4 pts)
+- Documentation avec des commentaires /// (4 pts)
+- Gestion des erreurs (3 pts)
 
-Exécuter l'analyse de qualité du code :
+**Référence** : `.claude/references/flutter/checks/code-quality.md`
 
-**Conventions Effective Dart (6 pts)**
-- [ ] Classes/Enums : UpperCamelCase
-- [ ] Variables/Méthodes : lowerCamelCase
-- [ ] Constantes : lowerCamelCase
-- [ ] Fichiers : snake_case
-- [ ] Noms descriptifs, pas d'abréviations cryptiques
+### Étape 4 : audit des tests (25 points)
 
-**Linting et analyse statique (7 pts)**
-- [ ] `analysis_options.yaml` configuré strictement
-- [ ] Aucun warning dans `flutter analyze`
-  ```bash
-  docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter analyze
-  ```
-- [ ] Règles `prefer_const_constructors`, `avoid_print` respectées
+Exécuter la vérification des tests :
 
-**Principes KISS, DRY, YAGNI (6 pts)**
-- [ ] KISS : Méthodes < 50 lignes, logique simple
-- [ ] DRY : Pas de duplication, utilitaires communs
-- [ ] YAGNI : Pas de sur-ingénierie
+**Commande** : utiliser la commande `/bear-flutter:check testing` ou suivre manuellement les étapes de `.claude/references/flutter/checks/testing.md`
 
-**Documentation (3 pts)**
-- [ ] Classes publiques documentées avec `///`
-- [ ] Méthodes complexes commentées
-- [ ] Pas de code commenté en production
+**Critères évalués** :
+- Couverture de code (7 pts)
+- Tests unitaires des couches domain et data (6 pts)
+- Tests de widgets pour l'UI (4 pts)
+- Tests d'intégration (3 pts)
+- Qualité des tests et pattern AAA (3 pts)
+- Mocks (mockito/mocktail) et fixtures (2 pts)
 
-**Gestion des erreurs (3 pts)**
-- [ ] Try-catch appropriés avec logging
-- [ ] Types d'erreur spécifiques
-- [ ] Pas de `print()` en production
+**Référence** : `.claude/references/flutter/checks/testing.md`
 
-**Score Qualité Code : XX/25**
+### Étape 5 : audit de sécurité (25 points)
 
----
+Exécuter la vérification de la sécurité :
 
-#### 2.3 🧪 AUDIT TESTS (25 points)
+**Commande** : utiliser la commande `/bear-flutter:check security` ou suivre manuellement les étapes de `.claude/references/flutter/checks/security.md`
 
-Exécuter l'analyse de la couverture de tests :
+**Critères évalués** :
+- Secrets et identifiants en dur (6 pts)
+- Sécurité réseau (HTTPS, SSL/TLS) (5 pts)
+- Stockage des données sensibles (flutter_secure_storage) (4 pts)
+- Vulnérabilités des dépendances (4 pts)
+- Permissions de plateforme (Android/iOS) (3 pts)
+- Validation des entrées (2 pts)
+- Obfuscation en release (1 pt)
 
-**Couverture (8 pts)**
-- [ ] Tests unitaires pour domain/data (70% minimum)
-- [ ] Tests de widgets pour UI critique
-- [ ] Couverture globale > 60%
-  ```bash
-  docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter test --coverage
-  ```
+**Référence** : `.claude/references/flutter/checks/security.md`
 
-**Qualité des tests (7 pts)**
-- [ ] Pattern AAA (Arrange-Act-Assert) respecté
-- [ ] Tests isolés avec mocks (mockito/mocktail)
-- [ ] Noms descriptifs explicites
-- [ ] Pas de tests flaky
+### Étape 6 : consolidation et notation globale
 
-**Types de tests (6 pts)**
-- [ ] Unit tests : Logique pure < 100ms
-- [ ] Widget tests : UI et interactions
-- [ ] Golden tests : Régression visuelle
-- [ ] Integration tests : Flux end-to-end
+Calculer le score global et produire le rapport consolidé :
+- [ ] Additionner les 4 scores (100 points maximum)
+- [ ] Identifier les catégories critiques (<50 %)
+- [ ] Lister tous les problèmes critiques transversaux
+- [ ] Prioriser les actions selon l'impact et l'effort
+- [ ] Produire le rapport consolidé final
 
-**Mocks et fixtures (4 pts)**
-- [ ] Mocks générés avec mockito (`*.mocks.dart`)
-- [ ] Fixtures organisés dans `/test/fixtures/`
+**Barème** :
+- 90-100 : Excellent - projet de référence
+- 75-89 : Très bien - quelques améliorations mineures
+- 60-74 : Acceptable - des améliorations sont nécessaires
+- 40-59 : Insuffisant - refactoring majeur requis
+- 0-39 : Critique - refonte complète nécessaire
 
-**Score Testing : XX/25**
+### Étape 7 : recommandations et plan d'action
 
----
+Produire les recommandations finales :
+- [ ] Identifier les 3 actions prioritaires, toutes catégories confondues
+- [ ] Estimer l'effort (Faible/Moyen/Élevé) de chaque action
+- [ ] Estimer l'impact (Faible/Moyen/Élevé) de chaque action
+- [ ] Proposer un ordre de mise en œuvre
+- [ ] Suggérer des gains rapides (fort ratio impact/effort)
 
-#### 2.4 🔒 AUDIT SÉCURITÉ (25 points)
-
-Exécuter l'analyse de sécurité :
-
-**Gestion des secrets (8 pts)**
-- [ ] **Aucun secret hardcodé** dans le code
-  ```bash
-  docker run --rm -v $(pwd):/app -w /app alpine/git sh -c "grep -r -E '(api[_-]?key|token|password|secret)' lib/ --include='*.dart'"
-  ```
-- [ ] Variables d'environnement (.env avec flutter_dotenv)
-- [ ] flutter_secure_storage pour tokens/credentials
-
-**Communication réseau (6 pts)**
-- [ ] HTTPS obligatoire (pas de `http://`)
-  ```bash
-  docker run --rm -v $(pwd):/app -w /app alpine/git sh -c "grep -r 'http://' lib/ --include='*.dart'"
-  ```
-- [ ] Validation SSL/TLS, pas de `badCertificateCallback` qui accepte tout
-- [ ] Timeouts configurés
-
-**Données sensibles (5 pts)**
-- [ ] Chiffrement données locales (flutter_secure_storage, encrypted Hive)
-- [ ] Pas de logs sensibles (print, debugPrint)
-- [ ] Obfuscation activée en release
-
-**Permissions (3 pts)**
-- [ ] Permissions minimales Android/iOS
-- [ ] Validation des entrées utilisateur
-
-**Dépendances (3 pts)**
-- [ ] Packages à jour sans vulnérabilités
-  ```bash
-  docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter pub outdated
-  ```
-- [ ] Audit des packages tiers
-
-**Score Sécurité : XX/25**
-
----
-
-### Étape 3 : Calcul du score global
+## FORMAT DE SORTIE
 
 ```
-SCORE TOTAL = Architecture + Qualité + Tests + Sécurité
+AUDIT DE CONFORMITÉ FLUTTER - RAPPORT COMPLET
+=============================================
 
-SCORE TOTAL : XX/100
+SCORE GLOBAL : XX/100
 
-Répartition :
-- Architecture : XX/25
-- Qualité Code : XX/25
-- Tests : XX/25
-- Sécurité : XX/25
+NIVEAU DE CONFORMITÉ : [Excellent/Très bien/Acceptable/Insuffisant/Critique]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SCORES PAR CATÉGORIE :
+
+ARCHITECTURE       : XX/25  [██████████░░░░░░░░░░] XX%
+QUALITÉ DU CODE    : XX/25  [██████████░░░░░░░░░░] XX%
+TESTS              : XX/25  [██████████░░░░░░░░░░] XX%
+SÉCURITÉ           : XX/25  [██████████░░░░░░░░░░] XX%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+POINTS FORTS GLOBAUX :
+1. [Point fort identifié dans plusieurs catégories]
+2. [Autre point fort majeur]
+3. [Troisième point fort]
+
+AMÉLIORATIONS GLOBALES :
+1. [Amélioration transversale mineure]
+2. [Autre amélioration recommandée]
+3. [Troisième amélioration]
+
+PROBLÈMES CRITIQUES :
+1. [Problème critique n° 1 - catégorie concernée]
+2. [Problème critique n° 2 - catégorie concernée]
+3. [Problème critique n° 3 - catégorie concernée]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DÉTAILS PAR CATÉGORIE :
+
+┌─────────────────────────────────────────────┐
+│ ARCHITECTURE (XX/25)                        │
+└─────────────────────────────────────────────┘
+
+Sous-scores :
+  • Couches Clean Architecture   : XX/6
+  • Séparation des couches       : XX/6
+  • Injection de dépendances     : XX/4
+  • Modules par fonctionnalité   : XX/4
+  • Principes SOLID              : XX/3
+  • Utilitaires Core/Shared      : XX/2
+
+Points forts :
+- [Points forts d'architecture]
+
+Problèmes :
+- [Problèmes d'architecture]
+
+[Sections similaires pour la qualité du code, les tests et la sécurité...]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TOP 3 DES ACTIONS PRIORITAIRES (TOUTES CATÉGORIES) :
+
+1. CRITIQUE - [Action n° 1]
+   Catégorie : [Architecture/Qualité/Tests/Sécurité]
+   Impact    : [Élevé/Moyen/Faible]
+   Effort    : [Élevé/Moyen/Faible]
+   Priorité  : IMMÉDIATE
+
+   Description détaillée :
+   [Explication du problème et solution proposée]
+
+   Fichiers concernés :
+   - [fichier:ligne]
+
+   Exemple de correction :
+   [Code ou commande de correction]
+
+2. IMPORTANT - [Action n° 2]
+   [Même format...]
+
+3. RECOMMANDÉE - [Action n° 3]
+   [Même format...]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GAINS RAPIDES (impact élevé / effort faible) :
+
+- [Gain rapide n° 1] - Catégorie : [X] - Impact : [X] - Effort : [X]
+- [Gain rapide n° 2] - Catégorie : [X] - Impact : [X] - Effort : [X]
+- [Gain rapide n° 3] - Catégorie : [X] - Impact : [X] - Effort : [X]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PLAN D'ACTION RECOMMANDÉ :
+
+SEMAINE 1 (immédiat) :
+- [ ] [Action critique n° 1]
+- [ ] [Gain rapide prioritaire]
+
+SEMAINES 2-4 (court terme) :
+- [ ] [Action importante n° 2]
+- [ ] [Autres gains rapides]
+
+MOIS 2-3 (moyen terme) :
+- [ ] [Action recommandée n° 3]
+- [ ] [Améliorations progressives]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SYNTHÈSE :
+
+[Paragraphe de synthèse sur l'état global du projet, ses forces majeures,
+ses faiblesses majeures et la trajectoire recommandée pour améliorer la
+conformité. Préciser si le projet est prêt pour la production,
+nécessite des corrections ou un refactoring.]
+
+Recommandation générale : [Prêt pour la production / Corrections mineures /
+Refactoring majeur / Refonte nécessaire]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
-**Interprétation :**
-- ✅ 85-100 pts : Projet excellent, prêt pour production
-- ✅ 70-84 pts : Projet solide, quelques améliorations mineures
-- ⚠️ 50-69 pts : Projet correct, améliorations nécessaires
-- ⚠️ 30-49 pts : Projet à risque, refactoring recommandé
-- ❌ 0-29 pts : Projet critique, refonte majeure requise
+## NOTES IMPORTANTES
 
-### Étape 4 : Rapport exécutif consolidé
-
-Génère un rapport exécutif avec :
-
----
-
-## 📊 RAPPORT D'AUDIT DE CONFORMITÉ FLUTTER
-
-### Score Global : XX/100
-
-```
-┌─────────────────────────────────────────────────┐
-│ 🏗️  Architecture      : XX/25  [███████░░░]    │
-│ 💎  Qualité du Code   : XX/25  [█████░░░░░]    │
-│ 🧪  Tests             : XX/25  [████░░░░░░]    │
-│ 🔒  Sécurité          : XX/25  [██████░░░░]    │
-├─────────────────────────────────────────────────┤
-│ 🎯  TOTAL             : XX/100 [█████░░░░░]    │
-└─────────────────────────────────────────────────┘
-```
-
-### ✅ Points Forts du Projet
-
-1. **Architecture** : [Décrire les points forts architecturaux]
-2. **Qualité** : [Décrire les bonnes pratiques de code]
-3. **Tests** : [Décrire la couverture et qualité tests]
-4. **Sécurité** : [Décrire les mesures de sécurité en place]
-
-### ⚠️ Axes d'Amélioration
-
-#### Architecture
-- [Lister les problèmes architecturaux avec impact et fichiers concernés]
-
-#### Qualité du Code
-- [Lister les violations de conventions avec exemples]
-
-#### Tests
-- [Lister les manques de couverture avec pourcentages]
-
-#### Sécurité
-- [Lister les vulnérabilités potentielles avec criticité]
-
-### ❌ Violations Critiques (Bloquantes)
-
-**PRIORITÉ MAXIMALE - À corriger immédiatement :**
-
-1. **[SÉCURITÉ]** Secrets hardcodés détectés
-   - `lib/config/api_config.dart:5` : API key en clair
-   - Impact : Exposition de credentials
-   - Action : Migrer vers .env immédiatement
-
-2. **[ARCHITECTURE]** Couplage fort entre layers
-   - Domain dépend de Data
-   - Impact : Impossible de tester, non maintenable
-   - Action : Inverser les dépendances avec interfaces
-
-3. **[TESTS]** Aucun test présent
-   - 0% de couverture
-   - Impact : Aucune garantie de non-régression
-   - Action : Créer tests unitaires pour UseCases
-
-### 📈 Métriques Détaillées
-
-#### Analyse Statique
-```bash
-flutter analyze : XX warnings, XX errors
-flutter pub outdated : XX packages à mettre à jour
-```
-
-#### Couverture de Tests
-```
-Domain Layer : XX%
-Data Layer : XX%
-Presentation Layer : XX%
-TOTAL : XX%
-```
-
-#### Sécurité
-```
-Secrets hardcodés : XX détectés
-Endpoints HTTP : XX détectés
-Packages vulnérables : XX détectés
-```
-
-### 🎯 TOP 3 ACTIONS PRIORITAIRES
-
-#### 1. [PRIORITÉ CRITIQUE] - Impact Sécurité/Architecture
-**Action** : [Description précise de l'action]
-- **Pourquoi** : [Justification avec impact business/technique]
-- **Comment** : [Étapes concrètes de mise en œuvre]
-- **Effort estimé** : [XS/S/M/L/XL]
-- **Impact** : [Critique/Haut/Moyen/Faible]
-- **Fichiers concernés** : [Liste des fichiers]
-
-#### 2. [PRIORITÉ HAUTE] - Impact Qualité/Tests
-**Action** : [Description précise de l'action]
-- **Pourquoi** : [Justification]
-- **Comment** : [Étapes concrètes]
-- **Effort estimé** : [XS/S/M/L/XL]
-- **Impact** : [Critique/Haut/Moyen/Faible]
-- **Fichiers concernés** : [Liste des fichiers]
-
-#### 3. [PRIORITÉ MOYENNE] - Impact Maintenance
-**Action** : [Description précise de l'action]
-- **Pourquoi** : [Justification]
-- **Comment** : [Étapes concrètes]
-- **Effort estimé** : [XS/S/M/L/XL]
-- **Impact** : [Critique/Haut/Moyen/Faible]
-- **Fichiers concernés** : [Liste des fichiers]
-
-### 📋 Plan d'Action Recommandé
-
-**Phase 1 - Urgence (Cette semaine)**
-- [ ] Corriger les violations critiques de sécurité
-- [ ] Résoudre les problèmes architecturaux bloquants
-- [ ] Créer les tests pour la logique critique
-
-**Phase 2 - Court terme (Ce mois)**
-- [ ] Améliorer la couverture de tests à 60%
-- [ ] Refactoriser les violations de qualité de code
-- [ ] Mettre à jour les packages vulnérables
-
-**Phase 3 - Moyen terme (Ce trimestre)**
-- [ ] Finaliser l'architecture Clean complète
-- [ ] Atteindre 80% de couverture de tests
-- [ ] Implémenter toutes les best practices de sécurité
-
----
-
-### 🔍 Commandes Utiles pour Suivi
-
-```bash
-# Vérifier la qualité
-docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter analyze
-
-# Lancer les tests avec couverture
-docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter test --coverage
-
-# Vérifier les secrets
-docker run --rm -v $(pwd):/app -w /app alpine/git sh -c "grep -r -E '(api[_-]?key|token|password)' lib/"
-
-# Mettre à jour les dépendances
-docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter pub upgrade
-```
-
----
-
-**📝 Note** : Pour des audits ciblés, utilisez les commandes spécialisées :
-- `/bear-flutter:check architecture` - Audit architecture uniquement
-- `/bear-flutter:check code-quality` - Audit qualité de code uniquement
-- `/bear-flutter:check testing` - Audit tests uniquement
-- `/bear-flutter:check security` - Audit sécurité uniquement
-
-**Date de l'audit** : [Date du jour]
-**Version Flutter** : [Détecter depuis `flutter --version`]
-**Auditeur** : Claude (Expert Flutter)
+- Cette commande orchestre les 4 audits spécialisés
+- Utiliser Docker pour tous les outils d'analyse
+- Fournir des exemples concrets avec fichier:ligne pour chaque problème
+- Prioriser les actions selon la matrice impact/effort
+- Les problèmes de sécurité sont TOUJOURS prioritaires
+- Proposer des corrections automatisables (scripts, hooks pre-commit)
+- Le rapport doit être actionnable, pas seulement descriptif
+- Adapter les recommandations au contexte métier du projet

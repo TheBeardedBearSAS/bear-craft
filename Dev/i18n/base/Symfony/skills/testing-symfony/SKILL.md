@@ -1,9 +1,9 @@
 ---
 name: testing-symfony
-description: Testing TDD & BDD - Atoll Tourisme. Use when writing tests, reviewing coverage, or setting up tests.
+description: Testing TDD & BDD. Use when writing tests, reviewing coverage, or setting up tests.
 ---
 
-# Testing TDD & BDD - Atoll Tourisme
+# Testing TDD & BDD
 
 This skill provides guidelines and best practices.
 

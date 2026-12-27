@@ -1,10 +1,10 @@
 # Principios SOLID
 
-## Vision general
+## Visión general
 
-Los principios SOLID son **obligatorios** para todo el codigo del proyecto. Estos principios garantizan un codigo mantenible, testeable y evolutivo.
+Los principios SOLID son **obligatorios** para todo el código del proyecto. Estos principios garantizan un código mantenible, testeable y evolutivo.
 
-> **Nota:** Este documento presenta los principios generales. Consulta las reglas especificas de tu tecnologia para ejemplos concretos.
+> **Nota:** Este documento presenta los principios generales. Consulta las reglas especificas de tu tecnología para ejemplos concretos.
 
 ---
 
@@ -14,27 +14,27 @@ Los principios SOLID son **obligatorios** para todo el codigo del proyecto. Esto
 2. [OCP - Open/Closed Principle](#ocp---openclosed-principle)
 3. [LSP - Liskov Substitution Principle](#lsp---liskov-substitution-principle)
 4. [ISP - Interface Segregation Principle](#isp---interface-segregation-principle)
-5. [DIP - Dependency Inversion Principle](#dip---dependency-inversion-principle)
-6. [Checklist de validacion](#checklist-de-validacion)
+5. [DIP - Dependency Inversión Principle](#dip---dependency-inversión-principle)
+6. [Checklist de validación](#checklist-de-validación)
 
 ---
 
 ## SRP - Single Responsibility Principle
 
-### Definicion
+### Definición
 
-**Una clase debe tener una sola razon para cambiar.**
+**Una clase debe tener una sola razón para cambiar.**
 
-Cada clase, metodo o modulo debe tener una responsabilidad unica y bien definida.
+Cada clase, método o modulo debe tener una responsabilidad única y bien definida.
 
-### Signos de violacion
+### Signos de violación
 
 - Clase con "and" u "or" en el nombre
-- Metodo que hace varias cosas no relacionadas
-- Clase dificil de nombrar claramente
+- Método que hace varias cosas no relacionadas
+- Clase difícil de nombrar claramente
 - Tests complejos que requieren muchos mocks
 
-### Aplicacion
+### Aplicación
 
 ```
 ❌ MALO - Multiples responsabilidades
@@ -65,7 +65,7 @@ Cada clase, metodo o modulo debe tener una responsabilidad unica y bien definida
 ### Ventajas
 
 - ✅ **Testeabilidad:** Cada clase puede probarse de forma aislada
-- ✅ **Mantenibilidad:** Los cambios estan localizados
+- ✅ **Mantenibilidad:** Los cambios están localizados
 - ✅ **Reutilizabilidad:** Los componentes son independientes
 - ✅ **Legibilidad:** Cada clase tiene un objetivo claro
 
@@ -73,22 +73,22 @@ Cada clase, metodo o modulo debe tener una responsabilidad unica y bien definida
 
 ## OCP - Open/Closed Principle
 
-### Definicion
+### Definición
 
-**Las entidades de software deben estar abiertas a la extension pero cerradas a la modificacion.**
+**Las entidades de software deben estar abiertas a la extensión pero cerradas a la modificación.**
 
-Se debe poder agregar nuevas funcionalidades sin modificar el codigo existente.
+Se debe poder agregar nuevas funcionalidades sin modificar el código existente.
 
-### Signos de violacion
+### Signos de violación
 
 - Switch/case sobre tipos para determinar el comportamiento
 - Modificaciones frecuentes de una misma clase
-- Agregar funcionalidad = modificacion de codigo existente
+- Agregar funcionalidad = modificación de código existente
 
-### Aplicacion
+### Aplicación
 
 ```
-❌ MALO - Modificacion del codigo existente
+❌ MALO - Modificación del código existente
 ┌─────────────────────────────────────┐
 │ DiscountCalculator                  │
 ├─────────────────────────────────────┤
@@ -101,7 +101,7 @@ Se debe poder agregar nuevas funcionalidades sin modificar el codigo existente.
 │   // modificar esta clase           │
 └─────────────────────────────────────┘
 
-✅ BUENO - Extension via interfaces
+✅ BUENO - Extensión via interfaces
 ┌─────────────────────────────────────┐
 │ <<interface>>                       │
 │ DiscountPolicy                      │
@@ -119,35 +119,35 @@ Se debe poder agregar nuevas funcionalidades sin modificar el codigo existente.
 └───────┘ └───────┘ └─────────────┘
 ```
 
-### Patron Strategy
+### Patrón Strategy
 
-Utiliza el patron Strategy para permitir la extension:
+Utiliza el patrón Strategy para permitir la extensión:
 
 1. Definir una interfaz para el comportamiento variable
 2. Implementar cada variante en una clase separada
-3. Inyectar las implementaciones via configuracion
+3. Inyectar las implementaciones via configuración
 
 ### Ventajas
 
-- ✅ **Extension facil:** Nuevas funcionalidades = nuevas clases
-- ✅ **Estabilidad:** El codigo existente no se modifica
-- ✅ **Tests:** Sin regresion en el codigo existente
+- ✅ **Extensión fácil:** Nuevas funcionalidades = nuevas clases
+- ✅ **Estabilidad:** El código existente no se modifica
+- ✅ **Tests:** Sin regresión en el código existente
 - ✅ **Evolutividad:** Agregar funcionalidades sin riesgo
 
 ---
 
 ## LSP - Liskov Substitution Principle
 
-### Definicion
+### Definición
 
 **Los objetos de una clase derivada deben poder reemplazar los objetos de la clase base sin alterar la coherencia del programa.**
 
 Los subtipos deben ser sustituibles por sus tipos base.
 
-### Signos de violacion
+### Signos de violación
 
 - Subclase que lanza excepciones no documentadas
-- Metodo que verifica el tipo concreto antes de actuar
+- Método que verifica el tipo concreto antes de actuar
 - Override que cambia el comportamiento esperado
 - Precondiciones reforzadas o postcondiciones debilitadas
 
@@ -156,12 +156,12 @@ Los subtipos deben ser sustituibles por sus tipos base.
 1. **Precondiciones:** No reforzar (aceptar al menos lo mismo)
 2. **Postcondiciones:** No debilitar (garantizar al menos lo mismo)
 3. **Invariantes:** Mantener los invariantes del padre
-4. **Restriccion historica:** No modificar el estado de manera incompatible
+4. **Restricción histórica:** No modificar el estado de manera incompatible
 
-### Aplicacion
+### Aplicación
 
 ```
-❌ MALO - Violacion del contrato
+❌ MALO - Violación del contrato
 ┌─────────────────────────────────────┐
 │ class Rectangle                     │
 ├─────────────────────────────────────┤
@@ -206,20 +206,20 @@ Los subtipos deben ser sustituibles por sus tipos base.
 
 ## ISP - Interface Segregation Principle
 
-### Definicion
+### Definición
 
 **Los clientes no deben depender de interfaces que no utilizan.**
 
 Es mejor tener varias interfaces especificas que una interfaz general.
 
-### Signos de violacion
+### Signos de violación
 
-- Interfaz con muchos metodos (> 5)
-- Clases que implementan metodos vacios
-- Metodos que lanzan `NotImplementedException`
+- Interfaz con muchos métodos (> 5)
+- Clases que implementan métodos vacíos
+- Métodos que lanzan `NotImplementedException`
 - Clientes que solo usan una parte de la interfaz
 
-### Aplicacion
+### Aplicación
 
 ```
 ❌ MALO - Interfaz demasiado amplia
@@ -257,29 +257,29 @@ Es mejor tener varias interfaces especificas que una interfaz general.
 
 ### Ventajas
 
-- ✅ **Acoplamiento debil:** Los clientes dependen del minimo necesario
+- ✅ **Acoplamiento débil:** Los clientes dependen del mínimo necesario
 - ✅ **Flexibilidad:** Implementaciones parciales posibles
-- ✅ **Testeabilidad:** Mocks mas simples (menos metodos)
+- ✅ **Testeabilidad:** Mocks mas simples (menos métodos)
 - ✅ **Evolutividad:** Agregar interfaces sin impactar lo existente
 
 ---
 
-## DIP - Dependency Inversion Principle
+## DIP - Dependency Inversión Principle
 
-### Definicion
+### Definición
 
-**Los modulos de alto nivel no deben depender de los modulos de bajo nivel. Ambos deben depender de abstracciones.**
+**Los módulos de alto nivel no deben depender de los módulos de bajo nivel. Ambos deben depender de abstracciones.**
 
 **Las abstracciones no deben depender de los detalles. Los detalles deben depender de las abstracciones.**
 
-### Signos de violacion
+### Signos de violación
 
 - Instanciacion directa de dependencias (`new ConcreteClass()`)
 - Import de clases de infraestructura en la capa de negocio
 - Acoplamiento fuerte con un framework o una biblioteca
-- Tests dificiles de escribir sin base de datos real
+- Tests difíciles de escribir sin base de datos real
 
-### Aplicacion
+### Aplicación
 
 ```
 ❌ MALO - Dependencia de las implementaciones
@@ -320,33 +320,33 @@ Es mejor tener varias interfaces especificas que una interfaz general.
 
 ```
 ┌─────────────────────────────────────────────┐
-│         PRESENTACION (UI/API)               │
+│         PRESENTACIÓN (UI/API)               │
 │   Controllers, Commands, Forms              │
 ├─────────────────────────────────────────────┤
-│         APLICACION (Use Cases)              │
-│   Servicios que orquestan la logica         │
+│         APLICACIÓN (Use Cases)              │
+│   Servicios que orquestan la lógica         │
 │               │                             │
 │       Depende de (Interfaces)               │
 ├─────────────────────────────────────────────┤
 │            DOMINIO (Business)               │
 │   Entidades, Value Objects, Interfaces      │
 │               △                             │
-│       Implementado por (Inversion)          │
+│       Implementado por (Inversión)          │
 ├─────────────────────────────────────────────┤
-│       INFRAESTRUCTURA (Tecnica)             │
+│       INFRAESTRUCTURA (Técnica)             │
 │   Repositories, Mailers, Gateways           │
 └─────────────────────────────────────────────┘
 
 ✅ Las capas superiores dependen de abstracciones
 ✅ Las capas inferiores implementan esas abstracciones
-✅ La logica de negocio esta aislada de los detalles tecnicos
+✅ La lógica de negocio esta aislada de los detalles técnicos
 ```
 
 ### Ventajas
 
-- ✅ **Testeabilidad:** Mocks y stubs faciles de crear
-- ✅ **Flexibilidad:** Cambio de implementacion sin impacto
-- ✅ **Aislamiento:** La logica de negocio no depende de la infraestructura
+- ✅ **Testeabilidad:** Mocks y stubs fáciles de crear
+- ✅ **Flexibilidad:** Cambio de implementación sin impacto
+- ✅ **Aislamiento:** La lógica de negocio no depende de la infraestructura
 - ✅ **Reutilizabilidad:** Las abstracciones son reutilizables
 
 ---
@@ -357,17 +357,17 @@ La Clean Architecture estricta sigue siendo válida, pero un **Modular Monolith*
 
 ---
 
-## Checklist de validacion
+## Checklist de validación
 
 ### Antes de cada commit
 
 #### SRP
 - [ ] Cada clase tiene una sola responsabilidad claramente definida
-- [ ] Los metodos hacen una sola cosa (objetivo < 10, max 20 lineas)
-- [ ] Sin metodos con "y" u "o" en el nombre
+- [ ] Los métodos hacen una sola cosa (objetivo < 10, max 20 lineas)
+- [ ] Sin métodos con "y" u "o" en el nombre
 
 #### OCP
-- [ ] Nuevas funcionalidades agregadas por extension, no por modificacion
+- [ ] Nuevas funcionalidades agregadas por extensión, no por modificación
 - [ ] Uso de interfaces y patrones Strategy
 - [ ] Sin switch/if sobre tipos para determinar el comportamiento
 
@@ -378,14 +378,14 @@ La Clean Architecture estricta sigue siendo válida, pero un **Modular Monolith*
 - [ ] Sin excepciones nuevas no documentadas
 
 #### ISP
-- [ ] Las interfaces son pequenas y focalizadas (heuristica interna: < 5 metodos)
-- [ ] Los clientes solo dependen de los metodos que utilizan
-- [ ] Sin metodos `throw NotImplementedException()`
+- [ ] Las interfaces son pequeñas y focalizadas (heuristica interna: < 5 métodos)
+- [ ] Los clientes solo dependen de los métodos que utilizan
+- [ ] Sin métodos `throw NotImplementedException()`
 
 #### DIP
 - [ ] Los use cases dependen de interfaces, no de implementaciones
-- [ ] Las interfaces estan en el dominio, no en la infraestructura
-- [ ] Inyeccion de dependencias via constructor
+- [ ] Las interfaces están en el dominio, no en la infraestructura
+- [ ] Inyección de dependencias via constructor
 
 ---
 
@@ -396,6 +396,6 @@ La Clean Architecture estricta sigue siendo válida, pero un **Modular Monolith*
 
 ---
 
-**Fecha de ultima actualizacion:** 2026-12
-**Version:** 1.1.0
+**Fecha de ultima actualización:** 2026-12
+**Versión:** 1.1.0
 **Autor:** The Bearded Bear

@@ -1,18 +1,18 @@
-# Règle 04 : Value Objects
+# Rule 04: Value Objects
 
-## Définition
+## Definition
 
-Un Value Object représente un concept métier **immuable** et **sans identité**. Deux VOs avec les mêmes valeurs sont considérés égaux.
+A Value Object represents an **immutable** business concept **without identity**. Two VOs with the same values are considered equal.
 
-## Caractéristiques obligatoires
+## Mandatory Characteristics
 
-1. **Immutable** - Aucune modification après création
-2. **Final + Readonly** - Classes non extensibles
-3. **Validation dans constructeur** - Fail-fast
-4. **Égalité par valeur** - Méthode `equals()`
-5. **Type-safe** - Pas de valeurs primitives dans Domain
+1. **Immutable** - No modification after creation
+2. **Final + Readonly** - Non-extensible classes
+3. **Validation in the constructor** - Fail-fast
+4. **Equality by value** - `equals()` method
+5. **Type-safe** - No primitive values in the Domain
 
-## Template de base
+## Base Template
 
 ```php
 <?php
@@ -69,10 +69,10 @@ final readonly class Email
 }
 ```
 
-## Value Objects courants
+## Common Value Objects
 
 ### 1. Email
-Voir template ci-dessus
+See the template above
 
 ### 2. Money
 
@@ -80,7 +80,7 @@ Voir template ci-dessus
 final readonly class Money
 {
     public function __construct(
-        private int $amountInCents,  // Stocker en centimes !
+        private int $amountInCents,  // Store in cents!
         private Currency $currency
     ) {
         if ($amountInCents < 0) {
@@ -171,7 +171,7 @@ enum Currency: string
 }
 ```
 
-### 3. IDs typés (UUID)
+### 3. Typed IDs (UUID)
 
 ```php
 final readonly class ClientId
@@ -236,7 +236,7 @@ final readonly class PhoneNumber
 
     public function getFormattedForCountry(Country $country): string
     {
-        // Logique de formatage par pays
+        // Per-country formatting logic
         return match ($country) {
             Country::FR => $this->formatFrench(),
             Country::DE => $this->formatGerman(),
@@ -251,7 +251,7 @@ final readonly class PhoneNumber
 
     private static function normalize(string $value): string
     {
-        // Retirer espaces, tirets, parenthèses
+        // Remove spaces, dashes, parentheses
         return preg_replace('/[^0-9+]/', '', $value);
     }
 
@@ -318,7 +318,7 @@ final readonly class PostalCode
 }
 ```
 
-### 6. CompanyIdentifier (SIRET/TVA)
+### 6. CompanyIdentifier (SIRET/VAT)
 
 ```php
 final readonly class CompanyIdentifier
@@ -378,18 +378,18 @@ final readonly class CompanyIdentifier
 
     private function validateSiret(): void
     {
-        // Algorithme Luhn pour SIRET français
+        // Luhn algorithm for the French SIRET
         if (!preg_match('/^[0-9]{14}$/', $this->value)) {
             throw new InvalidSiretException($this->value);
         }
 
-        // Calcul checksum Luhn
+        // Luhn checksum computation
         // ...
     }
 
     private function validateVAT(): void
     {
-        // Validation par pays
+        // Per-country validation
         $pattern = match ($this->country) {
             Country::FR => '/^FR[0-9A-Z]{2}[0-9]{9}$/',
             Country::DE => '/^DE[0-9]{9}$/',
@@ -410,7 +410,7 @@ enum CompanyIdentifierType
 }
 ```
 
-## Collections de Value Objects
+## Value Object Collections
 
 ```php
 final readonly class EmailCollection
@@ -510,7 +510,7 @@ final class EmailType extends StringType
 }
 ```
 
-Enregistrement :
+Registration:
 ```yaml
 # config/packages/doctrine.yaml
 doctrine:
@@ -521,15 +521,15 @@ doctrine:
             client_id: App\Shared\Infrastructure\Doctrine\Type\ClientIdType
 ```
 
-## Checklist Value Objects
+## Value Object Checklist
 
-- [ ] Classe `final readonly`
-- [ ] Validation dans le constructeur
-- [ ] Factory method `fromXxx()` statique
-- [ ] Méthode `getValue()` ou getters spécifiques
-- [ ] Méthode `equals()` pour comparaison
-- [ ] Méthode `__toString()` si pertinent
-- [ ] Aucun setter (immutabilité)
-- [ ] Type Doctrine custom créé
-- [ ] Tests unitaires couvrant validation
-- [ ] Documentation des formats attendus
+- [ ] `final readonly` class
+- [ ] Validation in the constructor
+- [ ] Static `fromXxx()` factory method
+- [ ] `getValue()` method or specific getters
+- [ ] `equals()` method for comparison
+- [ ] `__toString()` method if relevant
+- [ ] No setter (immutability)
+- [ ] Custom Doctrine type created
+- [ ] Unit tests covering validation
+- [ ] Expected formats documented

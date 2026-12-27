@@ -1,4 +1,4 @@
-# Qualitätswerkzeuge - Atoll Tourisme
+# Qualitätswerkzeuge
 
 ## Überblick
 
@@ -36,7 +36,7 @@ Die Verwendung von Qualitätswerkzeugen ist **OBLIGATORISCH**, um wartbaren, sic
 ### Konfiguration phpstan.neon
 
 ```neon
-# phpstan.neon - Strenge Konfiguration für Atoll Tourisme
+# phpstan.neon - Strenge Konfiguration für Acme Travel
 
 parameters:
     # ✅ OBLIGATORISCH: Maximales Level

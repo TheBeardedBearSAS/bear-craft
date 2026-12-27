@@ -18,7 +18,7 @@ npm install -D eslint-config-prettier @tanstack/eslint-plugin-query
 ### eslint.config.mjs — Configuración Flat Config
 
 ```javascript
-// eslint.config.mjs (flat config, ESLint 10)
+// eslint.config.mjs (configuración «flat», ESLint 10)
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
@@ -341,7 +341,7 @@ sonar.sourceEncoding=UTF-8
 ### .editorconfig
 
 ```ini
-# EditorConfig is awesome: https://EditorConfig.org
+# EditorConfig es genial: https://EditorConfig.org
 
 root = true
 
@@ -576,10 +576,10 @@ jobs:
 ### Objetivos
 
 - **Cobertura de Tests**: > 80%
-- **TypeScript Strict**: 100%
+- **TypeScript estricto**: 100%
 - **Advertencias ESLint**: 0
 - **Tamaño del Build**: < 500kb (inicial)
-- **Performance**: Lighthouse > 90
+- **Rendimiento**: Lighthouse > 90
 
 ## Conclusión
 

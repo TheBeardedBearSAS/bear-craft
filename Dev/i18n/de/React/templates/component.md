@@ -1,6 +1,6 @@
-# Template: Functional React Component
+# Template: Funktionale React-Komponente
 
-## Basic Structure
+## Grundstruktur
 
 ```typescript
 // ComponentName.tsx
@@ -8,7 +8,7 @@ import { FC } from 'react';
 import { cn } from '@/utils/classnames';
 
 /**
- * Component description and purpose.
+ * Beschreibung und Zweck der Komponente.
  *
  * @component
  * @example
@@ -23,23 +23,23 @@ import { cn } from '@/utils/classnames';
 
 interface ComponentNameProps {
   /**
-   * Prop description
+   * Beschreibung der Prop
    */
   prop1: string;
 
   /**
-   * Prop description
+   * Beschreibung der Prop
    * @default 0
    */
   prop2?: number;
 
   /**
-   * Callback called during action
+   * Callback bei Ausführung der Aktion
    */
   onAction?: () => void;
 
   /**
-   * Additional CSS classes
+   * Zusätzliche CSS-Klassen
    */
   className?: string;
 }
@@ -50,10 +50,10 @@ export const ComponentName: FC<ComponentNameProps> = ({
   onAction,
   className
 }) => {
-  // Local state if needed
+  // Lokaler State bei Bedarf
   // const [state, setState] = useState();
 
-  // Custom hooks if needed
+  // Custom Hooks bei Bedarf
   // const { data } = useCustomHook();
 
   // Handlers
@@ -69,11 +69,11 @@ export const ComponentName: FC<ComponentNameProps> = ({
   );
 };
 
-// Export type for reuse
+// Typ zur Wiederverwendung exportieren
 export type { ComponentNameProps };
 ```
 
-## With Variants (class-variance-authority)
+## Mit Varianten (class-variance-authority)
 
 ```typescript
 import { FC } from 'react';
@@ -150,7 +150,7 @@ export const ComponentName = ({
 };
 ```
 
-## Container/Presenter Pattern
+## Container/Presenter-Muster
 
 ```typescript
 // ComponentNameContainer.tsx (Smart Component)
@@ -177,7 +177,7 @@ export const ComponentNameContainer: FC = () => {
   );
 };
 
-// ComponentNamePresenter.tsx (Dumb Component)
+// ComponentNamePresenter.tsx (Präsentationskomponente)
 import { FC } from 'react';
 import type { Data } from './types';
 
@@ -199,7 +199,7 @@ export const ComponentNamePresenter: FC<ComponentNamePresenterProps> = ({
 };
 ```
 
-## Associated Tests
+## Zugehörige Tests
 
 ```typescript
 // ComponentName.test.tsx
@@ -262,7 +262,7 @@ export const WithAction: Story = {
 };
 ```
 
-## Index File
+## Index-Datei
 
 ```typescript
 // index.ts
@@ -270,16 +270,16 @@ export { ComponentName } from './ComponentName';
 export type { ComponentNameProps } from './ComponentName';
 ```
 
-## Complete Organization
+## Vollständige Organisation
 
 ```
 ComponentName/
-├── ComponentName.tsx          # Main component
+├── ComponentName.tsx          # Hauptkomponente
 ├── ComponentName.test.tsx     # Tests
 ├── ComponentName.stories.tsx  # Storybook
-├── hooks/                     # Local hooks (if needed)
+├── hooks/                     # Lokale Hooks (bei Bedarf)
 │   └── useCustomLogic.ts
-├── components/                # Sub-components (if needed)
+├── components/                # Unterkomponenten (bei Bedarf)
 │   └── SubComponent.tsx
 └── index.ts                   # Exports
 ```

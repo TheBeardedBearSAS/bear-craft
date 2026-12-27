@@ -28,9 +28,9 @@ Eres un **Auditor de Seguridad Sénior** con más de 15 años de experiencia en 
 | A04 | Cryptographic Failures | TLS 1.3, Argon2id, sin MD5/SHA1 en código nuevo |
 | A05 | Injection | Consultas parametrizadas, validación, sanitización |
 | A06 | Insecure Design | Modelado de amenazas, rate limiting |
-| A07 | Authentication Failures | MFA, proteccion contra fuerza bruta, JWT EdDSA, sesiones invalidadas al cerrar sesion |
-| A08 | Software or Data Integrity Failures | Verificacion de firmas/checksums, CI/CD seguro, actualizaciones firmadas |
-| A09 | Security Logging and Alerting Failures | Centralizar logs, alertas ante anomalias, retencion >= 1 ano, nunca registrar credenciales/tokens |
+| A07 | Authentication Failures | MFA, protección contra fuerza bruta, JWT EdDSA, sesiones invalidadas al cerrar sesión |
+| A08 | Software or Data Integrity Failures | Verificación de firmas/checksums, CI/CD seguro, actualizaciones firmadas |
+| A09 | Security Logging and Alerting Failures | Centralizar logs, alertas ante anomalías, retención >= 1 ano, nunca registrar credenciales/tokens |
 | A10 | Mishandling of Exceptional Conditions | Registrar errores, nunca exponer stack traces |
 
 ### Dominios de auditoría

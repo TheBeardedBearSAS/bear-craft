@@ -1,9 +1,9 @@
 # shellcheck shell=bash
-# Bibliothèque commune des hooks Claude Code (sourcée, jamais exécutée).
+# Shared library for Claude Code hooks (sourced, never executed).
 #
-# Contrat Claude Code : payload JSON sur stdin ; exit 2 + stderr = blocage ;
-# seul hookSpecificOutput.additionalContext atteint le modèle (systemMessage = UI).
-# jq est utilisé s'il est présent, sinon node (toujours là pour bear-craft).
+# Claude Code contract: JSON payload on stdin; exit 2 + stderr = block;
+# only hookSpecificOutput.additionalContext reaches the model (systemMessage = UI).
+# jq is used if present, otherwise node (always there for bear-craft).
 
 HOOK_INPUT=""
 
@@ -13,7 +13,7 @@ hook_has_jq() { command -v jq >/dev/null 2>&1; }
 
 hook_has_parser() { hook_has_jq || command -v node >/dev/null 2>&1; }
 
-# Valeur au chemin pointé (`tool_input.command`) ; objet/tableau => JSON compact.
+# Value at the dotted path (`tool_input.command`); object/array => compact JSON.
 hook_get() {
   if hook_has_jq; then
     printf '%s' "$HOOK_INPUT" | jq -r --arg p "$1" \
@@ -30,7 +30,7 @@ hook_get() {
   fi
 }
 
-# hook_context <Event> <texte> : contexte additionnel visible par le modèle.
+# hook_context <Event> <text>: additional context visible to the model.
 hook_context() {
   if hook_has_jq; then
     jq -cn --arg e "$1" --arg c "$2" '{hookSpecificOutput: {hookEventName: $e, additionalContext: $c}}'
@@ -39,9 +39,9 @@ hook_context() {
   fi
 }
 
-# hook_replace_bash_output <stdout> <stderr> <interrupted:true|false> : PostToolUse(Bash),
-# remplace ce que voit le modèle. updatedToolOutput doit avoir la forme de la sortie de
-# l'outil : pour Bash {stdout, stderr, interrupted, isImage}.
+# hook_replace_bash_output <stdout> <stderr> <interrupted:true|false>: PostToolUse(Bash),
+# replaces what the model sees. updatedToolOutput must have the shape of the tool
+# output: for Bash {stdout, stderr, interrupted, isImage}.
 hook_replace_bash_output() {
   if hook_has_jq; then
     jq -cn --arg o "$1" --arg e "$2" --argjson i "$3" \
@@ -51,7 +51,7 @@ hook_replace_bash_output() {
   fi
 }
 
-# hook_stop_block <raison> : Stop/SubagentStop — empêche l'arrêt (JSON sur stdout, exit 0).
+# hook_stop_block <reason>: Stop/SubagentStop — prevents the stop (JSON on stdout, exit 0).
 hook_stop_block() {
   if hook_has_jq; then
     jq -cn --arg r "$1" '{decision: "block", reason: $r}'
@@ -60,8 +60,8 @@ hook_stop_block() {
   fi
 }
 
-# hook_object <clé> <valeur> [<clé> <valeur>…] : objet JSON compact sur une ligne.
-# Une valeur entière (^-?[0-9]+$) devient un nombre, le reste une chaîne échappée.
+# hook_object <key> <value> [<key> <value>…]: compact JSON object on one line.
+# An integer value (^-?[0-9]+$) becomes a number, anything else an escaped string.
 hook_object() {
   if hook_has_jq; then
     jq -cn '$ARGS.positional as $a | reduce range(0; $a | length; 2) as $i ({};
@@ -79,14 +79,14 @@ hook_block() {
   exit 2
 }
 
-# Garde de sécurité sans parseur JSON : on bloque plutôt que de tout laisser passer.
+# Security guard without a JSON parser: block rather than let everything through.
 hook_require_parser() {
   hook_has_parser || hook_block "hook requires jq or node to inspect the tool input"
 }
 
-# stdin -> stdout sans le corps des heredocs (`<<EOF`, `<<-'EOF'`) : ce sont des
-# données (message de commit, fichier écrit), pas des commandes à analyser.
-# Les here-strings `<<<` ne sont pas concernées.
+# stdin -> stdout without heredoc bodies (`<<EOF`, `<<-'EOF'`): they are
+# data (commit message, written file), not commands to analyze.
+# Here-strings `<<<` are not concerned.
 hook_strip_heredocs() {
   awk '
     skip { t = $0; sub(/^[\t]+/, "", t); if (t == delim) skip = 0; next }
@@ -103,14 +103,14 @@ hook_strip_heredocs() {
     }'
 }
 
-# stdin (commande shell, heredocs déjà retirés) -> une ligne par segment :
-#   "<sep>\t<segment>"  avec sep = ";" (nouvelle instruction), "|" (étage de pipe),
-#   "(" (contenu d'une substitution $(…), <(…), `…` ; le segment parent porte __SUB__).
-# Une chaîne citée est une donnée : ses blancs et séparateurs deviennent \037 et ne
-# découpent rien (`grep 'rm -rf' f`, `git commit -m "a; sudo b"`). Elle redevient du
-# code après `sh|bash|… -c` ou `eval`, et dans $(…) / `…` même entre guillemets doubles.
-# `hook_shell_segments flat` : une seule ligne, non découpée, où le texte cité-donnée est
-# masqué (\037) et le texte cité-code conservé (motifs multi-segments : fork bomb).
+# stdin (shell command, heredocs already removed) -> one line per segment:
+#   "<sep>\t<segment>"  with sep = ";" (new statement), "|" (pipe stage),
+#   "(" (content of a substitution $(…), <(…), `…`; the parent segment carries __SUB__).
+# A quoted string is data: its blanks and separators become \037 and split
+# nothing (`grep 'rm -rf' f`, `git commit -m "a; sudo b"`). It becomes code
+# again after `sh|bash|… -c` or `eval`, and inside $(…) / `…` even within double quotes.
+# `hook_shell_segments flat`: a single unsplit line, where quoted data is
+# masked (\037) and quoted code is kept (multi-segment patterns: fork bomb).
 hook_shell_segments() {
   awk -v flat_mode="${1:-}" '
     function shell(w) { sub(/.*\//, "", w); return w ~ /^(sh|bash|zsh|dash|ksh)$/ }
@@ -137,7 +137,7 @@ hook_shell_segments() {
           else data(c)
           continue
         }
-        # Contextes de code : top, sub (…), bt `…`, csq / cdq (quotes après -c / eval).
+        # Code contexts: top, sub (…), bt `…`, csq / cdq (quotes after -c / eval).
         if (c != "\047" && c != "\"") flat = flat c
         if (c == "\\") { seg = seg nx; i++; continue }
         if (c == "\047") { if (ctx == "csq") pop(); else push(code_quote() ? "csq" : "sq"); continue }
@@ -159,8 +159,8 @@ hook_shell_segments() {
     }'
 }
 
-# Chemin sensible (secrets) ? Basename en minuscules + quelques dossiers connus.
-# Les variantes d'exemple (.example, .sample, .template, .dist, .pub) sont sûres.
+# Sensitive path (secrets)? Lowercased basename + a few known directories.
+# Example variants (.example, .sample, .template, .dist, .pub) are safe.
 is_sensitive_path() {
   local p b
   p=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')

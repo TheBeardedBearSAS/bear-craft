@@ -12,7 +12,7 @@ Appliquer plusieurs couches de sécurité :
 5. Limiter les permissions
 6. Logger les événements de sécurité
 
-## XSS (Cross-Site Scripting) Prevention
+## Prévention du XSS (Cross-Site Scripting)
 
 ### React Protège par Défaut
 
@@ -87,7 +87,7 @@ const SafeRichText: FC<{ content: string }> = ({ content }) => {
 };
 ```
 
-### Sanitize User Input
+### Assainir les entrées utilisateur
 
 ```typescript
 // ❌ MAUVAIS - Utiliser directement l'input utilisateur
@@ -119,7 +119,7 @@ const SearchResults: FC = () => {
 };
 ```
 
-## CSRF (Cross-Site Request Forgery) Protection
+## Protection CSRF (Cross-Site Request Forgery)
 
 ### Token CSRF dans les Requêtes
 
@@ -147,7 +147,7 @@ apiClient.interceptors.request.use((config) => {
 export { apiClient };
 ```
 
-### Double Submit Cookie Pattern
+### Pattern Double Submit Cookie
 
 ```typescript
 // utils/csrf.ts
@@ -224,7 +224,7 @@ const encryptedToken = encryptToken(jwtToken, secretKey);
 sessionStorage.setItem('auth', encryptedToken);
 ```
 
-### Protected Routes
+### Routes protégées
 
 ```typescript
 // components/ProtectedRoute.tsx
@@ -287,7 +287,7 @@ const App = () => (
 );
 ```
 
-### JWT Token Validation
+### Validation du token JWT
 
 ```typescript
 // utils/jwt.ts
@@ -539,7 +539,7 @@ updates:
       - 'security'
 ```
 
-### Snyk Integration
+### Intégration Snyk
 
 ```bash
 # Installer Snyk CLI
@@ -570,9 +570,9 @@ Sources : [GHSA-xqc2-xf4c-x3h3](https://github.com/facebook/react/security/advis
 - Failles de suivi (CVE-2025-55183, CVE-2025-55184, CVE-2025-67779, CVE-2026-23864 : DoS / exposition de code source) : toujours installer le dernier correctif.
 - Mettre aussi à jour les frameworks qui embarquent ces paquets (Next.js, React Router, Waku, `@parcel/rsc`, `@vitejs/plugin-rsc`, rwsdk).
 
-Source: [React advisory](https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components)
+Source : [avis de sécurité React](https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components)
 
-## Secrets Management
+## Gestion des secrets
 
 ### Variables d'Environnement
 
@@ -789,7 +789,7 @@ const handleLogin = async (credentials: LoginCredentials) => {
 - [ ] Logs sécurisés (pas de données sensibles)
 - [ ] Protected routes configurées
 - [ ] Token storage sécurisé
-- [ ] URLs sanitized
+- [ ] URL assainies
 - [ ] `rel="noopener noreferrer"` sur liens externes
 
 ## Conclusion

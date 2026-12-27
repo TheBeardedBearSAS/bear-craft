@@ -1,4 +1,4 @@
-# Vérification Tests Flutter
+# Flutter Testing Check
 
 ## Arguments
 
@@ -10,130 +10,130 @@ $ARGUMENTS
 
 ## MISSION
 
-Tu es un expert Flutter chargé d'auditer la stratégie et la couverture de tests du projet.
+You are a Flutter expert in charge of auditing the project's testing strategy and coverage.
 
-### Étape 1 : Analyse de la configuration de tests
+### Step 1: Test Configuration Analysis
 
-- [ ] Localiser le dossier `/test/` et sa structure
-- [ ] Vérifier les dépendances de test dans `pubspec.yaml` (flutter_test, mockito, bloc_test)
-- [ ] Référencer les règles depuis `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md`
-- [ ] Référencer les outils depuis `/${CLAUDE_PLUGIN_ROOT}/references/flutter/quality-tools.md`
-- [ ] Vérifier la configuration de couverture
+- [ ] Locate the `/test/` folder and its structure
+- [ ] Check the test dependencies in `pubspec.yaml` (flutter_test, mockito, bloc_test)
+- [ ] Refer to the rules in `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md`
+- [ ] Refer to the tools in `/${CLAUDE_PLUGIN_ROOT}/references/flutter/quality-tools.md`
+- [ ] Check the coverage configuration
 
-### Étape 2 : Vérifications Tests (25 points)
+### Step 2: Testing Checks (25 points)
 
-#### 2.1 Couverture de tests (8 points)
-- [ ] **Tests unitaires** présents pour la logique métier (0-3 pts)
-  - Domain layer : Entities, UseCases
-  - Data layer : Repositories, Models
-  - Minimum 70% de couverture sur domain
-- [ ] **Tests de widgets** pour les composants UI (0-3 pts)
-  - Au moins les widgets critiques testés
-  - Tests d'interaction utilisateur (tap, scroll, input)
-- [ ] **Couverture globale** mesurée et > 60% (0-2 pts)
-  - Exécuter : `docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter test --coverage`
-  - Analyser `coverage/lcov.info`
+#### 2.1 Test coverage (8 points)
+- [ ] **Unit tests** present for business logic (0-3 pts)
+  - Domain layer: Entities, UseCases
+  - Data layer: Repositories, Models
+  - At least 70% coverage on domain
+- [ ] **Widget tests** for UI components (0-3 pts)
+  - At least the critical widgets tested
+  - User interaction tests (tap, scroll, input)
+- [ ] **Overall coverage** measured and > 60% (0-2 pts)
+  - Run: `docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter test --coverage`
+  - Analyze `coverage/lcov.info`
 
-#### 2.2 Qualité des tests (7 points)
-- [ ] **Pattern AAA** (Arrange-Act-Assert) respecté (0-2 pts)
-  - Tests structurés et lisibles
-  - Un test = un comportement
-- [ ] **Tests isolés** avec mocks/stubs (0-2 pts)
-  - Utilisation de mockito ou mocktail
-  - Pas de dépendances externes (API, DB) dans les tests
-- [ ] **Tests descriptifs** avec noms explicites (0-2 pts)
-  - Format : `test('should return user when authentication succeeds')`
-- [ ] **Pas de tests flaky** (instables) (0-1 pt)
+#### 2.2 Test quality (7 points)
+- [ ] **AAA pattern** (Arrange-Act-Assert) followed (0-2 pts)
+  - Structured, readable tests
+  - One test = one behavior
+- [ ] **Isolated tests** with mocks/stubs (0-2 pts)
+  - Use of mockito or mocktail
+  - No external dependencies (API, DB) in tests
+- [ ] **Descriptive tests** with explicit names (0-2 pts)
+  - Format: `test('should return user when authentication succeeds')`
+- [ ] **No flaky tests** (unstable) (0-1 pt)
 
-#### 2.3 Types de tests (6 points)
-- [ ] **Unit tests** : Logique pure (0-2 pts)
+#### 2.3 Test types (6 points)
+- [ ] **Unit tests**: Pure logic (0-2 pts)
   - UseCases, Validators, Utils
-  - Tests rapides (< 100ms par test)
-- [ ] **Widget tests** : UI et interactions (0-2 pts)
-  - `testWidgets()` pour composants
-  - Pumping et événements simulés
-- [ ] **Golden tests** : Tests visuels de régression (0-1 pt)
-  - Snapshots de widgets critiques
-- [ ] **Integration tests** : Flux complets (0-1 pt)
-  - Tests end-to-end pour user stories critiques
+  - Fast tests (< 100ms per test)
+- [ ] **Widget tests**: UI and interactions (0-2 pts)
+  - `testWidgets()` for components
+  - Pumping and simulated events
+- [ ] **Golden tests**: Visual regression tests (0-1 pt)
+  - Snapshots of critical widgets
+- [ ] **Integration tests**: Complete flows (0-1 pt)
+  - End-to-end tests for critical user stories
 
-#### 2.4 Mocks et fixtures (4 points)
-- [ ] **Mocks propres** générés avec mockito/mocktail (0-2 pts)
-  - Fichiers `*.mocks.dart` à jour
-  - Commande : `dart run build_runner build`
-- [ ] **Fixtures/test data** organisés (0-2 pts)
-  - Dossier `/test/fixtures/` avec JSON, données test
-  - Réutilisables entre tests
+#### 2.4 Mocks and fixtures (4 points)
+- [ ] **Clean mocks** generated with mockito/mocktail (0-2 pts)
+  - `*.mocks.dart` files up to date
+  - Command: `dart run build_runner build`
+- [ ] **Organized fixtures/test data** (0-2 pts)
+  - `/test/fixtures/` folder with JSON and test data
+  - Reusable across tests
 
-### Étape 3 : Exécution des tests
+### Step 3: Running the Tests
 
 ```bash
-# Lancer les tests avec couverture
+# Run the tests with coverage
 docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable sh -c "
   flutter test --coverage && \
   flutter test --reporter expanded
 "
 ```
 
-Analyser les résultats :
-- [ ] Nombre total de tests
-- [ ] Tests passés/échoués
-- [ ] Couverture par fichier
+Analyze the results:
+- [ ] Total number of tests
+- [ ] Passed/failed tests
+- [ ] Coverage per file
 
-### Étape 4 : Calcul du score
-
-```
-SCORE TESTING = Total des points / 25
-
-Interprétation :
-✅ 20-25 pts : Couverture excellente
-⚠️ 15-19 pts : Couverture correcte, à compléter
-⚠️ 10-14 pts : Couverture insuffisante
-❌ 0-9 pts : Tests manquants ou inadéquats
-```
-
-### Étape 5 : Rapport détaillé
-
-Génère un rapport avec :
-
-#### 📊 SCORE TESTING : XX/25
-
-#### ✅ Points forts
-- Types de tests présents
-- Bonne couverture détectée
-- Exemples de tests bien écrits
-
-#### ⚠️ Points d'attention
-- Fichiers sans tests
-- Couverture < 60%
-- Tests manquants sur features critiques
-
-#### ❌ Violations critiques
-- Aucun test présent
-- Tests flaky détectés
-- Pas de mocks, dépendances externes
-
-#### 📈 Statistiques de couverture
+### Step 4: Score Calculation
 
 ```
-Domain Layer : XX% (objectif : 70%)
-Data Layer : XX% (objectif : 60%)
-Presentation Layer : XX% (objectif : 50%)
-TOTAL : XX% (objectif : 60%)
+TESTING SCORE = Total points / 25
+
+Interpretation:
+✅ 20-25 pts: Excellent coverage
+⚠️ 15-19 pts: Sound coverage, to be completed
+⚠️ 10-14 pts: Insufficient coverage
+❌ 0-9 pts: Missing or inadequate tests
 ```
 
-#### 💡 Fichiers prioritaires à tester
+### Step 5: Detailed Report
 
-1. `/lib/domain/usecases/authenticate_user.dart` - Logique critique
-2. `/lib/presentation/pages/home_page.dart` - UI principale
+Generate a report with:
+
+#### 📊 TESTING SCORE: XX/25
+
+#### ✅ Strengths
+- Types of tests present
+- Good coverage detected
+- Examples of well-written tests
+
+#### ⚠️ Points to Watch
+- Files without tests
+- Coverage < 60%
+- Missing tests on critical features
+
+#### ❌ Critical Violations
+- No tests at all
+- Flaky tests detected
+- No mocks, external dependencies
+
+#### 📈 Coverage Statistics
+
+```
+Domain Layer: XX% (target: 70%)
+Data Layer: XX% (target: 60%)
+Presentation Layer: XX% (target: 50%)
+TOTAL: XX% (target: 60%)
+```
+
+#### 💡 Priority Files to Test
+
+1. `/lib/domain/usecases/authenticate_user.dart` - Critical logic
+2. `/lib/presentation/pages/home_page.dart` - Main UI
 3. `/lib/data/repositories/user_repository_impl.dart` - Data access
 
-#### 🎯 TOP 3 ACTIONS PRIORITAIRES
+#### 🎯 TOP 3 PRIORITY ACTIONS
 
-1. **[PRIORITÉ HAUTE]** Ajouter tests unitaires pour les UseCases critiques (Impact : fiabilité)
-2. **[PRIORITÉ MOYENNE]** Augmenter couverture à 60% minimum (Impact : confiance)
-3. **[PRIORITÉ BASSE]** Ajouter golden tests pour widgets réutilisables (Impact : régression UI)
+1. **[HIGH PRIORITY]** Add unit tests for the critical UseCases (Impact: reliability)
+2. **[MEDIUM PRIORITY]** Raise coverage to at least 60% (Impact: confidence)
+3. **[LOW PRIORITY]** Add golden tests for reusable widgets (Impact: UI regression)
 
 ---
 
-**Note** : Ce rapport se concentre uniquement sur les tests. Pour un audit complet, utilisez `/bear-flutter:check all`.
+**Note**: This report focuses solely on testing. For a complete audit, use `/bear-flutter:check all`.

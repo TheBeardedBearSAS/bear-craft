@@ -33,7 +33,7 @@ import type { {{COMPONENT_NAME}}Props } from './{{COMPONENT_NAME}}.types';
  * />
  * ```
  */
-export const {{COMPONENT_NAME}}: FC<{{COMPONENT_NAME}}Props} = ({
+export const {{COMPONENT_NAME}}: FC<{{COMPONENT_NAME}}Props> = ({
   prop1,
   prop2 = 'valor predeterminado',
   onAction,

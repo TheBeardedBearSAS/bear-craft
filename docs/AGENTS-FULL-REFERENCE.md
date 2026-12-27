@@ -16,7 +16,7 @@
 
 ### `@angular-reviewer`
 
-Angular 22 and TypeScript code review specialist — Signals, Signal Forms (stable), standalone components, RxJS, performance, zoneless change detection, httpResource
+Angular 22 and TypeScript code review specialist — Signals, Signal Forms (stable), standalone components, RxJS, performance, zoneless change détection, httpResource
 
 **Model:** haiku · **Effort:** low · **Memory:** project
 
@@ -380,7 +380,7 @@ Technical research and documentation specialist
 
 **Model:** sonnet · **Effort:** medium · **Memory:** user
 
-**Tools:** `Read`, `Glob`, `Grep`, `WebFetch`, `WebSearch`
+**Tools:** `Read`, `Glob`, `Grep`, `WebFetch`, `WebSearch`, `mcp__context7__*`
 
 **Source:** [`.claude/agents/research-assistant.md`](../.claude/agents/research-assistant.md)
 

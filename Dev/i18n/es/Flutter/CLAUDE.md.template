@@ -19,20 +19,20 @@ lib/
 └── main.dart
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: Clean Architecture
 - **Presentation** -> **Domain** <- **Data**
 - Domain sin dependencias externas
-- Inversion de dependencias via interfaces
+- Inversión de dependencias via interfaces
 
 Ver `.claude/references/flutter/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | `const` widgets | Usar `const` siempre que sea posible |
 | Nomenclatura | Archivos: snake_case, Clases: PascalCase |
 | Cobertura | Domain 95%, Data 85%, Presentation 70% |
@@ -43,7 +43,7 @@ Ver `.claude/references/flutter/architecture.md` para patrones detallados.
 ```bash
 make setup      # Instalar dependencias
 make run        # Ejecutar app
-make generate   # Generar codigo (freezed, json_serializable)
+make generate   # Generar código (freezed, json_serializable)
 ```
 
 ### Pipeline de calidad
@@ -56,7 +56,7 @@ make quality    # Todas las verificaciones
 
 ### Flujo de desarrollo
 1. **Analizar** - `rules/01-workflow-analysis.md`
-2. **TDD** - Tests en paralelo con codigo
+2. **TDD** - Tests en paralelo con código
 3. **Calidad** - `make quality` antes de commit
 4. **Commit** - Conventional Commits
 
@@ -66,7 +66,7 @@ make quality    # Todas las verificaciones
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/flutter/architecture.md` |
-| Estandares codigo | `.claude/references/flutter/coding-standards.md` |
+| Estándares código | `.claude/references/flutter/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

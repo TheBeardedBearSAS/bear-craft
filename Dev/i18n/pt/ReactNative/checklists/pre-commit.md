@@ -1,270 +1,100 @@
-# Checklist: Pré-Commit React Native
+# Checklist pré-commit
 
-Execute este checklist antes de cada commit para garantir qualidade e consistência do código.
-
----
-
-## 🔍 Verificações Básicas
-
-### Código
-- [ ] Código funciona corretamente no iOS
-- [ ] Código funciona corretamente no Android
-- [ ] Sem console.logs esquecidos
-- [ ] Sem debuggers esquecidos
-- [ ] Sem código comentado desnecessário
-- [ ] Sem imports não utilizados
-- [ ] Sem variáveis não utilizadas
-
-### Arquivos
-- [ ] Apenas arquivos necessários incluídos no commit
-- [ ] Nenhum arquivo de configuração pessoal (.env local, etc.)
-- [ ] Nenhum arquivo temporário ou build
-- [ ] node_modules não incluído
-- [ ] .expo/ não incluído
+Esta checklist deve ser validada **antes de cada commit**.
 
 ---
 
-## 📝 TypeScript
+## Qualidade do código
 
-### Tipagem
-- [ ] Sem erros do TypeScript
-- [ ] Sem warnings do TypeScript
-- [ ] Sem uso de `any` (ou justificado com comentário)
-- [ ] Todas as props de componentes tipadas
-- [ ] Todos os retornos de função tipados
-- [ ] Interfaces/types documentadas quando complexas
-
-### Strict Mode
-- [ ] strict: true respeitado
-- [ ] strictNullChecks respeitado
-- [ ] noImplicitAny respeitado
-- [ ] noUnusedLocals respeitado
-- [ ] noUnusedParameters respeitado
+- [ ] Código verificado pelo linter sem erros (`npm run lint`)
+- [ ] Código formatado com Prettier (`npm run format`)
+- [ ] TypeScript compila sem erros (`npm run type-check`)
+- [ ] Nenhum `console.log` esquecido (exceto logs intencionais)
+- [ ] Nenhum `// TODO` ou `// FIXME` adicionado sem issue associada
+- [ ] Nenhum código comentado (excluir ou criar issue)
 
 ---
 
-## 🎨 Estilização
+## Testes
 
-### StyleSheet
-- [ ] StyleSheet.create usado (não inline objects)
-- [ ] Sem estilos duplicados
-- [ ] Tema usado para cores/spacing/typography
-- [ ] Nomes de estilos descritivos
-- [ ] Estilos organizados logicamente
-
-### Responsividade
-- [ ] Testado em diferentes tamanhos de tela
-- [ ] Testado em orientação portrait e landscape
-- [ ] Testado em tablets (se aplicável)
-- [ ] Estilos dinâmicos funcionam corretamente
-
-### Plataforma
-- [ ] Diferenças iOS/Android gerenciadas
-- [ ] Platform.select usado apropriadamente
-- [ ] Arquivos .ios.tsx / .android.tsx se necessário
-- [ ] Sombras funcionam em ambas plataformas
+- [ ] Testes unitários adicionados para a nova lógica
+- [ ] Testes de componentes adicionados para a nova UI
+- [ ] Todos os testes passam (`npm test`)
+- [ ] Cobertura mantida ou melhorada
+- [ ] Testes E2E atualizados se necessário
 
 ---
 
-## ⚡ Performance
+## Padrões de código
 
-### Componentes
-- [ ] React.memo usado para componentes caros
-- [ ] useCallback aplicado a event handlers passados como props
-- [ ] useMemo aplicado a cálculos caros
-- [ ] Sem renderizações infinitas
-- [ ] Sem memory leaks (cleanup em useEffect)
-
-### Listas
-- [ ] FlatList usado para listas longas (não ScrollView com map)
-- [ ] keyExtractor fornecido
-- [ ] renderItem otimizado
-- [ ] Props de otimização configuradas (initialNumToRender, etc.)
-
-### Imagens
-- [ ] Imagens otimizadas (tamanho/formato)
-- [ ] Placeholder durante carregamento
-- [ ] Cache configurado
-- [ ] Fast Image usado se múltiplas imagens
+- [ ] Convenções de nomenclatura respeitadas
+- [ ] Imports organizados corretamente
+- [ ] Sem duplicação de código (DRY)
+- [ ] Comentários JSDoc nas funções públicas
+- [ ] Tipos TypeScript completos (sem `any`)
+- [ ] Componentes com React.memo se necessário
+- [ ] useCallback/useMemo usados corretamente
 
 ---
 
-## 🔧 Código
+## Desempenho
 
-### Qualidade
-- [ ] Funções curtas e focadas
-- [ ] Componentes pequenos e reutilizáveis
-- [ ] Nomes descritivos (variáveis, funções, componentes)
-- [ ] Lógica complexa extraída em funções/hooks
-- [ ] Código autodocumentado
-
-### Princípios
-- [ ] Single Responsibility Principle respeitado
-- [ ] DRY: sem código duplicado
-- [ ] KISS: solução mais simples escolhida
-- [ ] YAGNI: apenas código necessário
-
-### Hooks
-- [ ] Hooks nomeados com `use` prefix
-- [ ] Regras dos hooks respeitadas
-- [ ] Arrays de dependências corretos
-- [ ] Cleanup implementado quando necessário
-- [ ] Hooks customizados testáveis
+- [ ] Nenhum cálculo custoso sem memoização
+- [ ] Imagens otimizadas (tamanho, formato)
+- [ ] FlatList otimizada (se aplicável)
+- [ ] Sem funções inline nos renders
+- [ ] Sem objetos de estilo inline
+- [ ] Animações usam `useNativeDriver`
 
 ---
 
-## 🌐 API & Data
+## Segurança
 
-### Data Fetching
-- [ ] React Query usado para server state
-- [ ] Query keys consistentes
-- [ ] Tratamento de erro implementado
-- [ ] Loading states gerenciados
-- [ ] Cache configurado apropriadamente
-
-### Error Handling
-- [ ] Try-catch para código async
-- [ ] Erros logados adequadamente
-- [ ] Mensagens de erro amigáveis ao usuário
-- [ ] Error boundaries implementadas
+- [ ] Nenhum segredo ou token no código
+- [ ] Validação de entradas implementada
+- [ ] Dados sensíveis no SecureStore
+- [ ] Chamadas de API usam HTTPS
+- [ ] Sem vulnerabilidades nas dependências (`npm audit`)
 
 ---
 
-## 🔒 Segurança
+## Arquitetura
 
-### Dados Sensíveis
-- [ ] Nenhuma credencial hardcoded
-- [ ] Nenhum token exposto
-- [ ] Variáveis de ambiente usadas
-- [ ] SecureStore para dados sensíveis
-- [ ] Nenhuma key de API no código
-
-### Validação
-- [ ] Input do usuário validado
-- [ ] Dados de API sanitizados
-- [ ] Permissões solicitadas adequadamente
+- [ ] Respeita a arquitetura estabelecida
+- [ ] Responsabilidade única (SRP)
+- [ ] Separação de responsabilidades
+- [ ] Sem acoplamento forte
+- [ ] Injeção de dependências utilizada
 
 ---
 
-## 🧪 Testes
+## Documentação
 
-### Execução
-- [ ] `npm test` ou `yarn test` passa
-- [ ] Nenhum teste quebrado
-- [ ] Nenhum teste skipped sem razão
-- [ ] Cobertura de testes mantida/melhorada
-
-### Qualidade
-- [ ] Novos componentes testados
-- [ ] Novos hooks testados
-- [ ] Casos extremos cobertos
-- [ ] Testes são significativos (não apenas para cobertura)
+- [ ] README atualizado se necessário
+- [ ] JSDoc adicionado para as novas APIs
+- [ ] Comentários na lógica complexa
+- [ ] CHANGELOG atualizado
+- [ ] Tipos documentados
 
 ---
 
-## 🛠️ Ferramentas
+## Git
 
-### Linting
-- [ ] `npx eslint .` passa sem erros
-- [ ] Sem warnings críticos de ESLint
-- [ ] Regras customizadas respeitadas
-
-### Formatação
-- [ ] `npx prettier --check .` passa
-- [ ] Código formatado automaticamente
-- [ ] Configuração do Prettier respeitada
-
-### Type Checking
-- [ ] `npx tsc --noEmit` passa
-- [ ] Nenhum erro de tipagem
+- [ ] Mensagem de commit segue Conventional Commits
+- [ ] Commit atômico (uma única funcionalidade ou correção)
+- [ ] Nenhum arquivo irrelevante commitado
+- [ ] .gitignore respeitado
+- [ ] Branch atualizada em relação a main/develop
 
 ---
 
-## 📱 Build
+## Verificação final
 
-### Compilação
-- [ ] `npx expo start` funciona sem erros
-- [ ] Build iOS compila (se aplicável)
-- [ ] Build Android compila (se aplicável)
-- [ ] Nenhum warning crítico no build
-
-### Dependências
-- [ ] package.json atualizado
-- [ ] package-lock.json ou yarn.lock commitado
-- [ ] Dependências necessárias instaladas
-- [ ] Nenhuma dependência quebrada
+- [ ] Diff completo revisado
+- [ ] Funcionalidade testada manualmente
+- [ ] Nenhuma breaking change não documentada
+- [ ] Pronto para code review
 
 ---
 
-## 📚 Documentação
-
-### Código
-- [ ] Lógica complexa comentada
-- [ ] JSDoc adicionado para APIs públicas
-- [ ] TODOs marcados com // TODO: quando necessário
-- [ ] README atualizado se mudanças estruturais
-
-### Commit
-- [ ] Mensagem de commit descritiva
-- [ ] Convenção de commit seguida (Conventional Commits)
-- [ ] Referência a issue/ticket incluída
-- [ ] Quebras de compatibilidade documentadas
-
----
-
-## 🔄 Git
-
-### Histórico
-- [ ] Commit atômico (uma mudança lógica)
-- [ ] Branch atualizada com main/develop
-- [ ] Nenhum conflito de merge
-- [ ] Histórico limpo (sem commits de merge desnecessários)
-
-### Arquivos
-- [ ] .gitignore atualizado se necessário
-- [ ] Nenhum arquivo grande (>1MB) commitado
-- [ ] Nenhum arquivo binário desnecessário
-
----
-
-## ✅ Checklist Rápido (Mínimo)
-
-Para commits rápidos, pelo menos verifique:
-
-1. [ ] Código funciona (iOS + Android)
-2. [ ] Sem console.logs
-3. [ ] TypeScript passa (`npx tsc --noEmit`)
-4. [ ] ESLint passa (`npx eslint .`)
-5. [ ] Prettier formatou (`npx prettier --write .`)
-6. [ ] Testes passam (`npm test`)
-7. [ ] Mensagem de commit descritiva
-
----
-
-## 🚀 Automação
-
-**Considere usar Husky + lint-staged para automatizar estes checks:**
-
-```bash
-# Instalar
-npx husky-init && npm install
-npm install --save-dev lint-staged
-
-# Configurar lint-staged em package.json
-{
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "eslint --fix",
-      "prettier --write",
-      "tsc --noEmit"
-    ]
-  }
-}
-
-# Adicionar pre-commit hook
-npx husky set .husky/pre-commit "npx lint-staged && npm test"
-```
-
----
-
-**Este checklist ajuda a manter qualidade consistente. Adapte conforme as necessidades do seu projeto.**
+**Se todos os itens estiverem marcados ✅ → Commit autorizado**

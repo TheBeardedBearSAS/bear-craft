@@ -11,13 +11,13 @@
 - **Status**: backlog
 - **Data**: {DATE}
 
-## Descricao do Bug
+## Descrição do Bug
 
 **Comportamento atual**: {descricao refinada do comportamento observado}
 
 **Comportamento esperado**: {descricao do comportamento correto esperado}
 
-## Passos de Reproducao
+## Passos de Reprodução
 
 1. {passo 1}
 2. {passo 2}
@@ -27,7 +27,7 @@
 
 {analise da causa raiz identificada durante o refinamento}
 
-## Criterios de Aceitacao
+## Critérios de Aceitação
 
 ### AC-1: O bug nao se reproduz mais
 
@@ -37,7 +37,7 @@ WHEN {acao que desencadeava o bug}
 THEN {comportamento correto}
 ```
 
-### AC-2: Teste de regressao passa
+### AC-2: Teste de regressão passa
 
 ```gherkin
 GIVEN a correcao esta em vigor
@@ -52,14 +52,14 @@ THEN todos os testes passam
 
 ## Capturas de Tela
 
-<!-- Capturas de tela da sessao recette se disponiveis -->
+<!-- Capturas de tela da sessão recette se disponíveis -->
 <!-- Caminho: .recette/sessions/{SESSION_ID}/screenshots/ -->
 
 ## Definition of Done
 
 - [ ] Teste RED escrito (reproduz o bug)
-- [ ] Correcao GREEN aplicada
+- [ ] Correção GREEN aplicada
 - [ ] Refactoring realizado
-- [ ] Testes de regressao gerados
-- [ ] Registro de regressao atualizado
+- [ ] Testes de regressão gerados
+- [ ] Registro de regressão atualizado
 - [ ] Todos os testes passam

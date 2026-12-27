@@ -5,6 +5,6 @@ description: "Regla 08: Multitenant - Aislamiento y Seguridad. Use when working 
 
 # Regla 08: Multitenant - Aislamiento y Seguridad
 
-This skill provides guidelines and best practices.
+Este skill ofrece directrices y buenas prácticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/multitenant.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/symfony/multitenant.md para la documentación detallada.

@@ -1,80 +1,80 @@
-# Testing TDD & BDD - Atoll Tourisme
+# Testing TDD & BDD
 
 ## Overview
 
-Le développement **TDD (Test-Driven Development)** est **OBLIGATOIRE** pour tout le projet Atoll Tourisme. Le cycle RED → GREEN → REFACTOR doit être strictement respecté.
+**TDD (Test-Driven Development)** is **MANDATORY** for the whole project. The RED → GREEN → REFACTOR cycle must be strictly followed.
 
-**Objectifs:**
-- ✅ Couverture de code: **80% minimum**
+**Goals:**
+- ✅ Code coverage: **80% minimum**
 - ✅ Mutation Score (Infection): **80% minimum**
-- ✅ Tests avant implémentation (TDD strict)
-- ✅ BDD avec Behat pour les scénarios métier
+- ✅ Tests before implementation (strict TDD)
+- ✅ BDD with Behat for business scenarios
 
-> **Références:**
-> - `06-docker-hadolint.md` - Commandes Docker pour tests
-> - `08-quality-tools.md` - Outils qualité (PHPUnit, Infection)
-> - `04-solid-principles.md` - Code testable
+> **References:**
+> - `06-docker-hadolint.md` - Docker commands for tests
+> - `08-quality-tools.md` - Quality tools (PHPUnit, Infection)
+> - `04-solid-principles.md` - Testable code
 
 ---
 
-## Table des matières
+## Table of contents
 
 1. [TDD - Test-Driven Development](#tdd---test-driven-development)
-2. [Structure des tests](#structure-des-tests)
+2. [Test structure](#test-structure)
 3. [PHPUnit configuration](#phpunit-configuration)
-4. [Tests unitaires](#tests-unitaires)
-5. [Tests d'intégration](#tests-dintégration)
-6. [Tests fonctionnels](#tests-fonctionnels)
-7. [BDD avec Behat](#bdd-avec-behat)
-8. [Mutation Testing avec Infection](#mutation-testing-avec-infection)
-9. [Checklist de validation](#checklist-de-validation)
+4. [Unit tests](#unit-tests)
+5. [Integration tests](#integration-tests)
+6. [Functional tests](#functional-tests)
+7. [BDD with Behat](#bdd-with-behat)
+8. [Mutation Testing with Infection](#mutation-testing-with-infection)
+9. [Validation checklist](#validation-checklist)
 
 ---
 
 ## TDD - Test-Driven Development
 
-### Cycle TDD obligatoire
+### Mandatory TDD cycle
 
 ```
 ┌─────────────────────────────────────────┐
-│  1. RED: Écrire un test qui échoue      │
-│     - Test unitaire                     │
-│     - Test fonctionnel                  │
-│     - Spécification Behat               │
+│  1. RED: Write a failing test           │
+│     - Unit test                         │
+│     - Functional test                   │
+│     - Behat specification               │
 └─────────────┬───────────────────────────┘
               │
               ▼
 ┌─────────────────────────────────────────┐
-│  2. GREEN: Code minimal pour passer     │
-│     - Implémentation minimale           │
-│     - Pas d'optimisation                │
-│     - Juste faire passer le test        │
+│  2. GREEN: Minimal code to pass         │
+│     - Minimal implementation            │
+│     - No optimization                   │
+│     - Just make the test pass           │
 └─────────────┬───────────────────────────┘
               │
               ▼
 ┌─────────────────────────────────────────┐
-│  3. REFACTOR: Améliorer le code         │
-│     - Éliminer duplication              │
-│     - Appliquer SOLID                   │
-│     - Tests toujours verts              │
+│  3. REFACTOR: Improve the code          │
+│     - Remove duplication                │
+│     - Apply SOLID                       │
+│     - Tests stay green                  │
 └─────────────┬───────────────────────────┘
               │
               └──────┐
-                     │ Recommencer
+                     │ Start again
                      ▼
 ```
 
-### Règles TDD strictes
+### Strict TDD rules
 
-1. **Jamais de code de production sans test qui échoue d'abord**
-2. **Tests unitaires pour la logique métier (Domain)**
-3. **Tests d'intégration pour les repositories (Infrastructure)**
-4. **Tests fonctionnels pour les use cases (Application)**
-5. **BDD/Behat pour les scénarios métier utilisateur**
+1. **Never write production code without a failing test first**
+2. **Unit tests for business logic (Domain)**
+3. **Integration tests for repositories (Infrastructure)**
+4. **Functional tests for use cases (Application)**
+5. **BDD/Behat for user business scenarios**
 
-### Example TDD: Money Value Object
+### TDD example: Money Value Object
 
-#### 1. RED - Test qui échoue
+#### 1. RED - Failing test
 
 ```php
 <?php
@@ -90,7 +90,7 @@ final class MoneyTest extends TestCase
     #[Test]
     public function it_creates_money_from_euros(): void
     {
-        // Given (RED - La classe n'existe pas encore)
+        // Given (RED - The class does not exist yet)
         $amount = 100.50;
 
         // When
@@ -129,21 +129,21 @@ final class MoneyTest extends TestCase
 ```
 
 ```bash
-# Exécution (RED)
+# Run (RED)
 make test
 
-# ❌ Output attendu:
+# ❌ Expected output:
 # Error: Class "App\Domain\Reservation\ValueObject\Money" not found
 ```
 
-#### 2. GREEN - Implementation minimale
+#### 2. GREEN - Minimal implementation
 
 ```php
 <?php
 
 namespace App\Domain\Reservation\ValueObject;
 
-// ✅ GREEN: Code minimal pour faire passer les tests
+// ✅ GREEN: minimal code to make the tests pass
 final readonly class Money
 {
     private function __construct(
@@ -181,21 +181,21 @@ final readonly class Money
 ```
 
 ```bash
-# Exécution (GREEN)
+# Run (GREEN)
 make test
 
-# ✅ Output attendu:
+# ✅ Expected output:
 # OK (3 tests, 5 assertions)
 ```
 
-#### 3. REFACTOR - Amélioration
+#### 3. REFACTOR - Improvement
 
 ```php
 <?php
 
 namespace App\Domain\Reservation\ValueObject;
 
-// ✅ REFACTOR: Ajout de méthodes utiles, clarification
+// ✅ REFACTOR: useful methods added, clarification
 final readonly class Money
 {
     private const string DEFAULT_CURRENCY = 'EUR';
@@ -288,7 +288,7 @@ final readonly class Money
 ```
 
 ```bash
-# Tests toujours verts après refactor
+# Tests still green after the refactor
 make test
 
 # ✅ OK (3 tests, 5 assertions)
@@ -296,11 +296,11 @@ make test
 
 ---
 
-## Structure des tests
+## Test structure
 
 ```
 tests/
-├── Unit/                               # Tests unitaires (logique pure)
+├── Unit/                               # Unit tests (pure logic)
 │   ├── Domain/
 │   │   ├── Reservation/
 │   │   │   ├── Entity/
@@ -317,7 +317,7 @@ tests/
 │   │           ├── EmailTest.php
 │   │           └── PhoneNumberTest.php
 │   │
-├── Integration/                        # Tests d'intégration (BDD, repositories)
+├── Integration/                        # Integration tests (DB, repositories)
 │   ├── Infrastructure/
 │   │   ├── Persistence/
 │   │   │   └── Doctrine/
@@ -326,7 +326,7 @@ tests/
 │   │   └── Notification/
 │   │       └── EmailNotificationServiceTest.php
 │   │
-├── Functional/                         # Tests fonctionnels (use cases, HTTP)
+├── Functional/                         # Functional tests (use cases, HTTP)
 │   ├── Application/
 │   │   └── Reservation/
 │   │       └── UseCase/
@@ -335,13 +335,13 @@ tests/
 │   ├── Controller/
 │   │   └── ReservationControllerTest.php
 │   │
-├── Behat/                             # Tests BDD (scénarios métier)
+├── Behat/                             # BDD tests (business scenarios)
 │   ├── bootstrap.php
 │   └── Context/
 │       ├── ReservationContext.php
 │       └── SejourContext.php
 │
-├── Fixtures/                          # Données de test
+├── Fixtures/                          # Test data
 │   ├── ReservationFixtures.php
 │   └── SejourFixtures.php
 │
@@ -376,17 +376,17 @@ tests/
     </php>
 
     <testsuites>
-        <!-- Tests unitaires: Logique pure, pas de dépendances -->
+        <!-- Unit tests: pure logic, no dependencies -->
         <testsuite name="unit">
             <directory>tests/Unit</directory>
         </testsuite>
 
-        <!-- Tests d'intégration: Repositories, services techniques -->
+        <!-- Integration tests: repositories, technical services -->
         <testsuite name="integration">
             <directory>tests/Integration</directory>
         </testsuite>
 
-        <!-- Tests fonctionnels: Use cases, controllers -->
+        <!-- Functional tests: use cases, controllers -->
         <testsuite name="functional">
             <directory>tests/Functional</directory>
         </testsuite>
@@ -415,37 +415,37 @@ tests/
 </phpunit>
 ```
 
-### Commands de test
+### Test commands
 
 ```bash
-# Tous les tests
+# All tests
 make test
 
-# Tests unitaires uniquement
+# Unit tests only
 make test-unit
 
-# Tests d'intégration
+# Integration tests
 make test-integration
 
-# Tests fonctionnels
+# Functional tests
 make test-functional
 
-# Avec coverage
+# With coverage
 make test-coverage
 
-# Fichier HTML généré dans: var/coverage/html/index.html
+# HTML file generated in: var/coverage/html/index.html
 ```
 
 ---
 
-## Tests unitaires
+## Unit tests
 
-### Caractéristiques
+### Characteristics
 
-- ✅ **Rapides** (< 100ms par test)
-- ✅ **Isolés** (pas de base de données, pas de réseau)
-- ✅ **Déterministes** (toujours le même résultat)
-- ✅ **Indépendants** (ordre d'exécution aléatoire)
+- ✅ **Fast** (< 100ms per test)
+- ✅ **Isolated** (no database, no network)
+- ✅ **Deterministic** (always the same result)
+- ✅ **Independent** (random execution order)
 
 ### Example: ReservationTest
 
@@ -613,14 +613,14 @@ final class ReservationTest extends TestCase
 
 ---
 
-## Tests d'intégration
+## Integration tests
 
-### Caractéristiques
+### Characteristics
 
-- ✅ Base de données réelle (PostgreSQL en test)
-- ✅ Transactions rollback après chaque test
-- ✅ Fixtures pour données de test
-- ✅ Tests des repositories Doctrine
+- ✅ Real database (PostgreSQL in test)
+- ✅ Transactions rolled back after each test
+- ✅ Fixtures for test data
+- ✅ Doctrine repository tests
 
 ### Example: DoctrineReservationRepositoryTest
 
@@ -707,14 +707,14 @@ final class DoctrineReservationRepositoryTest extends KernelTestCase
 
 ---
 
-## Tests fonctionnels
+## Functional tests
 
-### Caractéristiques
+### Characteristics
 
-- ✅ Tests complets use cases
-- ✅ Simulent le comportement utilisateur
-- ✅ Vérifient les emails envoyés
-- ✅ Testent les controllers HTTP
+- ✅ Full use case tests
+- ✅ Simulate user behaviour
+- ✅ Check the emails sent
+- ✅ Test the HTTP controllers
 
 ### Example: CreateReservationUseCaseTest
 
@@ -783,16 +783,16 @@ final class CreateReservationUseCaseTest extends KernelTestCase
 
         $email = self::getMailerMessage();
         self::assertEmailAddressContains($email, 'to', 'client@example.com');
-        self::assertEmailHtmlBodyContains($email, 'Confirmation de réservation');
+        self::assertEmailHtmlBodyContains($email, 'Reservation confirmation');
     }
 }
 ```
 
 ---
 
-## BDD avec Behat
+## BDD with Behat
 
-### Configuration behat.yml
+### behat.yml configuration
 
 ```yaml
 default:
@@ -807,50 +807,50 @@ default:
             bootstrap: tests/bootstrap.php
 ```
 
-### Feature: Création de réservation
+### Feature: Creating a reservation
 
 ```gherkin
 # features/reservation/create_reservation.feature
 
-Feature: Créer une réservation
-    En tant que client
-    Je veux réserver un séjour
-    Afin de participer aux activités
+Feature: Create a reservation
+    As a customer
+    I want to book a trip
+    So that I can take part in the activities
 
     Background:
-        Given les séjours suivants existent:
+        Given the following trips exist:
             | id          | titre                  | prix  | date_debut | date_fin   |
-            | sejour-ski  | Séjour ski Alpes       | 500€  | 2025-02-01 | 2025-02-07 |
-            | sejour-surf | Séjour surf Biarritz   | 450€  | 2025-03-15 | 2025-03-22 |
+            | sejour-ski  | Alps ski trip          | 500€  | 2025-02-01 | 2025-02-07 |
+            | sejour-surf | Biarritz surf trip     | 450€  | 2025-03-15 | 2025-03-22 |
 
-    Scenario: Créer une réservation avec 2 participants
-        When je crée une réservation pour le séjour "sejour-ski" avec:
+    Scenario: Create a reservation with 2 participants
+        When I create a reservation for the trip "sejour-ski" with:
             | nom           | age |
             | Jean Dupont   | 30  |
             | Marie Dupont  | 28  |
-        Then la réservation est créée
-        And le montant total est de "1000€"
-        And je reçois un email de confirmation
+        Then the reservation is created
+        And the total amount is "1000€"
+        And I receive a confirmation email
 
-    Scenario: Appliquer une remise famille nombreuse
-        When je crée une réservation pour le séjour "sejour-ski" avec:
+    Scenario: Apply a large family discount
+        When I create a reservation for the trip "sejour-ski" with:
             | nom             | age |
             | Parent 1        | 35  |
             | Parent 2        | 33  |
-            | Enfant 1        | 10  |
-            | Enfant 2        | 8   |
-        Then la réservation est créée
-        And une remise de "10%" est appliquée
-        And le montant total est de "1350€"
+            | Child 1         | 10  |
+            | Child 2         | 8   |
+        Then the reservation is created
+        And a "10%" discount is applied
+        And the total amount is "1350€"
         # Base: (500 + 500 + 250 + 250) = 1500
-        # Remise 10%: 1500 * 0.9 = 1350
+        # 10% discount: 1500 * 0.9 = 1350
 
-    Scenario: Refuser une réservation sans participant
-        When je crée une réservation pour le séjour "sejour-ski" sans participant
-        Then je reçois une erreur "At least one participant required"
+    Scenario: Reject a reservation without participants
+        When I create a reservation for the trip "sejour-ski" without participants
+        Then I get an error "At least one participant required"
 ```
 
-### Context Behat
+### Behat context
 
 ```php
 <?php
@@ -873,18 +873,18 @@ final class ReservationContext implements Context
     ) {}
 
     /**
-     * @Given les séjours suivants existent:
+     * @Given the following trips exist:
      */
     public function lesSejursSuivantsExistent(TableNode $table): void
     {
-        // Création des fixtures
+        // Create the fixtures
         foreach ($table->getHash() as $row) {
             // Create Sejour fixtures...
         }
     }
 
     /**
-     * @When je crée une réservation pour le séjour :sejourId avec:
+     * @When I create a reservation for the trip :sejourId with:
      */
     public function jeCreeuneReservationPourLeSejourAvec(string $sejourId, TableNode $table): void
     {
@@ -912,7 +912,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Then la réservation est créée
+     * @Then the reservation is created
      */
     public function laReservationEstCreee(): void
     {
@@ -926,7 +926,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Then le montant total est de :montant
+     * @Then the total amount is :montant
      */
     public function leMontantTotalEstDe(string $montant): void
     {
@@ -945,21 +945,21 @@ final class ReservationContext implements Context
 }
 ```
 
-### Exécution Behat
+### Running Behat
 
 ```bash
-# Tous les scénarios
+# All scenarios
 make behat
 
-# Scénario spécifique
-make behat ARGS="--name='Créer une réservation avec 2 participants'"
+# Specific scenario
+make behat ARGS="--name='Create a reservation with 2 participants'"
 
-# Output attendu:
-# Feature: Créer une réservation
-#   Scenario: Créer une réservation avec 2 participants
-#     ✓ When je crée une réservation...
-#     ✓ Then la réservation est créée
-#     ✓ And le montant total est de "1000€"
+# Expected output:
+# Feature: Create a reservation
+#   Scenario: Create a reservation with 2 participants
+#     ✓ When I create a reservation...
+#     ✓ Then the reservation is created
+#     ✓ And the total amount is "1000€"
 #
 # 1 scenario (1 passed)
 # 3 steps (3 passed)
@@ -967,9 +967,9 @@ make behat ARGS="--name='Créer une réservation avec 2 participants'"
 
 ---
 
-## Mutation Testing avec Infection
+## Mutation Testing with Infection
 
-### Configuration infection.json5
+### infection.json5 configuration
 
 ```json5
 {
@@ -989,13 +989,13 @@ make behat ARGS="--name='Créer une réservation avec 2 participants'"
 }
 ```
 
-### Exécution Infection
+### Running Infection
 
 ```bash
 # Mutation testing
 make infection
 
-# Output attendu:
+# Expected output:
 # Infection - PHP Mutation Testing Framework
 #
 # Running mutation tests...
@@ -1010,84 +1010,84 @@ make infection
 # Covered Code MSI: 92%
 ```
 
-### Examples de mutations
+### Mutation examples
 
 ```php
-// Code original
+// Original code
 if ($amount > 0) {
     return true;
 }
 
-// Mutation 1: Opérateur changé
-if ($amount >= 0) {  // ❌ Doit être tué par un test
+// Mutation 1: operator changed
+if ($amount >= 0) {  // ❌ Must be killed by a test
     return true;
 }
 
-// Mutation 2: Condition inversée
-if ($amount < 0) {   // ❌ Doit être tué par un test
+// Mutation 2: condition inverted
+if ($amount < 0) {   // ❌ Must be killed by a test
     return true;
 }
 
-// Mutation 3: Return value changé
+// Mutation 3: return value changed
 if ($amount > 0) {
-    return false;    // ❌ Doit être tué par un test
+    return false;    // ❌ Must be killed by a test
 }
 ```
 
-**Si une mutation survit = test manquant ou faible!**
+**If a mutation survives = missing or weak test!**
 
 ---
 
-## Checklist de validation
+## Validation checklist
 
-### Before chaque commit
+### Before each commit
 
-- [ ] **TDD:** Tests écrits AVANT l'implémentation
-- [ ] **RED:** Test échoue initialement
-- [ ] **GREEN:** Implementation minimale fait passer the test
-- [ ] **REFACTOR:** Code amélioré, tests toujours verts
-- [ ] **Couverture:** `make test-coverage` → 80% minimum
+- [ ] **TDD:** Tests written BEFORE the implementation
+- [ ] **RED:** The test fails first
+- [ ] **GREEN:** Minimal implementation makes the test pass
+- [ ] **REFACTOR:** Code improved, tests still green
+- [ ] **Coverage:** `make test-coverage` → 80% minimum
 - [ ] **Mutation:** `make infection` → MSI 80% minimum
-- [ ] **BDD:** Scénarios Behat pour les fonctionnalités métier
-- [ ] **Fast:** Tests unitaires < 100ms chacun
-- [ ] **Isolated:** Tests indépendants (ordre aléatoire OK)
+- [ ] **BDD:** Behat scenarios for business features
+- [ ] **Fast:** Unit tests < 100ms each
+- [ ] **Isolated:** Independent tests (random order OK)
 
-### Métriques cibles
+### Target metrics
 
-| Métrique | Cible | Minimum |
+| Metric | Target | Minimum |
 |----------|-------|---------|
 | Code Coverage | 85% | 80% |
 | Mutation Score (MSI) | 85% | 80% |
 | Covered Code MSI | 95% | 90% |
-| Tests unitaires | < 100ms | < 200ms |
-| Tests intégration | < 1s | < 2s |
-| Tests fonctionnels | < 5s | < 10s |
+| Unit tests | < 100ms | < 200ms |
+| Integration tests | < 1s | < 2s |
+| Functional tests | < 5s | < 10s |
 
-### Commands de validation
+### Validation commands
 
 ```bash
-# Pipeline complète
-make test              # Tous les tests
-make test-coverage     # Avec coverage
+# Full pipeline
+make test              # All tests
+make test-coverage     # With coverage
 make infection         # Mutation testing
-make behat             # Tests BDD
+make behat             # BDD tests
 
-# Validation CI
+# CI validation
 make ci
 ```
 
 ---
 
-## Ressources
+## Resources
 
-- **Livre:** *Test-Driven Development by Example* - Kent Beck
-- **Livre:** *Growing Object-Oriented Software, Guided by Tests* - Steve Freeman
+- **Book:** *Test-Driven Development by Example* - Kent Beck
+- **Book:** *Growing Object-Oriented Software, Guided by Tests* - Steve Freeman
 - **PHPUnit:** [Documentation](https://phpunit.de/documentation.html)
 - **Behat:** [Documentation](https://docs.behat.org/)
 - **Infection:** [Documentation](https://infection.github.io/)
 
 ---
 
-**Date de dernière mise à jour:** 2025-01-26
+**Last updated:** 2025-01-26
 **Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Author:** The Bearded Bear

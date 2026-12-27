@@ -1,10 +1,10 @@
 ---
 name: multitenant
-description: "Règle 08 : Multitenant - Isolation et Sécurité. Use when working with multitenant."
+description: "Regra 08: Multitenant - Isolamento e Segurança. Use when working with multitenant."
 ---
 
-# Règle 08 : Multitenant - Isolation et Sécurité
+# Regra 08: Multitenant - Isolamento e Segurança
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/multitenant.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/symfony/multitenant.md para a documentação detalhada.

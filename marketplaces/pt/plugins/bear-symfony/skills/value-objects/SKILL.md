@@ -1,10 +1,10 @@
 ---
 name: value-objects
-description: "Règle 04 : Value Objects. Use when implementing DDD patterns."
+description: "Regra 04: Value Objects. Use when implementing DDD patterns."
 ---
 
-# Règle 04 : Value Objects
+# Regra 04: Value Objects
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/value-objects.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/symfony/value-objects.md para a documentação detalhada.

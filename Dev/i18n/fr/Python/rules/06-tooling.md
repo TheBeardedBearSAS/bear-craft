@@ -483,6 +483,47 @@ mypy --strict src/        # Mode strict
 mypy --install-types      # Installer stubs manquants
 ```
 
+## Tests
+
+### Pytest
+
+```bash
+# Installation
+pip install pytest pytest-cov pytest-asyncio
+
+# Lancer tous les tests
+pytest
+
+# Avec couverture
+pytest --cov=src --cov-report=html
+
+# Un test précis
+pytest tests/unit/test_user.py::test_create_user
+
+# Mode verbeux
+pytest -vv
+
+# Arrêter au premier échec
+pytest -x
+```
+
+Configuration :
+
+```toml
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra -q --strict-markers"
+markers = [
+    "unit: Tests unitaires",
+    "integration: Tests d'intégration",
+    "e2e: Tests de bout en bout",
+    "slow: Tests lents",
+]
+```
+
 ## Security
 
 ### Bandit

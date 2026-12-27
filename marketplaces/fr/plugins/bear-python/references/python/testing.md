@@ -1,5 +1,12 @@
 # Stratégie de Tests Python
 
+## Philosophie de test
+
+1. **Les tests sont de la documentation** : ils montrent comment le code s'utilise
+2. **TDD** : écrire les tests avant le code
+3. **Couverture > 80 %** : minimum requis
+4. **Tests rapides** : unitaires < 100 ms
+
 ## Pyramide de Tests
 
 ```
@@ -692,6 +699,7 @@ class TestOrderFlow:
 # tests/conftest.py
 import pytest
 from typing import Generator
+from uuid import uuid4
 
 from myproject.domain.entities.user import User
 from myproject.domain.value_objects.email import Email
@@ -726,6 +734,92 @@ def sample_users(db_session) -> Generator[list[User], None, None]:
         db_session.delete(user)
     db_session.commit()
 ```
+
+### Portées des fixtures
+
+```python
+# conftest.py
+import pytest
+
+
+@pytest.fixture(scope="function")  # Par défaut : recréée pour chaque test
+def user():
+    """Un nouvel utilisateur par test."""
+    return User(email="test@example.com", name="Test")
+
+
+@pytest.fixture(scope="class")  # Une fois par classe de test
+def database():
+    """Base de données préparée une fois par classe."""
+    db = setup_database()
+    yield db
+    teardown_database(db)
+
+
+@pytest.fixture(scope="module")  # Une fois par module
+def app():
+    """Application initialisée une fois par module."""
+    return create_app()
+
+
+@pytest.fixture(scope="session")  # Une fois par session de test
+def config():
+    """Configuration chargée une fois pour toute la session."""
+    return load_config()
+```
+
+### Fabriques de fixtures
+
+```python
+# conftest.py
+from collections.abc import Callable
+
+import pytest
+
+
+@pytest.fixture
+def user_factory() -> Callable[..., User]:
+    """Fabrique d'utilisateurs avec des données personnalisées."""
+    def _create_user(email: str = "test@example.com", name: str = "Test") -> User:
+        return User(email=email, name=name)
+    return _create_user
+
+
+# Utilisation dans un test
+def test_something(user_factory):
+    user1 = user_factory()
+    user2 = user_factory(email="other@example.com")
+    assert user1.email != user2.email
+```
+
+## Tests asynchrones
+
+```python
+import pytest
+
+
+@pytest.mark.asyncio
+async def test_async_function():
+    """Teste une fonction asynchrone."""
+    result = await some_async_function()
+    assert result == expected
+```
+
+## Couverture
+
+```bash
+# Lancer avec la couverture
+pytest --cov=src --cov-report=html --cov-report=term-missing
+
+# Ouvrir le rapport HTML
+open htmlcov/index.html
+```
+
+Couverture visée :
+- **Couche domaine** : > 95 %
+- **Couche application** : > 90 %
+- **Couche infrastructure** : > 80 %
+- **Globale** : > 80 %
 
 ## Commandes de Test
 

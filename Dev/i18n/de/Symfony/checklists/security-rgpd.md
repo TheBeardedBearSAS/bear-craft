@@ -3,7 +3,7 @@
 > **Sicherheitsaudit und DSGVO-Konformität** - Vor jedem Release zu prüfen
 > Referenz: `.claude/references/symfony/security.md`
 
-## Kontext Atoll Tourisme
+## Kontext Acme Travel
 
 **Erfasste personenbezogene Daten:**
 - Teilnehmer: Nachname, Vorname, Geburtsdatum
@@ -64,7 +64,7 @@ class Participant
 **Verschlüsselung testen:**
 ```bash
 # Mit DB verbinden
-docker compose exec db mysql -u root -p atoll
+docker compose exec db mysql -u root -p acme
 
 # Prüfen, dass Daten verschlüsselt sind
 SELECT nom, prenom FROM participant LIMIT 1;
@@ -404,7 +404,7 @@ nelmio_security:
 **Header testen:**
 ```bash
 # Security-Header prüfen
-curl -I https://atoll-tourisme.com
+curl -I https://example.com
 
 # Erwartet:
 # ✅ X-Frame-Options: DENY
@@ -434,7 +434,7 @@ curl -I https://atoll-tourisme.com
 security:
     password_hashers:
         App\Entity\User:
-            algorithm: auto  # ✅ Bcrypt/Argon2
+            algorithm: sodium  # ✅ Argon2id
 
     firewalls:
         main:
@@ -459,11 +459,11 @@ security:
 ```
 
 **Authentifizierungs-Checkliste:**
-- [ ] Passwörter gehasht (Bcrypt/Argon2, nicht MD5)
+- [ ] Passwörter gehasht (Argon2id, nicht MD5)
 - [ ] CSRF bei Login/Logout aktiviert
 - [ ] Remember-me sicher (nur HTTPS, httponly)
 - [ ] Rate Limiting bei Login (gegen Brute-Force)
-- [ ] Starke Passwort-Politik (min. 12 Zeichen)
+- [ ] Starke Passwort-Politik (min. 15 Zeichen, 8 mit MFA, Sperrliste, ohne Komplexitätsregel)
 - [ ] 2FA empfohlen für Admin
 
 **Autorisierungs-Checkliste:**
@@ -874,7 +874,7 @@ public function testSqlInjectionProtectionInSearch(): void
 - [ ] SQL-Injection unmöglich (Doctrine ORM)
 - [ ] Security-Header konfiguriert (CSP, HSTS, etc.)
 - [ ] HTTPS erzwungen
-- [ ] Sichere Authentifizierung (Bcrypt/Argon2)
+- [ ] Sichere Authentifizierung (Argon2id)
 - [ ] Rate Limiting bei Login
 - [ ] Keine Secrets committed (.env)
 - [ ] Abhängigkeiten aktuell (composer audit)

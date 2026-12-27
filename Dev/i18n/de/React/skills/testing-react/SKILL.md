@@ -1,10 +1,10 @@
 ---
 name: testing-react
-description: React Testing Strategy. Use when writing tests, reviewing test coverage, or setting up testing.
+description: React-Teststrategie. Use when writing tests, reviewing test coverage, or setting up testing.
 ---
 
-# React Testing Strategy
+# React-Teststrategie
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ../../references/react/testing.md for detailed documentation.
+Ausführliche Dokumentation siehe ../../references/react/testing.md.

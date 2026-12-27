@@ -1,40 +1,40 @@
-# Documentacion
+# Documentación
 
-## Vision general
+## Visión general
 
-Una buena documentacion es **esencial** para la mantenibilidad del proyecto. Debe estar actualizada, ser concisa y util.
+Una buena documentación es **esencial** para la mantenibilidad del proyecto. Debe estar actualizada, ser concisa y útil.
 
 **Principios:**
-- ✅ Documentation as Code (versionada con el codigo)
-- ✅ Single Source of Truth (sin duplicacion)
-- ✅ Actualizacion con cada PR
+- ✅ Documentation as Code (versionada con el código)
+- ✅ Single Source of Truth (sin duplicación)
+- ✅ Actualización con cada PR
 - ✅ Automatizada cuando sea posible
 
 ---
 
 ## Tabla de contenidos
 
-1. [Tipos de documentacion](#tipos-de-documentacion)
+1. [Tipos de documentación](#tipos-de-documentación)
 2. [README.md](#readmemd)
-3. [Documentacion del codigo](#documentacion-del-codigo)
-4. [ADR - Architecture Decision Records](#adr---architecture-decision-records)
+3. [Documentación del código](#documentación-del-código)
+4. [ADR - Architecture Decisión Records](#adr---architecture-decisión-records)
 5. [API Documentation](#api-documentation)
 6. [Changelog](#changelog)
-7. [Buenas practicas](#buenas-practicas)
+7. [Buenas prácticas](#buenas-prácticas)
 8. [Checklist](#checklist)
 
 ---
 
-## Tipos de documentacion
+## Tipos de documentación
 
 | Tipo | Audiencia | Contenido | Formato |
 |------|-----------|-----------|---------|
-| README | Nuevos devs | Inicio rapido | Markdown |
+| README | Nuevos devs | Inicio rápido | Markdown |
 | Code comments | Desarrolladores | Por que, no que | Inline |
 | API docs | Consumidores | Endpoints, schemas | OpenAPI |
 | ADR | Equipo | Decisiones arq. | Markdown |
 | Changelog | Todos | Historial de cambios | Markdown |
-| User docs | Usuarios | Guias, tutoriales | Markdown/HTML |
+| User docs | Usuarios | Guías, tutoriales | Markdown/HTML |
 
 ---
 
@@ -42,33 +42,33 @@ Una buena documentacion es **esencial** para la mantenibilidad del proyecto. Deb
 
 ### Estructura recomendada
 
-```markdown
+````markdown
 # Nombre del Proyecto
 
-Descripcion corta (1-2 frases).
+Descripción corta (1-2 frases).
 
 ## Requisitos previos
 
-- Herramienta 1 (version)
-- Herramienta 2 (version)
+- Herramienta 1 (versión)
+- Herramienta 2 (versión)
 
-## Instalacion
+## Instalación
 
 ```bash
-# Comandos de instalacion
+# Comandos de instalación
 ```
 
-## Inicio rapido
+## Inicio rápido
 
 ```bash
 # Comandos para lanzar el proyecto
 ```
 
-## Configuracion
+## Configuración
 
 Variables de entorno requeridas:
 
-| Variable | Descripcion | Por defecto |
+| Variable | Descripción | Por defecto |
 |----------|-------------|-------------|
 | DATABASE_URL | URL base de datos | - |
 | API_KEY | Clave API externa | - |
@@ -86,10 +86,10 @@ Instrucciones de despliegue.
 
 ## Arquitectura
 
-Breve descripcion de la arquitectura.
-Enlace a documentacion detallada.
+Breve descripción de la arquitectura.
+Enlace a documentación detallada.
 
-## Contribucion
+## Contribución
 
 Instrucciones para contribuir.
 Enlace a CONTRIBUTING.md.
@@ -97,18 +97,18 @@ Enlace a CONTRIBUTING.md.
 ## Licencia
 
 MIT License
-```
+````
 
 ### Ejemplos
 
 #### ✅ BUENO
 
-```markdown
+````markdown
 # E-Commerce API
 
-API REST para la gestion de pedidos e-commerce.
+API REST para la gestión de pedidos e-commerce.
 
-## Instalacion
+## Instalación
 
 ```bash
 git clone https://github.com/company/ecommerce-api
@@ -122,7 +122,7 @@ make install
 make dev
 # API disponible en http://localhost:8080
 ```
-```
+````
 
 #### ❌ MALO
 
@@ -136,11 +136,11 @@ Run `npm install` then `npm start`.
 
 ---
 
-## Documentacion del codigo
+## Documentación del código
 
 ### Regla de oro
 
-> **El codigo debe ser auto-documentado.**
+> **El código debe ser auto-documentado.**
 > Los comentarios explican el POR QUE, no el QUE.
 
 ### Cuando comentar
@@ -153,9 +153,9 @@ Run `npm install` then `npm start`.
 - Algoritmos complejos
 
 ❌ NO COMENTAR:
-- Lo que hace el codigo (legible)
-- Codigo evidente
-- Codigo muerto
+- Lo que hace el código (legible)
+- Código evidente
+- Código muerto
 ```
 
 ### Ejemplos
@@ -186,7 +186,7 @@ return user
 for item in items:
 ```
 
-### Documentacion de funciones
+### Documentación de funciones
 
 Documentar:
 - **Public API** - Siempre
@@ -197,10 +197,10 @@ Documentar:
 /**
  * Calcula el precio total con descuentos aplicables.
  *
- * @param items - Lista de articulos
- * @param discountCode - Codigo promo opcional
- * @returns Precio total despues de descuentos
- * @throws InvalidDiscountCode si el codigo es invalido
+ * @param items - Lista de artículos
+ * @param discountCode - Código promo opcional
+ * @returns Precio total después de descuentos
+ * @throws InvalidDiscountCode si el código es invalido
  *
  * @example
  * calculateTotal([item1, item2], "SAVE10")
@@ -212,12 +212,12 @@ function calculateTotal(items, discountCode = null):
 
 ---
 
-## ADR - Architecture Decision Records
+## ADR - Architecture Decisión Records
 
 ### Formato
 
 ```markdown
-# ADR-001: Eleccion de la base de datos
+# ADR-001: Elección de la base de datos
 
 ## Estado
 
@@ -233,7 +233,7 @@ Restricciones:
 - Consultas: 80% lecturas, 20% escrituras
 - Presupuesto: Limitado
 
-## Decision
+## Decisión
 
 Utilizamos PostgreSQL.
 
@@ -257,19 +257,19 @@ Utilizamos PostgreSQL.
 ### Positivas
 - Rendimiento predecible
 - Ecosistema maduro
-- Backup/restore estandar
+- Backup/restore estándar
 
 ### Negativas
-- Migracion desde MySQL necesaria
-- Formacion del equipo en especificidades PG
+- Migración desde MySQL necesaria
+- Formación del equipo en especificidades PG
 ```
 
 ### Cuando crear un ADR
 
-- Eleccion de tecnologia importante
+- Elección de tecnología importante
 - Cambio de arquitectura
-- Adopcion de un patron
-- Decision irreversible o costosa de cambiar
+- Adopción de un patrón
+- Decisión irreversible o costosa de cambiar
 
 ### Estructura de archivos
 
@@ -353,11 +353,11 @@ components:
           type: string
 ```
 
-### Buenas practicas API Docs
+### Buenas prácticas API Docs
 
 1. **Ejemplos concretos** para cada endpoint
-2. **Codigos de error** documentados
-3. **Autenticacion** explicada
+2. **Códigos de error** documentados
+3. **Autenticación** explicada
 4. **Rate limits** mencionados
 5. **Versionado** claro
 
@@ -403,27 +403,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Initial release
 ```
 
-### Categorias
+### Categorías
 
-| Categoria | Contenido |
+| Categoría | Contenido |
 |-----------|-----------|
 | **Added** | Nuevas funcionalidades |
 | **Changed** | Modificaciones de comportamiento |
-| **Deprecated** | Funcionalidades que seran eliminadas pronto |
+| **Deprecated** | Funcionalidades que serán eliminadas pronto |
 | **Removed** | Funcionalidades eliminadas |
 | **Fixed** | Correcciones de bugs |
 | **Security** | Correcciones de seguridad |
 
 ---
 
-## Buenas practicas
+## Buenas prácticas
 
 ### 1. Documentation as Code
 
 ```
 ✅ Versionada con Git
 ✅ Revisada en las PRs
-✅ Tests de documentacion (enlaces, sintaxis)
+✅ Tests de documentación (enlaces, sintaxis)
 ✅ CI/CD genera la doc
 ```
 
@@ -441,23 +441,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Slack redirige al README
 ```
 
-### 3. Actualizacion continua
+### 3. Actualización continua
 
 ```
 Regla: Cada PR que cambia el comportamiento
-       debe actualizar la documentacion.
+       debe actualizar la documentación.
 
 Checklist PR:
 - [ ] README actualizado
 - [ ] API docs actualizadas
 - [ ] CHANGELOG actualizado
-- [ ] ADR creado si decision arquitectonica
+- [ ] ADR creado si decisión arquitectónica
 ```
 
-### 4. Automatizacion
+### 4. Automatización
 
 ```yaml
-# Generacion automatica
+# Generación automática
 - API docs desde codigo (anotaciones)
 - Changelog desde commits (conventional)
 - Diagramas desde codigo (Mermaid)
@@ -469,7 +469,7 @@ Checklist PR:
 
 ### Mermaid (integrado GitHub/GitLab)
 
-```markdown
+````markdown
 ```mermaid
 graph LR
     A[Client] --> B[API Gateway]
@@ -478,11 +478,11 @@ graph LR
     C --> E[(Database)]
     D --> E
 ```
-```
+````
 
-### Architecture Decision
+### Architecture Decisión
 
-```markdown
+````markdown
 ```mermaid
 flowchart TD
     subgraph Presentation
@@ -511,7 +511,7 @@ flowchart TD
     F --> D
     G --> C
 ```
-```
+````
 
 ---
 
@@ -520,12 +520,12 @@ flowchart TD
 ### Para cada PR
 
 - [ ] README actualizado si hay cambio de setup
-- [ ] Comentarios agregados para codigo no evidente
+- [ ] Comentarios agregados para código no evidente
 - [ ] CHANGELOG actualizado
 - [ ] API docs generadas/actualizadas
-- [ ] ADR creado si hay decision arquitectonica
+- [ ] ADR creado si hay decisión arquitectónica
 
-### Revision trimestral
+### Revisión trimestral
 
 - [ ] README sigue siendo exacto
 - [ ] Enlaces funcionales
@@ -534,7 +534,7 @@ flowchart TD
 
 ### Nuevo proyecto
 
-- [ ] README con instalacion
+- [ ] README con instalación
 - [ ] CONTRIBUTING.md
 - [ ] CHANGELOG.md inicializado
 - [ ] Estructura docs/adr/ creada
@@ -547,9 +547,9 @@ flowchart TD
 | Herramienta | Uso |
 |-------------|-----|
 | **Docusaurus** / **Zensical** (0.x) | Sitio de documentación (MkDocs 1.x sin releases desde agosto de 2024) |
-| **Swagger UI** | Documentacion API |
+| **Swagger UI** | Documentación API |
 | **Mermaid** | Diagramas |
-| **ADR Tools** | Gestion ADRs |
+| **ADR Tools** | Gestión ADRs |
 | **Vale** | Linting de prosa |
 
 ---
@@ -559,10 +559,10 @@ flowchart TD
 - **Keep a Changelog:** [keepachangelog.com](https://keepachangelog.com/)
 - **ADR:** [adr.github.io](https://adr.github.io/) (MADR 4.0.0)
 - **OpenAPI:** [spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)
-- **Diataxis:** [diataxis.fr](https://diataxis.fr/) (framework de documentacion)
+- **Diataxis:** [diataxis.fr](https://diataxis.fr/) (framework de documentación)
 
 ---
 
-**Fecha de ultima actualizacion:** 2025-01
-**Version:** 1.0.0
+**Fecha de ultima actualización:** 2025-01
+**Versión:** 1.0.0
 **Autor:** The Bearded Bear

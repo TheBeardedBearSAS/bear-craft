@@ -172,13 +172,13 @@ Funcionalidad: Reserva de estancia
   Escenario: Error cuando la estancia está completa
     Dado que la estancia "Saint-Martin" tiene 0 plazas disponibles
     Cuando intento reservar la estancia "Saint-Martin" con 2 participantes
-    Entonces veo el mensaje de error "Séjour complet"
+    Entonces veo el mensaje de error "Estancia completa"
     Y mi reserva no está registrada
 
   Escenario: Error con datos inválidos
     Dado que estoy en la página de reserva
     Cuando envío el formulario con un email inválido "no-es-un-email"
-    Entonces veo el mensaje de error "Adresse email invalide"
+    Entonces veo el mensaje de error "Dirección de email no válida"
     Y mi reserva no está registrada
 
   Esquema del escenario: Cálculo del precio según el número de participantes

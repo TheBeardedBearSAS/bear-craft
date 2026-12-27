@@ -1,44 +1,44 @@
 ---
 name: dynamic-workflows
-description: Orchestrate many subagents via Dynamic Workflows (`ultracode`). Use when a task exceeds one agent
+description: Orchestrate subagents via Dynamic Workflows (`ultracode`). Use when a task exceeds one agent.
 context: fork
 ---
 
-# Dynamic Workflows — orchestration multi-agents scriptée
+# Dynamic Workflows — scripted multi-agent orchestration
 
-Dynamic Workflows (Claude Code 2.1.154+, mot-clé déclencheur **`ultracode`**) laissent Claude
-**écrire un script JavaScript** qui orchestre des sous-agents de façon déterministe (boucles,
-conditions, fan-out). Le script tourne en arrière-plan ; on suit l'exécution via `/workflows`.
+Dynamic Workflows (Claude Code 2.1.154+, trigger keyword **`ultracode`**) let Claude
+**write a JavaScript script** that orchestrates subagents deterministically (loops,
+conditions, fan-out). The script runs in the background; follow its execution with `/workflows`.
 
-> ⚠️ Opt-in coûteux : un workflow peut lancer des dizaines à centaines de sous-agents. Ne l'utiliser
-> que sur demande explicite (mot « ultracode », « use a workflow », « fan out agents ») ou quand le
-> palier de complexité ci-dessous est franchi.
+> ⚠️ Costly opt-in: a workflow can launch dozens to hundreds of subagents. Use it only
+> on explicit request (the word "ultracode", "use a workflow", "fan out agents") or when the
+> complexity tier below is crossed.
 
-## Quand l'utiliser — les 3 paliers d'orchestration
+## When to use it — the 3 orchestration tiers
 
-| Palier | Outil | Concurrence | Quand |
-|--------|-------|-------------|-------|
-| 1 | **Sub-agent simple** (Task/Agent) | 1 | Une investigation isolée, garder le contexte principal propre |
-| 2 | **Sous-agents parallèles / Agent Teams** (`/bear-team:audit`, `/bear-team:delivery`, `/bear-team:security`) | 1 leader + ~3 workers | Travail parallèle borné, synchrone, qui tient en un round |
-| 3 | **Dynamic Workflows** (`ultracode`) | 1 000 appels `agent()` max par run, 16 concurrents par défaut (`CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS`, 1-256) | La tâche dépasse le contexte d'un agent OU exige >4 workers OU une boucle/pipeline déterministe |
+| Tier | Tool | Concurrency | When |
+|------|------|-------------|------|
+| 1 | **Single sub-agent** (Task/Agent) | 1 | An isolated investigation, keeping the main context clean |
+| 2 | **Parallel sub-agents / Agent Teams** (`/bear-team:audit`, `/bear-team:delivery`, `/bear-team:security`) | 1 leader + ~3 workers | Bounded, synchronous parallel work that fits in one round |
+| 3 | **Dynamic Workflows** (`ultracode`) | 1,000 `agent()` calls max per run, 16 concurrent by default (`CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS`, 1-256) | The task exceeds one agent's context OR requires >4 workers OR a deterministic loop/pipeline |
 
-**Heuristique break-even :** dès que tu écrirais « lance N agents, puis pour chacun fais X, puis
-agrège » — c'est un workflow. Si N ≤ 4 et une seule passe suffit, reste sur Agent Teams.
+**Break-even heuristic:** as soon as you would write "launch N agents, then for each one do X, then
+aggregate" — it is a workflow. If N ≤ 4 and a single pass is enough, stay on Agent Teams.
 
-## Patterns composables (prompts minimaux)
+## Composable patterns (minimal prompts)
 
-- **Fan-out & synthesize** — N lecteurs en parallèle sur des sous-systèmes disjoints → un agent
-  synthétise. (audit, cartographie de code)
-- **Adversarial verification** — chaque finding passé à ≥1 sceptique chargé de le **réfuter** ;
-  ne garder que les `CONFIRMED`. *Le pattern qualité le plus important pour la génération autonome.*
-- **Generate-and-filter** — générer large (idées, candidats), puis filtrer par un juge.
-- **Classify-and-act** — un classifieur route chaque item vers le traitement adapté.
-- **Pipeline** — chaque item traverse toutes les étapes sans barrière (latence = pire chaîne, pas
-  somme des étapes). C'est le défaut multi-étapes.
-- **Loop-until-done / loop-until-dry** — relancer des chercheurs jusqu'à K rounds sans nouveauté
-  (découverte de taille inconnue : bugs, edge cases).
+- **Fan-out & synthesize** — N readers in parallel on disjoint subsystems → one agent
+  synthesizes. (audit, code mapping)
+- **Adversarial verification** — each finding is handed to ≥1 skeptic tasked with **refuting** it;
+  keep only the `CONFIRMED` ones. *The most important quality pattern for autonomous generation.*
+- **Generate-and-filter** — generate broadly (ideas, candidates), then filter with a judge.
+- **Classify-and-act** — a classifier routes each item to the appropriate processing.
+- **Pipeline** — each item goes through all the stages with no barrier (latency = the worst chain, not
+  the sum of the stages). This is the multi-stage default.
+- **Loop-until-done / loop-until-dry** — relaunch searchers until K rounds bring nothing new
+  (discovery of unknown size: bugs, edge cases).
 
-## Squelette type (review → verify)
+## Typical skeleton (review → verify)
 
 ```js
 const results = await pipeline(
@@ -51,40 +51,40 @@ const results = await pipeline(
 const confirmed = results.flat().filter(Boolean).filter(f => f.verdict?.isReal)
 ```
 
-`pipeline()` par défaut (pas de barrière) ; `parallel()` seulement quand l'étape N a besoin de TOUS
-les résultats de N-1 (dédup, early-exit, comparaison croisée). `schema` force une sortie structurée
-validée. Pour des éditions concurrentes de fichiers, `isolation: 'worktree'`.
+`pipeline()` by default (no barrier); `parallel()` only when stage N needs ALL
+the results of N-1 (dedup, early exit, cross-comparison). `schema` forces a validated structured
+output. For concurrent file edits, `isolation: 'worktree'`.
 
 ## Monitoring
 
-- **`/workflows`** : progression live (phases, agents, tokens).
-- Le script revient avec un résultat agrégé ; lire ce résultat, décider la suite (souvent plusieurs
-  workflows en séquence : comprendre → concevoir → implémenter → revoir).
+- **`/workflows`**: live progress (phases, agents, tokens).
+- The script returns an aggregated result; read it and decide what comes next (often several
+  workflows in sequence: understand → design → implement → review).
 
-## À ne pas confondre
+## Not to be confused with
 
-- **ralph-run** (`/bear-common:ralph-run`) : boucle séquentielle mono-contexte jusqu'à une DoD — pas de
-  parallélisme. Pour une tâche qui dépasse ce modèle, basculer sur un Dynamic Workflow.
-- **`/effort ultracode`** : réglage (v2.1.284+) qui fait planifier un workflow pour chaque tâche substantielle,
-  au niveau d'effort courant ; le mot-clé `ultracode` dans un prompt ne vaut que pour cette tâche.
+- **ralph-run** (`/bear-common:ralph-run`): single-context sequential loop until a DoD — no
+  parallelism. For a task that exceeds this model, switch to a Dynamic Workflow.
+- **`/effort ultracode`**: a setting (v2.1.284+) that plans a workflow for every substantial task,
+  at the current effort level; the `ultracode` keyword in a prompt applies to that task only.
 
-> Référence : [Claude Code Workflows](https://code.claude.com/docs/en/workflows) · voir aussi
-> le skill `sub-agents-patterns` (`${CLAUDE_PLUGIN_ROOT}/skills/sub-agents-patterns/SKILL.md`) (tableau comparatif des orchestrations).
+> Reference: [Claude Code Workflows](https://code.claude.com/docs/en/workflows) · see also
+> the `sub-agents-patterns` skill (`${CLAUDE_PLUGIN_ROOT}/skills/sub-agents-patterns/SKILL.md`) (comparison table of orchestrations).
 
-## Réutilisation & garde-fous (v2.1.166+)
+## Reuse & guardrails (v2.1.166+)
 
-- **Essayer d'abord le workflow intégré** `/deep-research` (recherche multi-sources vérifiée) avant d'en
-  écrire un : beaucoup de besoins « fan-out web + synthèse » y sont déjà couverts.
-- **Sauvegarder un run éprouvé** : dans `/workflows`, presser **`s`** enregistre le script comme commande
-  réutilisable — projet (`.claude/workflows/`) ou perso (`~/.claude/workflows/`). Un paramètre `args`
-  permet de le rejouer avec une entrée différente (question de recherche, chemin cible…).
-- **⚠️ Sécurité — permissions** : les sous-agents d'un workflow utilisent tes règles de permission ; si la
-  session est en `acceptEdits`, `auto` ou `bypassPermissions`, ils tournent dans ce même mode. Ajouter les
-  outils nécessaires à l'allowlist avant un long run, et ne laisser écrire les agents qu'en zone maîtrisée
-  (worktree isolé, cf. règle 11 sur l'hygiène des permissions).
-- **Coupe-circuit & coût** : `disableWorkflows` (settings.json) ou `CLAUDE_CODE_DISABLE_WORKFLOWS=1`
-  désactivent la fonctionnalité ; `/workflows` affiche la consommation de tokens en direct (un workflow
-  coûte significativement plus qu'un contexte unique — piloter avec un budget explicite).
+- **Try the built-in workflow first**, `/deep-research` (verified multi-source research), before
+  writing one: many "web fan-out + synthesis" needs are already covered by it.
+- **Save a proven run**: in `/workflows`, pressing **`s`** saves the script as a reusable
+  command — project (`.claude/workflows/`) or personal (`~/.claude/workflows/`). An `args` parameter
+  lets you replay it with a different input (research question, target path…).
+- **⚠️ Security — permissions**: a workflow's subagents use your permission rules; if the
+  session is in `acceptEdits`, `auto` or `bypassPermissions`, they run in that same mode. Add the
+  required tools to the allowlist before a long run, and only let agents write in a controlled area
+  (isolated worktree, see rule 11 on permission hygiene).
+- **Kill switch & cost**: `disableWorkflows` (settings.json) or `CLAUDE_CODE_DISABLE_WORKFLOWS=1`
+  disable the feature; `/workflows` shows token consumption live (a workflow
+  costs significantly more than a single context — drive it with an explicit budget).
 
-> Référence : [Claude Code Workflows](https://code.claude.com/docs/en/workflows) · voir aussi
-> le skill `sub-agents-patterns` (`${CLAUDE_PLUGIN_ROOT}/skills/sub-agents-patterns/SKILL.md`) (tableau comparatif des orchestrations).
+> Reference: [Claude Code Workflows](https://code.claude.com/docs/en/workflows) · see also
+> the `sub-agents-patterns` skill (`${CLAUDE_PLUGIN_ROOT}/skills/sub-agents-patterns/SKILL.md`) (comparison table of orchestrations).

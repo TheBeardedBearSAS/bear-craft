@@ -1,6 +1,6 @@
 # Claude Code Compatibility — Bear Craft v11.3.1
 
-**Minimum Version:** 2.1.353 (elevated from 2.1.97 — see [security advisories 2026](#security-advisories-2026--why-the-minimum-is-21353))
+**Minimum Version:** 2.1.352 (elevated from 2.1.97 — see [security advisories 2026](#security-advisories-2026--why-the-minimum-is-21352))
 **Recommended Version:** 2.1.353 (Opus 5.5 / Sonnet 5.5 / Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting`, Fable 5.2, correctifs permissions/OAuth MCP 2.1.321)
 **Tested up to:** 2.1.353 (December 2026)
 **Last Updated:** 2026-12-21
@@ -12,13 +12,13 @@
 1. [Version Requirements](#version-requirements)
 2. [OS Support](#os-support)
 3. [Node.js Support](#nodejs-support)
-4. [Security Advisories 2026 — why the minimum is 2.1.353](#security-advisories-2026--why-the-minimum-is-21353)
+4. [Security Advisories 2026 — why the minimum is 2.1.352](#security-advisories-2026--why-the-minimum-is-21352)
 5. [Why We Elevated Minimum from 2.1.47 to 2.1.97 (historique)](#why-we-elevated-minimum-from-2147-to-2197-historique)
 6. [Feature Adoption Status](#feature-adoption-status)
 7. [Features 2.1.105–2.1.117 Available](#features-21105-21117-available)
 8. [Features 2.1.119 → 2.1.145 (May 2026)](#features-21119--21145-may-2026)
 9. [Features 2.1.194 → 2.1.353 (July–December 2026)](#features-21194--21353-julydecember-2026)
-10. [Migration from < 2.1.325](#migration-from--21325)
+10. [Migration from < 2.1.352](#migration-from--21352)
 11. [Version History Summary](#version-history-summary)
 
 ---
@@ -27,7 +27,7 @@
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
-| **Minimum** | 2.1.353 | Security baseline — CVE-2026-86063 (2.1.179), CVE-2026-103435 (2.1.129), CVE-2026-55607 (2.1.163), CVE-2026-103012 (2.1.260) patched + correctifs permissions Bash / OAuth MCP (2.1.321) + contournements deny/ask/allow Bash et sandbox (2.1.323, 2.1.353) |
+| **Minimum** | 2.1.352 | Security baseline — CVE-2026-86063 (2.1.179), CVE-2026-103435 (2.1.129), CVE-2026-55607 (2.1.163), CVE-2026-103012 (2.1.260) patched + correctifs permissions Bash / OAuth MCP (2.1.321) + contournements deny/ask/allow Bash et sandbox (2.1.323, 2.1.325) |
 | **Recommended** | 2.1.353 | Génération 5.5 (Opus/Sonnet/Haiku), Fable 5.2, MCP 2026-07-28, hooks `onFailure: "block"`, `effort` sur l'outil Agent, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, correctifs permissions 2.1.309, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting` |
 | **Hooks `onFailure: "block"`** | 2.1.295+ | Un hook command/HTTP qui ne démarre pas, timeout ou sort avec un code inattendu bloque l'action |
 | **MCP protocole 2026-07-28** | 2.1.292+ | Négocié par défaut pour les serveurs stdio locaux ; retour arrière `MCP_PROTOCOL_NEGOTIATION=legacy` |
@@ -38,7 +38,7 @@
 | **`fallbackModel`** | 2.1.166+ | Up to 3 fallback models when primary overloaded/unavailable |
 | **`ultracode` trigger** | 2.1.160+ | ⚠️ BREAKING — renamed from `workflow` (Dynamic Workflows) |
 | **Managed `requiredMinimum/MaximumVersion`** | 2.1.163+ | Enterprise version enforcement |
-| **MCP + Hooks + plugins production** | 2.1.325+ | Mandatory for secure MCP/plugin usage |
+| **MCP + Hooks + plugins production** | 2.1.352+ | Mandatory for secure MCP/plugin usage |
 | **Agent Teams** | 2.1.32+ (experimental) | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` |
 | **Auto Mode** | 2.1.94+ | Team plan required |
 | **Opus 4.7** | 2.1.111+ | xhigh effort, adaptive thinking |
@@ -48,7 +48,7 @@
 | **Opus 5.5** | 2.1.280+ | `claude-opus-5-5` — flagship courant, $4/$20, effort `medium` par défaut |
 | **Sonnet 5.5** | 2.1.284+ | `claude-sonnet-5-5` — Sonnet courant, $2/$10, effort `high` par défaut |
 | **Haiku 5.5** | 2.1.293+ | `claude-haiku-5-5` — Haiku par défaut, $0.10/$0.50 (≤ 100K tokens de prompt), effort `medium` par défaut |
-| **Mythos 5 / 5.1** | Disponibilité limitée | Réservé aux organisations vérifiées (Cyber Verification Program) — ne pas recommander par défaut |
+| **Mythos 5 / 5.1** | Disponibilité limitée | Réservé aux organisations vérifiées (Cyber Vérification Program) — ne pas recommander par défaut |
 | **Forked subagents** | 2.1.117 | `CLAUDE_CODE_FORK_SUBAGENT=1` |
 
 ---
@@ -80,9 +80,9 @@
 
 ---
 
-## Security Advisories 2026 — why the minimum is 2.1.353
+## Security Advisories 2026 — why the minimum is 2.1.352
 
-Le plancher a été relevé de 2.1.325 à 2.1.353 le 2026-12-21 sans nouvel avis : aucun GHSA n'est postérieur au 2026-10-26, mais 2.1.347 à 2.1.353 apportent des durcissements sans GHSA (refus de `find -prune -delete`, `Bash(rm *)` ne couvrant plus `xargs`, sandbox managé).
+Le plancher a été relevé de 2.1.325 à 2.1.353 le 2026-12-21 sans nouvel avis : aucun GHSA n'est postérieur au 2026-10-26, mais 2.1.347 à 2.1.353 apportent des durcissements sans GHSA (refus de `find -prune -delete`, `Bash(rm *)` ne couvrant plus `xargs`, sandbox managé). Il a été ramené à 2.1.352 le 2026-12-27 : c'est la version du canal `stable`, que 2.1.353 excluait. 2.1.353, qui refuse `find -prune -delete`, reste recommandée.
 
 Source : [GitHub Security Advisories — anthropics/claude-code](https://github.com/anthropics/claude-code/security/advisories) (relevé du 2026-10-13, revérifié le 2026-11-17 : aucune advisory publiée après le 2026-10-26).
 
@@ -110,7 +110,7 @@ Source : [GitHub Security Advisories — anthropics/claude-code](https://github.
 
 ### Advisories 2025 couverts par le minimum (relevé du 2026-11-10)
 
-Publiés en 2025, ajoutés à la liste GitHub après le relevé du 2026-10-13. Tous sont corrigés bien en dessous du minimum 2.1.353 : ils ne le font pas monter.
+Publiés en 2025, ajoutés à la liste GitHub après le relevé du 2026-10-13. Tous sont corrigés bien en dessous du minimum 2.1.352 : ils ne le font pas monter.
 
 | GHSA | CVE | Sévérité (CVSS) | Publié | Description | Corrigé dans |
 |------|-----|-----------------|--------|-------------|--------------|
@@ -164,7 +164,7 @@ Le fix initial (v2.1.51) était incomplet : les versions v2.1.52–v2.1.96 prés
 
 #### Recommandation
 
-**Historique :** v2.1.97 était le plancher jusqu'en octobre 2026. **Le minimum actuel est 2.1.325** (voir section précédente).
+**Historique :** v2.1.97 était le plancher jusqu'en octobre 2026. **Le minimum actuel est 2.1.352** (voir section précédente).
 
 ---
 
@@ -193,7 +193,7 @@ Statut d'adoption des principales features Claude Code 2.1.x dans Bear Craft :
 | `/reload-skills` + `reloadSkills:true` | 2.1.157+ | **Not Adopted** | Distinct de `/reload-plugins` ; documenter (rule 12, templates hooks) |
 | Hook `MessageDisplay` | 2.1.157+ | **Documented** (officiel) | Filtrage/transformation output assistant (cas RTK-style) — voir https://code.claude.com/docs/en/hooks |
 | Trigger `ultracode` (ex-`workflow`) | 2.1.160+ | **Action** | ⚠️ BREAKING — renommage du déclencheur Dynamic Workflows |
-| `requiredMinimum/MaximumVersion` | 2.1.163+ | **Documented** | Enforcement de version via managed settings — ex. `"requiredMinimumVersion": "2.1.325"` aligne l'équipe sur le plancher sécurité Bear Craft |
+| `requiredMinimum/MaximumVersion` | 2.1.163+ | **Documented** | Enforcement de version via managed settings — ex. `"requiredMinimumVersion": "2.1.352"` aligne l'équipe sur le plancher sécurité Bear Craft |
 | Hooks `onFailure: "block"` | 2.1.295+ | **Adopted** (2026-11-17) | Posé sur les 3 gardes de sécurité (`guard-network`, `block-dangerous-commands`, `protect-sensitive-files`) du profil `default`, des exemples et de `.claude/settings.json` : script manquant, crash ou timeout ⇒ appel bloqué. Le risque « `jq` absent » ne tient plus (repli `node`, et les gardes bloquent déjà en exit 2 sans parseur). La réinstallation complète `onFailure` sur les gardes déjà installées sans écraser une valeur posée. `pre-commit-check` et les hooks informatifs restent fail-open |
 | `effort` sur l'outil Agent | 2.1.292+ | **Not Adopted** | Effort par appel de sous-agent ; le frontmatter `effort:` des agents reste la voie principale |
 | `autoCompactWindow` (frontmatter sous-agent) | 2.1.296+ | **Not Adopted** | Fenêtre d'auto-compaction par agent — à évaluer pour `ralph-conductor` (sessions longues) |
@@ -475,7 +475,7 @@ Source : [CHANGELOG officiel](https://raw.githubusercontent.com/anthropics/claud
 | 2.1.321 | Fable 5.2 (`claude-fable-5-2`) par défaut ; `claude remote-control --settings <file>` ; `CLAUDE_CODE_PLUGIN_DIR_WATCH=0` ; 4 correctifs de sécurité : commande Bash en lecture seule exécutée hors sandbox sans prompt, écriture évaluée depuis le mauvais dossier, règles deny et fichiers protégés contournés par `cp`/`mv` vers un dossier, refresh token OAuth MCP envoyé à un autre hôte après redirection | **Breaking** : appels d'outils des mods sans prompt de permission ; `AskUserQuestion` en `-p`/SDK refuse une réponse portant `afkTimeoutMs` ; nom de marketplace managé (`extraKnownMarketplaces`) non ré-ajoutable depuis une autre source ; upstreams gateway Bedrock/Vertex/Foundry ignorent `ANTHROPIC_*_BASE_URL` ; `policy_mode: layered` cumule les serveurs MCP managés | **Documented** — version de base de la recommandation (correctifs sécurité) |
 | 2.1.322 | Mode rapide sur Vertex | — | **N/A** |
 | 2.1.323 | `engines["claude-code"]` dans `plugins/*/.claude-plugin/plugin.json` ; `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES`, `CLAUDE_CODE_RESUME_HINT_COMMAND` ; correctifs permissions : deny/ask Bash manqués via `sudo`/`env`, `sandbox.excludedCommands` trop permissif, Write/Edit sur un chemin couvert par un deny `Read`, sandbox désactivable en cours de session | Un plugin hors de sa plage de versions déclarée n'est plus installé, mis à jour ni chargé | **Adopted** — `.claude-plugin/plugin.json` déclare `"engines": {"claude-code": ">=2.1.325"}` (= `claudeCode.minimum`, contrôlé par `npm run lint:versions`). Syntaxe absente de la doc : vérifiée avec `claude plugin validate` 2.1.326 (plage semver attendue, valeur invalide ignorée au chargement) |
-| 2.1.325 | **MINIMUM REQUIS** — correctifs sécurité : décodage zstd, règle allow Bash lançant un autre programme, commandes composées sans prompt, sandbox ne protégeant pas les settings/hooks d'un worktree ni son dossier git partagé ; le Bash sandboxé suit désormais le flux de permissions normal | Rupture : `sandbox.autoAllowBashIfSandboxed: true` rétablit l'exécution sans prompt | **Adopted** — plancher relevé à l'audit 2026-11-16 ; aucun réglage `sandbox` distribué par Bear Craft |
+| 2.1.325 | **Minimum requis jusqu'au 2026-12-21** — correctifs sécurité : décodage zstd, règle allow Bash lançant un autre programme, commandes composées sans prompt, sandbox ne protégeant pas les settings/hooks d'un worktree ni son dossier git partagé ; le Bash sandboxé suit désormais le flux de permissions normal | Rupture : `sandbox.autoAllowBashIfSandboxed: true` rétablit l'exécution sans prompt | **Adopted** — plancher relevé à l'audit 2026-11-16 ; aucun réglage `sandbox` distribué par Bear Craft |
 | 2.1.326 | Avertissement au démarrage pour une entrée `--allowedTools`/`--disallowedTools`/`--tools` incomplète ; `OTEL_RESOURCE_INCLUDE_HOST` ; `cp` n'est plus refusé quand seule sa source est couverte par un deny `Edit` ; settings imbriqués au-delà de 64 niveaux ignorés avec avertissement | Durcissements Bash/sandbox/permissions (changements de comportement, détail dans le [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)) : certaines commandes Bash, dont des lignes qui posent des variables d'environnement ou touchent aux fichiers de connexion, demandent d'abord ou sont refusées sans interlocuteur ; le sandbox écrit dans moins de dossiers personnels par défaut (`sandbox.filesystem.allowWrite` pour en autoriser) et met de côté les entrées inattendues de `.git` ; les sous-agents en worktree refusent des commandes git qui réécrivent des branches partagées ; l'auto mode ignore des règles allow génériques sans programme nommé ; `"decision": "block"` d'un hook s'applique dans plus de cas | **N/A** — version RECOMMANDÉE. Aucun impact sur les fichiers distribués : `quality-gate.sh` n'imprime `decision: block` qu'en cas d'échec, et les règles allow du template nomment toutes un programme (`Bash(git:*)`) |
 | 2.1.336 | `used_percentage` et `remaining_percentage` de la status line se calculent sur la fenêtre d'auto-compaction, comme `/context` (pour la fenêtre complète : `total_input_tokens / context_window_size`) | Le pourcentage atteint 100 au déclenchement de l'auto-compaction, plus tôt qu'avant ; les seuils de la règle 12 se lisent par rapport à ce déclenchement | **Documented** — `Tools/StatusLine/statusline.sh` lit le champ natif sans le recalculer |
 | 2.1.337 | `claude -p` et le SDK sortent en code 1 (`is_error: true`) quand le mode auto n'a pas pu vérifier une action ; `/plugin install <adresse git>` ; `background: false` dans le frontmatter d'un skill ; `built_in` dans les infos de serveur MCP reçues par les hooks | Retour arrière : `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` | **Documented** — scripts CI en mode auto à vérifier |
@@ -491,7 +491,7 @@ Source : [CHANGELOG officiel](https://raw.githubusercontent.com/anthropics/claud
 
 ---
 
-## Migration from < 2.1.325
+## Migration from < 2.1.352
 
 ### Checklist de migration
 
@@ -499,9 +499,9 @@ Avant de mettre à jour, vérifiez chaque point :
 
 #### Sécurité (critique)
 
-- [ ] Mettre à jour Claude Code vers 2.1.353 minimum : `npm install -g @anthropic-ai/claude-code@latest`
-- [ ] Vérifier la version : `claude --version` → doit afficher `2.1.325` ou supérieur
-- [ ] Équipes : imposer le plancher via managed settings `"requiredMinimumVersion": "2.1.325"`
+- [ ] Mettre à jour Claude Code vers 2.1.353 (minimum 2.1.352) : `npm install -g @anthropic-ai/claude-code@latest`
+- [ ] Vérifier la version : `claude --version` → doit afficher `2.1.352` ou supérieur
+- [ ] Équipes : imposer le plancher via managed settings `"requiredMinimumVersion": "2.1.352"`
 - [ ] Hooks : `timeout` est en **secondes** (défaut 600 pour `command`) — corriger toute valeur écrite en millisecondes (ex. `5000` = 83 min)
 - [ ] Si vous utilisez des MCP servers : auditer les serveurs installés (privilégier les sources officielles)
 - [ ] Si vous avez des hooks personnalisés : tester que leur comportement n'a pas changé après la mise à jour
@@ -515,9 +515,9 @@ Avant de mettre à jour, vérifiez chaque point :
 
 #### Compatibilité agents
 
-- [ ] Agents avec `effort` frontmatter : disponible depuis v2.1.78 — compatible 2.1.325+
+- [ ] Agents avec `effort` frontmatter : disponible depuis v2.1.78 — compatible 2.1.352+
 - [ ] Agents avec `context: fork` : disponible depuis v2.1.105 — compatible 2.1.105+
-- [ ] Agents avec `maxTurns` : disponible depuis v2.1.78 — compatible 2.1.325+
+- [ ] Agents avec `maxTurns` : disponible depuis v2.1.78 — compatible 2.1.352+
 
 #### Modèles
 
@@ -527,8 +527,8 @@ Avant de mettre à jour, vérifiez chaque point :
 
 #### Commandes
 
-- [ ] `/memory` : disponible depuis v2.1.59 — compatible 2.1.325+
-- [ ] `/effort` : disponible depuis v2.1.70 — compatible 2.1.325+
+- [ ] `/memory` : disponible depuis v2.1.59 — compatible 2.1.352+
+- [ ] `/effort` : disponible depuis v2.1.70 — compatible 2.1.352+
 - [ ] `/btw`, `/hooks`, `/reload-plugins`, `/proactive` : disponibles depuis v2.1.105+ — nécessite mise à jour
 
 #### Node.js
@@ -623,7 +623,7 @@ Récapitulatif des versions clés et leurs apports pour les utilisateurs de Bear
 | 2.1.345 | 2026-12 | Mode auto plus strict avec les hooks, contexte et modèle transmis aux hooks (recommandée jusqu'au 2026-12-21) |
 | 2.1.347 | 2026-12 | `CLAUDE_CONFIG_DIR` isole les instructions, garde-fou `rm` |
 | 2.1.352 | 2026-12 | Règles deny/ask par paramètre d'outil MCP, `sandbox.network.allowLocalPorts` (canal `stable` au 2026-12-21) |
-| **2.1.353** | **2026-12** | **Refus de `find -prune -delete`, `disableAllHooks` prioritaire sur les settings projet — version RECOMMANDÉE, minimum requis depuis le 2026-12-21** |
+| **2.1.353** | **2026-12** | **Refus de `find -prune -delete`, `disableAllHooks` prioritaire sur les settings projet — version RECOMMANDÉE** (minimum du 2026-12-21 au 2026-12-27) |
 
 ---
 
@@ -664,7 +664,7 @@ Récapitulatif des versions clés et leurs apports pour les utilisateurs de Bear
 | **Stop** | ✅ | ⚠️ | ? | ✅ | ❌ |
 
 **Notes :**
-- **CLI** : surface principale — tous les hooks sont pleinement supportés (v2.1.353+ minimum Bear Craft).
+- **CLI** : surface principale — tous les hooks sont pleinement supportés (v2.1.352+ minimum Bear Craft).
 - **VS Code Extension** : les hooks `SessionEnd`, `UserPromptSubmit` et `Stop` sont partiellement supportés selon la version de l'extension ; comportement identique à la CLI depuis les versions récentes.
 - **JetBrains** : plugin Claude Code en beta — support des hooks à confirmer sur la documentation officielle.
 - **Desktop App** : support identique à la CLI pour les hooks core ; hooks expérimentaux peuvent varier.

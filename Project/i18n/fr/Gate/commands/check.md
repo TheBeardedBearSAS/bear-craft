@@ -92,7 +92,7 @@ Valide une Spec Technique (argument : `[techspec-file]`, par défaut `project-ma
 Tech Spec Quality Gate Validation
 File: project-management/tech-spec.md   Threshold: 90%
 ❌ Architecture Diagram (10%)  Missing: no diagram found (mermaid, PNG, SVG)
-⚠️ API Contracts (10%)         Partial: endpoints listed but no schemas
+⚠️ API Contracts (10%)         Partial: endpoints listed but no schémas
 Score: 68/100 (68%)
 ❌ TECH SPEC GATE FAILED (need 90%, got 68%)
 ```
@@ -188,7 +188,7 @@ Valide une story selon la Definition of Done (argument : `<story-id>`, requis, p
 **Processus** : lire `.bmad/sprint-status.yaml`, trouver la story par son ID et charger ses champs ; vérifier chaque critère ; lister les tâches et les critères d'acceptation avec leur état ; produire le rapport.
 
 ```
-Story DoD Gate: US-005 — Email verification   Status: in-progress
+Story DoD Gate: US-005 — Email vérification   Status: in-progress
 ❌ Tasks Complete (20%)   2/4 done   ✓ TASK-021 ✓ TASK-022 □ TASK-023 (in-progress) □ TASK-024 (pending)
 ❌ Tests Passing (20%)    TDD Phase: red
 ⚠️ Acceptance Criteria    1/3 validated

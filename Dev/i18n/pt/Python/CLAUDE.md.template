@@ -11,36 +11,36 @@
 ### Estrutura do projeto
 ```
 {{PROJECT_NAME}}/
-├── domain/           # Logica de negocio pura (sem dependencias)
+├── domain/           # Logica de negocio pura (sem dependências)
 │   ├── entities/     # Entidades com identidade
-│   ├── value_objects/# Objetos imutaveis
+│   ├── value_objects/# Objetos imutáveis
 │   └── repositories/ # Interfaces (Protocols)
 ├── application/      # Use cases
-│   ├── commands/     # Operacoes de escrita
-│   └── queries/      # Operacoes de leitura
+│   ├── commands/     # Operações de escrita
+│   └── queries/      # Operações de leitura
 └── infrastructure/   # Adaptadores
-    ├── persistence/  # Repositorios
+    ├── persistence/  # Repositórios
     └── api/          # Controllers
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: Clean/Hexagonal
-- **Domain**: Logica de negocio, sem dependencias externas
-- **Application**: Use cases, orquestracao
+- **Domain**: Logica de negocio, sem dependências externas
+- **Application**: Use cases, orquestração
 - **Infrastructure**: Adaptadores (DB, API, etc.)
-- Dependencias: Infrastructure -> Application -> Domain
+- Dependências: Infrastructure -> Application -> Domain
 
-Ver `.claude/references/python/architecture.md` para padroes.
+Ver `.claude/references/python/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
 | Docker | TODAS as comandos via Makefile |
-| Type Hints | Obrigatorios em funcoes publicas |
-| Docstrings | Google style obrigatorio |
-| Analise | OBRIGATORIA antes de qualquer codigo |
+| Type Hints | Obrigatórios em funções publicas |
+| Docstrings | Google style obrigatório |
+| Análise | OBRIGATÓRIA antes de qualquer código |
 
 ## Como (Comandos & Workflows)
 
@@ -48,7 +48,7 @@ Ver `.claude/references/python/architecture.md` para padroes.
 ```bash
 make dev              # Inicia ambiente de desenvolvimento
 make shell            # Shell no container
-make install          # Instalar dependencias
+make install          # Instalar dependências
 ```
 
 ### Pipeline de qualidade
@@ -58,12 +58,12 @@ make format           # ruff format + imports
 make type-check       # Mypy
 make security-check   # Bandit
 make quality          # Todos os checks
-make test-cov         # Testes com cobertura (80% minimo)
+make test-cov         # Testes com cobertura (80% mínimo)
 ```
 
 ### Workflow de desenvolvimento
 1. **Analisar** - `rules/01-workflow-analysis.md`
-2. **TDD** - Teste -> Implementacao -> Refatoracao
+2. **TDD** - Teste -> Implementação -> Refatoração
 3. **Qualidade** - `make quality`
 4. **Commit** - Conventional Commits
 
@@ -76,7 +76,7 @@ make test-cov         # Testes com cobertura (80% minimo)
 | Standards | `.claude/references/python/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
-| Seguranca | `rules/11-security.md` |
+| Segurança | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

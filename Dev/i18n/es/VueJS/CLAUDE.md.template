@@ -11,10 +11,10 @@
 ### Estructura del proyecto
 ```
 src/
-├── assets/           # Assets estaticos
+├── assets/           # Assets estáticos
 ├── components/       # Componentes compartidos
 ├── composables/      # Composition functions
-├── modules/          # Modulos de features
+├── modules/          # Módulos de features
 │   └── [module]/
 │       ├── components/
 │       ├── composables/
@@ -26,7 +26,7 @@ src/
 └── utils/            # Utilidades
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: {{ARCHITECTURE_PATTERN}}
 - **Composition API**: `<script setup>` obligatorio
@@ -36,27 +36,27 @@ src/
 
 Ver `.claude/references/vuejs/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | TypeScript strict | Modo estricto habilitado |
 | Componentes | Multi-word, PascalCase |
-| Cobertura | Minimo 80% |
+| Cobertura | Mínimo 80% |
 
 ## Como (Comandos y Flujos de trabajo)
 
 ### Comandos de desarrollo
 ```bash
 pnpm dev             # Servidor desarrollo
-pnpm build           # Build produccion
-pnpm preview         # Preview build produccion
+pnpm build           # Build producción
+pnpm preview         # Preview build producción
 ```
 
 ### Pipeline de calidad
 ```bash
-pnpm lint            # Lint codigo
+pnpm lint            # Lint código
 pnpm lint:fix        # Fix errores lint
 pnpm type-check      # Verificar tipos
 pnpm test            # Ejecutar tests
@@ -65,7 +65,7 @@ pnpm test:coverage   # Con cobertura
 
 ### Flujo de desarrollo
 1. **Analizar** - `rules/01-workflow-analysis.md`
-2. **TDD** - Tests en paralelo con codigo
+2. **TDD** - Tests en paralelo con código
 3. **Calidad** - Lint + type-check + tests
 4. **Commit** - Conventional Commits
 
@@ -75,7 +75,7 @@ pnpm test:coverage   # Con cobertura
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/vuejs/architecture.md` |
-| Estandares codigo | `.claude/references/vuejs/coding-standards.md` |
+| Estándares código | `.claude/references/vuejs/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 

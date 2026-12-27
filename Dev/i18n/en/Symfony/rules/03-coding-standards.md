@@ -1,45 +1,45 @@
-# Standards de Code
+# Coding Standards
 
 > **Stack reference:** Symfony 8.2 / PHP 8.5+ | API Platform 5.0 | JsonStreamer (Symfony 8.2, stable) | PHPStan Level 10 | Pest 5.x
 
-## Principes Generaux
+## General Principles
 
 ### PER-CS 3.0 + Symfony Coding Standards
 
-Le projet suit strictement :
-1. **PER-CS 3.0** : Standard PHP officiel
-2. **@Symfony** : Conventions Symfony
-3. **@Symfony:risky** : Regles strictes Symfony
-4. **@PHP8x5Migration** : Modernisation PHP 8.5+ (property hooks, pipe operator, `#[\NoDiscard]`)
+The project strictly follows:
+1. **PER-CS 3.0**: Official PHP standard
+2. **@Symfony**: Symfony conventions
+3. **@Symfony:risky**: Strict Symfony rules
+4. **@PHP8x5Migration**: PHP 8.5+ modernization (property hooks, pipe operator, `#[\NoDiscard]`)
 
-Configuration : `.php-cs-fixer.dist.php`
+Configuration: `.php-cs-fixer.dist.php`
 
-### Verification Automatique
+### Automatic Verification
 
 ```bash
-# Verifier conformite
+# Check compliance
 make cs-check
 
-# Corriger automatiquement
+# Fix automatically
 make cs-fix
 ```
 
-## Langues OBLIGATOIRES
+## MANDATORY Languages
 
-### Regle Absolue
+### Absolute Rule
 
-| Element | Langue | Justification |
+| Element | Language | Rationale |
 |---------|--------|---------------|
-| **Code** (classes, methodes, variables, constantes) | 🇬🇧 **ANGLAIS** | Standard international, interoperabilite |
-| **Commits** | 🇬🇧 **ANGLAIS** | Historique Git lisible internationalement |
-| **Commentaires code** | 🇬🇧 **ANGLAIS** | Code partageable, maintenable |
-| **Documentation** (.md, README, guides) | 🇫🇷 **FRANÇAIS** | Equipe et clients francophones |
-| **Messages UI** (labels, erreurs, emails) | 🇫🇷 **FRANÇAIS** | Utilisateurs finaux francophones |
-| **Logs applicatifs** | 🇫🇷 **FRANÇAIS** | Debug et support client |
+| **Code** (classes, methods, variables, constants) | 🇬🇧 **ENGLISH** | International standard, interoperability |
+| **Commits** | 🇬🇧 **ENGLISH** | Git history readable internationally |
+| **Code comments** | 🇬🇧 **ENGLISH** | Shareable, maintainable code |
+| **Documentation** (.md, README, guides) | 🇬🇧 **ENGLISH** | English-speaking team and clients |
+| **UI messages** (labels, errors, emails) | 🇬🇧 **ENGLISH** | English-speaking end users |
+| **Application logs** | 🇬🇧 **ENGLISH** | Debugging and customer support |
 
-### Examples Conformes
+### Compliant Examples
 
-#### ✅ Code EN + Doc FR
+#### ✅ EN Code + EN Doc
 ```php
 <?php
 
@@ -78,62 +78,62 @@ final readonly class Money
 }
 ```
 
-#### ✅ Message UI FR
+#### ✅ EN UI Message
 ```php
 <?php
 
 // Controller
-$this->addFlash('success', 'Votre reservation a ete confirmee avec succes.');
-$this->addFlash('error', 'Le sejour n\'a plus de places disponibles.');
+$this->addFlash('success', 'Your booking has been confirmed successfully.');
+$this->addFlash('error', 'There are no places left for this trip.');
 
 // Validation
-#[Assert\NotBlank(message: 'Le nom est obligatoire')]
-#[Assert\Email(message: 'L\'adresse email n\'est pas valide')]
+#[Assert\NotBlank(message: 'The name is required')]
+#[Assert\Email(message: 'The email address is not valid')]
 private string $email;
 
-// Exception pour utilisateur final
-throw new InsufficientSlotsException('Il ne reste que 2 places pour ce sejour.');
+// Exception shown to the end user
+throw new InsufficientSlotsException('Only 2 places are left for this trip.');
 ```
 
-#### ✅ Log FR
+#### ✅ EN Log
 ```php
 <?php
 
-$this->logger->info('Nouvelle reservation creee', [
+$this->logger->info('New booking created', [
     'reservation_id' => $reservation->getId(),
     'sejour' => $reservation->getSejour()->getTitle(),
     'participants' => count($reservation->getParticipants()),
 ]);
 
-$this->logger->error('Echec envoi email de confirmation', [
+$this->logger->error('Failed to send confirmation email', [
     'reservation_id' => $reservationId,
     'error' => $exception->getMessage(),
 ]);
 ```
 
-#### ❌ Melange de Langues (INTERDIT)
+#### ❌ Mixing Languages (FORBIDDEN)
 ```php
 <?php
 
-// MAUVAIS : Code en francais
-class GestionReservation { // ❌ Francais
-    public function creerReservation() { // ❌ Francais
-        $sejour = $this->trouverSejour($id); // ❌ Francais
+// BAD: Code in French
+class GestionReservation { // ❌ French
+    public function creerReservation() { // ❌ French
+        $sejour = $this->trouverSejour($id); // ❌ French
     }
 }
 
-// MAUVAIS : Message UI en anglais
-$this->addFlash('success', 'Your booking has been confirmed'); // ❌ Anglais
+// BAD: UI message in French
+$this->addFlash('success', 'Votre réservation a été confirmée'); // ❌ French
 ```
 
-## Conventions de Nommage
+## Naming Conventions
 
 ### Classes
 
 ```php
 <?php
 
-// ✅ CORRECT : PascalCase, nom singulier, suffixe explicite
+// ✅ CORRECT: PascalCase, singular noun, explicit suffix
 class ReservationRepository { }
 class CreateReservationCommand { }
 class ReservationCreatedEvent { }
@@ -141,17 +141,17 @@ class MoneyValueObject { }
 class InsufficientSlotsException { }
 
 // ❌ INCORRECT
-class reservationRepository { } // Pas PascalCase
-class Reservations { } // Pluriel
+class reservationRepository { } // Not PascalCase
+class Reservations { } // Plural
 class Reservation_Repository { } // Snake_case
 ```
 
-### Methodes et Variables
+### Methods and Variables
 
 ```php
 <?php
 
-// ✅ CORRECT : camelCase, verbes pour actions, noms pour getters
+// ✅ CORRECT: camelCase, verbs for actions, nouns for getters
 public function createReservation(CreateReservationCommand $command): Reservation { }
 public function findAvailableTrips(DateRange $dateRange): array { }
 public function isConfirmed(): bool { }
@@ -161,17 +161,17 @@ private string $primaryContactEmail;
 private int $availableSlots;
 
 // ❌ INCORRECT
-public function CreateReservation() { } // PascalCase interdit
-public function get_participants() { } // Snake_case interdit
-private $email; // Pas de type
+public function CreateReservation() { } // PascalCase forbidden
+public function get_participants() { } // Snake_case forbidden
+private $email; // No type
 ```
 
-### Constantes
+### Constants
 
 ```php
 <?php
 
-// ✅ CORRECT : SCREAMING_SNAKE_CASE
+// ✅ CORRECT: SCREAMING_SNAKE_CASE
 final class ReservationStatus
 {
     public const STATUS_PENDING = 'pending';
@@ -182,22 +182,22 @@ final class ReservationStatus
 }
 
 // ❌ INCORRECT
-const status_pending = 'pending'; // Pas SCREAMING_SNAKE_CASE
-const StatusPending = 'pending'; // Pas le bon format
+const status_pending = 'pending'; // Not SCREAMING_SNAKE_CASE
+const StatusPending = 'pending'; // Wrong format
 ```
 
-## Documentation PHPDoc
+## PHPDoc Documentation
 
-### Regles
+### Rules
 
-1. **Obligatoire** sur methodes publiques et proprietes
-2. **Types stricts** avec generics PHPStan
-3. **Anglais** uniquement
-4. **Descriptions utiles** (pas de paraphrase)
+1. **Mandatory** on public methods and properties
+2. **Strict types** with PHPStan generics
+3. **English** only
+4. **Useful descriptions** (no paraphrasing)
 
 ### Examples
 
-#### ✅ PHPDoc Conforme
+#### ✅ Compliant PHPDoc
 ```php
 <?php
 
@@ -241,43 +241,43 @@ class Reservation
 }
 ```
 
-#### ❌ PHPDoc Incorrect
+#### ❌ Incorrect PHPDoc
 ```php
 <?php
 
-// MAUVAIS : Pas de generics
+// BAD: No generics
 /** @var Collection */
-private Collection $participants; // ❌ Type incomplet
+private Collection $participants; // ❌ Incomplete type
 
-// MAUVAIS : Paraphrase inutile
-/** Adds a participant */ // ❌ Repete le nom de methode
+// BAD: Useless paraphrase
+/** Adds a participant */ // ❌ Repeats the method name
 public function addParticipant(Participant $participant): void { }
 
-// MAUVAIS : Francais
-/** Verifie si la reservation est pleine */ // ❌ Francais
+// BAD: French
+/** Vérifie si la réservation est pleine */ // ❌ French
 public function isFull(): bool { }
 ```
 
 ## Strict Types
 
-### Obligatoire sur TOUS les fichiers PHP
+### Mandatory on ALL PHP files
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-// Reste du code...
+// Rest of the code...
 ```
 
-Configuration PHP-CS-Fixer :
+PHP-CS-Fixer configuration:
 ```php
 'declare_strict_types' => true,
 ```
 
 ## Imports
 
-### Ordre Alphabetique + Groupes
+### Alphabetical Order + Groups
 
 ```php
 <?php
@@ -286,21 +286,21 @@ declare(strict_types=1);
 
 namespace App\Domain\Entity;
 
-// 1. Classes externes (vendors)
+// 1. External classes (vendors)
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// 2. Classes internes (App\)
+// 2. Internal classes (App\)
 use App\Domain\Event\ReservationCreatedEvent;
 use App\Domain\Exception\InsufficientSlotsException;
 use App\Domain\ValueObject\Money;
 
-// Code de la classe...
+// Class code...
 ```
 
-Configuration PHP-CS-Fixer :
+PHP-CS-Fixer configuration:
 ```php
 'no_unused_imports' => true,
 'ordered_imports' => [
@@ -309,14 +309,14 @@ Configuration PHP-CS-Fixer :
 ],
 ```
 
-## Indentation et Formatage
+## Indentation and Formatting
 
-### Regles PER-CS 3.0
+### PER-CS 3.0 Rules
 
 ```php
 <?php
 
-// ✅ Indentation 4 espaces (pas de tabs)
+// ✅ 4-space indentation (no tabs)
 class Example
 {
     public function method(
@@ -330,7 +330,7 @@ class Example
     }
 }
 
-// ✅ Accolades sur nouvelle ligne pour classes/methodes
+// ✅ Braces on a new line for classes/methods
 class Reservation
 {
     public function __construct()
@@ -339,62 +339,62 @@ class Reservation
     }
 }
 
-// ✅ Accolades sur meme ligne pour structures de controle
+// ✅ Braces on the same line for control structures
 if ($reservation->isConfirmed()) {
     $this->sendEmail($reservation);
 }
 
-// ✅ Concatenation avec espaces
-$message = 'Bonjour ' . $participant->getFirstName() . ' !';
+// ✅ Concatenation with spaces
+$message = 'Hello ' . $participant->getFirstName() . '!';
 ```
 
-## Commentaires
+## Comments
 
-### Quand Commenter ?
+### When to Comment?
 
 ```php
 <?php
 
-// ✅ Commenter le "pourquoi", pas le "quoi"
+// ✅ Comment the "why", not the "what"
 // We use bcrypt instead of argon2 for compatibility with legacy systems
 $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
-// ✅ Commenter les hacks temporaires avec TODO
+// ✅ Comment temporary hacks with TODO
 // TODO: Remove this workaround once the upstream fix is released
 $query->setHint('knp_paginator.count', $countQuery);
 
-// ✅ Commenter la logique metier complexe
-// RGPD: Data must be encrypted before storage and automatically
+// ✅ Comment complex business logic
+// GDPR: Data must be encrypted before storage and automatically
 // deleted 3 years after trip completion (Article 5 GDPR)
 $this->encryptSensitiveData($participant);
 
-// ❌ Paraphraser le code (inutile)
+// ❌ Paraphrasing the code (useless)
 // Set status to confirmed
-$reservation->setStatus('confirmed'); // ❌ Evidence
+$reservation->setStatus('confirmed'); // ❌ Obvious
 ```
 
-## Outils de Verification
+## Verification Tools
 
-### PHP-CS-Fixer (Automatique)
+### PHP-CS-Fixer (Automatic)
 
 ```bash
-# Verifier sans modifier
+# Check without modifying
 make cs-check
 
-# Corriger automatiquement
+# Fix automatically
 make cs-fix
 ```
 
-### PHPStan (Analysis Statique)
+### PHPStan (Static Analysis)
 
 ```bash
-# Verifier types et standards
+# Check types and standards
 make phpstan
 ```
 
-### Integration Pre-Commit
+### Pre-Commit Integration
 
-Voir `.claude/checklists/pre-commit.md` pour checklist complete.
+See `.claude/checklists/pre-commit.md` for the full checklist.
 
 ## References
 

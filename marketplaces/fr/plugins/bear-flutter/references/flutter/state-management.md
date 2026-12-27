@@ -127,7 +127,7 @@ class Counter extends ChangeNotifier {
   }
 }
 
-// App setup
+// Configuration de l'application
 void main() {
   runApp(
     ChangeNotifierProvider(
@@ -179,7 +179,7 @@ dependencies:
 // Riverpod 3 : StateProvider / StateNotifierProvider sont « legacy » → import 'package:flutter_riverpod/legacy.dart';
 final counterProvider = StateProvider<int>((ref) => 0);
 
-// App setup
+// Configuration de l'application
 void main() {
   runApp(
     const ProviderScope(
@@ -259,7 +259,7 @@ class CounterBloc extends Bloc<CounterEvent, CounterState> {
   }
 }
 
-// App setup
+// Configuration de l'application
 void main() {
   runApp(
     BlocProvider(
@@ -304,7 +304,7 @@ class CounterPage extends StatelessWidget {
 
 ---
 
-## Best Practices
+## Bonnes pratiques
 
 ### BLoC
 

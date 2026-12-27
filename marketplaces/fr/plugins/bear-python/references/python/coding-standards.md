@@ -906,6 +906,96 @@ def _fetch_order(order_id: int) -> Order:
     pass
 ```
 
+## Sécurité
+
+### Prévention des injections SQL
+
+Toujours utiliser des requêtes paramétrées.
+
+```python
+from sqlalchemy import select, text
+from sqlalchemy.orm import Session
+
+
+# ❌ Vulnérable aux injections SQL
+def find_user_unsafe(session: Session, email: str):
+    query = f"SELECT * FROM users WHERE email = '{email}'"
+    return session.execute(text(query))
+
+
+# ✅ Sûr avec une requête paramétrée
+def find_user_sql(session: Session, email: str):
+    query = text("SELECT * FROM users WHERE email = :email")
+    return session.execute(query, {"email": email})
+
+
+# ✅ Encore mieux avec l'ORM
+def find_user_orm(session: Session, email: str) -> User | None:
+    return session.scalars(select(User).where(User.email == email)).first()
+```
+
+## Logging
+
+Utiliser le module `logging` de Python, pas `print()`.
+
+```python
+import logging
+
+logger = logging.getLogger(__name__)
+
+# Niveaux : DEBUG, INFO, WARNING, ERROR, CRITICAL
+logger.debug("Information détaillée pour le débogage")
+logger.info("Information générale")
+logger.warning("Message d'avertissement")
+logger.error("Une erreur est survenue")
+logger.critical("Erreur critique")
+
+# Avec du contexte (pas de données personnelles dans les logs)
+logger.info("Utilisateur créé", extra={"user_id": user.id, "request_id": request_id})
+
+# Journaliser une exception avec sa pile d'appels
+try:
+    risky_operation()
+except Exception:
+    logger.exception("L'opération a échoué")
+    raise
+```
+
+## Tests
+
+Les tests suivent les mêmes standards de code.
+
+```python
+# tests/unit/domain/test_user.py
+import pytest
+
+from myproject.domain.entities.user import User
+from myproject.domain.exceptions import InvalidEmailError
+
+
+class TestUser:
+    """Tests de l'entité User."""
+
+    def test_create_user_with_valid_data(self):
+        """Création d'un utilisateur avec des données valides."""
+        # Arrange
+        name = "John Doe"
+        email = "john@example.com"
+
+        # Act
+        user = User(name=name, email=email)
+
+        # Assert
+        assert user.name == name
+        assert user.email == email
+
+    def test_create_user_with_invalid_email_raises_error(self):
+        """Un email invalide lève une erreur."""
+        # Act & Assert
+        with pytest.raises(InvalidEmailError):
+            User(name="John", email="invalid-email")
+```
+
 ## Tools Configuration
 
 ### pyproject.toml

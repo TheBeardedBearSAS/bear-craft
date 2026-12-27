@@ -2,7 +2,7 @@
 
 ## Introduction
 
-La sécurité est critique dans les applications mobiles qui manipulent des données sensibles.
+Security is critical in mobile applications that handle sensitive data.
 
 ---
 
@@ -702,4 +702,4 @@ fetch('https://api.example.com/data'); // HTTPS
 
 ---
 
-**La sécurité n'est pas une fonctionnalité, c'est une responsabilité.**
+**Security is not a feature, it is a responsibility.**

@@ -5,6 +5,6 @@ description: "Regel 07: CQRS - Command Query Responsibility Segregation. Use whe
 
 # Regel 07: CQRS - Command Query Responsibility Segregation
 
-This skill provides guidelines and best practices.
+Dieser Skill enthält Richtlinien und Best Practices.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/cqrs.md for detailed documentation.
+Die ausführliche Dokumentation steht in ${CLAUDE_PLUGIN_ROOT}/references/symfony/cqrs.md.

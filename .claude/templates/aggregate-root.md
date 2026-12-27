@@ -12,7 +12,7 @@ Un Aggregate Root est:
 - ✅ **Propriétaire de ses entités enfants**
 - ✅ **Référencé par son ID uniquement** (pas de navigation directe)
 
-**Exemple Atoll Tourisme:**
+**Exemple Acme Travel:**
 - `Reservation` est l'Aggregate Root
 - `Participant` est une entité enfant
 - On ne peut pas modifier un `Participant` sans passer par `Reservation`
@@ -274,7 +274,7 @@ class Reservation
     private Collection $participants;
 
     #[ORM\Column(type: 'string', length: 20)]
-    private string $statut = 'en_attente'; // en_attente, confirmee, annulee
+    private string $statut = 'en_attente'; // en_attente, confirmée, annulée
 
     #[ORM\Column(type: 'integer')]
     private int $montantTotalCents = 0;
@@ -707,6 +707,7 @@ use App\Domain\Event\ParticipantAdded;
 use App\Domain\Event\ReservationConfirmed;
 use App\Domain\Exception\ReservationInvalideException;
 use App\Domain\Exception\SejourCompletException;
+use App\Domain\ValueObject\Money;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -753,7 +754,7 @@ class ReservationTest extends TestCase
         // ASSERT
         $this->assertCount(1, $reservation->getParticipants());
         // 1299.99 + 30% supplément single
-        $this->assertEquals(1689.99, $reservation->getMontantTotal()->toEuros(), '', 0.01);
+        $this->assertEqualsWithDelta(1689.99, $reservation->getMontantTotal()->toEuros(), 0.01);
 
         $events = $reservation->pullDomainEvents();
         $this->assertInstanceOf(ParticipantAdded::class, $events[1]); // events[0] = ReservationCreated

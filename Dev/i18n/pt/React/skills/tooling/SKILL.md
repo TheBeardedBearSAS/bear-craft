@@ -1,10 +1,10 @@
 ---
 name: tooling
-description: Ferramentas React - Configuracao e Otimizacao. Use when working with tooling.
+description: Ferramentas React - Configuração e Otimização. Use when working with tooling.
 ---
 
-# Ferramentas React - Configuracao e Otimizacao
+# Ferramentas React - Configuração e Otimização
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/react/tooling.md for detailed documentation.
+Consulte ../../references/react/tooling.md para a documentação detalhada.

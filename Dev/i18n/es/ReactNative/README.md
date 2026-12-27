@@ -1,4 +1,4 @@
-# React Native Development Rules for Claude Code
+# Reglas de desarrollo React Native para Claude Code
 
 Reglas de desarrollo completas para React Native (TypeScript + Expo) destinadas a Claude Code.
 
@@ -40,7 +40,7 @@ ReactNative/
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Inicio rápido
 
 ### Para un Nuevo Proyecto
 
@@ -113,7 +113,7 @@ Ver: [rules/01-workflow-analysis.md](./rules/01-workflow-analysis.md)
 Ver: [rules/02-architecture.md](./rules/02-architecture.md)
 
 ### REGLA #3: ESTÁNDARES DE CÓDIGO
-**TypeScript strict, ESLint, Prettier.**
+**TypeScript estricto, ESLint, Prettier.**
 
 Ver: [rules/03-coding-standards.md](./rules/03-coding-standards.md)
 
@@ -128,12 +128,12 @@ Ver: [rules/04-solid-principles.md](./rules/04-solid-principles.md)
 Ver: [rules/07-testing.md](./rules/07-testing.md)
 
 ### REGLA #6: SEGURIDAD
-**Security by design.**
+**Seguridad desde el diseño.**
 
 Ver: [rules/11-security.md](./rules/11-security.md)
 
 ### REGLA #7: RENDIMIENTO
-**60 FPS target.**
+**Objetivo: 60 FPS.**
 
 Ver: [rules/12-performance.md](./rules/12-performance.md)
 
@@ -141,22 +141,22 @@ Ver: [rules/12-performance.md](./rules/12-performance.md)
 
 ## 📋 Templates
 
-### Screen Component
+### Componente de pantalla
 Template completo para crear una nueva pantalla con Expo Router.
 
 Ver: [templates/screen.md](./templates/screen.md)
 
-### Reusable Component
+### Componente reutilizable
 Template para componente reutilizable con tipos, estilos, tests.
 
 Ver: [templates/component.md](./templates/component.md)
 
-### Custom Hook
+### Hook personalizado
 Template para custom hook con React Query o lógica personalizada.
 
 Ver: [templates/hook.md](./templates/hook.md)
 
-### Component Test
+### Test de componente
 Template completo de tests para componentes.
 
 Ver: [templates/test-component.md](./templates/test-component.md)
@@ -165,19 +165,19 @@ Ver: [templates/test-component.md](./templates/test-component.md)
 
 ## ✅ Checklists
 
-### Pre-Commit
+### Antes del commit
 Validación antes de cada commit.
 
 Ver: [checklists/pre-commit.md](./checklists/pre-commit.md)
 
 **Puntos clave**:
-- Code lint (0 errors)
+- Lint del código (0 errores)
 - Tests pasan
 - Coverage mantenido
-- Performance OK
-- Security check
+- Rendimiento correcto
+- Comprobación de seguridad
 
-### New Feature
+### Nueva funcionalidad
 Workflow completo para nueva funcionalidad.
 
 Ver: [checklists/new-feature.md](./checklists/new-feature.md)
@@ -186,12 +186,12 @@ Ver: [checklists/new-feature.md](./checklists/new-feature.md)
 1. Analysis
 2. Design
 3. Setup
-4. Implementation (bottom-up)
-5. Quality Assurance
+4. Implementación (de abajo arriba)
+5. Aseguramiento de la calidad
 6. Documentation
-7. Manual Testing
-8. Code Review
-9. Merge & Deploy
+7. Pruebas manuales
+8. Revisión de código
+9. Fusión y despliegue
 10. Cleanup
 
 ### Refactoring
@@ -205,15 +205,15 @@ Ver: [checklists/refactoring.md](./checklists/refactoring.md)
 - Tests continuamente
 - Comportamiento preservado
 
-### Security Audit
+### Auditoría de seguridad
 Auditoría de seguridad completa.
 
 Ver: [checklists/security.md](./checklists/security.md)
 
 **Áreas**:
-- Sensitive data storage
-- API security
-- Input validation
+- Almacenamiento de datos sensibles
+- Seguridad de las API
+- Validación de entradas
 - Authentication
 - Dependencies
 
@@ -228,19 +228,19 @@ Ver: [checklists/security.md](./checklists/security.md)
 - Node.js
 
 ### Navigation
-- **Expo Router** (file-based routing)
+- **Expo Router** (enrutado basado en archivos)
 
-### State Management
-- **React Query** (server state)
-- **Zustand** (global client state)
-- **MMKV** (persistence)
+### Gestión del estado
+- **React Query** (estado del servidor)
+- **Zustand** (estado global del cliente)
+- **MMKV** (persistencia)
 
 ### UI
-- StyleSheet (native)
-- Reanimated (animations)
+- StyleSheet (nativo)
+- Reanimated (animaciones)
 - Gesture Handler
 
-### Forms & Validation
+### Formularios y validación
 - React Hook Form
 - Zod
 
@@ -264,7 +264,7 @@ Ver: [checklists/security.md](./checklists/security.md)
 Añadir en `~/.claude/CLAUDE.md`:
 
 ```markdown
-# React Native Projects
+# Proyectos React Native
 
 Para proyectos React Native, seguir las reglas:
 /path/to/ReactNative/CLAUDE.md.template
@@ -296,7 +296,7 @@ Claude Code leerá automáticamente `.claude/CLAUDE.md`.
 ## 🎓 Filosofía
 
 ### Análisis Primero
-**Think First, Code Later**
+**Pensar primero, programar después**
 
 Siempre comenzar por:
 1. Comprender la necesidad
@@ -304,14 +304,14 @@ Siempre comenzar por:
 3. Diseñar la solución
 4. LUEGO codificar
 
-### Architecture Matters
+### La arquitectura importa
 **Estructura clara = Código mantenible**
 
-- Feature-based organization
-- Separation of concerns
-- Clean architecture layers
+- Organización por funcionalidad
+- Separación de responsabilidades
+- Capas de Clean Architecture
 
-### Quality Over Speed
+### Calidad antes que velocidad
 **Un código de calidad ahorra tiempo**
 
 - Tests desde el principio
@@ -319,27 +319,27 @@ Siempre comenzar por:
 - Estándares estrictos
 - Refactoring continuo
 
-### Security by Design
+### Seguridad desde el diseño
 **La seguridad no es una opción**
 
 - Tokens en SecureStore
-- Input validation
-- HTTPS only
-- Dependencies audit
+- Validación de entradas
+- Solo HTTPS
+- Auditoría de dependencias
 
-### Performance First
-**60 FPS target**
+### El rendimiento primero
+**Objetivo: 60 FPS**
 
-- Hermes engine
-- Optimizations (memo, FlatList)
-- Images optimized
-- Native driver animations
+- Motor Hermes
+- Optimizaciones (memo, FlatList)
+- Imágenes optimizadas
+- Animaciones con native driver
 
 ---
 
 ## 🔄 Workflow Típico
 
-### Feature Development
+### Desarrollo de funcionalidades
 
 ```
 Requisito recibido
@@ -377,12 +377,12 @@ Monitor
 
 ### Objetivos
 
-- **Code Coverage**: > 80%
-- **ESLint**: 0 errors, 0 warnings
-- **TypeScript**: 0 errors (strict mode)
-- **npm audit**: 0 vulnerabilities
-- **Bundle Size**: < 10MB
-- **Startup Time**: < 3s
+- **Cobertura de código**: > 80 %
+- **ESLint**: 0 errores, 0 advertencias
+- **TypeScript**: 0 errores (modo estricto)
+- **npm audit**: 0 vulnerabilidades
+- **Tamaño del bundle**: < 10 MB
+- **Tiempo de arranque**: < 3 s
 - **FPS**: 60 constante
 
 ---
@@ -425,13 +425,13 @@ MIT
 - [Zustand Docs](https://github.com/pmndrs/zustand)
 - [Expo Router Docs](https://docs.expo.dev/router/introduction/)
 
-### Best Practices
+### Buenas prácticas
 - [OWASP Mobile Security](https://owasp.org/www-project-mobile-security/)
 - [React Native Performance](https://reactnative.dev/docs/performance)
 
 ---
 
 **Version**: 1.0.0
-**Last Updated**: 2025-12-03
+**Última actualización**: 2025-12-03
 
 **Remember**: Estas reglas son guías, no dogmas. Adáptalas a tu contexto.

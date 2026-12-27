@@ -1,6 +1,6 @@
-# Template: Reusable Component
+# Template: Wiederverwendbare Komponente
 
-## Component Name
+## Name der Komponente
 
 `{{COMPONENT_NAME}}.tsx`
 
@@ -12,16 +12,16 @@ import React from 'react';
 import { View, Text, Pressable, type ViewStyle, type TextStyle } from 'react-native';
 import type { FC } from 'react';
 
-// Import styles
+// Styles importieren
 import { styles } from './{{COMPONENT_NAME}}.styles';
 
-// Import types
+// Typen importieren
 import type { {{COMPONENT_NAME}}Props } from './{{COMPONENT_NAME}}.types';
 
 /**
- * {{COMPONENT_NAME}} Component
+ * Komponente {{COMPONENT_NAME}}
  *
- * Description: {{DESCRIPTION}}
+ * Beschreibung: {{DESCRIPTION}}
  *
  * @component
  * @example
@@ -40,7 +40,7 @@ export const {{COMPONENT_NAME}}: FC<{{COMPONENT_NAME}}Props> = ({
   style,
   children,
 }) => {
-  // 1. State (if needed)
+  // 1. State (falls nötig)
   const [internalState, setInternalState] = React.useState(false);
 
   // 2. Handlers
@@ -69,28 +69,28 @@ import type { ViewStyle } from 'react-native';
 
 export interface {{COMPONENT_NAME}}Props {
   /**
-   * Description of prop1
+   * Beschreibung von prop1
    */
   prop1: string;
 
   /**
-   * Description of prop2
-   * @default "default value"
+   * Beschreibung von prop2
+   * @default "Standardwert"
    */
   prop2?: string;
 
   /**
-   * Callback when action occurs
+   * Callback bei Ausführung der Aktion
    */
   onAction?: () => void;
 
   /**
-   * Custom style
+   * Eigener Style
    */
   style?: ViewStyle;
 
   /**
-   * Children elements
+   * Kindelemente
    */
   children?: React.ReactNode;
 }
@@ -156,7 +156,7 @@ describe('{{COMPONENT_NAME}}', () => {
 });
 ```
 
-## Index Export
+## Index-Export
 
 ```typescript
 // components/{{CATEGORY}}/{{COMPONENT_NAME}}/index.ts

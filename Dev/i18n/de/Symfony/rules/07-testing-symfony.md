@@ -1,8 +1,8 @@
-# Testing TDD & BDD - Atoll Tourisme
+# Testing TDD & BDD
 
 ## Überblick
 
-Die **TDD-Entwicklung (Test-Driven Development)** ist für das gesamte Projekt Atoll Tourisme **OBLIGATORISCH**. Der Zyklus RED → GREEN → REFACTOR muss strikt eingehalten werden.
+Die **TDD-Entwicklung (Test-Driven Development)** ist für das gesamte Projekt **OBLIGATORISCH**. Der Zyklus RED → GREEN → REFACTOR muss strikt eingehalten werden.
 
 **Ziele:**
 - ✅ Codeabdeckung: **mindestens 80 %**
@@ -26,7 +26,7 @@ Die **TDD-Entwicklung (Test-Driven Development)** ist für das gesamte Projekt A
 5. [Integrationstests](#integrationstests)
 6. [Funktionale Tests](#funktionale-tests)
 7. [BDD mit Behat](#bdd-mit-behat)
-8. [Mutation Testing mit Infection](#mutation-testing-mit-infection)
+8. [Mutations-Testing mit Infection](#mutations-testing-mit-infection)
 9. [Validierungs-Checkliste](#validierungs-checkliste)
 
 ---
@@ -783,7 +783,7 @@ final class CreateReservationUseCaseTest extends KernelTestCase
 
         $email = self::getMailerMessage();
         self::assertEmailAddressContains($email, 'to', 'client@example.com');
-        self::assertEmailHtmlBodyContains($email, 'Confirmation de réservation');
+        self::assertEmailHtmlBodyContains($email, 'Reservierungsbestätigung');
     }
 }
 ```
@@ -812,42 +812,42 @@ default:
 ```gherkin
 # features/reservation/create_reservation.feature
 
-Feature: Créer une réservation
-    En tant que client
-    Je veux réserver un séjour
-    Afin de participer aux activités
+Feature: Eine Reservierung erstellen
+    Als Kunde
+    Möchte ich eine Reise buchen
+    Damit ich an den Aktivitäten teilnehmen kann
 
     Background:
-        Given les séjours suivants existent:
+        Given die folgenden Reisen existieren:
             | id          | titre                  | prix  | date_debut | date_fin   |
-            | sejour-ski  | Séjour ski Alpes       | 500€  | 2025-02-01 | 2025-02-07 |
-            | sejour-surf | Séjour surf Biarritz   | 450€  | 2025-03-15 | 2025-03-22 |
+            | sejour-ski  | Skireise Alpen         | 500€  | 2025-02-01 | 2025-02-07 |
+            | sejour-surf | Surfreise Biarritz     | 450€  | 2025-03-15 | 2025-03-22 |
 
-    Scenario: Créer une réservation avec 2 participants
-        When je crée une réservation pour le séjour "sejour-ski" avec:
+    Scenario: Eine Reservierung mit 2 Teilnehmern erstellen
+        When ich eine Reservierung für die Reise "sejour-ski" erstelle mit:
             | nom           | age |
             | Jean Dupont   | 30  |
             | Marie Dupont  | 28  |
-        Then la réservation est créée
-        And le montant total est de "1000€"
-        And je reçois un email de confirmation
+        Then ist die Reservierung erstellt
+        And der Gesamtbetrag ist "1000€"
+        And ich erhalte eine Bestätigungs-E-Mail
 
-    Scenario: Appliquer une remise famille nombreuse
-        When je crée une réservation pour le séjour "sejour-ski" avec:
+    Scenario: Einen Großfamilienrabatt anwenden
+        When ich eine Reservierung für die Reise "sejour-ski" erstelle mit:
             | nom             | age |
-            | Parent 1        | 35  |
-            | Parent 2        | 33  |
-            | Enfant 1        | 10  |
-            | Enfant 2        | 8   |
-        Then la réservation est créée
-        And une remise de "10%" est appliquée
-        And le montant total est de "1350€"
+            | Eltern 1        | 35  |
+            | Eltern 2        | 33  |
+            | Kind 1          | 10  |
+            | Kind 2          | 8   |
+        Then ist die Reservierung erstellt
+        And ein Rabatt von "10%" wird angewendet
+        And der Gesamtbetrag ist "1350€"
         # Basis: (500 + 500 + 250 + 250) = 1500
         # Rabatt 10 %: 1500 * 0.9 = 1350
 
-    Scenario: Refuser une réservation sans participant
-        When je crée une réservation pour le séjour "sejour-ski" sans participant
-        Then je reçois une erreur "At least one participant required"
+    Scenario: Eine Reservierung ohne Teilnehmer ablehnen
+        When ich eine Reservierung für die Reise "sejour-ski" ohne Teilnehmer erstelle
+        Then erhalte ich den Fehler "At least one participant required"
 ```
 
 ### Behat-Kontext
@@ -873,7 +873,7 @@ final class ReservationContext implements Context
     ) {}
 
     /**
-     * @Given les séjours suivants existent:
+     * @Given die folgenden Reisen existieren:
      */
     public function lesSejursSuivantsExistent(TableNode $table): void
     {
@@ -884,7 +884,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @When je crée une réservation pour le séjour :sejourId avec:
+     * @When ich eine Reservierung für die Reise :sejourId erstelle mit:
      */
     public function jeCreeuneReservationPourLeSejourAvec(string $sejourId, TableNode $table): void
     {
@@ -912,7 +912,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Then la réservation est créée
+     * @Then ist die Reservierung erstellt
      */
     public function laReservationEstCreee(): void
     {
@@ -926,7 +926,7 @@ final class ReservationContext implements Context
     }
 
     /**
-     * @Then le montant total est de :montant
+     * @Then der Gesamtbetrag ist :montant
      */
     public function leMontantTotalEstDe(string $montant): void
     {
@@ -952,14 +952,14 @@ final class ReservationContext implements Context
 make behat
 
 # Spezifisches Szenario
-make behat ARGS="--name='Créer une réservation avec 2 participants'"
+make behat ARGS="--name='Eine Reservierung mit 2 Teilnehmern erstellen'"
 
 # Erwartete Ausgabe:
-# Feature: Créer une réservation
-#   Scenario: Créer une réservation avec 2 participants
-#     ✓ When je crée une réservation...
-#     ✓ Then la réservation est créée
-#     ✓ And le montant total est de "1000€"
+# Feature: Eine Reservierung erstellen
+#   Scenario: Eine Reservierung mit 2 Teilnehmern erstellen
+#     ✓ When ich eine Reservierung für die Reise erstelle...
+#     ✓ Then ist die Reservierung erstellt
+#     ✓ And der Gesamtbetrag ist "1000€"
 #
 # 1 scenario (1 passed)
 # 3 steps (3 passed)

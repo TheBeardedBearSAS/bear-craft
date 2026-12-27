@@ -17,13 +17,13 @@ import { Platform } from 'react-native';
 
 class SecureStorage {
   /**
-   * Store sensitive data securely
+   * Guardar los datos sensibles de forma segura
    * iOS: Keychain
-   * Android: Encrypted SharedPreferences with Keystore
+   * Android: SharedPreferences cifradas con Keystore
    */
   async setItem(key: string, value: string): Promise<void> {
     if (Platform.OS === 'web') {
-      // Web fallback (not secure, warn user)
+      // Alternativa en web (no segura, avisar al usuario)
       console.warn('SecureStore not available on web, using localStorage');
       localStorage.setItem(key, value);
       return;
@@ -61,10 +61,10 @@ export const secureStorage = new SecureStorage();
 // services/storage/mmkv.storage.ts
 import { createMMKV } from 'react-native-mmkv';
 
-// Encrypted storage
+// Almacenamiento cifrado
 export const secureMMKV = createMMKV({
   id: 'secure-storage',
-  encryptionKey: 'your-encryption-key', // Store in Keychain/Keystore
+  encryptionKey: 'your-encryption-key', // Guardar en Keychain/Keystore
 });
 
 // Usage
@@ -75,24 +75,24 @@ const token = secureMMKV.getString('accessToken');
 ### Qué Almacenar de Forma Segura
 
 ```typescript
-// ✅ Store in SecureStore
-// - Access tokens
-// - Refresh tokens
-// - API keys
-// - User credentials
-// - Biometric keys
-// - Encryption keys
+// ✅ Guardar en SecureStore
+// - Tokens de acceso
+// - Tokens de refresco
+// - Claves de API
+// - Credenciales del usuario
+// - Claves biométricas
+// - Claves de cifrado
 
-// ✅ Store in MMKV (encrypted)
-// - User preferences
-// - Session data
-// - Cache data
+// ✅ Guardar en MMKV (cifrado)
+// - Preferencias del usuario
+// - Datos de sesión
+// - Datos de caché
 
-// ❌ NEVER store in plain text
+// ❌ NUNCA guardar en texto plano
 // - Passwords
-// - Credit card numbers
-// - Social security numbers
-// - Health data
+// - Números de tarjeta de crédito
+// - Números de la seguridad social
+// - Datos de salud
 ```
 
 ---
@@ -137,7 +137,7 @@ class TokenService {
       throw new Error('No refresh token available');
     }
 
-    // Call refresh endpoint
+    // Llamar al endpoint de refresco
     const response = await fetch('/api/auth/refresh', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -168,7 +168,7 @@ import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axio
 import { router } from 'expo-router';
 
 export const setupInterceptors = (instance: AxiosInstance) => {
-  // Request interceptor - Add auth token
+  // Interceptor de petición: añadir el token de autenticación
   instance.interceptors.request.use(
     async (config) => {
       const token = await tokenService.getAccessToken();
@@ -177,10 +177,10 @@ export const setupInterceptors = (instance: AxiosInstance) => {
         config.headers.Authorization = `Bearer ${token}`;
       }
 
-      // Add request ID for tracking
+      // Añadir un ID de petición para el seguimiento
       config.headers['X-Request-ID'] = generateRequestId();
 
-      // Add app version
+      // Añadir la versión de la app
       config.headers['X-App-Version'] = Constants.expoConfig?.version;
 
       return config;
@@ -188,7 +188,7 @@ export const setupInterceptors = (instance: AxiosInstance) => {
     (error) => Promise.reject(error)
   );
 
-  // Response interceptor - Handle token refresh
+  // Interceptor de respuesta: gestionar el refresco del token
   instance.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
@@ -196,7 +196,7 @@ export const setupInterceptors = (instance: AxiosInstance) => {
         | (InternalAxiosRequestConfig & { _retry?: boolean })
         | undefined;
 
-      // Token expired, try to refresh
+      // Token caducado, intentar refrescarlo
       if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
         originalRequest._retry = true;
 
@@ -205,7 +205,7 @@ export const setupInterceptors = (instance: AxiosInstance) => {
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
           return instance(originalRequest);
         } catch (refreshError) {
-          // Refresh failed, logout user
+          // Fallo del refresco, cerrar la sesión del usuario
           await tokenService.clearTokens();
           router.replace('/(auth)/login');
           return Promise.reject(refreshError);
@@ -225,7 +225,7 @@ function generateRequestId(): string {
 ### 3. Certificate Pinning
 
 ```typescript
-// For bare workflow with react-native-ssl-pinning
+// Para el bare workflow con react-native-ssl-pinning
 import { fetch as sslFetch } from 'react-native-ssl-pinning';
 
 const fetchWithPinning = async () => {
@@ -233,7 +233,7 @@ const fetchWithPinning = async () => {
     const response = await sslFetch('https://api.example.com/data', {
       method: 'GET',
       sslPinning: {
-        certs: ['certificate'], // Certificate in android/app/src/main/assets/
+        certs: ['certificate'], // Certificado en android/app/src/main/assets/
       },
     });
     return response.json();
@@ -292,7 +292,7 @@ const validateLogin = (data: unknown) => {
     return loginSchema.parse(data);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      // Handle validation errors
+      // Gestionar los errores de validación
       console.error(error.issues);
     }
     throw error;
@@ -306,7 +306,7 @@ const validateLogin = (data: unknown) => {
 // utils/sanitize.utils.ts
 
 /**
- * Sanitize user input to prevent XSS
+ * Sanear la entrada del usuario para evitar XSS
  */
 export const sanitizeString = (input: string): string => {
   return input
@@ -318,21 +318,21 @@ export const sanitizeString = (input: string): string => {
 };
 
 /**
- * Sanitize HTML (if needed)
+ * Sanear el HTML (si es necesario)
  */
 export const sanitizeHTML = (html: string): string => {
-  // Use DOMPurify or similar
-  // For React Native, use react-native-render-html with sanitization
-  return html; // Implement based on your needs
+  // Usar DOMPurify o similar
+  // En React Native, usar react-native-render-html con saneamiento
+  return html; // Implementar según las necesidades
 };
 
 /**
- * Validate and sanitize URL
+ * Validar y sanear una URL
  */
 export const sanitizeURL = (url: string): string | null => {
   try {
     const parsed = new URL(url);
-    // Only allow http and https
+    // Permitir solo http y https
     if (!['http:', 'https:'].includes(parsed.protocol)) {
       return null;
     }
@@ -411,7 +411,7 @@ const LoginScreen = () => {
   const handleBiometricLogin = async () => {
     const success = await authenticate();
     if (success) {
-      // Login user
+      // Iniciar la sesión del usuario
     }
   };
 
@@ -437,13 +437,13 @@ const LoginScreen = () => {
 
 ```typescript
 // ✅ Obfuscate
-// - Business logic
+// - Lógica de negocio
 // - Algorithms
-// - Sensitive constants
+// - Constantes sensibles
 
-// ❌ Don't rely solely on obfuscation
-// It's security through obscurity, not real security
-// Always use proper encryption for sensitive data
+// ❌ No confiar solo en la ofuscación
+// Es seguridad por oscuridad, no seguridad real
+// Cifrar siempre correctamente los datos sensibles
 ```
 
 ---
@@ -457,8 +457,8 @@ const LoginScreen = () => {
 EXPO_PUBLIC_API_URL=https://dev-api.example.com
 EXPO_PUBLIC_ENVIRONMENT=development
 
-# Don't commit secrets!
-# Use EAS Secrets for sensitive values
+# ¡No hacer commit de secretos!
+# Usar EAS Secrets para los valores sensibles
 ```
 
 ### 2. EAS Secrets
@@ -491,7 +491,7 @@ export const ENV = {
 
 // ❌ NEVER
 export const ENV = {
-  API_KEY: 'hardcoded-key-in-source', // NEVER DO THIS!
+  API_KEY: 'hardcoded-key-in-source', // ¡NUNCA HACER ESTO!
 };
 ```
 
@@ -513,10 +513,10 @@ export const apiClient = axios.create({
   },
 });
 
-// Ensure HTTPS
+// Imponer HTTPS
 if (!ENV.API_URL.startsWith('https://')) {
   console.error('API URL must use HTTPS');
-  // In production, throw error
+  // En producción, lanzar un error
   if (ENV.ENVIRONMENT === 'production') {
     throw new Error('Insecure API URL');
   }
@@ -526,7 +526,7 @@ if (!ENV.API_URL.startsWith('https://')) {
 ### 2. Configuración de Timeout
 
 ```typescript
-// Prevent hanging requests
+// Evitar peticiones colgadas
 const apiClient = axios.create({
   timeout: 10000, // 10 seconds
   timeoutErrorMessage: 'Request timeout',
@@ -545,10 +545,10 @@ import { Platform } from 'react-native';
 
 export const preventScreenshots = () => {
   if (Platform.OS === 'android') {
-    // Use react-native-screen-capture or similar
+    // Usar react-native-screen-capture o similar
     // ScreenCapture.preventScreenCapture();
   }
-  // iOS: Set UIApplicationUserInterfaceStylePrivacy in Info.plist
+  // iOS: definir UIApplicationUserInterfaceStylePrivacy en Info.plist
 };
 
 export const allowScreenshots = () => {
@@ -576,7 +576,7 @@ export const SecureTextInput: FC<SecureTextInputProps> = (props) => {
       autoCorrect={false}
       autoCapitalize="none"
       secureTextEntry
-      textContentType="none" // Disable autofill
+      textContentType="none" // Desactivar el autocompletado
     />
   );
 };
@@ -594,12 +594,12 @@ export const validateDeepLink = (url: string): boolean => {
   try {
     const parsed = new URL(url);
 
-    // Only allow your app's scheme
+    // Permitir solo el esquema de la propia app
     if (parsed.protocol !== 'myapp:') {
       return false;
     }
 
-    // Validate host
+    // Validar el host
     const allowedHosts = ['login', 'profile', 'article'];
     if (!allowedHosts.includes(parsed.host)) {
       return false;
@@ -611,14 +611,14 @@ export const validateDeepLink = (url: string): boolean => {
   }
 };
 
-// Usage in app
+// Uso en la app
 const handleDeepLink = (url: string) => {
   if (!validateDeepLink(url)) {
     console.error('Invalid deep link:', url);
     return;
   }
 
-  // Process valid deep link
+  // Procesar el deep link válido
   const parsed = new URL(url);
   router.push(parsed.pathname);
 };
@@ -660,7 +660,7 @@ const handleDeepLink = (url: string) => {
 
 ```typescript
 // ❌ VULNERABLE
-<Text>{userInput}</Text> // If userInput contains malicious HTML
+<Text>{userInput}</Text> // Si userInput contiene HTML malicioso
 
 // ✅ SAFE
 <Text>{sanitizeString(userInput)}</Text>
@@ -672,7 +672,7 @@ const handleDeepLink = (url: string) => {
 // ❌ VULNERABLE (backend)
 const query = `SELECT * FROM users WHERE email = '${email}'`;
 
-// ✅ SAFE (backend)
+// ✅ SEGURO (backend)
 const query = 'SELECT * FROM users WHERE email = ?';
 db.query(query, [email]);
 ```
@@ -685,7 +685,7 @@ fetch('http://api.example.com/data'); // HTTP!
 
 // ✅ SAFE
 fetch('https://api.example.com/data'); // HTTPS
-// + Certificate pinning for extra security
+// + Certificate pinning para mayor seguridad
 ```
 
 ### 4. CVE-2025-11953: React Native CLI (crítica)

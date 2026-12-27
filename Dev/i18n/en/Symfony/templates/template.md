@@ -1,135 +1,135 @@
-# ADR-NNNN : [Titre Court de la Décision]
+# ADR-NNNN: [Short Title of the Decision]
 
-**Statut** : Proposed | Accepted | Deprecated | Superseded by [ADR-YYYY](YYYY-titre.md)
+**Status**: Proposed | Accepted | Deprecated | Superseded by [ADR-YYYY](YYYY-title.md)
 
-**Date** : YYYY-MM-DD
+**Date**: YYYY-MM-DD
 
-**Décideurs** : [Liste des personnes ayant pris la décision]
+**Deciders**: [List of the people who made the decision]
 
-**Tags** : `tag1`, `tag2`, `tag3`
-
----
-
-## Context et Problème
-
-[Décrivez le contexte et le problème qui nécessite une décision architecturale. Utilisez 2-3 paragraphes pour expliquer :]
-- Quelle est la situation actuelle ?
-- Quel problème rencontrons-nous ?
-- Quelles sont les contraintes (techniques, business, réglementaires) ?
-- Pourquoi maintenant ? (urgence, opportunité)
-
-## Options Considérées
-
-**Important** : Minimum 2 options doivent être documentées pour démontrer qu'une analyse comparative a été faite.
-
-### Option 1 : [Nom de l'option]
-
-**Description** : [Courte description de l'option]
-
-**Avantages** :
-- ✅ [Avantage 1]
-- ✅ [Avantage 2]
-- ✅ [Avantage 3]
-
-**Inconvénients** :
-- ❌ [Inconvénient 1]
-- ❌ [Inconvénient 2]
-- ❌ [Inconvénient 3]
-
-**Effort** : [Estimation : Faible / Moyen / Élevé]
+**Tags**: `tag1`, `tag2`, `tag3`
 
 ---
 
-### Option 2 : [Nom de l'option]
+## Context and Problem
 
-**Description** : [Courte description de l'option]
+[Describe the context and the problem that requires an architectural decision. Use 2-3 paragraphs to explain:]
+- What is the current situation?
+- What problem are we facing?
+- What are the constraints (technical, business, regulatory)?
+- Why now? (urgency, opportunity)
 
-**Avantages** :
-- ✅ [Avantage 1]
-- ✅ [Avantage 2]
+## Options Considered
 
-**Inconvénients** :
-- ❌ [Inconvénient 1]
-- ❌ [Inconvénient 2]
+**Important**: At least 2 options must be documented to show that a comparative analysis was done.
 
-**Effort** : [Estimation : Faible / Moyen / Élevé]
+### Option 1: [Option name]
 
----
+**Description**: [Short description of the option]
 
-### Option 3 : [Nom de l'option] (Optionnel)
+**Pros**:
+- ✅ [Advantage 1]
+- ✅ [Advantage 2]
+- ✅ [Advantage 3]
 
-**Description** : [Courte description de l'option]
+**Cons**:
+- ❌ [Drawback 1]
+- ❌ [Drawback 2]
+- ❌ [Drawback 3]
 
-**Avantages** :
-- ✅ [Avantage 1]
-
-**Inconvénients** :
-- ❌ [Inconvénient 1]
-
-**Effort** : [Estimation]
-
----
-
-## Décision
-
-**Option choisie** : [Nom de l'option choisie]
-
-**Justification** :
-
-[Expliquez POURQUOI cette option a été choisie. Utilisez 2-4 paragraphes couvrant :]
-- Pourquoi cette option est supérieure aux autres ?
-- Quels critères ont été déterminants ? (performance, maintenabilité, coût, conformité)
-- Quelles hypothèses sous-tendent cette décision ?
-- Comment cette décision s'aligne avec la vision/stratégie globale ?
-
-**Critères de décision** :
-1. [Critère 1 et son importance]
-2. [Critère 2 et son importance]
-3. [Critère 3 et son importance]
+**Effort**: [Estimate: Low / Medium / High]
 
 ---
 
-## Conséquences
+### Option 2: [Option name]
 
-### Positives ✅
+**Description**: [Short description of the option]
 
-- **[Conséquence positive 1]** : [Explication]
-- **[Conséquence positive 2]** : [Explication]
-- **[Conséquence positive 3]** : [Explication]
+**Pros**:
+- ✅ [Advantage 1]
+- ✅ [Advantage 2]
 
-### Négatives ⚠️
+**Cons**:
+- ❌ [Drawback 1]
+- ❌ [Drawback 2]
 
-**Soyez honnête** : Toute décision a des compromis. Documentez-les clairement.
+**Effort**: [Estimate: Low / Medium / High]
 
-- **[Conséquence négative 1]** : [Explication + mitigation si possible]
-- **[Conséquence négative 2]** : [Explication + mitigation si possible]
-- **[Conséquence négative 3]** : [Explication + mitigation si possible]
+---
 
-### Risques Identifiés 🔴
+### Option 3: [Option name] (Optional)
 
-| Risque | Impact | Probabilité | Mitigation |
+**Description**: [Short description of the option]
+
+**Pros**:
+- ✅ [Advantage 1]
+
+**Cons**:
+- ❌ [Drawback 1]
+
+**Effort**: [Estimate]
+
+---
+
+## Decision
+
+**Chosen option**: [Name of the chosen option]
+
+**Justification**:
+
+[Explain WHY this option was chosen. Use 2-4 paragraphs covering:]
+- Why is this option better than the others?
+- Which criteria were decisive? (performance, maintainability, cost, compliance)
+- Which assumptions underlie this decision?
+- How does this decision align with the overall vision/strategy?
+
+**Decision criteria**:
+1. [Criterion 1 and its importance]
+2. [Criterion 2 and its importance]
+3. [Criterion 3 and its importance]
+
+---
+
+## Consequences
+
+### Positive ✅
+
+- **[Positive consequence 1]**: [Explanation]
+- **[Positive consequence 2]**: [Explanation]
+- **[Positive consequence 3]**: [Explanation]
+
+### Negative ⚠️
+
+**Be honest**: Every decision involves trade-offs. Document them clearly.
+
+- **[Negative consequence 1]**: [Explanation + mitigation if possible]
+- **[Negative consequence 2]**: [Explanation + mitigation if possible]
+- **[Negative consequence 3]**: [Explanation + mitigation if possible]
+
+### Identified Risks 🔴
+
+| Risk | Impact | Probability | Mitigation |
 |--------|--------|-------------|------------|
-| [Description risque 1] | Élevé/Moyen/Faible | Élevée/Moyenne/Faible | [Actions de mitigation] |
-| [Description risque 2] | Élevé/Moyen/Faible | Élevée/Moyenne/Faible | [Actions de mitigation] |
+| [Risk description 1] | High/Medium/Low | High/Medium/Low | [Mitigation actions] |
+| [Risk description 2] | High/Medium/Low | High/Medium/Low | [Mitigation actions] |
 
 ---
 
 ## Implementation
 
-### Fichiers Affectés
+### Affected Files
 
-**À créer** :
-- `chemin/vers/fichier1.php` - [Description]
-- `chemin/vers/fichier2.yaml` - [Description]
+**To create**:
+- `path/to/file1.php` - [Description]
+- `path/to/file2.yaml` - [Description]
 
-**À modifier** :
-- `chemin/vers/fichier3.php` - [Ce qui change]
-- `chemin/vers/fichier4.yaml` - [Ce qui change]
+**To modify**:
+- `path/to/file3.php` - [What changes]
+- `path/to/file4.yaml` - [What changes]
 
-**À supprimer** :
-- `chemin/vers/ancien-fichier.php` - [Raison]
+**To delete**:
+- `path/to/old-file.php` - [Reason]
 
-### Dépendances
+### Dependencies
 
 **Composer** :
 ```bash
@@ -142,96 +142,96 @@ npm install package@version
 ```
 
 **Configuration** :
-- Variable d'environnement : `VARIABLE_NAME` (.env)
-- Service Symfony à configurer
-- Migration Doctrine à créer
+- Environment variable: `VARIABLE_NAME` (.env)
+- Symfony service to configure
+- Doctrine migration to create
 
-### Example de Code
+### Code Example
 
 ```php
 <?php
-// Exemple concret tiré du projet (PAS générique)
+// Concrete example taken from the project (NOT generic)
 namespace App\Infrastructure\...;
 
-class ExempleImplementation
+class ExampleImplementation
 {
     public function methodeExemple(): void
     {
-        // Code concret montrant l'utilisation
+        // Concrete code showing the usage
     }
 }
 ```
 
-**Utilisation** :
+**Usage**:
 ```php
-// Dans une entité, un service, etc.
-$exemple = new ExempleImplementation();
-$exemple->methodeExemple();
+// In an entity, a service, etc.
+$example = new ExampleImplementation();
+$example->methodeExemple();
 ```
 
 ---
 
-## Validation et Tests
+## Validation and Tests
 
-### Criteria d'Acceptation
+### Acceptance Criteria
 
-- [ ] [Critère 1 testable]
-- [ ] [Critère 2 testable]
-- [ ] [Critère 3 testable]
+- [ ] [Testable criterion 1]
+- [ ] [Testable criterion 2]
+- [ ] [Testable criterion 3]
 
-### Tests Requis
+### Required Tests
 
-**Tests unitaires** :
-- `tests/Unit/...Test.php` - [Ce qui est testé]
+**Unit tests**:
+- `tests/Unit/...Test.php` - [What is tested]
 
-**Tests d'intégration** :
-- `tests/Integration/...Test.php` - [Ce qui est testé]
+**Integration tests**:
+- `tests/Integration/...Test.php` - [What is tested]
 
-**Tests fonctionnels** :
-- `tests/Functional/...Test.php` - [Ce qui est testé]
+**Functional tests**:
+- `tests/Functional/...Test.php` - [What is tested]
 
-### Métriques de Succès
+### Success Metrics
 
-| Métrique | Avant | Cible | Comment mesurer |
+| Metric | Before | Target | How to measure |
 |----------|-------|-------|-----------------|
-| [Métrique 1] | [Valeur] | [Valeur] | [Outil/Command] |
-| [Métrique 2] | [Valeur] | [Valeur] | [Outil/Command] |
+| [Metric 1] | [Value] | [Value] | [Tool/Command] |
+| [Metric 2] | [Value] | [Value] | [Tool/Command] |
 
 ---
 
 ## References
 
-### Règles Internes
-- [Règle `.claude/rules/XX-nom.md`](./../rules/XX-nom.md) - [Description]
-- [Template `.claude/templates/nom.md`](./../templates/nom.md) - [Description]
+### Internal Rules
+- [Rule `.claude/rules/XX-name.md`](./../rules/XX-name.md) - [Description]
+- [Template `.claude/templates/name.md`](./../templates/name.md) - [Description]
 
-### Documentation Externe
-- [Titre de la documentation](https://url.com) - [Description]
-- [Article/Blog pertinent](https://url.com) - [Description]
+### External Documentation
+- [Documentation title](https://url.com) - [Description]
+- [Relevant article/blog](https://url.com) - [Description]
 
-### ADRs Liées
-- [ADR-XXXX : Titre](XXXX-titre.md) - [Relation : dépend de / remplace / complète]
+### Related ADRs
+- [ADR-XXXX: Title](XXXX-title.md) - [Relation: depends on / replaces / complements]
 
-### Code Source
-- Implementation : `src/chemin/vers/fichier.php:ligne`
-- Tests : `tests/chemin/vers/test.php:ligne`
+### Source Code
+- Implementation: `src/path/to/file.php:line`
+- Tests: `tests/path/to/test.php:line`
 - Configuration : `config/packages/package.yaml`
 
 ---
 
-## Historique des Modifications
+## Change History
 
-| Date | Auteur | Modification |
+| Date | Author | Change |
 |------|--------|--------------|
-| YYYY-MM-DD | [Nom] | Création initiale |
-| YYYY-MM-DD | [Nom] | [Description modification] |
+| YYYY-MM-DD | [Name] | Initial creation |
+| YYYY-MM-DD | [Name] | [Description of the change] |
 
 ---
 
-## Notes Complémentaires
+## Additional Notes
 
-[Section optionnelle pour informations additionnelles qui ne rentrent pas dans les sections précédentes :]
-- Discussions importantes ayant mené à la décision
-- Contexte historique additionnel
-- Références à des POCs ou expérimentations
-- Feedback post-implémentation (à ajouter après mise en prod)
+[Optional section for additional information that does not fit in the previous sections:]
+- Important discussions that led to the decision
+- Additional historical context
+- References to POCs or experiments
+- Post-implementation feedback (to add after going to production)

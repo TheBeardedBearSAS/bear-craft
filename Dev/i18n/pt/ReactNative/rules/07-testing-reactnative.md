@@ -1,4 +1,4 @@
-# Testing React Native
+# Testes em React Native
 
 ## Introdução
 
@@ -8,30 +8,29 @@ Os testes garantem a qualidade e estabilidade da aplicação React Native.
 
 ## Tipos de Testes
 
-### 1. Unit Tests (Jest)
-### 2. Component Tests (React Native Testing Library)
-### 3. Integration Tests
-### 4. E2E Tests (Detox)
+### 1. Testes unitários (Jest)
+### 2. Testes de componentes (React Native Testing Library)
+### 3. Testes de integração
+### 4. Testes E2E (Detox)
 
 ---
 
-## Configuração Jest
+## Configuração do Jest
 
-Instalar o `jest-expo` junto com o `@react-native/jest-preset` (peer dependency do `jest-expo`):
+### Preset padrão: `@react-native/jest-preset`
+
+Desde o React Native 0.85, o preset oficial do Jest é distribuído no pacote dedicado `@react-native/jest-preset` (extraído do `react-native`). Ele oferece suporte nativo à New Architecture e ao Hermes.
 
 ```bash
-npx expo install jest-expo jest @react-native/jest-preset -- --save-dev
+# Instalação (React Native 0.85+)
+npm install --save-dev @react-native/jest-preset
 ```
 
-### jest.config.js
-
 ```javascript
+// jest.config.js — React Native 0.85+ (bare ou Expo bare workflow)
 module.exports = {
-  preset: 'jest-expo',
+  preset: '@react-native/jest-preset',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
-  transformIgnorePatterns: [
-    'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)',
-  ],
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
     '!src/**/*.d.ts',
@@ -49,19 +48,34 @@ module.exports = {
 };
 ```
 
+> **Projetos Expo (managed workflow):** use `jest-expo` no lugar de `@react-native/jest-preset`. O `jest-expo` cuida das transformações do Expo e continua sendo o preset recomendado para o Expo SDK 52+.
+>
+> Instale-o junto com `@react-native/jest-preset` (peer dependency do `jest-expo`): `npx expo install jest-expo jest @react-native/jest-preset -- --save-dev`.
+>
+> ```javascript
+> // jest.config.js — Expo managed workflow
+> module.exports = {
+>   preset: 'jest-expo',
+>   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
+>   transformIgnorePatterns: [
+>     'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)',
+>   ],
+> };
+> ```
+
 ### jest.setup.js
 
 ```javascript
-// Os matchers do Jest já vêm em @testing-library/react-native (v12.4+): sem import.
+// Os matchers do Jest vêm integrados ao @testing-library/react-native (v12.4+): sem import adicional.
 // @testing-library/jest-native está obsoleto.
 
-// Mock módulos expo
+// Mock dos módulos do Expo
 jest.mock('expo-font');
 ```
 
 ---
 
-## Unit Tests
+## Testes unitários
 
 ### Testando Utilitários
 
@@ -115,7 +129,7 @@ describe('UsersService', () => {
 
 ---
 
-## Component Tests
+## Testes de componentes
 
 ### Configuração Testing Library
 
@@ -238,7 +252,7 @@ describe('useUsers', () => {
 
 ---
 
-## E2E Tests (Detox)
+## Testes E2E (Detox)
 
 ### Instalação
 
@@ -375,7 +389,7 @@ open coverage/lcov-report/index.html
 
 ---
 
-## Checklist Testing
+## Checklist de testes
 
 - [ ] Jest configurado
 - [ ] Testing Library instalado

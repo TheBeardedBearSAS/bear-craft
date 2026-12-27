@@ -96,9 +96,9 @@ Suivent le modèle **INVEST** :
 #### Critères d'Acceptation (Gherkin)
 
 Chaque US requiert :
-- 1 scenario nominal (happy path)
-- 2 scenarios alternatifs
-- 2 scenarios d'erreur
+- 1 scénario nominal (happy path)
+- 2 scénarios alternatifs
+- 2 scénarios d'erreur
 
 ```gherkin
 Scenario: L'utilisateur se connecte avec succès
@@ -191,7 +191,7 @@ Scenario: L'utilisateur se connecte avec succès
 | Commande | Description |
 |----------|-------------|
 | `/bear-workflow:start [sprint]` | Décomposer les US du sprint en tâches |
-| `/bear-gate:check backlog` | Auditer la qualité du backlog (conformite SCRUM) |
+| `/bear-gate:check backlog` | Auditer la qualité du backlog (conformité SCRUM) |
 
 ---
 
@@ -261,7 +261,7 @@ Affiche :
 - Progression globale et burndown
 - Métriques par User Story
 - Bloqueurs et risques
-- Actions recommandees
+- Actions recommandées
 
 ---
 
@@ -272,7 +272,7 @@ Bear-Craft fournit 5 templates pour une structure de backlog cohérente :
 | Template | Objectif |
 |----------|----------|
 | `epic.md` | Structure de fichier EPIC avec métadonnées, objectifs, liste US |
-| `user-story.md` | Structure US avec criteres Gherkin, tableau de tâches |
+| `user-story.md` | Structure US avec critères Gherkin, tableau de tâches |
 | `task.md` | Structure de tâche avec checklist DoD |
 | `board.md` | Tableau Kanban avec calcul de métriques |
 | `index.md` | Index du backlog avec résumé global |
@@ -312,7 +312,7 @@ Pas de User Stories "Backend uniquement", "Frontend uniquement" ou "Mobile uniqu
 
 - [ ] Minimum 3 personas définis
 - [ ] EPICs ont MMF et critères de succès
-- [ ] User Stories suivent le modele INVEST
+- [ ] User Stories suivent le modèle INVEST
 - [ ] Critères d'acceptation au format Gherkin
 - [ ] Stories estimées en points Fibonacci
 - [ ] Sprint 1 = Walking Skeleton

@@ -1,15 +1,15 @@
-# Testes - Principios TDD/BDD
+# Testes - Princípios TDD/BDD
 
-## Visao Geral
+## Visão Geral
 
-O **Test-Driven Development (TDD)** e o **Behavior-Driven Development (BDD)** sao praticas **obrigatorias** para garantir a qualidade e a manutencao do codigo.
+O **Test-Driven Development (TDD)** e o **Behavior-Driven Development (BDD)** sao práticas **obrigatórias** para garantir a qualidade e a manutenção do código.
 
-> **Nota:** Este documento apresenta os principios gerais. Consulte as regras especificas da sua tecnologia para as ferramentas e frameworks concretos.
+> **Nota:** Este documento apresenta os princípios gerais. Consulte as regras especificas da sua tecnologia para as ferramentas e frameworks concretos.
 
 **Objetivos:**
-- Cobertura de codigo >= 80%
-- Testes rapidos (< 10s para os unitarios)
-- Testes independentes e reproduziveis
+- Cobertura de código >= 80%
+- Testes rápidos (< 10s para os unitários)
+- Testes independentes e reproduzíveis
 - CI/CD que bloqueia se testes falharem
 
 ---
@@ -20,7 +20,7 @@ O **Test-Driven Development (TDD)** e o **Behavior-Driven Development (BDD)** sa
 2. [TDD - Test-Driven Development](#tdd---test-driven-development)
 3. [BDD - Behavior-Driven Development](#bdd---behavior-driven-development)
 4. [Tipos de testes](#tipos-de-testes)
-5. [Boas praticas](#boas-praticas)
+5. [Boas práticas](#boas-práticas)
 6. [Anti-patterns](#anti-patterns)
 7. [Checklist](#checklist)
 
@@ -31,20 +31,20 @@ O **Test-Driven Development (TDD)** e o **Behavior-Driven Development (BDD)** sa
 ```
           +-------------+
           |    E2E      |  <- Poucos (10%)
-          |  (UI/API)   |    Lentos, frageis
+          |  (UI/API)   |    Lentos, frágeis
           +-------------+
           | Integration |  <- Moderados (20%)
-          |   Tests     |    Verificam as conexoes
+          |   Tests     |    Verificam as conexões
           +-------------+
           |   Unit      |  <- Numerosos (70%)
-          |   Tests     |    Rapidos, isolados
+          |   Tests     |    Rápidos, isolados
           +-------------+
 
 Quanto mais alto, mais lento e custoso.
-Quanto mais baixo, mais rapido e confiavel.
+Quanto mais baixo, mais rápido e confiável.
 ```
 
-### Distribuicao recomendada
+### Distribuição recomendada
 
 | Tipo | % | Tempo | Quando |
 |------|---|-------|--------|
@@ -64,7 +64,7 @@ Quanto mais baixo, mais rapido e confiavel.
      v                                     |
 +---------+    +---------+    +----------+ |
 |   RED   |--->|  GREEN  |--->| REFACTOR | |
-|  Teste  |    |  Codigo |    | Melhorar | |
+|  Teste  |    |  Código |    | Melhorar | |
 |  falha  |    |  passa  |    |          | |
 +---------+    +---------+    +----------+ |
                                    |       |
@@ -75,15 +75,15 @@ Quanto mais baixo, mais rapido e confiavel.
 
 1. **RED** - Escrever um teste que falha
    - Definir o comportamento esperado
-   - O teste DEVE falhar (senao nao testa nada)
+   - O teste DEVE falhar (senão nao testa nada)
 
-2. **GREEN** - Escrever o minimo de codigo para passar
-   - Codigo mais simples possivel
-   - Sem otimizacao
+2. **GREEN** - Escrever o mínimo de código para passar
+   - Código mais simples possível
+   - Sem otimização
    - Sem generalizacao
 
-3. **REFACTOR** - Melhorar o codigo
-   - Remover a duplicacao
+3. **REFACTOR** - Melhorar o código
+   - Remover a duplicação
    - Melhorar a legibilidade
    - Os testes devem continuar passando
 
@@ -99,7 +99,7 @@ test "calculateTotal returns sum of item prices":
   assert cart.calculateTotal() == 30
   // FAIL: method calculateTotal() not defined
 
-// 2. GREEN - Codigo minimo
+// 2. GREEN - Código mínimo
 class Cart:
   items = []
 
@@ -124,9 +124,9 @@ class Cart:
 
 ### Regras TDD
 
-1. **Um unico teste por vez**
-2. **O teste define o comportamento** (nao a implementacao)
-3. **Codigo minimo para passar**
+1. **Um único teste por vez**
+2. **O teste define o comportamento** (nao a implementação)
+3. **Código mínimo para passar**
 4. **Refactor apos cada GREEN**
 5. **Nunca ignorar um teste que falha**
 
@@ -159,25 +159,25 @@ Feature: Shopping Cart
 | Keyword | Proposito | Exemplo |
 |---------|-----------|---------|
 | **Given** | Contexto inicial | "Given I am logged in" |
-| **When** | Acao | "When I click submit" |
+| **When** | Ação | "When I click submit" |
 | **Then** | Resultado esperado | "Then I see success message" |
-| **And** | Continuacao | "And I receive an email" |
-| **But** | Excecao | "But I don't see errors" |
+| **And** | Continuação | "And I receive an email" |
+| **But** | Exceção | "But I don't see errors" |
 
 ### Vantagens BDD
 
-- Documentacao viva
+- Documentação viva
 - Linguagem comum (dev + negocio)
-- Testes legiveis por nao-tecnicos
-- Foco no comportamento, nao na implementacao
+- Testes legíveis por nao-técnicos
+- Foco no comportamento, nao na implementação
 
 ---
 
 ## Tipos de testes
 
-### Testes Unitarios
+### Testes Unitários
 
-**Objetivo:** Testar uma unidade de codigo isoladamente
+**Objetivo:** Testar uma unidade de código isoladamente
 
 ```
 test "Money can be added":
@@ -190,15 +190,15 @@ test "Money can be added":
   assert result.currency == "EUR"
 ```
 
-**Caracteristicas:**
-- Rapidos (< 1s)
-- Isolados (sem dependencias externas)
-- Deterministicos (mesmo resultado toda vez)
-- Independentes (ordem de execucao nao importa)
+**Características:**
+- Rápidos (< 1s)
+- Isolados (sem dependências externas)
+- Determinísticos (mesmo resultado toda vez)
+- Independentes (ordem de execução nao importa)
 
-### Testes de Integracao
+### Testes de Integração
 
-**Objetivo:** Testar a interacao entre componentes
+**Objetivo:** Testar a interação entre componentes
 
 ```
 test "UserRepository saves and retrieves user":
@@ -211,14 +211,14 @@ test "UserRepository saves and retrieves user":
   assert retrieved.name == "John"
 ```
 
-**Caracteristicas:**
-- Testam as conexoes (DB, API, arquivos)
-- Utilizam dependencias reais ou testcontainers
-- Mais lentos que os unitarios
+**Características:**
+- Testam as conexões (DB, API, arquivos)
+- Utilizam dependências reais ou testcontainers
+- Mais lentos que os unitários
 
 ### Testes End-to-End (E2E)
 
-**Objetivo:** Testar o sistema completo do ponto de vista do usuario
+**Objetivo:** Testar o sistema completo do ponto de vista do usuário
 
 ```
 test "User can complete purchase":
@@ -231,14 +231,14 @@ test "User can complete purchase":
   assert browser.text("#confirmation") contains "Order confirmed"
 ```
 
-**Caracteristicas:**
-- Testam o percurso completo do usuario
-- Lentos e frageis
+**Características:**
+- Testam o percurso completo do usuário
+- Lentos e frágeis
 - Usar com parcimonia
 
 ### Testes de Contrato
 
-**Objetivo:** Verificar os contratos entre servicos
+**Objetivo:** Verificar os contratos entre serviços
 
 ```
 test "API returns valid user schema":
@@ -250,7 +250,7 @@ test "API returns valid user schema":
 
 ---
 
-## Boas praticas
+## Boas práticas
 
 ### 1. Arrange-Act-Assert (AAA)
 
@@ -269,7 +269,7 @@ test "user can change email":
 ### 2. Um assert por teste (preferencia)
 
 ```
-// Varias assercoes nao relacionadas
+// Varias asserções nao relacionadas
 test "user is valid":
   assert user.email is valid
   assert user.password is strong
@@ -317,7 +317,7 @@ test "update user":
 ### 5. Utilizar fixtures/factories
 
 ```
-// Criacao manual repetida
+// Criação manual repetida
 test "test 1":
   user = User(
     name: "John",
@@ -336,10 +336,10 @@ test "test 1":
 
 ## Anti-patterns
 
-### 1. Testes que testam a implementacao
+### 1. Testes que testam a implementação
 
 ```
-// Testa HOW (implementacao)
+// Testa HOW (implementação)
 test "save calls repository.insert":
   mock = mock(Repository)
   service.save(user)
@@ -367,7 +367,7 @@ test "process order":
   assert order.isProcessed()
 ```
 
-### 3. Testes flaky (nao deterministicos)
+### 3. Testes flaky (nao determinísticos)
 
 ```
 // Depende do tempo real
@@ -395,7 +395,7 @@ test "expires after 1 hour":
 // Se temporariamente desabilitado: skip("reason")
 ```
 
-### 5. Testes sem assercoes
+### 5. Testes sem asserções
 
 ```
 // Nao testa nada
@@ -417,17 +417,17 @@ test "create user":
 ### Antes de cada commit
 
 - [ ] Todos os testes passam
-- [ ] Novos testes para novo codigo
+- [ ] Novos testes para novo código
 - [ ] Cobertura >= 80%
-- [ ] Testes rapidos (< 10s total para unitarios)
+- [ ] Testes rápidos (< 10s total para unitários)
 - [ ] Sem testes comentados
-- [ ] Nomes de testes explicitos
+- [ ] Nomes de testes explícitos
 
 ### Para cada nova funcionalidade
 
-- [ ] Testes unitarios para a logica de negocio
-- [ ] Testes de integracao para as conexoes externas
-- [ ] Cenarios BDD para as user stories
+- [ ] Testes unitários para a logica de negocio
+- [ ] Testes de integração para as conexões externas
+- [ ] Cenários BDD para as user stories
 - [ ] Testes de edge cases
 
 ### Para cada bug fix
@@ -435,15 +435,15 @@ test "create user":
 - [ ] Teste que reproduz o bug (falha antes do fix)
 - [ ] Fix implementado
 - [ ] Teste passa apos o fix
-- [ ] Teste de regressao adicionado
+- [ ] Teste de regressão adicionado
 
-### Metricas
+### Métricas
 
-| Metrica | Alvo | Minimo |
+| Métrica | Alvo | Mínimo |
 |---------|------|--------|
 | Cobertura de linhas | > 85% | > 80% |
 | Cobertura de branches | > 80% | > 75% |
-| Testes unitarios | < 1s cada | < 2s |
+| Testes unitários | < 1s cada | < 2s |
 | Suite completa | < 5min | < 10min |
 | Testes flaky | 0 | < 1% |
 
@@ -458,6 +458,6 @@ test "create user":
 
 ---
 
-**Data da ultima atualizacao:** 2025-01
-**Versao:** 1.0.0
+**Data da ultima atualização:** 2025-01
+**Versão:** 1.0.0
 **Autor:** The Bearded Bear

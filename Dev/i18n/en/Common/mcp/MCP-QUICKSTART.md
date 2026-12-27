@@ -70,8 +70,8 @@ Set your token: `export GITHUB_TOKEN=ghp_xxx`
 ```
 You: use context7 to help me implement Symfony forms
 
-Claude: [Fetches current Symfony 7.2 form documentation]
-        Here's how to create forms in Symfony 7.2...
+Claude: [Fetches current Symfony 8.2 form documentation]
+        Here's how to create forms in Symfony 8.2...
 ```
 
 ## Security

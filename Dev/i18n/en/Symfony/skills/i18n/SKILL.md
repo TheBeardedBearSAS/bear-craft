@@ -1,9 +1,9 @@
 ---
 name: i18n
-description: "Règle 09 : Internationalisation (i18n). Use when implementing internationalization."
+description: "Rule 09: Internationalization (i18n). Use when implementing internationalization."
 ---
 
-# Règle 09 : Internationalisation (i18n)
+# Rule 09: Internationalization (i18n)
 
 This skill provides guidelines and best practices.
 

@@ -50,7 +50,7 @@ make test
 
 ## 2. Análisis estático (PHPStan)
 
-### ✅ Nivel 8 PHPStan sin errores
+### ✅ Nivel 10 PHPStan sin errores
 
 ```bash
 make phpstan
@@ -58,7 +58,7 @@ make phpstan
 ```
 
 **Criterio de éxito:**
-- ✅ 0 errores PHPStan nivel 8
+- ✅ 0 errores PHPStan nivel 10
 - ✅ Tipos correctos en todas partes
 - ✅ Sin código muerto detectado
 
@@ -247,7 +247,7 @@ de cálculo con los montos.
 ❌ "update code"  (muy vago)
 ❌ "fix bug"      (¿qué bug?)
 ❌ "WIP"          (no commitear WIP)
-❌ "actualización"  (en español, tipo faltante)
+❌ "update"       (tipo faltante)
 ```
 
 **Reglas:**
@@ -271,7 +271,7 @@ de cálculo con los montos.
 **Verificar si es necesario:**
 - [ ] README.md actualizado (nueva feature, cambio de API)
 - [ ] PHPDoc completo en métodos públicos
-- [ ] ADR (Architecture Decision Record) si decisión importante
+- [ ] ADR (Architecture Decisión Record) si decisión importante
 - [ ] CHANGELOG.md actualizado (si versionado)
 
 **Ejemplos que requieren doc:**
@@ -368,7 +368,7 @@ make test-unit                                     # ✅
 
 # 2. Calidad
 make cs-fix                                        # Auto-format
-make phpstan                                       # ✅ Nivel 8
+make phpstan                                       # ✅ Nivel 10
 
 # 3. Tests completos
 make test                                          # ✅ Todos pasan
@@ -386,7 +386,7 @@ Implementa el cálculo del precio total incluyendo:
 - Opciones de pago (seguro, etc.)
 
 Tests: 12 tests añadidos (85% coverage)
-PHPStan: nivel 8 OK
+PHPStan: nivel 10 OK
 
 Closes #45
 "
@@ -503,7 +503,7 @@ make pre-commit && git commit
 
 - ❌ Tests que fallan
 - ❌ Código que no compila
-- ❌ Errores PHPStan nivel 8
+- ❌ Errores PHPStan nivel 10
 - ❌ Secretos/contraseñas en claro
 - ❌ Archivos `.env` (excepto `.env.dist`)
 - ❌ Código comentado (eliminar, no comentar)
@@ -515,7 +515,7 @@ make pre-commit && git commit
 
 - ✅ Tests que pasan
 - ✅ Código formateado (PER-CS 3.0)
-- ✅ PHPStan nivel 8 OK
+- ✅ PHPStan nivel 10 OK
 - ✅ Documentación actualizada
 - ✅ Mensaje de commit claro
 - ✅ Coverage ≥ 80%

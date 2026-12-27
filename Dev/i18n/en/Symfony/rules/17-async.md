@@ -1,16 +1,16 @@
-# Règle 10 : Async-First avec Symfony Messenger
+# Rule 10: Async-First with Symfony Messenger
 
-## Principe
+## Principle
 
-**Toute opération longue (>500ms) DOIT être asynchrone.**
+**Every long operation (>500ms) MUST be asynchronous.**
 
-Avantages :
-- Réponse HTTP immédiate (UX)
-- Résilience (retry automatique)
-- Scalabilité horizontale (workers)
-- Découplage (SRP)
+Benefits:
+- Immediate HTTP response (UX)
+- Resilience (automatic retry)
+- Horizontal scalability (workers)
+- Decoupling (SRP)
 
-## Configuration Messenger
+## Messenger Configuration
 
 ```yaml
 # config/packages/messenger.yaml
@@ -33,12 +33,12 @@ framework:
             # Domain Events → Async
             'App\*\Domain\*\Event\*': async
             
-            # Commands longs → Async
+            # Long commands → Async
             'App\*\Application\Command\SendInvoiceCommand': async
             'App\*\Application\Command\GeneratePdfCommand': async
 ```
 
-## Message (Command Async)
+## Message (Async Command)
 
 ```php
 // Application/Command/SendInvoiceCommand.php
@@ -73,23 +73,23 @@ final readonly class SendInvoiceHandler
             throw new InvoiceNotFoundException($command->invoiceId);
         }
 
-        // Génération PDF (5-10 secondes)
+        // PDF generation (5-10 seconds)
         $pdf = $this->pdfGenerator->generate($invoice);
 
-        // Envoi email
+        // Send the email
         $this->emailService->send(
             to: $invoice->getClient()->getEmail(),
-            subject: 'Votre facture',
+            subject: 'Your invoice',
             attachments: [$pdf]
         );
     }
 }
 ```
 
-## Dispatch Async
+## Async Dispatch
 
 ```php
-// Dans un Controller ou State Processor
+// In a Controller or State Processor
 final readonly class InvoiceProcessor
 {
     public function __construct(
@@ -98,20 +98,20 @@ final readonly class InvoiceProcessor
 
     public function sendInvoice(InvoiceId $invoiceId): void
     {
-        // Dispatch asynchrone
+        // Asynchronous dispatch
         $this->messageBus->dispatch(
             new SendInvoiceCommand($invoiceId)
         );
 
-        // Retour IMMÉDIAT (l'envoi se fera en background)
+        // IMMEDIATE return (the sending happens in the background)
     }
 }
 ```
 
-## Workers (Consommation)
+## Workers (Consumption)
 
 ```bash
-# Lancer un worker
+# Start a worker
 php bin/console messenger:consume async -vv
 
 # Production (supervisord)
@@ -132,7 +132,7 @@ final class ExponentialBackoffRetryStrategy implements RetryStrategyInterface
         Envelope $message,
         \Throwable $throwable = null
     ): bool {
-        // Ne pas retry les erreurs métier
+        // Do not retry business errors
         if ($throwable instanceof DomainException) {
             return false;
         }
@@ -153,7 +153,7 @@ final class ExponentialBackoffRetryStrategy implements RetryStrategyInterface
 ## Monitoring
 
 ```php
-// Event Subscriber pour logging
+// Event Subscriber for logging
 final class MessengerEventSubscriber implements EventSubscriberInterface
 {
     public static function getSubscribedEvents(): array
@@ -179,13 +179,13 @@ final class MessengerEventSubscriber implements EventSubscriberInterface
 }
 ```
 
-## Checklist Async
+## Async Checklist
 
-- [ ] Opérations >500ms en asynchrone
-- [ ] Messages immutables (readonly)
-- [ ] Handlers avec `#[AsMessageHandler]`
-- [ ] Retry strategy configurée
-- [ ] Workers supervisord en prod
-- [ ] Monitoring des failed messages
-- [ ] Tests avec `messenger:consume --limit=1`
+- [ ] Operations >500ms run asynchronously
+- [ ] Immutable messages (readonly)
+- [ ] Handlers with `#[AsMessageHandler]`
+- [ ] Retry strategy configured
+- [ ] Supervisord workers in prod
+- [ ] Monitoring of failed messages
+- [ ] Tests with `messenger:consume --limit=1`
 - [ ] Messages exposed to other systems documented with AsyncAPI 3.x (3.1.0)

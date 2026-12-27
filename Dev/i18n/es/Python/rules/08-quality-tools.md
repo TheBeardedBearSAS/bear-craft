@@ -4,19 +4,19 @@
 
 ## Ruff - Linter y formateador rápido de Python
 
-### Instalacion
+### Instalación
 
 ```bash
 pip install ruff
-# O con pipx para instalacion global
+# O con pipx para instalación global
 pipx install ruff
 ```
 
-### Configuracion pyproject.toml
+### Configuración pyproject.toml
 
 ```toml
 [tool.ruff]
-# Version de Python objetivo
+# Versión de Python objetivo
 target-version = "py314"
 
 # Longitud de linea
@@ -48,7 +48,7 @@ select = [
     "ARG",    # flake8-unused-arguments
     "SIM",    # flake8-simplify
     "PTH",    # flake8-use-pathlib
-    "ERA",    # eradicate (codigo comentado)
+    "ERA",    # eradicate (código comentado)
     "RUF",    # Reglas especificas de Ruff
     "S",      # flake8-bandit (seguridad)
     "T20",    # flake8-print
@@ -70,14 +70,14 @@ ignore = [
 "tests/**/*.py" = [
     "S101",   # Permitir assert en pruebas
     "ARG",    # Permitir argumentos no utilizados en fixtures
-    "PLR2004", # Valores magicos en pruebas
+    "PLR2004", # Valores mágicos en pruebas
 ]
 "**/migrations/**/*.py" = [
     "ALL",    # Ignorar migraciones
 ]
 
 [tool.ruff.lint.isort]
-# Configuracion de ordenamiento de imports
+# Configuración de ordenamiento de imports
 known-first-party = ["src", "app"]
 section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
 force-single-line = false
@@ -100,7 +100,7 @@ ruff check .
 # Corregir problemas auto-corregibles
 ruff check --fix .
 
-# Formatear codigo
+# Formatear código
 ruff format .
 
 # Verificar formateo sin modificar
@@ -110,9 +110,9 @@ ruff format --check .
 ruff check --watch .
 ```
 
-## mypy - Verificacion estatica de tipos
+## mypy - Verificación estática de tipos
 
-### Instalacion
+### Instalación
 
 ```bash
 pip install mypy
@@ -120,7 +120,7 @@ pip install mypy
 pip install types-requests types-python-dateutil types-redis
 ```
 
-### Configuracion pyproject.toml
+### Configuración pyproject.toml
 
 ```toml
 [tool.mypy]
@@ -159,7 +159,7 @@ ignore_errors = true
 ### Comandos CLI
 
 ```bash
-# Ejecutar verificacion de tipos
+# Ejecutar verificación de tipos
 mypy src/
 
 # Generar informe
@@ -174,13 +174,13 @@ mypy --strict src/
 
 ## pytest - Framework de pruebas
 
-### Instalacion
+### Instalación
 
 ```bash
 pip install pytest pytest-cov pytest-asyncio pytest-xdist httpx
 ```
 
-### Configuracion pyproject.toml
+### Configuración pyproject.toml
 
 ```toml
 [tool.pytest.ini_options]
@@ -224,7 +224,7 @@ pytest --cov=src --cov-report=html
 # Ejecutar archivo de prueba especifico
 pytest tests/test_user.py
 
-# Ejecutar pruebas que coincidan con un patron
+# Ejecutar pruebas que coincidan con un patrón
 pytest -k "test_user"
 
 # Ejecutar en paralelo
@@ -239,7 +239,7 @@ pytest -vv
 
 ## pre-commit - Hooks de Git
 
-### Instalacion
+### Instalación
 
 ```bash
 pip install pre-commit
@@ -314,13 +314,13 @@ git commit --no-verify -m "message"
 
 ## Bandit - Linter de seguridad
 
-### Instalacion
+### Instalación
 
 ```bash
 pip install bandit[toml]
 ```
 
-### Configuracion pyproject.toml
+### Configuración pyproject.toml
 
 ```toml
 [tool.bandit]
@@ -334,7 +334,7 @@ skips = ["*_test.py", "test_*.py"]
 ### Comandos CLI
 
 ```bash
-# Ejecutar analisis de seguridad
+# Ejecutar análisis de seguridad
 bandit -c pyproject.toml -r src/
 
 # Salida a archivo
@@ -344,9 +344,9 @@ bandit -c pyproject.toml -r src/ -f json -o bandit-report.json
 bandit -c pyproject.toml -r src/ -ll  # Solo medio y alto
 ```
 
-## Coverage.py - Cobertura de codigo
+## Coverage.py - Cobertura de código
 
-### Configuracion pyproject.toml
+### Configuración pyproject.toml
 
 ```toml
 [tool.coverage.run]
@@ -401,7 +401,7 @@ indent_size = 2
 indent_style = tab
 ```
 
-## Configuracion de VS Code
+## Configuración de VS Code
 
 ### .vscode/settings.json
 
@@ -536,11 +536,11 @@ quality: format lint test security
 	@echo "Todas las verificaciones de calidad pasaron!"
 ```
 
-## Lista de verificacion de calidad
+## Lista de verificación de calidad
 
 ### Antes de cada commit
 
-- [ ] Codigo formateado con Ruff
+- [ ] Código formateado con Ruff
 - [ ] Sin errores de linting
 - [ ] Sin errores de tipos (mypy)
 - [ ] Pruebas pasan
@@ -551,25 +551,25 @@ quality: format lint test security
 
 - [ ] Todas las pruebas pasan
 - [ ] Cobertura >= 80%
-- [ ] Sin TODO/FIXME en codigo comprometido
-- [ ] Documentacion actualizada
+- [ ] Sin TODO/FIXME en código comprometido
+- [ ] Documentación actualizada
 
-### Objetivos de metricas de calidad
+### Objetivos de métricas de calidad
 
 - **Cobertura de pruebas**: >= 80%
 - **Cobertura de tipos**: 100%
 - **Errores de linting**: 0
 - **Problemas de seguridad**: 0
-- **Complejidad ciclomatica**: < 10 por funcion
+- **Complejidad ciclomática**: < 10 por función
 
-## Conclusion
+## Conclusión
 
 Las herramientas de calidad permiten:
 
-1. **Consistencia**: Codigo uniforme en todo el equipo
-2. **Calidad**: Deteccion temprana de errores
-3. **Seguridad**: Deteccion de vulnerabilidades
-4. **Mantenibilidad**: Codigo facil de mantener
+1. **Consistencia**: Código uniforme en todo el equipo
+2. **Calidad**: Detección temprana de errores
+3. **Seguridad**: Detección de vulnerabilidades
+4. **Mantenibilidad**: Código fácil de mantener
 5. **Confianza**: Despliegue con confianza
 
-**Regla de oro**: La calidad del codigo debe ser automatizada y no negociable.
+**Regla de oro**: La calidad del código debe ser automatizada y no negociable.

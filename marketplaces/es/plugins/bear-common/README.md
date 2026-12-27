@@ -11,16 +11,16 @@ Inside Claude Code:
 /plugin install bear-common@bear-craft
 ```
 
-Requires Claude Code 2.1.353 or later. Version 11.3.1.
+Requires Claude Code 2.1.352 or later. Version 11.3.1.
 
 ## Commands
 
 - `/bear-common:aliases` — CLI aliases for frequently used commands
 - `/bear-common:architecture-decision` — Registro de Decisión de Arquitectura (ADR)
 - `/bear-common:generate-changelog` — Generación Automática de Changelog
-- `/bear-common:getting-started` — Interactive 10-minute guided tour for new Bear Craft users
+- `/bear-common:getting-started` — Recorrido guiado e interactivo de 10 minutos para nuevos usuarios de Bear Craft
 - `/bear-common:init` — Bootstrap Bear-Craft in a new project, or analyze the codebase to set project context (--context)
-- `/bear-common:pack-repo` — Pack la codebase en un fichier AI-friendly (wrapper Repomix + fallback shell), avec comptage tokens
+- `/bear-common:pack-repo` — Pack the codebase into one AI-friendly file (Repomix wrapper + shell fallback), with token count
 - `/bear-common:ralph-run` — Ejecutar Claude en bucle continuo hasta completar la tarea (Ralph Wiggum v2.0)
 - `/bear-common:search` — Search commands, skills and agents by keyword
 - `/bear-common:setup-ci` — Configuración CI/CD

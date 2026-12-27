@@ -1,19 +1,19 @@
-# Patterns DDD - Atoll Tourisme
+# DDD Patterns
 
 ## Overview
 
-Ce document détaille les **patterns Domain-Driven Design** obligatoires pour le projet Atoll Tourisme.
+This document details the **Domain-Driven Design patterns** that are mandatory for the project.
 
-> **Références:**
-> - `02-architecture-clean-ddd.md` - Architecture globale
-> - `04-solid-principles.md` - Principes SOLID
-> - `01-symfony-best-practices.md` - Standards Symfony
+> **References:**
+> - `02-architecture-clean-ddd.md` - Overall architecture
+> - `04-solid-principles.md` - SOLID principles
+> - `01-symfony-best-practices.md` - Symfony standards
 
 ---
 
-## Table des matières
+## Table of Contents
 
-1. [Aggregates (Agrégats)](#aggregates-agrégats)
+1. [Aggregates](#aggregates)
 2. [Entities vs Value Objects](#entities-vs-value-objects)
 3. [Value Objects](#value-objects)
 4. [Domain Events](#domain-events)
@@ -24,17 +24,17 @@ Ce document détaille les **patterns Domain-Driven Design** obligatoires pour le
 
 ---
 
-## Aggregates (Agrégats)
+## Aggregates
 
-### Définition
+### Definition
 
-Un **Aggregate** est un cluster d'objets du domaine traités comme une unité cohérente pour les modifications de données.
+An **Aggregate** is a cluster of domain objects treated as a consistent unit for data changes.
 
-**Règles:**
-1. Un Aggregate a une **Aggregate Root** (racine)
-2. Les entités externes ne peuvent référencer que l'Aggregate Root
-3. Les modifications passent TOUJOURS par l'Aggregate Root
-4. Une transaction modifie UN SEUL Aggregate
+**Rules:**
+1. An Aggregate has an **Aggregate Root**
+2. External entities may only reference the Aggregate Root
+3. Changes ALWAYS go through the Aggregate Root
+4. One transaction modifies ONLY ONE Aggregate
 
 ### Aggregate: Reservation
 
@@ -58,7 +58,7 @@ final class Reservation
     private ?Sejour $sejour = null;
     private ReservationStatus $statut;
 
-    // ✅ Collection d'entités enfants (parties de l'agrégat)
+    // ✅ Collection of child entities (parts of the aggregate)
     /** @var list<Participant> */
     private array $participants = [];
 
@@ -83,7 +83,7 @@ final class Reservation
     ): self {
         $reservation = new self($id, $clientEmail, $montantTotal);
 
-        // ✅ Événement domaine
+        // ✅ Domain event
         $reservation->recordEvent(
             new ReservationCreatedEvent($id, $clientEmail)
         );
@@ -91,15 +91,15 @@ final class Reservation
         return $reservation;
     }
 
-    // ✅ Modification via l'Aggregate Root
+    // ✅ Modification through the Aggregate Root
     public function addParticipant(Participant $participant): void
     {
-        // ✅ Validation des règles métier
+        // ✅ Business rule validation
         if (count($this->participants) >= 10) {
             throw new InvalidReservationException('Maximum 10 participants');
         }
 
-        // ✅ Le participant appartient à la réservation
+        // ✅ The participant belongs to the booking
         $participant->assignToReservation($this);
 
         $this->participants[] = $participant;
@@ -109,7 +109,7 @@ final class Reservation
         );
     }
 
-    // ✅ Suppression via l'Aggregate Root
+    // ✅ Removal through the Aggregate Root
     public function removeParticipant(ParticipantId $participantId): void
     {
         foreach ($this->participants as $key => $participant) {
@@ -127,7 +127,7 @@ final class Reservation
         throw ParticipantNotFoundException::withId($participantId);
     }
 
-    // ✅ Logique métier dans l'agrégat
+    // ✅ Business logic inside the aggregate
     public function confirmer(): void
     {
         if ($this->statut === ReservationStatus::ANNULEE) {
@@ -156,7 +156,7 @@ final class Reservation
         );
     }
 
-    // ✅ Invariants de l'agrégat
+    // ✅ Aggregate invariants
     public function isValid(): bool
     {
         return count($this->participants) > 0
@@ -206,7 +206,7 @@ final class Reservation
 
     public function getSejour(): Sejour
     {
-        return $this->sejour ?? throw new \LogicException('Sejour non affecté');
+        return $this->sejour ?? throw new \LogicException('Trip not assigned');
     }
 
     public function getStatut(): ReservationStatus
@@ -216,7 +216,7 @@ final class Reservation
 }
 ```
 
-### Entité enfant: Participant
+### Child Entity: Participant
 
 ```php
 <?php
@@ -226,7 +226,7 @@ namespace App\Domain\Reservation\Entity;
 use App\Domain\Reservation\ValueObject\ParticipantId;
 use App\Domain\Shared\ValueObject\PersonName;
 
-// ✅ Entité (pas Aggregate Root)
+// ✅ Entity (not an Aggregate Root)
 final class Participant
 {
     private ParticipantId $id;
@@ -252,7 +252,7 @@ final class Participant
         return new self($id, $nom, $age);
     }
 
-    // ✅ Assignation via l'Aggregate Root
+    // ✅ Assignment through the Aggregate Root
     public function assignToReservation(Reservation $reservation): void
     {
         $this->reservation = $reservation;
@@ -294,26 +294,26 @@ final class Participant
 }
 ```
 
-### Règles des Aggregates
+### Aggregate Rules
 
-1. **Accès externe uniquement par l'Aggregate Root**
+1. **External access only through the Aggregate Root**
 
 ```php
-// ❌ MAUVAIS: Accès direct au participant
+// ❌ BAD: Direct access to the participant
 $participant = $participantRepository->find($participantId);
 $participant->setAge(25);
 $participantRepository->save($participant);
 
-// ✅ BON: Modification via l'Aggregate Root
+// ✅ GOOD: Modification through the Aggregate Root
 $reservation = $reservationRepository->find($reservationId);
 $reservation->updateParticipantAge($participantId, 25);
 $reservationRepository->save($reservation);
 ```
 
-2. **Une transaction = Un aggregate**
+2. **One transaction = One aggregate**
 
 ```php
-// ❌ MAUVAIS: Modifier 2 aggregates dans une transaction
+// ❌ BAD: Modifying 2 aggregates in one transaction
 public function transferParticipant(
     ReservationId $fromId,
     ReservationId $toId,
@@ -326,44 +326,44 @@ public function transferParticipant(
     $to->addParticipant($participant);
 
     $this->repository->save($from);
-    $this->repository->save($to); // ❌ 2 aggregates modifiés
+    $this->repository->save($to); // ❌ 2 aggregates modified
 }
 
-// ✅ BON: Utiliser un Domain Event
+// ✅ GOOD: Use a Domain Event
 public function removeParticipant(ParticipantId $id): void
 {
     $reservation = $this->repository->find($reservationId);
     $reservation->removeParticipant($participantId);
     $this->repository->save($reservation);
 
-    // Événement pour transfert éventuel
+    // Event for a possible transfer
     $this->eventBus->dispatch(
         new ParticipantRemovedFromReservationEvent($reservationId, $participantId)
     );
 }
 ```
 
-3. **Taille raisonnable des aggregates**
+3. **Reasonably sized aggregates**
 
 ```php
-// ❌ TROP GROS: Aggregate avec 1000+ participants
+// ❌ TOO BIG: Aggregate with 1000+ participants
 class Sejour // Aggregate Root
 {
     private array $reservations = []; // 100 reservations
-    // Chaque reservation a 10 participants
-    // = 1000+ objets chargés !
+    // Each reservation has 10 participants
+    // = 1000+ objects loaded!
 }
 
-// ✅ BON: Aggregates plus petits
+// ✅ GOOD: Smaller aggregates
 class Sejour // Aggregate Root
 {
-    // Référence les IDs uniquement
+    // References IDs only
     private array $reservationIds = [];
 }
 
-class Reservation // Aggregate Root séparé
+class Reservation // Separate Aggregate Root
 {
-    private SejourId $sejourId; // Référence par ID
+    private SejourId $sejourId; // Reference by ID
     private array $participants = []; // Max 10
 }
 ```
@@ -372,32 +372,32 @@ class Reservation // Aggregate Root séparé
 
 ## Entities vs Value Objects
 
-### Entities (Entités)
+### Entities
 
-**Définition:** Objet identifié par son identité, pas ses attributs.
+**Definition:** Object identified by its identity, not its attributes.
 
-**Caractéristiques:**
-- ✅ Identité unique (ID)
-- ✅ Mutable (peut changer)
-- ✅ Comparable par ID
-- ✅ Cycle de vie
+**Characteristics:**
+- ✅ Unique identity (ID)
+- ✅ Mutable (can change)
+- ✅ Comparable by ID
+- ✅ Lifecycle
 
-**Exemples Atoll Tourisme:**
-- `Reservation` (ID unique)
-- `Participant` (ID unique)
-- `Sejour` (ID unique)
+**Acme Travel examples:**
+- `Reservation` (unique ID)
+- `Participant` (unique ID)
+- `Sejour` (unique ID)
 
 ```php
 <?php
 
 namespace App\Domain\Reservation\Entity;
 
-// ✅ ENTITÉ: Identité = ID
+// ✅ ENTITY: Identity = ID
 final class Reservation
 {
-    private ReservationId $id; // ✅ Identité unique
+    private ReservationId $id; // ✅ Unique identity
 
-    // ✅ Mutable: le statut peut changer
+    // ✅ Mutable: the status can change
     private ReservationStatus $statut;
 
     public function confirmer(): void
@@ -405,7 +405,7 @@ final class Reservation
         $this->statut = ReservationStatus::CONFIRMEE;
     }
 
-    // ✅ Égalité basée sur l'ID
+    // ✅ Equality based on the ID
     public function equals(self $other): bool
     {
         return $this->id->equals($other->id);
@@ -413,28 +413,28 @@ final class Reservation
 }
 ```
 
-### Value Objects (Objets Valeur)
+### Value Objects
 
-**Définition:** Objet identifié par ses attributs, pas son identité.
+**Definition:** Object identified by its attributes, not its identity.
 
-**Caractéristiques:**
+**Characteristics:**
 - ✅ Immutable (readonly)
-- ✅ Comparable par valeur
-- ✅ Pas d'identité
-- ✅ Remplaçable
+- ✅ Comparable by value
+- ✅ No identity
+- ✅ Replaceable
 
-**Exemples Atoll Tourisme:**
-- `Money` (montant)
-- `Email` (adresse email)
-- `DateRange` (période)
-- `ReservationId` (identifiant)
+**Acme Travel examples:**
+- `Money` (amount)
+- `Email` (email address)
+- `DateRange` (period)
+- `ReservationId` (identifier)
 
 ```php
 <?php
 
 namespace App\Domain\Reservation\ValueObject;
 
-// ✅ VALUE OBJECT: Identité = valeur
+// ✅ VALUE OBJECT: Identity = value
 final readonly class Money
 {
     private function __construct(
@@ -451,7 +451,7 @@ final readonly class Money
         return new self((int) round($amount * 100));
     }
 
-    // ✅ Immutable: retourne une NOUVELLE instance
+    // ✅ Immutable: returns a NEW instance
     public function add(self $other): self
     {
         $this->ensureSameCurrency($other);
@@ -464,7 +464,7 @@ final readonly class Money
         return new self((int) round($this->amountCents * $multiplier));
     }
 
-    // ✅ Égalité par valeur
+    // ✅ Equality by value
     public function equals(self $other): bool
     {
         return $this->amountCents === $other->amountCents
@@ -485,20 +485,20 @@ final readonly class Money
 }
 ```
 
-### Quand utiliser quoi?
+### When to Use Which?
 
-| Critère | Entity | Value Object |
+| Criterion | Entity | Value Object |
 |---------|--------|--------------|
-| **Identité** | Important | Non important |
-| **Mutabilité** | Peut changer | Immutable |
-| **Égalité** | Par ID | Par valeur |
-| **Exemple** | `Reservation`, `Participant` | `Money`, `Email`, `DateRange` |
+| **Identity** | Important | Not important |
+| **Mutability** | Can change | Immutable |
+| **Equality** | By ID | By value |
+| **Example** | `Reservation`, `Participant` | `Money`, `Email`, `DateRange` |
 
 ```php
-// ❌ MAUVAIS: Money comme entité
+// ❌ BAD: Money as an entity
 class Money
 {
-    private int $id; // ❌ Pas d'identité nécessaire
+    private int $id; // ❌ No identity needed
     private float $amount;
 
     public function setAmount(float $amount): void // ❌ Mutable
@@ -507,7 +507,7 @@ class Money
     }
 }
 
-// ✅ BON: Money comme Value Object
+// ✅ GOOD: Money as a Value Object
 final readonly class Money
 {
     private function __construct(
@@ -525,7 +525,7 @@ final readonly class Money
 
 ## Value Objects
 
-### Money (Argent)
+### Money
 
 ```php
 <?php
@@ -683,7 +683,7 @@ final readonly class Email
 }
 ```
 
-### DateRange (Période)
+### DateRange (Period)
 
 ```php
 <?php
@@ -798,16 +798,16 @@ final readonly class ReservationId
 
 ## Domain Events
 
-### Définition
+### Definition
 
-Un **Domain Event** représente quelque chose qui s'est produit dans le domaine et qui intéresse d'autres parties du système.
+A **Domain Event** represents something that happened in the domain and that matters to other parts of the system.
 
-### Caractéristiques
+### Characteristics
 
 - ✅ Immutable
-- ✅ Passed (événement déjà produit)
-- ✅ Nommé avec un verbe au passé
-- ✅ Contient les données nécessaires
+- ✅ Past (event already happened)
+- ✅ Named with a past-tense verb
+- ✅ Contains the required data
 
 ### Example: ReservationConfirmedEvent
 
@@ -850,12 +850,12 @@ interface DomainEventInterface
 }
 ```
 
-### Enregistrement et dispatch
+### Recording and Dispatching
 
 ```php
 <?php
 
-// Dans l'Aggregate Root
+// In the Aggregate Root
 final class Reservation
 {
     /** @var list<DomainEventInterface> */
@@ -865,7 +865,7 @@ final class Reservation
     {
         $this->statut = ReservationStatus::CONFIRMEE;
 
-        // ✅ Enregistre l'événement
+        // ✅ Record the event
         $this->recordEvent(new ReservationConfirmedEvent($this->id));
     }
 
@@ -882,7 +882,7 @@ final class Reservation
     }
 }
 
-// Dans le Use Case
+// In the Use Case
 final readonly class ConfirmReservationUseCase
 {
     public function execute(ConfirmReservationCommand $command): void
@@ -893,7 +893,7 @@ final readonly class ConfirmReservationUseCase
 
         $this->repository->save($reservation);
 
-        // ✅ Dispatche les événements
+        // ✅ Dispatch the events
         foreach ($reservation->pullDomainEvents() as $event) {
             $this->eventBus->dispatch($event);
         }
@@ -932,12 +932,12 @@ final readonly class SendConfirmationEmailOnReservationConfirmed
 
 ## Domain Services
 
-### Quand utiliser un Domain Service?
+### When to Use a Domain Service?
 
-Utilisez un Domain Service quand:
-1. La logique ne "appartient" à aucune entité spécifique
-2. L'opération nécessite plusieurs aggregates
-3. Calcul complexe impliquant plusieurs Value Objects
+Use a Domain Service when:
+1. The logic does not "belong" to any specific entity
+2. The operation requires several aggregates
+3. A complex calculation involves several Value Objects
 
 ### Example: ReservationPricingService
 
@@ -951,7 +951,7 @@ use App\Domain\Reservation\Entity\Reservation;
 use App\Domain\Reservation\ValueObject\Money;
 use App\Domain\Reservation\Pricing\DiscountPolicyInterface;
 
-// ✅ DOMAIN SERVICE: Logique métier n'appartenant à aucune entité
+// ✅ DOMAIN SERVICE: Business logic that belongs to no entity
 final readonly class ReservationPricingService
 {
     /**
@@ -988,12 +988,12 @@ final readonly class ReservationPricingService
         Participant $participant,
         Money $basePrice
     ): Money {
-        // Gratuit pour les bébés (< 3 ans)
+        // Free for infants (< 3 years old)
         if ($participant->isBebe()) {
             return Money::zero();
         }
 
-        // 50% pour les enfants (< 18 ans)
+        // 50% for children (< 18 years old)
         if ($participant->isEnfant()) {
             return $basePrice->multiply(0.5);
         }
@@ -1028,7 +1028,7 @@ namespace App\Domain\Reservation\Repository;
 use App\Domain\Reservation\Entity\Reservation;
 use App\Domain\Reservation\ValueObject\ReservationId;
 
-// ✅ Interface dans le domaine
+// ✅ Interface in the domain
 interface ReservationRepositoryInterface
 {
     /**
@@ -1054,7 +1054,7 @@ use App\Domain\Reservation\Repository\ReservationRepositoryInterface;
 use App\Domain\Reservation\ValueObject\ReservationId;
 use Doctrine\ORM\EntityManagerInterface;
 
-// ✅ Implémentation Doctrine dans l'infrastructure
+// ✅ Doctrine implementation in the infrastructure
 final readonly class DoctrineReservationRepository implements ReservationRepositoryInterface
 {
     public function __construct(
@@ -1093,11 +1093,11 @@ final readonly class DoctrineReservationRepository implements ReservationReposit
 
 ## Factories
 
-### Quand utiliser une Factory?
+### When to Use a Factory?
 
-- Création complexe d'aggregates
-- Reconstitution depuis la persistance
-- Logique de création métier
+- Complex creation of aggregates
+- Reconstitution from persistence
+- Business creation logic
 
 ```php
 <?php
@@ -1134,7 +1134,7 @@ final readonly class ReservationFactory
             Money::zero()
         );
 
-        // Ajoute les participants
+        // Add the participants
         foreach ($participantsData as $data) {
             $participant = Participant::create(
                 ParticipantId::generate(),
@@ -1147,7 +1147,7 @@ final readonly class ReservationFactory
 
         $reservation->affecterSejour($sejour);
 
-        // Calcule le prix
+        // Compute the price
         $montant = $this->pricingService->calculateTotalPrice($reservation);
         $reservation->setMontantTotal($montant);
 
@@ -1160,9 +1160,9 @@ final readonly class ReservationFactory
 
 ## Specifications
 
-### Pattern Specification
+### Specification Pattern
 
-Encapsuler les règles métier de sélection.
+Encapsulate business selection rules.
 
 ```php
 <?php
@@ -1176,7 +1176,7 @@ interface ReservationSpecificationInterface
     public function isSatisfiedBy(Reservation $reservation): bool;
 }
 
-// Spécification: Réservation confirmée
+// Specification: Confirmed booking
 final readonly class ConfirmedReservationSpecification implements ReservationSpecificationInterface
 {
     public function isSatisfiedBy(Reservation $reservation): bool
@@ -1185,7 +1185,7 @@ final readonly class ConfirmedReservationSpecification implements ReservationSpe
     }
 }
 
-// Spécification: Montant élevé
+// Specification: High amount
 final readonly class HighAmountReservationSpecification implements ReservationSpecificationInterface
 {
     public function __construct(
@@ -1198,7 +1198,7 @@ final readonly class HighAmountReservationSpecification implements ReservationSp
     }
 }
 
-// Spécification composite: AND
+// Composite specification: AND
 final readonly class AndSpecification implements ReservationSpecificationInterface
 {
     public function __construct(
@@ -1213,7 +1213,7 @@ final readonly class AndSpecification implements ReservationSpecificationInterfa
     }
 }
 
-// Utilisation
+// Usage
 $confirmedAndHighAmount = new AndSpecification(
     new ConfirmedReservationSpecification(),
     new HighAmountReservationSpecification(Money::fromEuros(1000))
@@ -1226,19 +1226,19 @@ if ($confirmedAndHighAmount->isSatisfiedBy($reservation)) {
 
 ---
 
-## Checklist DDD
+## DDD Checklist
 
-- [ ] **Aggregates:** Identifiés avec Aggregate Roots
-- [ ] **Entities:** Ont une identité (ID Value Object)
-- [ ] **Value Objects:** Immutables (readonly)
-- [ ] **Domain Events:** Enregistrés dans les aggregates
-- [ ] **Domain Services:** Pour logique n'appartenant à aucune entité
-- [ ] **Repositories:** Interfaces dans Domain, implémentation dans Infrastructure
-- [ ] **Factories:** Pour création complexe d'aggregates
-- [ ] **Specifications:** Pour encapsuler les règles de sélection
+- [ ] **Aggregates:** Identified with Aggregate Roots
+- [ ] **Entities:** Have an identity (ID Value Object)
+- [ ] **Value Objects:** Immutable (readonly)
+- [ ] **Domain Events:** Recorded in the aggregates
+- [ ] **Domain Services:** For logic that belongs to no entity
+- [ ] **Repositories:** Interfaces in Domain, implementation in Infrastructure
+- [ ] **Factories:** For complex creation of aggregates
+- [ ] **Specifications:** To encapsulate selection rules
 
 ---
 
-**Date de dernière mise à jour:** 2025-01-26
+**Last updated:** 2025-01-26
 **Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Author:** The Bearded Bear

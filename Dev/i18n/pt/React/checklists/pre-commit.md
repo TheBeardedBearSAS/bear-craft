@@ -1,190 +1,138 @@
-# Checklist: Pre-Commit React
+# Checklist pre-commit - React
 
-## Qualidade de Codigo
+## Validação rápida antes de cada commit
+
+### Qualidade do código
+
+- [ ] O código está formatado (`npm run format` ou `pnpm format`)
+- [ ] Não há erros de linting (`npm run lint`)
+- [ ] O TypeScript compila sem erros (`npm run type-check`)
+- [ ] Não há imports nem variáveis sem uso
+- [ ] Não há instruções `console.log` ou `debugger`
+
+### Testes
+
+- [ ] Todos os testes passam (`npm test`)
+- [ ] Novos testes adicionados para as novas funcionalidades
+- [ ] Os testes modificados refletem as alterações
+- [ ] A cobertura de testes foi mantida ou melhorada
+
+### Build
+
+- [ ] A aplicação é compilada com sucesso (`npm run build`)
+- [ ] Não há avisos no build
+- [ ] O tamanho do bundle é aceitável
+
+### Segurança
+
+- [ ] Não há segredos nem chaves de API no código
+- [ ] Não há dados sensíveis nos comentários
+- [ ] As entradas do usuário são validadas
+
+### Documentação
+
+- [ ] Os comentários do código são claros e úteis
+- [ ] As props estão documentadas (JSDoc/TSDoc)
+- [ ] README atualizado se necessário
+- [ ] CHANGELOG atualizado se aplicável
+
+### Git
+
+- [ ] A mensagem de commit é clara e segue as convenções
+- [ ] A branch está atualizada com main/develop
+- [ ] Nenhum arquivo desnecessário no commit
+- [ ] O .gitignore é respeitado
+
+## Validação automatizada (Husky + Lint-staged)
+
+### Exemplo de configuração
+
+```json
+// .husky/pre-commit : npx lint-staged
+// package.json
+{
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write",
+      "vitest related --run"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
+  }
+}
+```
+
+## Comandos rápidos
+
+```bash
+# Validação completa
+npm run quality    # lint + verificação de tipos + testes
+
+# Correção rápida
+npm run lint:fix   # Corrigir automaticamente os erros de lint
+npm run format     # Formatar todos os arquivos
+
+# Verificar o build
+npm run build      # Build de produção
+```
+
+## Problemas comuns
+
+### Formatação
+
+```bash
+# Formatar todos os arquivos
+npm run format
+
+# Verificar a formatação sem modificar
+npm run format:check
+```
 
 ### Linting
 
-- [ ] ESLint executado sem erros
-- [ ] ESLint executado sem warnings
-- [ ] Todas as regras de linting respeitadas
-- [ ] Imports organizados corretamente
-
 ```bash
-npm run lint
-```
+# Corrigir erros automaticamente
+npm run lint:fix
 
-### Formatacao
-
-- [ ] Prettier aplicado em todos os arquivos
-- [ ] Formatacao consistente em todo o projeto
-- [ ] Sem diferencas de formatacao
-
-```bash
-npm run format
+# Verificar um arquivo específico
+eslint src/components/MyComponent.tsx
 ```
 
 ### TypeScript
 
-- [ ] Compilacao TypeScript sem erros
-- [ ] Tipos rigorosos (sem `any`)
-- [ ] Interfaces bem definidas
-- [ ] Imports de tipos usando `type`
-
 ```bash
-npm run type-check
-```
-
-## Testes
-
-### Testes Unitarios
-
-- [ ] Todos os testes unitarios passando
-- [ ] Novos testes adicionados para novo codigo
-- [ ] Cobertura de codigo mantida/melhorada (> 80%)
-- [ ] Sem testes pulados (`.skip()`)
-- [ ] Sem testes focados (`.only()`)
-
-```bash
-npm run test
-```
-
-### Testes de Snapshot
-
-- [ ] Snapshots atualizados se necessario
-- [ ] Mudancas de snapshot revisadas e justificadas
-
-## Codigo
-
-### Limpeza
-
-- [ ] Sem `console.log()` ou `debugger`
-- [ ] Sem codigo comentado
-- [ ] Sem imports nao utilizados
-- [ ] Sem variaveis nao utilizadas
-- [ ] Sem TODO/FIXME nao rastreados
-
-### Seguranca
-
-- [ ] Sem segredos hardcoded (chaves API, senhas)
-- [ ] Input do usuario validado
-- [ ] Dados do usuario sanitizados
-- [ ] URLs externas sanitizadas
-
-### Performance
-
-- [ ] Sem loops desnecessarios
-- [ ] Memoizacao aplicada quando apropriado
-- [ ] Re-renderizacoes minimizadas
-- [ ] Lazy loading implementado onde faz sentido
-
-### Acessibilidade
-
-- [ ] Atributos ARIA corretos
-- [ ] Labels associados a inputs
-- [ ] Navegacao por teclado funcional
-- [ ] Contraste de cores adequado
-
-## Arquivos
-
-### Novos Arquivos
-
-- [ ] Nomes de arquivos seguem convencoes
-- [ ] Localizacao correta na estrutura
-- [ ] Exports apropriados
-- [ ] Documentacao incluida
-
-### Arquivos Modificados
-
-- [ ] Mudancas intencionais apenas
-- [ ] Sem formatacao acidental
-- [ ] Sem refatoracao nao relacionada
-- [ ] Documentacao atualizada
-
-## Git
-
-### Commits
-
-- [ ] Commits atomicos (uma mudanca logica por commit)
-- [ ] Mensagens de commit seguem Conventional Commits
-- [ ] Mensagens de commit claras e descritivas
-- [ ] Sem commits de "WIP" ou "teste"
-
-### Branch
-
-- [ ] Branch nomeada corretamente
-- [ ] Baseada na branch correta (`develop`)
-- [ ] Atualizada com branch base
-- [ ] Sem conflitos
-
-## Documentacao
-
-- [ ] Comentarios JSDoc adicionados para novas funcoes/componentes
-- [ ] README atualizado se necessario
-- [ ] CHANGELOG atualizado
-- [ ] Storybook atualizado (se aplicavel)
-
-## Dependencias
-
-- [ ] Sem novas dependencias desnecessarias
-- [ ] Novas dependencias justificadas
-- [ ] Package.json atualizado
-- [ ] Package-lock.json atualizado
-
-## Build
-
-- [ ] Build de producao bem-sucedido
-- [ ] Sem warnings no build
-- [ ] Tamanho do bundle razoavel
-- [ ] Assets otimizados
-
-```bash
-npm run build
-```
-
-## Pre-Commit Hooks
-
-Se usando Husky:
-
-- [ ] Pre-commit hook executado com sucesso
-- [ ] Lint-staged aplicado
-- [ ] Testes relacionados passando
-
-## Checklist Final
-
-Antes de fazer commit:
-
-```bash
-# 1. Verificar status
-git status
-
-# 2. Executar linter
-npm run lint
-
-# 3. Executar formatacao
-npm run format
-
-# 4. Verificar tipos
+# Verificar os tipos
 npm run type-check
 
-# 5. Executar testes
-npm run test
-
-# 6. Build
-npm run build
-
-# 7. Revisar mudancas
-git diff
-
-# 8. Stage arquivos
-git add .
-
-# 9. Commit
-git commit -m "tipo(escopo): mensagem descritiva"
+# Modo de observação
+tsc --noEmit --watch
 ```
+
+### Testes
+
+```bash
+# Executar todos os testes
+npm test
+
+# Executar um teste específico
+npm test -- Button.test.tsx
+
+# Atualizar os snapshots
+npm test -- -u
+```
+
+## Antes do push
+
+- [ ] Todos os commits seguem as convenções
+- [ ] A branch foi rebaseada em main/develop
+- [ ] Os conflitos estão resolvidos
+- [ ] O pipeline de CI/CD vai passar
 
 ## Notas
 
-- Esta checklist deve ser executada antes de CADA commit
-- Automatizar quando possivel com Husky e lint-staged
-- Adaptar conforme necessidades do projeto
-- Nao pular etapas por pressa - prevenir problemas futuros
+- Configure hooks pre-commit com Husky para validação automática
+- Use lint-staged para verificar apenas os arquivos modificados
+- Mantenha os commits pequenos e focados
+- Escreva mensagens de commit claras

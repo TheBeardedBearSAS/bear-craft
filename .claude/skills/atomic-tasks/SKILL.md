@@ -26,7 +26,7 @@ Découper la feature en tâches **atomiques** :
   1. "Créer la table users avec migration"
   2. "Implémenter POST /auth/register avec validation email"
   3. "Implémenter POST /auth/login retournant JWT"
-  4. "Ajouter middleware JWT verification"
+  4. "Ajouter middleware JWT vérification"
   5. "Tests d'intégration du flow login"
 ```
 

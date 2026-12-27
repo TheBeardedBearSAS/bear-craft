@@ -5,7 +5,7 @@ model: haiku
 effort: low
 maxTurns: 4
 memory: user
-tools: [Read, Glob, Grep, WebFetch, WebSearch]
+tools: [Read, Glob, Grep, WebFetch, WebSearch, mcp__context7__*]
 disallowedTools: [Write, Edit, Bash, NotebookEdit]
 permissionMode: default
 ---
@@ -158,7 +158,7 @@ Eu combino as fontes para fornecer:
 
 ### Estrutura Típica
 
-```markdown
+````markdown
 ## 🔍 PESQUISA: [Tópico]
 
 ### 📚 DOCUMENTAÇÃO OFICIAL (Context7)
@@ -188,7 +188,7 @@ Eu combino as fontes para fornecer:
 
 - [Fonte 1](url)
 - [Fonte 2](url)
-```
+````
 
 ## Regras de Ouro
 

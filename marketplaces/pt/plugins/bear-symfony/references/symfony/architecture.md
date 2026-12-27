@@ -1,87 +1,87 @@
-# Architecture Clean + DDD + Hexagonal - Atoll Tourisme
+# Clean Architecture + DDD + Hexagonal
 
-## Overview
+## Visão geral
 
-Ce document définit l'architecture **obligatoire** du projet Atoll Tourisme, basée sur:
+Este documento define a arquitetura **obrigatória** do projeto, baseada em:
 - **Clean Architecture** (Uncle Bob)
 - **Domain-Driven Design** (Eric Evans)
 - **Hexagonal Architecture / Ports & Adapters** (Alistair Cockburn)
 
-> **Références:**
-> - `01-symfony-best-practices.md` - Standards Symfony
-> - `04-solid-principles.md` - Principes SOLID
-> - `13-ddd-patterns.md` - Patterns DDD détaillés
-> - `08-quality-tools.md` - Validation architecture (Deptrac)
+> **Referências:**
+> - `01-symfony-best-practices.md` - Padrões Symfony
+> - `04-solid-principles.md` - Princípios SOLID
+> - `13-ddd-patterns.md` - Padrões DDD detalhados
+> - `08-quality-tools.md` - Validação da arquitetura (Deptrac)
 
 ---
 
-## Table des matières
+## Índice
 
-1. [Principes architecturaux](#principes-architecturaux)
-2. [Structure des répertoires](#structure-des-répertoires)
+1. [Princípios arquiteturais](#princípios-arquiteturais)
+2. [Estrutura de diretórios](#estrutura-de-diretórios)
 3. [Bounded Contexts](#bounded-contexts)
-4. [Couches de l'architecture](#couches-de-larchitecture)
-5. [Flux de données](#flux-de-données)
-6. [Règles de dépendances](#règles-de-dépendances)
-7. [Checklist de validation](#checklist-de-validation)
+4. [Camadas da arquitetura](#camadas-da-arquitetura)
+5. [Fluxo de dados](#fluxo-de-dados)
+6. [Regras de dependência](#regras-de-dependência)
+7. [Checklist de validação](#checklist-de-validação)
 
 ---
 
-## Principes architecturaux
+## Princípios arquiteturais
 
-### 1. Indépendance du domaine métier
+### 1. Independência do domínio de negócio
 
-Le code métier **ne doit pas dépendre** de:
+O código de negócio **não deve depender** de:
 - ❌ Frameworks (Symfony, Doctrine)
 - ❌ UI (Controllers, Forms, Templates)
-- ❌ Base de données (PostgreSQL, MySQL)
-- ❌ Services externes (APIs, Email, SMS)
+- ❌ Banco de dados (PostgreSQL, MySQL)
+- ❌ Serviços externos (APIs, e-mail, SMS)
 
-### 2. Règle de dépendance
+### 2. Regra de dependência
 
 ```
 ┌──────────────────────────────────────────────────┐
 │                                                  │
-│   DOMAINE (Business Logic)                      │
+│   DOMÍNIO (Business Logic)                      │
 │   ↑                                              │
-│   │ dépend de                                    │
+│   │ depende de                                   │
 │   │                                              │
 ├───┴──────────────────────────────────────────────┤
 │   APPLICATION (Use Cases)                        │
 │   ↑                                              │
-│   │ dépend de                                    │
+│   │ depende de                                   │
 │   │                                              │
 ├───┴──────────────────────────────────────────────┤
-│   INFRASTRUCTURE (Technique)                     │
+│   INFRAESTRUTURA (Técnica)                       │
 │   ↑                                              │
-│   │ utilisé par                                  │
+│   │ usado por                                    │
 │   │                                              │
 ├───┴──────────────────────────────────────────────┤
-│   PRÉSENTATION (UI)                              │
+│   APRESENTAÇÃO (UI)                              │
 │                                                  │
 └──────────────────────────────────────────────────┘
 ```
 
-**Règle d'or:** Les dépendances pointent toujours vers l'intérieur (vers le domaine).
+**Regra de ouro:** as dependências apontam sempre para dentro (para o domínio).
 
-### 3. Testabilité
+### 3. Testabilidade
 
-Chaque couche doit être testable **indépendamment**:
-- **Domaine:** Tests unitaires sans Symfony/Doctrine
-- **Application:** Tests d'intégration avec mocks
-- **Infrastructure:** Tests d'intégration avec base de données
-- **Présentation:** Tests fonctionnels E2E
+Cada camada deve ser testável **de forma independente**:
+- **Domínio:** testes unitários sem Symfony/Doctrine
+- **Aplicação:** testes de integração com mocks
+- **Infraestrutura:** testes de integração com banco de dados
+- **Apresentação:** testes funcionais E2E
 
 ---
 
-## Structure des répertoires
+## Estrutura de diretórios
 
-### Structure actuelle Atoll Tourisme
+### Estrutura atual
 
 ```
 src/
-├── Domain/                          # COUCHE DOMAINE (Business Logic)
-│   ├── Catalog/                     # Bounded Context: Catalogue
+├── Domain/                          # CAMADA DE DOMÍNIO (Business Logic)
+│   ├── Catalog/                     # Bounded Context: Catálogo
 │   │   ├── Entity/
 │   │   │   └── Sejour.php
 │   │   ├── ValueObject/
@@ -97,7 +97,7 @@ src/
 │   │   └── Exception/
 │   │       └── SejourNotFoundException.php
 │   │
-│   ├── Reservation/                 # Bounded Context: Réservation
+│   ├── Reservation/                 # Bounded Context: Reservas
 │   │   ├── Entity/
 │   │   │   ├── Reservation.php      # Aggregate Root
 │   │   │   └── Participant.php      # Entity
@@ -111,7 +111,7 @@ src/
 │   │   ├── Service/                 # Domain Services
 │   │   │   ├── ReservationPricingService.php
 │   │   │   └── ReservationValidator.php
-│   │   ├── Pricing/                 # Sous-domaine Pricing
+│   │   ├── Pricing/                 # Subdomínio Pricing
 │   │   │   ├── DiscountPolicyInterface.php
 │   │   │   └── Policy/
 │   │   │       ├── FamilyDiscountPolicy.php
@@ -145,7 +145,7 @@ src/
 │           ├── AggregateRootInterface.php
 │           └── DomainEventInterface.php
 │
-├── Application/                     # COUCHE APPLICATION (Use Cases)
+├── Application/                     # CAMADA DE APLICAÇÃO (Use Cases)
 │   ├── Reservation/
 │   │   ├── UseCase/
 │   │   │   ├── CreateReservation/
@@ -175,7 +175,7 @@ src/
 │       └── Query/
 │           └── SearchSejours/
 │
-├── Infrastructure/                  # COUCHE INFRASTRUCTURE (Technique)
+├── Infrastructure/                  # CAMADA DE INFRAESTRUTURA (Técnica)
 │   ├── Persistence/
 │   │   ├── Doctrine/
 │   │   │   ├── Repository/
@@ -188,7 +188,7 @@ src/
 │   │   │   └── Mapping/
 │   │   │       ├── Reservation.orm.xml
 │   │   │       └── Sejour.orm.xml
-│   │   └── InMemory/                # Pour tests
+│   │   └── InMemory/                # Para testes
 │   │       └── InMemoryReservationRepository.php
 │   │
 │   ├── Notification/
@@ -214,7 +214,7 @@ src/
 │       └── Client/
 │           └── ExternalApiClient.php
 │
-└── Presentation/                    # COUCHE PRÉSENTATION (UI)
+└── Presentation/                    # CAMADA DE APRESENTAÇÃO (UI)
     ├── Controller/
     │   ├── Web/
     │   │   ├── ReservationController.php
@@ -242,12 +242,12 @@ src/
         └── SendPendingNotificationsCommand.php
 ```
 
-### Règles de nommage
+### Regras de nomenclatura
 
-| Couche | Suffixe | Exemple |
+| Camada | Sufixo | Exemplo |
 |--------|---------|---------|
-| Entity | Pas de suffixe | `Reservation`, `Sejour` |
-| Value Object | Pas de suffixe | `Money`, `Email`, `ReservationId` |
+| Entity | Sem sufixo | `Reservation`, `Sejour` |
+| Value Object | Sem sufixo | `Money`, `Email`, `ReservationId` |
 | Repository Interface | `Interface` | `ReservationRepositoryInterface` |
 | Repository Impl | `Repository` | `DoctrineReservationRepository` |
 | Domain Service | `Service` | `ReservationPricingService` |
@@ -263,74 +263,74 @@ src/
 
 ## Bounded Contexts
 
-Le système Atoll Tourisme est divisé en 3 **Bounded Contexts** principaux:
+O sistema é dividido em 3 **Bounded Contexts** principais:
 
-### 1. Catalog (Catalogue)
+### 1. Catalog (Catálogo)
 
-**Responsabilité:** Gestion des séjours, destinations, disponibilités
+**Responsabilidade:** gestão de viagens, destinos e disponibilidades
 
 **Ubiquitous Language:**
-- **Séjour:** Voyage organisé avec dates, destination, prix
-- **Destination:** Lieu du séjour (ville, pays, région)
-- **Disponibilité:** Places disponibles pour un séjour
-- **Saison:** Période de validité des tarifs
+- **Viagem (Sejour):** viagem organizada com datas, destino e preço
+- **Destino:** local da viagem (cidade, país, região)
+- **Disponibilidade:** vagas disponíveis para uma viagem
+- **Temporada:** período de validade das tarifas
 
-**Entités principales:**
+**Entidades principais:**
 - `Sejour` (Aggregate Root)
 - `Destination` (Value Object)
 - `DateRange` (Value Object)
 
-**Cas d'usage:**
-- Publier un nouveau séjour
-- Rechercher des séjours
-- Check les disponibilités
-- Gérer les tarifs saisonniers
+**Casos de uso:**
+- Publicar uma nova viagem
+- Pesquisar viagens
+- Verificar disponibilidades
+- Gerenciar tarifas sazonais
 
-### 2. Reservation (Réservation)
+### 2. Reservation (Reserva)
 
-**Responsabilité:** Gestion des réservations, participants, paiements
+**Responsabilidade:** gestão de reservas, participantes e pagamentos
 
 **Ubiquitous Language:**
-- **Réservation:** Demande de participation à un séjour
-- **Participant:** Personne inscrite (enfant/adulte)
-- **Statut:** État de la réservation (en attente, confirmée, annulée)
-- **Montant:** Prix total de la réservation
-- **Remise:** Réduction appliquée (famille nombreuse, anticipée)
+- **Reserva:** pedido de participação em uma viagem
+- **Participante:** pessoa inscrita (criança/adulto)
+- **Status:** estado da reserva (pendente, confirmada, cancelada)
+- **Valor:** preço total da reserva
+- **Desconto:** redução aplicada (família numerosa, antecipação)
 
-**Entités principales:**
+**Entidades principais:**
 - `Reservation` (Aggregate Root)
 - `Participant` (Entity)
 - `Money` (Value Object)
 - `ReservationStatus` (Value Object / Enum)
 
-**Cas d'usage:**
-- Créer une réservation
-- Confirmer une réservation
-- Annuler une réservation
-- Calculer le prix total
-- Appliquer des remises
+**Casos de uso:**
+- Criar uma reserva
+- Confirmar uma reserva
+- Cancelar uma reserva
+- Calcular o preço total
+- Aplicar descontos
 
-### 3. Notification (Notification)
+### 3. Notification (Notificação)
 
-**Responsabilité:** Envoi d'emails, notifications
+**Responsabilidade:** envio de e-mails e notificações
 
 **Ubiquitous Language:**
-- **Notification:** Message envoyé au client
-- **Template:** Modèle de message (confirmation, annulation)
-- **Canal:** Moyen d'envoi (email, SMS futur)
+- **Notificação:** mensagem enviada ao cliente
+- **Template:** modelo de mensagem (confirmação, cancelamento)
+- **Canal:** meio de envio (e-mail, SMS no futuro)
 
 **Services:**
 - `NotificationServiceInterface`
 - `EmailNotificationService`
 
-**Cas d'usage:**
-- Envoyer confirmation de réservation
-- Envoyer annulation de réservation
-- Envoyer rappel de paiement
+**Casos de uso:**
+- Enviar confirmação de reserva
+- Enviar cancelamento de reserva
+- Enviar lembrete de pagamento
 
 ### Anti-Corruption Layer (ACL)
 
-Communication entre Bounded Contexts via **interfaces** et **DTOs**:
+Comunicação entre Bounded Contexts por meio de **interfaces** e **DTOs**:
 
 ```php
 <?php
@@ -340,7 +340,7 @@ namespace App\Application\Reservation\UseCase\CreateReservation;
 use App\Domain\Catalog\Repository\SejourRepositoryInterface;
 use App\Domain\Reservation\Repository\ReservationRepositoryInterface;
 
-// ✅ Reservation BC communique avec Catalog BC via interfaces
+// ✅ O BC Reservation se comunica com o BC Catalog por interfaces
 final readonly class CreateReservationUseCase
 {
     public function __construct(
@@ -350,13 +350,13 @@ final readonly class CreateReservationUseCase
 
     public function execute(CreateReservationCommand $command): void
     {
-        // Récupère le Sejour (Catalog BC)
+        // Obtém o Sejour (Catalog BC)
         $sejour = $this->sejourRepository->findById($command->sejourId);
 
-        // Crée la Reservation (Reservation BC)
+        // Cria a Reservation (Reservation BC)
         $reservation = Reservation::create(
             // ...
-            $sejour, // Référence au Sejour
+            $sejour, // Referência ao Sejour
         );
 
         $this->reservationRepository->save($reservation);
@@ -366,29 +366,29 @@ final readonly class CreateReservationUseCase
 
 ---
 
-## Couches de l'architecture
+## Camadas da arquitetura
 
-### COUCHE 1: Domain (Domaine)
+### CAMADA 1: Domain (Domínio)
 
-**Responsabilité:** Logique métier pure, règles de gestion
+**Responsabilidade:** lógica de negócio pura, regras de negócio
 
-**Contenu:**
+**Conteúdo:**
 - Entities (Aggregate Roots)
 - Value Objects
 - Domain Services
 - Repository Interfaces
 - Domain Events
-- Exceptions métier
+- Exceções de negócio
 
-**Règles:**
-- ✅ Pur PHP (pas de dépendance framework)
-- ✅ Testable unitairement sans base de données
-- ✅ Contient la logique métier critique
-- ❌ Pas d'annotations Doctrine
-- ❌ Pas de dépendance Symfony
-- ❌ Pas de logique de persistance
+**Regras:**
+- ✅ PHP puro (sem dependência de framework)
+- ✅ Testável em testes unitários sem banco de dados
+- ✅ Contém a lógica de negócio crítica
+- ❌ Sem annotations do Doctrine
+- ❌ Sem dependência do Symfony
+- ❌ Sem lógica de persistência
 
-**Exemple:**
+**Exemplo:**
 
 ```php
 <?php
@@ -400,7 +400,7 @@ use App\Domain\Reservation\ValueObject\Money;
 use App\Domain\Reservation\ValueObject\ReservationStatus;
 use App\Domain\Reservation\Event\ReservationConfirmedEvent;
 
-// ✅ Entité domaine pure (pas d'annotations Doctrine ici)
+// ✅ Entidade de domínio pura (sem annotations do Doctrine aqui)
 final class Reservation
 {
     private ReservationId $id;
@@ -430,7 +430,7 @@ final class Reservation
         );
     }
 
-    // ✅ Logique métier dans le domaine
+    // ✅ Lógica de negócio no domínio
     public function confirmer(): void
     {
         if ($this->statut === ReservationStatus::ANNULEE) {
@@ -439,7 +439,7 @@ final class Reservation
 
         $this->statut = ReservationStatus::CONFIRMEE;
 
-        // Enregistre un événement domaine
+        // Registra um evento de domínio
         $this->recordEvent(new ReservationConfirmedEvent($this->id));
     }
 
@@ -488,25 +488,25 @@ final class Reservation
 }
 ```
 
-### COUCHE 2: Application (Cas d'usage)
+### CAMADA 2: Application (Casos de uso)
 
-**Responsabilité:** Orchestration, coordination des use cases
+**Responsabilidade:** orquestração, coordenação dos use cases
 
-**Contenu:**
+**Conteúdo:**
 - Use Cases
 - Commands / Queries (CQRS)
 - Command/Query Handlers
 - DTOs
 - Event Handlers
 
-**Règles:**
-- ✅ Coordonne les entités domaine
-- ✅ Gère les transactions
-- ✅ Dispatche les événements
-- ❌ Pas de logique métier
-- ❌ Pas d'accès direct à la BDD (via repositories)
+**Regras:**
+- ✅ Coordena as entidades de domínio
+- ✅ Gerencia as transações
+- ✅ Despacha os eventos
+- ❌ Sem lógica de negócio
+- ❌ Sem acesso direto ao banco (via repositories)
 
-**Exemple:**
+**Exemplo:**
 
 ```php
 <?php
@@ -517,7 +517,7 @@ use App\Domain\Reservation\Repository\ReservationRepositoryInterface;
 use App\Domain\Reservation\ValueObject\ReservationId;
 use Symfony\Component\Messenger\MessageBusInterface;
 
-// ✅ Use Case: orchestre le domaine
+// ✅ Use Case: orquestra o domínio
 final readonly class ConfirmReservationUseCase
 {
     public function __construct(
@@ -527,25 +527,25 @@ final readonly class ConfirmReservationUseCase
 
     public function execute(ConfirmReservationCommand $command): void
     {
-        // 1. Récupération
+        // 1. Recuperação
         $reservation = $this->repository->findById(
             ReservationId::fromString($command->reservationId)
         );
 
-        // 2. Logique métier (dans le domaine)
+        // 2. Lógica de negócio (no domínio)
         $reservation->confirmer();
 
-        // 3. Persistance
+        // 3. Persistência
         $this->repository->save($reservation);
 
-        // 4. Événements domaine
+        // 4. Eventos de domínio
         foreach ($reservation->pullDomainEvents() as $event) {
             $this->eventBus->dispatch($event);
         }
     }
 }
 
-// ✅ Command: DTO simple
+// ✅ Command: DTO simples
 final readonly class ConfirmReservationCommand
 {
     public function __construct(
@@ -554,11 +554,11 @@ final readonly class ConfirmReservationCommand
 }
 ```
 
-### COUCHE 3: Infrastructure (Technique)
+### CAMADA 3: Infrastructure (Técnica)
 
-**Responsabilité:** Implementation technique, frameworks, BDD
+**Responsabilidade:** implementação técnica, frameworks, banco de dados
 
-**Contenu:**
+**Conteúdo:**
 - Repository Implementations (Doctrine)
 - Doctrine Types
 - ORM Mappings
@@ -566,13 +566,13 @@ final readonly class ConfirmReservationCommand
 - Cache Adapters
 - HTTP Clients
 
-**Règles:**
-- ✅ Implémente les interfaces du domaine
-- ✅ Utilise Doctrine, Symfony, etc.
-- ✅ Gère la persistance
-- ❌ Pas de logique métier
+**Regras:**
+- ✅ Implementa as interfaces do domínio
+- ✅ Usa Doctrine, Symfony etc.
+- ✅ Gerencia a persistência
+- ❌ Sem lógica de negócio
 
-**Exemple:**
+**Exemplo:**
 
 ```php
 <?php
@@ -584,7 +584,7 @@ use App\Domain\Reservation\Repository\ReservationRepositoryInterface;
 use App\Domain\Reservation\ValueObject\ReservationId;
 use Doctrine\ORM\EntityManagerInterface;
 
-// ✅ Implémentation Doctrine (Infrastructure)
+// ✅ Implementação Doctrine (Infrastructure)
 final readonly class DoctrineReservationRepository implements ReservationRepositoryInterface
 {
     public function __construct(
@@ -610,24 +610,24 @@ final readonly class DoctrineReservationRepository implements ReservationReposit
 }
 ```
 
-### COUCHE 4: Presentation (UI)
+### CAMADA 4: Presentation (UI)
 
-**Responsabilité:** Interface utilisateur, API, CLI
+**Responsabilidade:** interface do usuário, API, CLI
 
-**Contenu:**
+**Conteúdo:**
 - Controllers (Web, API, Admin)
 - Forms
 - Commands (Console)
 - Twig Components
 
-**Règles:**
-- ✅ Délègue aux use cases
-- ✅ Valide les entrées utilisateur
-- ✅ Transforme les réponses en HTTP/JSON
-- ❌ Pas de logique métier
-- ❌ Pas d'accès direct aux repositories
+**Regras:**
+- ✅ Delega aos use cases
+- ✅ Valida as entradas do usuário
+- ✅ Transforma as respostas em HTTP/JSON
+- ❌ Sem lógica de negócio
+- ❌ Sem acesso direto aos repositories
 
-**Exemple:**
+**Exemplo:**
 
 ```php
 <?php
@@ -640,7 +640,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// ✅ Controller: délègue au use case
+// ✅ Controller: delega ao use case
 final class ReservationController extends AbstractController
 {
     public function __construct(
@@ -650,16 +650,16 @@ final class ReservationController extends AbstractController
     #[Route('/reservations/{id}/confirm', name: 'reservation_confirm', methods: ['POST'])]
     public function confirm(string $id): Response
     {
-        // Validation basique
+        // Validação básica
         if (empty($id)) {
             throw $this->createNotFoundException();
         }
 
-        // Délègue au use case
+        // Delega ao use case
         $command = new ConfirmReservationCommand($id);
         $this->confirmReservationUseCase->execute($command);
 
-        $this->addFlash('success', 'Réservation confirmée avec succès');
+        $this->addFlash('success', 'Reserva confirmada com sucesso');
 
         return $this->redirectToRoute('reservation_show', ['id' => $id]);
     }
@@ -668,22 +668,22 @@ final class ReservationController extends AbstractController
 
 ---
 
-## Flux de données
+## Fluxo de dados
 
-### Flux de création d'une réservation
+### Fluxo de criação de uma reserva
 
 ```
-1. PRÉSENTATION
+1. APRESENTAÇÃO
    │
    ├─> ReservationController::create(Request)
-   │   └─> Validation formulaire
+   │   └─> Validação do formulário
    │
 2. APPLICATION
    │
    ├─> CreateReservationUseCase::execute(Command)
    │   ├─> Repository::findSejour()
-   │   ├─> Reservation::create()           (Domaine)
-   │   ├─> ReservationPricingService       (Domaine)
+   │   ├─> Reservation::create()           (Domínio)
+   │   ├─> ReservationPricingService       (Domínio)
    │   ├─> Repository::save()
    │   └─> EventBus::dispatch(Event)
    │
@@ -696,12 +696,12 @@ final class ReservationController extends AbstractController
        └─> StatisticsService::update()     (Infrastructure)
 ```
 
-### Code complet du flux
+### Código completo do fluxo
 
 ```php
 <?php
 
-// 1. PRÉSENTATION - Controller
+// 1. APRESENTAÇÃO - Controller
 namespace App\Presentation\Controller\Web;
 
 final class ReservationController extends AbstractController
@@ -719,14 +719,14 @@ final class ReservationController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $data = $form->getData();
 
-            // ✅ Crée un Command à partir du formulaire
+            // ✅ Cria um Command a partir do formulário
             $command = new CreateReservationCommand(
                 sejourId: $data['sejourId'],
                 clientEmail: $data['email'],
                 participants: $data['participants'],
             );
 
-            // ✅ Délègue au use case
+            // ✅ Delega ao use case
             $reservationId = $this->createReservation->execute($command);
 
             return $this->redirectToRoute('reservation_confirmation', [
@@ -740,7 +740,7 @@ final class ReservationController extends AbstractController
     }
 }
 
-// 2. APPLICATION - Use Case
+// 2. APLICAÇÃO - Use Case
 namespace App\Application\Reservation\UseCase\CreateReservation;
 
 final readonly class CreateReservationUseCase
@@ -754,19 +754,19 @@ final readonly class CreateReservationUseCase
 
     public function execute(CreateReservationCommand $command): ReservationId
     {
-        // ✅ Récupère le séjour (Catalog BC)
+        // ✅ Obtém a viagem (Catalog BC)
         $sejour = $this->sejourRepository->findById(
             SejourId::fromString($command->sejourId)
         );
 
-        // ✅ Crée la réservation (Domaine)
+        // ✅ Cria a reserva (Domínio)
         $reservation = Reservation::create(
             ReservationId::generate(),
             $sejour,
             Email::fromString($command->clientEmail)
         );
 
-        // Ajoute les participants
+        // Adiciona os participantes
         foreach ($command->participants as $participantData) {
             $reservation->addParticipant(
                 Participant::create(
@@ -776,14 +776,14 @@ final readonly class CreateReservationUseCase
             );
         }
 
-        // ✅ Calcule le prix (Domain Service)
+        // ✅ Calcula o preço (Domain Service)
         $montant = $this->pricingService->calculateTotalPrice($reservation);
         $reservation->setMontantTotal($montant);
 
-        // ✅ Sauvegarde
+        // ✅ Salva
         $this->reservationRepository->save($reservation);
 
-        // ✅ Dispatche les événements domaine
+        // ✅ Despacha os eventos de domínio
         foreach ($reservation->pullDomainEvents() as $event) {
             $this->eventBus->dispatch($event);
         }
@@ -792,7 +792,7 @@ final readonly class CreateReservationUseCase
     }
 }
 
-// 3. INFRASTRUCTURE - Event Handler
+// 3. INFRAESTRUTURA - Event Handler
 namespace App\Application\Reservation\EventHandler;
 
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -806,7 +806,7 @@ final readonly class SendConfirmationEmailOnReservationCreated
 
     public function __invoke(ReservationCreatedEvent $event): void
     {
-        // ✅ Envoie l'email de confirmation
+        // ✅ Envia o e-mail de confirmação
         $this->notificationService->sendReservationConfirmation(
             $event->reservationId
         );
@@ -816,9 +816,9 @@ final readonly class SendConfirmationEmailOnReservationCreated
 
 ---
 
-## Règles de dépendances
+## Regras de dependência
 
-### Validation avec Deptrac
+### Validação com Deptrac
 
 ```yaml
 # deptrac.yaml
@@ -848,37 +848,37 @@ deptrac:
                 value: src/Presentation/.*
 
     ruleset:
-        # ✅ Domain ne dépend de RIEN
+        # ✅ Domain não depende de NADA
         Domain: []
 
-        # ✅ Application dépend uniquement de Domain
+        # ✅ Application depende somente de Domain
         Application:
             - Domain
 
-        # ✅ Infrastructure dépend de Domain et Application
+        # ✅ Infrastructure depende de Domain e Application
         Infrastructure:
             - Domain
             - Application
 
-        # ✅ Presentation dépend de Application et Infrastructure
+        # ✅ Presentation depende de Application e Infrastructure
         Presentation:
             - Application
             - Infrastructure
-            - Domain  # Seulement pour les VOs dans les DTOs
+            - Domain  # Somente para os VOs nos DTOs
 ```
 
-### Exécution
+### Execução
 
 ```bash
-# Valider l'architecture
+# Validar a arquitetura
 vendor/bin/deptrac analyze
 
-# Doit afficher: ✅ All rules validated successfully
+# Deve exibir: ✅ All rules validated successfully
 ```
 
-### Violations courantes
+### Violações comuns
 
-#### ❌ VIOLATION: Domain dépend de Symfony
+#### ❌ VIOLAÇÃO: Domain depende do Symfony
 
 ```php
 <?php
@@ -887,21 +887,21 @@ namespace App\Domain\Reservation\Entity;
 
 use Doctrine\ORM\Mapping as ORM; // ❌ VIOLATION
 
-#[ORM\Entity] // ❌ Doctrine dans le Domain
+#[ORM\Entity] // ❌ Doctrine no Domain
 class Reservation
 {
     // ...
 }
 ```
 
-#### ✅ CORRECTION: Mapping XML séparé
+#### ✅ CORREÇÃO: mapeamento XML separado
 
 ```php
 <?php
 
 namespace App\Domain\Reservation\Entity;
 
-// ✅ Entité pure
+// ✅ Entidade pura
 final class Reservation
 {
     private ReservationId $id;
@@ -926,59 +926,59 @@ final class Reservation
 
 ---
 
-## Checklist de validation
+## Checklist de validação
 
-### Before chaque commit
+### Antes de cada commit
 
-- [ ] **Domain:** Pas de dépendance externe (Symfony, Doctrine)
-- [ ] **Domain:** Entités testables unitairement
-- [ ] **Application:** Use cases coordonnent, ne contiennent pas de logique métier
-- [ ] **Infrastructure:** Implémente les interfaces du domaine
-- [ ] **Presentation:** Délègue aux use cases
-- [ ] **Deptrac:** `vendor/bin/deptrac analyze` passe
-- [ ] **Tests:** Chaque couche testée indépendamment
+- [ ] **Domain:** Sem dependência externa (Symfony, Doctrine)
+- [ ] **Domain:** Entidades testáveis em testes unitários
+- [ ] **Application:** Use cases coordenam e não contêm lógica de negócio
+- [ ] **Infrastructure:** Implementa as interfaces do domínio
+- [ ] **Presentation:** Delega aos use cases
+- [ ] **Deptrac:** `vendor/bin/deptrac analyze` passa
+- [ ] **Tests:** Cada camada testada de forma independente
 
 ### PHPStan
 
 ```bash
-# Niveau max + règles strictes
+# Nível máximo + regras estritas
 vendor/bin/phpstan analyse -l max src/
 ```
 
 ### Architecture Decision Records
 
-Documenter les choix architecturaux importants dans `docs/adr/`:
+Documentar as escolhas arquiteturais importantes em `docs/adr/`:
 
 ```markdown
-# ADR-001: Utilisation de Value Objects pour Money
+# ADR-001: Uso de Value Objects para Money
 
-**Statut:** Accepté
+**Status:** Aceito
 
-**Contexte:**
-Gestion des montants monétaires avec précision (centimes).
+**Contexto:**
+Gestão de valores monetários com precisão (centavos).
 
-**Décision:**
-Utiliser un Value Object `Money` avec stockage en centimes (int).
+**Decisão:**
+Usar um Value Object `Money` armazenado em centavos (int).
 
-**Conséquences:**
-- ✅ Précision garantie (pas de float)
-- ✅ Immutabilité
+**Consequências:**
+- ✅ Precisão garantida (sem float)
+- ✅ Imutabilidade
 - ✅ Type safety
-- ❌ Légèrement plus verbeux
+- ❌ Um pouco mais verboso
 ```
 
 ---
 
-## Ressources
+## Recursos
 
-- **Livre:** *Clean Architecture* - Robert C. Martin
-- **Livre:** *Domain-Driven Design* - Eric Evans
-- **Livre:** *Implementing Domain-Driven Design* - Vaughn Vernon
-- **Article:** [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
-- **Outil:** [Deptrac](https://github.com/deptrac/deptrac)
+- **Livro:** *Clean Architecture* - Robert C. Martin
+- **Livro:** *Domain-Driven Design* - Eric Evans
+- **Livro:** *Implementing Domain-Driven Design* - Vaughn Vernon
+- **Artigo:** [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
+- **Ferramenta:** [Deptrac](https://github.com/deptrac/deptrac)
 
 ---
 
-**Date de dernière mise à jour:** 2025-01-26
-**Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Data da última atualização:** 2025-01-26
+**Versão:** 1.0.0
+**Autor:** The Bearded Bear

@@ -3,22 +3,22 @@ description: "Equipe de Revisão de Segurança - auditoria de segurança multidi
 argument-hint: "[--scope=full|code|deps|infra] [--max-workers=3] [--engine=subagents|teams]"
 ---
 
-# Equipe de Revisao de Seguranca - Auditoria de Seguranca Multi-Dimensao Paralela
+# Equipe de Revisão de Segurança - Auditoria de Segurança Multi-Dimensão Paralela
 
-Orquestra uma auditoria de seguranca abrangente usando Claude Code Agent Teams (v2.1.32+). Inicia um lider de seguranca (opus) mais 3 revisores haiku especializados, cada um analisando uma dimensao de seguranca diferente em paralelo: vulnerabilidades de codigo fonte, dependencias/cadeia de suprimentos e infraestrutura/configuracao.
+Orquestra uma auditoria de segurança abrangente usando Claude Code Agent Teams (v2.1.32+). Inicia um líder de segurança (opus) mais 3 revisores haiku especializados, cada um analisando uma dimensão de segurança diferente em paralelo: vulnerabilidades de código fonte, dependencias/cadeia de suprimentos e infraestrutura/configuracao.
 
 ## Argumentos
 
 $ARGUMENTS
 
-- `--scope=full`: Escopo da auditoria (padrao: `full`). Opcoes: `full`, `code`, `deps`, `infra`
-- `--max-workers=3`: Maximo de revisores paralelos (padrao: 3, max: 3)
+- `--scope=full`: Escopo da auditoria (padrão: `full`). Opções: `full`, `code`, `deps`, `infra`
+- `--max-workers=3`: Máximo de revisores paralelos (padrão: 3, max: 3)
 - `--engine=subagents`: Motor de execução (padrão: `subagents`). Opções: `subagents` (delegação a subagentes pela ferramenta `Agent`, sem pré-requisito), `teams` (Agent Teams experimental). Ver "Motor de execução"
 - `--severity=medium`: Severidade minima a reportar: `low`, `medium`, `high`, `critical`
-- `--output-dir=<path>`: Diretorio de saida personalizado para resultados de seguranca
-- `--dry-run`: Mostrar composicao da equipe e plano de scan sem executar
-- `--sarif`: Saida em formato SARIF (para integracao CI/CD)
-- `--max-cost=<dollars>`: Orcamento maximo em dolares. Se o custo paralelo estimado ultrapassar este limiar, a execucao e bloqueada com uma mensagem OVER BUDGET
+- `--output-dir=<path>`: Diretório de saída personalizado para resultados de segurança
+- `--dry-run`: Mostrar composição da equipe e plano de scan sem executar
+- `--sarif`: Saída em formato SARIF (para integração CI/CD)
+- `--max-cost=<dollars>`: Orçamento máximo em dólares. Se o custo paralelo estimado ultrapassar este limiar, a execução e bloqueada com uma mensagem OVER BUDGET
 
 ## Modo Plano
 
@@ -53,62 +53,62 @@ O processo abaixo é descrito com as primitivas do Agent Teams. Com `--engine=su
 ## Pre-requisitos
 
 - Claude Code v2.1.32+ com suporte a Agent Teams — apenas com `--engine=teams`
-- Variavel de ambiente `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` definida — apenas com `--engine=teams`
-- Docker disponivel para executar scanners de seguranca
-- `Tools/AgentTeams/lib/compatibility-check.sh` disponivel
-- `Tools/AgentTeams/lib/result-aggregator.sh` disponivel
-- `Tools/AgentTeams/lib/cost-estimator.sh` disponivel
+- Variável de ambiente `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` definida — apenas com `--engine=teams`
+- Docker disponível para executar scanners de segurança
+- `Tools/AgentTeams/lib/compatibility-check.sh` disponível
+- `Tools/AgentTeams/lib/result-aggregator.sh` disponível
+- `Tools/AgentTeams/lib/cost-estimator.sh` disponível
 
 > ℹ️ Esses scripts são instalados automaticamente pelo bear-craft (`make install-agentteams` ou via instalador). Se ausentes, o comando continua em **modo degradado**: estimativa de custo manual e `--ralph-mode` indisponível (não bloqueante).
 
-## Protecao Fast Mode (Confirmacao Bloqueante)
+## Proteção Fast Mode (Confirmação Bloqueante)
 
-**OBRIGATORIO**: Antes de lancar a equipe, o lider de seguranca DEVE:
+**OBRIGATÓRIO**: Antes de lançar a equipe, o líder de segurança DEVE:
 
 1. Detectar se o Fast Mode esta ativo (indicador lightning bolt no terminal)
 2. Se Fast Mode ativo:
-   - Exibir o dashboard comparativo padrao vs fast via `cost-estimator.sh --fast-mode`
+   - Exibir o dashboard comparativo padrão vs fast via `cost-estimator.sh --fast-mode`
    - **Exibir um aviso bloqueante** com os custos comparados:
      ```
      ⚠️  FAST MODE DETECTADO — Custos Opus 2x mais altos!
 
-     | Modo     | Input ($/M) | Output ($/M) | Custo estimado desta revisao |
+     | Modo     | Input ($/M) | Output ($/M) | Custo estimado desta revisão |
      |----------|-------------|--------------|------------------------------|
-     | Padrao   | $4.00       | $20.00       | ~$X.XX                       |
+     | Padrão   | $4.00       | $20.00       | ~$X.XX                       |
      | Fast     | $8.00       | $40.00       | ~$Y.YY                       |
 
      Deseja continuar em Fast Mode? (sim/nao)
-     Recomendacao: digite /fast para desativar antes de continuar.
+     Recomendação: digite /fast para desativar antes de continuar.
      ```
-   - **Aguardar confirmacao explicita** do usuario antes de prosseguir
-   - Se o usuario recusar, abandonar com uma mensagem sugerindo `/fast` para desativar
+   - **Aguardar confirmação explicita** do usuário antes de prosseguir
+   - Se o usuário recusar, abandonar com uma mensagem sugerindo `/fast` para desativar
 
-## Composicao da Equipe
+## Composição da Equipe
 
 | Papel | Modelo | Agente | Responsabilidade |
 |-------|--------|--------|------------------|
-| Security Lead | opus | Custom (lider da equipe) | Orquestracao, threat modeling, relatorio |
-| Code Reviewer | haiku | `{tech}-reviewer` | Analise de vulnerabilidades de codigo fonte |
-| Dependency Auditor | haiku | `{tech}-reviewer` | Cadeia de suprimentos, CVE, conformidade de licencas |
-| Infra Reviewer | haiku | `devops-engineer` ou `docker-architect` | Seguranca de container, segredos, configuracao |
+| Security Lead | opus | Custom (líder da equipe) | Orquestração, threat modeling, relatório |
+| Code Reviewer | haiku | `{tech}-reviewer` | Análise de vulnerabilidades de código fonte |
+| Dependency Auditor | haiku | `{tech}-reviewer` | Cadeia de suprimentos, CVE, conformidade de licenças |
+| Infra Reviewer | haiku | `devops-engineer` ou `docker-architect` | Segurança de container, segredos, configuração |
 
-**Tamanho da equipe**: 4 agentes (1 lider + 3 workers). Composicao fixa para revisao de seguranca.
+**Tamanho da equipe**: 4 agentes (1 líder + 3 workers). Composição fixa para revisão de segurança.
 
 ## Processo
 
 ### Etapa 1: Reconhecimento do Projeto
 
-O lider de seguranca realiza reconhecimento inicial:
+O líder de segurança realiza reconhecimento inicial:
 
-1. Detectar stacks tecnologicos (mesma deteccao que team-audit)
-2. Identificar pontos de entrada: endpoints de API, formularios, uploads de arquivo
-3. Mapear a superficie de ataque: rotas publicas, fronteiras de autenticacao, fluxos de dados
+1. Detectar stacks tecnológicos (mesma detecção que team-audit)
+2. Identificar pontos de entrada: endpoints de API, formulários, uploads de arquivo
+3. Mapear a superfície de ataque: rotas publicas, fronteiras de autenticação, fluxos de dados
 4. Criar esboço de threat model (categorias STRIDE)
 
-### Etapa 2: Verificacao de Compatibilidade
+### Etapa 2: Verificação de Compatibilidade
 
 ```bash
-# Verificar se o agente code reviewer tem as ferramentas necessarias
+# Verificar se o agente code reviewer tem as ferramentas necessárias
 Tools/AgentTeams/lib/compatibility-check.sh \
   --agent Dev/i18n/en/<Tech>/agents/<tech>-reviewer.md \
   --require-tools Read,Glob,Grep,Bash
@@ -119,13 +119,13 @@ Tools/AgentTeams/lib/compatibility-check.sh \
   --require-tools Read,Glob,Grep,Bash
 ```
 
-### Etapa 3: Criacao da Equipe (Fan-Out)
+### Etapa 3: Criação da Equipe (Fan-Out)
 
-**Estimativa de custos**: O lider de seguranca estima os custos via `cost-estimator.sh --task-type security --techs <worker_count>`.
+**Estimativa de custos**: O líder de segurança estima os custos via `cost-estimator.sh --task-type security --techs <worker_count>`.
 
-**Protecao de orcamento**: Se `--max-cost` for especificado, verificar que o custo estimado <= max_cost. Se excedente: exibir `OVER BUDGET`, abandonar.
+**Proteção de orçamento**: Se `--max-cost` for especificado, verificar que o custo estimado <= max_cost. Se excedente: exibir `OVER BUDGET`, abandonar.
 
-**Contexto lean por worker**: Cada revisor recebe apenas o contexto necessario para sua dimensao:
+**Contexto lean por worker**: Cada revisor recebe apenas o contexto necessário para sua dimensão:
 - Code Reviewer → `@.claude/references/<tech>/CLAUDE.md` + lista dos arquivos fonte
 - Dependency Auditor → lista dos arquivos lockfile (composer.lock, package-lock.json, etc.)
 - Infra Reviewer → Dockerfiles, docker-compose.yml, configs CI/CD
@@ -134,43 +134,43 @@ Tools/AgentTeams/lib/compatibility-check.sh \
 Security Lead (opus) — orquestra via TaskCreate/SendMessage
   |
   +-- [Revisores Paralelos] -------------------+
-  |   Code Reviewer (haiku): Analise de codigo   |
+  |   Code Reviewer (haiku): Análise de código   |
   |   Dependency Auditor (haiku): Cadeia supr.   |
-  |   Infra Reviewer (haiku): Configuracao       |
+  |   Infra Reviewer (haiku): Configuração       |
   +---------------------------------------------+
   |
-  v (barreira de sincronizacao)
+  v (barreira de sincronização)
   |
   Security Lead: Correlacionar, priorizar, reportar
 ```
 
-O lider cria 3 tarefas via `TaskCreate`:
+O líder cria 3 tarefas via `TaskCreate`:
 
-**Template de spawn estruturado (TaskCreate)**: O lider DEVE incluir em cada tarefa:
+**Template de spawn estruturado (TaskCreate)**: O líder DEVE incluir em cada tarefa:
 ```
-Subject: "Revisao de seguranca <dimensao>"
+Subject: "Revisão de segurança <dimensao>"
 Description:
   Projeto: <nome-do-projeto>
   Dimensao: <code|deps|infra>
   Scope: <arquivos/diretorios a analisar>
   Ferramentas: <comandos docker a usar>
-  Formato de saida: findings no formato { severidade, categoria, arquivo, descricao }
-activeForm: "Revisao de seguranca <dimensao>"
+  Formato de saída: findings no formato { severidade, categoria, arquivo, descrição }
+activeForm: "Revisão de segurança <dimensao>"
 ```
 
-#### Tarefa A: Revisao de Seguranca de Codigo Fonte
+#### Tarefa A: Revisão de Segurança de Código Fonte
 
-**Escopo**: Analise de vulnerabilidades de codigo fonte da aplicacao
+**Escopo**: Análise de vulnerabilidades de código fonte da aplicação
 
-| Verificacao | O que Buscar | Categoria OWASP |
+| Verificação | O que Buscar | Categoria OWASP |
 |-------------|-------------|------------------|
-| Autorizacao | Controles de acesso ausentes, IDOR, escalacao de privilegios | A01:2025 |
+| Autorização | Controles de acesso ausentes, IDOR, escalação de privilégios | A01:2025 |
 | Criptografia | Algoritmos fracos, chaves hardcoded, random inseguro | A04:2025 |
-| Injection | Padroes de SQL, NoSQL, OS command, LDAP injection | A05:2025 |
-| XSS | Saida nao escapada, innerHTML, dangerouslySetInnerHTML | A05:2025 |
-| Validacao de Entrada | Sanitizacao ausente, coercao de tipo, upload de arquivo | A05:2025 |
-| Autenticacao | Politicas de senha fracas, MFA ausente, fixacao de sessao | A07:2025 |
-| Logging | Dados sensiveis em logs, trilha de auditoria ausente | A09:2025 |
+| Injection | Padrões de SQL, NoSQL, OS command, LDAP injection | A05:2025 |
+| XSS | Saída nao escapada, innerHTML, dangerouslySetInnerHTML | A05:2025 |
+| Validação de Entrada | Sanitização ausente, coerção de tipo, upload de arquivo | A05:2025 |
+| Autenticação | Politicas de senha fracas, MFA ausente, fixação de sessão | A07:2025 |
+| Logging | Dados sensíveis em logs, trilha de auditoria ausente | A09:2025 |
 | Tratamento de Erros | Stack traces em respostas, erros detalhados | A10:2025 |
 
 **Comandos Docker por stack**:
@@ -193,23 +193,23 @@ docker compose exec app bandit -r src/
 docker compose exec app ruff check --select S .
 
 # Geral (todos os stacks)
-# Padroes Grep para vulnerabilidades comuns
+# Padrões Grep para vulnerabilidades comuns
 # Buscar: eval(, exec(, system(, shell_exec(, innerHTML, dangerouslySetInnerHTML
-# Buscar: senhas hardcoded, API keys, tokens no codigo fonte
+# Buscar: senhas hardcoded, API keys, tokens no código fonte
 ```
 
-#### Tarefa B: Auditoria de Dependencias / Cadeia de Suprimentos
+#### Tarefa B: Auditoria de Dependências / Cadeia de Suprimentos
 
-**Escopo**: Analise de vulnerabilidades e licencas de dependencias de terceiros (OWASP A03:2025 - Software Supply Chain Failures)
+**Escopo**: Análise de vulnerabilidades e licenças de dependências de terceiros (OWASP A03:2025 - Software Supply Chain Failures)
 
-| Verificacao | O que Analisar |
+| Verificação | O que Analisar |
 |-------------|----------------|
-| CVEs conhecidos | Todas as dependencias diretas e transitivas |
-| Severidade | CVEs criticos e altos requerendo acao imediata |
-| Conformidade de licencas | Licencas copyleft em projetos proprietarios |
-| Pacotes desatualizados | Pacotes com patches de seguranca disponiveis |
+| CVEs conhecidos | Todas as dependências diretas e transitivas |
+| Severidade | CVEs críticos e altos requerendo ação imediata |
+| Conformidade de licenças | Licenças copyleft em projetos proprietários |
+| Pacotes desatualizados | Pacotes com patches de segurança disponíveis |
 | Typosquatting | Nomes de pacotes suspeitos similares a pacotes populares |
-| Deps nao utilizadas | Dependencias declaradas mas nunca importadas |
+| Deps nao utilizadas | Dependências declaradas mas nunca importadas |
 
 **Comandos Docker por stack**:
 
@@ -234,24 +234,24 @@ docker compose exec app dotnet list package --vulnerable
 docker compose exec app dotnet list package --outdated
 ```
 
-#### Tarefa C: Revisao de Seguranca de Infraestrutura / Configuracao
+#### Tarefa C: Revisão de Segurança de Infraestrutura / Configuração
 
-**Escopo**: Docker, configuracao de deploy, gerenciamento de segredos (OWASP A02:2025 - Security Misconfiguration)
+**Escopo**: Docker, configuração de deploy, gerenciamento de segredos (OWASP A02:2025 - Security Misconfiguration)
 
-| Verificacao | O que Analisar |
+| Verificação | O que Analisar |
 |-------------|----------------|
-| Seguranca Dockerfile | Pinagem de imagem base, usuario nao-root, multi-stage builds |
-| Exposicao de segredos | Arquivos .env, credenciais hardcoded, segredos nao criptografados |
+| Segurança Dockerfile | Pinagem de imagem base, usuário nao-root, multi-stage builds |
+| Exposição de segredos | Arquivos .env, credenciais hardcoded, segredos nao criptografados |
 | Docker Compose | Containers privilegiados, portas expostas, montagens de volume |
-| Politica de rede | Exposicao desnecessaria de portas, isolamento de rede ausente |
-| TLS/SSL | Validacao de certificado, versoes de protocolo, cipher suites |
-| Seguranca CI/CD | Injecao de segredos, permissoes de pipeline, integridade de artefatos |
-| Permissoes de arquivo | Configs legiveis por todos, exposicao de .git, arquivos de backup |
+| Politica de rede | Exposição desnecessária de portas, isolamento de rede ausente |
+| TLS/SSL | Validação de certificado, versões de protocolo, cipher suites |
+| Segurança CI/CD | Injeção de segredos, permissões de pipeline, integridade de artefatos |
+| Permissões de arquivo | Configs legíveis por todos, exposição de .git, arquivos de backup |
 
 **Comandos de scan**:
 
 ```bash
-# Seguranca Docker
+# Segurança Docker
 docker compose config --quiet  # Validar sintaxe do compose
 # Revisar Dockerfiles para: USER root, tags latest, ADD vs COPY
 
@@ -260,53 +260,53 @@ docker compose config --quiet  # Validar sintaxe do compose
 # Buscar: AWS_SECRET, PRIVATE_KEY, password=, token= no codigo fonte
 # Buscar: segredos codificados em base64, chaves SSH no repo
 
-# Revisao de configuracao
+# Revisão de configuração
 # Verificar: politicas CORS, headers CSP, HSTS
-# Verificar: modo debug desativado em configs de producao
+# Verificar: modo debug desativado em configs de produção
 # Verificar: rate limiting configurado
 ```
 
-### Etapa 4: Barreira de Sincronizacao
+### Etapa 4: Barreira de Sincronização
 
-O lider de seguranca aguarda todas as 3 tarefas de revisores completarem.
+O líder de segurança aguarda todas as 3 tarefas de revisores completarem.
 
-**Cadencia de polling (B5)**: `TaskList` a cada 30 segundos. Apos 3 polls consecutivos sem mudanca, reduzir para 60 segundos. Usar os hooks `TeammateIdle`/`TaskCompleted` (v2.1.33+) se disponiveis.
+**Cadencia de polling (B5)**: `TaskList` a cada 30 segundos. Apos 3 polls consecutivos sem mudança, reduzir para 60 segundos. Usar os hooks `TeammateIdle`/`TaskCompleted` (v2.1.33+) se disponíveis.
 
-**Verbosidade de mensagens (B4)**: Os revisores DEVEM limitar suas mensagens de conclusao a < 50 tokens. Formato: `DONE: <dimensao> <findings_count> findings (<critical>C/<high>H/<medium>M)`. Escrever os detalhes no arquivo de resultados.
+**Verbosidade de mensagens (B4)**: Os revisores DEVEM limitar suas mensagens de conclusão a < 50 tokens. Formato: `DONE: <dimensao> <findings_count> findings (<critical>C/<high>H/<medium>M)`. Escrever os detalhes no arquivo de resultados.
 
-**Recuperacao do contexto do lider (A6)**: Para mitigar o bug de compactacao de contexto (#23620), o lider DEVE reler `TaskList` apos cada conclusao de revisor para atualizar sua consciencia do estado da equipe.
+**Recuperação do contexto do líder (A6)**: Para mitigar o bug de compactação de contexto (#23620), o líder DEVE reler `TaskList` apos cada conclusão de revisor para atualizar sua consciência do estado da equipe.
 
-Timeout: 8 minutos por revisor. Se um revisor exceder o timeout, o lider prossegue com resultados disponiveis e registra a lacuna.
+Timeout: 8 minutos por revisor. Se um revisor exceder o timeout, o líder prossegue com resultados disponíveis e registra a lacuna.
 
-### Etapa 5: Correlacao e Priorizacao
+### Etapa 5: Correlação e Priorização
 
-O lider de seguranca correlaciona achados entre todas as 3 dimensoes:
+O líder de segurança correlaciona achados entre todas as 3 dimensões:
 
-1. **Referencia cruzada**: Uma dependencia vulneravel (Tarefa B) usada em um caminho de codigo propenso a injection (Tarefa A) e elevada para Critico
-2. **Analise de cadeia de ataque**: Combinar achados para identificar caminhos de ataque multi-etapa
-3. **Desduplicar**: Mesmo problema encontrado por multiplos revisores e consolidado
+1. **Referencia cruzada**: Uma dependência vulnerável (Tarefa B) usada em um caminho de código propenso a injection (Tarefa A) e elevada para Crítico
+2. **Análise de cadeia de ataque**: Combinar achados para identificar caminhos de ataque multi-etapa
+3. **Desduplicar**: Mesmo problema encontrado por múltiplos revisores e consolidado
 4. **Priorizar**: Pontuar cada achado por severidade x exploitabilidade x impacto
 
 **Matriz de severidade**:
 
 | Severidade | Faixa CVSS | Resposta |
 |------------|-----------|----------|
-| Critica | 9.0 - 10.0 | Correcao imediata necessaria |
+| Crítica | 9.0 - 10.0 | Correção imediata necessária |
 | Alta | 7.0 - 8.9 | Corrigir no sprint atual |
-| Media | 4.0 - 6.9 | Planejar para proximo sprint |
+| Media | 4.0 - 6.9 | Planejar para próximo sprint |
 | Baixa | 0.1 - 3.9 | Backlog / aceitar risco |
 
-### Etapa 6: Geracao do Relatorio
+### Etapa 6: Geração do Relatório
 
 ```
 ================================================================
-EQUIPE DE REVISAO DE SEGURANCA - Relatorio
+EQUIPE DE REVISÃO DE SEGURANÇA - Relatório
 ================================================================
 
 Projeto: <nome-do-projeto>
 Data: AAAA-MM-DD
 Escopo: <full|code|deps|infra>
-Equipe: 1 lider + 3 revisores
+Equipe: 1 líder + 3 revisores
 
 ================================================================
 RESUMO EXECUTIVO
@@ -314,35 +314,35 @@ RESUMO EXECUTIVO
 
 | Severidade | Quantidade |
 |------------|------------|
-| Critica | X |
+| Crítica | X |
 | Alta | X |
 | Media | X |
 | Baixa | X |
 | Total | X |
 
-Nivel de Risco Global: <Critico|Alto|Medio|Baixo>
+Nível de Risco Global: <Critico|Alto|Medio|Baixo>
 
 ================================================================
 ACHADOS POR DIMENSAO
 ================================================================
 
--- CODIGO FONTE (Code Reviewer) --
+-- CÓDIGO FONTE (Code Reviewer) --
 
-| # | Severidade | Categoria | Arquivo | Descricao |
+| # | Severidade | Categoria | Arquivo | Descrição |
 |---|------------|-----------|---------|-----------|
 | 1 | ALTA | A05:Injection | src/... | SQL injection em... |
 | 2 | MEDIA | A07:Auth | src/... | Senha fraca... |
 
--- DEPENDENCIAS (Dependency Auditor) --
+-- DEPENDÊNCIAS (Dependency Auditor) --
 
-| # | Severidade | Pacote | Versao | CVE | Correcao Disponivel |
+| # | Severidade | Pacote | Versão | CVE | Correção Disponível |
 |---|------------|--------|--------|-----|---------------------|
-| 1 | CRITICA | lib-x | 1.2.3 | CVE-2026-XXXX | 1.2.4 |
+| 1 | CRÍTICA | lib-x | 1.2.3 | CVE-2026-XXXX | 1.2.4 |
 | 2 | ALTA | lib-y | 4.5.6 | CVE-2026-YYYY | 5.0.0 |
 
 -- INFRAESTRUTURA (Infra Reviewer) --
 
-| # | Severidade | Componente | Descricao |
+| # | Severidade | Componente | Descrição |
 |---|------------|------------|-----------|
 | 1 | ALTA | Dockerfile | Executando como root |
 | 2 | MEDIA | .env | Nao no .gitignore |
@@ -351,64 +351,64 @@ ACHADOS POR DIMENSAO
 CADEIAS DE ATAQUE (Achados Correlacionados)
 ================================================================
 
-Cadeia 1: SQL Injection via dependencia vulneravel
+Cadeia 1: SQL Injection via dependência vulnerável
   Etapa 1: Biblioteca ORM desatualizada (CVE-2026-XXXX)
-  Etapa 2: Input do usuario alcanca query builder sem sanitizacao
+  Etapa 2: Input do usuário alcanca query builder sem sanitização
   Impacto: Comprometimento do banco de dados
-  Severidade: CRITICA
+  Severidade: CRÍTICA
 
 ================================================================
-PLANO DE REMEDIACAO
+PLANO DE REMEDIAÇÃO
 ================================================================
 
-| Prioridade | Acao | Esforco | Impacto |
+| Prioridade | Ação | Esforço | Impacto |
 |------------|------|---------|---------|
 | 1 | Atualizar lib-x para 1.2.4 | Baixo | Corrige CVE-2026-XXXX |
-| 2 | Adicionar sanitizacao de input em src/... | Medio | Bloqueia injection |
-| 3 | Mudar para usuario nao-root no Docker | Baixo | Reduz raio de explosao |
+| 2 | Adicionar sanitização de input em src/... | Médio | Bloqueia injection |
+| 3 | Mudar para usuário nao-root no Docker | Baixo | Reduz raio de explosao |
 
 ================================================================
-METRICAS DE EXECUCAO
+MÉTRICAS DE EXECUÇÃO
 ================================================================
 
-| Metrica | Valor |
+| Métrica | Valor |
 |---------|-------|
 | Tempo total | Xs (vs ~Ys sequencial) |
 | Speedup | ~X.Xx |
 | Total de tokens | ~XK |
 | Achados descobertos | X |
-| Revisores concluidos | 3/3 |
+| Revisores concluídos | 3/3 |
 ```
 
 ### Etapa 7: Limpeza
 
-O lider de seguranca envia `shutdown_request` para todos os revisores e limpa os diretorios de saida isolados.
+O líder de segurança envia `shutdown_request` para todos os revisores e limpa os diretórios de saída isolados.
 
 ## Expectativas de Performance
 
 | Escopo | Est. Sequencial | Est. Team | Speedup | Overhead Tokens |
 |--------|----------------|-----------|---------|-----------------|
-| Somente codigo | ~5 min | ~5 min | 1x (sem paralelismo) | 0% |
+| Somente código | ~5 min | ~5 min | 1x (sem paralelismo) | 0% |
 | Somente deps | ~3 min | ~3 min | 1x (sem paralelismo) | 0% |
 | Completo | ~12 min | ~6 min | ~2x | +30% |
 
-**Nota**: Escopo completo se beneficia de paralelismo 3 vias. Escopos individuais (`--scope=code`) rodam como tarefas de worker unico sem overhead de equipe.
+**Nota**: Escopo completo se beneficia de paralelismo 3 vias. Escopos individuais (`--scope=code`) rodam como tarefas de worker único sem overhead de equipe.
 
 ## Tratamento de Erros
 
-| Erro | Recuperacao |
+| Erro | Recuperação |
 |------|-------------|
-| Timeout do revisor (>8min) | Lider prossegue com resultados parciais, registra lacuna |
-| Crash do revisor | Lider registra erro, reporta dimensao como "nao avaliada" |
-| Docker indisponivel | Revisor faz fallback para analise somente por padroes de codigo |
-| Nenhuma vulnerabilidade encontrada | Relatorio indica status limpo (nao e um erro) |
-| Ferramenta de scanner nao instalada | Revisor pula scanner, usa analise baseada em grep |
+| Timeout do revisor (>8min) | Líder prossegue com resultados parciais, registra lacuna |
+| Crash do revisor | Líder registra erro, reporta dimensão como "nao avaliada" |
+| Docker indisponível | Revisor faz fallback para análise somente por padrões de código |
+| Nenhuma vulnerabilidade encontrada | Relatório indica status limpo (nao e um erro) |
+| Ferramenta de scanner nao instalada | Revisor pula scanner, usa análise baseada em grep |
 
-## Limitacoes
+## Limitações
 
-- Equipe fixa de 4 agentes (1 lider + 3 revisores)
-- Nao substitui ferramentas especializadas de seguranca (SAST/DAST/SCA) — complementa-as
-- Achados dependem do conhecimento de seguranca do modelo (sem deteccao de zero-day)
-- Custo de tokens ~30% maior que sequencial devido a duplicacao de contexto
+- Equipe fixa de 4 agentes (1 líder + 3 revisores)
+- Nao substitui ferramentas especializadas de segurança (SAST/DAST/SCA) — complementa-as
+- Achados dependem do conhecimento de segurança do modelo (sem detecção de zero-day)
+- Custo de tokens ~30% maior que sequencial devido a duplicação de contexto
 - Requer Agent Teams Research Preview (API pode mudar)
-- Qualidade da correlacao de cadeias de ataque depende da capacidade de raciocinio do agente lider
+- Qualidade da correlação de cadeias de ataque depende da capacidade de raciocínio do agente líder

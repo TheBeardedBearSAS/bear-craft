@@ -1,50 +1,50 @@
 ---
-description: Executer Claude en boucle continue jusqu'a completion de la tache (Ralph Wiggum v2.0)
+description: Executer Claude en boucle continue jusqu'a completion de la tâche (Ralph Wiggum v2.0)
 argument-hint: <description-tache> [--auto-detect|--init|--interactive]
 ---
 
 # Ralph Run - Boucle Continue d'Agent IA v2.0
 
-Execute Claude en boucle continue jusqu'a ce que la tache soit terminee ou que les criteres Definition of Done (DoD) soient satisfaits.
+Execute Claude en boucle continue jusqu'a ce que la tâche soit terminée ou que les critères Définition of Done (DoD) soient satisfaits.
 
 ## Arguments
 
 **$ARGUMENTS**
 
-- `<description-tache>`: La tache a accomplir par Claude
-- `--auto-detect`: Detection automatique du type de projet et configuration DoD
-- `--init`: Generer la configuration sans executer
+- `<description-tache>`: La tâche a accomplir par Claude
+- `--auto-detect`: Détection automatique du type de projet et configuration DoD
+- `--init`: Générer la configuration sans executer
 - `--interactive`: Assistant de configuration interactif
 
-## Nouvelles fonctionnalites v2.0
+## Nouvelles fonctionnalités v2.0
 
-| Fonctionnalite | Description |
+| Fonctionnalité | Description |
 |----------------|-------------|
-| **Integration Hooks** | Integration bidirectionnelle avec Claude Code 2.1.23+ |
-| **Auto-Detection** | Detection automatique du type de projet (Symfony, Flutter, React, etc.) |
+| **Intégration Hooks** | Intégration bidirectionnelle avec Claude Code 2.1.23+ |
+| **Auto-Detection** | Détection automatique du type de projet (Symfony, Flutter, React, etc.) |
 | **Dashboard** | Affichage temps reel avec barre de progression |
-| **Export Metriques** | Metriques au format JSON et Prometheus |
+| **Export Métriques** | Métriques au format JSON et Prometheus |
 | **Circuit Breaker Adaptatif** | 5 profils avec apprentissage historique |
-| **Moniteur de Sante** | Detection blocage, spirale d'erreurs, gonflement contexte |
-| **Templates DoD** | Templates preconfigures pour 8 technologies |
+| **Moniteur de Santé** | Détection blocage, spirale d'erreurs, gonflement contexte |
+| **Templates DoD** | Templates préconfigurés pour 8 technologies |
 
 ## Processus
 
 ### 1. Initialisation de session
 
-1. **Verifier prerequis**:
-   - Verifier disponibilite de Claude
+1. **Vérifier prérequis**:
+   - Vérifier disponibilité de Claude
    - Chercher configuration `ralph.yml`
-   - Initialiser repertoire session (`.ralph/`)
+   - Initialiser répertoire session (`.ralph/`)
 
-2. **Detection automatique** (si `--auto-detect`):
+2. **Détection automatique** (si `--auto-detect`):
    - Detecter type de projet (Symfony, Flutter, React, Python, .NET, Go, Rust)
    - Charger template DoD approprie
    - Configurer commandes test et lint
 
 3. **Charger configuration**:
    - Lire `ralph.yml` ou `.claude/ralph.yml`
-   - Definir iterations max, timeouts, criteres DoD
+   - Définir iterations max, timeouts, critères DoD
    - Initialiser hooks si actives
 
 #### Isolation des sessions et des workers parallèles
@@ -60,21 +60,21 @@ Execute Claude en boucle continue jusqu'a ce que la tache soit terminee ou que l
 ║  RALPH WIGGUM - Session: ralph-xxx           PHASE: GREEN     ║
 ╠═══════════════════════════════════════════════════════════════╣
 ║  ITERATION 8/25              ECOULE: 12:34                    ║
-║  PROGRES ████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░  32%   ║
+║  PROGRÈS ████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░  32%   ║
 ║                                                               ║
 ║  Circuit Breaker: ░░ (0/4)    Contexte: ████████░░ 78%       ║
 ╚═══════════════════════════════════════════════════════════════╝
 ```
 
-### 3. Validation Definition of Done
+### 3. Validation Définition of Done
 
-Le systeme DoD valide la completion via plusieurs criteres:
+Le système DoD valide la completion via plusieurs critères:
 
 | Validateur | Description |
 |------------|-------------|
 | `command` | Executer commande shell (tests, lint, build) |
-| `output_contains` | Verifier pattern dans sortie Claude |
-| `file_changed` | Verifier modification fichiers |
+| `output_contains` | Vérifier pattern dans sortie Claude |
+| `file_changed` | Vérifier modification fichiers |
 | `hook` | Executer hook Claude existant |
 | `human` | Validation humaine interactive |
 
@@ -119,7 +119,7 @@ Selection automatique du profil selon mots-cles:
 | `large_feature` | refactor, migrate | 5 | 8 | 50 |
 | `exploration` | explore, investigate | 10 | 15 | 100 |
 
-### 5. Integration Hooks (Claude Code 2.1.23+)
+### 5. Intégration Hooks (Claude Code 2.1.23+)
 
 ```
 SessionStart → session-restore.sh → Injecter contexte Ralph + lister la DoD (sans l’exécuter)
@@ -128,7 +128,7 @@ PreToolUse (Agent|Task) → pre-tool-context.sh → Rappeler la tâche de sprint
      ↓
 Claude travaille...
      ↓
-Stop → stop-dod-gate.sh → Bloquer si DoD non satisfait (decision: block)
+Stop → stop-dod-gate.sh → Bloquer si DoD non satisfait (décision: block)
 ```
 
 ## /goal (interactif) ou Ralph (autonome/CI) ?
@@ -187,12 +187,12 @@ dashboard:
   enabled: true
   mode: "full"  # simple, full, headless
 
-# Export metriques
+# Export métriques
 metrics:
   enabled: true
   format: "both"  # json, prometheus, both
 
-# Monitoring sante
+# Monitoring santé
 health_monitor:
   enabled: true
   patterns:
@@ -236,13 +236,13 @@ definition_of_done:
 ## Bonnes pratiques
 
 1. **Utiliser auto-detect**: Laisser Ralph configurer DoD pour votre stack
-2. **Description claire**: Fournir des taches specifiques et actionnables
-3. **Utiliser TDD**: Ecrire les tests d'abord, laisser Ralph implementer
+2. **Description claire**: Fournir des tâches spécifiques et actionnables
+3. **Utiliser TDD**: Écrire les tests d'abord, laisser Ralph implementer
 4. **Surveiller dashboard**: Observer la progression en temps reel
-5. **Analyser metriques**: Examiner les metriques pour optimisation
+5. **Analyser métriques**: Examiner les métriques pour optimisation
 
 ## Liens
 
 - `@ralph-conductor` - Agent pour orchestration Ralph
 - `/bear-qa:tdd` - Correction de bug en TDD
-- `/bear-workflow:implement` - Developpement sprint avec TDD
+- `/bear-workflow:implement` - Développement sprint avec TDD

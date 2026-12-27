@@ -56,6 +56,20 @@
 
 ---
 
+### Opción 3 : [Nombre de la opción] (Opcional)
+
+**Descripción** : [Breve descripción de la opción]
+
+**Ventajas** :
+- ✅ [Ventaja 1]
+
+**Inconvenientes** :
+- ❌ [Inconveniente 1]
+
+**Esfuerzo** : [Estimación]
+
+---
+
 ## Decisión
 
 **Opción elegida** : [Nombre de la opción elegida]

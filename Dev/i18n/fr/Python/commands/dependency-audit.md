@@ -234,9 +234,9 @@ pipdeptree --reverse --packages requests
 | pillow | 9.0.0 | CVE-2023-44271 | CRITIQUE | 10.0.1 |
 
 ⚠️ ACTIONS REQUISES :
-1. `pip install requests>=2.31.0` (HAUTE priorité)
-2. `pip install urllib3>=1.26.18` (MOYENNE priorité)
-3. `pip install pillow>=10.0.1` (CRITIQUE priorité)
+1. `pip install 'requests>=2.31.0'` (HAUTE priorité)
+2. `pip install 'urllib3>=1.26.18'` (MOYENNE priorité)
+3. `pip install 'pillow>=10.0.1'` (CRITIQUE priorité)
 
 ──────────────────────────────────────────────────────────────
 📈 PACKAGES OBSOLÈTES
@@ -323,7 +323,7 @@ sqlalchemy==2.0.25
 ──────────────────────────────────────────────────────────────
 
 # Corriger les vulnérabilités critiques
-pip install --upgrade requests>=2.31.0 urllib3>=1.26.18 pillow>=10.0.1
+pip install --upgrade 'requests>=2.31.0' 'urllib3>=1.26.18' 'pillow>=10.0.1'
 
 # Mettre à jour les patches de sécurité
 pip install --upgrade httpx

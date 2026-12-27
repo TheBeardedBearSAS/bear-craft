@@ -9,7 +9,7 @@ allowed-tools:
 model: opus
 ---
 
-# Sécurité
+# Security
 
 This skill provides guidelines and best practices.
 

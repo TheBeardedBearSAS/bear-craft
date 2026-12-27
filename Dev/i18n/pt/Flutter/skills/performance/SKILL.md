@@ -5,6 +5,6 @@ description: Performance Flutter. Use when optimizing performance or profiling c
 
 # Performance Flutter
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/flutter/performance.md for detailed documentation.
+Consulte ../../references/flutter/performance.md para a documentação detalhada.

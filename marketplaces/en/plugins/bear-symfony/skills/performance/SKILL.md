@@ -1,9 +1,9 @@
 ---
 name: performance
-description: Performance & Optimization - Atoll Tourisme. Use when optimizing performance or profiling code.
+description: Performance & Optimization. Use when optimizing performance or profiling code.
 ---
 
-# Performance & Optimization - Atoll Tourisme
+# Performance & Optimization
 
 This skill provides guidelines and best practices.
 

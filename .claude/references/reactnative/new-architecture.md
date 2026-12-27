@@ -162,7 +162,7 @@ npm install react-native-reanimated react-native-worklets
 cd ios && pod install
 ```
 
-> **Expo managed** : `npx expo install react-native-reanimated` suffit — Expo gère `react-native-worklets` automatiquement.
+> **Expo** : `npx expo install react-native-reanimated react-native-worklets` — `react-native-worklets` est une peer dependency native à installer directement (`npx expo-doctor` la signale sinon).
 
 #### babel.config.js — plugin obligatoire
 

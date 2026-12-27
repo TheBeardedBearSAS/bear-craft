@@ -1,10 +1,10 @@
 ---
 name: quality-tools
-description: Code Quality Tools. Use when setting up quality tools or CI.
+description: Werkzeuge für Codequalität. Use when setting up quality tools or CI.
 ---
 
-# Code Quality Tools
+# Werkzeuge für Codequalität
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/react/quality-tools.md for detailed documentation.
+Ausführliche Dokumentation siehe ${CLAUDE_PLUGIN_ROOT}/references/react/quality-tools.md.

@@ -96,7 +96,7 @@ const MAX_RETRY_ATTEMPTS = 3;
 
 ### 4. Constants
 
-**Rule**: `lowerCamelCase` (no SCREAMING_CASE)
+**Rule**: Let `dart format` manage trailing commas; do not place them by hand.
 
 ```dart
 ✅ GOOD
@@ -162,11 +162,11 @@ final user = User(
 final user = User(id: '123', name: 'John Doe', email: 'john@example.com', phoneNumber: '+33612345678');
 ```
 
-**Configuration**: `.editorconfig` or IDE settings
+**Configuration**: `analysis_options.yaml` or IDE settings
 
 ```
-[*.dart]
-max_line_length = 80
+formatter:
+  page_width: 80
 ```
 
 ### 2. Indentation
@@ -224,7 +224,7 @@ final colors = [
   Colors.red,
   Colors.blue,
   Colors.green,
-]; // Trailing comma → Dart formatter organizes automatically
+]; // Added by the formatter when the list is split over several lines
 
 Widget build(BuildContext context) {
   return Column(
@@ -232,7 +232,7 @@ Widget build(BuildContext context) {
       Text('Line 1'),
       Text('Line 2'),
       Text('Line 3'),
-    ], // Trailing comma
+    ], // Added by the formatter when the list is split over several lines
   );
 }
 
@@ -240,11 +240,11 @@ Widget build(BuildContext context) {
 final colors = [
   Colors.red,
   Colors.blue,
-  Colors.green // No comma → formatter puts everything on one line
+  Colors.green // Hand-made layout: dart format will rewrite it
 ];
 ```
 
-**Why**: The Dart formatter uses trailing commas to decide formatting.
+**Note**: Since Dart 3.7 the formatter adds and removes trailing commas itself, based on the page width.
 
 ---
 

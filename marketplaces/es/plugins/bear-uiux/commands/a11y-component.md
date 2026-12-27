@@ -93,7 +93,7 @@ Fecha: {fecha}
 | aria-expanded | "true"/"false" | Si es expandible | Estado abierto/cerrado |
 | aria-controls | "{id}" | Si controla otro elemento | ID del elemento controlado |
 | aria-owns | "{id}" | Si está separado en el DOM | Relación de parentesco |
-| aria-haspopup | "dialog"/"menu"/"listbox" | Si tiene popup | Tipo de popup |
+| aria-haspopup | "dialog"/"menú"/"listbox" | Si tiene popup | Tipo de popup |
 | aria-pressed | "true"/"false" | Si es toggle | Estado presionado |
 | aria-selected | "true"/"false" | Si es seleccionable | Estado seleccionado |
 | aria-checked | "true"/"false"/"mixed" | Si es checkbox | Estado marcado |

@@ -1,22 +1,22 @@
-# Règle 07 : CQRS - Command Query Responsibility Segregation
+# Regra 07: CQRS - Command Query Responsibility Segregation
 
-## Principe fondamental
+## Princípio fundamental
 
-**Séparer strictement les mutations (Commands) des lectures (Queries).**
+**Separar estritamente as mutações (Commands) das leituras (Queries).**
 
-- **Commands** → Modifient l'état, retournent `void` ou ID
-- **Queries** → Lisent l'état, retournent des DTOs (JAMAIS d'entités)
+- **Commands** → Modificam o estado, retornam `void` ou ID
+- **Queries** → Leem o estado, retornam DTOs (NUNCA entidades)
 
-## Architecture CQRS
+## Arquitetura CQRS
 
 ```
 Presentation Layer
        ↓
 Application Layer
-├── Commands/        # Mutations
+├── Commands/        # Mutações
 │   ├── CreateClientCommand.php
 │   └── CreateClientHandler.php
-└── Queries/         # Lectures
+└── Queries/         # Leituras
     ├── GetClientByIdQuery.php
     └── GetClientByIdHandler.php
        ↓
@@ -25,7 +25,7 @@ Domain Layer
 
 ## Commands (Write Side)
 
-### 1. Structure d'un Command
+### 1. Estrutura de um Command
 
 ```php
 // Application/Command/CreateClientCommand.php
@@ -41,13 +41,13 @@ final readonly class CreateClientCommand
 }
 ```
 
-**Caractéristiques** :
+**Características**:
 - ✅ `final readonly` class
 - ✅ Public properties (DTO pattern)
-- ✅ Value Objects (types forts)
+- ✅ Value Objects (tipos fortes)
 - ✅ Named constructor parameters
-- ❌ PAS de logique métier
-- ❌ PAS de validation complexe (dans le Handler)
+- ❌ SEM lógica de negócio
+- ❌ SEM validação complexa (fica no Handler)
 
 ### 2. Command Handler
 
@@ -64,18 +64,18 @@ final readonly class CreateClientHandler
 
     public function __invoke(CreateClientCommand $command): void
     {
-        // Validation métier
+        // Validação de negócio
         if ($command->companyIdentifier !== null) {
             $this->companyValidator->validate($command->companyIdentifier);
         }
 
-        // Vérifier unicité email
+        // Verificar a unicidade do e-mail
         $existing = $this->clientRepository->findByEmail($command->email);
         if ($existing !== null) {
             throw new DuplicateEmailException($command->email);
         }
 
-        // Créer l'entité
+        // Criar a entidade
         $client = Client::create(
             clientId: $command->clientId,
             name: $command->name,
@@ -83,10 +83,10 @@ final readonly class CreateClientHandler
             companyIdentifier: $command->companyIdentifier
         );
 
-        // Persister
+        // Persistir
         $this->clientRepository->save($client);
 
-        // Dispatcher les événements domain
+        // Despachar os eventos de domínio
         foreach ($client->releaseEvents() as $event) {
             $this->eventBus->dispatch($event);
         }
@@ -94,14 +94,14 @@ final readonly class CreateClientHandler
 }
 ```
 
-**Caractéristiques** :
-- ✅ Retourne `void` (ou ID si nécessaire)
-- ✅ Méthode `__invoke()` pour invocation directe
-- ✅ Validation métier complexe
-- ✅ Orchestration (Repository + EventBus)
-- ❌ PAS de logique métier (déléguer au Domain)
+**Características**:
+- ✅ Retorna `void` (ou ID se necessário)
+- ✅ Método `__invoke()` para invocação direta
+- ✅ Validação de negócio complexa
+- ✅ Orquestração (Repository + EventBus)
+- ❌ SEM lógica de negócio (delegar ao Domain)
 
-### 3. Enregistrement Symfony
+### 3. Registro no Symfony
 
 ```yaml
 # config/services.yaml
@@ -112,7 +112,7 @@ services:
             - { name: messenger.message_handler, bus: command.bus }
 ```
 
-### 4. Dispatch du Command
+### 4. Dispatch do Command
 
 ```php
 // State/ClientProcessor.php (API Platform)
@@ -146,7 +146,7 @@ final readonly class ClientProcessor implements ProcessorInterface
 
 ## Queries (Read Side)
 
-### 1. Structure d'une Query
+### 1. Estrutura de uma Query
 
 ```php
 // Application/Query/GetClientByIdQuery.php
@@ -159,10 +159,10 @@ final readonly class GetClientByIdQuery
 }
 ```
 
-**Plus simple qu'un Command** :
-- ✅ Paramètres de recherche uniquement
-- ✅ Immutable
-- ❌ PAS de logique
+**Mais simples que um Command**:
+- ✅ Somente parâmetros de busca
+- ✅ Imutável
+- ❌ SEM lógica
 
 ### 2. Data Transfer Object (DTO)
 
@@ -206,11 +206,11 @@ final readonly class ClientDto
 }
 ```
 
-**Pourquoi des DTOs au lieu d'entités ?**
-- ✅ Découplage présentation/domain
-- ✅ Contrôle exact des données exposées
-- ✅ Optimization (queries SQL custom)
-- ✅ Évite les lazy loading N+1
+**Por que DTOs em vez de entidades?**
+- ✅ Desacoplamento entre apresentação e domain
+- ✅ Controle exato dos dados expostos
+- ✅ Otimização (queries SQL customizadas)
+- ✅ Evita o lazy loading N+1
 
 ### 3. Query Handler
 
@@ -236,13 +236,13 @@ final readonly class GetClientByIdHandler
 }
 ```
 
-**Caractéristiques** :
-- ✅ Retourne un DTO (JAMAIS the entity)
-- ✅ Lecture seule (pas de save())
-- ✅ Exception si non trouvé
-- ❌ PAS de modification d'état
+**Características**:
+- ✅ Retorna um DTO (NUNCA a entidade)
+- ✅ Somente leitura (sem save())
+- ✅ Exceção se não for encontrado
+- ❌ SEM modificação de estado
 
-### 4. Query avec pagination
+### 4. Query com paginação
 
 ```php
 // Application/Query/SearchClientsQuery.php
@@ -277,9 +277,9 @@ final readonly class SearchClientsHandler
 }
 ```
 
-## Optimization des Queries
+## Otimização das Queries
 
-### 1. Queries SQL custom (Doctrine)
+### 1. Queries SQL customizadas (Doctrine)
 
 ```php
 // Infrastructure/Persistence/Doctrine/DoctrineClientRepository.php
@@ -302,13 +302,13 @@ public function findByIdAsDto(ClientId $id): ?ClientDto
 }
 ```
 
-### 2. Projections optimisées
+### 2. Projeções otimizadas
 
 ```php
 public function searchAsDto(SearchClientsQuery $query): array
 {
     $qb = $this->createQueryBuilder('c')
-        ->select('c.id, c.name, c.email, c.status')  // Colonnes minimales
+        ->select('c.id, c.name, c.email, c.status')  // Colunas mínimas
         ->where('1 = 1');
 
     if ($query->name !== null) {
@@ -328,9 +328,9 @@ public function searchAsDto(SearchClientsQuery $query): array
 }
 ```
 
-## Event Sourcing (optionnel avancé)
+## Event Sourcing (opcional, avançado)
 
-Pour CQRS pur avec Event Store :
+Para CQRS puro com Event Store:
 
 ```php
 // Write side - Event Store
@@ -371,56 +371,56 @@ final class ClientProjection
 }
 ```
 
-## Anti-patterns à éviter
+## Anti-patterns a evitar
 
-### ❌ Retourner une entité dans une Query
+### ❌ Retornar uma entidade em uma Query
 
 ```php
-// INTERDIT
+// PROIBIDO
 public function __invoke(GetClientByIdQuery $query): Client
 {
     return $this->clientRepository->findById($query->clientId);
 }
 ```
 
-### ❌ Modifier l'état dans une Query
+### ❌ Modificar o estado em uma Query
 
 ```php
-// INTERDIT
+// PROIBIDO
 public function __invoke(GetClientByIdQuery $query): ClientDto
 {
     $client = $this->clientRepository->findById($query->clientId);
-    $client->incrementViewCount();  // ❌ Mutation dans une Query!
+    $client->incrementViewCount();  // ❌ Mutação em uma Query!
     return ClientDto::fromEntity($client);
 }
 ```
 
-### ❌ Retourner un ID complexe dans un Command
+### ❌ Retornar um ID complexo em um Command
 
 ```php
-// ÉVITER
+// EVITAR
 public function __invoke(CreateClientCommand $command): Client
 {
     // ...
-    return $client;  // ❌ Trop d'infos, juste l'ID suffit
+    return $client;  // ❌ Informação demais, o ID basta
 }
 
-// PRÉFÉRER
+// PREFERIR
 public function __invoke(CreateClientCommand $command): void
 {
-    // Ou ClientId si vraiment nécessaire
+    // Ou ClientId se for realmente necessário
 }
 ```
 
 ## Checklist CQRS
 
-- [ ] Commands retournent `void` ou ID
-- [ ] Queries retournent des DTOs
-- [ ] Aucune entité exposée en dehors du Domain
-- [ ] Handlers avec `__invoke()`
-- [ ] DTOs ont factory `fromEntity()`
-- [ ] Queries optimisées (SELECT minimal)
-- [ ] Pagination sur toutes les listes
-- [ ] Exceptions métier claires
-- [ ] Tests séparés Commands/Queries
-- [ ] Message bus Symfony configuré
+- [ ] Commands retornam `void` ou ID
+- [ ] Queries retornam DTOs
+- [ ] Nenhuma entidade exposta fora do Domain
+- [ ] Handlers com `__invoke()`
+- [ ] DTOs têm a factory `fromEntity()`
+- [ ] Queries otimizadas (SELECT mínimo)
+- [ ] Paginação em todas as listas
+- [ ] Exceções de negócio claras
+- [ ] Testes separados para Commands/Queries
+- [ ] Message bus do Symfony configurado

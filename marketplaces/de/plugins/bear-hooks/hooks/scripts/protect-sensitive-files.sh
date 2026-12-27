@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# PreToolUse(Edit|Write|NotebookEdit) : refuse l'écriture des fichiers de secrets
-# (.env, clés, credentials). Les fichiers d'exemple (.env.example…) restent éditables.
+# PreToolUse(Edit|Write|NotebookEdit): rejects writes to secret files
+# (.env, keys, credentials). Example files (.env.example…) remain editable.
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"

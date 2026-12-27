@@ -6,9 +6,9 @@ Ce document définit les standards de codage pour React Native avec TypeScript, 
 
 ---
 
-## TypeScript Standards
+## Standards TypeScript
 
-### 1. Configuration Strict Mode
+### 1. Configuration du mode strict
 
 **tsconfig.json recommandé**:
 
@@ -54,7 +54,7 @@ Ce document définit les standards de codage pour React Native avec TypeScript, 
 }
 ```
 
-### 2. Type Annotations
+### 2. Annotations de types
 
 **Règles**:
 - **TOUJOURS** typer les props de composants
@@ -190,7 +190,7 @@ export const isArray = <T,>(value: unknown): value is T[] => {
   return Array.isArray(value);
 };
 
-// Discriminated unions
+// Unions discriminées
 type Success<T> = { status: 'success'; data: T };
 type Failure = { status: 'error'; error: Error };
 type ApiResponse<T> = Success<T> | Failure;
@@ -206,10 +206,10 @@ const handleResponse = <T,>(response: ApiResponse<T>) => {
 };
 ```
 
-### 6. Utility Types
+### 6. Types utilitaires
 
 ```typescript
-// Built-in utility types
+// Types utilitaires intégrés
 type UserKeys = keyof User; // 'id' | 'name' | 'email'
 type PartialUser = Partial<User>; // Tous les champs optionnels
 type RequiredUser = Required<User>; // Tous les champs requis
@@ -217,7 +217,7 @@ type ReadonlyUser = Readonly<User>; // Tous les champs readonly
 type UserName = Pick<User, 'name'>; // { name: string }
 type UserWithoutId = Omit<User, 'id'>; // { name: string; email: string }
 
-// Custom utility types
+// Types utilitaires personnalisés
 export type DeepPartial<T> = {
   [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P];
 };
@@ -233,9 +233,9 @@ export type NonNullableFields<T> = {
 
 ---
 
-## Component Standards
+## Standards de composants
 
-### 1. Functional Components
+### 1. Composants fonctionnels
 
 **TOUJOURS** utiliser les functional components avec hooks:
 
@@ -271,7 +271,7 @@ class Greeting extends React.Component<GreetingProps> {
 }
 ```
 
-### 2. Component Structure
+### 2. Structure d'un composant
 
 **Ordre standard des éléments dans un composant**:
 
@@ -295,18 +295,18 @@ export const Counter: FC<CounterProps> = ({
   initialValue = 0,
   onValueChange,
 }) => {
-  // 4.1. Hooks - State
+  // 4.1. Hooks - État
   const [count, setCount] = useState(initialValue);
 
-  // 4.2. Hooks - Custom hooks
+  // 4.2. Hooks - Hooks personnalisés
   const { data } = useQuery({ queryKey: ['count'], queryFn: fetchCount });
 
-  // 4.3. Hooks - Effects
+  // 4.3. Hooks - Effets
   useEffect(() => {
     onValueChange?.(count);
   }, [count, onValueChange]);
 
-  // 4.4. Event handlers
+  // 4.4. Gestionnaires d'événements
   const handleIncrement = () => {
     if (count < MAX_COUNT) {
       setCount((prev) => prev + 1);
@@ -319,15 +319,15 @@ export const Counter: FC<CounterProps> = ({
     }
   };
 
-  // 4.5. Render helpers (optional)
+  // 4.5. Fonctions d'aide au rendu (facultatif)
   const renderValue = () => <Text style={styles.value}>{count}</Text>;
 
-  // 4.6. Early returns
+  // 4.6. Retours anticipés
   if (data === undefined) {
     return <LoadingSpinner />;
   }
 
-  // 4.7. Main render
+  // 4.7. Rendu principal
   return (
     <View style={styles.container}>
       <Pressable onPress={handleDecrement} style={styles.button}>
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-### 3. Props Destructuring
+### 3. Déstructuration des props
 
 ```typescript
 // ✅ BON: Destructuring avec default values
@@ -377,7 +377,7 @@ export const Button: FC<ButtonProps> = (props) => {
 };
 ```
 
-### 4. Conditional Rendering
+### 4. Rendu conditionnel
 
 ```typescript
 // ✅ BON: Ternary pour deux options
@@ -410,7 +410,7 @@ const content = (() => {
 return <View>{content}</View>;
 ```
 
-### 5. Event Handlers
+### 5. Gestionnaires d'événements
 
 ```typescript
 // ✅ BON: Named handler functions
@@ -429,7 +429,7 @@ const handleSubmit = (data: FormData) => {
 
 // ✅ BON: useCallback pour handlers complexes
 const handlePress = useCallback(() => {
-  // Complex logic
+  // Logique complexe
 }, [dependencies]);
 
 // ✅ BON: Handler avec paramètres
@@ -450,9 +450,9 @@ const handleItemPress = useCallback(
 
 ---
 
-## Hooks Standards
+## Standards des hooks
 
-### 1. Custom Hooks Naming
+### 1. Nommage des hooks personnalisés
 
 **TOUJOURS** préfixer avec `use`:
 
@@ -467,10 +467,10 @@ export const getAuth = () => { ... };
 export const articles = () => { ... };
 ```
 
-### 2. Hook Structure
+### 2. Structure d'un hook
 
 ```typescript
-// Template de hook custom
+// Modèle de hook personnalisé
 export const useFeature = (param: string) => {
   // 1. State
   const [state, setState] = useState<State>(initialState);
@@ -478,12 +478,12 @@ export const useFeature = (param: string) => {
   // 2. Refs
   const ref = useRef<HTMLElement>(null);
 
-  // 3. Other hooks
+  // 3. Autres hooks
   const { data } = useQuery({ ... });
 
   // 4. Effects
   useEffect(() => {
-    // Effect logic
+    // Logique de l'effet
     return () => {
       // Cleanup
     };
@@ -491,10 +491,10 @@ export const useFeature = (param: string) => {
 
   // 5. Callbacks
   const handleAction = useCallback(() => {
-    // Action logic
+    // Logique de l'action
   }, [dependencies]);
 
-  // 6. Computed values
+  // 6. Valeurs calculées
   const computedValue = useMemo(() => {
     return expensiveComputation(state);
   }, [state]);
@@ -508,7 +508,7 @@ export const useFeature = (param: string) => {
 };
 ```
 
-### 3. Rules of Hooks
+### 3. Règles des hooks
 
 ```typescript
 // ✅ BON: Hooks au top level
@@ -533,7 +533,7 @@ export const Component = ({ condition }) => {
 
   useEffect(() => {
     if (condition) {
-      // Logic conditionnelle ici
+      // Logique conditionnelle ici
     }
   }, [condition]);
 
@@ -541,7 +541,7 @@ export const Component = ({ condition }) => {
 };
 ```
 
-### 4. Dependencies Arrays
+### 4. Tableaux de dépendances
 
 ```typescript
 // ✅ BON: Dependencies explicites
@@ -574,7 +574,7 @@ useEffect(() => {
 
 ---
 
-## Styling Standards
+## Standards de style
 
 ### 1. StyleSheet
 
@@ -604,7 +604,7 @@ const styles = {
 };
 ```
 
-### 2. Styles Organization
+### 2. Organisation des styles
 
 ```typescript
 // Option 1: Fichier séparé
@@ -648,7 +648,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-### 3. Dynamic Styles
+### 3. Styles dynamiques
 
 ```typescript
 // ✅ BON: Array syntax
@@ -677,7 +677,7 @@ const styles = StyleSheet.create({
 <View style={{ backgroundColor: isActive ? 'blue' : 'gray' }} />
 ```
 
-### 4. Theme Integration
+### 4. Intégration du thème
 
 ```typescript
 // theme/index.ts
@@ -784,7 +784,7 @@ const styles = StyleSheet.create({
 
 ---
 
-## Platform-Specific Code Standards
+## Standards du code propre à chaque plateforme
 
 ### 1. Platform.select
 
@@ -814,7 +814,7 @@ const HEADER_HEIGHT = Platform.select({
 });
 ```
 
-### 2. File Extensions
+### 2. Extensions de fichiers
 
 ```typescript
 // Button.ios.tsx
@@ -830,14 +830,14 @@ export const Button = () => <DefaultButton />;
 import { Button } from './Button'; // Charge le bon fichier
 ```
 
-### 3. Platform Checks
+### 3. Tests de plateforme
 
 ```typescript
 // ✅ BON: Platform check
 if (Platform.OS === 'ios') {
-  // iOS specific
+  // Spécifique à iOS
 } else if (Platform.OS === 'android') {
-  // Android specific
+  // Spécifique à Android
 }
 
 // ✅ BON: Version check
@@ -853,16 +853,16 @@ const isTablet = (Platform.OS === 'ios' && Platform.isPad) || Platform.isTV;
 
 ---
 
-## Imports Organization
+## Organisation des imports
 
-### 1. Import Order
+### 1. Ordre des imports
 
 ```typescript
 // 1. React & React Native
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, Platform } from 'react-native';
 
-// 2. External libraries
+// 2. Bibliothèques externes
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -873,7 +873,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { theme } from '@/theme';
 import type { User } from '@/types/User.types';
 
-// 4. Relative imports
+// 4. Imports relatifs
 import { Header } from './components/Header';
 import { styles } from './Screen.styles';
 import { SCREEN_NAME } from './constants';
@@ -901,7 +901,7 @@ export const Button = () => { ... };
 export default Button; // Confusing
 ```
 
-### 3. Type Imports
+### 3. Imports de types
 
 ```typescript
 // ✅ BON: Type imports explicites
@@ -922,7 +922,7 @@ import { type User, fetchUser } from '@/services/user.service';
 
 ---
 
-## Error Handling Standards
+## Standards de gestion des erreurs
 
 ### 1. Try-Catch
 
@@ -967,10 +967,10 @@ const fetchData = async () => {
     return await response.json();
   } catch (error) {
     if (error instanceof ApiError) {
-      // Handle API error
+      // Gérer l'erreur d'API
       console.error(`API Error ${error.statusCode}: ${error.message}`);
     } else {
-      // Handle other errors
+      // Gérer les autres erreurs
       console.error('Unexpected error:', error);
     }
     throw error;
@@ -1013,7 +1013,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
-    // Log to error reporting service
+    // Journaliser dans le service de suivi des erreurs
   }
 
   handleReset = () => {
@@ -1047,7 +1047,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
 ---
 
-## Performance Standards
+## Standards de performance
 
 ### 1. Memoization
 
@@ -1058,7 +1058,7 @@ export const ExpensiveComponent = React.memo(
     return <View>{/* Expensive render */}</View>;
   },
   (prevProps, nextProps) => {
-    // Custom comparison
+    // Comparaison personnalisée
     return prevProps.data.id === nextProps.data.id;
   }
 );
@@ -1074,7 +1074,7 @@ const handlePress = useCallback(() => {
 }, []);
 ```
 
-### 2. FlatList Optimization
+### 2. Optimisation de FlatList
 
 ```typescript
 // ✅ BON: FlatList optimisé
@@ -1082,7 +1082,7 @@ const handlePress = useCallback(() => {
   data={items}
   renderItem={({ item }) => <ItemCard item={item} />}
   keyExtractor={(item) => item.id}
-  // Performance props
+  // Props de performance
   initialNumToRender={10}
   maxToRenderPerBatch={10}
   updateCellsBatchingPeriod={50}
@@ -1099,7 +1099,7 @@ const handlePress = useCallback(() => {
 
 ---
 
-## Naming Conventions
+## Conventions de nommage
 
 ### 1. Variables
 
@@ -1156,16 +1156,16 @@ user-service.ts
 
 ---
 
-## Comments & Documentation
+## Commentaires et documentation
 
 ### 1. JSDoc
 
 ```typescript
 /**
- * Fetches user data from the API
- * @param userId - The ID of the user to fetch
- * @returns Promise resolving to User object
- * @throws {ApiError} When the API request fails
+ * Récupère les données d'un utilisateur depuis l'API
+ * @param userId - L'identifiant de l'utilisateur à récupérer
+ * @returns Une promesse résolue avec l'objet User
+ * @throws {ApiError} En cas d'échec de la requête d'API
  * @example
  * ```typescript
  * const user = await fetchUser('123');
@@ -1177,12 +1177,12 @@ export const fetchUser = async (userId: string): Promise<User> => {
 };
 
 /**
- * Button component with multiple variants
+ * Composant bouton avec plusieurs variantes
  * @component
  * @example
  * ```tsx
  * <Button variant="primary" onPress={() => console.log('Pressed')}>
- *   Click me
+ *   Cliquez ici
  * </Button>
  * ```
  */
@@ -1191,17 +1191,17 @@ export const Button: FC<ButtonProps> = ({ variant, onPress, children }) => {
 };
 ```
 
-### 2. Inline Comments
+### 2. Commentaires en ligne
 
 ```typescript
 // ✅ BON: Explique le "pourquoi"
-// Workaround for Android shadow bug on API < 28
+// Contournement du bug d'ombre Android avec une API < 28
 if (Platform.OS === 'android' && Platform.Version < 28) {
-  // Use elevation instead of shadow
+  // Utiliser elevation à la place de shadow
 }
 
 // ❌ MAUVAIS: Explique le "quoi" (déjà évident)
-// Set count to 0
+// Mettre count à 0
 setCount(0);
 ```
 
@@ -1214,13 +1214,13 @@ setCount(0);
 - [ ] Tous les retours de fonctions typés
 - [ ] Pas d'utilisation de `any`
 - [ ] Functional components utilisés
-- [ ] Hooks au top level
-- [ ] Dependencies arrays correctes
+- [ ] Hooks au niveau supérieur
+- [ ] Tableaux de dépendances corrects
 - [ ] StyleSheet.create utilisé
 - [ ] Theme intégré
 - [ ] Imports organisés
-- [ ] Named exports (sauf screens)
-- [ ] Error handling en place
+- [ ] Exports nommés (sauf les écrans)
+- [ ] Gestion des erreurs en place
 - [ ] Memoization si nécessaire
 - [ ] JSDoc pour APIs publiques
 - [ ] Naming conventions respectées

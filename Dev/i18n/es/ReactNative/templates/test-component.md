@@ -9,7 +9,7 @@ import { render, fireEvent, waitFor } from '@testing-library/react-native';
 import { {{COMPONENT_NAME}} } from './{{COMPONENT_NAME}}';
 import type { {{COMPONENT_NAME}}Props } from './{{COMPONENT_NAME}}.types';
 
-// Mock dependencies if needed
+// Mockear las dependencias si es necesario
 jest.mock('@/services/api', () => ({
   api: {
     getData: jest.fn(),
@@ -17,13 +17,13 @@ jest.mock('@/services/api', () => ({
 }));
 
 describe('{{COMPONENT_NAME}}', () => {
-  // Default props
+  // Props por defecto
   const defaultProps: {{COMPONENT_NAME}}Props = {
     prop1: 'test value',
     onAction: jest.fn(),
   };
 
-  // Helper function to render component
+  // Función auxiliar para renderizar el componente
   const renderComponent = (props: Partial<{{COMPONENT_NAME}}Props> = {}) => {
     return render(<{{COMPONENT_NAME}} {...defaultProps} {...props} />);
   };
@@ -95,20 +95,20 @@ describe('{{COMPONENT_NAME}}', () => {
     it('loads data asynchronously', async () => {
       const { getByText, queryByTestId } = await renderComponent();
 
-      // Initially loading
+      // Inicialmente cargando
       expect(queryByTestId('loading-spinner')).toBeTruthy();
 
-      // Wait for data to load
+      // Esperar a que se carguen los datos
       await waitFor(() => {
         expect(getByText('Loaded data')).toBeTruthy();
       });
 
-      // Loading spinner should be gone
+      // El spinner de carga debe haber desaparecido
       expect(queryByTestId('loading-spinner')).toBeNull();
     });
 
     it('handles async errors', async () => {
-      // Mock API to throw error
+      // Mockear la API para que lance un error
       const { getByText } = await renderComponent();
 
       await waitFor(() => {

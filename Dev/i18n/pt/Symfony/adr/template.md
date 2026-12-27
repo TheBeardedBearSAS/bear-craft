@@ -76,7 +76,7 @@
 
 **Justificativa**:
 
-[Explique POR QUE esta opção foi escolhida. Use 2-4 parágrafos cobrindo:]
+[Explique os motivos pelos quais esta opção foi escolhida. Use 2-4 parágrafos que respondam ao seguinte:]
 - Por que esta opção é superior às outras?
 - Quais critérios foram determinantes? (desempenho, manutenibilidade, custo, conformidade)
 - Quais hipóteses fundamentam esta decisão?

@@ -19,7 +19,7 @@ cp -r git-workflow/ your-project/.claude/skills/git-workflow/
 
 ## Covers
 
-- GitHub Flow -- main branch always deployable, feature branches, PRs
+- GitHub Flow -- main branch always déployable, feature branches, PRs
 - Conventional Commits -- `<type>(<scope>): <description>` format
 - Branch naming -- `feature/`, `fix/`, `refactor/`, `docs/`
 - Pull request templates -- checklists for code, tests, docs, security

@@ -1,10 +1,10 @@
 ---
 name: async
-description: "Règle 10 : Async-First avec Symfony Messenger. Use when working with async."
+description: "Regra 10: Async-First com Symfony Messenger. Use when working with async."
 ---
 
-# Règle 10 : Async-First avec Symfony Messenger
+# Regra 10: Async-First com Symfony Messenger
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/symfony/async.md for detailed documentation.
+Consulte ../../references/symfony/async.md para a documentação detalhada.

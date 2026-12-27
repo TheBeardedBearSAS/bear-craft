@@ -1,147 +1,147 @@
-# Checklist: Refactoring sécurisé
+# Checklist: Refactoring seguro
 
-> **Améliorer le code sans casser** - Refactoring avec filet de sécurité
-> Reference: `.claude/references/symfony/coding-standards.md`, `.claude/references/symfony/testing.md`
+> **Melhorar o código sem quebrá-lo** - Refactoring com rede de segurança
+> Referência: `.claude/references/symfony/coding-standards.md`, `.claude/references/symfony/testing.md`
 
-## Qu'est-ce qu'un refactoring ?
+## O que é um refactoring?
 
-**Refactoring =** Améliorer la structure interne du code **SANS** changer son comportement externe
+**Refactoring =** Melhorar a estrutura interna do código **SEM** alterar o seu comportamento externo
 
 ### ✅ Refactoring (OK)
-- Renommer une variable pour plus de clarté
-- Extraire une méthode pour réduire la complexité
-- Déplacer du code pour mieux organiser
-- Simplifier une condition
-- Éliminer de la duplication
+- Renomear uma variável para maior clareza
+- Extrair um método para reduzir a complexidade
+- Mover código para organizar melhor
+- Simplificar uma condição
+- Eliminar duplicação
 
-### ❌ Pas un refactoring (c'est une feature/fix)
-- Ajouter un nouveau comportement
-- Corriger un bug
-- Changer la logique métier
-- Modifier l'API publique
-
----
-
-## Principe fondamental: Filet de sécurité
-
-**AVANT de refactorer:**
-```bash
-# 1. S'assurer que TOUS les tests passent
-make test
-# ✅ Tous les tests doivent être verts
-
-# 2. Commit de l'état stable
-git commit -m "chore: état stable avant refactoring"
-```
-
-**PENDANT le refactoring:**
-```bash
-# Lancer les tests après CHAQUE petite modification
-make test
-# ✅ Si rouge → annuler le changement
-```
-
-**APRÈS le refactoring:**
-```bash
-# Vérifier que rien n'a changé comportementalement
-make test
-# ✅ Tous les tests doivent toujours passer
-```
+### ❌ Não é um refactoring (é uma feature/fix)
+- Adicionar um novo comportamento
+- Corrigir um bug
+- Alterar a lógica de negócio
+- Modificar a API pública
 
 ---
 
-## Phase 1: Préparation
+## Princípio fundamental: Rede de segurança
 
-### ✅ État stable vérifié
+**ANTES de refatorar:**
+```bash
+# 1. Garantir que TODOS os testes passam
+make test
+# ✅ Todos os testes devem estar verdes
 
-**1. Tous les tests passent**
+# 2. Commit do estado estável
+git commit -m "chore: estado estável antes do refactoring"
+```
+
+**DURANTE o refactoring:**
+```bash
+# Executar os testes após CADA pequena alteração
+make test
+# ✅ Se vermelho → desfazer a alteração
+```
+
+**DEPOIS do refactoring:**
+```bash
+# Verificar que nada mudou no comportamento
+make test
+# ✅ Todos os testes devem continuar passando
+```
+
+---
+
+## Fase 1: Preparação
+
+### ✅ Estado estável verificado
+
+**1. Todos os testes passam**
 ```bash
 make test
 ```
 
-**Résultat attendu:**
+**Resultado esperado:**
 ```
-✅ Tests unitaires: 45 passed
-✅ Tests intégration: 12 passed
-✅ Tests Behat: 8 scenarios passed
+✅ Testes unitários: 45 passed
+✅ Testes de integração: 12 passed
+✅ Testes Behat: 8 scenarios passed
 ```
 
-**Si tests échouent:**
-- ❌ NE PAS refactorer
-- 🔧 Corriger les tests d'abord
-- ✅ Recommencer quand tout est vert
+**Se os testes falharem:**
+- ❌ NÃO refatorar
+- 🔧 Corrigir os testes primeiro
+- ✅ Recomeçar quando tudo estiver verde
 
-**2. Coverage suffisant**
+**2. Cobertura suficiente**
 ```bash
 make test-coverage
 ```
 
-**Critère:**
-- ✅ Coverage ≥ 80% sur le code à refactorer
-- ⚠️ Si < 80% → Ajouter des tests AVANT de refactorer
+**Critério:**
+- ✅ Cobertura ≥ 80% no código a refatorar
+- ⚠️ Se < 80% → Adicionar testes ANTES de refatorar
 
-**Pourquoi ?** Les tests sont le filet de sécurité. Sans tests, on refactore à l'aveugle.
+**Por quê?** Os testes são a rede de segurança. Sem testes, refatora-se às cegas.
 
-**3. Commit de sécurité**
+**3. Commit de segurança**
 ```bash
 git add .
-git commit -m "chore: état stable avant refactoring
+git commit -m "chore: estado estável antes do refactoring
 
-Tous les tests passent.
-Coverage: 85%
+Todos os testes passam.
+Cobertura: 85%
 
-Prêt pour refactoring sécurisé.
+Pronto para um refactoring seguro.
 "
 ```
 
 ---
 
-## Phase 2: Analysis du code à refactorer
+## Fase 2: Análise do código a refatorar
 
-### ✅ Identifier les "code smells"
+### ✅ Identificar os "code smells"
 
-#### Code Smell 1: Méthode trop longue
+#### Code Smell 1: Método longo demais
 
-**Symptôme:**
-- Méthode > 20 lignes
-- Fait plusieurs choses
-- Difficile à comprendre
+**Sintoma:**
+- Método > 20 linhas
+- Faz várias coisas
+- Difícil de entender
 
-**Exemple:**
+**Exemplo:**
 ```php
-// ❌ Méthode trop longue (47 lignes)
+// ❌ Método longo demais (47 linhas)
 public function createReservation(array $data): Reservation
 {
-    // Validation
+    // Validação
     if (empty($data['email'])) {
-        throw new InvalidArgumentException('Email requis');
+        throw new InvalidArgumentException('Email obrigatório');
     }
     if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-        throw new InvalidArgumentException('Email invalide');
+        throw new InvalidArgumentException('Email inválido');
     }
     if (empty($data['participants'])) {
-        throw new InvalidArgumentException('Participants requis');
+        throw new InvalidArgumentException('Participantes obrigatórios');
     }
 
-    // Récupération séjour
+    // Busca da estadia
     $sejour = $this->sejourRepository->find($data['sejour_id']);
     if (!$sejour) {
-        throw new EntityNotFoundException('Séjour non trouvé');
+        throw new EntityNotFoundException('Estadia não encontrada');
     }
 
-    // Vérification disponibilité
+    // Verificação de disponibilidade
     $nbParticipants = count($data['participants']);
     if ($sejour->getPlacesRestantes() < $nbParticipants) {
-        throw new SejourCompletException('Pas assez de places');
+        throw new SejourCompletException('Vagas insuficientes');
     }
 
-    // Création réservation
+    // Criação da reserva
     $reservation = new Reservation();
     $reservation->setSejour($sejour);
     $reservation->setEmailContact($data['email']);
     $reservation->setTelephoneContact($data['telephone']);
 
-    // Ajout participants
+    // Adição dos participantes
     foreach ($data['participants'] as $participantData) {
         $participant = new Participant();
         $participant->setNom($participantData['nom']);
@@ -150,7 +150,7 @@ public function createReservation(array $data): Reservation
         $reservation->addParticipant($participant);
     }
 
-    // Calcul prix
+    // Cálculo do preço
     $prixBase = $sejour->getPrixTtc();
     $total = $prixBase->multiply($nbParticipants);
     if ($nbParticipants === 1) {
@@ -159,7 +159,7 @@ public function createReservation(array $data): Reservation
     }
     $reservation->setMontantTotal($total);
 
-    // Sauvegarde
+    // Persistência
     $this->entityManager->persist($reservation);
     $this->entityManager->flush();
 
@@ -167,9 +167,9 @@ public function createReservation(array $data): Reservation
 }
 ```
 
-**Refactoring: Extraire méthodes**
+**Refactoring: Extrair métodos**
 ```php
-// ✅ Méthode courte et claire (7 lignes)
+// ✅ Método curto e claro (7 linhas)
 public function createReservation(array $data): Reservation
 {
     $this->validateData($data);
@@ -189,31 +189,31 @@ public function createReservation(array $data): Reservation
 
 private function validateData(array $data): void
 {
-    // 5 lignes de validation
+    // 5 linhas de validação
 }
 
 private function findSejourOrFail(int $sejourId): Sejour
 {
-    // 3 lignes
+    // 3 linhas
 }
 
 private function ensureAvailability(Sejour $sejour, int $nbParticipants): void
 {
-    // 3 lignes
+    // 3 linhas
 }
 
 // etc.
 ```
 
-#### Code Smell 2: Duplication (DRY violation)
+#### Code Smell 2: Duplicação (violação de DRY)
 
-**Symptôme:**
-- Même code répété plusieurs fois
-- Copy/paste évident
+**Sintoma:**
+- Mesmo código repetido várias vezes
+- Copiar e colar evidente
 
-**Exemple:**
+**Exemplo:**
 ```php
-// ❌ Duplication
+// ❌ Duplicação
 public function calculatePriceForSejour(Sejour $sejour, int $nbParticipants): Money
 {
     $basePrice = $sejour->getPrixTtc();
@@ -242,7 +242,7 @@ public function calculatePriceForReservation(Reservation $reservation): Money
 }
 ```
 
-**Refactoring: Extraire logique commune**
+**Refactoring: Extrair a lógica comum**
 ```php
 // ✅ DRY (Don't Repeat Yourself)
 public function calculatePriceForSejour(Sejour $sejour, int $nbParticipants): Money
@@ -271,16 +271,16 @@ private function calculatePrice(Money $basePrice, int $nbParticipants): Money
 }
 ```
 
-#### Code Smell 3: Complexité cyclomatique élevée
+#### Code Smell 3: Complexidade ciclomática alta
 
-**Symptôme:**
-- Trop de `if`, `else`, `switch`
-- Difficile à tester
-- Difficile à comprendre
+**Sintoma:**
+- `if`, `else`, `switch` em excesso
+- Difícil de testar
+- Difícil de entender
 
-**Exemple:**
+**Exemplo:**
 ```php
-// ❌ Complexité cyclomatique = 8 (trop élevé)
+// ❌ Complexidade ciclomática = 8 (alta demais)
 public function calculateDiscount(Reservation $reservation): Money
 {
     $discount = Money::zero();
@@ -307,9 +307,9 @@ public function calculateDiscount(Reservation $reservation): Money
 }
 ```
 
-**Refactoring: Stratégie pattern / Polymorphisme**
+**Refactoring: Strategy pattern / Polimorfismo**
 ```php
-// ✅ Complexité réduite + extensible
+// ✅ Complexidade reduzida + extensível
 interface PromoCodeStrategy
 {
     public function calculateDiscount(Reservation $reservation): Money;
@@ -343,7 +343,7 @@ class EarlyBirdPromo implements PromoCodeStrategy
     }
 }
 
-// Usage simple
+// Uso simples
 public function calculateDiscount(Reservation $reservation): Money
 {
     if (!$promo = $reservation->getCodePromo()) {
@@ -356,11 +356,11 @@ public function calculateDiscount(Reservation $reservation): Money
 
 #### Code Smell 4: Primitive Obsession
 
-**Symptôme:**
-- Utilisation de types primitifs (int, string, float) au lieu d'objets métier
-- Pas de validation
+**Sintoma:**
+- Uso de tipos primitivos (int, string, float) em vez de objetos de negócio
+- Sem validação
 
-**Exemple:**
+**Exemplo:**
 ```php
 // ❌ Primitive obsession
 class Reservation
@@ -370,19 +370,19 @@ class Reservation
 
     public function setEmail(string $email): void
     {
-        $this->email = $email; // Pas de validation
+        $this->email = $email; // Sem validação
     }
 
     public function setPrix(int $cents): void
     {
-        $this->prixCents = $cents; // Peut être négatif
+        $this->prixCents = $cents; // Pode ser negativo
     }
 }
 ```
 
 **Refactoring: Value Objects**
 ```php
-// ✅ Value Objects avec validation
+// ✅ Value Objects com validação
 class Reservation
 {
     private Email $email;
@@ -390,24 +390,24 @@ class Reservation
 
     public function setEmail(Email $email): void
     {
-        $this->email = $email; // Déjà validé dans Email::fromString()
+        $this->email = $email; // Já validado em Email::fromString()
     }
 
     public function setPrix(Money $prix): void
     {
-        $this->prix = $prix; // Déjà validé (pas négatif)
+        $this->prix = $prix; // Já validado (não negativo)
     }
 }
 ```
 
 #### Code Smell 5: God Class
 
-**Symptôme:**
-- Classe qui fait tout
-- Trop de responsabilités (SRP violation)
-- > 300 lignes
+**Sintoma:**
+- Classe que faz tudo
+- Responsabilidades demais (violação do SRP)
+- > 300 linhas
 
-**Exemple:**
+**Exemplo:**
 ```php
 // ❌ God Class (500 lignes)
 class ReservationManager
@@ -420,97 +420,97 @@ class ReservationManager
     public function calculatePrice() {}
     public function validateData() {}
     public function exportCsv() {}
-    // ... 20 autres méthodes
+    // ... outros 20 métodos
 }
 ```
 
-**Refactoring: Séparer les responsabilités**
+**Refactoring: Separar as responsabilidades**
 ```php
 // ✅ Single Responsibility Principle
-class ReservationService         // Gestion réservations
-class ReservationMailer          // Envoi emails
-class ReservationPdfGenerator    // Génération PDF
-class PrixCalculatorService      // Calcul prix
-class ReservationValidator       // Validation
-class ReservationExporter        // Export CSV
+class ReservationService         // Gestão de reservas
+class ReservationMailer          // Envio de emails
+class ReservationPdfGenerator    // Geração de PDF
+class PrixCalculatorService      // Cálculo de preço
+class ReservationValidator       // Validação
+class ReservationExporter        // Exportação CSV
 ```
 
 ---
 
-## Phase 3: Refactoring par petits pas
+## Fase 3: Refactoring em passos pequenos
 
-### ✅ Technique: Baby Steps
+### ✅ Técnica: Baby Steps
 
-**Règle d'or:** Un seul changement à la fois + tests verts
+**Regra de ouro:** uma única mudança por vez + testes verdes
 
-#### Step 1: Renommer une variable
+#### Step 1: Renomear uma variável
 
 ```bash
-# AVANT
+# ANTES
 git status  # Clean
 
 # REFACTORING
 vim src/Service/ReservationService.php
-# Renommer $data en $reservationData (plus clair)
+# Renomear $data para $reservationData (mais claro)
 
-# TESTS
+# TESTES
 make test
-# ✅ Tous passent
+# ✅ Todos passam
 
 # COMMIT
-git commit -m "refactor(reservation): renomme variable data en reservationData"
+git commit -m "refactor(reservation): renomeia a variável data para reservationData"
 ```
 
-#### Step 2: Extraire une méthode
+#### Step 2: Extrair um método
 
 ```bash
 # REFACTORING
 vim src/Service/ReservationService.php
-# Extraire la validation dans validateReservationData()
+# Extrair a validação para validateReservationData()
 
-# TESTS
+# TESTES
 make test
-# ✅ Tous passent
+# ✅ Todos passam
 
 # COMMIT
-git commit -m "refactor(reservation): extrait méthode validateReservationData"
+git commit -m "refactor(reservation): extrai o método validateReservationData"
 ```
 
-#### Step 3: Déplacer la méthode
+#### Step 3: Mover o método
 
 ```bash
 # REFACTORING
 vim src/Validator/ReservationValidator.php
-# Déplacer validateReservationData() dans une classe dédiée
+# Mover validateReservationData() para uma classe dedicada
 
-# TESTS
+# TESTES
 make test
-# ✅ Tous passent
+# ✅ Todos passam
 
 # COMMIT
-git commit -m "refactor(reservation): déplace validation vers ReservationValidator"
+git commit -m "refactor(reservation): move a validação para ReservationValidator"
 ```
 
-**Principe:** Chaque commit = code qui compile + tests verts
+**Princípio:** cada commit = código que compila + testes verdes
 
 ---
 
-## Phase 4: Patterns de refactoring courants
+## Fase 4: Padrões de refactoring comuns
 
 ### Pattern 1: Extract Method
 
-**Quand:** Méthode trop longue
+**Quando:** Método longo demais
 
 ```php
-// AVANT
+// ANTES
 public function process(): void
 {
-    // 10 lignes de code A
-    // 15 lignes de code B
-    // 8 lignes de code C
+    // 10 linhas de código A
+    // 15 linhas de código B
+    // 8 linhas de código C
 }
 
-// APRÈS
+// DEPOIS
 public function process(): void
 {
     $this->doA();
@@ -518,17 +518,17 @@ public function process(): void
     $this->doC();
 }
 
-private function doA(): void { /* 10 lignes */ }
-private function doB(): void { /* 15 lignes */ }
-private function doC(): void { /* 8 lignes */ }
+private function doA(): void { /* 10 linhas */ }
+private function doB(): void { /* 15 linhas */ }
+private function doC(): void { /* 8 linhas */ }
 ```
 
 ### Pattern 2: Extract Class
 
-**Quand:** Classe avec trop de responsabilités
+**Quando:** Classe com responsabilidades demais
 
 ```php
-// AVANT
+// ANTES
 class ReservationService
 {
     public function create() {}
@@ -536,7 +536,7 @@ class ReservationService
     public function generatePdf() {}
 }
 
-// APRÈS
+// DEPOIS
 class ReservationService { public function create() {} }
 class ReservationMailer { public function sendEmail() {} }
 class ReservationPdfGenerator { public function generatePdf() {} }
@@ -544,10 +544,10 @@ class ReservationPdfGenerator { public function generatePdf() {} }
 
 ### Pattern 3: Replace Conditional with Polymorphism
 
-**Quand:** Beaucoup de if/switch sur type
+**Quando:** Muitos if/switch sobre um tipo
 
 ```php
-// AVANT
+// ANTES
 public function calculate(Promo $promo): Money
 {
     if ($promo->type === 'percentage') {
@@ -557,7 +557,7 @@ public function calculate(Promo $promo): Money
     }
 }
 
-// APRÈS
+// DEPOIS
 interface PromoStrategy { public function calculate(): Money; }
 class PercentagePromo implements PromoStrategy { /* ... */ }
 class FixedPromo implements PromoStrategy { /* ... */ }
@@ -570,10 +570,10 @@ public function calculate(PromoStrategy $promo): Money
 
 ### Pattern 4: Introduce Parameter Object
 
-**Quand:** Trop de paramètres (> 3)
+**Quando:** Parâmetros demais (> 3)
 
 ```php
-// AVANT
+// ANTES
 public function create(
     string $email,
     string $telephone,
@@ -582,7 +582,7 @@ public function create(
     ?string $codePromo
 ): Reservation {}
 
-// APRÈS
+// DEPOIS
 class ReservationData
 {
     public function __construct(
@@ -599,15 +599,15 @@ public function create(ReservationData $data): Reservation {}
 
 ### Pattern 5: Replace Magic Number with Constant
 
-**Quand:** Nombres "magiques" dans le code
+**Quando:** Números "mágicos" no código
 
 ```php
-// AVANT
+// ANTES
 if ($nbParticipants === 1) {
     $supplement = $total->multiply(0.30);
 }
 
-// APRÈS
+// DEPOIS
 private const SUPPLEMENT_SINGLE_PERCENT = 30;
 
 if ($nbParticipants === 1) {
@@ -617,94 +617,94 @@ if ($nbParticipants === 1) {
 
 ---
 
-## Phase 5: Validation post-refactoring
+## Fase 5: Validação pós-refactoring
 
-### ✅ Checklist complète
+### ✅ Checklist completo
 
-#### 1. Tests toujours verts
+#### 1. Testes continuam verdes
 
 ```bash
 make test
 ```
 
-**Critère:**
-- ✅ Exactement le même nombre de tests passent qu'avant
-- ✅ Aucun test ajouté/supprimé (sauf si justifié)
-- ✅ Même coverage (ou mieux)
+**Critério:**
+- ✅ Exatamente o mesmo número de testes passa como antes
+- ✅ Nenhum teste adicionado/removido (salvo se justificado)
+- ✅ Mesma cobertura (ou melhor)
 
-**Si tests échouent:**
-- ❌ Le refactoring a changé le comportement (BUG)
-- 🔧 Corriger ou annuler le refactoring
+**Se os testes falharem:**
+- ❌ O refactoring alterou o comportamento (BUG)
+- 🔧 Corrigir ou desfazer o refactoring
 
-#### 2. Performance non dégradée
+#### 2. Desempenho não degradado
 
 ```bash
-# Benchmark simple
+# Benchmark simples
 time make test
 ```
 
-**Critère:**
-- ✅ Temps d'exécution similaire (± 10%)
-- ⚠️ Si > +20% → Investiguer
+**Critério:**
+- ✅ Tempo de execução semelhante (± 10%)
+- ⚠️ Se > +20% → Investigar
 
-**Pour refactoring critique:**
+**Para um refactoring crítico:**
 ```bash
-# Avant refactoring
-ab -n 1000 -c 10 https://atoll.local/api/reservation
+# Antes do refactoring
+ab -n 1000 -c 10 https://acme.localhost/api/reservation
 # Requests per second: 150
 
-# Après refactoring
-ab -n 1000 -c 10 https://atoll.local/api/reservation
+# Depois do refactoring
+ab -n 1000 -c 10 https://acme.localhost/api/reservation
 # Requests per second: 148  (OK, -1.3%)
 ```
 
-#### 3. Complexité réduite
+#### 3. Complexidade reduzida
 
-**Métriques à vérifier:**
+**Métricas a verificar:**
 
 ```bash
-# Complexité cyclomatique
+# Complexidade ciclomática
 docker compose exec php vendor/bin/phpmetrics src/
 ```
 
-**Critère:**
-- ✅ Complexité moyenne ≤ 5
-- ✅ Aucune méthode > 10
-- ✅ Classes < 300 lignes
+**Critério:**
+- ✅ Complexidade média ≤ 5
+- ✅ Nenhum método > 10
+- ✅ Classes < 300 linhas
 
-#### 4. SOLID respecté
+#### 4. SOLID respeitado
 
 **Checklist:**
-- [ ] **S**ingle Responsibility: Chaque classe/méthode fait UNE chose
-- [ ] **O**pen/Closed: Extensible sans modification
-- [ ] **L**iskov Substitution: Substitution des implémentations OK
-- [ ] **I**nterface Segregation: Interfaces focalisées
-- [ ] **D**ependency Inversion: Dépend d'abstractions
+- [ ] **S**ingle Responsibility: cada classe/método faz UMA coisa
+- [ ] **O**pen/Closed: extensível sem modificação
+- [ ] **L**iskov Substitution: substituição das implementações OK
+- [ ] **I**nterface Segregation: interfaces focadas
+- [ ] **D**ependency Inversion: depende de abstrações
 
-#### 5. Simplicité (KISS)
+#### 5. Simplicidade (KISS)
 
-**Questions:**
-- Le code est-il plus facile à lire ?
-- Un junior comprendrait-il facilement ?
-- Y a-t-il moins de niveaux d'indentation ?
-- Les noms sont-ils plus clairs ?
+**Perguntas:**
+- O código está mais fácil de ler?
+- Um júnior entenderia facilmente?
+- Há menos níveis de indentação?
+- Os nomes estão mais claros?
 
-**Si "non" à une question → Revoir le refactoring**
+**Se a resposta a alguma pergunta for "não" → Rever o refactoring**
 
-#### 6. Qualité du code
+#### 6. Qualidade do código
 
 ```bash
 # PHPStan
 make phpstan
-# ✅ Niveau 8, 0 erreurs (ou moins qu'avant)
+# ✅ Nível 10, 0 erros (ou menos do que antes)
 
 # CS-Fixer
 make cs-fix
-# ✅ Code formaté
+# ✅ Código formatado
 
-# Qualité globale
+# Qualidade global
 make quality
-# ✅ Tout OK
+# ✅ Tudo OK
 ```
 
 ---
@@ -713,130 +713,130 @@ make quality
 
 ### ✅ Commit de refactoring
 
-**Format:**
+**Formato:**
 ```bash
 git commit -m "refactor([scope]): [description]
 
-[Détail du changement]
+[Detalhe da alteração]
 
-[Bénéfices]
+[Benefícios]
 
-Tests: ✅ [X]/[X] passed (pas de régression)
-Performance: OK (±[Y]%)
-Complexité: [avant] → [après]
+Testes: ✅ [X]/[X] passed (sem regressão)
+Desempenho: OK (±[Y]%)
+Complexidade: [antes] → [depois]
 "
 ```
 
-**Exemple:**
+**Exemplo:**
 ```bash
-git commit -m "refactor(reservation): extrait PrixCalculatorService
+git commit -m "refactor(reservation): extrai PrixCalculatorService
 
-Extraction de la logique de calcul de prix dans un service dédié.
+Extração da lógica de cálculo de preço para um serviço dedicado.
 
-Bénéfices:
-- Meilleure séparation des responsabilités (SRP)
-- Code réutilisable (DRY)
-- Plus facile à tester
+Benefícios:
+- Melhor separação de responsabilidades (SRP)
+- Código reutilizável (DRY)
+- Mais fácil de testar
 
-Tests: ✅ 45/45 passed (pas de régression)
-Performance: OK (-2%)
-Complexité: 8 → 3
+Testes: ✅ 45/45 passed (sem regressão)
+Desempenho: OK (-2%)
+Complexidade: 8 → 3
 "
 ```
 
-### ✅ Documentation du refactoring
+### ✅ Documentação do refactoring
 
-**Si refactoring important → ADR (Architecture Decision Record)**
+**Se o refactoring for importante → ADR (Architecture Decision Record)**
 
 ```markdown
-# ADR-005: Extraction PrixCalculatorService
+# ADR-005: Extração do PrixCalculatorService
 
-## Statut
-Accepté
+## Status
+Aceito
 
-## Contexte
-Le calcul de prix était dispersé dans plusieurs endroits:
+## Contexto
+O cálculo de preço estava disperso em vários lugares:
 - ReservationService
 - Reservation entity
 - Controller
 
-Duplication et violation du SRP.
+Duplicação e violação do SRP.
 
-## Décision
-Créer un PrixCalculatorService dédié avec:
-- Calcul prix de base
-- Supplément single
-- Options payantes
-- Code promo
+## Decisão
+Criar um PrixCalculatorService dedicado com:
+- Cálculo do preço base
+- Suplemento single
+- Opções pagas
+- Código promocional
 
-## Conséquences
+## Consequências
 
-### Positif
-- Un seul endroit pour la logique de prix
-- Facilement testable
-- Réutilisable
-- Évolution simplifiée (nouveau type de supplément, etc.)
+### Positivas
+- Um único lugar para a lógica de preço
+- Fácil de testar
+- Reutilizável
+- Evolução simplificada (novo tipo de suplemento, etc.)
 
-### Négatif
-- Classe supplémentaire (mais justifiée)
+### Negativas
+- Uma classe a mais (mas justificada)
 
-## Alternatives considérées
-1. Garder dans Reservation entity → Rejeté (trop de responsabilités)
-2. Helper statique → Rejeté (pas injectable, pas testable)
+## Alternativas consideradas
+1. Manter na entidade Reservation → Rejeitado (responsabilidades demais)
+2. Helper estático → Rejeitado (não injetável, não testável)
 ```
 
 ---
 
-## Examples de refactoring complets
+## Exemplos completos de refactoring
 
-### Example 1: Simplifier validation
+### Example 1: Simplificar a validação
 
-**AVANT (15 lignes, complexité 5):**
+**ANTES (15 linhas, complexidade 5):**
 ```php
 private function validateReservationData(array $data): void
 {
     if (empty($data['email'])) {
-        throw new InvalidArgumentException('Email requis');
+        throw new InvalidArgumentException('Email obrigatório');
     }
 
     if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-        throw new InvalidArgumentException('Email invalide');
+        throw new InvalidArgumentException('Email inválido');
     }
 
     if (empty($data['participants'])) {
-        throw new InvalidArgumentException('Participants requis');
+        throw new InvalidArgumentException('Participantes obrigatórios');
     }
 
     if (count($data['participants']) > 10) {
-        throw new InvalidArgumentException('Maximum 10 participants');
+        throw new InvalidArgumentException('Máximo de 10 participantes');
     }
 }
 ```
 
-**APRÈS (3 lignes, complexité 1):**
+**DEPOIS (3 linhas, complexidade 1):**
 ```php
 private function validateReservationData(array $data): void
 {
-    Assert::email($data['email'] ?? null, 'Email invalide');
-    Assert::notEmpty($data['participants'], 'Participants requis');
-    Assert::maxCount($data['participants'], 10, 'Maximum 10 participants');
+    Assert::email($data['email'] ?? null, 'Email inválido');
+    Assert::notEmpty($data['participants'], 'Participantes obrigatórios');
+    Assert::maxCount($data['participants'], 10, 'Máximo de 10 participantes');
 }
 ```
 
 **Commit:**
 ```bash
-git commit -m "refactor(reservation): utilise Assert pour validation
+git commit -m "refactor(reservation): usa Assert na validação
 
-Remplace les if/throw par webmozart/assert pour plus de clarté.
+Substitui os if/throw por webmozart/assert para maior clareza.
 
-Complexité: 5 → 1
-Lignes: 15 → 3
+Complexidade: 5 → 1
+Linhas: 15 → 3
 "
 ```
 
-### Example 2: Extraire Value Object
+### Example 2: Extrair um Value Object
 
-**AVANT:**
+**ANTES:**
 ```php
 class Reservation
 {
@@ -854,7 +854,7 @@ class Reservation
 }
 ```
 
-**APRÈS:**
+**DEPOIS:**
 ```php
 class Reservation
 {
@@ -874,12 +874,12 @@ class Reservation
 
 **Commit:**
 ```bash
-git commit -m "refactor(reservation): remplace int par Money VO
+git commit -m "refactor(reservation): substitui int pelo VO Money
 
-Extraction Value Object Money pour:
-- Éviter erreurs de calcul float
-- Validation automatique (pas négatif)
-- Encapsulation logique monétaire
+Extração do Value Object Money para:
+- Evitar erros de cálculo com float
+- Validação automática (não negativo)
+- Encapsulamento da lógica monetária
 
 Tests: ✅ 45/45 passed
 "
@@ -887,89 +887,89 @@ Tests: ✅ 45/45 passed
 
 ---
 
-## Checklist finale
+## Checklist final
 
-Avant de merger le refactoring:
+Antes de fazer o merge do refactoring:
 
-- [ ] Tous les tests passent (même nombre qu'avant)
-- [ ] Performance non dégradée (< +10%)
-- [ ] Complexité réduite (métrique mesurée)
-- [ ] Code plus simple (KISS)
-- [ ] SOLID respecté
-- [ ] PHPStan niveau 8 OK
-- [ ] Code formaté (PER-CS 3.0)
-- [ ] Commits atomiques (1 changement = 1 commit)
-- [ ] Message de commit clair
-- [ ] Documentation si refactoring majeur (ADR)
-- [ ] Review effectuée
+- [ ] Todos os testes passam (mesmo número de antes)
+- [ ] Desempenho não degradado (< +10%)
+- [ ] Complexidade reduzida (métrica medida)
+- [ ] Código mais simples (KISS)
+- [ ] SOLID respeitado
+- [ ] PHPStan nível 10 OK
+- [ ] Código formatado (PER-CS 3.0)
+- [ ] Commits atômicos (1 mudança = 1 commit)
+- [ ] Mensagem de commit clara
+- [ ] Documentação se o refactoring for grande (ADR)
+- [ ] Revisão realizada
 
-**Si toutes les cases cochées → MERGE!** 🎉
+**Se todas as caixas estiverem marcadas → MERGE!** 🎉
 
 ---
 
-## Anti-patterns à éviter
+## Anti-patterns a evitar
 
 ### ❌ Refactoring "Big Bang"
 
 ```bash
-# ❌ MAUVAIS
-# 3 jours de refactoring sans commit
-# Puis 1 gros commit avec 50 fichiers modifiés
-git commit -m "refactor: améliore tout le code"
+# ❌ RUIM
+# 3 dias de refactoring sem commit
+# Depois 1 commit enorme com 50 arquivos modificados
+git commit -m "refactor: melhora todo o código"
 ```
 
-**Pourquoi c'est mal:**
-- Impossible à reviewer
-- Risque de régression élevé
-- Difficile de rollback
-- Perte de l'historique
+**Por que é ruim:**
+- Impossível de revisar
+- Alto risco de regressão
+- Difícil fazer rollback
+- Perda do histórico
 
 ```bash
-# ✅ BON
-# Commits atomiques
-git commit -m "refactor: renomme variable data"
-git commit -m "refactor: extrait méthode validateData"
-git commit -m "refactor: déplace validation vers classe dédiée"
+# ✅ BOM
+# Commits atômicos
+git commit -m "refactor: renomeia a variável data"
+git commit -m "refactor: extrai o método validateData"
+git commit -m "refactor: move a validação para uma classe dedicada"
 ```
 
-### ❌ Refactoring sans tests
+### ❌ Refactoring sem testes
 
 ```bash
-# ❌ MAUVAIS
+# ❌ RUIM
 make test
 # ❌ 5 tests failed
 
-# On refactore quand même...
+# Refatora-se assim mesmo...
 ```
 
-**Conséquence:** Risque de casser le code sans s'en rendre compte
+**Consequência:** Risco de quebrar o código sem perceber
 
 ```bash
-# ✅ BON
+# ✅ BOM
 make test
 # ❌ 5 tests failed
 
-# 1. Corriger les tests
-# 2. PUIS refactorer
+# 1. Corrigir os testes
+# 2. DEPOIS refatorar
 ```
 
-### ❌ Mélanger refactoring et feature
+### ❌ Misturar refactoring e feature
 
 ```bash
-# ❌ MAUVAIS
-git commit -m "feat: ajoute options payantes + refactor pricing"
+# ❌ RUIM
+git commit -m "feat: adiciona opções pagas + refactor do pricing"
 ```
 
-**Conséquence:** Si la feature est rejetée, on perd le refactoring
+**Consequência:** Se a feature for rejeitada, perde-se o refactoring
 
 ```bash
-# ✅ BON
-git commit -m "refactor: extrait PrixCalculatorService"
-git commit -m "feat: ajoute options payantes"
+# ✅ BOM
+git commit -m "refactor: extrai PrixCalculatorService"
+git commit -m "feat: adiciona opções pagas"
 ```
 
 ---
 
-**Estimated time d'un refactoring:** 30 min - 4h selon l'ampleur
+**Tempo estimado de um refactoring:** 30 min - 4h conforme o tamanho
 
-**Règle:** Si > 4h → Découper en plusieurs refactorings plus petits
+**Regra:** Se > 4h → Dividir em vários refactorings menores

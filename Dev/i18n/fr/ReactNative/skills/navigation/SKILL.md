@@ -5,6 +5,6 @@ description: Navigation - Expo Router. Use when implementing navigation.
 
 # Navigation - Expo Router
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ../../references/reactnative/navigation.md for detailed documentation.
+Voir ../../references/reactnative/navigation.md pour la documentation détaillée.

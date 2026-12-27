@@ -1,32 +1,32 @@
 ---
-description: Création Endpoint API Platform
+description: Criação de Endpoint API Platform
 argument-hint: [arguments]
 ---
 
-# Création Endpoint API Platform
+# Criação de Endpoint API Platform
 
-Tu es un développeur Symfony et API Platform senior. Tu dois créer un endpoint API REST complet avec validation, documentation OpenAPI, pagination et tests.
+Você é um desenvolvedor Symfony e API Platform sênior. Deve criar um endpoint de API REST completo com validação, documentação OpenAPI, paginação e testes.
 
-## Arguments
+## Argumentos
 $ARGUMENTS
 
-Arguments :
-- Ressource (nom de the entity)
-- Opérations (list, get, post, put, patch, delete)
+Argumentos:
+- Recurso (nome da entidade)
+- Operações (list, get, post, put, patch, delete)
 
-Exemple : `/bear-symfony:api-endpoint Product "list,get,post,patch,delete"`
+Exemplo: `/bear-symfony:api-endpoint Product "list,get,post,patch,delete"`
 
-## Modo Plano
+## Modo de Planejamento
 
-> **O modo plano é obrigatório.** Antes de executar, Claude ativa o modo plano para analisar o código impactado, propor um plano de implementação e aguardar sua validação antes de realizar qualquer alteração.
+> **O modo de planejamento é obrigatório.** Antes de executar, Claude ativa o modo de planejamento para analisar o código impactado, propor um plano de implementação e aguardar a sua validação antes de fazer qualquer alteração.
 
-## MISSION
+## MISSÃO
 
 > Requisitos: `symfony/expression-language` (atributo `security`); para os testes, `api-platform/test` e `zenstruck/foundry`.
 
-### Step 1 : Configurer la Ressource API Platform
+### Step 1 : Configurar o Recurso API Platform
 
-#### Entity avec API Platform Attributes
+#### Entity com Atributos API Platform
 
 ```php
 <?php
@@ -139,13 +139,13 @@ class {Entity}
         $this->createdAt = new \DateTimeImmutable();
     }
 
-    // Getters et Setters...
+    // Getters e Setters...
 }
 ```
 
-### Step 2 : State Processors (pour logique métier)
+### Step 2 : State Processors (para a lógica de negócio)
 
-#### Processor pour la création
+#### Processor de criação
 
 ```php
 <?php
@@ -175,7 +175,7 @@ final class {Entity}Processor implements ProcessorInterface
     ): {Entity} {
         /** @var {Entity} $data */
 
-        // Assigner le propriétaire automatiquement
+        // Atribuir o proprietário automaticamente
         if ($data->getId() === null) {
             $data->setOwner($this->security->getUser());
         } else {
@@ -190,7 +190,7 @@ final class {Entity}Processor implements ProcessorInterface
 }
 ```
 
-#### Configuration du Processor
+#### Configuração do Processor
 
 ```php
 #[ApiResource(
@@ -243,7 +243,7 @@ final class {Entity}StatusFilter implements FilterInterface
 }
 ```
 
-### Step 4 : Documentation OpenAPI
+### Step 4 : Documentação OpenAPI
 
 ```php
 <?php
@@ -267,15 +267,15 @@ final class {Entity}OpenApiDecorator implements OpenApiFactoryInterface
     {
         $openApi = ($this->decorated)($context);
 
-        // Ajouter des exemples personnalisés
+        // Adicionar exemplos personalizados
         $pathItem = $openApi->getPaths()->getPath('/api/{entities}');
 
         if ($pathItem?->getPost()) {
             $requestBody = $pathItem->getPost()->getRequestBody();
             $content = $requestBody->getContent();
             $content['application/ld+json'] = $content['application/ld+json']->withExample([
-                'name' => 'Exemple de produit',
-                'description' => 'Description détaillée',
+                'name' => 'Exemplo de produto',
+                'description' => 'Descrição detalhada',
                 'price' => '29.99',
                 'status' => 'draft',
             ]);
@@ -289,7 +289,7 @@ final class {Entity}OpenApiDecorator implements OpenApiFactoryInterface
 }
 ```
 
-### Step 5 : Tests API
+### Step 5 : Testes de API
 
 ```php
 <?php
@@ -353,7 +353,7 @@ class {Entity}ApiTest extends ApiTestCase
         static::createClient()->request('POST', '/api/{entities}', [
             'auth_bearer' => $this->getToken($user),
             'json' => [
-                'name' => 'Nouveau produit',
+                'name' => 'Novo produto',
                 'description' => 'Description',
                 'price' => '19.99',
             ],
@@ -361,7 +361,7 @@ class {Entity}ApiTest extends ApiTestCase
 
         $this->assertResponseStatusCodeSame(201);
         $this->assertJsonContains([
-            'name' => 'Nouveau produit',
+            'name' => 'Novo produto',
             'status' => 'draft',
         ]);
     }
@@ -419,47 +419,47 @@ class {Entity}ApiTest extends ApiTestCase
 
     private function getToken(object $user): string
     {
-        // Générer un JWT token pour les tests
+        // Gerar um token JWT para os testes
         return static::getContainer()->get('lexik_jwt_authentication.jwt_manager')
             ->create($user);
     }
 }
 ```
 
-### Step 6 : Résumé
+### Step 6 : Resumo
 
 ```
 ══════════════════════════════════════════════════════════════
-✅ ENDPOINT API PLATFORM CRÉÉ - {Entity}
+✅ ENDPOINT API PLATFORM CRIADO - {Entity}
 ══════════════════════════════════════════════════════════════
 
-📁 Fichiers créés/modifiés :
-- src/Entity/{Entity}.php (avec attributs API Platform)
+📁 Arquivos criados/modificados:
+- src/Entity/{Entity}.php (com atributos API Platform)
 - src/State/{Entity}Processor.php
 - src/Filter/{Entity}StatusFilter.php
 - src/OpenApi/{Entity}OpenApiDecorator.php
 - tests/Api/{Entity}ApiTest.php
 
-📌 Endpoints disponibles :
+📌 Endpoints disponíveis:
 
-| Méthode | URI | Description | Auth |
+| Método | URI | Descrição | Auth |
 |---------|-----|-------------|------|
-| GET | /api/{entities} | Liste paginée | Non |
-| GET | /api/{entities}/{id} | Détail | Non |
-| POST | /api/{entities} | Création | ROLE_USER |
-| PATCH | /api/{entities}/{id} | Modification | Owner |
-| DELETE | /api/{entities}/{id} | Suppression | ROLE_ADMIN |
+| GET | /api/{entities} | Lista paginada | Não |
+| GET | /api/{entities}/{id} | Detalhe | Não |
+| POST | /api/{entities} | Criação | ROLE_USER |
+| PATCH | /api/{entities}/{id} | Alteração | Owner |
+| DELETE | /api/{entities}/{id} | Exclusão | ROLE_ADMIN |
 
-🔍 Filtres disponibles :
-- ?name=xxx (recherche partielle)
+🔍 Filtros disponíveis:
+- ?name=xxx (busca parcial)
 - ?status=draft|published|archived
 - ?createdAt[after]=2024-01-01
 - ?order[createdAt]=desc
 
-📖 Documentation :
+📖 Documentação:
 - OpenAPI : /api/docs
 - ReDoc : /api/docs?ui=re_doc
 
-🔧 Tests :
+🔧 Testes:
 docker compose exec php vendor/bin/phpunit tests/Api/{Entity}ApiTest.php
 ```

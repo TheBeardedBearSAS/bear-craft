@@ -114,7 +114,7 @@ Voir [01-workflow-analysis.md](../rules/01-workflow-analysis.md)
 ### Testing
 
 - [ ] Unit tests: Coverage > 80%
-- [ ] Component tests: Tous scenarios
+- [ ] Component tests: Tous scénarios
 - [ ] Integration tests: Happy path + errors
 - [ ] E2E tests: User flows complets
 - [ ] Tests passent localement
@@ -216,7 +216,7 @@ Voir [01-workflow-analysis.md](../rules/01-workflow-analysis.md)
 - [ ] Métriques collectées
 - [ ] User feedback capturé
 - [ ] Bugs/Issues triés
-- [ ] Retrospective (si grosse feature)
+- [ ] Rétrospective (si grosse feature)
 
 ---
 

@@ -1,6 +1,6 @@
-# Flutter Testing - Complete Strategy
+# Flutter-Tests - Vollständige Strategie
 
-## Test Types
+## Testarten
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -23,9 +23,9 @@
 
 ---
 
-## Unit Tests
+## Unit-Tests
 
-### Entity Tests
+### Entity-Tests
 
 ```dart
 // test/unit/domain/entities/user_test.dart
@@ -36,7 +36,7 @@ import 'package:myapp/features/user/domain/entities/user.dart';
 void main() {
   group('User Entity', () {
     test('should create user with valid data', () {
-      // Arrange & Act
+      // Arrange und Act
       final user = User(
         id: '123',
         name: 'John Doe',
@@ -83,7 +83,7 @@ void main() {
 }
 ```
 
-### Use Case Tests
+### Use-Case-Tests
 
 ```dart
 // test/unit/domain/usecases/login_test.dart
@@ -168,7 +168,7 @@ void main() {
 }
 ```
 
-### BLoC Tests
+### BLoC-Tests
 
 ```dart
 // test/unit/presentation/bloc/auth_bloc_test.dart
@@ -254,9 +254,9 @@ void main() {
 
 ---
 
-## Widget Tests
+## Widget-Tests
 
-### Simple Widget Tests
+### Einfache Widget-Tests
 
 ```dart
 // test/widget/presentation/widgets/user_card_test.dart
@@ -284,7 +284,7 @@ void main() {
 
   group('UserCard Widget', () {
     testWidgets('displays user name', (tester) async {
-      // Arrange & Act
+      // Arrange und Act
       await tester.pumpWidget(createWidgetUnderTest());
 
       // Assert
@@ -337,7 +337,7 @@ void main() {
 }
 ```
 
-### Widget Tests with BLoC
+### Widget-Tests mit BLoC
 
 ```dart
 // test/widget/presentation/pages/login_page_test.dart
@@ -435,7 +435,7 @@ void main() {
 
 ---
 
-## Integration Tests
+## Integrationstests
 
 ```dart
 // integration_test/app_test.dart
@@ -450,17 +450,17 @@ void main() {
 
   group('end-to-end test', () {
     testWidgets('login flow', (tester) async {
-      // Start app
+      // App starten
       app.main();
       await tester.pumpAndSettle();
 
-      // Navigate to login
+      // Zum Login navigieren
       final loginButton = find.text('Login');
       expect(loginButton, findsOneWidget);
       await tester.tap(loginButton);
       await tester.pumpAndSettle();
 
-      // Enter credentials
+      // Zugangsdaten eingeben
       final emailField = find.byKey(const Key('email_field'));
       final passwordField = find.byKey(const Key('password_field'));
 
@@ -473,40 +473,40 @@ void main() {
       await tester.tap(submitButton);
       await tester.pumpAndSettle(const Duration(seconds: 3));
 
-      // Verify navigation to home
+      // Navigation zur Startseite prüfen
       expect(find.text('Welcome'), findsOneWidget);
     });
 
     testWidgets('complete product purchase flow', (tester) async {
-      // 1. Start app
+      // 1. App starten
       app.main();
       await tester.pumpAndSettle();
 
-      // 2. Browse products
+      // 2. Produkte durchsuchen
       expect(find.text('Products'), findsOneWidget);
       await tester.pumpAndSettle();
 
-      // 3. Select a product
+      // 3. Ein Produkt auswählen
       final productCard = find.byKey(const Key('product_1'));
       await tester.tap(productCard);
       await tester.pumpAndSettle();
 
-      // 4. Add to cart
+      // 4. In den Warenkorb legen
       final addToCartButton = find.text('Add to Cart');
       await tester.tap(addToCartButton);
       await tester.pumpAndSettle();
 
-      // 5. Go to cart
+      // 5. Zum Warenkorb gehen
       final cartIcon = find.byIcon(Icons.shopping_cart);
       await tester.tap(cartIcon);
       await tester.pumpAndSettle();
 
-      // 6. Proceed to checkout
+      // 6. Zur Kasse gehen
       final checkoutButton = find.text('Checkout');
       await tester.tap(checkoutButton);
       await tester.pumpAndSettle();
 
-      // 7. Verify checkout page
+      // 7. Kassenseite prüfen
       expect(find.text('Order Summary'), findsOneWidget);
     });
   });
@@ -515,7 +515,7 @@ void main() {
 
 ---
 
-## Golden Tests (Screenshot Tests)
+## Golden-Tests (Screenshot-Tests)
 
 ```dart
 // test/golden/widgets/user_card_golden_test.dart
@@ -575,7 +575,7 @@ void main() {
 
 ---
 
-## Mocking with Mocktail
+## Mocking mit Mocktail
 
 ```dart
 // test/helpers/mocks.dart
@@ -596,7 +596,7 @@ class MockLogout extends Mock implements Logout {}
 class MockAuthBloc extends Mock implements AuthBloc {}
 class MockUserBloc extends Mock implements UserBloc {}
 
-// Register fallback values for complex types
+// Fallback-Werte für komplexe Typen registrieren
 void registerFallbackValues() {
   registerFallbackValue(const User(id: '123', name: 'Test', email: 'test@test.com'));
   registerFallbackValue(FakeAuthEvent());
@@ -607,7 +607,7 @@ class FakeAuthEvent extends Fake implements AuthEvent {}
 
 ---
 
-## Test Coverage
+## Testabdeckung
 
 ### Configuration
 
@@ -626,22 +626,22 @@ dev_dependencies:
 ### Commands
 
 ```bash
-# Generate coverage
+# Coverage erzeugen
 flutter test --coverage
 
-# Filter generated files
+# Generierte Dateien herausfiltern
 lcov --remove coverage/lcov.info \
   '**/*.g.dart' \
   '**/*.freezed.dart' \
   '**/main.dart' \
   -o coverage/lcov.info
 
-# View HTML report
+# HTML-Bericht ansehen
 genhtml coverage/lcov.info -o coverage/html
 open coverage/html/index.html
 ```
 
-### Makefile targets
+### Makefile-Targets
 
 ```makefile
 test-coverage: ## Tests with coverage
@@ -689,4 +689,4 @@ ARRANGE, ACT, ASSERT (AAA Pattern):
 
 ---
 
-*A complete testing strategy ensures the quality and reliability of the Flutter application.*
+*Eine vollständige Teststrategie sichert die Qualität und Zuverlässigkeit der Flutter-Anwendung.*

@@ -1,10 +1,10 @@
 ---
 name: security-symfony
-description: Sicherheit & DSGVO - Atoll Tourisme. Use when reviewing security or implementing auth.
+description: Sicherheit & DSGVO. Use when reviewing security or implementing auth.
 ---
 
-# Sicherheit & DSGVO - Atoll Tourisme
+# Sicherheit & DSGVO
 
-This skill provides guidelines and best practices.
+Dieser Skill enthält Richtlinien und Best Practices.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/security.md for detailed documentation.
+Die ausführliche Dokumentation steht in ${CLAUDE_PLUGIN_ROOT}/references/symfony/security.md.

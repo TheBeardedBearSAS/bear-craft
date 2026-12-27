@@ -1,9 +1,9 @@
 ---
 name: architecture-clean-ddd
-description: Clean + DDD + Hexagonal architecture - Atoll Tourisme. Use when designing or reviewing structure.
+description: Clean + DDD + Hexagonal architecture. Use when designing or reviewing structure.
 ---
 
-# Architecture Clean + DDD + Hexagonal - Atoll Tourisme
+# Architecture Clean + DDD + Hexagonal
 
 This skill provides guidelines and best practices.
 

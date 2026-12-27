@@ -1,10 +1,10 @@
 # Seguridad
 
-## Vision general
+## Visión general
 
 La seguridad es una **prioridad absoluta**. Este documento presenta los principios generales de seguridad aplicables a todo proyecto.
 
-> **Nota:** Consulta las reglas especificas de tu tecnologia para las implementaciones concretas.
+> **Nota:** Consulta las reglas especificas de tu tecnología para las implementaciones concretas.
 
 **Referencias:**
 - **OWASP Top 10:2025** (publicado noviembre 2025)
@@ -16,9 +16,9 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 ## Tabla de contenidos
 
 1. [OWASP Top 10:2025](#owasp-top-102025)
-2. [Validacion de entradas](#validacion-de-entradas)
-3. [Autenticacion](#autenticacion)
-4. [Autorizacion](#autorizacion)
+2. [Validación de entradas](#validación-de-entradas)
+3. [Autenticación](#autenticación)
+4. [Autorización](#autorización)
 5. [Datos sensibles](#datos-sensibles)
 6. [Headers de seguridad](#headers-de-seguridad)
 7. [Supply Chain](#supply-chain)
@@ -33,22 +33,22 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 > **Fuente:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/) — publicado noviembre 2025.
 > Cambios principales vs 2021: SSRF consolidado en A01, Security Misconfiguration sube a A02, Software Supply Chain Failures nuevo en A03 (absorbe el antiguo "Vulnerable and Outdated Components"), Software or Data Integrity Failures en A08, Mishandling of Exceptional Conditions nuevo en A10.
 
-> **Listas relacionadas:** OWASP Top 10 for Agentic Applications 2026 (publicado el 2025-12-09) y OWASP Top 10 for LLM Applications 2026 ([genai.owasp.org](https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/)) para codigo de agentes IA/LLM; OWASP API Security Top 10:2023 para APIs ([api-security.owasp.org](https://api-security.owasp.org/)); OWASP ASVS 5.0.0 para los requisitos de verificacion.
+> **Listas relacionadas:** OWASP Top 10 for Agentic Applications 2026 (publicado el 2025-12-09) y OWASP Top 10 for LLM Applications 2026 ([genai.owasp.org](https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/)) para código de agentes IA/LLM; OWASP API Security Top 10:2023 para APIs ([api-security.owasp.org](https://api-security.owasp.org/)); OWASP ASVS 5.0.0 para los requisitos de verificación.
 
 ### A01. Broken Access Control (incluye SSRF consolidado)
 
 ```
 ❌ RIESGO
-- Acceso a recursos sin verificacion
+- Acceso a recursos sin verificación
 - URLs predecibles (/admin, /user/123/edit)
-- Manipulacion de IDs en las URLs
+- Manipulación de IDs en las URLs
 - SSRF: URLs proporcionadas por el usuario no validadas, acceso a recursos internos
 
-✅ PROTECCION
-- Verificar los permisos en CADA peticion
+✅ PROTECCIÓN
+- Verificar los permisos en CADA petición
 - Usar identificadores no predecibles (UUID)
 - Deny by default
-- SSRF: Whitelist de destinos autorizados, validacion estricta de URLs
+- SSRF: Whitelist de destinos autorizados, validación estricta de URLs
 - Sin acceso a red interna desde los inputs del usuario
 ```
 
@@ -61,11 +61,11 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 - Mensajes de error verbosos
 - Permisos demasiado amplios
 
-✅ PROTECCION
+✅ PROTECCIÓN
 - Hardening de las configuraciones
 - Desactivar lo no necesario
-- Mensajes de error genericos en prod
-- Principio de minimo privilegio
+- Mensajes de error genéricos en prod
+- Principio de mínimo privilegio
 ```
 
 ### A03. Software Supply Chain Failures (nuevo en 2025)
@@ -77,12 +77,12 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 - CI/CD no securizado
 - Artefactos no firmados
 
-✅ PROTECCION
+✅ PROTECCIÓN
 - SLSA 1.2 Build L1-L3 (procedencia, firmada por una plataforma alojada, builds aislados)
-- SBOM automatico (SPDX 3 o CycloneDX 1.7) en cada build
-- Sigstore keyless signing (cosign) para artefactos e imagenes
+- SBOM automático (SPDX 3 o CycloneDX 1.7) en cada build
+- Sigstore keyless signing (cosign) para artefactos e imágenes
 - Dependabot / Renovate con escaneo de CVE (Trivy, Grype)
-- Version fijada en todas las dependencias (no "latest")
+- Versión fijada en todas las dependencias (no "latest")
 - Componentes obsoletos o vulnerables (antes A06:2021): inventario, actualizaciones regulares, `npm audit --omit=dev --audit-level=moderate`
 ```
 
@@ -91,16 +91,16 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 ```
 ❌ RIESGO
 - Datos sensibles en texto plano
-- Algoritmos obsoletos (MD5, SHA1, bcrypt en nuevo codigo)
-- Claves en el codigo fuente
+- Algoritmos obsoletos (MD5, SHA1, bcrypt en nuevo código)
+- Claves en el código fuente
 - JWT sin algoritmo fijado en el verificador (`alg` leído del token) o HS256 con secreto débil
 
-✅ PROTECCION
+✅ PROTECCIÓN
 - Cifrar los datos sensibles en reposo
 - Usar TLS 1.3 en transito
-- Hash de contrasenas: Argon2id (minimo OWASP 19 MiB RAM, t=2, p=1; recomendacion interna 128 MiB RAM, t≥3, p=1) — NUNCA MD5/SHA1 ; bcrypt solo como alternativa legacy si Argon2id/scrypt no estan disponibles (work factor OWASP ≥ 10; ≥ 12 aqui)
+- Hash de contraseñas: Argon2id (mínimo OWASP 19 MiB RAM, t=2, p=1; recomendación interna 128 MiB RAM, t≥3, p=1) — NUNCA MD5/SHA1 ; bcrypt solo como alternativa legacy si Argon2id/scrypt no están disponibles (work factor OWASP ≥ 10; ≥ 12 aquí)
 - JWT: EdDSA (Ed25519) preferido > ES256 > RS256
-- Secretos en un vault (no en el codigo)
+- Secretos en un vault (no en el código)
 ```
 
 ### A05. Injection
@@ -111,10 +111,10 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 - Command Injection
 - LDAP Injection
 
-✅ PROTECCION
+✅ PROTECCIÓN
 - Consultas parametrizadas (prepared statements)
-- Validacion y sanitizacion de entradas
-- Principio de minimo privilegio (DB)
+- Validación y sanitización de entradas
+- Principio de mínimo privilegio (DB)
 - Escape de outputs
 ```
 
@@ -123,11 +123,11 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 ```
 ❌ RIESGO
 - Sin threat modeling
-- Funcionalidades sensibles sin proteccion
+- Funcionalidades sensibles sin protección
 - Rate limiting ausente
 
-✅ PROTECCION
-- Threat modeling desde el diseno
+✅ PROTECCIÓN
+- Threat modeling desde el diseño
 - Security by design
 - Defense in depth
 - Rate limiting
@@ -137,17 +137,17 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 
 ```
 ❌ RIESGO
-- Contrasenas debiles autorizadas
+- Contraseñas debiles autorizadas
 - Sin MFA
 - Sesiones que no expiran
 - Credential stuffing posible
 
-✅ PROTECCION
-- Politica de contrasenas fuertes (NIST 800-63B-4: ≥ 15 caracteres solo, ≥ 8 con MFA)
+✅ PROTECCIÓN
+- Política de contraseñas fuertes (NIST 800-63B-4: ≥ 15 caracteres solo, ≥ 8 con MFA)
 - MFA para accesos sensibles
-- Expiracion de sesiones
+- Expiración de sesiones
 - Rate limiting en login
-- Deteccion de fuerza bruta
+- Detección de fuerza bruta
 ```
 
 ### A08. Software or Data Integrity Failures
@@ -158,8 +158,8 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 - CI/CD no securizado
 - Updates no firmados
 
-✅ PROTECCION
-- Verificacion de firmas
+✅ PROTECCIÓN
+- Verificación de firmas
 - CI/CD securizado
 - Integrity checks (checksums)
 ```
@@ -172,40 +172,40 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 - Logs no protegidos
 - Sin alertas
 
-✅ PROTECCION
+✅ PROTECCIÓN
 - Loguear los eventos de seguridad
 - Proteger los logs (acceso restringido)
-- Alertas sobre anomalias
-- Retencion apropiada
+- Alertas sobre anomalías
+- Retención apropiada
 ```
 
 ### A10. Mishandling of Exceptional Conditions (nuevo en 2025)
 
 ```
 ❌ RIESGO
-- Stack traces expuestos en produccion
+- Stack traces expuestos en producción
 - Excepciones no gestionadas que filtran datos internos
 - Comportamiento indefinido en inputs mal formados
 
-✅ PROTECCION
+✅ PROTECCIÓN
 - Registrar errores, nunca exponer stack traces en prod
 - Gestores de excepciones globales (error boundaries)
-- Mensajes de error genericos en el cliente
+- Mensajes de error genéricos en el cliente
 - Fail fast con errores de negocio claros
 ```
 
 ---
 
-## Validacion de entradas
+## Validación de entradas
 
 ### Regla de oro
 
 > **Nunca confiar en los datos del usuario.**
 > Validar del lado del servidor, SIEMPRE.
 
-### Tipos de validacion
+### Tipos de validación
 
-| Tipo | Descripcion | Ejemplo |
+| Tipo | Descripción | Ejemplo |
 |------|-------------|---------|
 | **Whitelist** | Aceptar unicamente lo esperado | `status in ["pending", "done"]` |
 | **Type checking** | Verificar el tipo | `typeof id === "number"` |
@@ -216,11 +216,11 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 ### Ejemplos
 
 ```
-// ❌ MALO - Sin validacion
+// ❌ MALO - Sin validación
 function getUser(id):
   return db.query("SELECT * FROM users WHERE id = " + id)
 
-// ✅ BUENO - Validacion + consulta parametrizada
+// ✅ BUENO - Validación + consulta parametrizada
 function getUser(id):
   if not isValidUUID(id):
     throw InvalidInput("Invalid user ID")
@@ -231,32 +231,32 @@ function getUser(id):
   )
 ```
 
-### Sanitizacion vs Validacion
+### Sanitización vs Validación
 
 ```
-Validacion: Rechazar los datos invalidos
+Validación: Rechazar los datos inválidos
   → "abc" como ID numerico → ERROR
 
-Sanitizacion: Limpiar los datos
+Sanitización: Limpiar los datos
   → "<script>" en un nombre → "script"
 
-Preferir VALIDACION (rechazar) a SANITIZACION (transformar)
+Preferir VALIDACIÓN (rechazar) a SANITIZACIÓN (transformar)
 ```
 
 ---
 
-## Autenticacion
+## Autenticación
 
-### Contrasenas
+### Contraseñas
 
 ```
 Reglas OWASP 2026:
 - Mínimo 15 caracteres si la contraseña es el único factor (NIST SP 800-63B-4 SHALL), 8 si solo se usa dentro de un MFA; aceptar al menos 64 caracteres
 - Sin reglas de composición (NIST: SHALL NOT) — sin mayúsculas/dígitos/especiales obligatorios
 - Comprobar contra una blocklist de contraseñas comunes o comprometidas (NIST SHALL)
-- Hash con Argon2id (minimo OWASP 19 MiB RAM, t=2, p=1; recomendacion interna 128 MiB RAM, t≥3, p=1)
-- NUNCA MD5/SHA1 ; bcrypt solo como alternativa legacy si Argon2id/scrypt no estan disponibles (work factor OWASP ≥ 10; ≥ 12 aqui)
-- Salt unico por usuario (gestionado por Argon2id)
+- Hash con Argon2id (mínimo OWASP 19 MiB RAM, t=2, p=1; recomendación interna 128 MiB RAM, t≥3, p=1)
+- NUNCA MD5/SHA1 ; bcrypt solo como alternativa legacy si Argon2id/scrypt no están disponibles (work factor OWASP ≥ 10; ≥ 12 aquí)
+- Salt único por usuario (gestionado por Argon2id)
 
 // ✅ BUENO
 hash = argon2id.hash(password, memory=131072, iterations=3, parallelism=1)
@@ -264,7 +264,7 @@ hash = argon2id.hash(password, memory=131072, iterations=3, parallelism=1)
 // ❌ MALO
 hash = md5(password)
 hash = sha1(password + "static_salt")
-hash = bcrypt.hash(password, costFactor=12)  // No usar en nuevo codigo
+hash = bcrypt.hash(password, costFactor=12)  // No usar en nuevo código
 ```
 
 Fuentes: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html)
@@ -275,15 +275,15 @@ Fuentes: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org
 Reglas:
 - Token aleatorio criptograficamente seguro
 - Almacenamiento del lado del servidor (no en cookies)
-- Expiracion: 15-30 min de inactividad
-- Renovacion despues del login
-- Invalidacion despues del logout
+- Expiración: 15-30 min de inactividad
+- Renovación después del login
+- Invalidación después del logout
 
 Session config:
   cookie:
     httpOnly: true     # No accesible en JS
     secure: true       # Solo HTTPS
-    sameSite: strict   # Proteccion CSRF
+    sameSite: strict   # Protección CSRF
 ```
 
 ### JWT (si se usa)
@@ -291,9 +291,9 @@ Session config:
 ```
 Reglas OWASP 2026:
 - Algoritmo: EdDSA (Ed25519) preferido > ES256 > RS256
-- NUNCA HS256 con secreto debil
-- Expiracion corta (15 min)
-- Refresh token largo (7 dias) almacenado de forma segura
+- NUNCA HS256 con secreto débil
+- Expiración corta (15 min)
+- Refresh token largo (7 días) almacenado de forma segura
 - DPoP (RFC 9449) para tokens sensibles
 - Verificar firma y claims
 - No almacenar datos sensibles en el payload
@@ -318,11 +318,11 @@ Fuentes: [RFC 8725 JWT BCP](https://www.rfc-editor.org/rfc/rfc8725), [RFC 9449 D
 ```
 Cuando activar MFA:
 - Acceso admin
-- Operaciones sensibles (pago, eliminacion)
-- Cambio de contrasena
-- Conexion desde nuevo dispositivo
+- Operaciones sensibles (pago, eliminación)
+- Cambio de contraseña
+- Conexión desde nuevo dispositivo
 
-Metodos (por nivel de seguridad):
+Métodos (por nivel de seguridad):
 - Hardware keys (FIDO2/WebAuthn) — el mas seguro
 - TOTP (Google Authenticator, Authy)
 - SMS/PSTN: autenticador «restricted» (NIST SP 800-63B-4), ofrecer una alternativa
@@ -332,9 +332,9 @@ Passkeys sincronizables: resistentes al phishing, pero limitadas a AAL2 (no perm
 
 ---
 
-## Autorizacion
+## Autorización
 
-### Principio de minimo privilegio
+### Principio de mínimo privilegio
 
 ```
 Regla: Otorgar unicamente los permisos NECESARIOS.
@@ -351,15 +351,15 @@ user.permissions = ["read:users", "write:orders"]
 ```
 Roles:
 - admin: Todos los permisos
-- manager: Gestion de usuarios, lectura de reportes
+- manager: Gestión de usuarios, lectura de reportes
 - user: Acceso a sus propios datos
 
-Verificacion:
+Verificación:
 function deleteUser(userId, currentUser):
   if not currentUser.hasPermission("delete:users"):
     throw Forbidden("Permission denied")
 
-  // ... logica de eliminacion
+  // ... lógica de eliminación
 ```
 
 ### Row-Level Security
@@ -367,7 +367,7 @@ function deleteUser(userId, currentUser):
 ```
 Regla: Verificar que el usuario tiene acceso AL recurso especifico.
 
-// ❌ MALO - Verifica solo la autenticacion
+// ❌ MALO - Verifica solo la autenticación
 function getOrder(orderId):
   return db.find("orders", orderId)
 
@@ -385,35 +385,35 @@ function getOrder(orderId, currentUser):
 
 ## Datos sensibles
 
-### Clasificacion
+### Clasificación
 
-| Categoria | Ejemplos | Proteccion |
+| Categoría | Ejemplos | Protección |
 |-----------|----------|------------|
-| **Publico** | Nombre del producto | Ninguna |
+| **Público** | Nombre del producto | Ninguna |
 | **Interno** | Emails | Acceso restringido |
 | **Confidencial** | Datos de clientes | Cifrado |
-| **Secreto** | Contrasenas, claves | Vault, hash Argon2id |
+| **Secreto** | Contraseñas, claves | Vault, hash Argon2id |
 
 ### Almacenamiento
 
 ```
-Contrasenas:
-  → Hash con Argon2id (minimo OWASP 19 MiB RAM, t=2, p=1; recomendacion interna 128 MiB RAM, t≥3, p=1)
+Contraseñas:
+  → Hash con Argon2id (mínimo OWASP 19 MiB RAM, t=2, p=1; recomendación interna 128 MiB RAM, t≥3, p=1)
   → NUNCA en texto plano
-  → NUNCA MD5/SHA1 ; bcrypt solo como alternativa legacy si Argon2id/scrypt no estan disponibles (work factor OWASP ≥ 10; ≥ 12 aqui)
+  → NUNCA MD5/SHA1 ; bcrypt solo como alternativa legacy si Argon2id/scrypt no están disponibles (work factor OWASP ≥ 10; ≥ 12 aquí)
 
 Datos personales (RGPD):
   → Cifrado en reposo (AES-256-GCM)
   → Pseudonimizacion si es posible
-  → Retencion limitada
+  → Retención limitada
 
 Secretos (API keys, etc.):
   → Variables de entorno
   → Vault (HashiCorp, AWS Secrets Manager)
-  → NUNCA en el codigo fuente
+  → NUNCA en el código fuente
 ```
 
-### Transmision
+### Transmisión
 
 ```
 Reglas:
@@ -437,11 +437,11 @@ Body: { "password": "..." }
 ### Headers obligatorios 2026
 
 ```http
-# Proteccion XSS + CSP Level 3
+# Protección XSS + CSP Level 3
 Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 X-Content-Type-Options: nosniff
 
-# Proteccion clickjacking
+# Protección clickjacking
 X-Frame-Options: DENY
 
 # HTTPS
@@ -478,9 +478,9 @@ Content-Security-Policy:
 
 ### Cross-Origin Headers (nuevos en 2026)
 
-| Header | Valor recomendado | Proteccion |
+| Header | Valor recomendado | Protección |
 |--------|-------------------|------------|
-| **COOP** | `same-origin` | Aisla el contexto de navegacion (Spectre) |
+| **COOP** | `same-origin` | Aisla el contexto de navegación (Spectre) |
 | **COEP** | `require-corp` | Activa Cross-Origin Isolation |
 | **CORP** | `same-origin` | Protege los recursos contra inclusiones cross-origin |
 | **Permissions-Policy** | Granular por feature | Controla el acceso a las APIs del navegador |
@@ -495,14 +495,14 @@ Content-Security-Policy:
 
 | Nivel | Requisitos | Impacto |
 |-------|------------|---------|
-| **Nivel 1** | Procedencia del build documentada | Trazabilidad basica |
+| **Nivel 1** | Procedencia del build documentada | Trazabilidad básica |
 | **Nivel 2** | Plataforma de build alojada, procedencia firmada | Resistencia a alteraciones después del build |
 | **Nivel 3** | Builds aislados, claves de firma inaccesibles para los pasos de build | Resistencia a alteraciones durante el build |
 
 ### SBOM (Software Bill of Materials)
 
 ```
-Generar automaticamente en cada build:
+Generar automáticamente en cada build:
 - Formato SPDX 3 o CycloneDX 1.7
 - Listar todas las dependencias directas y transitivas
 - Incluir versiones, licencias, CVEs conocidos
@@ -514,7 +514,7 @@ Herramientas: syft, cdxgen, trivy --format cyclonedx
 ### Sigstore / cosign
 
 ```
-Firmar artefactos e imagenes Docker:
+Firmar artefactos e imágenes Docker:
 Firmar por digest, nunca por tag:
 cosign sign --key cosign.key ghcr.io/org/image@sha256:<digest>
 cosign verify --key cosign.pub ghcr.io/org/image@sha256:<digest>
@@ -528,13 +528,13 @@ cosign verify ghcr.io/org/image@sha256:<digest> \
 
 ### Checklist Supply Chain
 
-- [ ] SBOM generado automaticamente (SPDX 3 o CycloneDX 1.7)
+- [ ] SBOM generado automáticamente (SPDX 3 o CycloneDX 1.7)
 - [ ] Artefactos firmados con Sigstore/cosign
 - [ ] Procedencia SLSA 1+ documentada
-- [ ] Dependencias con versiones fijadas (hash o version exacta)
+- [ ] Dependencias con versiones fijadas (hash o versión exacta)
 - [ ] Escaneo CVE automatizado (Trivy, Grype) en cada build
 - [ ] Dependabot / Renovate configurado
-- [ ] Revision de dependencias antes del merge
+- [ ] Revisión de dependencias antes del merge
 
 ---
 
@@ -544,18 +544,18 @@ cosign verify ghcr.io/org/image@sha256:<digest> \
 
 ```
 ✅ A LOGUEAR:
-- Intentos de conexion (exito/fallo)
+- Intentos de conexión (exito/fallo)
 - Cambios de permisos
 - Acceso a datos sensibles
-- Errores de autorizacion
-- Modificaciones de configuracion
+- Errores de autorización
+- Modificaciones de configuración
 - Exportaciones de datos
 
 ❌ NO LOGUEAR:
-- Contrasenas
+- Contraseñas
 - Tokens
 - Datos personales completos
-- Numeros de tarjeta bancaria
+- Números de tarjeta bancaria
 - Stack traces completos en prod
 ```
 
@@ -579,10 +579,10 @@ cosign verify ghcr.io/org/image@sha256:<digest> \
 ### Alertas
 
 ```
-Alertas criticas:
+Alertas críticas:
 - 5+ fallos de login en la misma cuenta
 - Acceso admin desde nueva IP
-- Modificacion de permisos
+- Modificación de permisos
 - Errores 500 en serie
 - Volumen anormal de peticiones
 ```
@@ -597,28 +597,28 @@ Alertas criticas:
 
 ```
 RIESGOS:
-- Inyeccion de comandos via parametros MCP
+- Inyección de comandos via parámetros MCP
 - Exfiltracion de datos (archivos, secretos, contexto)
-- Ejecucion de codigo arbitrario en la maquina host
+- Ejecución de código arbitrario en la maquina host
 - Escalada de privilegios via herramientas expuestas
 
-PROTECCION:
+PROTECCIÓN:
 - Preferir escribir propios servidores MCP
-- Auditar el codigo fuente antes de instalar un servidor de terceros
+- Auditar el código fuente antes de instalar un servidor de terceros
 - Limitar permisos (allowlist de herramientas)
 - Usar hook PreToolUse para bloquear patrones peligrosos
 ```
 
-### Checklist de verificacion MCP/Plugin
+### Checklist de verificación MCP/Plugin
 
 Antes de instalar un servidor MCP de terceros:
 
-- [ ] Codigo fuente disponible y auditable
+- [ ] Código fuente disponible y auditable
 - [ ] Autor/organizacion verificada
 - [ ] Sin acceso de red no justificado
 - [ ] Sin lectura de archivos sensibles (.env, secretos)
-- [ ] Permisos minimos (principio de menor privilegio)
-- [ ] Version fijada (no `latest`)
+- [ ] Permisos mínimos (principio de menor privilegio)
+- [ ] Versión fijada (no `latest`)
 - [ ] Changelog e historial de seguridad
 
 ### Hook PreToolUse para seguridad
@@ -650,10 +650,10 @@ Antes de instalar un servidor MCP de terceros:
 |-----------|--------|-----|
 | **CLAUDE.md** | Sugerencia | Directrices, convenciones |
 | **Rules** | Sugerencia fuerte | Reglas detalladas |
-| **Hooks** | Aplicacion | Bloqueo efectivo, validacion automatica |
+| **Hooks** | Aplicación | Bloqueo efectivo, validación automática |
 
 > **Regla:** CLAUDE.md = sugerencias. Hooks = requisitos.
-> Para las restricciones de seguridad criticas, usar hooks, no instrucciones textuales.
+> Para las restricciones de seguridad críticas, usar hooks, no instrucciones textuales.
 
 ---
 
@@ -661,22 +661,22 @@ Antes de instalar un servidor MCP de terceros:
 
 ### Desarrollo
 
-- [ ] Validacion de entradas del lado del servidor
-- [ ] Consultas parametrizadas (sin concatenacion SQL)
-- [ ] Escape de outputs (prevencion XSS)
-- [ ] Contrasenas hasheadas con **Argon2id** (minimo OWASP 19 MiB, t=2, p=1; recomendacion interna 128 MiB, t≥3, p=1)
+- [ ] Validación de entradas del lado del servidor
+- [ ] Consultas parametrizadas (sin concatenación SQL)
+- [ ] Escape de outputs (prevención XSS)
+- [ ] Contraseñas hasheadas con **Argon2id** (mínimo OWASP 19 MiB, t=2, p=1; recomendación interna 128 MiB, t≥3, p=1)
 - [ ] Sesiones seguras (httpOnly, secure, sameSite)
-- [ ] Verificacion de permisos en cada peticion
+- [ ] Verificación de permisos en cada petición
 - [ ] Secretos en variables de entorno o Vault
 - [ ] Dependencias auditadas (escaneo CVE)
 - [ ] JWT con EdDSA o ES256 (nunca HS256)
 - [ ] DPoP (RFC 9449) para tokens sensibles
 
-### Configuracion
+### Configuración
 
 - [ ] HTTPS activado (TLS 1.3)
 - [ ] Headers de seguridad 2026 (CSP L3, HSTS, COOP, COEP, CORP, Permissions-Policy)
-- [ ] Mensajes de error genericos en prod
+- [ ] Mensajes de error genéricos en prod
 - [ ] Modo debug desactivado en prod
 - [ ] Rate limiting activado
 - [ ] CORS configurado estrictamente
@@ -686,12 +686,12 @@ Antes de instalar un servidor MCP de terceros:
 - [ ] SBOM generado (SPDX 3 o CycloneDX 1.7)
 - [ ] Artefactos firmados (Sigstore/cosign)
 - [ ] Procedencia SLSA 1+ documentada
-- [ ] Dependencias fijadas en version exacta
+- [ ] Dependencias fijadas en versión exacta
 
 ### Monitoring
 
 - [ ] Logging de eventos de seguridad
-- [ ] Alertas sobre anomalias
+- [ ] Alertas sobre anomalías
 - [ ] Auditoria regular de accesos
 - [ ] Escaneo de vulnerabilidades periodico
 
@@ -718,6 +718,6 @@ Antes de instalar un servidor MCP de terceros:
 
 ---
 
-**Ultima actualizacion:** 2026-06
-**Version:** 1.2.0
+**Ultima actualización:** 2026-06
+**Versión:** 1.2.0
 **Autor:** The Bearded Bear

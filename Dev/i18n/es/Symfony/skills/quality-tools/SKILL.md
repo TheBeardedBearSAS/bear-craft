@@ -1,10 +1,10 @@
 ---
 name: quality-tools
-description: Herramientas de Calidad - Atoll Tourisme. Use when setting up quality tools or CI.
+description: Herramientas de Calidad. Use when setting up quality tools or CI.
 ---
 
-# Herramientas de Calidad - Atoll Tourisme
+# Herramientas de Calidad
 
-This skill provides guidelines and best practices.
+Este skill ofrece directrices y buenas prácticas.
 
-See ../../references/symfony/quality-tools.md for detailed documentation.
+Consulte ../../references/symfony/quality-tools.md para la documentación detallada.

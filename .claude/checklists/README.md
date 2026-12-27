@@ -1,4 +1,4 @@
-# Checklists Claude Code - Atoll Tourisme
+# Checklists Claude Code
 
 > Checklists pour garantir la qualité et la sécurité du code
 
@@ -19,7 +19,7 @@ Ce dossier contient 4 checklists essentielles pour le workflow de développement
 
 **Vérifications automatiques:**
 - ✅ Tests passent (unitaires + intégration + Behat)
-- ✅ PHPStan niveau 8 (0 erreurs)
+- ✅ PHPStan niveau 10 (0 erreurs)
 - ✅ CS-Fixer (code formaté PSR-12)
 - ✅ Hadolint (Dockerfile valide)
 - ✅ Coverage ≥ 80%
@@ -195,7 +195,7 @@ git commit -m "refactor: renomme variable data"
 - [ ] SQL Injection impossible (Doctrine ORM)
 - [ ] Security headers (CSP, HSTS, X-Frame-Options)
 - [ ] HTTPS forcé
-- [ ] Mots de passe hashés (Bcrypt/Argon2)
+- [ ] Mots de passe hashés (Argon2id)
 - [ ] Rate limiting sur login
 - [ ] Pas de secrets committed
 
@@ -226,12 +226,12 @@ composer audit
 symfony security:check
 
 # Vérifier chiffrement BDD
-docker compose exec db mysql -u root -p atoll
+docker compose exec db mysql -u root -p acme
 SELECT nom FROM participant LIMIT 1;
 # Attendu: "enc:def502000..." (chiffré)
 
 # Tester headers sécurité
-curl -I https://atoll-tourisme.com
+curl -I https://example.com
 # Attendu: CSP, HSTS, X-Frame-Options, etc.
 ```
 
@@ -294,11 +294,11 @@ git push origin feature/my-feature
 - `service.md`, `value-object.md`, etc. → Utilisés dans `new-feature.md` phase 3
 
 ### Rules associées
-`.claude/rules/`:
-- `01-architecture-ddd.md` → Architecture DDD
-- `03-coding-standards.md` → Standards de code
-- `04-testing-tdd.md` → Stratégie TDD
-- `07-security-rgpd.md` → Sécurité et RGPD
+`.claude/references/symfony/`:
+- `architecture.md` → Architecture DDD
+- `coding-standards.md` → Standards de code
+- `testing.md` → Stratégie TDD
+- `security.md` → Sécurité et RGPD
 
 ---
 
@@ -388,7 +388,7 @@ Créer un cron pour nettoyage RGPD:
 
 ### TOUJOURS
 - ✅ Lancer les tests avant commit
-- ✅ PHPStan niveau 8 sans erreur
+- ✅ PHPStan niveau 10 sans erreur
 - ✅ Coverage ≥ 80%
 - ✅ Message commit conforme (Conventional Commits)
 

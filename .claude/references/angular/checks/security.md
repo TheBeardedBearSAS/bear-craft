@@ -18,7 +18,7 @@ Perform a comprehensive security audit of the Angular application.
 3. **Generated Report**
    - Security score
    - Vulnerabilities by severity
-   - Remediation steps
+   - Remédiation steps
 
 ## Security Checks
 

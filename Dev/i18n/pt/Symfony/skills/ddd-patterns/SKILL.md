@@ -1,10 +1,10 @@
 ---
 name: ddd-patterns
-description: Patterns DDD - Atoll Tourisme. Use when implementing DDD patterns.
+description: Padrões DDD. Use when implementing DDD patterns.
 ---
 
-# Patterns DDD - Atoll Tourisme
+# Padrões DDD
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/symfony/ddd-patterns.md for detailed documentation.
+Consulte ../../references/symfony/ddd-patterns.md para a documentação detalhada.

@@ -5,6 +5,6 @@ description: Herramientas React - Configuración y Optimización. Use when worki
 
 # Herramientas React - Configuración y Optimización
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/react/tooling.md for detailed documentation.
+Consulte ../../references/react/tooling.md para la documentación detallada.

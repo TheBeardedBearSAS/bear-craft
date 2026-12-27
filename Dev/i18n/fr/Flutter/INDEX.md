@@ -58,10 +58,10 @@ Méthodologie obligatoire avant codage :
 Clean Architecture pour Flutter :
 - Les 3 couches (Domain, Data, Presentation)
 - Structure de dossiers détaillée
-- Entities, Repositories, Use Cases
-- Models, DataSources
+- Entités, repositories, cas d'usage
+- Modèles, sources de données
 - BLoC pattern complet
-- Dependency Injection
+- Injection de dépendances
 - Exemples de code complets
 
 ### 03-coding-standards.md (24 KB)
@@ -78,11 +78,11 @@ Standards de code Dart/Flutter :
 
 ### 04-solid-principles.md (38 KB)
 Principes SOLID avec exemples Flutter :
-- S - Single Responsibility Principle
-- O - Open/Closed Principle
-- L - Liskov Substitution Principle
-- I - Interface Segregation Principle
-- D - Dependency Inversion Principle
+- S : principe de responsabilité unique (SRP)
+- O : principe ouvert/fermé (OCP)
+- L : principe de substitution de Liskov (LSP)
+- I : principe de ségrégation des interfaces (ISP)
+- D : principe d'inversion des dépendances (DIP)
 - Exemples concrets pour chaque principe
 - Widgets, BLoCs, repositories
 - Diagrammes de dépendances
@@ -100,24 +100,24 @@ Principes de simplicité :
 ### 06-tooling.md (10 KB)
 Outils et commandes :
 - Flutter CLI essentielles
-- Pub commands
+- Commandes pub
 - Docker pour Flutter
 - Makefile complet
 - FVM (Flutter Version Management)
 - Scripts utiles
 - CI/CD (GitHub Actions, GitLab CI)
-- VS Code configuration
+- Configuration de VS Code
 - DevTools
 
 ### 07-testing.md (19 KB)
 Stratégie de test complète :
 - Pyramide de tests (70% unit, 20% widget, 10% integration)
-- Unit tests (entities, use cases, BLoCs)
-- Widget tests
-- Integration tests
+- Tests unitaires (entités, cas d'usage, BLoCs)
+- Tests de widgets
+- Tests d'intégration
 - Golden tests
 - Mocking avec Mocktail
-- Test coverage
+- Couverture de tests
 - Bonnes pratiques (AAA pattern)
 
 ### 08-quality-tools.md
@@ -126,24 +126,24 @@ Outils de qualité :
 - DCM (Dart Code Metrics)
 - Very Good Analysis
 - Flutter Lints
-- Custom lint rules
-- CI/CD integration
-- Makefile targets
+- Règles de lint personnalisées
+- Intégration CI/CD
+- Cibles du Makefile
 
 ### 09-git-workflow.md
 Workflow Git :
 - Conventional Commits
-- Branch strategy (GitFlow)
-- Pre-commit hooks
+- Stratégie de branches (GitFlow)
+- Hooks de pre-commit
 - CI/CD
 - Commandes Git utiles
 
 ### 10-documentation.md
 Standards de documentation :
-- Dartdoc format
-- README.md structure
+- Format Dartdoc
+- Structure du README.md
 - CHANGELOG.md
-- API documentation
+- Documentation d'API
 - Exemples de documentation complète
 
 ### 11-security.md
@@ -154,18 +154,18 @@ Sécurité Flutter :
 - Obfuscation
 - HTTPS et certificate pinning
 - Validation des entrées
-- Authentication (JWT)
+- Authentification (JWT)
 - Permissions
 - Checklist sécurité
 
 ### 12-performance.md
 Optimisation des performances :
-- const widgets
-- ListView optimization
-- Images (caching, lazy loading)
+- Widgets const
+- Optimisation des ListView
+- Images (cache, lazy loading)
 - Éviter rebuilds
-- DevTools profiling
-- Lazy loading & code splitting
+- Profiling avec DevTools
+- Lazy loading et code splitting
 - Checklist performance
 
 ### 13-state-management.md
@@ -177,7 +177,7 @@ Patterns de state management :
 - Riverpod (recommandé)
 - BLoC (recommandé pour apps complexes)
 - Comparaison des patterns
-- Best practices
+- Bonnes pratiques
 - Recommandations par taille de projet
 
 ---
@@ -194,12 +194,12 @@ Templates de widgets :
 Template BLoC complet :
 - Events
 - States
-- BLoC class
+- Classe BLoC
 
 ### repository.md
 Template Repository :
-- Interface (Domain layer)
-- Implementation (Data layer)
+- Interface (couche domaine)
+- Implémentation (couche données)
 
 ### test-widget.md
 Template tests de widgets :
@@ -221,7 +221,7 @@ Template tests unitaires :
 
 ### pre-commit.md
 Checklist avant commit :
-- Code quality
+- Qualité du code
 - Tests
 - Documentation
 - Git
@@ -232,9 +232,9 @@ Checklist avant commit :
 ### new-feature.md
 Checklist nouvelle feature :
 - Analyse
-- Domain layer
-- Data layer
-- Presentation layer
+- Couche domaine
+- Couche données
+- Couche présentation
 - Integration
 - Documentation
 - Quality
@@ -249,7 +249,7 @@ Checklist refactoring sécurisé :
 ### security.md
 Checklist audit sécurité :
 - Données sensibles
-- API & Network
+- API et réseau
 - Authentication
 - Validation
 - Permissions
@@ -282,16 +282,16 @@ Checklist audit sécurité :
 
 **Sujets couverts** :
 - ✅ Architecture (Clean Architecture complète)
-- ✅ Coding standards (Effective Dart)
+- ✅ Standards de code (Effective Dart)
 - ✅ Principes de conception (SOLID, KISS, DRY, YAGNI)
-- ✅ Testing (Unit, Widget, Integration, Golden)
-- ✅ Tooling (CLI, Docker, Makefile, CI/CD)
-- ✅ Quality (Analyze, Linters, Metrics)
-- ✅ Git workflow (Conventional Commits, Branching)
+- ✅ Tests (unitaires, widgets, intégration, golden)
+- ✅ Outillage (CLI, Docker, Makefile, CI/CD)
+- ✅ Qualité (analyse, linters, métriques)
+- ✅ Workflow Git (Conventional Commits, branches)
 - ✅ Documentation (Dartdoc, README, CHANGELOG)
 - ✅ Sécurité (Storage, API keys, HTTPS, Auth)
 - ✅ Performance (Optimisations, Profiling)
-- ✅ State management (BLoC, Riverpod, Provider)
+- ✅ Gestion de l'état (BLoC, Riverpod, Provider)
 - ✅ Templates de code
 - ✅ Checklists pratiques
 
@@ -325,16 +325,16 @@ Lire `.claude/CLAUDE.md` au début de chaque session pour :
 - Structure modulaire (rules/, templates/, checklists/)
 - Workflow d'analyse obligatoire
 - Principes SOLID
-- Testing strategy
-- Git workflow
-- Documentation standards
+- Stratégie de tests
+- Workflow Git
+- Standards de documentation
 
 ### Spécificités Flutter
 - Clean Architecture (au lieu de Symfony architecture)
-- Widget composition
-- State management (BLoC, Riverpod)
-- const optimizations
-- DevTools profiling
+- Composition de widgets
+- Gestion de l'état (BLoC, Riverpod)
+- Optimisations const
+- Profiling avec DevTools
 - flutter_secure_storage
 - Material Design / Cupertino
 
@@ -342,7 +342,7 @@ Lire `.claude/CLAUDE.md` au début de chaque session pour :
 - Templates de code plus détaillés
 - Exemples plus nombreux
 - Checklists plus complètes
-- Decision trees (state management, architecture)
+- Arbres de décision (gestion de l'état, architecture)
 - Diagrammes de dépendances
 
 ---

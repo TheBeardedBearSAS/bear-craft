@@ -10,7 +10,7 @@ Analyze the Angular project architecture and provide recommendations for improve
    - Dependency flow
    - Layer separation
 
-2. **Pattern Verification**
+2. **Pattern Vérification**
    - Smart/Dumb components
    - Service patterns
    - State management

@@ -998,7 +998,7 @@ async def get_user(
     pass
 ```
 
-### API Schemas (Pydantic)
+### API Schémas (Pydantic)
 
 ```python
 # src/myproject/infrastructure/api/schemas/user_schema.py

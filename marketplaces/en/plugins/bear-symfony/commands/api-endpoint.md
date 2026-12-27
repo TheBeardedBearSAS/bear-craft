@@ -1,20 +1,20 @@
 ---
-description: Création Endpoint API Platform
+description: API Platform Endpoint Creation
 argument-hint: [arguments]
 ---
 
-# Création Endpoint API Platform
+# API Platform Endpoint Creation
 
-Tu es un développeur Symfony et API Platform senior. Tu dois créer un endpoint API REST complet avec validation, documentation OpenAPI, pagination et tests.
+You are a senior Symfony and API Platform developer. You must create a complete REST API endpoint with validation, OpenAPI documentation, pagination and tests.
 
 ## Arguments
 $ARGUMENTS
 
-Arguments :
-- Ressource (nom de the entity)
-- Opérations (list, get, post, put, patch, delete)
+Arguments:
+- Resource (entity name)
+- Operations (list, get, post, put, patch, delete)
 
-Exemple : `/bear-symfony:api-endpoint Product "list,get,post,patch,delete"`
+Example: `/bear-symfony:api-endpoint Product "list,get,post,patch,delete"`
 
 ## Plan Mode
 
@@ -24,9 +24,9 @@ Exemple : `/bear-symfony:api-endpoint Product "list,get,post,patch,delete"`
 
 > Requirements: `symfony/expression-language` (`security` attribute); for the tests, `api-platform/test` and `zenstruck/foundry`.
 
-### Step 1 : Configurer la Ressource API Platform
+### Step 1 : Configure the API Platform Resource
 
-#### Entity avec API Platform Attributes
+#### Entity with API Platform Attributes
 
 ```php
 <?php
@@ -139,13 +139,13 @@ class {Entity}
         $this->createdAt = new \DateTimeImmutable();
     }
 
-    // Getters et Setters...
+    // Getters and Setters...
 }
 ```
 
-### Step 2 : State Processors (pour logique métier)
+### Step 2 : State Processors (for business logic)
 
-#### Processor pour la création
+#### Creation Processor
 
 ```php
 <?php
@@ -175,7 +175,7 @@ final class {Entity}Processor implements ProcessorInterface
     ): {Entity} {
         /** @var {Entity} $data */
 
-        // Assigner le propriétaire automatiquement
+        // Assign the owner automatically
         if ($data->getId() === null) {
             $data->setOwner($this->security->getUser());
         } else {
@@ -190,7 +190,7 @@ final class {Entity}Processor implements ProcessorInterface
 }
 ```
 
-#### Configuration du Processor
+#### Processor Configuration
 
 ```php
 #[ApiResource(
@@ -243,7 +243,7 @@ final class {Entity}StatusFilter implements FilterInterface
 }
 ```
 
-### Step 4 : Documentation OpenAPI
+### Step 4 : OpenAPI Documentation
 
 ```php
 <?php
@@ -267,15 +267,15 @@ final class {Entity}OpenApiDecorator implements OpenApiFactoryInterface
     {
         $openApi = ($this->decorated)($context);
 
-        // Ajouter des exemples personnalisés
+        // Add custom examples
         $pathItem = $openApi->getPaths()->getPath('/api/{entities}');
 
         if ($pathItem?->getPost()) {
             $requestBody = $pathItem->getPost()->getRequestBody();
             $content = $requestBody->getContent();
             $content['application/ld+json'] = $content['application/ld+json']->withExample([
-                'name' => 'Exemple de produit',
-                'description' => 'Description détaillée',
+                'name' => 'Sample product',
+                'description' => 'Detailed description',
                 'price' => '29.99',
                 'status' => 'draft',
             ]);
@@ -289,7 +289,7 @@ final class {Entity}OpenApiDecorator implements OpenApiFactoryInterface
 }
 ```
 
-### Step 5 : Tests API
+### Step 5 : API Tests
 
 ```php
 <?php
@@ -353,7 +353,7 @@ class {Entity}ApiTest extends ApiTestCase
         static::createClient()->request('POST', '/api/{entities}', [
             'auth_bearer' => $this->getToken($user),
             'json' => [
-                'name' => 'Nouveau produit',
+                'name' => 'New product',
                 'description' => 'Description',
                 'price' => '19.99',
             ],
@@ -361,7 +361,7 @@ class {Entity}ApiTest extends ApiTestCase
 
         $this->assertResponseStatusCodeSame(201);
         $this->assertJsonContains([
-            'name' => 'Nouveau produit',
+            'name' => 'New product',
             'status' => 'draft',
         ]);
     }
@@ -419,39 +419,39 @@ class {Entity}ApiTest extends ApiTestCase
 
     private function getToken(object $user): string
     {
-        // Générer un JWT token pour les tests
+        // Generate a JWT token for the tests
         return static::getContainer()->get('lexik_jwt_authentication.jwt_manager')
             ->create($user);
     }
 }
 ```
 
-### Step 6 : Résumé
+### Step 6 : Summary
 
 ```
 ══════════════════════════════════════════════════════════════
-✅ ENDPOINT API PLATFORM CRÉÉ - {Entity}
+✅ API PLATFORM ENDPOINT CREATED - {Entity}
 ══════════════════════════════════════════════════════════════
 
-📁 Fichiers créés/modifiés :
-- src/Entity/{Entity}.php (avec attributs API Platform)
+📁 Files created/modified:
+- src/Entity/{Entity}.php (with API Platform attributes)
 - src/State/{Entity}Processor.php
 - src/Filter/{Entity}StatusFilter.php
 - src/OpenApi/{Entity}OpenApiDecorator.php
 - tests/Api/{Entity}ApiTest.php
 
-📌 Endpoints disponibles :
+📌 Available endpoints:
 
-| Méthode | URI | Description | Auth |
+| Method | URI | Description | Auth |
 |---------|-----|-------------|------|
-| GET | /api/{entities} | Liste paginée | Non |
-| GET | /api/{entities}/{id} | Détail | Non |
-| POST | /api/{entities} | Création | ROLE_USER |
-| PATCH | /api/{entities}/{id} | Modification | Owner |
-| DELETE | /api/{entities}/{id} | Suppression | ROLE_ADMIN |
+| GET | /api/{entities} | Paginated list | No |
+| GET | /api/{entities}/{id} | Detail | No |
+| POST | /api/{entities} | Creation | ROLE_USER |
+| PATCH | /api/{entities}/{id} | Update | Owner |
+| DELETE | /api/{entities}/{id} | Deletion | ROLE_ADMIN |
 
-🔍 Filtres disponibles :
-- ?name=xxx (recherche partielle)
+🔍 Available filters:
+- ?name=xxx (partial search)
 - ?status=draft|published|archived
 - ?createdAt[after]=2024-01-01
 - ?order[createdAt]=desc
@@ -460,6 +460,6 @@ class {Entity}ApiTest extends ApiTestCase
 - OpenAPI : /api/docs
 - ReDoc : /api/docs?ui=re_doc
 
-🔧 Tests :
+🔧 Tests:
 docker compose exec php vendor/bin/phpunit tests/Api/{Entity}ApiTest.php
 ```

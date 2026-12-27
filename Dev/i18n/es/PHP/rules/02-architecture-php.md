@@ -1,23 +1,23 @@
-# PHP Architecture - Clean Architecture & Modern Patterns
+# Arquitectura PHP - Clean Architecture y patrones modernos
 
-## Architectural Principles
+## Principios de arquitectura
 
-### 1. Clean Architecture Layers
+### 1. Capas de la Clean Architecture
 
-PHP applications should follow Clean Architecture with clear separation of concerns:
+Las aplicaciones PHP deben seguir la Clean Architecture con una separación clara de responsabilidades:
 
 ```
 src/
-├── Domain/                    # Core business logic (no dependencies)
-│   ├── Entity/                # Business entities
-│   ├── ValueObject/           # Immutable value types
-│   ├── Repository/            # Repository interfaces (contracts)
-│   ├── Service/               # Domain services
-│   ├── Event/                 # Domain events
-│   └── Exception/             # Domain exceptions
+├── Domain/                    # Lógica de negocio central (sin dependencias)
+│   ├── Entity/                # Entidades de negocio
+│   ├── ValueObject/           # Tipos de valor inmutables
+│   ├── Repository/            # Interfaces de repositorio (contratos)
+│   ├── Service/               # Servicios de dominio
+│   ├── Event/                 # Eventos de dominio
+│   └── Exception/             # Excepciones de dominio
 │
-├── Application/               # Use cases & orchestration
-│   ├── UseCase/               # Application use cases
+├── Application/               # Casos de uso y orquestación
+│   ├── UseCase/               # Casos de uso de la aplicación
 │   │   ├── User/
 │   │   │   ├── CreateUser/
 │   │   │   │   ├── CreateUserCommand.php
@@ -25,57 +25,57 @@ src/
 │   │   │   │   └── CreateUserResponse.php
 │   │   │   └── GetUser/
 │   │   └── Order/
-│   ├── DTO/                   # Data Transfer Objects
-│   ├── Service/               # Application services
-│   └── Exception/             # Application exceptions
+│   ├── DTO/                   # Objetos de transferencia de datos
+│   ├── Service/               # Servicios de aplicación
+│   └── Exception/             # Excepciones de aplicación
 │
-├── Infrastructure/            # External concerns
-│   ├── Persistence/           # Database implementations
-│   │   ├── Doctrine/          # Doctrine ORM repositories
-│   │   └── PDO/               # Raw PDO repositories
-│   ├── Http/                  # HTTP client implementations
-│   ├── Mailer/                # Email service implementations
-│   ├── Cache/                 # Cache implementations
-│   └── Queue/                 # Queue implementations
+├── Infrastructure/            # Aspectos externos
+│   ├── Persistence/           # Implementaciones de base de datos
+│   │   ├── Doctrine/          # Repositorios Doctrine ORM
+│   │   └── PDO/               # Repositorios PDO nativos
+│   ├── Http/                  # Implementaciones de cliente HTTP
+│   ├── Mailer/                # Implementaciones del servicio de correo
+│   ├── Cache/                 # Implementaciones de caché
+│   └── Queue/                 # Implementaciones de colas
 │
-└── Presentation/              # UI & API layer
-    ├── Controller/            # HTTP controllers
-    ├── Console/               # CLI commands
-    ├── Api/                   # API endpoints
+└── Presentation/              # Capa de interfaz de usuario y API
+    ├── Controller/            # Controladores HTTP
+    ├── Console/               # Comandos CLI
+    ├── Api/                   # Endpoints de la API
     │   ├── v1/
     │   └── v2/
-    └── Middleware/            # HTTP middleware
+    └── Middleware/            # Middleware HTTP
 ```
 
-### 2. Dependency Rule
+### 2. Regla de dependencia
 
 ```
 ┌─────────────────────────────────────────────────────┐
 │                   Presentation                       │
 │              (Controllers, Console)                  │
 └────────────────────────┬────────────────────────────┘
-                         │ depends on
+                         │ depende de
 ┌────────────────────────▼────────────────────────────┐
 │                   Infrastructure                     │
 │         (Doctrine, PDO, HTTP Clients)                │
 └────────────────────────┬────────────────────────────┘
-                         │ depends on
+                         │ depende de
 ┌────────────────────────▼────────────────────────────┐
 │                    Application                       │
 │           (Use Cases, Services, DTOs)                │
 └────────────────────────┬────────────────────────────┘
-                         │ depends on
+                         │ depende de
 ┌────────────────────────▼────────────────────────────┐
 │                      Domain                          │
 │     (Entities, Value Objects, Interfaces)            │
 └─────────────────────────────────────────────────────┘
 ```
 
-**CRITICAL**: Dependencies MUST flow inward only. Domain has NO external dependencies.
+**CRÍTICO**: las dependencias DEBEN apuntar solo hacia dentro. El Domain NO tiene ninguna dependencia externa.
 
-## Domain Layer
+## Capa Domain
 
-### Entity Design
+### Diseño de entidades
 
 ```php
 <?php
@@ -122,7 +122,7 @@ final class User
     public function activate(): void
     {
         if ($this->status !== UserStatus::PENDING) {
-            throw new InvalidUserStateException('Only pending users can be activated');
+            throw new InvalidUserStateException('Solo se pueden activar los usuarios pendientes');
         }
 
         $this->status = UserStatus::ACTIVE;
@@ -256,7 +256,7 @@ final readonly class UserId
 }
 ```
 
-### Repository Interface (Domain)
+### Interfaz de Repository (Domain)
 
 ```php
 <?php
@@ -286,9 +286,9 @@ interface UserRepositoryInterface
 }
 ```
 
-## Application Layer
+## Capa Application
 
-### Use Case Pattern (Command/Handler)
+### Patrón Use Case (Command/Handler)
 
 ```php
 <?php
@@ -331,19 +331,19 @@ final readonly class CreateUserHandler
     {
         $email = Email::fromString($command->email);
 
-        // Check if user exists
+        // Comprobar si el usuario existe
         if ($this->userRepository->findByEmail($email) !== null) {
             throw new UserAlreadyExistsException($email);
         }
 
-        // Create user
+        // Crear el usuario
         $user = User::create(
             id: $this->userRepository->nextIdentity(),
             email: $email,
             name: $command->name,
         );
 
-        // Save
+        // Guardar
         $this->userRepository->save($user);
 
         return new CreateUserResponse(
@@ -372,7 +372,7 @@ final readonly class CreateUserResponse
 }
 ```
 
-### Query Pattern
+### Patrón Query
 
 ```php
 <?php
@@ -426,9 +426,9 @@ final readonly class GetUserHandler
 }
 ```
 
-## Infrastructure Layer
+## Capa Infrastructure
 
-### Doctrine Repository Implementation
+### Implementación del Repository Doctrine
 
 ```php
 <?php
@@ -488,9 +488,9 @@ final class DoctrineUserRepository implements UserRepositoryInterface
 }
 ```
 
-## Presentation Layer
+## Capa Presentation
 
-### Controller (Framework-Agnostic)
+### Controlador (independiente del framework)
 
 ```php
 <?php
@@ -538,9 +538,9 @@ final readonly class UserController
 }
 ```
 
-## Domain Events
+## Eventos de dominio
 
-The Domain publishes facts; the Application layer reacts, through a port rather than an Infrastructure class.
+El Domain publica hechos; la capa Application reacciona, a través de un puerto y no de una clase de Infrastructure.
 
 ```php
 <?php
@@ -551,7 +551,7 @@ namespace App\Domain\Event;
 
 use App\Domain\ValueObject\UserId;
 
-// Domain: an immutable past fact
+// Domain: un hecho pasado e inmutable
 final readonly class UserCreatedEvent implements DomainEvent
 {
     public function __construct(
@@ -590,27 +590,27 @@ final readonly class SendWelcomeEmailOnUserCreated
 }
 ```
 
-## Modern PHP Project Structure
+## Estructura de un proyecto PHP moderno
 
-### Standard PHP Package Structure
+### Estructura estándar de un paquete PHP
 
 ```
 project/
-├── public/                    # Document root
-│   └── index.php              # Single entry point
+├── public/                    # Raíz de documentos
+│   └── index.php              # Punto de entrada único
 │
-├── src/                       # Application source code
+├── src/                       # Código fuente de la aplicación
 │   ├── Domain/
 │   ├── Application/
 │   ├── Infrastructure/
 │   └── Presentation/
 │
-├── config/                    # Configuration files
-│   ├── services.php           # DI container config
-│   ├── routes.php             # Route definitions
-│   └── packages/              # Package-specific config
+├── config/                    # Archivos de configuración
+│   ├── services.php           # Configuración del contenedor de dependencias
+│   ├── routes.php             # Definición de rutas
+│   └── packages/              # Configuración específica por paquete
 │
-├── tests/                     # Test suite
+├── tests/                     # Suite de tests
 │   ├── Unit/
 │   │   ├── Domain/
 │   │   └── Application/
@@ -619,38 +619,38 @@ project/
 │   └── Functional/
 │       └── Presentation/
 │
-├── var/                       # Generated files (gitignored)
+├── var/                       # Archivos generados (ignorados por git)
 │   ├── cache/
 │   └── log/
 │
-├── vendor/                    # Composer dependencies
+├── vendor/                    # Dependencias de Composer
 │
-├── composer.json              # Dependency management
-├── phpunit.xml                # PHPUnit configuration
-├── phpstan.neon               # PHPStan configuration
-└── .php-cs-fixer.php          # PHP-CS-Fixer config
+├── composer.json              # Gestión de dependencias
+├── phpunit.xml                # Configuración de PHPUnit
+├── phpstan.neon               # Configuración de PHPStan
+└── .php-cs-fixer.php          # Configuración de PHP-CS-Fixer
 ```
 
-## Design Patterns
+## Patrones de diseño
 
-### Repository Pattern
+### Patrón Repository
 
 ```php
-// Domain defines the contract
+// El Domain define el contrato
 interface OrderRepositoryInterface
 {
     public function find(OrderId $id): ?Order;
     public function save(Order $order): void;
 }
 
-// Infrastructure provides implementation
+// La Infrastructure proporciona la implementación
 final class DoctrineOrderRepository implements OrderRepositoryInterface
 {
-    // Implementation details hidden from domain
+    // Detalles de implementación ocultos al Domain
 }
 ```
 
-### Factory Pattern
+### Patrón Factory
 
 ```php
 <?php
@@ -690,7 +690,7 @@ final class OrderFactory
 }
 ```
 
-### Strategy Pattern
+### Patrón Strategy
 
 ```php
 <?php
@@ -734,15 +734,15 @@ final readonly class BulkPricing implements PricingStrategyInterface
 }
 ```
 
-## Architecture Checklist
+## Checklist de arquitectura
 
-- [ ] Domain layer has NO external dependencies
-- [ ] Application layer only depends on Domain
-- [ ] Infrastructure implements interfaces from Domain
-- [ ] Presentation depends on Application (not Domain directly)
-- [ ] Entities have private setters and factory methods
-- [ ] Value Objects are immutable (readonly classes)
-- [ ] Repository interfaces are in Domain layer
-- [ ] DTOs are used for data transfer, not entities
-- [ ] Use Cases follow single responsibility
-- [ ] Dependencies are injected, not created internally
+- [ ] La capa Domain NO tiene ninguna dependencia externa
+- [ ] La capa Application depende únicamente del Domain
+- [ ] La Infrastructure implementa las interfaces del Domain
+- [ ] La Presentation depende de la Application (no directamente del Domain)
+- [ ] Las entidades tienen setters privados y métodos de fábrica
+- [ ] Los Value Objects son inmutables (clases readonly)
+- [ ] Las interfaces de Repository están en la capa Domain
+- [ ] Para transferir datos se usan DTO, no entidades
+- [ ] Los Use Cases siguen el principio de responsabilidad única
+- [ ] Las dependencias se inyectan, no se crean internamente

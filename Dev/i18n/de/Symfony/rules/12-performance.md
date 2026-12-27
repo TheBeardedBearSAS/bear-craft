@@ -1,4 +1,4 @@
-# Performance & Optimierung - Atoll Tourisme
+# Performance & Optimierung
 
 ## Übersicht
 
@@ -860,7 +860,7 @@ make test-integration
 docker-compose exec redis redis-cli info stats | grep keyspace
 
 # Slow Query Log
-docker-compose exec postgres psql -U atoll -c "SELECT * FROM pg_stat_statements ORDER BY total_time DESC LIMIT 10"
+docker-compose exec postgres psql -U acme -c "SELECT * FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10"
 ```
 
 ---

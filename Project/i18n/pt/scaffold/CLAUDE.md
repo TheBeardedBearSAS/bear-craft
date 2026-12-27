@@ -1,14 +1,14 @@
 # Projeto
 
-## Technical stack
+## Stack técnico
 
 ```yaml
 {{STACK_BLOCK}}
 ```
 
-## Code quality
+## Qualidade do código
 
-- Tests > 80% coverage
+- Testes > 80% de cobertura
 
 {{QUALITY_BLOCK}}
 

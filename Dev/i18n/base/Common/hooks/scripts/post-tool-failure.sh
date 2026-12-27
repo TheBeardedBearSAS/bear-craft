@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# PostToolUseFailure : journalise l'échec d'un outil et, quand une piste de
-# récupération est connue, la transmet au modèle (hookSpecificOutput.additionalContext).
-# Les messages ci-dessous s'adressent au modèle et aux journaux : en anglais, quelle
-# que soit la langue d'installation.
+# PostToolUseFailure: logs a tool failure and, when a recovery hint is
+# known, passes it to the model (hookSpecificOutput.additionalContext).
+# The messages below are meant for the model and the logs: in English, whatever
+# the installation language.
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"
@@ -16,7 +16,7 @@ CWD=$(hook_get cwd)
 
 has() { printf '%s' "$ERROR" | grep -qiE -e "$1"; }
 
-# Piste de récupération (vide = aucune) selon l'outil et le message d'erreur.
+# Recovery hint (empty = none) based on the tool and the error message.
 recovery_hint() {
   case "$TOOL" in
     Bash)

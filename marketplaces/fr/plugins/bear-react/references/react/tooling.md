@@ -1,6 +1,6 @@
 # Tooling React - Configuration et Optimisation
 
-## Build Tools
+## Outils de build
 
 ### Vite - Recommandé pour Nouveaux Projets
 
@@ -82,7 +82,7 @@ export default defineConfig({
 });
 ```
 
-#### .env Files
+#### Fichiers .env
 
 ```bash
 # .env.development
@@ -93,7 +93,7 @@ VITE_FEATURE_NEW_DASHBOARD=true
 VITE_API_BASE_URL=https://api.production.com
 VITE_FEATURE_NEW_DASHBOARD=false
 
-# .env.local (gitignored; VITE_* values are still public in the bundle)
+# .env.local (ignoré par git ; les valeurs VITE_* restent publiques dans le bundle)
 VITE_API_KEY=public-key-here
 ```
 
@@ -133,7 +133,7 @@ cd my-app
 ```javascript
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // React strict mode
+  // Mode strict de React
   reactStrictMode: true,
 
   // Optimisation des images
@@ -274,13 +274,13 @@ yarn build
 yarn test
 ```
 
-## Docker Configuration
+## Configuration Docker
 
-### Dockerfile (Multi-stage Build)
+### Dockerfile (build multi-étapes)
 
 ```dockerfile
 # Dockerfile
-# Stage 1: Dependencies
+# Étape 1 : dépendances
 FROM node:22-alpine AS deps
 WORKDIR /app
 
@@ -291,7 +291,7 @@ COPY package.json pnpm-lock.yaml ./
 RUN npm install -g pnpm@latest
 RUN pnpm install --frozen-lockfile
 
-# Stage 2: Builder
+# Étape 2 : build
 FROM node:22-alpine AS builder
 WORKDIR /app
 
@@ -299,7 +299,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Build arguments
+# Arguments de build
 ARG VITE_API_BASE_URL
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 
@@ -307,7 +307,7 @@ ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 RUN npm install -g pnpm@latest
 RUN pnpm build
 
-# Stage 3: Runner (Production)
+# Étape 3 : exécution (production)
 FROM nginx:alpine AS runner
 
 # Copier la config nginx
@@ -346,7 +346,7 @@ http {
                application/x-javascript application/xml+rss
                application/json application/javascript;
 
-    # Cache headers
+    # En-têtes de cache
     map $sent_http_content_type $expires {
         default                    off;
         text/html                  epoch;
@@ -372,12 +372,12 @@ http {
         gzip on;
         gzip_vary on;
 
-        # SPA routing
+        # Routage SPA
         location / {
             try_files $uri $uri/ /index.html;
         }
 
-        # Cache static assets
+        # Mise en cache des ressources statiques
         location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
             expires 1y;
             add_header Cache-Control "public, immutable";
@@ -472,7 +472,7 @@ NPM = pnpm
 BLUE = \033[0;34m
 GREEN = \033[0;32m
 YELLOW = \033[0;33m
-NC = \033[0m # No Color
+NC = \033[0m # Sans couleur
 
 .PHONY: help
 help: ## Afficher l'aide
@@ -665,9 +665,9 @@ make docker-logs  # Voir les logs
 make ci           # Pipeline complète
 ```
 
-## Build Optimization
+## Optimisation du build
 
-### Code Splitting
+### Découpage du code (code splitting)
 
 ```typescript
 // Lazy loading des routes
@@ -693,7 +693,7 @@ export const App = () => {
 };
 ```
 
-### Bundle Analysis
+### Analyse du bundle
 
 ```bash
 # Installer le plugin

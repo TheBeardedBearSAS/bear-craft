@@ -393,7 +393,7 @@ Animated.timing(fadeAnim, {
 
 ```bash
 # Expo managed — Worklets géré automatiquement
-npx expo install react-native-reanimated  # installe la version du SDK (4.7.1 pour le SDK 58)
+npx expo install react-native-reanimated react-native-worklets  # installe la version du SDK (4.7.1 pour le SDK 58)
 
 # Bare React Native — installer les deux packages + mettre à jour babel.config.js
 # Aligner les versions : Reanimated 4.7.x -> worklets 0.13.x (Expo SDK 58), 4.8.x -> 0.14.x, 4.9.x -> 0.15.x
@@ -402,8 +402,9 @@ npm install react-native-reanimated react-native-worklets
 ```
 
 ```typescript
-// hooks/useAnimatedValue.ts
-import { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+// components/AnimatedBox.tsx
+import { Button, StyleSheet, View } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 
 export const AnimatedBox = () => {
   const offset = useSharedValue(0);
@@ -421,10 +422,14 @@ export const AnimatedBox = () => {
   return (
     <View>
       <Animated.View style={[styles.box, animatedStyles]} />
-      <Button onPress={handlePress}>Move</Button>
+      <Button title="Move" onPress={handlePress} />
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  box: { width: 100, height: 100, backgroundColor: 'tomato' },
+});
 ```
 
 ### 3. LayoutAnimation

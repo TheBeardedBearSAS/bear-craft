@@ -1,43 +1,43 @@
-# Exemples de Value Objects - Atoll Tourisme
+# Value Object Examples
 
-## Vue d'ensemble
+## Overview
 
-Ce document présente des **implémentations complètes** de Value Objects pour le projet Atoll Tourisme.
+This document presents **complete implementations** of Value Objects for the Acme Travel project.
 
-> **Références:**
-> - `.claude/references/symfony/ddd-patterns.md` - Patterns DDD
+> **References:**
+> - `.claude/references/symfony/ddd-patterns.md` - DDD patterns
 > - `.claude/references/symfony/architecture.md` - Architecture
-> - `.claude/examples/clean-architecture-structure.md` - Structure complète
+> - `.claude/examples/clean-architecture-structure.md` - Complete structure
 
 ---
 
-## Table des matières
+## Table of Contents
 
-1. [Principes des Value Objects](#principes-des-value-objects)
-2. [Money (Argent)](#money-argent)
+1. [Value Object Principles](#value-object-principles)
+2. [Money](#money)
 3. [Email](#email)
-4. [PhoneNumber (Téléphone français)](#phonenumber-téléphone-français)
-5. [DateRange (Période)](#daterange-période)
-6. [PersonName (Nom de personne)](#personname-nom-de-personne)
-7. [PostalAddress (Adresse postale)](#postaladdress-adresse-postale)
-8. [SlugValue (URL SEO)](#slugvalue-url-seo)
+4. [PhoneNumber (French phone number)](#phonenumber-french-phone-number)
+5. [DateRange (Period)](#daterange-period)
+6. [PersonName](#personname)
+7. [PostalAddress](#postaladdress)
+8. [SlugValue (SEO URL)](#slugvalue-seo-url)
 9. [ReservationId (Identity VO)](#reservationid-identity-vo)
 10. [ReservationStatus (Enum VO)](#reservationstatus-enum-vo)
 
 ---
 
-## Principes des Value Objects
+## Value Object Principles
 
-### Caractéristiques obligatoires
+### Mandatory Characteristics
 
-1. **Immutabilité:** `readonly` class ou propriétés `private readonly`
-2. **Validation:** Dans le constructeur (throw exception si invalide)
-3. **Égalité par valeur:** Méthode `equals()`
-4. **Named constructors:** Méthodes statiques `fromString()`, `fromInt()`, etc.
-5. **Pas d'identité:** Pas de `$id`
-6. **Remplaçable:** Créer nouveau VO au lieu de modifier
+1. **Immutability:** `readonly` class or `private readonly` properties
+2. **Validation:** In the constructor (throw an exception if invalid)
+3. **Equality by value:** `equals()` method
+4. **Named constructors:** Static methods `fromString()`, `fromInt()`, etc.
+5. **No identity:** No `$id`
+6. **Replaceable:** Create a new VO instead of modifying
 
-### Template de base
+### Base Template
 
 ```php
 <?php
@@ -85,16 +85,16 @@ final readonly class ExampleValueObject
 
 ---
 
-## Money (Argent)
+## Money
 
-**Localisation:** `src/Domain/Reservation/ValueObject/Money.php`
+**Location:** `src/Domain/Reservation/ValueObject/Money.php`
 
-**Usage:** Montants monétaires avec précision (centimes).
+**Usage:** Monetary amounts with precision (cents).
 
-**Règles:**
-- Stockage en centimes (int) pour éviter les erreurs de float
+**Rules:**
+- Stored in cents (int) to avoid float errors
 - Immutable
-- Opérations mathématiques retournent nouveau Money
+- Mathematical operations return a new Money
 
 ```php
 <?php
@@ -243,25 +243,25 @@ final readonly class Money
 }
 ```
 
-**Exemples d'utilisation:**
+**Usage examples:**
 
 ```php
-// Création
+// Creation
 $price = Money::fromEuros(149.99);
 $discount = Money::fromEuros(15.00);
 
-// Opérations
+// Operations
 $total = $price->subtract($discount); // 134.99 EUR
 
-// Calcul remise 10%
+// 10% discount calculation
 $discounted = $total->multiply(0.9); // 121.49 EUR
 
-// Comparaison
+// Comparison
 if ($total->isGreaterThan(Money::fromEuros(100))) {
-    // Offre spéciale
+    // Special offer
 }
 
-// Division (prix par participant)
+// Division (price per participant)
 $pricePerPerson = $total->divide(4); // 33.72 EUR
 ```
 
@@ -269,9 +269,9 @@ $pricePerPerson = $total->divide(4); // 33.72 EUR
 
 ## Email
 
-**Localisation:** `src/Domain/Shared/ValueObject/Email.php`
+**Location:** `src/Domain/Shared/ValueObject/Email.php`
 
-**Usage:** Adresse email avec validation.
+**Usage:** Email address with validation.
 
 ```php
 <?php
@@ -291,7 +291,7 @@ final readonly class Email
             );
         }
 
-        // Validation supplémentaire: longueur
+        // Additional validation: length
         if (strlen($value) > 255) {
             throw new \InvalidArgumentException('Email address too long (max 255 characters)');
         }
@@ -299,7 +299,7 @@ final readonly class Email
 
     public static function fromString(string $email): self
     {
-        // Normalisation: lowercase + trim
+        // Normalization: lowercase + trim
         return new self(strtolower(trim($email)));
     }
 
@@ -330,7 +330,7 @@ final readonly class Email
 }
 ```
 
-**Exemples d'utilisation:**
+**Usage examples:**
 
 ```php
 $email = Email::fromString('  Contact@Example.COM  ');
@@ -339,22 +339,22 @@ echo $email->getDomain(); // example.com
 echo $email->getLocalPart(); // contact
 
 $email2 = Email::fromString('contact@example.com');
-$email->equals($email2); // true (normalisé)
+$email->equals($email2); // true (normalized)
 ```
 
 ---
 
-## PhoneNumber (Téléphone français)
+## PhoneNumber (French phone number)
 
-**Localisation:** `src/Domain/Shared/ValueObject/PhoneNumber.php`
+**Location:** `src/Domain/Shared/ValueObject/PhoneNumber.php`
 
-**Usage:** Numéro de téléphone français (mobile ou fixe).
+**Usage:** French phone number (mobile or landline).
 
-**Formats acceptés:**
+**Accepted formats:**
 - `0612345678` (mobile)
-- `0143567890` (fixe)
+- `0143567890` (landline)
 - `+33612345678` (international)
-- `06 12 34 56 78` (espaces)
+- `06 12 34 56 78` (spaces)
 
 ```php
 <?php
@@ -375,7 +375,7 @@ final readonly class PhoneNumber
 
     public static function fromString(string $phone): self
     {
-        // Normalisation: supprime espaces, points, tirets
+        // Normalization: removes spaces, dots, hyphens
         $normalized = preg_replace('/[\s\.\-]/', '', trim($phone));
 
         return new self($normalized);
@@ -407,14 +407,14 @@ final readonly class PhoneNumber
     {
         $number = $this->value;
 
-        // Convertir vers format international
+        // Convert to international format
         if (str_starts_with($number, '0')) {
             $number = '+33' . substr($number, 1);
         } elseif (str_starts_with($number, '00')) {
             $number = '+' . substr($number, 2);
         }
 
-        // Formater avec espaces
+        // Format with spaces
         return preg_replace('/(\+33)([1-9])(\d{2})(\d{2})(\d{2})(\d{2})/', '$1 $2 $3 $4 $5 $6', $number);
     }
 
@@ -425,14 +425,14 @@ final readonly class PhoneNumber
     {
         $number = $this->value;
 
-        // Convertir vers format national
+        // Convert to national format
         if (str_starts_with($number, '+33')) {
             $number = '0' . substr($number, 3);
         } elseif (str_starts_with($number, '0033')) {
             $number = '0' . substr($number, 4);
         }
 
-        // Formater avec espaces
+        // Format with spaces
         return preg_replace('/(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/', '$1 $2 $3 $4 $5', $number);
     }
 
@@ -440,14 +440,14 @@ final readonly class PhoneNumber
     {
         $number = $this->value;
 
-        // Convertir vers format national
+        // Convert to national format
         if (str_starts_with($number, '+33')) {
             $number = '0' . substr($number, 3);
         } elseif (str_starts_with($number, '0033')) {
             $number = '0' . substr($number, 4);
         }
 
-        // Mobile: 06 ou 07
+        // Mobile: 06 or 07
         return str_starts_with($number, '06') || str_starts_with($number, '07');
     }
 
@@ -458,7 +458,7 @@ final readonly class PhoneNumber
 }
 ```
 
-**Exemples d'utilisation:**
+**Usage examples:**
 
 ```php
 $phone = PhoneNumber::fromString('06 12 34 56 78');
@@ -468,16 +468,16 @@ echo $phone->toInternationalFormat(); // +33 6 12 34 56 78
 $phone->isMobile(); // true
 
 $phone2 = PhoneNumber::fromString('+33143567890');
-$phone2->isMobile(); // false (fixe: 01)
+$phone2->isMobile(); // false (landline: 01)
 ```
 
 ---
 
-## DateRange (Période)
+## DateRange (Period)
 
-**Localisation:** `src/Domain/Catalog/ValueObject/DateRange.php`
+**Location:** `src/Domain/Catalog/ValueObject/DateRange.php`
 
-**Usage:** Période avec date début et fin (séjour, réservation).
+**Usage:** Period with a start date and an end date (trip, booking).
 
 ```php
 <?php
@@ -585,7 +585,7 @@ final readonly class DateRange
     public function __toString(): string
     {
         return sprintf(
-            'Du %s au %s (%d jours)',
+            'From %s to %s (%d days)',
             $this->start->format('d/m/Y'),
             $this->end->format('d/m/Y'),
             $this->getDurationDays()
@@ -594,32 +594,32 @@ final readonly class DateRange
 }
 ```
 
-**Exemples d'utilisation:**
+**Usage examples:**
 
 ```php
-// Créer un séjour du 15 au 22 juillet 2025
+// Create a trip from 15 to 22 July 2025
 $period = DateRange::fromStrings('2025-07-15', '2025-07-22');
 echo $period->getDurationDays(); // 7
 
-// Vérifier si une date est dans la période
+// Check whether a date falls within the period
 $checkDate = new \DateTimeImmutable('2025-07-18');
 $period->contains($checkDate); // true
 
-// Vérifier chevauchement de périodes
+// Check whether periods overlap
 $otherPeriod = DateRange::fromStrings('2025-07-20', '2025-07-27');
 $period->overlaps($otherPeriod); // true
 
-// Créer période de 7 jours
+// Create a 7-day period
 $week = DateRange::fromStartAndDuration(new \DateTimeImmutable('2025-07-15'), 7);
 ```
 
 ---
 
-## PersonName (Nom de personne)
+## PersonName
 
-**Localisation:** `src/Domain/Shared/ValueObject/PersonName.php`
+**Location:** `src/Domain/Shared/ValueObject/PersonName.php`
 
-**Usage:** Nom complet (prénom + nom de famille).
+**Usage:** Full name (first name + last name).
 
 ```php
 <?php
@@ -704,7 +704,7 @@ final readonly class PersonName
 }
 ```
 
-**Exemples d'utilisation:**
+**Usage examples:**
 
 ```php
 $name = PersonName::fromParts('Jean', 'Dupont');
@@ -718,11 +718,11 @@ echo $name2->getLastName(); // MARTIN
 
 ---
 
-## PostalAddress (Adresse postale)
+## PostalAddress
 
-**Localisation:** `src/Domain/Shared/ValueObject/PostalAddress.php`
+**Location:** `src/Domain/Shared/ValueObject/PostalAddress.php`
 
-**Usage:** Adresse postale complète.
+**Usage:** Complete postal address.
 
 ```php
 <?php
@@ -770,7 +770,7 @@ final readonly class PostalAddress
             throw new \InvalidArgumentException('City cannot be empty');
         }
 
-        // Validation code postal français (5 chiffres)
+        // French postal code validation (5 digits)
         if ($this->country === 'France' && !preg_match('/^\d{5}$/', $this->postalCode)) {
             throw new \InvalidArgumentException(
                 sprintf('Invalid French postal code: %s', $this->postalCode)
@@ -824,7 +824,7 @@ final readonly class PostalAddress
 }
 ```
 
-**Exemples d'utilisation:**
+**Usage examples:**
 
 ```php
 $address = PostalAddress::create(
@@ -841,11 +841,11 @@ echo $address->getFullAddress();
 
 ---
 
-## SlugValue (URL SEO)
+## SlugValue (SEO URL)
 
-**Localisation:** `src/Domain/Catalog/ValueObject/SlugValue.php`
+**Location:** `src/Domain/Catalog/ValueObject/SlugValue.php`
 
-**Usage:** URL SEO-friendly pour séjours.
+**Usage:** SEO-friendly URL for trips.
 
 ```php
 <?php
@@ -885,19 +885,19 @@ final readonly class SlugValue
 
     private static function slugify(string $text): string
     {
-        // Translitération des caractères accentués
+        // Transliteration of accented characters
         $text = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
 
         // Lowercase
         $text = strtolower($text);
 
-        // Remplace espaces et caractères spéciaux par des tirets
+        // Replaces spaces and special characters with hyphens
         $text = preg_replace('/[^a-z0-9]+/', '-', $text);
 
-        // Supprime tirets multiples
+        // Removes repeated hyphens
         $text = preg_replace('/-+/', '-', $text);
 
-        // Supprime tirets en début/fin
+        // Removes leading/trailing hyphens
         return trim($text, '-');
     }
 
@@ -935,14 +935,14 @@ final readonly class SlugValue
 }
 ```
 
-**Exemples d'utilisation:**
+**Usage examples:**
 
 ```php
-// Depuis un titre
+// From a title
 $slug = SlugValue::fromTitle('Séjour Ski à Chamonix - Février 2025');
 echo $slug->getValue(); // sejour-ski-a-chamonix-fevrier-2025
 
-// Depuis un slug existant
+// From an existing slug
 $slug2 = SlugValue::fromString('sejour-ski-a-chamonix-fevrier-2025');
 $slug->equals($slug2); // true
 ```
@@ -951,9 +951,9 @@ $slug->equals($slug2); // true
 
 ## ReservationId (Identity VO)
 
-**Localisation:** `src/Domain/Reservation/ValueObject/ReservationId.php`
+**Location:** `src/Domain/Reservation/ValueObject/ReservationId.php`
 
-**Usage:** Identifiant unique de réservation (UUID).
+**Usage:** Unique booking identifier (UUID).
 
 ```php
 <?php
@@ -1003,14 +1003,14 @@ final readonly class ReservationId
 }
 ```
 
-**Exemples d'utilisation:**
+**Usage examples:**
 
 ```php
-// Générer nouvel ID
+// Generate a new ID
 $id = ReservationId::generate();
 echo $id->getValue(); // 550e8400-e29b-41d4-a716-446655440000
 
-// Depuis string existant
+// From an existing string
 $id2 = ReservationId::fromString('550e8400-e29b-41d4-a716-446655440000');
 $id->equals($id2); // true
 ```
@@ -1019,9 +1019,9 @@ $id->equals($id2); // true
 
 ## ReservationStatus (Enum VO)
 
-**Localisation:** `src/Domain/Reservation/ValueObject/ReservationStatus.php`
+**Location:** `src/Domain/Reservation/ValueObject/ReservationStatus.php`
 
-**Usage:** Statut de réservation (EN_ATTENTE, CONFIRMEE, ANNULEE, TERMINEE).
+**Usage:** Booking status (EN_ATTENTE, CONFIRMEE, ANNULEE, TERMINEE).
 
 ```php
 <?php
@@ -1070,10 +1070,10 @@ enum ReservationStatus: string
     public function getLabel(): string
     {
         return match ($this) {
-            self::EN_ATTENTE => 'En attente de confirmation',
-            self::CONFIRMEE => 'Confirmée',
-            self::ANNULEE => 'Annulée',
-            self::TERMINEE => 'Terminée',
+            self::EN_ATTENTE => 'Awaiting confirmation',
+            self::CONFIRMEE => 'Confirmed',
+            self::ANNULEE => 'Cancelled',
+            self::TERMINEE => 'Completed',
         };
     }
 
@@ -1089,13 +1089,13 @@ enum ReservationStatus: string
 }
 ```
 
-**Exemples d'utilisation:**
+**Usage examples:**
 
 ```php
 $status = ReservationStatus::EN_ATTENTE;
 
 echo $status->value; // 'en_attente'
-echo $status->getLabel(); // 'En attente de confirmation'
+echo $status->getLabel(); // 'Awaiting confirmation'
 echo $status->getBadgeColor(); // 'warning'
 
 $status->canBeConfirmed(); // true
@@ -1111,19 +1111,19 @@ if ($status->canBeConfirmed()) {
 
 ## Checklist Value Object
 
-Avant de créer un nouveau Value Object:
+Before creating a new Value Object:
 
-- [ ] **Immutable:** Classe `readonly` ou propriétés `readonly`
-- [ ] **Validation:** Dans constructeur privé
+- [ ] **Immutable:** `readonly` class or `readonly` properties
+- [ ] **Validation:** In a private constructor
 - [ ] **Named constructor:** `fromString()`, `fromInt()`, etc.
-- [ ] **Equals:** Méthode `equals(self $other): bool`
-- [ ] **ToString:** Méthode `__toString(): string`
-- [ ] **Tests unitaires:** 100% couverture (TDD)
-- [ ] **PHPStan:** Niveau max sans erreur
-- [ ] **Documentation:** Exemples d'utilisation
+- [ ] **Equals:** `equals(self $other): bool` method
+- [ ] **ToString:** `__toString(): string` method
+- [ ] **Unit tests:** 100% coverage (TDD)
+- [ ] **PHPStan:** Max level with no errors
+- [ ] **Documentation:** Usage examples
 
 ---
 
-**Date de création:** 2025-11-26
+**Creation date:** 2025-11-26
 **Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Author:** The Bearded Bear

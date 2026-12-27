@@ -133,7 +133,7 @@ cd my-app
 ```javascript
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // React strict mode
+  // Modo estricto de React
   reactStrictMode: true,
 
   // Optimización de imágenes
@@ -400,7 +400,7 @@ http {
 
 ```yaml
 services:
-  # React Frontend
+  # Frontend React
   frontend:
     build:
       context: .
@@ -472,7 +472,7 @@ NPM = pnpm
 BLUE = \033[0;34m
 GREEN = \033[0;32m
 YELLOW = \033[0;33m
-NC = \033[0m # No Color
+NC = \033[0m # Sin color
 
 .PHONY: help
 help: ## Mostrar ayuda
@@ -667,7 +667,7 @@ make ci           # Pipeline completo
 
 ## Optimización de Construcción
 
-### Code Splitting
+### División del código (code splitting)
 
 ```typescript
 // Lazy loading de rutas

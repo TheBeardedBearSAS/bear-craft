@@ -504,7 +504,7 @@ const meta: Meta<typeof Component> = {
 
 ### Documentação MDX
 
-```mdx
+````mdx
 <!-- Button.mdx -->
 import { Canvas, Meta, Story } from '@storybook/addon-docs/blocks';
 import * as ButtonStories from './Button.stories';
@@ -535,7 +535,7 @@ import { Button } from '@/components/Button';
 
 <Canvas of={ButtonStories.Small} />
 <Canvas of={ButtonStories.Large} />
-```
+````
 
 ## Boas Práticas
 

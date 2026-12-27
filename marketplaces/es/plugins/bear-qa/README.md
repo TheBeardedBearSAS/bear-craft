@@ -11,13 +11,13 @@ Inside Claude Code:
 /plugin install bear-qa@bear-craft
 ```
 
-Requires Claude Code 2.1.353 or later. Version 11.3.1.
+Requires Claude Code 2.1.352 or later. Version 11.3.1.
 
 ## Commands
 
-- `/bear-qa:fix` — Correccion automatizada de bugs identificados por QA Recette
-- `/bear-qa:recette` — Pruebas de aceptacion automatizadas con Claude in Chrome
-- `/bear-qa:regression` — Ver y gestionar el registro de tests de regresion QA Recette
+- `/bear-qa:fix` — Corrección automatizada de bugs identificados por QA Recette
+- `/bear-qa:recette` — Pruebas de aceptación automatizadas con Claude in Chrome
+- `/bear-qa:regression` — Ver y gestionar el registro de tests de regresión QA Recette
 - `/bear-qa:status` — Mostrar el estado y progreso de las sesiones QA Recette, o generar informes (--report)
 - `/bear-qa:tdd` — Corrección de Bug en Modo TDD/BDD
 

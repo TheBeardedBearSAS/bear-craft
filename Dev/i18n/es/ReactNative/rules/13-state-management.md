@@ -3,11 +3,11 @@
 ## Introducción
 
 Estrategia multinivel para gestionar el estado en React Native:
-1. **Server State**: React Query
-2. **Global Client State**: Zustand
-3. **Persistent Storage**: MMKV
-4. **URL State**: Expo Router
-5. **Local State**: useState
+1. **Estado del servidor**: React Query
+2. **Estado global del cliente**: Zustand
+3. **Almacenamiento persistente**: MMKV
+4. **Estado en la URL**: Expo Router
+5. **Estado local**: useState
 
 ---
 
@@ -73,7 +73,7 @@ export const useArticle = (id: string) => {
   return useQuery({
     queryKey: ['article', id],
     queryFn: () => articlesService.getById(id),
-    enabled: !!id, // Only run if id exists
+    enabled: !!id, // Ejecutar solo si id existe
   });
 };
 
@@ -110,18 +110,18 @@ export const useCreateArticle = () => {
   return useMutation({
     mutationFn: (data: CreateArticleDTO) => articlesService.create(data),
     onSuccess: (newArticle) => {
-      // Invalidate and refetch articles list
+      // Invalidar y volver a cargar la lista de artículos
       queryClient.invalidateQueries({ queryKey: ['articles'] });
 
-      // Optionally: Add to cache directly (optimistic update)
+      // Opcional: añadir directamente a la caché (actualización optimista)
       queryClient.setQueryData(['article', newArticle.id], newArticle);
 
-      // Navigate to new article
+      // Navegar al nuevo artículo
       router.push(`/article/${newArticle.id}`);
     },
     onError: (error) => {
       console.error('Failed to create article:', error);
-      // Show toast or error message
+      // Mostrar un toast o un mensaje de error
     },
   });
 };
@@ -153,15 +153,15 @@ export const useToggleFavorite = () => {
   return useMutation({
     mutationFn: (articleId: string) => favoritesService.toggle(articleId),
 
-    // Optimistic update
+    // Actualización optimista
     onMutate: async (articleId) => {
-      // Cancel outgoing refetches
+      // Cancelar las recargas en curso
       await queryClient.cancelQueries({ queryKey: ['favorites'] });
 
-      // Snapshot previous value
+      // Guardar el valor anterior
       const previousFavorites = queryClient.getQueryData(['favorites']);
 
-      // Optimistically update cache
+      // Actualizar la caché de forma optimista
       queryClient.setQueryData(['favorites'], (old: string[]) => {
         if (old?.includes(articleId)) {
           return old.filter((id) => id !== articleId);
@@ -172,12 +172,12 @@ export const useToggleFavorite = () => {
       return { previousFavorites };
     },
 
-    // Rollback on error
+    // Revertir en caso de error
     onError: (err, articleId, context) => {
       queryClient.setQueryData(['favorites'], context?.previousFavorites);
     },
 
-    // Refetch on success
+    // Volver a cargar en caso de éxito
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['favorites'] });
     },
@@ -279,7 +279,7 @@ import { createMMKV } from 'react-native-mmkv';
 
 const storage = createMMKV();
 
-// MMKV adapter for Zustand
+// Adaptador MMKV para Zustand
 const mmkvStorage = {
   getItem: (name: string) => {
     const value = storage.getString(name);
@@ -389,7 +389,7 @@ const honey = useBearStore((state) => state.honey);
 // stores/app.store.ts
 import { create } from 'zustand';
 
-// User slice
+// Slice de usuario
 interface UserSlice {
   user: User | null;
   setUser: (user: User | null) => void;
@@ -400,7 +400,7 @@ const createUserSlice = (set: any): UserSlice => ({
   setUser: (user) => set({ user }),
 });
 
-// Settings slice
+// Slice de ajustes
 interface SettingsSlice {
   isDark: boolean;
   language: string;
@@ -415,7 +415,7 @@ const createSettingsSlice = (set: any): SettingsSlice => ({
   setLanguage: (lang) => set({ language: lang }),
 });
 
-// Combined store
+// Store combinado
 type AppState = UserSlice & SettingsSlice;
 
 export const useAppStore = create<AppState>((set) => ({
@@ -454,20 +454,20 @@ const age = storage.getNumber('age');
 storage.set('isDark', true);
 const isDark = storage.getBoolean('isDark');
 
-// Object (JSON)
+// Objeto (JSON)
 storage.set('user', JSON.stringify({ name: 'John', age: 30 }));
 const user = JSON.parse(storage.getString('user') || '{}');
 
 // Delete
 storage.remove('username');
 
-// Clear all
+// Borrar todo
 storage.clearAll();
 
-// Check if key exists
+// Comprobar si la clave existe
 const exists = storage.contains('username');
 
-// Get all keys
+// Obtener todas las claves
 const keys = storage.getAllKeys();
 ```
 
@@ -478,10 +478,10 @@ import { createMMKV } from 'react-native-mmkv';
 
 export const secureStorage = createMMKV({
   id: 'secure-storage',
-  encryptionKey: 'your-encryption-key', // Store key in Keychain/Keystore
+  encryptionKey: 'your-encryption-key', // Guardar la clave en Keychain/Keystore
 });
 
-// Use like regular MMKV
+// Se usa como un MMKV normal
 secureStorage.set('token', accessToken);
 ```
 
@@ -514,7 +514,7 @@ secureStorage.set('token', accessToken);
 ### 1. No Mezclar Responsabilidades
 
 ```typescript
-// ❌ BAD: Server data in Zustand
+// ❌ BAD: Datos del servidor en Zustand
 const useArticlesStore = create((set) => ({
   articles: [],
   fetchArticles: async () => {
@@ -523,7 +523,7 @@ const useArticlesStore = create((set) => ({
   },
 }));
 
-// ✅ GOOD: Server data in React Query
+// ✅ GOOD: Datos del servidor en React Query
 export const useArticles = () => {
   return useQuery({
     queryKey: ['articles'],
@@ -535,13 +535,13 @@ export const useArticles = () => {
 ### 2. Usar Selectores
 
 ```typescript
-// ❌ BAD: Subscribe to entire store
+// ❌ BAD: Suscribirse a todo el store
 const Component = () => {
-  const store = useCartStore(); // Re-renders on ANY store change
+  const store = useCartStore(); // Vuelve a renderizar ante CUALQUIER cambio del store
   return <Text>{store.items.length}</Text>;
 };
 
-// ✅ GOOD: Subscribe to specific value
+// ✅ GOOD: Suscribirse a un valor concreto
 const Component = () => {
   const itemCount = useCartStore((state) => state.items.length);
   return <Text>{itemCount}</Text>;
@@ -551,13 +551,13 @@ const Component = () => {
 ### 3. Normalizar Datos del Servidor
 
 ```typescript
-// ❌ BAD: Duplicate data
+// ❌ BAD: Datos duplicados
 const articles = [
   { id: 1, title: 'A', author: { id: 1, name: 'John' } },
   { id: 2, title: 'B', author: { id: 1, name: 'John' } }, // Duplicate!
 ];
 
-// ✅ GOOD: Normalized
+// ✅ GOOD: Normalizado
 const articles = {
   byId: {
     '1': { id: 1, title: 'A', authorId: 1 },
@@ -594,11 +594,11 @@ export const useOfflineQuery = <T,>(
     queryFn: async () => {
       if (netInfo.isConnected) {
         const data = await queryFn();
-        // Cache for offline
+        // Guardar en caché para el modo sin conexión
         await storage.set(cacheKey, JSON.stringify(data));
         return data;
       } else {
-        // Load from cache
+        // Cargar desde la caché
         const cached = storage.getString(cacheKey);
         if (cached) {
           return JSON.parse(cached);

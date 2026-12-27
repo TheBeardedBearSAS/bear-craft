@@ -1,58 +1,58 @@
-# Exemples d'Aggregates - Atoll Tourisme
+# Aggregate Examples
 
-## Vue d'ensemble
+## Overview
 
-Ce document présente une **implémentation complète** de l'Aggregate `Reservation` avec son entité enfant `Participant` pour le projet Atoll Tourisme.
+This document presents a **complete implementation** of the `Reservation` Aggregate with its child entity `Participant` for the Acme Travel project.
 
-> **Références:**
-> - `.claude/references/symfony/ddd-patterns.md` - Patterns DDD
+> **References:**
+> - `.claude/references/symfony/ddd-patterns.md` - DDD patterns
 > - `.claude/references/symfony/architecture.md` - Architecture
-> - `.claude/examples/value-object-examples.md` - Value Objects utilisés
+> - `.claude/examples/value-object-examples.md` - Value Objects used
 
 ---
 
-## Table des matières
+## Table of Contents
 
-1. [Principes des Aggregates](#principes-des-aggregates)
+1. [Aggregate Principles](#aggregate-principles)
 2. [Reservation (Aggregate Root)](#reservation-aggregate-root)
 3. [Participant (Entity)](#participant-entity)
-4. [Invariants métier](#invariants-métier)
+4. [Business invariants](#business-invariants)
 5. [Domain Events](#domain-events)
 6. [Factory](#factory)
 7. [Repository Interface](#repository-interface)
 
 ---
 
-## Principes des Aggregates
+## Aggregate Principles
 
-### Règles fondamentales
+### Fundamental Rules
 
-1. **Aggregate Root:** Point d'entrée unique pour modifications
-2. **Cohérence transactionnelle:** Un Aggregate = Une transaction
-3. **Invariants:** Règles métier toujours respectées
-4. **Domain Events:** Enregistrés dans l'Aggregate Root
-5. **Limite de taille:** Éviter les Aggregates trop gros (max 10-15 entités)
+1. **Aggregate Root:** Single entry point for modifications
+2. **Transactional consistency:** One Aggregate = One transaction
+3. **Invariants:** Business rules that always hold
+4. **Domain Events:** Recorded in the Aggregate Root
+5. **Size limit:** Avoid Aggregates that are too large (10-15 entities max)
 
-### Aggregate Reservation
+### Reservation Aggregate
 
-**Responsabilités:**
-- Gérer la liste des participants
-- Valider règles métier (max participants, statut, etc.)
-- Calculer montant total
-- Enregistrer Domain Events
+**Responsibilities:**
+- Manage the list of participants
+- Validate business rules (max participants, status, etc.)
+- Calculate the total amount
+- Record Domain Events
 
 **Invariants:**
-- Au moins 1 participant
-- Maximum 10 participants
-- Statut valide (EN_ATTENTE → CONFIRMEE → TERMINEE ou ANNULEE)
-- Réservation confirmée = participants non modifiables
-- Montant positif
+- At least 1 participant
+- At most 10 participants
+- Valid status (EN_ATTENTE → CONFIRMEE → TERMINEE or ANNULEE)
+- Confirmed booking = participants cannot be modified
+- Positive amount
 
 ---
 
 ## Reservation (Aggregate Root)
 
-**Localisation:** `src/Domain/Reservation/Entity/Reservation.php`
+**Location:** `src/Domain/Reservation/Entity/Reservation.php`
 
 ```php
 <?php
@@ -81,18 +81,18 @@ use App\Domain\Shared\ValueObject\PhoneNumber;
 /**
  * Reservation Aggregate Root
  *
- * Responsabilités:
- * - Gérer les participants (ajout/suppression)
- * - Maintenir les invariants métier
- * - Enregistrer les Domain Events
- * - Calculer le montant total
+ * Responsibilities:
+ * - Manage participants (add/remove)
+ * - Maintain the business invariants
+ * - Record Domain Events
+ * - Calculate the total amount
  */
 final class Reservation implements AggregateRootInterface
 {
     private const MAX_PARTICIPANTS = 10;
 
     private ReservationId $id;
-    private string $sejourId; // Référence vers Catalog BC (pas d'objet Sejour ici)
+    private string $sejourId; // Reference to the Catalog BC (no Sejour object here)
     private Email $contactEmail;
     private PhoneNumber $contactPhone;
     private string $contactName;
@@ -112,7 +112,7 @@ final class Reservation implements AggregateRootInterface
     private array $domainEvents = [];
 
     /**
-     * Constructeur privé: utiliser factory methods
+     * Private constructor: use the factory methods
      */
     private function __construct(
         ReservationId $id,
@@ -138,7 +138,7 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Factory method: Créer une nouvelle réservation
+     * Factory method: create a new booking
      */
     public static function create(
         ReservationId $id,
@@ -161,7 +161,7 @@ final class Reservation implements AggregateRootInterface
             $rgpdAccepted
         );
 
-        // Enregistre événement domaine
+        // Records a domain event
         $reservation->recordEvent(new ReservationCreatedEvent(
             $id,
             $sejourId,
@@ -173,44 +173,44 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Ajouter un participant à la réservation
+     * Add a participant to the booking
      *
      * @throws MaxParticipantsExceededException
      * @throws InvalidReservationException
      */
     public function addParticipant(Participant $participant): void
     {
-        // ✅ INVARIANT: Maximum 10 participants
+        // ✅ INVARIANT: At most 10 participants
         if (count($this->participants) >= self::MAX_PARTICIPANTS) {
             throw new MaxParticipantsExceededException(
                 sprintf('Cannot add more than %d participants', self::MAX_PARTICIPANTS)
             );
         }
 
-        // ✅ INVARIANT: Ne peut pas modifier réservation confirmée
+        // ✅ INVARIANT: Cannot modify a confirmed booking
         if ($this->status->isConfirmed() || $this->status->isCompleted()) {
             throw new InvalidReservationException(
                 'Cannot add participant to confirmed or completed reservation'
             );
         }
 
-        // ✅ INVARIANT: Ne peut pas ajouter si annulée
+        // ✅ INVARIANT: Cannot add if cancelled
         if ($this->status->isCancelled()) {
             throw new InvalidReservationException(
                 'Cannot add participant to cancelled reservation'
             );
         }
 
-        // Assigner participant à cette réservation
+        // Assign the participant to this booking
         $participant->assignToReservation($this);
 
-        // Ajouter à la collection
+        // Add to the collection
         $this->participants[] = $participant;
 
-        // Mettre à jour timestamp
+        // Update the timestamp
         $this->updatedAt = new \DateTimeImmutable();
 
-        // Enregistrer événement
+        // Record the event
         $this->recordEvent(new ParticipantAddedEvent(
             $this->id,
             $participant->getId(),
@@ -219,21 +219,21 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Retirer un participant de la réservation
+     * Remove a participant from the booking
      *
      * @throws ParticipantNotFoundException
      * @throws InvalidReservationException
      */
     public function removeParticipant(ParticipantId $participantId): void
     {
-        // ✅ INVARIANT: Ne peut pas modifier réservation confirmée
+        // ✅ INVARIANT: Cannot modify a confirmed booking
         if ($this->status->isConfirmed() || $this->status->isCompleted()) {
             throw new InvalidReservationException(
                 'Cannot remove participant from confirmed or completed reservation'
             );
         }
 
-        // Chercher le participant
+        // Find the participant
         $found = false;
         foreach ($this->participants as $key => $participant) {
             if ($participant->getId()->equals($participantId)) {
@@ -247,13 +247,13 @@ final class Reservation implements AggregateRootInterface
             throw ParticipantNotFoundException::withId($participantId);
         }
 
-        // Réindexer tableau
+        // Reindex the array
         $this->participants = array_values($this->participants);
 
-        // Mettre à jour timestamp
+        // Update the timestamp
         $this->updatedAt = new \DateTimeImmutable();
 
-        // Enregistrer événement
+        // Record the event
         $this->recordEvent(new ParticipantRemovedEvent(
             $this->id,
             $participantId,
@@ -262,34 +262,34 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Confirmer la réservation
+     * Confirm the booking
      *
      * @throws InvalidReservationException
      */
     public function confirm(): void
     {
-        // ✅ INVARIANT: Seulement si EN_ATTENTE
+        // ✅ INVARIANT: Only if EN_ATTENTE
         if (!$this->status->canBeConfirmed()) {
             throw new InvalidReservationException(
                 sprintf('Cannot confirm reservation with status: %s', $this->status->value)
             );
         }
 
-        // ✅ INVARIANT: Au moins 1 participant
+        // ✅ INVARIANT: At least 1 participant
         if (count($this->participants) === 0) {
             throw new InvalidReservationException('At least one participant is required');
         }
 
-        // ✅ INVARIANT: Montant positif
+        // ✅ INVARIANT: Positive amount
         if (!$this->totalAmount->isPositive()) {
             throw new InvalidReservationException('Total amount must be positive');
         }
 
-        // Changer statut
+        // Change the status
         $this->status = ReservationStatus::CONFIRMEE;
         $this->updatedAt = new \DateTimeImmutable();
 
-        // Enregistrer événement
+        // Record the event
         $this->recordEvent(new ReservationConfirmedEvent(
             $this->id,
             $this->totalAmount,
@@ -299,13 +299,13 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Annuler la réservation
+     * Cancel the booking
      *
      * @throws InvalidReservationException
      */
     public function cancel(string $reason): void
     {
-        // ✅ INVARIANT: Seulement si EN_ATTENTE ou CONFIRMEE
+        // ✅ INVARIANT: Only if EN_ATTENTE or CONFIRMEE
         if (!$this->status->canBeCancelled()) {
             throw new InvalidReservationException(
                 sprintf('Cannot cancel reservation with status: %s', $this->status->value)
@@ -316,11 +316,11 @@ final class Reservation implements AggregateRootInterface
             throw new InvalidReservationException('Cancellation reason is required');
         }
 
-        // Changer statut
+        // Change the status
         $this->status = ReservationStatus::ANNULEE;
         $this->updatedAt = new \DateTimeImmutable();
 
-        // Enregistrer événement
+        // Record the event
         $this->recordEvent(new ReservationCancelledEvent(
             $this->id,
             $reason,
@@ -329,7 +329,7 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Marquer comme terminée (après le séjour)
+     * Mark as completed (after the trip)
      *
      * @throws InvalidReservationException
      */
@@ -346,7 +346,7 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Définir le montant total (calculé par ReservationPricingService)
+     * Set the total amount (calculated by ReservationPricingService)
      */
     public function setTotalAmount(Money $amount): void
     {
@@ -359,7 +359,7 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Définir les préférences newsletter
+     * Set the newsletter preferences
      */
     public function setNewsletterAccepted(bool $accepted): void
     {
@@ -368,7 +368,7 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Ajouter des commentaires
+     * Add comments
      */
     public function setComments(?string $comments): void
     {
@@ -377,7 +377,7 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Vérifier si la réservation est valide
+     * Check whether the booking is valid
      */
     public function isValid(): bool
     {
@@ -396,7 +396,7 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Récupère et vide les événements domaine (pour dispatch)
+     * Retrieves and clears the domain events (for dispatch)
      *
      * @return array<DomainEventInterface>
      */
@@ -491,7 +491,7 @@ final class Reservation implements AggregateRootInterface
     }
 
     /**
-     * Trouver un participant par ID
+     * Find a participant by ID
      */
     public function findParticipant(ParticipantId $id): ?Participant
     {
@@ -510,7 +510,7 @@ final class Reservation implements AggregateRootInterface
 
 ## Participant (Entity)
 
-**Localisation:** `src/Domain/Reservation/Entity/Participant.php`
+**Location:** `src/Domain/Reservation/Entity/Participant.php`
 
 ```php
 <?php
@@ -526,12 +526,12 @@ use App\Domain\Reservation\ValueObject\ParticipantId;
 use App\Domain\Shared\ValueObject\PersonName;
 
 /**
- * Participant Entity (partie de l'Aggregate Reservation)
+ * Participant Entity (part of the Reservation Aggregate)
  *
- * Responsabilités:
- * - Stocker informations participant
- * - Calculer l'âge
- * - Déterminer catégorie (bébé/enfant/adulte)
+ * Responsibilities:
+ * - Store participant information
+ * - Calculate the age
+ * - Determine the category (baby/child/adult)
  */
 final class Participant
 {
@@ -546,7 +546,7 @@ final class Participant
     private \DateTimeImmutable $createdAt;
     private \DateTimeImmutable $updatedAt;
 
-    /** @var Reservation|null Référence vers l'Aggregate Root */
+    /** @var Reservation|null Reference to the Aggregate Root */
     private ?Reservation $reservation = null;
 
     private function __construct(
@@ -576,12 +576,12 @@ final class Participant
         \DateTimeImmutable $birthDate,
         Gender $gender
     ): self {
-        // Validation: pas de date dans le futur
+        // Validation: no date in the future
         if ($birthDate > new \DateTimeImmutable()) {
             throw new \InvalidArgumentException('Birth date cannot be in the future');
         }
 
-        // Validation: âge maximum 120 ans
+        // Validation: maximum age 120 years
         $age = self::calculateAge($birthDate);
         if ($age > 120) {
             throw new \InvalidArgumentException('Invalid birth date (age > 120)');
@@ -591,7 +591,7 @@ final class Participant
     }
 
     /**
-     * Assigner à une réservation (appelé par Reservation::addParticipant)
+     * Assign to a booking (called by Reservation::addParticipant)
      */
     public function assignToReservation(Reservation $reservation): void
     {
@@ -600,7 +600,7 @@ final class Participant
     }
 
     /**
-     * Définir informations médicales (chiffrées en Infrastructure)
+     * Set medical information (encrypted in Infrastructure)
      */
     public function setMedicalInfo(MedicalInfo $medicalInfo): void
     {
@@ -609,7 +609,7 @@ final class Participant
     }
 
     /**
-     * Définir contact d'urgence
+     * Set the emergency contact
      */
     public function setEmergencyContact(EmergencyContact $contact): void
     {
@@ -618,7 +618,7 @@ final class Participant
     }
 
     /**
-     * Définir autorisations
+     * Set the authorizations
      */
     public function setAuthorizations(bool $photo, bool $exit): void
     {
@@ -628,7 +628,7 @@ final class Participant
     }
 
     /**
-     * Calculer l'âge actuel
+     * Calculate the current age
      */
     public function getAge(): int
     {
@@ -644,7 +644,7 @@ final class Participant
     }
 
     /**
-     * Est un bébé (< 3 ans) - Gratuit
+     * Is a baby (< 3 years) - Free
      */
     public function isInfant(): bool
     {
@@ -652,7 +652,7 @@ final class Participant
     }
 
     /**
-     * Est un enfant (< 18 ans) - Réduction 50%
+     * Is a child (< 18 years) - 50% discount
      */
     public function isChild(): bool
     {
@@ -660,7 +660,7 @@ final class Participant
     }
 
     /**
-     * Est un adulte (>= 18 ans) - Plein tarif
+     * Is an adult (>= 18 years) - Full price
      */
     public function isAdult(): bool
     {
@@ -668,7 +668,7 @@ final class Participant
     }
 
     /**
-     * Catégorie pour tarification
+     * Pricing category
      */
     public function getPricingCategory(): string
     {
@@ -746,20 +746,20 @@ final class Participant
 
 ---
 
-## Invariants métier
+## Business Invariants
 
-### Invariants de Reservation
+### Reservation Invariants
 
 | Invariant | Validation | Exception |
 |-----------|-----------|-----------|
 | **Max participants** | <= 10 | `MaxParticipantsExceededException` |
-| **Min participants** | >= 1 (pour confirmation) | `InvalidReservationException` |
-| **Statut valide** | EN_ATTENTE → CONFIRMEE → TERMINEE/ANNULEE | `InvalidReservationException` |
-| **Réservation confirmée** | Participants non modifiables | `InvalidReservationException` |
-| **Montant positif** | > 0 (pour confirmation) | `InvalidReservationException` |
-| **RGPD obligatoire** | `true` | `InvalidReservationException` |
+| **Min participants** | >= 1 (to confirm) | `InvalidReservationException` |
+| **Valid status** | EN_ATTENTE → CONFIRMEE → TERMINEE/ANNULEE | `InvalidReservationException` |
+| **Confirmed booking** | Participants cannot be modified | `InvalidReservationException` |
+| **Positive amount** | > 0 (to confirm) | `InvalidReservationException` |
+| **GDPR mandatory** | `true` | `InvalidReservationException` |
 
-### Machine à états
+### State Machine
 
 ```
 ┌─────────────┐
@@ -785,7 +785,7 @@ final class Participant
 
 ### ReservationCreatedEvent
 
-**Localisation:** `src/Domain/Reservation/Event/ReservationCreatedEvent.php`
+**Location:** `src/Domain/Reservation/Event/ReservationCreatedEvent.php`
 
 ```php
 <?php
@@ -952,7 +952,7 @@ final readonly class ParticipantAddedEvent implements DomainEventInterface
 
 ## Factory
 
-**Localisation:** `src/Domain/Reservation/Factory/ReservationFactory.php`
+**Location:** `src/Domain/Reservation/Factory/ReservationFactory.php`
 
 ```php
 <?php
@@ -973,7 +973,7 @@ use App\Domain\Shared\ValueObject\PhoneNumber;
 final readonly class ReservationFactory
 {
     /**
-     * Créer une réservation complète avec participants
+     * Create a complete booking with participants
      *
      * @param array<array{firstName: string, lastName: string, birthDate: string, gender: string}> $participantsData
      */
@@ -985,7 +985,7 @@ final readonly class ReservationFactory
         array $participantsData,
         bool $rgpdAccepted = true
     ): Reservation {
-        // Créer la réservation
+        // Create the booking
         $reservation = Reservation::create(
             ReservationId::generate(),
             $sejourId,
@@ -995,7 +995,7 @@ final readonly class ReservationFactory
             $rgpdAccepted
         );
 
-        // Ajouter les participants
+        // Add the participants
         foreach ($participantsData as $data) {
             $participant = Participant::create(
                 ParticipantId::generate(),
@@ -1016,7 +1016,7 @@ final readonly class ReservationFactory
 
 ## Repository Interface
 
-**Localisation:** `src/Domain/Reservation/Repository/ReservationRepositoryInterface.php`
+**Location:** `src/Domain/Reservation/Repository/ReservationRepositoryInterface.php`
 
 ```php
 <?php
@@ -1042,17 +1042,17 @@ interface ReservationRepositoryInterface
     public function findByIdOrNull(ReservationId $id): ?Reservation;
 
     /**
-     * Sauvegarder (create ou update)
+     * Save (create or update)
      */
     public function save(Reservation $reservation): void;
 
     /**
-     * Supprimer
+     * Delete
      */
     public function delete(Reservation $reservation): void;
 
     /**
-     * Générer un nouvel ID unique
+     * Generate a new unique ID
      */
     public function nextIdentity(): ReservationId;
 }
@@ -1060,7 +1060,7 @@ interface ReservationRepositoryInterface
 
 ---
 
-## Exemple d'utilisation
+## Usage Example
 
 ```php
 <?php
@@ -1082,7 +1082,7 @@ final readonly class CreateReservationUseCase
 
     public function execute(CreateReservationCommand $command): ReservationId
     {
-        // 1. Créer la réservation avec participants
+        // 1. Create the booking with participants
         $reservation = $this->factory->createFromData(
             $command->sejourId,
             $command->contactEmail,
@@ -1092,14 +1092,14 @@ final readonly class CreateReservationUseCase
             $command->rgpdAccepted
         );
 
-        // 2. Calculer le prix (Domain Service)
+        // 2. Calculate the price (Domain Service)
         $totalAmount = $this->pricingService->calculateTotalPrice($reservation);
         $reservation->setTotalAmount($totalAmount);
 
-        // 3. Sauvegarder
+        // 3. Save
         $this->repository->save($reservation);
 
-        // 4. Dispatcher les événements
+        // 4. Dispatch the events
         foreach ($reservation->pullDomainEvents() as $event) {
             $this->eventBus->dispatch($event);
         }
@@ -1113,16 +1113,16 @@ final readonly class CreateReservationUseCase
 
 ## Checklist Aggregate
 
-- [ ] **Aggregate Root:** Unique point d'entrée
-- [ ] **Invariants:** Validés dans les méthodes
-- [ ] **Domain Events:** Enregistrés et dispatchés
-- [ ] **Factory:** Pour création complexe
-- [ ] **Repository Interface:** Dans Domain layer
-- [ ] **Tests unitaires:** 100% couverture
-- [ ] **Taille raisonnable:** < 15 entités
+- [ ] **Aggregate Root:** Single entry point
+- [ ] **Invariants:** Validated in the methods
+- [ ] **Domain Events:** Recorded and dispatched
+- [ ] **Factory:** For complex creation
+- [ ] **Repository Interface:** In the Domain layer
+- [ ] **Unit tests:** 100% coverage
+- [ ] **Reasonable size:** < 15 entities
 
 ---
 
-**Date de création:** 2025-11-26
+**Creation date:** 2025-11-26
 **Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Author:** The Bearded Bear

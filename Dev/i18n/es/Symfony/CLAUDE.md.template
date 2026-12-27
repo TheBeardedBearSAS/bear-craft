@@ -9,7 +9,7 @@
 ### Estructura del proyecto
 ```
 src/
-├── Domain/           # Logica de negocio pura (sin dependencias externas)
+├── Domain/           # Lógica de negocio pura (sin dependencias externas)
 │   ├── Entity/       # Aggregates roots
 │   ├── ValueObject/  # Objetos inmutables
 │   ├── Event/        # Domain Events
@@ -18,30 +18,30 @@ src/
 │   ├── Command/      # Operaciones de escritura
 │   ├── Query/        # Operaciones de lectura
 │   └── Handler/      # Handlers
-└── Infrastructure/   # Detalles tecnicos
+└── Infrastructure/   # Detalles técnicos
     ├── Persistence/  # Doctrine implementations
     ├── Http/         # Controllers
     └── Cache/        # Redis
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: Clean Architecture + DDD + Hexagonal
-- **Domain**: Logica de negocio sin dependencias externas
+- **Domain**: Lógica de negocio sin dependencias externas
 - **Application**: Casos de uso que orquestan el dominio
-- **Infrastructure**: Implementaciones tecnicas
+- **Infrastructure**: Implementaciones técnicas
 
 Ver `.claude/references/symfony/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | Docker exclusivo | Todas las comandas via `make` |
 | TDD estricto | RED -> GREEN -> REFACTOR |
-| Calidad | `make quality` despues de cada cambio |
-| Cobertura | Minimo 80% de tests |
+| Calidad | `make quality` después de cada cambio |
+| Cobertura | Mínimo 80% de tests |
 
 ## Como (Comandos y Flujos de trabajo)
 
@@ -64,7 +64,7 @@ make hadolint          # Lint Dockerfiles
 ### Flujo de desarrollo
 1. **Analizar** - `rules/01-workflow-analysis.md`
 2. **TDD** - Escribir test ANTES de implementar
-3. **Calidad** - `make quality` despues de cada cambio
+3. **Calidad** - `make quality` después de cada cambio
 4. **Commit** - Conventional Commits
 
 ## Referencias
@@ -73,7 +73,7 @@ make hadolint          # Lint Dockerfiles
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/symfony/architecture.md` |
-| Estandares codigo | `.claude/references/symfony/coding-standards.md` |
+| Estándares código | `.claude/references/symfony/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | KISS/DRY/YAGNI | `rules/05-kiss-dry-yagni.md` |
 | Docker | `.claude/references/symfony/docker.md` |

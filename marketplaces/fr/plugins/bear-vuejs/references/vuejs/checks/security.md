@@ -127,7 +127,7 @@ Vulnerabilities Found: X
 
 🌐 SECURITY HEADERS
 ──────────────────────────────────────────────────────────────
-[ ] Content-Security-Policy (Level 3 — prioritaire pour XSS)
+[ ] Content-Security-Policy (Level 3 — top priority against XSS)
 [✓] X-Content-Type-Options
 [ ] X-Frame-Options
 [⚠] X-XSS-Protection — DEPRECATED, remove it; replace with CSP Level 3

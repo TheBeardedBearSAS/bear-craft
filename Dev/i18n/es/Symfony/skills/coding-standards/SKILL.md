@@ -5,6 +5,6 @@ description: Estándares de Código. Use when reviewing code style or formatting
 
 # Estándares de Código
 
-This skill provides guidelines and best practices.
+Este skill ofrece directrices y buenas prácticas.
 
-See ../../references/symfony/coding-standards.md for detailed documentation.
+Consulte ../../references/symfony/coding-standards.md para la documentación detallada.

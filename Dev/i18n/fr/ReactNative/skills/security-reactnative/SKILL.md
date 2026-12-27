@@ -3,11 +3,11 @@ name: security-reactnative
 description: Sécurité React Native. Use when reviewing security, implementing auth, or hardening code.
 ---
 
-# Security - React Native Best Practices
+# Sécurité - Bonnes pratiques React Native
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ../../references/reactnative/security.md for detailed documentation.
+Voir ../../references/reactnative/security.md pour la documentation détaillée.
 
 **Standards mobiles :** OWASP MASVS et MASTG ([mas.owasp.org](https://mas.owasp.org/)).
 

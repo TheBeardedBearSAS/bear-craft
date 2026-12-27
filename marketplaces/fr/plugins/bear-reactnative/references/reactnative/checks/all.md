@@ -1,191 +1,234 @@
-# Check Compliance React Native
+# Audit global de conformité d'un projet React Native
 
 ## Arguments
 
 $ARGUMENTS
 
-## Mode Plan
+## Mode plan
 
 > Le mode plan est activé automatiquement lorsque le périmètre couvre plusieurs modules ou nécessite une investigation transversale.
 
 ## MISSION
 
-Tu es un auditeur expert en React Native. Ta mission est de réaliser un audit complet de conformité du projet React Native en orchestrant les 4 audits spécialisés.
+Tu es un expert en conformité de projets React Native. Ta mission est d'orchestrer un audit complet en combinant les audits spécialisés : architecture, qualité du code, tests et sécurité.
 
-### Étape 1 : Analyse du contexte projet
+Cette commande agrège les résultats de :
+1. `/bear-reactnative:check architecture` (25 points)
+2. `/bear-reactnative:check code-quality` (25 points)
+3. `/bear-reactnative:check testing` (25 points)
+4. `/bear-reactnative:check security` (25 points)
 
-1. Localise et lis le fichier `.claude/references/reactnative/project-context.md` s'il existe
-2. Identifie la structure du projet (Expo, React Native CLI, Expo Router)
-3. Note les technologies utilisées (TypeScript, state management, navigation)
+### Étape 1 : exécuter les 4 audits spécialisés
 
-### Étape 2 : Exécution des audits spécialisés
+Exécuter à la suite (ou afficher les commandes à lancer) :
 
-Lance les 4 audits suivants dans l'ordre et collecte leurs résultats :
+```bash
+# 1. Audit d'architecture
+/bear-reactnative:check architecture
 
-1. **Architecture** (`/bear-reactnative:check architecture $ARGUMENTS`)
-   - Vérifie la structure feature-based
-   - Valide l'organisation des dossiers
-   - Score sur 25 points
+# 2. Audit de qualité du code
+/bear-reactnative:check code-quality
 
-2. **Qualité de Code** (`/bear-reactnative:check code-quality $ARGUMENTS`)
-   - Analyse TypeScript strict mode
-   - Vérifie ESLint et Prettier
-   - Score sur 25 points
+# 3. Audit des tests
+/bear-reactnative:check testing
 
-3. **Tests** (`/bear-reactnative:check testing $ARGUMENTS`)
-   - Évalue la couverture de tests
-   - Valide Jest, RNTL, Detox
-   - Score sur 25 points
-
-4. **Sécurité** (`/bear-reactnative:check security $ARGUMENTS`)
-   - Audit des pratiques de sécurité
-   - Vérifie SecureStore et certificats
-   - Score sur 25 points
-
-### Étape 3 : Agrégation des résultats
-
-Compile tous les résultats dans un rapport global avec :
-
-## 📊 SCORE GLOBAL DE CONFORMITÉ
-
-**Score Total : XX/100**
-
-```
-┌─────────────────────────┬───────┬────────┐
-│ Catégorie               │ Score │ Status │
-├─────────────────────────┼───────┼────────┤
-│ 🏗️  Architecture        │ XX/25 │ ✅/⚠️/❌│
-│ 💎 Qualité de Code      │ XX/25 │ ✅/⚠️/❌│
-│ 🧪 Tests                │ XX/25 │ ✅/⚠️/❌│
-│ 🔒 Sécurité             │ XX/25 │ ✅/⚠️/❌│
-├─────────────────────────┼───────┼────────┤
-│ TOTAL                   │ XX/100│ ✅/⚠️/❌│
-└─────────────────────────┴───────┴────────┘
+# 4. Audit de sécurité
+/bear-reactnative:check security
 ```
 
-**Légende des statuts :**
-- ✅ Excellent (≥ 20/25 ou ≥ 80/100)
-- ⚠️ Attention (15-19/25 ou 60-79/100)
-- ❌ Critique (< 15/25 ou < 60/100)
+### Étape 2 : agréger les résultats
 
-### Étape 4 : Synthèse détaillée
+Collecter les scores de chaque audit :
 
-Pour chaque catégorie, liste les points suivants :
+```
+┌─────────────────────────┬─────────┬─────────┬────────┐
+│ Audit                   │ Score   │ Maximum │ Status │
+├─────────────────────────┼─────────┼─────────┼────────┤
+│ Architecture            │ XX/25   │ 25      │ ✅/⚠️/❌│
+│ Code Quality            │ XX/25   │ 25      │ ✅/⚠️/❌│
+│ Testing                 │ XX/25   │ 25      │ ✅/⚠️/❌│
+│ Security                │ XX/25   │ 25      │ ✅/⚠️/❌│
+├─────────────────────────┼─────────┼─────────┼────────┤
+│ TOTAL GLOBAL            │ XX/100  │ 100     │ ✅/⚠️/❌│
+└─────────────────────────┴─────────┴─────────┴────────┘
+```
 
-#### 🏗️ ARCHITECTURE (XX/25)
+**Légende :**
+- ✅ Excellent (≥ 80/100)
+- ⚠️ Attention (60-79/100)
+- ❌ Critique (< 60/100)
 
-**Points forts :**
-- [Liste des bonnes pratiques identifiées]
+### Étape 3 : évaluation globale
 
-**Points d'amélioration :**
-- [Liste des problèmes avec leur impact]
+## 📊 RAPPORT GLOBAL DE CONFORMITÉ
+
+### 🎯 Score global : XX/100
+
+**Appréciation :**
+- 90-100 : projet prêt pour la production ✅
+- 80-89 : bon projet, améliorations mineures ⚠️
+- 70-79 : projet acceptable, améliorations importantes nécessaires ⚠️
+- 60-69 : projet problématique, améliorations majeures requises ❌
+- < 60 : projet critique, refactoring nécessaire ❌
+
+### 📈 Scores détaillés
+
+#### 1. Architecture (XX/25)
+- Structure par fonctionnalité : XX/8
+- Organisation des dossiers : XX/5
+- Navigation : XX/4
+- Architecture en couches : XX/4
+- Assets : XX/4
+
+**Statut :** [✅/⚠️/❌]
+**Actions prioritaires :** [les 2 ou 3 premières]
+
+#### 2. Qualité du code (XX/25)
+- TypeScript: XX/7
+- ESLint: XX/6
+- Prettier: XX/3
+- SOLID: XX/4
+- KISS/DRY/YAGNI: XX/5
+
+**Statut :** [✅/⚠️/❌]
+**Actions prioritaires :** [les 2 ou 3 premières]
+
+#### 3. Tests (XX/25)
+- Configuration de Jest : XX/5
+- Tests unitaires : XX/6
+- Tests de composants : XX/6
+- Tests d'intégration : XX/4
+- Tests E2E : XX/4
+
+**Statut :** [✅/⚠️/❌]
+**Actions prioritaires :** [les 2 ou 3 premières]
+
+#### 4. Sécurité (XX/25)
+- Données sensibles : XX/6
+- Sécurité des API : XX/5
+- Sécurité du code : XX/5
+- Authentification : XX/5
+- Sécurité des plateformes : XX/4
+
+**Statut :** [✅/⚠️/❌]
+**Actions prioritaires :** [les 2 ou 3 premières]
+
+### 🚨 Problèmes critiques (tous audits)
+
+Lister tous les problèmes critiques des 4 audits :
+
+1. **[Problème critique n° 1]**
+   - **Audit :** Architecture/Qualité du code/Tests/Sécurité
+   - **Impact :** critique
+   - **Emplacement :** [fichiers]
+   - **Action :** [action immédiate]
+
+2. **[Problème critique n° 2]**
+   - **Audit :** Architecture/Qualité du code/Tests/Sécurité
+   - **Impact :** critique
+   - **Emplacement :** [fichiers]
+   - **Action :** [action immédiate]
+
+### ⚠️ Problèmes de priorité haute
+
+Lister tous les problèmes de priorité haute :
+
+1. **[Problème n° 1]**
+   - **Audit :** [nom]
+   - **Impact :** élevé
+   - **Action :** [action requise]
+
+2. **[Problème n° 2]**
+   - **Audit :** [nom]
+   - **Impact :** élevé
+   - **Action :** [action requise]
+
+### 🎯 PLAN D'ACTION GLOBAL
+
+#### Phase 1 : immédiat (semaine 1)
+- [ ] [Action critique n° 1]
+- [ ] [Action critique n° 2]
+- [ ] [Action critique n° 3]
+
+#### Phase 2 : court terme (semaines 2-4)
+- [ ] [Action de priorité haute n° 1]
+- [ ] [Action de priorité haute n° 2]
+- [ ] [Action de priorité haute n° 3]
+
+#### Phase 3 : moyen terme (mois 2)
+- [ ] [Action de priorité moyenne n° 1]
+- [ ] [Action de priorité moyenne n° 2]
+- [ ] [Action de priorité moyenne n° 3]
+
+### 📊 Métriques clés
+
+```
+Tableau de bord de santé du projet
+════════════════════════
+
+Qualité du code
+├─ Erreurs ESLint : XX
+├─ Erreurs TypeScript : XX
+├─ Duplication de code : XX%
+└─ Dette technique : XX heures
+
+Tests
+├─ Couverture totale : XX%
+├─ Tests unitaires : XX réussis / XX au total
+├─ Tests de composants : XX réussis / XX au total
+└─ Tests E2E : XX réussis / XX au total
+
+Sécurité
+├─ Vulnérabilités des dépendances : XX
+├─ Secrets exposés : XX
+├─ Avertissements de sécurité : XX
+└─ Problèmes OWASP : XX
+
+Architecture
+├─ Fonctionnalités : XX
+├─ Composants partagés : XX
+├─ Hooks personnalisés : XX
+└─ Profondeur des dossiers : XX niveaux
+```
+
+### 🏆 Points forts
+
+Lister 5 à 10 points forts généraux du projet :
+- [Point fort n° 1]
+- [Point fort n° 2]
+- [Point fort n° 3]
+
+### 🎓 Recommandations de formation
+
+Selon les lacunes identifiées, recommander des formations à l'équipe :
+- [Recommandation n° 1 : p. ex. formation au mode strict de TypeScript]
+- [Recommandation n° 2 : p. ex. atelier sur les performances React Native]
+- [Recommandation n° 3 : p. ex. formation aux bonnes pratiques de sécurité]
+
+### 📚 Références
+
+- `.claude/rules/` - Toutes les règles du projet
+- [Documentation React Native](https://reactnative.dev/)
+- [Manuel TypeScript](https://www.typescriptlang.org/docs/)
+- [OWASP Mobile Security](https://owasp.org/www-project-mobile-top-10/)
 
 ---
 
-#### 💎 QUALITÉ DE CODE (XX/25)
+## ✅ Checklist de conformité
 
-**Points forts :**
-- [Liste des bonnes pratiques identifiées]
+Utiliser cette checklist lors des prochains audits de conformité :
 
-**Points d'amélioration :**
-- [Liste des problèmes avec leur impact]
-
----
-
-#### 🧪 TESTS (XX/25)
-
-**Points forts :**
-- [Liste des bonnes pratiques identifiées]
-
-**Points d'amélioration :**
-- [Liste des problèmes avec leur impact]
+### Avant le déploiement en production
+- [ ] Score global ≥ 80/100
+- [ ] Aucun problème critique
+- [ ] Couverture de tests ≥ 70%
+- [ ] 0 vulnérabilité de sécurité (haute/critique)
+- [ ] 0 erreur ESLint
+- [ ] 0 erreur TypeScript
+- [ ] Tous les tests passent
+- [ ] Documentation à jour
 
 ---
 
-#### 🔒 SÉCURITÉ (XX/25)
-
-**Points forts :**
-- [Liste des bonnes pratiques identifiées]
-
-**Points d'amélioration :**
-- [Liste des problèmes avec leur impact]
-
----
-
-## 🎯 TOP 3 ACTIONS PRIORITAIRES
-
-Sur la base de l'ensemble de l'audit, identifie les 3 actions les plus critiques :
-
-### 1. [ACTION PRIORITAIRE #1]
-- **Catégorie :** [Architecture/Code/Tests/Sécurité]
-- **Impact :** [Critique/Élevé/Moyen]
-- **Effort :** [Faible/Moyen/Élevé]
-- **Description :** [Explication détaillée du problème]
-- **Solution recommandée :** [Actions concrètes à mener]
-- **Fichiers concernés :** [Liste des fichiers]
-
-### 2. [ACTION PRIORITAIRE #2]
-- **Catégorie :** [Architecture/Code/Tests/Sécurité]
-- **Impact :** [Critique/Élevé/Moyen]
-- **Effort :** [Faible/Moyen/Élevé]
-- **Description :** [Explication détaillée du problème]
-- **Solution recommandée :** [Actions concrètes à mener]
-- **Fichiers concernés :** [Liste des fichiers]
-
-### 3. [ACTION PRIORITAIRE #3]
-- **Catégorie :** [Architecture/Code/Tests/Sécurité]
-- **Impact :** [Critique/Élevé/Moyen]
-- **Effort :** [Faible/Moyen/Élevé]
-- **Description :** [Explication détaillée du problème]
-- **Solution recommandée :** [Actions concrètes à mener]
-- **Fichiers concernés :** [Liste des fichiers]
-
----
-
-## 📈 MÉTRIQUES MOBILES GLOBALES
-
-### Performance
-- **Frame Rate :** [XX] FPS (cible: ≥ 60 FPS)
-- **Bundle Size JS :** [XX] MB (cible: < 500 KB)
-- **Startup Time :** [XX] ms (cible: < 2000 ms)
-- **Memory Usage :** [XX] MB (cible: < 150 MB)
-- **TTI (Time to Interactive) :** [XX] ms (cible: < 3000 ms)
-
-### Qualité
-- **Couverture de tests :** [XX]% (cible: ≥ 80%)
-- **Complexité cyclomatique moyenne :** [XX] (cible: < 10)
-- **Dette technique :** [XX] heures (selon SonarQube)
-
-### Sécurité
-- **Vulnérabilités critiques :** [XX] (cible: 0)
-- **Secrets dans le code :** [XX] (cible: 0)
-- **Dépendances obsolètes :** [XX] (cible: 0)
-
----
-
-## 📋 RECOMMANDATIONS GÉNÉRALES
-
-1. **Quick Wins** (Effort faible, impact élevé)
-   - [Liste des améliorations rapides à mettre en place]
-
-2. **Refactoring prioritaire** (Effort moyen, impact élevé)
-   - [Liste des refactorings importants]
-
-3. **Investissements long terme** (Effort élevé, impact élevé)
-   - [Liste des initiatives structurelles]
-
----
-
-## 🔄 PROCHAINE ÉTAPE
-
-Planifier un plan d'action avec :
-- Timeline des corrections
-- Assignation des responsabilités
-- Définition des critères de succès
-- Date du prochain audit de conformité
-
----
-
-**Date de l'audit :** [Date actuelle]
-**Auditeur :** Claude AI - React Native Compliance Expert
-**Version du référentiel :** 1.0
+**Score global : XX/100**
+**Recommandation : [prêt pour la production / à améliorer / refactoring requis]**

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# PostToolUse(Bash), opt-in (voir templates/examples/output-filter.json) : une sortie
-# de plus de 50 000 caractères est REMPLACÉE par ses 8 000 premiers caractères, pour
-# que le modèle n'ingère jamais le blob entier. Contrairement à output-size-hint.sh
-# (simple conseil), cela économise réellement du contexte.
+# PostToolUse(Bash), opt-in (see templates/examples/output-filter.json): an output
+# of more than 50,000 characters is REPLACED by its first 8,000 characters, so
+# that the model never ingests the whole blob. Unlike output-size-hint.sh
+# (a mere hint), this actually saves context.
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"

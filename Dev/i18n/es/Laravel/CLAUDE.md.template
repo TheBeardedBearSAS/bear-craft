@@ -13,7 +13,7 @@
 ### Estructura del proyecto
 ```
 app/
-├── Domain/           # Logica de negocio core
+├── Domain/           # Lógica de negocio core
 │   ├── Models/       # Modelos Eloquent
 │   └── Services/     # Servicios de dominio
 ├── Application/      # Casos de uso, Actions, DTOs
@@ -25,24 +25,24 @@ app/
     └── Resources/    # API Resources
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: {{ARCHITECTURE_PATTERN}}
 - **Controllers delgados**: Delegan a Actions
-- **Validacion**: Siempre via Form Requests
+- **Validación**: Siempre via Form Requests
 - **Respuestas**: Siempre via API Resources
-- **Logica de negocio**: En Domain layer o Actions
+- **Lógica de negocio**: En Domain layer o Actions
 
 Ver `.claude/references/laravel/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | PHP strict | 8.3+ con strict types |
 | PHPStan nivel 10 | 0 errores |
-| Cobertura | Minimo 80% |
+| Cobertura | Mínimo 80% |
 
 ## Como (Comandos y Flujos de trabajo)
 
@@ -56,8 +56,8 @@ php artisan migrate:fresh --seed # Reset DB con seeds
 
 ### Pipeline de calidad
 ```bash
-./vendor/bin/pint            # Formatear codigo
-./vendor/bin/phpstan analyse # Analisis estatico
+./vendor/bin/pint            # Formatear código
+./vendor/bin/phpstan analyse # Análisis estático
 php artisan test             # Ejecutar tests
 php artisan test --coverage  # Con cobertura
 ```
@@ -74,7 +74,7 @@ php artisan test --coverage  # Con cobertura
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/laravel/architecture.md` |
-| Estandares codigo | `.claude/references/laravel/coding-standards.md` |
+| Estándares código | `.claude/references/laravel/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

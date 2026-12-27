@@ -1,4 +1,4 @@
-# Security - React Native Best Practices
+# Sécurité - Bonnes pratiques React Native
 
 ## Introduction
 
@@ -6,7 +6,7 @@ La sécurité est critique dans les applications mobiles qui manipulent des donn
 
 ---
 
-## Secure Storage
+## Stockage sécurisé
 
 ### 1. Expo SecureStore (iOS Keychain / Android Keystore)
 
@@ -17,13 +17,13 @@ import { Platform } from 'react-native';
 
 class SecureStorage {
   /**
-   * Store sensitive data securely
+   * Stocker les données sensibles de façon sécurisée
    * iOS: Keychain
-   * Android: Encrypted SharedPreferences with Keystore
+   * Android : SharedPreferences chiffrées avec Keystore
    */
   async setItem(key: string, value: string): Promise<void> {
     if (Platform.OS === 'web') {
-      // Web fallback (not secure, warn user)
+      // Repli sur le web (non sécurisé, avertir l'utilisateur)
       console.warn('SecureStore not available on web, using localStorage');
       localStorage.setItem(key, value);
       return;
@@ -55,16 +55,16 @@ class SecureStorage {
 export const secureStorage = new SecureStorage();
 ```
 
-### 2. MMKV with Encryption
+### 2. MMKV avec chiffrement
 
 ```typescript
 // services/storage/mmkv.storage.ts
 import { createMMKV } from 'react-native-mmkv';
 
-// Encrypted storage
+// Stockage chiffré
 export const secureMMKV = createMMKV({
   id: 'secure-storage',
-  encryptionKey: 'your-encryption-key', // Store in Keychain/Keystore
+  encryptionKey: 'your-encryption-key', // À conserver dans Keychain/Keystore
 });
 
 // Usage
@@ -72,34 +72,34 @@ secureMMKV.set('accessToken', accessToken);
 const token = secureMMKV.getString('accessToken');
 ```
 
-### What to Store Securely
+### Quoi stocker de façon sécurisée
 
 ```typescript
-// ✅ Store in SecureStore
-// - Access tokens
-// - Refresh tokens
-// - API keys
-// - User credentials
-// - Biometric keys
-// - Encryption keys
+// ✅ À stocker dans SecureStore
+// - Jetons d'accès
+// - Jetons de rafraîchissement
+// - Clés d'API
+// - Identifiants de l'utilisateur
+// - Clés biométriques
+// - Clés de chiffrement
 
-// ✅ Store in MMKV (encrypted)
-// - User preferences
-// - Session data
-// - Cache data
+// ✅ À stocker dans MMKV (chiffré)
+// - Préférences de l'utilisateur
+// - Données de session
+// - Données de cache
 
-// ❌ NEVER store in plain text
+// ❌ NE JAMAIS stocker en clair
 // - Passwords
-// - Credit card numbers
-// - Social security numbers
-// - Health data
+// - Numéros de carte bancaire
+// - Numéros de sécurité sociale
+// - Données de santé
 ```
 
 ---
 
-## API Security
+## Sécurité des API
 
-### 1. Token Management
+### 1. Gestion des jetons
 
 ```typescript
 // services/auth/token.service.ts
@@ -137,7 +137,7 @@ class TokenService {
       throw new Error('No refresh token available');
     }
 
-    // Call refresh endpoint
+    // Appeler l'endpoint de rafraîchissement
     const response = await fetch('/api/auth/refresh', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -159,7 +159,7 @@ class TokenService {
 export const tokenService = new TokenService();
 ```
 
-### 2. API Request Security
+### 2. Sécurité des requêtes d'API
 
 ```typescript
 // services/api/interceptors.ts
@@ -168,7 +168,7 @@ import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axio
 import { router } from 'expo-router';
 
 export const setupInterceptors = (instance: AxiosInstance) => {
-  // Request interceptor - Add auth token
+  // Intercepteur de requêtes : ajouter le jeton d'authentification
   instance.interceptors.request.use(
     async (config) => {
       const token = await tokenService.getAccessToken();
@@ -177,10 +177,10 @@ export const setupInterceptors = (instance: AxiosInstance) => {
         config.headers.Authorization = `Bearer ${token}`;
       }
 
-      // Add request ID for tracking
+      // Ajouter un identifiant de requête pour le suivi
       config.headers['X-Request-ID'] = generateRequestId();
 
-      // Add app version
+      // Ajouter la version de l'application
       config.headers['X-App-Version'] = Constants.expoConfig?.version;
 
       return config;
@@ -188,7 +188,7 @@ export const setupInterceptors = (instance: AxiosInstance) => {
     (error) => Promise.reject(error)
   );
 
-  // Response interceptor - Handle token refresh
+  // Intercepteur de réponses : gérer le rafraîchissement du jeton
   instance.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
@@ -196,7 +196,7 @@ export const setupInterceptors = (instance: AxiosInstance) => {
         | (InternalAxiosRequestConfig & { _retry?: boolean })
         | undefined;
 
-      // Token expired, try to refresh
+      // Jeton expiré, tenter de le rafraîchir
       if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
         originalRequest._retry = true;
 
@@ -205,7 +205,7 @@ export const setupInterceptors = (instance: AxiosInstance) => {
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
           return instance(originalRequest);
         } catch (refreshError) {
-          // Refresh failed, logout user
+          // Échec du rafraîchissement, déconnecter l'utilisateur
           await tokenService.clearTokens();
           router.replace('/(auth)/login');
           return Promise.reject(refreshError);
@@ -225,7 +225,7 @@ function generateRequestId(): string {
 ### 3. Certificate Pinning
 
 ```typescript
-// For bare workflow with react-native-ssl-pinning
+// Pour le bare workflow avec react-native-ssl-pinning
 import { fetch as sslFetch } from 'react-native-ssl-pinning';
 
 const fetchWithPinning = async () => {
@@ -233,7 +233,7 @@ const fetchWithPinning = async () => {
     const response = await sslFetch('https://api.example.com/data', {
       method: 'GET',
       sslPinning: {
-        certs: ['certificate'], // Certificate in android/app/src/main/assets/
+        certs: ['certificate'], // Certificat dans android/app/src/main/assets/
       },
     });
     return response.json();
@@ -246,9 +246,9 @@ const fetchWithPinning = async () => {
 
 ---
 
-## Input Validation & Sanitization
+## Validation et assainissement des entrées
 
-### 1. Validation with Zod
+### 1. Validation avec Zod
 
 ```typescript
 // utils/validation.schemas.ts
@@ -292,7 +292,7 @@ const validateLogin = (data: unknown) => {
     return loginSchema.parse(data);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      // Handle validation errors
+      // Gérer les erreurs de validation
       console.error(error.issues);
     }
     throw error;
@@ -306,7 +306,7 @@ const validateLogin = (data: unknown) => {
 // utils/sanitize.utils.ts
 
 /**
- * Sanitize user input to prevent XSS
+ * Assainir la saisie pour empêcher le XSS
  */
 export const sanitizeString = (input: string): string => {
   return input
@@ -318,21 +318,21 @@ export const sanitizeString = (input: string): string => {
 };
 
 /**
- * Sanitize HTML (if needed)
+ * Assainir le HTML (si nécessaire)
  */
 export const sanitizeHTML = (html: string): string => {
-  // Use DOMPurify or similar
-  // For React Native, use react-native-render-html with sanitization
-  return html; // Implement based on your needs
+  // Utiliser DOMPurify ou équivalent
+  // En React Native, utiliser react-native-render-html avec assainissement
+  return html; // À implémenter selon vos besoins
 };
 
 /**
- * Validate and sanitize URL
+ * Valider et assainir une URL
  */
 export const sanitizeURL = (url: string): string | null => {
   try {
     const parsed = new URL(url);
-    // Only allow http and https
+    // N'autoriser que http et https
     if (!['http:', 'https:'].includes(parsed.protocol)) {
       return null;
     }
@@ -345,7 +345,7 @@ export const sanitizeURL = (url: string): string | null => {
 
 ---
 
-## Biometric Authentication
+## Authentification biométrique
 
 ### 1. Setup
 
@@ -411,7 +411,7 @@ const LoginScreen = () => {
   const handleBiometricLogin = async () => {
     const success = await authenticate();
     if (success) {
-      // Login user
+      // Connecter l'utilisateur
     }
   };
 
@@ -429,36 +429,36 @@ const LoginScreen = () => {
 
 ---
 
-## Code Obfuscation
+## Obfuscation du code
 
 `react-native-obfuscating-transformer` (1.0.0, 2022) n'est plus maintenu et casse le bundle d'un projet actuel (`Cannot find module 'babylon'`) : ne pas l'ajouter. R8 est activé par défaut en build release Android depuis Expo SDK 58. L'obfuscation n'est pas une barrière de sécurité : tout ce qui est livré dans l'application peut être lu.
 
-### What to Obfuscate
+### Quoi obfusquer
 
 ```typescript
 // ✅ Obfuscate
-// - Business logic
+// - Logique métier
 // - Algorithms
-// - Sensitive constants
+// - Constantes sensibles
 
-// ❌ Don't rely solely on obfuscation
-// It's security through obscurity, not real security
-// Always use proper encryption for sensitive data
+// ❌ Ne pas compter sur la seule obfuscation
+// C'est de la sécurité par l'obscurité, pas une vraie sécurité
+// Toujours chiffrer correctement les données sensibles
 ```
 
 ---
 
-## Environment Variables Security
+## Sécurité des variables d'environnement
 
-### 1. .env Setup
+### 1. Configuration du .env
 
 ```bash
 # .env.development
 EXPO_PUBLIC_API_URL=https://dev-api.example.com
 EXPO_PUBLIC_ENVIRONMENT=development
 
-# Don't commit secrets!
-# Use EAS Secrets for sensitive values
+# Ne pas commiter de secrets !
+# Utiliser EAS Secrets pour les valeurs sensibles
 ```
 
 ### 2. EAS Secrets
@@ -478,7 +478,7 @@ export default {
 };
 ```
 
-### 3. Access in App
+### 3. Accès dans l'application
 
 ```typescript
 // config/env.ts
@@ -491,15 +491,15 @@ export const ENV = {
 
 // ❌ NEVER
 export const ENV = {
-  API_KEY: 'hardcoded-key-in-source', // NEVER DO THIS!
+  API_KEY: 'hardcoded-key-in-source', // NE JAMAIS FAIRE ÇA !
 };
 ```
 
 ---
 
-## Network Security
+## Sécurité réseau
 
-### 1. HTTPS Only
+### 1. HTTPS uniquement
 
 ```typescript
 // services/api/client.ts
@@ -513,20 +513,20 @@ export const apiClient = axios.create({
   },
 });
 
-// Ensure HTTPS
+// Imposer HTTPS
 if (!ENV.API_URL.startsWith('https://')) {
   console.error('API URL must use HTTPS');
-  // In production, throw error
+  // En production, lever une erreur
   if (ENV.ENVIRONMENT === 'production') {
     throw new Error('Insecure API URL');
   }
 }
 ```
 
-### 2. Timeout Configuration
+### 2. Configuration des délais d'expiration
 
 ```typescript
-// Prevent hanging requests
+// Éviter les requêtes qui restent bloquées
 const apiClient = axios.create({
   timeout: 10000, // 10 seconds
   timeoutErrorMessage: 'Request timeout',
@@ -535,9 +535,9 @@ const apiClient = axios.create({
 
 ---
 
-## Screen Security
+## Sécurité de l'écran
 
-### 1. Prevent Screenshots (iOS/Android)
+### 1. Empêcher les captures d'écran (iOS/Android)
 
 ```typescript
 // utils/security.utils.ts
@@ -545,10 +545,10 @@ import { Platform } from 'react-native';
 
 export const preventScreenshots = () => {
   if (Platform.OS === 'android') {
-    // Use react-native-screen-capture or similar
+    // Utiliser react-native-screen-capture ou équivalent
     // ScreenCapture.preventScreenCapture();
   }
-  // iOS: Set UIApplicationUserInterfaceStylePrivacy in Info.plist
+  // iOS : définir UIApplicationUserInterfaceStylePrivacy dans Info.plist
 };
 
 export const allowScreenshots = () => {
@@ -558,7 +558,7 @@ export const allowScreenshots = () => {
 };
 ```
 
-### 2. Secure Text Input
+### 2. Saisie de texte sécurisée
 
 ```typescript
 // components/SecureTextInput.tsx
@@ -576,7 +576,7 @@ export const SecureTextInput: FC<SecureTextInputProps> = (props) => {
       autoCorrect={false}
       autoCapitalize="none"
       secureTextEntry
-      textContentType="none" // Disable autofill
+      textContentType="none" // Désactiver le remplissage automatique
     />
   );
 };
@@ -584,9 +584,9 @@ export const SecureTextInput: FC<SecureTextInputProps> = (props) => {
 
 ---
 
-## Deep Link Security
+## Sécurité des deep links
 
-### 1. Validate Deep Links
+### 1. Valider les deep links
 
 ```typescript
 // utils/deeplink.utils.ts
@@ -594,12 +594,12 @@ export const validateDeepLink = (url: string): boolean => {
   try {
     const parsed = new URL(url);
 
-    // Only allow your app's scheme
+    // N'autoriser que le schéma de votre application
     if (parsed.protocol !== 'myapp:') {
       return false;
     }
 
-    // Validate host
+    // Valider l'hôte
     const allowedHosts = ['login', 'profile', 'article'];
     if (!allowedHosts.includes(parsed.host)) {
       return false;
@@ -611,14 +611,14 @@ export const validateDeepLink = (url: string): boolean => {
   }
 };
 
-// Usage in app
+// Utilisation dans l'application
 const handleDeepLink = (url: string) => {
   if (!validateDeepLink(url)) {
     console.error('Invalid deep link:', url);
     return;
   }
 
-  // Process valid deep link
+  // Traiter le deep link valide
   const parsed = new URL(url);
   router.push(parsed.pathname);
 };
@@ -626,53 +626,53 @@ const handleDeepLink = (url: string) => {
 
 ---
 
-## Security Checklist
+## Checklist de sécurité
 
-### Development Phase
-- [ ] Sensitive data in SecureStore/Keychain
-- [ ] API tokens secured
-- [ ] Input validation implemented (Zod)
-- [ ] HTTPS enforced
-- [ ] Environment variables configured
-- [ ] Biometric auth (if needed)
-- [ ] Deep links validated
-- [ ] No hardcoded secrets in code
+### Phase de développement
+- [ ] Données sensibles dans SecureStore/Keychain
+- [ ] Jetons d'API protégés
+- [ ] Validation des entrées en place (Zod)
+- [ ] HTTPS imposé
+- [ ] Variables d'environnement configurées
+- [ ] Authentification biométrique (si nécessaire)
+- [ ] Deep links validés
+- [ ] Aucun secret en dur dans le code
 
-### Pre-Production
+### Préproduction
 - [ ] R8 activé sur les builds release Android
-- [ ] Certificate pinning (if needed)
-- [ ] Screenshot prevention (if needed)
-- [ ] EAS Secrets configured
-- [ ] Security audit completed
-- [ ] Penetration testing done
+- [ ] Certificate pinning (si nécessaire)
+- [ ] Blocage des captures d'écran (si nécessaire)
+- [ ] EAS Secrets configurés
+- [ ] Audit de sécurité réalisé
+- [ ] Tests d'intrusion effectués
 
-### Post-Production
-- [ ] Monitor for security incidents
-- [ ] Regular dependency updates
-- [ ] Token rotation strategy
-- [ ] Incident response plan
+### Après la mise en production
+- [ ] Surveiller les incidents de sécurité
+- [ ] Mises à jour régulières des dépendances
+- [ ] Stratégie de rotation des jetons
+- [ ] Plan de réponse aux incidents
 
 ---
 
-## Common Vulnerabilities
+## Vulnérabilités courantes
 
 ### 1. XSS (Cross-Site Scripting)
 
 ```typescript
 // ❌ VULNERABLE
-<Text>{userInput}</Text> // If userInput contains malicious HTML
+<Text>{userInput}</Text> // Si userInput contient du HTML malveillant
 
 // ✅ SAFE
 <Text>{sanitizeString(userInput)}</Text>
 ```
 
-### 2. SQL Injection (Backend)
+### 2. Injection SQL (backend)
 
 ```typescript
-// ❌ VULNERABLE (backend)
+// ❌ VULNÉRABLE (backend)
 const query = `SELECT * FROM users WHERE email = '${email}'`;
 
-// ✅ SAFE (backend)
+// ✅ SÛR (backend)
 const query = 'SELECT * FROM users WHERE email = ?';
 db.query(query, [email]);
 ```
@@ -685,7 +685,7 @@ fetch('http://api.example.com/data'); // HTTP!
 
 // ✅ SAFE
 fetch('https://api.example.com/data'); // HTTPS
-// + Certificate pinning for extra security
+// + Certificate pinning pour plus de sécurité
 ```
 
 ### 4. CVE-2025-11953 : React Native CLI (critique)
@@ -694,7 +694,7 @@ fetch('https://api.example.com/data'); // HTTPS
 
 ---
 
-## Security Resources
+## Ressources sur la sécurité
 
 - [OWASP Mobile Security](https://owasp.org/www-project-mobile-security/)
 - [React Native Security Best Practices](https://reactnative.dev/docs/security)

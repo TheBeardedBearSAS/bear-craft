@@ -21,7 +21,7 @@ Progressive learning paths to master Bear-Craft. Start with Beginner and progres
 ### Prerequisites
 
 ```bash
-claude --version  # >= 2.1.325
+claude --version  # >= 2.1.352
 ```
 
 ### Step 1: Installation (10 min)

@@ -84,7 +84,7 @@ Skill inspiré de [obra/superpowers](https://github.com/obra/superpowers). **Obj
 | **Shotgun debugging** | Changer 10 trucs au hasard, aucun apprentissage |
 | **Fix du symptôme** | Bug revient sous une autre forme |
 | **Skip reproduction** | Fix impossible à valider |
-| **Skip verification** | "ça devrait marcher" — preuve ou pas fini |
+| **Skip vérification** | "ça devrait marcher" — preuve ou pas fini |
 | **Pas de test de régression** | Bug réapparaît dans 3 mois |
 | **Fix avec `catch (Exception)` générique** | Masque d'autres bugs |
 | **Commit mélangé fix + refactor** | `git bisect` impossible |

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Stop : exécute les tests avant que Claude s'arrête ; en cas d'échec, refuse l'arrêt
-# avec {"decision":"block","reason":…} (stdout = ce seul JSON ; sinon stdout vide).
-#   - stop_hook_active=true : on ne bloque jamais (sinon boucle infinie)
-#   - toute la sortie des tests va dans .claude/logs/quality-gate.log
-#   - QUALITY_GATE_CMD surcharge la détection (npm test, phpunit, pytest, flutter, go)
-#   - après un succès, les tests sont sautés tant que l'arbre git ne change pas
+# Stop: runs the tests before Claude stops; on failure, refuses the stop
+# with {"decision":"block","reason":…} (stdout = this JSON only; otherwise stdout is empty).
+#   - stop_hook_active=true: never block (otherwise infinite loop)
+#   - all test output goes to .claude/logs/quality-gate.log
+#   - QUALITY_GATE_CMD overrides detection (npm test, phpunit, pytest, flutter, go)
+#   - after a success, tests are skipped as long as the git tree does not change
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"
@@ -15,7 +15,7 @@ hook_input
 cwd=$(hook_get cwd)
 [[ -z "$cwd" ]] || cd "$cwd" 2>/dev/null || exit 0
 
-# Commande de test du projet (vide si aucun framework détecté).
+# Project test command (empty if no framework is detected).
 detect_cmd() {
   if [[ -n "${QUALITY_GATE_CMD:-}" ]]; then printf '%s' "$QUALITY_GATE_CMD"; return; fi
   if [[ -f package.json ]]; then
@@ -35,7 +35,7 @@ detect_cmd() {
 cmd=$(detect_cmd)
 [[ -n "$cmd" ]] || exit 0
 
-# Empreinte de l'arbre de travail (hors journaux) : vide hors dépôt git => pas de cache.
+# Working tree fingerprint (logs excluded): empty outside a git repository => no cache.
 fingerprint=""
 if git rev-parse --git-dir >/dev/null 2>&1; then
   fingerprint=$({ git status --porcelain -- . ':!.claude/logs'; git diff HEAD -- . ':!.claude/logs'; } 2>/dev/null | cksum)

@@ -116,7 +116,7 @@ Tu es un expert en Test-Driven Development (TDD) et Behavior-Driven Development 
    So that [bénéfice]
 
 2. SCÉNARIOS
-   Scenario: [Cas nominal]
+   Scénario: [Cas nominal]
    Given [contexte]
    When [action]
    Then [résultat attendu]

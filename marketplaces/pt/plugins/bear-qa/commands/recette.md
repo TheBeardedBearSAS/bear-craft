@@ -1,11 +1,11 @@
 ---
-description: Testes de aceitacao automatizados com Claude in Chrome
+description: Testes de aceitação automatizados com Claude in Chrome
 argument-hint: --scope=<story|epic|sprint|task> --id=<target-id> [--resume|--record-gif|--dry-run]
 ---
 
-# QA Recette - Testes de Aceitacao Automatizados
+# QA Recette - Testes de Aceitação Automatizados
 
-Executa testes de aceitacao automatizados (recette) em aplicacoes web usando Claude in Chrome para automacao de navegador. Este sistema implementa a **Regra de Ouro**: Um bug corrigido NUNCA deve reaparecer.
+Executa testes de aceitação automatizados (recette) em aplicações web usando Claude in Chrome para automação de navegador. Este sistema implementa a **Regra de Ouro**: Um bug corrigido NUNCA deve reaparecer.
 
 ## Argumentos
 
@@ -13,8 +13,8 @@ Executa testes de aceitacao automatizados (recette) em aplicacoes web usando Cla
 
 - `--scope=<type>`: Escopo do teste (story, epic, sprint, task)
 - `--id=<target-id>`: Identificador alvo (ex: US-001, EPIC-01, Sprint-3)
-- `--resume=<session-id>`: Retomar de uma sessao anterior
-- `--record-gif`: Gravar GIF da execucao
+- `--resume=<session-id>`: Retomar de uma sessão anterior
+- `--record-gif`: Gravar GIF da execução
 - `--dry-run`: Gerar plano sem executar testes
 - `--base-url=<url>`: Sobrescrever URL base
 
@@ -24,58 +24,58 @@ Executa testes de aceitacao automatizados (recette) em aplicacoes web usando Cla
 
 ## Funcionalidades Principais
 
-| Funcionalidade | Descricao |
+| Funcionalidade | Descrição |
 |----------------|-----------|
-| **Planos Abrangentes** | Gera planos de teste exaustivos a partir de criterios de aceitacao |
-| **Automacao de Navegador** | Usa Claude in Chrome para testes reais de navegador |
-| **Recuperacao de Sessao** | Retomada baseada em checkpoints para sessoes interrompidas |
-| **Regra de Ouro** | Geracao automatica de testes de regressao para todos os erros |
-| **Documentacao Viva** | Mantem documentacao de testes com rastreabilidade |
-| **Deteccao de Regressoes** | Compara execucoes para detectar regressoes |
+| **Planos Abrangentes** | Gera planos de teste exaustivos a partir de critérios de aceitação |
+| **Automação de Navegador** | Usa Claude in Chrome para testes reais de navegador |
+| **Recuperação de Sessão** | Retomada baseada em checkpoints para sessões interrompidas |
+| **Regra de Ouro** | Geração automática de testes de regressão para todos os erros |
+| **Documentação Viva** | Mantém documentação de testes com rastreabilidade |
+| **Detecção de Regressões** | Compara execuções para detectar regressões |
 
 ## Pre-requisitos
 
-1. **Extensao Claude in Chrome**: Versao 1.0.36 ou superior
-2. **Navegador Chrome**: Aberto com a extensao ativa
+1. **Extensão Claude in Chrome**: Versão 1.0.36 ou superior
+2. **Navegador Chrome**: Aberto com a extensão ativa
 3. **Claude Code**: Iniciado com a flag `--chrome` ou comando `/chrome`
 
 ```bash
 # Iniciar Claude Code com suporte Chrome
 claude --chrome
 
-# Ou ativar Chrome em uma sessao existente
+# Ou ativar Chrome em uma sessão existente
 /chrome
 ```
 
 ## Processo
 
-### 1. Verificacao
+### 1. Verificação
 
-O comando primeiro verifica se o MCP Chrome esta disponivel:
+O comando primeiro verifica se o MCP Chrome esta disponível:
 
 ```
 ┌─────────────────────────────────────────┐
 │  1. check_chrome_mcp()                  │
 │     - MCP claude-in-chrome presente?    │
-│     - Extensao conectada?               │
-│     - Permissoes do site OK?            │
+│     - Extensão conectada?               │
+│     - Permissões do site OK?            │
 └─────────────────────────────────────────┘
 ```
 
-### 2. Geracao do Plano de Testes
+### 2. Geração do Plano de Testes
 
 Gera um plano de testes abrangente cobrindo:
 
-| Categoria | Descricao |
+| Categoria | Descrição |
 |-----------|-----------|
 | `acceptance_criteria_validation` | Testes para cada AC |
-| `edge_cases` | Condicoes limite |
+| `edge_cases` | Condições limite |
 | `error_scenarios` | Tratamento de erros |
-| `ui_ux_verification` | Consistencia UI/UX |
+| `ui_ux_verification` | Consistência UI/UX |
 | `performance_checks` | Tempos de carregamento |
-| `security_basics` | XSS, CSRF, injecao |
+| `security_basics` | XSS, CSRF, injeção |
 
-### 3. Execucao de Testes
+### 3. Execução de Testes
 
 Cada teste e executado via Chrome:
 
@@ -84,12 +84,12 @@ Test TC-001
 ├── Passo 1: navigate → /login
 ├── Passo 2: type → #email = "user@test.com"
 ├── Passo 3: click → button[type='submit']
-└── Assercoes
+└── Asserções
     ├── url_matches → ^.*/dashboard$
     └── element_visible → .welcome-message
 ```
 
-### 4. Erro → Teste → Regressao
+### 4. Erro → Teste → Regressão
 
 Quando um erro e detectado:
 
@@ -97,25 +97,25 @@ Quando um erro e detectado:
 1. Erro detectado durante recette
          │
          ▼
-2. Classificacao (visual, interaction, validation, logic, security, API)
+2. Classificação (visual, interaction, validation, logic, security, API)
          │
          ▼
 3. Gerar testes conforme tipo:
-   - Logic/Validation → Teste unitario
+   - Logic/Validation → Teste unitário
    - API/Service → Teste funcional
-   - Fluxo de usuario → Feature Behat
+   - Fluxo de usuário → Feature Behat
          │
          ▼
-4. Adicionar ao registro de regressao com tag @regression
+4. Adicionar ao registro de regressão com tag @regression
          │
          ▼
 5. Corrigir o bug (workflow TDD)
          │
          ▼
-6. Verificar: todos os testes de regressao passam
+6. Verificar: todos os testes de regressão passam
 ```
 
-## Exemplos Rapidos
+## Exemplos Rápidos
 
 ```bash
 # Testar uma story especifica
@@ -127,16 +127,16 @@ Quando um erro e detectado:
 # Dry run para ver o plano de testes
 /bear-qa:recette --scope=story --id=US-001 --dry-run
 
-# Retomar uma sessao interrompida
+# Retomar uma sessão interrompida
 /bear-qa:recette --scope=story --id=US-001 --resume=REC-20260130-143022
 
-# Gravar execucao em GIF
+# Gravar execução em GIF
 /bear-qa:recette --scope=story --id=US-001 --record-gif
 ```
 
-## Recuperacao de Sessao
+## Recuperação de Sessão
 
-As sessoes sao salvas apos cada teste:
+As sessões sao salvas apos cada teste:
 
 ```yaml
 # .recette/sessions/{session-id}/state.yaml
@@ -165,7 +165,7 @@ Para retomar:
 /bear-qa:recette --scope=story --id=US-001 --resume=REC-20260130-143022
 ```
 
-## Registro de Regressao
+## Registro de Regressão
 
 Todos os erros detectados sao rastreados:
 
@@ -186,65 +186,65 @@ entries:
       status: "verified"
 ```
 
-## Estrutura de Saida
+## Estrutura de Saída
 
 ```
 .recette/
 ├── plans/              # Planos de teste (YAML)
 │   └── story-US-001-plan.yaml
-├── sessions/           # Estados de sessao
+├── sessions/           # Estados de sessão
 │   └── REC-20260130-143022/
 │       ├── state.yaml
 │       ├── screenshots/
 │       ├── checkpoints/
 │       └── logs/
-├── regression/         # Suite de regressao
+├── regression/         # Suite de regressão
 │   ├── registry.yaml
 │   └── tests/
 │       ├── Unit/
 │       ├── Functional/
 │       └── Behat/
-├── metrics/            # Dados historicos
+├── metrics/            # Dados históricos
 │   └── history.jsonl
-└── reports/            # Relatorios gerados
+└── reports/            # Relatórios gerados
     └── REC-20260130-143022-report.md
 ```
 
 ## Comandos Relacionados
 
-| Comando | Descricao |
+| Comando | Descrição |
 |---------|-----------|
-| `/bear-qa:fix` | Corrigir bugs de uma sessao |
-| `/bear-qa:status` | Mostrar status da sessao |
-| `/bear-qa:regression` | Ver testes de regressao |
-| `/bear-qa:status --report` | Gerar relatorio |
+| `/bear-qa:fix` | Corrigir bugs de uma sessão |
+| `/bear-qa:status` | Mostrar status da sessão |
+| `/bear-qa:regression` | Ver testes de regressão |
+| `/bear-qa:status --report` | Gerar relatório |
 | `/bear-gate:check story` | Validar AC de uma story |
 
 ## Capacidades do Chrome
 
 | Categoria | Acoes |
 |-----------|-------|
-| **Navegacao** | navigate, back, forward, refresh |
-| **Interacao** | click, type, fill_form, scroll, hover |
+| **Navegação** | navigate, back, forward, refresh |
+| **Interação** | click, type, fill_form, scroll, hover |
 | **Leitura** | Estado DOM, texto de elemento, atributos |
-| **Depuracao** | Logs de console, requisicoes de rede, erros |
-| **Captura** | Screenshot, gravacao GIF |
+| **Depuração** | Logs de console, requisições de rede, erros |
+| **Captura** | Screenshot, gravação GIF |
 
 ## Mensagens de Erro
 
-| Erro | Solucao |
+| Erro | Solução |
 |------|---------|
 | "MCP nao detectado" | Executar `claude --chrome` ou `/chrome` |
-| "Extensao nao conectada" | Abrir Chrome, verificar extensao |
-| "Permissao necessaria" | Autorizar extensao no dominio |
-| "Versao desatualizada" | Atualizar extensao Chrome para v1.0.36+ |
+| "Extensão nao conectada" | Abrir Chrome, verificar extensão |
+| "Permissão necessária" | Autorizar extensão no domínio |
+| "Versão desatualizada" | Atualizar extensão Chrome para v1.0.36+ |
 
-## Melhores Praticas
+## Melhores Práticas
 
-1. **Comecar com dry-run**: Verificar o plano de testes antes de executar
-2. **Usar escopos especificos**: Testar stories individualmente para melhor rastreamento
-3. **Revisar regressoes**: Consultar `.recette/regression/` apos cada execucao
-4. **Ativar gravacao GIF**: Para depurar falhas complexas
+1. **Começar com dry-run**: Verificar o plano de testes antes de executar
+2. **Usar escopos específicos**: Testar stories individualmente para melhor rastreamento
+3. **Revisar regressões**: Consultar `.recette/regression/` apos cada execução
+4. **Ativar gravação GIF**: Para depurar falhas complexas
 5. **Manter URL base**: Configurar no plano para testes consistentes
 
 ## Próximo passo

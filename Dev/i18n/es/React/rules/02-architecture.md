@@ -1,583 +1,924 @@
-# Arquitectura React - Organización y Patrones
+# Arquitectura React - Principios y organización
 
-## Principios Arquitectónicos
+## Principios arquitectónicos fundamentales
 
-### 1. Separación de Responsabilidades
-- **Presentación** (UI): Componentes React
-- **Lógica de Negocio**: Hooks personalizados, servicios
-- **Datos**: Gestión de estado, llamadas API
-- **Utilidades**: Funciones helpers, transformadores
+### 1. Separación de responsabilidades
+
+Cada parte del código debe tener una única responsabilidad bien definida:
+
+- **Componentes**: presentación e interacción con el usuario
+- **Hooks**: lógica de negocio y gestión de estado
+- **Servicios**: comunicación con la API
+- **Utils**: funciones utilitarias puras
+- **Types**: definiciones de TypeScript
 
 ### 2. Modularidad
-- Funcionalidades organizadas en módulos
-- Componentes reutilizables y componibles
-- Acoplamiento débil entre módulos
+
+El código debe organizarse en módulos independientes y reutilizables.
 
 ### 3. Escalabilidad
-- Estructura que crece con el proyecto
-- Código fácil de mantener y refactorizar
-- Onboarding simplificado para nuevos desarrolladores
 
-## Estructura de Carpetas Recomendada
+La arquitectura debe permitir que el proyecto crezca sin grandes refactorizaciones.
 
-###  Opción 1: Arquitectura Basada en Funcionalidades (Recomendada)
+## Estructura de carpetas basada en funcionalidades
+
+### Organización general
 
 ```
 src/
 ├── app/                          # Configuración de la aplicación
 │   ├── App.tsx                   # Componente raíz
-│   ├── routes.tsx                # Configuración de rutas
-│   ├── providers.tsx             # Proveedores (Query, Router, Theme)
-│   └── index.tsx                 # Punto de entrada
+│   ├── AppProviders.tsx          # Providers globales
+│   └── router.tsx                # Configuración del enrutado
 │
-├── features/                     # Funcionalidades de negocio
-│   ├── auth/                     # Autenticación
-│   │   ├── components/
+├── components/                   # Componentes compartidos (Atomic Design)
+│   ├── atoms/                    # Componentes atómicos
+│   │   ├── Button/
+│   │   │   ├── Button.tsx
+│   │   │   ├── Button.test.tsx
+│   │   │   ├── Button.stories.tsx
+│   │   │   └── index.ts
+│   │   ├── Input/
+│   │   ├── Label/
+│   │   ├── Icon/
+│   │   └── Spinner/
+│   │
+│   ├── molecules/                # Componentes moleculares
+│   │   ├── FormField/
+│   │   │   ├── FormField.tsx
+│   │   │   ├── FormField.test.tsx
+│   │   │   └── index.ts
+│   │   ├── SearchBar/
+│   │   ├── Card/
+│   │   └── Modal/
+│   │
+│   ├── organisms/                # Componentes organismo
+│   │   ├── Header/
+│   │   │   ├── Header.tsx
+│   │   │   ├── Header.test.tsx
+│   │   │   ├── components/      # Subcomponentes específicos
+│   │   │   │   ├── HeaderNav.tsx
+│   │   │   │   └── UserMenu.tsx
+│   │   │   └── index.ts
+│   │   ├── Sidebar/
+│   │   ├── DataTable/
+│   │   └── Form/
+│   │
+│   └── templates/                # Plantillas de página
+│       ├── DashboardTemplate/
+│       ├── AuthTemplate/
+│       └── SettingsTemplate/
+│
+├── features/                     # Features de negocio
+│   ├── auth/
+│   │   ├── components/          # Componentes específicos de autenticación
 │   │   │   ├── LoginForm/
 │   │   │   │   ├── LoginForm.tsx
 │   │   │   │   ├── LoginForm.test.tsx
 │   │   │   │   └── index.ts
-│   │   │   └── RegisterForm/
-│   │   ├── hooks/
+│   │   │   ├── RegisterForm/
+│   │   │   └── PasswordReset/
+│   │   │
+│   │   ├── hooks/               # Hooks personalizados de auth
 │   │   │   ├── useAuth.ts
+│   │   │   ├── useAuth.test.ts
 │   │   │   ├── useLogin.ts
 │   │   │   └── useRegister.ts
-│   │   ├── services/
-│   │   │   └── auth.service.ts
-│   │   ├── stores/
-│   │   │   └── authStore.ts
-│   │   ├── types/
-│   │   │   └── auth.types.ts
-│   │   ├── utils/
-│   │   │   └── token.utils.ts
-│   │   └── index.ts              # Barrel export
+│   │   │
+│   │   ├── services/            # Servicios API de auth
+│   │   │   ├── auth.service.ts
+│   │   │   ├── auth.service.test.ts
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── types/               # Tipos TypeScript
+│   │   │   ├── auth.types.ts
+│   │   │   ├── user.types.ts
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── utils/               # Utilidades específicas
+│   │   │   ├── tokenStorage.ts
+│   │   │   ├── validators.ts
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── store/               # Gestión de estado local
+│   │   │   ├── authStore.ts
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── constants/           # Constantes
+│   │   │   └── auth.constants.ts
+│   │   │
+│   │   └── index.ts             # Punto de entrada de la feature
 │   │
-│   ├── users/                    # Gestión de usuarios
+│   ├── users/
 │   │   ├── components/
 │   │   │   ├── UserList/
-│   │   │   ├── UserForm/
-│   │   │   └── UserProfile/
+│   │   │   ├── UserProfile/
+│   │   │   └── UserForm/
 │   │   ├── hooks/
 │   │   │   ├── useUsers.ts
-│   │   │   ├── useUser.ts
-│   │   │   └── useUserMutations.ts
+│   │   │   ├── useUserMutations.ts
+│   │   │   └── useUserFilters.ts
 │   │   ├── services/
-│   │   │   └── user.service.ts
 │   │   ├── types/
-│   │   │   └── user.types.ts
+│   │   ├── utils/
 │   │   └── index.ts
 │   │
-│   └── products/                 # Productos
-│       ├── components/
-│       ├── hooks/
-│       ├── services/
-│       ├── types/
-│       └── index.ts
+│   ├── products/
+│   ├── orders/
+│   └── dashboard/
 │
-├── components/                   # Componentes compartidos
-│   ├── ui/                       # Componentes UI primitivos
-│   │   ├── Button/
-│   │   │   ├── Button.tsx
-│   │   │   ├── Button.test.tsx
-│   │   │   ├── Button.module.css
-│   │   │   └── index.ts
-│   │   ├── Input/
-│   │   ├── Card/
-│   │   ├── Modal/
-│   │   └── Spinner/
-│   │
-│   ├── layout/                   # Componentes de diseño
-│   │   ├── Header/
-│   │   ├── Sidebar/
-│   │   ├── Footer/
-│   │   └── MainLayout/
-│   │
-│   └── common/                   # Componentes comunes
-│       ├── ErrorBoundary/
-│       ├── NotFound/
-│       └── Loading/
-│
-├── hooks/                        # Hooks compartidos
-│   ├── useLocalStorage.ts
+├── hooks/                        # Hooks globales reutilizables
 │   ├── useDebounce.ts
+│   ├── useLocalStorage.ts
 │   ├── useMediaQuery.ts
+│   ├── useOnClickOutside.ts
+│   ├── usePagination.ts
 │   └── index.ts
 │
-├── services/                     # Servicios compartidos
+├── services/                     # Servicios globales
 │   ├── api/
-│   │   ├── client.ts            # Cliente API (axios/ky)
-│   │   ├── endpoints.ts         # Endpoints API
+│   │   ├── axios.config.ts      # Configuración de Axios
+│   │   ├── apiClient.ts         # Cliente API
 │   │   └── interceptors.ts      # Interceptores
 │   ├── storage/
-│   │   └── storage.service.ts
-│   └── analytics/
-│       └── analytics.service.ts
-│
-├── stores/                       # Estado global
-│   ├── themeStore.ts
-│   ├── notificationStore.ts
+│   │   ├── localStorage.service.ts
+│   │   └── sessionStorage.service.ts
+│   ├── analytics/
+│   │   └── analytics.service.ts
 │   └── index.ts
 │
-├── lib/                          # Configuración de bibliotecas externas
-│   ├── react-query.ts
-│   └── axios.ts
+├── store/                        # Gestión de estado global
+│   ├── slices/                  # Slices de Zustand
+│   │   ├── uiStore.ts
+│   │   ├── themeStore.ts
+│   │   └── notificationStore.ts
+│   ├── index.ts
+│   └── types.ts
 │
 ├── types/                        # Tipos globales
+│   ├── global.types.ts
 │   ├── api.types.ts
 │   ├── common.types.ts
 │   └── index.ts
 │
-├── utils/                        # Funciones de utilidad
-│   ├── format/
+├── utils/                        # Utilidades globales
+│   ├── formatters/
 │   │   ├── date.ts
-│   │   ├── number.ts
+│   │   ├── currency.ts
+│   │   └── number.ts
+│   ├── validators/
+│   │   ├── email.ts
+│   │   └── phone.ts
+│   ├── helpers/
+│   │   ├── array.ts
+│   │   ├── object.ts
 │   │   └── string.ts
-│   ├── validation/
-│   │   └── schemas.ts
-│   └── helpers/
-│       └── cn.ts                 # Helper classnames
-│
-├── constants/                    # Constantes
-│   ├── routes.ts
-│   ├── config.ts
 │   └── index.ts
 │
-├── assets/                       # Assets estáticos
-│   ├── images/
-│   ├── fonts/
-│   └── icons/
+├── styles/                       # Estilos globales
+│   ├── globals.css
+│   ├── variables.css
+│   ├── theme.ts
+│   └── tailwind.config.ts
 │
-└── styles/                       # Estilos globales
-    ├── index.css
-    ├── variables.css
-    └── reset.css
+├── config/                       # Configuración
+│   ├── env.ts                   # Variables de entorno
+│   ├── constants.ts             # Constantes globales
+│   ├── routes.ts                # Definición de rutas
+│   └── features.ts              # Feature flags
+│
+├── assets/                       # Recursos estáticos
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+│
+├── lib/                          # Bibliotecas de terceros configuradas
+│   ├── react-query/
+│   │   └── queryClient.ts
+│   ├── router/
+│   │   └── router.config.ts
+│   └── i18n/
+│       └── i18n.config.ts
+│
+└── pages/                        # Páginas (si hay enrutado basado en archivos)
+    ├── HomePage.tsx
+    ├── DashboardPage.tsx
+    └── NotFoundPage.tsx
 ```
 
-### Opción 2: Diseño Atómico
+## Patrón Atomic Design
 
-```
-src/
-├── components/
-│   ├── atoms/               # Componentes más pequeños (Button, Input, Label)
-│   │   ├── Button/
-│   │   ├── Input/
-│   │   ├── Label/
-│   │   └── Icon/
-│   │
-│   ├── molecules/           # Combinación de átomos (SearchBar, FormField)
-│   │   ├── SearchBar/
-│   │   ├── FormField/
-│   │   └── NavItem/
-│   │
-│   ├── organisms/           # Componentes complejos (Header, UserForm, Table)
-│   │   ├── Header/
-│   │   ├── UserForm/
-│   │   ├── DataTable/
-│   │   └── Navigation/
-│   │
-│   ├── templates/           # Plantillas de página (DashboardLayout, ProfileLayout)
-│   │   ├── DashboardLayout/
-│   │   ├── ProfileLayout/
-│   │   └── AuthLayout/
-│   │
-│   └── pages/               # Páginas completas (Home, Dashboard, Profile)
-│       ├── HomePage/
-│       ├── DashboardPage/
-│       └── ProfilePage/
-```
+### Jerarquía de componentes
 
-## Patrones de Arquitectura
+#### 1. Atoms (átomos)
 
-### 1. Arquitectura en Capas
-
-```
-┌─────────────────────────────┐
-│   Capa de Presentación      │ ← Componentes React
-│   (Components)               │
-├─────────────────────────────┤
-│   Capa de Lógica de Negocio │ ← Hooks, servicios
-│   (Business Logic)           │
-├─────────────────────────────┤
-│   Capa de Datos              │ ← API, gestión de estado
-│   (Data Layer)               │
-├─────────────────────────────┤
-│   Capa de Utilidades         │ ← Helpers, constantes
-│   (Utilities)                │
-└─────────────────────────────┘
-```
-
-### 2. Patrón Container/Presentational
+**Los componentes más básicos, no descomponibles.**
 
 ```typescript
-// Presentational Component (UI pura)
-interface UserCardProps {
-  user: User;
-  onEdit: (id: string) => void;
-  onDelete: (id: string) => void;
+// components/atoms/Button/Button.tsx
+import { FC, ButtonHTMLAttributes } from 'react';
+import { cva, type VariantProps } from 'class-variance-authority';
+
+const buttonVariants = cva(
+  'inline-flex items-center justify-center rounded-md font-medium transition-colors',
+  {
+    variants: {
+      variant: {
+        primary: 'bg-blue-600 text-white hover:bg-blue-700',
+        secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300',
+        outline: 'border border-gray-300 bg-transparent hover:bg-gray-100',
+        ghost: 'hover:bg-gray-100',
+        danger: 'bg-red-600 text-white hover:bg-red-700'
+      },
+      size: {
+        sm: 'h-9 px-3 text-sm',
+        md: 'h-10 px-4 text-base',
+        lg: 'h-11 px-8 text-lg'
+      }
+    },
+    defaultVariants: {
+      variant: 'primary',
+      size: 'md'
+    }
+  }
+);
+
+export interface ButtonProps
+  extends ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  isLoading?: boolean;
 }
 
-export const UserCard: FC<UserCardProps> = ({ user, onEdit, onDelete }) => {
+export const Button: FC<ButtonProps> = ({
+  variant,
+  size,
+  isLoading,
+  disabled,
+  children,
+  className,
+  ...props
+}) => {
   return (
-    <div className="user-card">
-      <h3>{user.name}</h3>
-      <p>{user.email}</p>
-      <button onClick={() => onEdit(user.id)}>Editar</button>
-      <button onClick={() => onDelete(user.id)}>Eliminar</button>
+    <button
+      className={buttonVariants({ variant, size, className })}
+      disabled={disabled || isLoading}
+      {...props}
+    >
+      {isLoading ? <Spinner size="sm" /> : children}
+    </button>
+  );
+};
+```
+
+```typescript
+// components/atoms/Input/Input.tsx
+import { InputHTMLAttributes, Ref } from 'react';
+import { cn } from '@/utils/classnames';
+
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  error?: boolean;
+  fullWidth?: boolean;
+  ref?: Ref<HTMLInputElement>; // React 19: ref es una prop normal
+}
+
+export const Input = ({ error, fullWidth, className, ref, ...props }: InputProps) => {
+  return (
+    <input
+      ref={ref}
+      className={cn(
+        'px-3 py-2 border rounded-md outline-none transition-colors',
+        'focus:ring-2 focus:ring-blue-500',
+        error && 'border-red-500 focus:ring-red-500',
+        fullWidth && 'w-full',
+        className
+      )}
+      {...props}
+    />
+  );
+};
+```
+
+#### 2. Molecules (moléculas)
+
+**Combinación de varios átomos.**
+
+```typescript
+// components/molecules/FormField/FormField.tsx
+import { FC, ReactNode } from 'react';
+import { Input, InputProps } from '@/components/atoms/Input';
+import { Label } from '@/components/atoms/Label';
+
+export interface FormFieldProps extends InputProps {
+  label: string;
+  error?: string;
+  helperText?: string;
+  required?: boolean;
+}
+
+export const FormField: FC<FormFieldProps> = ({
+  label,
+  error,
+  helperText,
+  required,
+  id,
+  ...inputProps
+}) => {
+  const inputId = id || `field-${label.toLowerCase().replace(/\s/g, '-')}`;
+
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={inputId} required={required}>
+        {label}
+      </Label>
+      <Input
+        id={inputId}
+        error={!!error}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${inputId}-error` : undefined}
+        {...inputProps}
+      />
+      {error && (
+        <p id={`${inputId}-error`} className="text-sm text-red-600">
+          {error}
+        </p>
+      )}
+      {helperText && !error && (
+        <p className="text-sm text-gray-500">{helperText}</p>
+      )}
     </div>
   );
 };
-
-// Container Component (lógica)
-export const UserCardContainer: FC<{ userId: string }> = ({ userId }) => {
-  const { data: user } = useUser(userId);
-  const updateUser = useUpdateUser();
-  const deleteUser = useDeleteUser();
-
-  const handleEdit = (id: string) => {
-    // Lógica de edición
-  };
-
-  const handleDelete = (id: string) => {
-    // Lógica de eliminación
-  };
-
-  if (!user) return <UserCardSkeleton />;
-
-  return <UserCard user={user} onEdit={handleEdit} onDelete={handleDelete} />;
-};
 ```
 
-### 3. Patrón Compound Components
-
 ```typescript
-// Componente compuesto
-interface CardProps {
-  children: ReactNode;
+// components/molecules/SearchBar/SearchBar.tsx
+import { useState, useEffect } from 'react';
+import { Input } from '@/components/atoms/Input';
+import { Button } from '@/components/atoms/Button';
+import { useDebounce } from '@/hooks/useDebounce';
+
+export interface SearchBarProps {
+  onSearch: (query: string) => void;
+  placeholder?: string;
+  debounceMs?: number;
 }
 
-export const Card: FC<CardProps> & {
-  Header: FC<CardHeaderProps>;
-  Body: FC<CardBodyProps>;
-  Footer: FC<CardFooterProps>;
-} = ({ children }) => {
-  return <div className="card">{children}</div>;
-};
+export const SearchBar = ({ onSearch, placeholder = 'Search...', debounceMs = 300 }: SearchBarProps) => {
+  const [query, setQuery] = useState('');
+  const debouncedQuery = useDebounce(query, debounceMs);
 
-Card.Header = ({ children }) => {
-  return <div className="card-header">{children}</div>;
-};
-
-Card.Body = ({ children }) => {
-  return <div className="card-body">{children}</div>;
-};
-
-Card.Footer = ({ children }) => {
-  return <div className="card-footer">{children}</div>;
-};
-
-// Uso
-<Card>
-  <Card.Header>Título</Card.Header>
-  <Card.Body>Contenido</Card.Body>
-  <Card.Footer>Acciones</Card.Footer>
-</Card>
-```
-
-### 4. Patrón Render Props
-
-```typescript
-interface DataFetcherProps<T> {
-  url: string;
-  children: (data: {
-    data: T | null;
-    loading: boolean;
-    error: Error | null;
-  }) => ReactNode;
-}
-
-export const DataFetcher = <T,>({ url, children }: DataFetcherProps<T>) => {
-  const { data, loading, error } = useFetch<T>(url);
-
-  return <>{children({ data, loading, error })}</>;
-};
-
-// Uso
-<DataFetcher<User> url="/api/users/1">
-  {({ data, loading, error }) => {
-    if (loading) return <Spinner />;
-    if (error) return <Error error={error} />;
-    if (!data) return null;
-    return <UserProfile user={data} />;
-  }}
-</DataFetcher>
-```
-
-## Gestión de Estado
-
-### Estado Local (useState)
-
-```typescript
-// Para estado simple específico del componente
-const [isOpen, setIsOpen] = useState(false);
-const [searchQuery, setSearchQuery] = useState('');
-```
-
-### Estado de Servidor (React Query)
-
-```typescript
-// Para datos del servidor
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-
-// Consulta
-const { data: users, isLoading, error } = useQuery({
-  queryKey: ['users'],
-  queryFn: () => userService.getAll()
-});
-
-// Mutación
-const createUser = useMutation({
-  mutationFn: (data: CreateUserInput) => userService.create(data),
-  onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ['users'] });
-  }
-});
-```
-
-### Estado Global (Zustand)
-
-```typescript
-// Para estado compartido entre componentes
-import { create } from 'zustand';
-
-interface AuthStore {
-  user: User | null;
-  token: string | null;
-  login: (user: User, token: string) => void;
-  logout: () => void;
-}
-
-export const useAuthStore = create<AuthStore>((set) => ({
-  user: null,
-  token: null,
-  login: (user, token) => set({ user, token }),
-  logout: () => set({ user: null, token: null })
-}));
-```
-
-### Context API
-
-```typescript
-// Para dependencias o configuración
-interface ThemeContextValue {
-  theme: 'light' | 'dark';
-  toggleTheme: () => void;
-}
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
-
-export const ThemeProvider: FC<{ children: ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
+  useEffect(() => {
+    onSearch(debouncedQuery);
+  }, [debouncedQuery, onSearch]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <div className="relative flex items-center">
+      <Input
+        aria-label={placeholder}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder={placeholder}
+      />
+      {query && (
+        <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>
+          ×
+        </Button>
+      )}
+    </div>
   );
 };
-
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-  if (!context) throw new Error('useTheme must be used within ThemeProvider');
-  return context;
-};
 ```
 
-## Enrutamiento
+#### 3. Organisms (organismos)
 
-### React Router 8
-
-```typescript
-// routes.tsx
-import { createBrowserRouter } from 'react-router';
-
-export const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <MainLayout />,
-    errorElement: <ErrorPage />,
-    children: [
-      {
-        index: true,
-        element: <HomePage />
-      },
-      {
-        path: 'dashboard',
-        element: <DashboardPage />,
-        loader: dashboardLoader
-      },
-      {
-        path: 'users',
-        children: [
-          {
-            index: true,
-            element: <UserListPage />
-          },
-          {
-            path: ':userId',
-            element: <UserDetailPage />
-          }
-        ]
-      }
-    ]
-  }
-]);
-```
-
-### Rutas Protegidas
+**Componentes complejos que combinan molecules y atoms.**
 
 ```typescript
-// ProtectedRoute.tsx
-export const ProtectedRoute: FC<{ children: ReactNode }> = ({ children }) => {
-  const { isAuthenticated } = useAuth();
-  const location = useLocation();
+// components/organisms/DataTable/DataTable.tsx
+import {
+  useTable,
+  tableFeatures,
+  rowSortingFeature,
+  rowPaginationFeature,
+  createSortedRowModel,
+  createPaginatedRowModel,
+  sortFn_alphanumeric,
+  type ColumnDef,
+  type RowData
+} from '@tanstack/react-table';
+import { Button } from '@/components/atoms/Button';
 
-  if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
+// TanStack Table v9: solo las features registradas entran en el bundle
+export const features = tableFeatures({
+  rowSortingFeature,
+  rowPaginationFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric }
+});
 
-  return <>{children}</>;
-};
+export interface DataTableProps<TData extends RowData> {
+  data: TData[];
+  columns: ColumnDef<typeof features, TData>[];
+  pageSize?: number;
+}
 
-// Uso
-{
-  path: 'dashboard',
-  element: (
-    <ProtectedRoute>
-      <DashboardPage />
-    </ProtectedRoute>
-  )
+export function DataTable<TData extends RowData>({ data, columns, pageSize = 10 }: DataTableProps<TData>) {
+  const table = useTable({
+    features,
+    data,
+    columns,
+    initialState: { pagination: { pageIndex: 0, pageSize } }
+  });
+
+  return (
+    <div className="space-y-4">
+      <table className="w-full border-collapse">
+        <thead>
+          {table.getHeaderGroups().map(headerGroup => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map(header => (
+                <th key={header.id}>
+                  <button type="button" onClick={header.column.getToggleSortingHandler()}>
+                    <table.FlexRender header={header} />
+                    {header.column.getIsSorted() === 'asc' && ' ↑'}
+                    {header.column.getIsSorted() === 'desc' && ' ↓'}
+                  </button>
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody>
+          {table.getRowModel().rows.map(row => (
+            <tr key={row.id}>
+              {row.getAllCells().map(cell => (
+                <td key={cell.id}>
+                  <table.FlexRender cell={cell} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <nav aria-label="Pagination" className="flex items-center gap-2">
+        <span>
+          Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
+        </span>
+        <Button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+          Previous
+        </Button>
+        <Button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+          Next
+        </Button>
+      </nav>
+    </div>
+  );
 }
 ```
 
-## Mejores Prácticas
+#### 4. Templates
 
-### 1. Colocación
-- Mantener archivos relacionados juntos
-- Un componente = una carpeta
-- Tests al lado del código
+**Layouts de página.**
 
-### 2. Barrel Exports (index.ts)
 ```typescript
-// features/users/index.ts
-export { UserList } from './components/UserList';
-export { UserForm } from './components/UserForm';
-export { useUsers, useUser } from './hooks';
-export type { User, CreateUserInput } from './types';
+// components/templates/DashboardTemplate/DashboardTemplate.tsx
+import type { ReactNode } from 'react';
+import { Header } from '@/components/organisms/Header';
+import { Sidebar } from '@/components/organisms/Sidebar';
+
+export interface DashboardTemplateProps {
+  children: ReactNode;
+  title: string;
+}
+
+export const DashboardTemplate = ({ children, title }: DashboardTemplateProps) => {
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 p-6">
+          <h1>{title}</h1>
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+};
 ```
 
-### 3. Alias de Ruta
+## Patrón Container/Presentational
+
+### Separación entre lógica y presentación
+
+#### Container (componente inteligente)
+
+**Gestiona la lógica, los efectos secundarios y el estado.**
+
 ```typescript
-// tsconfig.json
+// features/users/components/UserList/UserListContainer.tsx
+import { FC } from 'react';
+import { useUsers } from '@/features/users/hooks/useUsers';
+import { UserListPresenter } from './UserListPresenter';
+
+export const UserListContainer: FC = () => {
+  const {
+    users,
+    isLoading,
+    error,
+    pagination,
+    handlePageChange,
+    handleSearch,
+    handleSort
+  } = useUsers();
+
+  if (error) {
+    return <ErrorMessage error={error} />;
+  }
+
+  return (
+    <UserListPresenter
+      users={users}
+      isLoading={isLoading}
+      pagination={pagination}
+      onPageChange={handlePageChange}
+      onSearch={handleSearch}
+      onSort={handleSort}
+    />
+  );
+};
+```
+
+#### Presenter (componente de presentación)
+
+**Solo muestra; recibe todo mediante props.**
+
+```typescript
+// features/users/components/UserList/UserListPresenter.tsx
+import { FC } from 'react';
+import { User } from '@/features/users/types';
+import { DataTable } from '@/components/organisms/DataTable';
+import { SearchBar } from '@/components/molecules/SearchBar';
+import { Pagination } from '@/components/molecules/Pagination';
+
+export interface UserListPresenterProps {
+  users: User[];
+  isLoading: boolean;
+  pagination: PaginationState;
+  onPageChange: (page: number) => void;
+  onSearch: (query: string) => void;
+  onSort: (field: string) => void;
+}
+
+export const UserListPresenter: FC<UserListPresenterProps> = ({
+  users,
+  isLoading,
+  pagination,
+  onPageChange,
+  onSearch,
+  onSort
+}) => {
+  const columns = useMemo(() => [
+    {
+      accessorKey: 'name',
+      header: 'Name'
+    },
+    {
+      accessorKey: 'email',
+      header: 'Email'
+    },
+    {
+      accessorKey: 'role',
+      header: 'Role'
+    }
+  ], []);
+
+  return (
+    <div className="space-y-4">
+      <SearchBar onSearch={onSearch} placeholder="Search users..." />
+
+      {isLoading ? (
+        <Skeleton />
+      ) : (
+        <DataTable data={users} columns={columns} />
+      )}
+
+      <Pagination
+        currentPage={pagination.currentPage}
+        totalPages={pagination.totalPages}
+        onPageChange={onPageChange}
+      />
+    </div>
+  );
+};
+```
+
+## Organización de los hooks personalizados
+
+### Estructura de un hook
+
+```typescript
+// hooks/useExample/useExample.ts
+import { useState, useEffect, useCallback } from 'react';
+
+export interface UseExampleOptions {
+  initialValue?: string;
+  onSuccess?: (data: string) => void;
+}
+
+export interface UseExampleReturn {
+  value: string;
+  isLoading: boolean;
+  error: Error | null;
+  update: (newValue: string) => void;
+  reset: () => void;
+}
+
+/**
+ * Hook personalizado para gestionar [descripción]
+ *
+ * @param options - Opciones de configuración
+ * @returns Estado y métodos para gestionar [funcionalidad]
+ *
+ * @example
+ * ```tsx
+ * const { value, update } = useExample({ initialValue: 'test' });
+ * ```
+ */
+export const useExample = (
+  options: UseExampleOptions = {}
+): UseExampleReturn => {
+  const { initialValue = '', onSuccess } = options;
+
+  const [value, setValue] = useState(initialValue);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+
+  const update = useCallback(
+    async (newValue: string) => {
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        // Lógica de negocio
+        setValue(newValue);
+        onSuccess?.(newValue);
+      } catch (err) {
+        setError(err as Error);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [onSuccess]
+  );
+
+  const reset = useCallback(() => {
+    setValue(initialValue);
+    setError(null);
+  }, [initialValue]);
+
+  return {
+    value,
+    isLoading,
+    error,
+    update,
+    reset
+  };
+};
+```
+
+### Hooks por categoría
+
+#### 1. Hooks de obtención de datos
+
+```typescript
+// features/users/hooks/useUsers.ts
+import { useQuery } from '@tanstack/react-query';
+import { userService } from '../services/user.service';
+
+export const useUsers = () => {
+  return useQuery({
+    queryKey: ['users'],
+    queryFn: () => userService.getAll(),
+    staleTime: 5 * 60 * 1000 // 5 minutos
+  });
+};
+
+export const useUser = (id: string) => {
+  return useQuery({
+    queryKey: ['users', id],
+    queryFn: () => userService.getById(id),
+    enabled: !!id
+  });
+};
+```
+
+#### 2. Hooks de mutación
+
+```typescript
+// features/users/hooks/useUserMutations.ts
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { userService } from '../services/user.service';
+import type { User, CreateUserInput } from '../types';
+
+export const useCreateUser = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: CreateUserInput) => userService.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+    }
+  });
+};
+
+export const useUpdateUser = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Partial<User> }) =>
+      userService.update(id, data),
+    onSuccess: () => {
+      // El prefijo ['users'] también cubre ['users', id]
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+    }
+  });
+};
+
+export const useDeleteUser = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => userService.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+    }
+  });
+};
+```
+
+#### 3. Hooks de gestión de estado
+
+```typescript
+// features/users/hooks/useUserFilters.ts
+import { useState } from 'react';
+import type { UserFilters } from '../types';
+
+const initialFilters: UserFilters = { search: '', role: null, status: null };
+
+export const useUserFilters = () => {
+  const [filters, setFilters] = useState<UserFilters>(initialFilters);
+
+  const updateFilter = <K extends keyof UserFilters>(key: K, value: UserFilters[K]) => {
+    setFilters(prev => ({ ...prev, [key]: value }));
+  };
+
+  const resetFilters = () => setFilters(initialFilters);
+
+  return { filters, updateFilter, resetFilters };
+};
+```
+
+## Buenas prácticas de arquitectura
+
+### 1. Index barrels
+
+**Facilitan los imports mediante archivos index.**
+
+```typescript
+// features/users/components/index.ts
+export { UserList } from './UserList';
+export { UserProfile } from './UserProfile';
+export { UserForm } from './UserForm';
+
+// features/users/hooks/index.ts
+export { useUsers, useUser } from './useUsers';
+export { useCreateUser, useUpdateUser, useDeleteUser } from './useUserMutations';
+export { useUserFilters } from './useUserFilters';
+
+// features/users/index.ts
+export * from './components';
+export * from './hooks';
+export * from './types';
+```
+
+**Uso**:
+```typescript
+// En lugar de varios imports
+import { UserList } from '@/features/users/components/UserList';
+import { UserProfile } from '@/features/users/components/UserProfile';
+
+// Un único import
+import { UserList, UserProfile } from '@/features/users/components';
+```
+
+### 2. Imports absolutos
+
+**Configuración de tsconfig.json**:
+
+```json
 {
   "compilerOptions": {
+    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
       "@/components/*": ["./src/components/*"],
       "@/features/*": ["./src/features/*"],
       "@/hooks/*": ["./src/hooks/*"],
-      "@/utils/*": ["./src/utils/*"]
+      "@/utils/*": ["./src/utils/*"],
+      "@/types/*": ["./src/types/*"]
     }
   }
 }
-
-// Uso
-import { Button } from '@/components/ui';
-import { useAuth } from '@/features/auth';
-import { cn } from '@/utils/helpers';
 ```
 
-### 4. Lazy Loading
+**Uso**:
+```typescript
+// ❌ Mal - imports relativos
+import { Button } from '../../../components/atoms/Button';
+
+// ✅ Bien - imports absolutos
+import { Button } from '@/components/atoms/Button';
+```
+
+### 3. Carga diferida
+
+**División de código por rutas**:
 
 ```typescript
-// Carga diferida de rutas
+// app/router.tsx
 import { lazy, Suspense } from 'react';
+import { createBrowserRouter } from 'react-router';
+import { Spinner } from '@/components/atoms/Spinner';
 
-const DashboardPage = lazy(() => import('./pages/DashboardPage'));
-const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+// Carga diferida de las páginas
+const HomePage = lazy(() => import('@/pages/HomePage'));
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
+const UsersPage = lazy(() => import('@/features/users/pages/UsersPage'));
 
-// Uso
-<Suspense fallback={<Loading />}>
-  <Routes>
-    <Route path="/dashboard" element={<DashboardPage />} />
-    <Route path="/settings" element={<SettingsPage />} />
-  </Routes>
-</Suspense>
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: (
+      <Suspense fallback={<Spinner />}>
+        <HomePage />
+      </Suspense>
+    )
+  },
+  {
+    path: '/dashboard',
+    element: (
+      <Suspense fallback={<Spinner />}>
+        <DashboardPage />
+      </Suspense>
+    )
+  },
+  {
+    path: '/users',
+    element: (
+      <Suspense fallback={<Spinner />}>
+        <UsersPage />
+      </Suspense>
+    )
+  }
+]);
 ```
 
-## Antipatrones a Evitar
+### 4. Feature flags
 
-### ❌ Props Drilling Excesivo
 ```typescript
-// Malo: Pasar props a través de muchos niveles
-<App>
-  <Layout user={user}>
-    <Header user={user}>
-      <UserMenu user={user} />
-    </Header>
-  </Layout>
-</App>
-
-// Bueno: Usar Context o estado global
-const user = useAuthStore((state) => state.user);
+// config/features.ts
+export const features = {
+  newDashboard: import.meta.env.VITE_FEATURE_NEW_DASHBOARD === 'true',
+  betaFeatures: import.meta.env.VITE_FEATURE_BETA === 'true',
+  analytics: import.meta.env.VITE_FEATURE_ANALYTICS === 'true'
+} as const;
 ```
 
-### ❌ Componentes God
+**Uso**:
 ```typescript
-// Malo: Un componente que hace demasiado (500+ líneas)
-const UserDashboard = () => {
-  // Lógica para 10 características diferentes
+// features/dashboard/Dashboard.tsx
+import { features } from '@/config/features';
+
+export const Dashboard = () => {
+  if (features.newDashboard) {
+    return <NewDashboard />;
+  }
+
+  return <LegacyDashboard />;
 };
-
-// Bueno: Dividir en componentes más pequeños
-const UserDashboard = () => (
-  <>
-    <UserHeader />
-    <UserStats />
-    <UserActivity />
-    <UserSettings />
-  </>
-);
 ```
 
-### ❌ Dependencias Circulares
-```typescript
-// Malo: A importa B, B importa A
-// featureA/index.ts
-import { FeatureB } from '../featureB';
+## Conclusión
 
-// featureB/index.ts
-import { FeatureA } from '../featureA';
+Una arquitectura bien diseñada es la base de una aplicación React mantenible y escalable. Principios clave:
 
-// Bueno: Extraer código compartido
-// shared/index.ts
-export const SharedLogic = () => {};
-```
+1. ✅ **Feature-based**: organización por funcionalidad de negocio
+2. ✅ **Atomic Design**: jerarquía de componentes clara
+3. ✅ **Separación de responsabilidades**: Container/Presenter, hooks, servicios
+4. ✅ **Modularidad**: componentes y hooks reutilizables
+5. ✅ **Escalabilidad**: una estructura que crece con el proyecto
 
-## Checklist de Arquitectura
-
-- [ ] Estructura de carpetas clara y consistente
-- [ ] Separación de responsabilidades respetada
-- [ ] Componentes reutilizables y componibles
-- [ ] Estado gestionado apropiadamente
-- [ ] Enrutamiento bien organizado
-- [ ] Sin dependencias circulares
-- [ ] Lazy loading implementado
-- [ ] Alias de ruta configurados
-- [ ] Barrel exports utilizados
-- [ ] Documentación actualizada
-
-**Regla de oro**: Una buena arquitectura facilita agregar características, no hace más difícil.
+**Regla de oro**: cada archivo, carpeta y componente debe tener una única responsabilidad clara.

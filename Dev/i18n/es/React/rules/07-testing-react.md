@@ -86,7 +86,7 @@ afterEach(() => {
   cleanup();
 });
 
-// Mock window.matchMedia
+// Mock de window.matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({
@@ -101,7 +101,7 @@ Object.defineProperty(window, 'matchMedia', {
   }))
 });
 
-// Mock IntersectionObserver
+// Mock de IntersectionObserver
 global.IntersectionObserver = class IntersectionObserver {
   constructor() {}
   disconnect() {}

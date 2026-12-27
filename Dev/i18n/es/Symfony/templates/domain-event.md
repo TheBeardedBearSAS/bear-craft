@@ -81,7 +81,7 @@ final readonly class [NombreEvento]
 
 ---
 
-## Ejemplos concretos Atoll Tourisme
+## Ejemplos concretos Acme Travel
 
 ### 1. ReservationCreated
 

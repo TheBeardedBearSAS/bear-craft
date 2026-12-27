@@ -1,15 +1,15 @@
 # Template: Value Object (DDD)
 
-> **Pattern DDD** - Objet immuable représentant une valeur métier
-> Reference: `.claude/references/symfony/architecture.md`
+> **Padrão DDD** - Objeto imutável que representa um valor de negócio
+> Referência: `.claude/references/symfony/architecture.md`
 
-## Caractéristiques d'un Value Object
+## Características de um Value Object
 
-- ✅ **Immuable** (readonly class, pas de setters)
-- ✅ **Validation dans le constructeur**
-- ✅ **Égalité par valeur** (méthode `equals()`)
-- ✅ **Pas d'identité propre** (pas d'ID)
-- ✅ **Auto-suffisant** (contient toute sa logique métier)
+- ✅ **Imutável** (readonly class, sem setters)
+- ✅ **Validação no construtor**
+- ✅ **Igualdade por valor** (método `equals()`)
+- ✅ **Sem identidade própria** (sem ID)
+- ✅ **Autossuficiente** (contém toda a sua lógica de negócio)
 
 ---
 
@@ -25,20 +25,20 @@ namespace App\Domain\ValueObject;
 use InvalidArgumentException;
 
 /**
- * Value Object: [NomValueObject]
+ * Value Object: [NomeValueObject]
  *
- * Représente: [Description métier]
+ * Representa: [Descrição de negócio]
  *
- * Exemples:
- * - new [NomValueObject]([valeur_valide])
- * - new [NomValueObject]([autre_valeur_valide])
+ * Exemplos:
+ * - new [NomeValueObject]([valor_valido])
+ * - new [NomeValueObject]([outro_valor_valido])
  *
  * @see https://martinfowler.com/bliki/ValueObject.html
  */
-final readonly class [NomValueObject]
+final readonly class [NomeValueObject]
 {
     /**
-     * @throws InvalidArgumentException Si la valeur est invalide
+     * @throws InvalidArgumentException Se o valor for inválido
      */
     private function __construct(
         private [type] $value
@@ -47,7 +47,7 @@ final readonly class [NomValueObject]
     }
 
     /**
-     * Factory method: création depuis [source]
+     * Factory method: criação a partir de [origem]
      */
     public static function fromString(string $value): self
     {
@@ -55,7 +55,7 @@ final readonly class [NomValueObject]
     }
 
     /**
-     * Factory method: création depuis [autre source]
+     * Factory method: criação a partir de [outra origem]
      */
     public static function from[Type]([type] $value): self
     {
@@ -63,7 +63,7 @@ final readonly class [NomValueObject]
     }
 
     /**
-     * Validation métier
+     * Validação de negócio
      *
      * @throws InvalidArgumentException
      */
@@ -71,13 +71,13 @@ final readonly class [NomValueObject]
     {
         if (/* condition invalide */) {
             throw new InvalidArgumentException(
-                sprintf('[Message erreur]: %s', $this->value)
+                sprintf('[Mensagem de erro]: %s', $this->value)
             );
         }
     }
 
     /**
-     * Égalité par valeur
+     * Igualdade por valor
      */
     public function equals(self $other): bool
     {
@@ -85,7 +85,7 @@ final readonly class [NomValueObject]
     }
 
     /**
-     * Conversion en type primitif
+     * Conversão para tipo primitivo
      */
     public function toString(): string
     {
@@ -103,7 +103,7 @@ final readonly class [NomValueObject]
     }
 
     /**
-     * Représentation string (pour debug)
+     * Representação em string (para debug)
      */
     public function __toString(): string
     {
@@ -111,7 +111,7 @@ final readonly class [NomValueObject]
     }
 
     /**
-     * Getter de la valeur brute
+     * Getter do valor bruto
      */
     public function value(): [type]
     {
@@ -122,9 +122,9 @@ final readonly class [NomValueObject]
 
 ---
 
-## Examples concrets Atoll Tourisme
+## Exemplos concretos da Acme Travel
 
-### 1. Money - Montant en euros
+### 1. Money - Montante em euros
 
 ```php
 <?php
@@ -136,23 +136,23 @@ namespace App\Domain\ValueObject;
 use InvalidArgumentException;
 
 /**
- * Value Object: Money (Montant monétaire en EUR)
+ * Value Object: Money (montante monetário em EUR)
  *
- * Représente un montant en euros avec validation métier.
- * Évite les erreurs de manipulation d'argent (float precision).
+ * Representa um montante em euros com validação de negócio.
+ * Evita erros na manipulação de dinheiro (precisão de float).
  *
- * Exemples:
- * - Money::fromEuros(1299.99) → Séjour Guadeloupe
- * - Money::fromCents(129999) → Même montant en centimes
+ * Exemplos:
+ * - Money::fromEuros(1299.99) → Estadia em Guadalupe
+ * - Money::fromCents(129999) → Mesmo montante em cêntimos
  */
 final readonly class Money
 {
     private const CURRENCY = 'EUR';
     private const MIN_CENTS = 0;
-    private const MAX_CENTS = 99999999; // 999 999,99 EUR
+    private const MAX_CENTS = 99999999; // 999.999,99 EUR
 
     /**
-     * @param int $cents Montant en centimes (pour éviter les erreurs de float)
+     * @param int $cents Montante em cêntimos (para evitar erros de float)
      */
     private function __construct(
         private int $cents
@@ -180,13 +180,13 @@ final readonly class Money
     {
         if ($this->cents < self::MIN_CENTS) {
             throw new InvalidArgumentException(
-                sprintf('Le montant ne peut pas être négatif: %d centimes', $this->cents)
+                sprintf('O montante não pode ser negativo: %d cêntimos', $this->cents)
             );
         }
 
         if ($this->cents > self::MAX_CENTS) {
             throw new InvalidArgumentException(
-                sprintf('Le montant dépasse la limite: %d centimes', $this->cents)
+                sprintf('O montante excede o limite: %d cêntimos', $this->cents)
             );
         }
     }
@@ -277,7 +277,7 @@ public function it_throws_exception_for_negative_amount(): void
 
 ---
 
-### 2. Email - Adresse email validée
+### 2. Email - Endereço de e-mail validado
 
 ```php
 <?php
@@ -291,8 +291,8 @@ use InvalidArgumentException;
 /**
  * Value Object: Email
  *
- * Représente une adresse email validée.
- * Garantit qu'un email est toujours valide dans le domaine.
+ * Representa um endereço de e-mail validado.
+ * Garante que um e-mail é sempre válido no domínio.
  */
 final readonly class Email
 {
@@ -313,13 +313,13 @@ final readonly class Email
     {
         if (!filter_var($this->value, FILTER_VALIDATE_EMAIL)) {
             throw new InvalidArgumentException(
-                sprintf('Adresse email invalide: %s', $this->value)
+                sprintf('Endereço de e-mail inválido: %s', $this->value)
             );
         }
 
         if (!preg_match(self::PATTERN, $this->value)) {
             throw new InvalidArgumentException(
-                sprintf('Format d\'email non conforme: %s', $this->value)
+                sprintf('Formato de e-mail não conforme: %s', $this->value)
             );
         }
     }
@@ -348,7 +348,7 @@ final readonly class Email
 
 ---
 
-### 3. DateRange - Période de dates
+### 3. DateRange - Período de datas
 
 ```php
 <?php
@@ -361,13 +361,13 @@ use DateTimeImmutable;
 use InvalidArgumentException;
 
 /**
- * Value Object: DateRange (Période)
+ * Value Object: DateRange (período)
  *
- * Représente une période avec date début et fin.
- * Utilisé pour les séjours, les réservations, etc.
+ * Representa um período com data de início e de fim.
+ * Utilizado para as estadias, as reservas, etc.
  *
- * Exemple:
- * - DateRange::fromDates($debut, $fin) → Séjour du 15/02 au 22/02
+ * Exemplo:
+ * - DateRange::fromDates($debut, $fin) → Estadia de 15/02 a 22/02
  */
 final readonly class DateRange
 {
@@ -396,7 +396,7 @@ final readonly class DateRange
         if ($this->start >= $this->end) {
             throw new InvalidArgumentException(
                 sprintf(
-                    'La date de début doit être avant la date de fin: %s >= %s',
+                    'A data de início deve ser anterior à data de fim: %s >= %s',
                     $this->start->format('Y-m-d'),
                     $this->end->format('Y-m-d')
                 )
@@ -437,7 +437,7 @@ final readonly class DateRange
     public function toString(): string
     {
         return sprintf(
-            'Du %s au %s',
+            'De %s a %s',
             $this->start->format('d/m/Y'),
             $this->end->format('d/m/Y')
         );
@@ -480,7 +480,7 @@ public function it_throws_exception_when_start_after_end(): void
 
 ---
 
-## Usage dans une entité Doctrine
+## Utilização numa entidade Doctrine
 
 ```php
 use App\Domain\ValueObject\Money;
@@ -491,7 +491,7 @@ use Doctrine\ORM\Mapping as ORM;
 class Reservation
 {
     #[ORM\Column(type: 'integer')]
-    private int $prixCents; // Stockage en centimes
+    private int $prixCents; // Armazenamento em cêntimos
 
     #[ORM\Column(type: 'string')]
     private string $emailContact;
@@ -523,12 +523,12 @@ class Reservation
 ## Checklist Value Object
 
 - [ ] Classe `final readonly`
-- [ ] Constructeur `private`
+- [ ] Construtor `private`
 - [ ] Factory methods `public static`
-- [ ] Validation dans le constructeur
-- [ ] Méthode `equals()` pour comparaison
-- [ ] Méthode `toString()` pour représentation
-- [ ] Pas de setters (immuable)
-- [ ] Tests unitaires exhaustifs (>90% coverage)
-- [ ] Documentation PHPDoc complète
-- [ ] Exemples d'utilisation en commentaire
+- [ ] Validação no construtor
+- [ ] Método `equals()` para comparação
+- [ ] Método `toString()` para representação
+- [ ] Sem setters (imutável)
+- [ ] Testes unitários exaustivos (cobertura >90%)
+- [ ] Documentação PHPDoc completa
+- [ ] Exemplos de utilização em comentário

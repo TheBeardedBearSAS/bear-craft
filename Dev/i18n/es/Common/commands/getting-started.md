@@ -1,347 +1,347 @@
 ---
-description: Interactive 10-minute guided tour for new Bear Craft users
-argument-hint: (no arguments)
+description: Recorrido guiado e interactivo de 10 minutos para nuevos usuarios de Bear Craft
+argument-hint: (sin argumentos)
 allowed-tools: Read, Glob, Bash, Grep
 ---
 
-# /getting-started - Your First 10 Minutes with Bear Craft
+# /getting-started - Tus primeros 10 minutos con Bear Craft
 
-Welcome! This wizard helps you discover Bear Craft's value in under 10 minutes.
+¡Te damos la bienvenida! Este asistente te ayuda a descubrir el valor de Bear Craft en menos de 10 minutos.
 
-220 commands can feel overwhelming — let's find the 3 that matter most for YOUR project right now.
+220 comandos pueden abrumar: busquemos los 3 que más importan para TU proyecto ahora mismo.
 
-## Step 1: Detect Your Project Stack (30 seconds)
+## Paso 1: detectar el stack de tu proyecto (30 segundos)
 
-Scanning your project to identify the technology stack...
+Analizando tu proyecto para identificar el stack tecnológico...
 
-**Actions:**
-1. Check for technology markers in root directory:
+**Acciones:**
+1. Buscar marcadores de tecnología en el directorio raíz:
    - `package.json` → JavaScript/TypeScript (React, Angular, Vue.js, React Native)
    - `composer.json` → PHP (Symfony, Laravel)
-   - `pyproject.toml` or `requirements.txt` → Python
+   - `pyproject.toml` o `requirements.txt` → Python
    - `pubspec.yaml` → Flutter/Dart
-   - `*.csproj` or `*.sln` → C# / .NET
-   - Paperclip is Node.js/TypeScript — not auto-detected; install explicitly with `--tech=paperclip`
+   - `*.csproj` o `*.sln` → C# / .NET
+   - Paperclip es Node.js/TypeScript: no se detecta automáticamente; instálalo explícitamente con `--tech=paperclip`
 
-2. For JavaScript/TypeScript projects, check dependencies to determine framework:
-   - Look for `react`, `@angular/core`, `vue`, `react-native` in package.json dependencies
+2. En proyectos JavaScript/TypeScript, revisar las dependencias para determinar el framework:
+   - Buscar `react`, `@angular/core`, `vue`, `react-native` en las dependencias de package.json
 
-3. If multiple technology files found:
-   - Ask user which stack to prioritize
-   - Store the detected stack
+3. Si se encuentran varios archivos de tecnología:
+   - Preguntar al usuario qué stack priorizar
+   - Guardar el stack detectado
 
-**Output format:**
+**Formato de salida:**
 
 ```
-✓ Stack Detected: [Technology Name]
+✓ Stack detectado: [Nombre de la tecnología]
 
-Your project uses [Technology]. Bear Craft has specialized commands and agents for this stack.
+Tu proyecto usa [Tecnología]. Bear Craft tiene comandos y agentes especializados para este stack.
 ```
 
-## Step 2: Propose 3 High-Impact Actions (1 minute)
+## Paso 2: proponer 3 acciones de alto impacto (1 minuto)
 
-Based on the detected stack, recommend 3 contextualized commands that provide immediate value.
+Según el stack detectado, recomendar 3 comandos contextualizados que aporten valor inmediato.
 
-### Stack to Commands Mapping
+### Correspondencia entre stack y comandos
 
 **Symfony / PHP:**
-- `/bear-symfony:check architecture` — Verify Clean Architecture + DDD compliance
-- `/bear-symfony:check testing` — Analyze test coverage and quality
-- `/bear-symfony:check security` — OWASP Top 10:2025 security audit
+- `/bear-symfony:check architecture` — Verificar el cumplimiento de Clean Architecture + DDD
+- `/bear-symfony:check testing` — Analizar la cobertura y la calidad de los tests
+- `/bear-symfony:check security` — Auditoría de seguridad OWASP Top 10:2025
 
 **React:**
-- `/bear-react:check code-quality` — TypeScript, ESLint, code standards
-- `/bear-react:accessibility-check` — WCAG compliance audit
-- `/bear-react:bundle-analyze` — Identify bundle size issues
+- `/bear-react:check code-quality` — TypeScript, ESLint, estándares de código
+- `/bear-react:accessibility-check` — Auditoría de conformidad WCAG
+- `/bear-react:bundle-analyze` — Identificar problemas de tamaño del bundle
 
 **Python:**
 - `/bear-python:check code-quality` — Ruff, type hints, PEP 8
-- `/bear-python:check security` — Bandit security scan
-- `/bear-python:type-coverage` — MyPy/Pyright coverage analysis
+- `/bear-python:check security` — Análisis de seguridad con Bandit
+- `/bear-python:type-coverage` — Análisis de cobertura de tipos con MyPy/Pyright
 
 **Flutter / Dart:**
-- `/bear-flutter:check testing` — Test coverage and golden tests
-- `/bear-flutter:analyze-performance` — Widget rebuild analysis
-- `/bear-flutter:golden-update` — Update visual regression tests
+- `/bear-flutter:check testing` — Cobertura de tests y golden tests
+- `/bear-flutter:analyze-performance` — Análisis de reconstrucciones de widgets
+- `/bear-flutter:golden-update` — Actualizar los tests de regresión visual
 
 **Vue.js:**
 - `/bear-vuejs:check code-quality` — Composition API, TypeScript, ESLint
-- `/bear-vuejs:check architecture` — Feature structure validation
-- `/bear-vuejs:check security` — XSS, CSP, OWASP audit
+- `/bear-vuejs:check architecture` — Validación de la estructura por funcionalidades
+- `/bear-vuejs:check security` — Auditoría XSS, CSP, OWASP
 
 **Laravel:**
-- `/bear-laravel:check code-quality` — PER-CS 3.0, Pest 4/5, coding standards
-- `/bear-laravel:check testing` — Test coverage with Pest
-- `/bear-laravel:check security` — OWASP audit, Sanctum config
+- `/bear-laravel:check code-quality` — PER-CS 3.0, Pest 4/5, estándares de código
+- `/bear-laravel:check testing` — Cobertura de tests con Pest
+- `/bear-laravel:check security` — Auditoría OWASP, configuración de Sanctum
 
 **Angular:**
-- `/bear-angular:check code-quality` — Signals, standalone components, ESLint
-- `/bear-angular:check architecture` — Module structure, dependency graph
-- `/bear-angular:check security` — XSS protection, security headers
+- `/bear-angular:check code-quality` — Signals, componentes standalone, ESLint
+- `/bear-angular:check architecture` — Estructura de módulos, grafo de dependencias
+- `/bear-angular:check security` — Protección XSS, cabeceras de seguridad
 
 **React Native:**
-- `/bear-reactnative:check code-quality` — TypeScript, ESLint, code patterns
-- `/bear-reactnative:check architecture` — Feature structure, navigation
-- `/bear-reactnative:app-size` — Bundle size analysis
+- `/bear-reactnative:check code-quality` — TypeScript, ESLint, patrones de código
+- `/bear-reactnative:check architecture` — Estructura por funcionalidades, navegación
+- `/bear-reactnative:app-size` — Análisis del tamaño del bundle
 
 **C# / .NET:**
-- `/bear-csharp:check architecture` — Clean Architecture + CQRS validation
-- `/bear-csharp:check testing` — xUnit coverage and quality
-- `/bear-csharp:check security` — OWASP audit for .NET
+- `/bear-csharp:check architecture` — Validación de Clean Architecture + CQRS
+- `/bear-csharp:check testing` — Cobertura y calidad con xUnit
+- `/bear-csharp:check security` — Auditoría OWASP para .NET
 
-**PHP (standalone):**
-- `/bear-php:check code-quality` — PSR-12, PHPStan Level 10
-- `/bear-php:check testing` — Pest 5 test coverage
-- `/bear-php:check security` — Security best practices
+**PHP (sin framework):**
+- `/bear-php:check code-quality` — PSR-12, PHPStan nivel 10
+- `/bear-php:check testing` — Cobertura de tests con Pest 5
+- `/bear-php:check security` — Buenas prácticas de seguridad
 
-**Unknown/Multi-stack:**
-- `/bear-gate:check commit` — Quality gates before commits
-- `/bear-team:audit` — Full project audit (architecture, security, performance)
+**Desconocido o multistack:**
+- `/bear-gate:check commit` — Quality gates antes de cada commit
+- `/bear-team:audit` — Auditoría completa del proyecto (arquitectura, seguridad, rendimiento)
 
-### Output Format
-
-```
-ℹ Recommended Quick Wins for [Technology]
-
-Based on your stack, these 3 commands will give you immediate insights:
-
-1. ✓ /[command-1] — [2-sentence explanation of value]
-   Why now? [1 sentence on TTFV benefit]
-
-2. ✓ /[command-2] — [2-sentence explanation of value]
-   Why now? [1 sentence on TTFV benefit]
-
-3. ✓ /[command-3] — [2-sentence explanation of value]
-   Why now? [1 sentence on TTFV benefit]
-
-Choose one to run (type the number 1-3), or skip to explore all 220 commands with /help
-```
-
-## Step 3: Execute with Pedagogical Commentary (5 minutes)
-
-When user selects an action (1, 2, or 3):
-
-### Before Execution
-
-Explain the command in simple terms:
+### Formato de salida
 
 ```
-▶ Running /[selected-command]...
+ℹ Victorias rápidas recomendadas para [Tecnología]
 
-This command will:
-- [What it does technically]
-- [What insights you'll gain]
-- [How it helps you improve code quality / security / architecture]
+Según tu stack, estos 3 comandos te darán información inmediata:
 
-This is your first value from Bear Craft — let's see what we find.
+1. ✓ /[command-1] — [explicación del valor en 2 frases]
+   ¿Por qué ahora? [1 frase sobre el beneficio en TTFV]
+
+2. ✓ /[command-2] — [explicación del valor en 2 frases]
+   ¿Por qué ahora? [1 frase sobre el beneficio en TTFV]
+
+3. ✓ /[command-3] — [explicación del valor en 2 frases]
+   ¿Por qué ahora? [1 frase sobre el beneficio en TTFV]
+
+Elige uno para ejecutarlo (escribe el número 1-3), o sáltate este paso y explora los 220 comandos con /help
 ```
 
-### During Execution
+## Paso 3: ejecutar con comentarios pedagógicos (5 minutos)
 
-Run the selected command with appropriate arguments (usually current directory).
+Cuando el usuario elige una acción (1, 2 o 3):
 
-### After Execution
+### Antes de la ejecución
 
-Summarize results in accessible language:
-
-```
-✓ Analysis Complete
-
-Key Findings:
-- [Summarize top 3 findings in simple language]
-- [Translate technical issues to actionable items]
-- [Highlight quick wins vs. longer-term improvements]
-
-Score: [X]/100 (if applicable)
-
-What this means:
-[2-3 sentences explaining the score and next steps in plain language]
-```
-
-## Step 4: Next Steps (1 minute)
-
-Suggest concrete follow-up actions:
+Explicar el comando en términos sencillos:
 
 ```
-⚡ What's Next?
+▶ Ejecutando /[selected-command]...
 
-Choose your path:
+Este comando:
+- [Qué hace técnicamente]
+- [Qué información vas a obtener]
+- [Cómo te ayuda a mejorar la calidad del código / la seguridad / la arquitectura]
 
-A. Run another check
-   ℹ /[remaining-command-1] — [brief description]
-   ℹ /[remaining-command-2] — [brief description]
-
-B. Fix a finding
-   → Pick one issue from the report above
-   → Ask me: "Help me fix [issue description]"
-   → I'll guide you through TDD (Test-Driven Development)
-
-C. Join the community
-   → Questions? Join our Discord: https://discord.gg/bear-craft
-   → See community guidelines: @COMMUNITY.md
-
-📚 Resources:
-- Full quickstart guide: @docs/QUICKSTART.md (section "First 10 Minutes")
-- All 220 commands: /help
-- Technology-specific guides: @.claude/references/[your-tech]/
-
-✓ You've completed your first 10 minutes with Bear Craft!
-
-Type /bear-workflow:init when ready to start a feature with full BMAD workflow.
+Es tu primer resultado con Bear Craft: veamos qué encontramos.
 ```
 
-## Example Walkthrough
+### Durante la ejecución
 
-### User Types: `/getting-started`
+Ejecutar el comando elegido con los argumentos adecuados (normalmente, el directorio actual).
 
-**Step 1 Output:**
+### Después de la ejecución
+
+Resumir los resultados en un lenguaje accesible:
+
 ```
-Scanning project for technology markers...
+✓ Análisis completado
 
-✓ Stack Detected: React
+Hallazgos principales:
+- [Resumir los 3 hallazgos principales en lenguaje sencillo]
+- [Traducir los problemas técnicos a acciones concretas]
+- [Distinguir las victorias rápidas de las mejoras a largo plazo]
 
-Your project uses React 19.x. Bear Craft has 15+ specialized commands for React development.
-```
+Puntuación: [X]/100 (si procede)
 
-**Step 2 Output:**
-```
-ℹ Recommended Quick Wins for React
-
-Based on your stack, these 3 commands will give you immediate insights:
-
-1. ✓ /bear-react:check code-quality — Analyze TypeScript types, ESLint config, and coding standards
-   Why now? Catches common mistakes early and enforces best practices across your team.
-
-2. ✓ /bear-react:accessibility-check — Audit WCAG 2.2 compliance and keyboard navigation
-   Why now? 15% of users need accessibility features — find issues before users do.
-
-3. ✓ /bear-react:bundle-analyze — Identify large dependencies bloating your bundle
-   Why now? Every 100KB costs users money and slows load time — quick wins here.
-
-Choose one to run (type the number 1-3), or skip to explore all 220 commands with /help
+Qué significa:
+[2-3 frases que expliquen la puntuación y los siguientes pasos en lenguaje claro]
 ```
 
-**User Types: 1**
+## Paso 4: siguientes pasos (1 minuto)
 
-**Step 3 Output (Before):**
+Sugerir acciones concretas de seguimiento:
+
 ```
-▶ Running /bear-react:check code-quality...
+⚡ ¿Y ahora qué?
 
-This command will:
-- Scan your components for TypeScript best practices
-- Check ESLint configuration and violations
-- Verify React Hooks rules and component patterns
+Elige tu camino:
 
-This is your first value from Bear Craft — let's see what we find.
-```
+A. Ejecutar otra comprobación
+   ℹ /[remaining-command-1] — [descripción breve]
+   ℹ /[remaining-command-2] — [descripción breve]
 
-**[Command executes]**
+B. Corregir un hallazgo
+   → Elige un problema del informe anterior
+   → Pídeme: "Ayúdame a corregir [descripción del problema]"
+   → Te guiaré con TDD (desarrollo guiado por tests)
 
-**Step 3 Output (After):**
-```
-✓ Analysis Complete
+C. Unirte a la comunidad
+   → ¿Preguntas? Únete a nuestro Discord: https://discord.gg/bear-craft
+   → Consulta las normas de la comunidad: @COMMUNITY.md
 
-Key Findings:
-- 23 components missing prop type definitions (quick fix with interfaces)
-- ESLint configured but 47 warnings ignored with // eslint-disable
-- 12% 'any' type usage (target is <5%)
+📚 Recursos:
+- Guía completa de inicio rápido: @docs/QUICKSTART.md (sección "First 10 Minutes")
+- Los 220 comandos: /help
+- Guías específicas por tecnología: @.claude/references/[your-tech]/
 
-Score: 68/100
+✓ ¡Has completado tus primeros 10 minutos con Bear Craft!
 
-What this means:
-Your TypeScript setup is solid but needs refinement. Start by fixing the 23 missing prop types (easy wins), then tackle the ESLint warnings. The 'any' usage isn't critical but reducing it improves type safety.
-```
-
-**Step 4 Output:**
-```
-⚡ What's Next?
-
-Choose your path:
-
-A. Run another check
-   ℹ /bear-react:accessibility-check — WCAG compliance audit
-   ℹ /bear-react:bundle-analyze — Bundle size analysis
-
-B. Fix a finding
-   → Pick one issue from the report above
-   → Ask me: "Help me fix missing prop types in UserProfile.tsx"
-   → I'll guide you through TDD (Test-Driven Development)
-
-C. Join the community
-   → Questions? Join our Discord: https://discord.gg/bear-craft
-   → See community guidelines: @COMMUNITY.md
-
-📚 Resources:
-- Full quickstart guide: @docs/QUICKSTART.md (section "First 10 Minutes")
-- All 220 commands: /help
-- React-specific guides: @.claude/references/react/
-
-✓ You've completed your first 10 minutes with Bear Craft!
-
-Type /bear-workflow:init when ready to start a feature with full BMAD workflow.
+Escribe /bear-workflow:init cuando quieras empezar una funcionalidad con el flujo BMAD completo.
 ```
 
-## Implementation Notes
+## Ejemplo de recorrido
 
-### Technology Detection Logic
+### El usuario escribe: `/getting-started`
 
-Use Bash tool to check for files:
+**Salida del paso 1:**
+```
+Buscando marcadores de tecnología en el proyecto...
+
+✓ Stack detectado: React
+
+Tu proyecto usa React 19.x. Bear Craft tiene más de 15 comandos especializados para el desarrollo con React.
+```
+
+**Salida del paso 2:**
+```
+ℹ Victorias rápidas recomendadas para React
+
+Según tu stack, estos 3 comandos te darán información inmediata:
+
+1. ✓ /bear-react:check code-quality — Analiza los tipos TypeScript, la configuración de ESLint y los estándares de código
+   ¿Por qué ahora? Detecta pronto los errores habituales y aplica las buenas prácticas en todo tu equipo.
+
+2. ✓ /bear-react:accessibility-check — Audita la conformidad con WCAG 2.2 y la navegación por teclado
+   ¿Por qué ahora? El 15 % de los usuarios necesita funciones de accesibilidad: detecta los problemas antes que ellos.
+
+3. ✓ /bear-react:bundle-analyze — Identifica las dependencias grandes que inflan tu bundle
+   ¿Por qué ahora? Cada 100 KB cuestan dinero a los usuarios y ralentizan la carga: aquí hay victorias rápidas.
+
+Elige uno para ejecutarlo (escribe el número 1-3), o sáltate este paso y explora los 220 comandos con /help
+```
+
+**El usuario escribe: 1**
+
+**Salida del paso 3 (antes):**
+```
+▶ Ejecutando /bear-react:check code-quality...
+
+Este comando:
+- Analizará tus componentes según las buenas prácticas de TypeScript
+- Comprobará la configuración de ESLint y sus infracciones
+- Verificará las reglas de los Hooks de React y los patrones de componentes
+
+Es tu primer resultado con Bear Craft: veamos qué encontramos.
+```
+
+**[El comando se ejecuta]**
+
+**Salida del paso 3 (después):**
+```
+✓ Análisis completado
+
+Hallazgos principales:
+- 23 componentes sin definición de tipos de props (se arregla rápido con interfaces)
+- ESLint configurado, pero 47 avisos ignorados con // eslint-disable
+- 12 % de uso del tipo 'any' (el objetivo es <5 %)
+
+Puntuación: 68/100
+
+Qué significa:
+Tu configuración de TypeScript es sólida, pero hay que afinarla. Empieza por los 23 tipos de props que faltan (victorias fáciles) y después aborda los avisos de ESLint. El uso de 'any' no es crítico, pero reducirlo mejora la seguridad de tipos.
+```
+
+**Salida del paso 4:**
+```
+⚡ ¿Y ahora qué?
+
+Elige tu camino:
+
+A. Ejecutar otra comprobación
+   ℹ /bear-react:accessibility-check — Auditoría de conformidad WCAG
+   ℹ /bear-react:bundle-analyze — Análisis del tamaño del bundle
+
+B. Corregir un hallazgo
+   → Elige un problema del informe anterior
+   → Pídeme: "Ayúdame a corregir los tipos de props que faltan en UserProfile.tsx"
+   → Te guiaré con TDD (desarrollo guiado por tests)
+
+C. Unirte a la comunidad
+   → ¿Preguntas? Únete a nuestro Discord: https://discord.gg/bear-craft
+   → Consulta las normas de la comunidad: @COMMUNITY.md
+
+📚 Recursos:
+- Guía completa de inicio rápido: @docs/QUICKSTART.md (sección "First 10 Minutes")
+- Los 220 comandos: /help
+- Guías específicas de React: @.claude/references/react/
+
+✓ ¡Has completado tus primeros 10 minutos con Bear Craft!
+
+Escribe /bear-workflow:init cuando quieras empezar una funcionalidad con el flujo BMAD completo.
+```
+
+## Notas de implementación
+
+### Lógica de detección de tecnologías
+
+Usar la herramienta Bash para comprobar los archivos:
 
 ```bash
-# Check for package.json
+# Comprobar package.json
 test -f package.json && echo "node"
 
-# Check for composer.json
+# Comprobar composer.json
 test -f composer.json && echo "php"
 
-# Check for pyproject.toml or requirements.txt
+# Comprobar pyproject.toml o requirements.txt
 (test -f pyproject.toml || test -f requirements.txt) && echo "python"
 
-# And so on...
+# Y así sucesivamente...
 ```
 
-For JavaScript/TypeScript, parse package.json:
+Para JavaScript/TypeScript, analizar package.json:
 
 ```bash
-# Check React
+# Comprobar React
 grep -q '"react"' package.json && echo "react"
 
-# Check Angular
+# Comprobar Angular
 grep -q '"@angular/core"' package.json && echo "angular"
 
-# Check Vue
+# Comprobar Vue
 grep -q '"vue"' package.json && echo "vuejs"
 
-# Check React Native
+# Comprobar React Native
 grep -q '"react-native"' package.json && echo "reactnative"
 ```
 
-### User Interaction
+### Interacción con el usuario
 
-The wizard must:
-1. ✅ Be conversational and welcoming
-2. ✅ Use symbols (✓, ℹ, ⚠, ✗) for visual clarity
-3. ✅ Keep each step under 3 minutes
-4. ✅ Explain technical concepts in simple language
-5. ✅ Provide clear next actions
-6. ✅ Link to resources for deeper learning
+El asistente debe:
+1. ✅ Ser conversacional y acogedor
+2. ✅ Usar símbolos (✓, ℹ, ⚠, ✗) para mayor claridad visual
+3. ✅ Mantener cada paso por debajo de 3 minutos
+4. ✅ Explicar los conceptos técnicos en lenguaje sencillo
+5. ✅ Ofrecer acciones siguientes claras
+6. ✅ Enlazar recursos para profundizar
 
-### Accessibility
+### Accesibilidad
 
-Follow P1-06 accessibility standards:
-- ✓ Use clear symbols with text labels
-- ✓ No color-only indicators
-- ✅ Plain language explanations
-- ✅ Clear navigation between steps
+Seguir los estándares de accesibilidad P1-06:
+- ✓ Usar símbolos claros con etiquetas de texto
+- ✓ Sin indicadores basados solo en el color
+- ✅ Explicaciones en lenguaje claro
+- ✅ Navegación clara entre pasos
 
-## Success Criteria
+## Criterios de éxito
 
-User should:
-- ✓ Understand what Bear Craft does (within 2 minutes)
-- ✓ Get value from their first command (within 5 minutes)
-- ✓ Know what to do next (clear paths A/B/C)
-- ✓ Feel confident exploring further
+El usuario debe:
+- ✓ Entender qué hace Bear Craft (en menos de 2 minutos)
+- ✓ Obtener valor de su primer comando (en menos de 5 minutos)
+- ✓ Saber qué hacer a continuación (caminos A/B/C claros)
+- ✓ Sentirse con confianza para seguir explorando
 
-Time to First Value (TTFV): **< 10 minutes total**
+Tiempo hasta el primer valor (TTFV): **< 10 minutos en total**
 
 > ¿No sabes qué camino seguir? Consulta la página de decisión: https://github.com/TheBeardedBearSAS/bear-craft/blob/main/docs/guides/es/11-which-path.md

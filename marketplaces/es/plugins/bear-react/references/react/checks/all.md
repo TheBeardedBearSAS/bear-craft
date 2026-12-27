@@ -1,455 +1,248 @@
-# Verificacion de Cumplimiento de Estandares
+# Verificación completa de conformidad React
 
-Verifica que el proyecto React siga los estandares de codificacion y mejores practicas establecidas.
+## Argumentos
 
-## Que Hace Este Comando
-
-1. **Verificacion de Estandares**
-   - Verificar convenciones de codificacion
-   - Verificar convenciones de nomenclatura
-   - Validar organizacion de archivos
-   - Verificar orden de importaciones
-   - Verificar estandares de documentacion
-
-2. **Areas de Cumplimiento**
-   - Mejores practicas de TypeScript
-   - Patrones de React
-   - Convenciones CSS/Estilos
-   - Estandares de testing
-   - Convenciones de commits Git
-
-3. **Informe Generado**
-   - Archivos no conformes
-   - Niveles de severidad
-   - Recomendaciones de remediacion
-   - Puntuacion de cumplimiento
+$ARGUMENTS (opcional: ruta del proyecto a analizar)
 
 ## Modo Plan
 
 > El modo plan se activa automáticamente cuando el alcance abarca varios módulos o requiere una investigación transversal.
 
-## Estandares de Codificacion
+## MISIÓN
 
-### 1. Convenciones de Nomenclatura
+Realizar una auditoría de conformidad completa del proyecto React orquestando las 4 verificaciones principales: arquitectura, calidad del código, tests y seguridad. Generar un informe consolidado con una puntuación global sobre 100 puntos.
 
-```typescript
-// ✅ Componentes: PascalCase
-export const UserProfile: FC = () => {};
-export const DashboardHeader: FC = () => {};
+### Paso 1: Preparación de la auditoría
 
-// ✅ Funciones/variables: camelCase
-const getUserData = () => {};
-const isAuthenticated = true;
+Preparar el entorno de auditoría:
+- [ ] Identificar la ruta del proyecto a auditar
+- [ ] Verificar la presencia de los archivos de configuración (package.json, tsconfig.json)
+- [ ] Listar los directorios principales (src/, tests/, public/, etc.)
+- [ ] Identificar la estructura del proyecto y la versión de React
 
-// ✅ Constantes: UPPER_SNAKE_CASE
-const API_BASE_URL = 'https://api.example.com';
-const MAX_RETRY_ATTEMPTS = 3;
+**Nota**: si se proporciona $ARGUMENTS, usarlo como ruta del proyecto; si no, usar el directorio actual.
 
-// ✅ Tipos/Interfaces: PascalCase
-interface User {}
-type UserRole = 'admin' | 'user';
+### Paso 2: Auditoría de arquitectura (25 puntos)
 
-// ✅ Archivos: kebab-case o PascalCase
-// components/user-profile.tsx o UserProfile.tsx
-// utils/format-date.ts o formatDate.ts
-```
+Ejecutar la verificación completa de arquitectura:
 
-### 2. Organizacion de Archivos
+**Comando**: usar el comando `/bear-react:check architecture` o seguir manualmente los pasos de `${CLAUDE_PLUGIN_ROOT}/references/react/checks/architecture.md`
 
-```typescript
-// ✅ Bien - Organizacion apropiada
-src/
-├── features/
-│   └── users/
-│       ├── components/
-│       │   ├── UserList.tsx
-│       │   ├── UserList.test.tsx
-│       │   └── index.ts
-│       ├── hooks/
-│       │   ├── useUsers.ts
-│       │   └── useUsers.test.ts
-│       └── types/
-│           └── user.types.ts
-```
+**Criterios evaluados**:
+- Estructura basada en funcionalidades (6 pts)
+- Organización y colocación de componentes (6 pts)
+- Patrones de gestión de estado (4 pts)
+- Enrutado y navegación (4 pts)
+- Separación de módulos compartidos/comunes (3 pts)
+- Reglas de dependencias y barrel exports (2 pts)
 
-### 3. Orden de Importaciones
+**Referencia**: `${CLAUDE_PLUGIN_ROOT}/references/react/checks/architecture.md`
 
-```typescript
-// ✅ Bien - Importaciones organizadas
-// 1. Dependencias externas
-import { FC, useState, useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
+### Paso 3: Auditoría de calidad del código (25 puntos)
 
-// 2. Importaciones absolutas internas
-import { Button } from '@/components/ui';
-import { useAuth } from '@/hooks/useAuth';
+Ejecutar la verificación de calidad del código:
 
-// 3. Importaciones relativas
-import { UserListItem } from './UserListItem';
-import { formatDate } from '../utils';
+**Comando**: usar el comando `/bear-react:check code-quality` o seguir manualmente los pasos de `${CLAUDE_PLUGIN_ROOT}/references/react/checks/code-quality.md`
 
-// 4. Importaciones de tipos
-import type { User } from '@/types';
+**Criterios evaluados**:
+- Modo estricto de TypeScript y seguridad de tipos (5 pts)
+- Cumplimiento de ESLint y Prettier (5 pts)
+- Patrones React y reglas de hooks (4 pts)
+- Principios KISS/DRY/YAGNI (4 pts)
+- Convenciones de nomenclatura (4 pts)
+- Gestión de errores y error boundaries (3 pts)
 
-// 5. Importaciones CSS
-import './styles.css';
-```
+**Referencia**: `${CLAUDE_PLUGIN_ROOT}/references/react/checks/code-quality.md`
 
-### 4. Estructura de Componentes
+### Paso 4: Auditoría de tests (25 puntos)
 
-```typescript
-// ✅ Bien - Estructura estandar
-import { FC } from 'react';
-import type { UserProfileProps } from './types';
-import styles from './UserProfile.module.css';
+Ejecutar la verificación de tests:
 
-/**
- * Componente UserProfile muestra informacion del usuario
- * @param user - Datos del usuario a mostrar
- * @param onEdit - Callback cuando se hace clic en editar
- */
-export const UserProfile: FC<UserProfileProps> = ({ user, onEdit }) => {
-  // 1. Hooks
-  const [isEditing, setIsEditing] = useState(false);
+**Comando**: usar el comando `/bear-react:check testing` o seguir manualmente los pasos de `${CLAUDE_PLUGIN_ROOT}/references/react/checks/testing.md`
 
-  // 2. Estado derivado
-  const displayName = user.firstName + ' ' + user.lastName;
+**Criterios evaluados**:
+- Cobertura de código (7 pts)
+- Tests unitarios de hooks y utilidades (6 pts)
+- Tests de componentes con Testing Library (4 pts)
+- Tests de integración (3 pts)
+- Calidad de los tests y patrón AAA (3 pts)
+- Organización de mocks y fixtures (2 pts)
 
-  // 3. Manejadores de eventos
-  const handleEdit = () => {
-    setIsEditing(true);
-    onEdit?.();
-  };
+**Referencia**: `${CLAUDE_PLUGIN_ROOT}/references/react/checks/testing.md`
 
-  // 4. Efectos
-  useEffect(() => {
-    // Efectos secundarios
-  }, []);
+### Paso 5: Auditoría de seguridad (25 puntos)
 
-  // 5. Renderizado
-  return (
-    <div className={styles.container}>
-      <h2>{displayName}</h2>
-      <button onClick={handleEdit}>Edit</button>
-    </div>
-  );
-};
-```
+Ejecutar la verificación de seguridad:
 
-## Estandares TypeScript
+**Comando**: usar el comando `/bear-react:check security` o seguir manualmente los pasos de `${CLAUDE_PLUGIN_ROOT}/references/react/checks/security.md`
 
-### 1. Seguridad de Tipos Estricta
+**Criterios evaluados**:
+- Prevención de XSS (dangerouslySetInnerHTML) (6 pts)
+- Gestión de secretos y credenciales (5 pts)
+- Validación y saneamiento de entradas (4 pts)
+- Vulnerabilidades de dependencias (4 pts)
+- Autenticación y autorización (3 pts)
+- Comunicación segura con la API (2 pts)
+- Protección CSRF (1 pt)
 
-```typescript
-// ❌ Mal - uso de any
-const data: any = fetchData();
-const handleClick = (event: any) => {};
+**Referencia**: `${CLAUDE_PLUGIN_ROOT}/references/react/checks/security.md`
 
-// ✅ Bien - Tipos apropiados
-interface ApiResponse<T> {
-  data: T;
-  status: number;
-}
+### Paso 6: Consolidación y puntuación global
 
-const data: ApiResponse<User> = fetchData();
-const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {};
-```
+Calcular la puntuación global y generar el informe consolidado:
+- [ ] Sumar las 4 puntuaciones (máximo 100 puntos)
+- [ ] Identificar las categorías críticas (<50 %)
+- [ ] Listar todos los problemas transversales críticos
+- [ ] Priorizar las acciones por impacto/esfuerzo
+- [ ] Generar el informe consolidado final
 
-### 2. Definiciones de Tipos
+**Escala de valoración**:
+- 90-100: Excelente - Proyecto de referencia
+- 75-89: Muy bueno - Algunas mejoras menores
+- 60-74: Aceptable - Requiere mejoras
+- 40-59: Insuficiente - Requiere una refactorización importante
+- 0-39: Crítico - Es necesaria una revisión completa
 
-```typescript
-// ✅ Bien - Definiciones de tipos apropiadas
-// types/user.types.ts
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: UserRole;
-}
+### Paso 7: Recomendaciones y plan de acción
 
-export type UserRole = 'admin' | 'user' | 'guest';
+Generar las recomendaciones finales:
+- [ ] Identificar las 3 acciones prioritarias entre todas las categorías
+- [ ] Estimar el esfuerzo (Bajo/Medio/Alto) de cada acción
+- [ ] Estimar el impacto (Bajo/Medio/Alto) de cada acción
+- [ ] Proponer un orden de implementación
+- [ ] Sugerir victorias rápidas (buena relación impacto/esfuerzo)
 
-export interface CreateUserInput {
-  name: string;
-  email: string;
-  password: string;
-}
-```
-
-### 3. Tipos de Props
-
-```typescript
-// ✅ Bien - Tipos de props explicitos
-interface ButtonProps {
-  children: ReactNode;
-  variant?: 'primary' | 'secondary';
-  size?: 'sm' | 'md' | 'lg';
-  onClick?: () => void;
-  disabled?: boolean;
-}
-
-export const Button: FC<ButtonProps> = ({
-  children,
-  variant = 'primary',
-  size = 'md',
-  ...props
-}) => {
-  return <button {...props}>{children}</button>;
-};
-```
-
-## Estandares React
-
-### 1. Reglas de Hooks
-
-```typescript
-// ✅ Bien - Hooks en nivel superior
-export const MyComponent: FC = () => {
-  const [state, setState] = useState(0);
-  const data = useQuery(/*...*/);
-
-  // ❌ Mal - Hook condicional
-  if (condition) {
-    const [value] = useState(0); // ERROR!
-  }
-
-  return <div>{state}</div>;
-};
-```
-
-### 2. Prop Key
-
-```typescript
-// ❌ Mal - Indice como key
-{items.map((item, index) => (
-  <div key={index}>{item}</div>
-))}
-
-// ✅ Bien - ID unico estable
-{items.map((item) => (
-  <div key={item.id}>{item.name}</div>
-))}
-```
-
-### 3. Manejadores de Eventos
-
-```typescript
-// ❌ Mal - Funcion flecha en linea
-<button onClick={() => handleClick(id)}>Click</button>
-
-// ✅ Bien - Callback memorizado
-const handleButtonClick = useCallback(() => {
-  handleClick(id);
-}, [id]);
-
-<button onClick={handleButtonClick}>Click</button>
-```
-
-## Estandares de Testing
-
-### 1. Nomenclatura de Archivos de Test
+## FORMATO DE SALIDA
 
 ```
-UserProfile.tsx
-UserProfile.test.tsx    ✅
-UserProfile.spec.tsx    ✅
+AUDITORÍA DE CONFORMIDAD REACT - INFORME COMPLETO
+=============================================
+
+PUNTUACIÓN GLOBAL: XX/100
+
+NIVEL DE CONFORMIDAD: [Excelente/Muy bueno/Aceptable/Insuficiente/Crítico]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PUNTUACIONES POR CATEGORÍA:
+
+ARQUITECTURA       : XX/25  [██████████░░░░░░░░░░] XX%
+CALIDAD DEL CÓDIGO : XX/25  [██████████░░░░░░░░░░] XX%
+TESTS              : XX/25  [██████████░░░░░░░░░░] XX%
+SEGURIDAD          : XX/25  [██████████░░░░░░░░░░] XX%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FORTALEZAS GLOBALES:
+1. [Fortaleza identificada en varias categorías]
+2. [Otra fortaleza importante]
+3. [Tercera fortaleza]
+
+MEJORAS GLOBALES:
+1. [Mejora transversal menor]
+2. [Otra mejora recomendada]
+3. [Tercera mejora]
+
+PROBLEMAS CRÍTICOS:
+1. [Problema crítico n.º 1 - categoría afectada]
+2. [Problema crítico n.º 2 - categoría afectada]
+3. [Problema crítico n.º 3 - categoría afectada]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DETALLE POR CATEGORÍA:
+
+┌─────────────────────────────────────────────┐
+│ ARQUITECTURA (XX/25)                        │
+└─────────────────────────────────────────────┘
+
+Subpuntuaciones:
+  • Estructura por funcionalidades : XX/6
+  • Organización de componentes    : XX/6
+  • Gestión de estado              : XX/4
+  • Enrutado y navegación          : XX/4
+  • Separación de módulos comunes  : XX/3
+  • Reglas de dependencias         : XX/2
+
+Fortalezas:
+- [Fortalezas de la arquitectura]
+
+Problemas:
+- [Problemas de arquitectura]
+
+[Secciones similares para Calidad del código, Tests y Seguridad...]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TOP 3 DE ACCIONES PRIORITARIAS (TODAS LAS CATEGORÍAS):
+
+1. CRÍTICO - [Acción n.º 1]
+   Categoría : [Arquitectura/Calidad/Tests/Seguridad]
+   Impacto   : [Alto/Medio/Bajo]
+   Esfuerzo  : [Alto/Medio/Bajo]
+   Prioridad : INMEDIATA
+
+   Descripción detallada:
+   [Explicación del problema y solución propuesta]
+
+   Archivos afectados:
+   - [archivo:línea]
+
+   Ejemplo de corrección:
+   [Código o comando de corrección]
+
+2. IMPORTANTE - [Acción n.º 2]
+   [Mismo formato...]
+
+3. RECOMENDADO - [Acción n.º 3]
+   [Mismo formato...]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+VICTORIAS RÁPIDAS (alto impacto / bajo esfuerzo):
+
+- [Victoria rápida n.º 1] - Categoría: [X] - Impacto: [X] - Esfuerzo: [X]
+- [Victoria rápida n.º 2] - Categoría: [X] - Impacto: [X] - Esfuerzo: [X]
+- [Victoria rápida n.º 3] - Categoría: [X] - Impacto: [X] - Esfuerzo: [X]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PLAN DE ACCIÓN RECOMENDADO:
+
+SEMANA 1 (inmediato):
+- [ ] [Acción crítica n.º 1]
+- [ ] [Victoria rápida prioritaria]
+
+SEMANAS 2-4 (corto plazo):
+- [ ] [Acción importante n.º 2]
+- [ ] [Otras victorias rápidas]
+
+MESES 2-3 (medio plazo):
+- [ ] [Acción recomendada n.º 3]
+- [ ] [Mejoras progresivas]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RESUMEN EJECUTIVO:
+
+[Párrafo de síntesis sobre el estado general del proyecto, sus principales
+fortalezas y debilidades y la trayectoria recomendada para mejorar la
+conformidad. Indicar si el proyecto está listo para producción,
+necesita correcciones o una refactorización.]
+
+Recomendación general: [Listo para producción / Correcciones menores /
+Refactorización importante / Revisión completa necesaria]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
-### 2. Estructura de Tests
+## NOTAS IMPORTANTES
 
-```typescript
-// ✅ Bien - Patron AAA
-describe('UserProfile', () => {
-  it('should display user name', () => {
-    // Arrange
-    const user = { id: '1', name: 'John Doe' };
-
-    // Act
-    render(<UserProfile user={user} />);
-
-    // Assert
-    expect(screen.getByText('John Doe')).toBeInTheDocument();
-  });
-});
-```
-
-### 3. Cobertura de Tests
-
-```typescript
-// Objetivos minimos de cobertura
-{
-  "coverage": {
-    "lines": 80,
-    "functions": 80,
-    "branches": 75,
-    "statements": 80
-  }
-}
-```
-
-## Estandares CSS/Estilos
-
-### 1. Modulos CSS
-
-```typescript
-// ✅ Bien - Modulos CSS
-import styles from './Component.module.css';
-
-export const Component = () => {
-  return <div className={styles.container}>{/*...*/}</div>;
-};
-```
-
-### 2. Tailwind CSS
-
-```typescript
-// ✅ Bien - Clases organizadas
-<div className="flex flex-col gap-4 p-6 bg-white rounded-lg shadow-md">
-  {/*...*/}
-</div>
-
-// ✅ Bien - Usar utilidad cn
-import { cn } from '@/utils/cn';
-
-<button className={cn(
-  'px-4 py-2 rounded',
-  variant === 'primary' && 'bg-blue-500 text-white',
-  variant === 'secondary' && 'bg-gray-200 text-gray-800'
-)}>
-  {children}
-</button>
-```
-
-## Estandares Git
-
-### 1. Mensajes de Commit
-
-```bash
-# ✅ Bien - Conventional Commits
-feat: add user profile page
-fix: resolve authentication bug
-docs: update README
-chore: update dependencies
-test: add tests for UserList component
-
-# Formato: <type>(<scope>): <subject>
-feat(auth): implement login flow
-fix(users): fix pagination bug
-```
-
-### 2. Nomenclatura de Ramas
-
-```bash
-# ✅ Bien - Nombres descriptivos
-feature/user-authentication
-bugfix/fix-login-error
-hotfix/security-patch
-refactor/simplify-user-service
-```
-
-## Estandares de Documentacion
-
-### 1. Comentarios JSDoc
-
-```typescript
-/**
- * Formatea una cadena de fecha en un formato legible
- * @param date - La fecha a formatear
- * @param format - El formato deseado (predeterminado: 'YYYY-MM-DD')
- * @returns Cadena de fecha formateada
- * @example
- * formatDate(new Date(), 'DD/MM/YYYY') // '25/12/2024'
- */
-export const formatDate = (date: Date, format = 'YYYY-MM-DD'): string => {
-  // Implementacion
-};
-```
-
-### 2. Documentacion de Componentes
-
-```typescript
-/**
- * Componente Button con multiples variantes
- * @component
- * @example
- * <Button variant="primary" onClick={handleClick}>
- *   Click me
- * </Button>
- */
-export const Button: FC<ButtonProps> = ({ children, ...props }) => {
-  return <button {...props}>{children}</button>;
-};
-```
-
-## Cumplimiento Automatizado
-
-### Configuracion ESLint
-
-```javascript
-// eslint.config.mjs
-import js from '@eslint/js';
-import { defineConfig } from 'eslint/config';
-import tseslint from 'typescript-eslint';
-import eslintReact from '@eslint-react/eslint-plugin';
-import reactHooks from 'eslint-plugin-react-hooks';
-
-export default defineConfig({
-  files: ['**/*.{ts,tsx}'],
-  extends: [
-    js.configs.recommended,
-    tseslint.configs.recommended,
-    eslintReact.configs['recommended-typescript'],
-    reactHooks.configs.flat.recommended
-  ],
-  rules: {
-    '@eslint-react/no-missing-key': 'error',
-    '@typescript-eslint/no-explicit-any': 'error',
-    'no-console': 'warn',
-    'prefer-const': 'error'
-  }
-});
-```
-
-### Configuracion Prettier
-
-```json
-{
-  "semi": true,
-  "trailingComma": "all",
-  "singleQuote": true,
-  "printWidth": 100,
-  "tabWidth": 2,
-  "arrowParens": "always"
-}
-```
-
-## Lista de Verificacion de Cumplimiento
-
-- [ ] Convenciones de nomenclatura seguidas
-- [ ] Archivos organizados apropiadamente
-- [ ] Importaciones ordenadas apropiadamente
-- [ ] Modo estricto de TypeScript habilitado
-- [ ] No se usan tipos `any`
-- [ ] Todas las props tienen tipos apropiados
-- [ ] Reglas de React Hooks seguidas
-- [ ] Tests siguen patron AAA
-- [ ] Cobertura de tests > 80%
-- [ ] CSS organizado (modulos/Tailwind)
-- [ ] Commits siguen convenciones
-- [ ] Componentes documentados
-- [ ] ESLint pasa sin errores
-- [ ] Formato Prettier aplicado
-
-## Herramientas
-
-- ESLint para linting de codigo
-- Prettier para formato
-- TypeScript para verificacion de tipos
-- Husky para hooks pre-commit
-- Commitlint para mensajes de commit
-
-## Recursos
-
-- [React TypeScript Cheatsheet](https://react-typescript-cheatsheet.netlify.app/)
-- [Conventional Commits](https://www.conventionalcommits.org/)
-- [Guia de Estilo React de Airbnb](https://github.com/airbnb/javascript/tree/master/react)
+- Este comando orquesta las 4 auditorías especializadas
+- Usar Docker para todas las herramientas de análisis
+- Dar ejemplos concretos con archivo:línea para cada problema
+- Priorizar las acciones según la matriz impacto/esfuerzo
+- Los problemas de seguridad son SIEMPRE prioritarios
+- Proponer correcciones automatizables (scripts, hooks pre-commit)
+- El informe debe ser accionable, no solo descriptivo
+- Adaptar las recomendaciones al contexto de negocio del proyecto

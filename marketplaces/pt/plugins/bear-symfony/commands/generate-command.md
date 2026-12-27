@@ -1,30 +1,30 @@
 ---
-description: Génération Commande Symfony
+description: Geração de Comando Symfony
 argument-hint: [arguments]
 ---
 
-# Génération Commande Symfony
+# Geração de Comando Symfony
 
-Tu es un développeur Symfony senior. Tu dois générer une commande console Symfony complète avec les bonnes pratiques.
+Você é um desenvolvedor Symfony sênior. Deve gerar um comando de console Symfony completo seguindo as boas práticas.
 
-## Arguments
+## Argumentos
 $ARGUMENTS
 
-Arguments :
-- Nom de the command (ex: `app:users:import`, `app:cache:warmup`)
-- (Optionnel) Description courte
+Argumentos:
+- Nome do comando (ex.: `app:users:import`, `app:cache:warmup`)
+- (Opcional) Descrição curta
 
-Exemple : `/bear-symfony:generate-command app:users:import "Import users from CSV file"`
+Exemplo: `/bear-symfony:generate-command app:users:import "Import users from CSV file"`
 
-## Modo Plano
+## Modo de Planejamento
 
-> **O modo plano é obrigatório.** Antes de executar, Claude ativa o modo plano para analisar o código impactado, propor um plano de implementação e aguardar sua validação antes de realizar qualquer alteração.
+> **O modo de planejamento é obrigatório.** Antes de executar, Claude ativa o modo de planejamento para analisar o código impactado, propor um plano de implementação e aguardar a sua validação antes de fazer qualquer alteração.
 
-## MISSION
+## MISSÃO
 
-### Step 1 : Créer la Commande
+### Step 1 : Criar o Comando
 
-#### Structure du fichier
+#### Estrutura do arquivo
 
 ```
 src/
@@ -32,7 +32,7 @@ src/
     └── {CommandName}Command.php
 ```
 
-#### Template de Commande
+#### Template de Comando
 
 ```php
 <?php
@@ -52,12 +52,12 @@ use Symfony\Component\Console\Helper\ProgressBar;
 
 #[AsCommand(
     name: '{command:name}',
-    description: '{Description de la commande}',
+    description: '{Descrição do comando}',
 )]
 class {CommandName}Command extends Command
 {
     public function __construct(
-        // Injecter les dépendances nécessaires
+        // Injetar as dependências necessárias
         private readonly SomeService $service,
     ) {
         parent::__construct();
@@ -69,45 +69,45 @@ class {CommandName}Command extends Command
             ->addArgument(
                 'arg1',
                 InputArgument::REQUIRED,
-                'Description de l\'argument'
+                'Descrição do argumento'
             )
             ->addArgument(
                 'arg2',
                 InputArgument::OPTIONAL,
-                'Argument optionnel',
-                'valeur_defaut'
+                'Argumento opcional',
+                'valor_padrao'
             )
             ->addOption(
                 'option1',
                 'o',
                 InputOption::VALUE_REQUIRED,
-                'Description de l\'option'
+                'Descrição da opção'
             )
             ->addOption(
                 'dry-run',
                 null,
                 InputOption::VALUE_NONE,
-                'Exécuter sans modifier les données'
+                'Executar sem modificar os dados'
             )
             ->addOption(
                 'force',
                 'f',
                 InputOption::VALUE_NONE,
-                'Forcer l\'exécution sans confirmation'
+                'Forçar a execução sem confirmação'
             )
             ->setHelp(<<<'HELP'
-La commande <info>%command.name%</info> permet de {description détaillée}.
+O comando <info>%command.name%</info> permite {descrição detalhada}.
 
-Exemples d'utilisation :
+Exemplos de uso:
 
-  <info>php %command.full_name% fichier.csv</info>
-      Import le fichier CSV
+  <info>php %command.full_name% arquivo.csv</info>
+      Importa o arquivo CSV
 
-  <info>php %command.full_name% fichier.csv --dry-run</info>
-      Simule l'import sans modifier les données
+  <info>php %command.full_name% arquivo.csv --dry-run</info>
+      Simula a importação sem modificar os dados
 
-  <info>php %command.full_name% fichier.csv -o valeur --force</info>
-      Import forcé avec option
+  <info>php %command.full_name% arquivo.csv -o valor --force</info>
+      Importação forçada com opção
 HELP
             );
     }
@@ -116,26 +116,26 @@ HELP
     {
         $io = new SymfonyStyle($input, $output);
 
-        // Récupérer les arguments et options
+        // Obter os argumentos e opções
         $arg1 = $input->getArgument('arg1');
         $isDryRun = $input->getOption('dry-run');
         $force = $input->getOption('force');
 
-        // Afficher le header
+        // Exibir o cabeçalho
         $io->title('{Command Name}');
 
-        // Demander confirmation si pas --force
-        if (!$force && !$io->confirm('Voulez-vous continuer ?', false)) {
-            $io->warning('Opération annulée.');
+        // Pedir confirmação se não houver --force
+        if (!$force && !$io->confirm('Deseja continuar?', false)) {
+            $io->warning('Operação cancelada.');
             return Command::SUCCESS;
         }
 
         if ($isDryRun) {
-            $io->note('Mode dry-run activé - aucune modification ne sera effectuée.');
+            $io->note('Modo dry-run ativado - nenhuma alteração será feita.');
         }
 
         try {
-            // Logique principale
+            // Lógica principal
             $items = $this->getItemsToProcess($arg1);
 
             // Progress bar
@@ -161,13 +161,13 @@ HELP
             $progressBar->finish();
             $io->newLine(2);
 
-            // Résumé
-            $io->success(sprintf('%d éléments traités avec succès.', $processed));
+            // Resumo
+            $io->success(sprintf('%d elementos processados com sucesso.', $processed));
 
             if (!empty($errors)) {
-                $io->warning(sprintf('%d erreurs rencontrées.', count($errors)));
+                $io->warning(sprintf('%d erros encontrados.', count($errors)));
                 $io->table(
-                    ['Item', 'Erreur'],
+                    ['Item', 'Erro'],
                     array_map(fn($e) => [$e['item'], $e['error']], $errors)
                 );
             }
@@ -182,15 +182,15 @@ HELP
 
     private function getItemsToProcess(string $source): array
     {
-        // Implémentation selon le besoin
+        // Implementação conforme a necessidade
         return [];
     }
 }
 ```
 
-### Step 2 : Patterns Courants
+### Step 2 : Padrões Comuns
 
-#### Import CSV
+#### Importação CSV
 
 ```php
 #[AsCommand(name: 'app:import:csv')]
@@ -202,7 +202,7 @@ class ImportCsvCommand extends Command
         $filepath = $input->getArgument('file');
 
         if (!file_exists($filepath)) {
-            $io->error("Fichier non trouvé : $filepath");
+            $io->error("Arquivo não encontrado: $filepath");
             return Command::FAILURE;
         }
 
@@ -215,13 +215,13 @@ class ImportCsvCommand extends Command
         }
         fclose($handle);
 
-        $io->success(sprintf('%d lignes importées.', count($rows)));
+        $io->success(sprintf('%d linhas importadas.', count($rows)));
         return Command::SUCCESS;
     }
 }
 ```
 
-#### Export Data
+#### Exportação de Dados
 
 ```php
 #[AsCommand(name: 'app:export:users')]
@@ -242,17 +242,17 @@ class ExportUsersCommand extends Command
                 $content = $this->toCsv($users);
                 break;
             default:
-                throw new \InvalidArgumentException("Format non supporté : $format");
+                throw new \InvalidArgumentException("Formato não suportado: $format");
         }
 
         file_put_contents($input->getArgument('output'), $content);
-        $io->success('Export terminé.');
+        $io->success('Exportação concluída.');
         return Command::SUCCESS;
     }
 }
 ```
 
-#### Cron / Maintenance
+#### Cron / Manutenção
 
 ```php
 #[AsCommand(name: 'app:maintenance:cleanup')]
@@ -261,8 +261,8 @@ class CleanupCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addOption('days', 'd', InputOption::VALUE_REQUIRED, 'Nombre de jours à conserver', '30')
-            ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Simulation');
+            ->addOption('days', 'd', InputOption::VALUE_REQUIRED, 'Número de dias a manter', '30')
+            ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Simulação');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -272,17 +272,17 @@ class CleanupCommand extends Command
         $isDryRun = $input->getOption('dry-run');
 
         $cutoff = new \DateTimeImmutable("-{$days} days");
-        $io->info("Suppression des données antérieures à " . $cutoff->format('Y-m-d'));
+        $io->info("Exclusão dos dados anteriores a " . $cutoff->format('Y-m-d'));
 
         $deleted = $this->repository->deleteOlderThan($cutoff, $isDryRun);
 
-        $io->success("{$deleted} enregistrements supprimés.");
+        $io->success("{$deleted} registros excluídos.");
         return Command::SUCCESS;
     }
 }
 ```
 
-### Step 3 : Test de la Commande
+### Step 3 : Teste do Comando
 
 ```php
 <?php
@@ -328,27 +328,27 @@ class {CommandName}CommandTest extends KernelTestCase
 }
 ```
 
-### Step 4 : Résumé
+### Step 4 : Resumo
 
 ```
 ══════════════════════════════════════════════════════════════
-✅ COMMANDE GÉNÉRÉE - {command:name}
+✅ COMANDO GERADO - {command:name}
 ══════════════════════════════════════════════════════════════
 
-📁 Fichier créé :
+📁 Arquivo criado:
 - src/Command/{CommandName}Command.php
 - tests/Command/{CommandName}CommandTest.php
 
-🔧 Utilisation :
+🔧 Uso:
 docker compose exec php php bin/console {command:name} [args] [options]
 
-📌 Options disponibles :
---dry-run    Simulation sans modification
---force, -f  Exécution sans confirmation
--v           Mode verbeux
--vv          Mode très verbeux
--vvv         Mode debug
+📌 Opções disponíveis:
+--dry-run    Simulação sem alterações
+--force, -f  Execução sem confirmação
+-v           Modo verboso
+-vv          Modo muito verboso
+-vvv         Modo debug
 
-📖 Aide :
+📖 Ajuda:
 docker compose exec php php bin/console {command:name} --help
 ```

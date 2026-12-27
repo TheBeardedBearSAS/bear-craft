@@ -1,8 +1,8 @@
-# Docker & Hadolint - Atoll Tourisme
+# Docker & Hadolint
 
 ## Überblick
 
-Die Verwendung von **Docker ist OBLIGATORISCH** für das gesamte Atoll Tourisme Projekt. Kein Befehl darf direkt auf dem lokalen Rechner ausgeführt werden.
+Die Verwendung von **Docker ist OBLIGATORISCH** für das gesamte Projekt. Kein Befehl darf direkt auf dem lokalen Rechner ausgeführt werden.
 
 > **Globale Benutzerhinweise (CLAUDE.md):**
 > - IMMER Docker für Befehle verwenden, um von der lokalen Umgebung zu abstrahieren
@@ -68,7 +68,7 @@ docker-compose exec php php -r "file_put_contents('/app/var/export.csv', 'data')
 ## Docker-Struktur
 
 ```
-atoll-symfony/
+acme-symfony/
 ├── Dockerfile                      # Produktion
 ├── Dockerfile.dev                  # Entwicklung
 ├── docker-compose.yml              # Services
@@ -93,7 +93,7 @@ atoll-symfony/
 ### Vollständiges Makefile
 
 ```makefile
-# Makefile - Atoll Tourisme
+# Makefile - Acme Travel
 # Alle Befehle MÜSSEN über dieses Makefile laufen
 
 .DEFAULT_GOAL := help
@@ -354,7 +354,7 @@ make ci
 ### .hadolint.yaml
 
 ```yaml
-# .hadolint.yaml - Hadolint-Konfiguration für Atoll Tourisme
+# .hadolint.yaml - Hadolint-Konfiguration für Acme Travel
 
 # Bestimmte Regeln bei Bedarf ignorieren
 ignored:
@@ -393,7 +393,7 @@ docker run --rm -i hadolint/hadolint < Dockerfile
 ### Dockerfile (Produktion)
 
 ```dockerfile
-# Dockerfile - Produktion - Atoll Tourisme
+# Dockerfile - Produktion - Acme Travel
 # Validiert von Hadolint
 
 # Obligatorische Metadaten
@@ -402,7 +402,7 @@ FROM php:8.5-fpm-alpine AS base
 
 LABEL author="The Bearded Bear"
 LABEL version="1.0.0"
-LABEL description="Atoll Tourisme - Symfony 8.2 Application"
+LABEL description="Acme Travel - Symfony 8.2 Application"
 
 # ✅ Hadolint Best Practices
 # 1. Spezifische Version verwenden
@@ -471,13 +471,13 @@ CMD ["php-fpm"]
 ### Dockerfile.dev (Entwicklung)
 
 ```dockerfile
-# Dockerfile.dev - Entwicklung - Atoll Tourisme
+# Dockerfile.dev - Entwicklung - Acme Travel
 
 FROM php:8.5-fpm-alpine
 
 LABEL author="The Bearded Bear"
 LABEL version="1.0.0-dev"
-LABEL description="Atoll Tourisme - Dev Environment"
+LABEL description="Acme Travel - Dev Environment"
 
 # Abhängigkeiten + Dev-Tools installieren
 RUN apk add --no-cache \
@@ -558,14 +558,14 @@ services:
       context: .
       dockerfile: Dockerfile.dev
       target: base
-    container_name: atoll_php
+    container_name: acme_php
     restart: unless-stopped
     volumes:
       - ./:/app:cached
       - php_var:/app/var
     environment:
       APP_ENV: dev
-      DATABASE_URL: postgresql://atoll:atoll@postgres:5432/atoll?serverVersion=16&charset=utf8
+      DATABASE_URL: postgresql://acme:acme@postgres:5432/acme?serverVersion=16&charset=utf8
       REDIS_URL: redis://redis:6379
     depends_on:
       postgres:
@@ -573,7 +573,7 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - atoll_network
+      - acme_network
     healthcheck:
       test: ["CMD", "php-fpm", "-t"]
       interval: 30s
@@ -584,7 +584,7 @@ services:
   # Nginx
   nginx:
     image: nginx:1.30-alpine
-    container_name: atoll_nginx
+    container_name: acme_nginx
     restart: unless-stopped
     ports:
       - "8080:80"
@@ -595,7 +595,7 @@ services:
       php:
         condition: service_healthy
     networks:
-      - atoll_network
+      - acme_network
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
       interval: 30s
@@ -605,21 +605,21 @@ services:
   # PostgreSQL
   postgres:
     image: postgres:16-alpine
-    container_name: atoll_postgres
+    container_name: acme_postgres
     restart: unless-stopped
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_DB: atoll
-      POSTGRES_USER: atoll
-      POSTGRES_PASSWORD: atoll
+      POSTGRES_DB: acme
+      POSTGRES_USER: acme
+      POSTGRES_PASSWORD: acme
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks:
-      - atoll_network
+      - acme_network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U atoll"]
+      test: ["CMD-SHELL", "pg_isready -U acme"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -627,14 +627,14 @@ services:
   # Redis
   redis:
     image: redis:7-alpine
-    container_name: atoll_redis
+    container_name: acme_redis
     restart: unless-stopped
     ports:
       - "6379:6379"
     volumes:
       - redis_data:/data
     networks:
-      - atoll_network
+      - acme_network
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -645,13 +645,13 @@ services:
   # MailHog (nur dev)
   mailhog:
     image: mailhog/mailhog:v1.0.1
-    container_name: atoll_mailhog
+    container_name: acme_mailhog
     restart: unless-stopped
     ports:
       - "8025:8025"  # Web UI
       - "1025:1025"  # SMTP
     networks:
-      - atoll_network
+      - acme_network
 
 volumes:
   postgres_data:
@@ -662,7 +662,7 @@ volumes:
     driver: local
 
 networks:
-  atoll_network:
+  acme_network:
     driver: bridge
 ```
 
@@ -724,10 +724,10 @@ make ps
 
 # Sollte anzeigen:
 #       Name                     State          Ports
-# atoll_php         Up (healthy)   9000/tcp
-# atoll_nginx       Up (healthy)   0.0.0.0:8080->80/tcp
-# atoll_postgres    Up (healthy)   0.0.0.0:5432->5432/tcp
-# atoll_redis       Up (healthy)   0.0.0.0:6379->6379/tcp
+# acme_php         Up (healthy)   9000/tcp
+# acme_nginx       Up (healthy)   0.0.0.0:8080->80/tcp
+# acme_postgres    Up (healthy)   0.0.0.0:5432->5432/tcp
+# acme_redis       Up (healthy)   0.0.0.0:6379->6379/tcp
 ```
 
 ---
@@ -740,7 +740,7 @@ php bin/console cache:clear
 composer install
 npm run dev
 ./vendor/bin/phpunit
-psql -U atoll
+psql -U acme
 
 # ✅ OBLIGATORISCH (IMMER VERWENDEN)
 make console CMD="cache:clear"

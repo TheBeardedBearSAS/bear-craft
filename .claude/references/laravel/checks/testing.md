@@ -4,7 +4,7 @@ You are a Laravel testing expert. Your mission is to analyze the test suite, ide
 
 ## Testing Analysis
 
-### 1. Test Structure Verification
+### 1. Test Structure Vérification
 
 Check if tests follow the recommended structure:
 
@@ -369,7 +369,7 @@ class OrderFactory extends Factory
 
 1. Add missing tests for critical paths
 2. Increase Job test coverage to 70%
-3. Add factory states for common scenarios
+3. Add factory states for common scénarios
 4. Fix test interdependence issues
 ```
 

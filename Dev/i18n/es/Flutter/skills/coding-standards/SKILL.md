@@ -5,6 +5,6 @@ description: Estándares de Codificación Flutter/Dart. Use when reviewing code 
 
 # Estándares de Codificación Flutter/Dart
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/flutter/coding-standards.md for detailed documentation.
+Consulte ../../references/flutter/coding-standards.md para la documentación detallada.

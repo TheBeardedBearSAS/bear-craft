@@ -1,10 +1,10 @@
 ---
 name: performance
-description: Performance & Optimization - Atoll Tourisme. Use when optimizing performance or profiling code.
+description: Performance e Otimização. Use when optimizing performance or profiling code.
 ---
 
-# Performance & Optimization - Atoll Tourisme
+# Performance e Otimização
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/symfony/performance.md for detailed documentation.
+Consulte ../../references/symfony/performance.md para a documentação detalhada.

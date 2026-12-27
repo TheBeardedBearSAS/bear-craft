@@ -1,6 +1,6 @@
 ---
 name: ralph-conductor
-description: Orquesta sesiones Ralph Wiggum v2.0 con validacion DoD adaptativa
+description: Orquesta sesiones Ralph Wiggum v2.0 con validación DoD adaptativa
 model: opus
 effort: xhigh
 maxTurns: 10

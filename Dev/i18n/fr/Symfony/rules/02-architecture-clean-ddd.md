@@ -1,8 +1,8 @@
-# Architecture Clean + DDD + Hexagonal - Atoll Tourisme
+# Architecture Clean + DDD + Hexagonal
 
 ## Vue d'ensemble
 
-Ce document définit l'architecture **obligatoire** du projet Atoll Tourisme, basée sur:
+Ce document définit l'architecture **obligatoire** du projet, basée sur:
 - **Clean Architecture** (Uncle Bob)
 - **Domain-Driven Design** (Eric Evans)
 - **Hexagonal Architecture / Ports & Adapters** (Alistair Cockburn)
@@ -76,7 +76,7 @@ Chaque couche doit être testable **indépendamment**:
 
 ## Structure des répertoires
 
-### Structure actuelle Atoll Tourisme
+### Structure actuelle
 
 ```
 src/
@@ -263,7 +263,7 @@ src/
 
 ## Bounded Contexts
 
-Le système Atoll Tourisme est divisé en 3 **Bounded Contexts** principaux:
+Le système est divisé en 3 **Bounded Contexts** principaux:
 
 ### 1. Catalog (Catalogue)
 
@@ -350,13 +350,13 @@ final readonly class CreateReservationUseCase
 
     public function execute(CreateReservationCommand $command): void
     {
-        // Récupère le Sejour (Catalog BC)
+        // Récupère le Séjour (Catalog BC)
         $sejour = $this->sejourRepository->findById($command->sejourId);
 
         // Crée la Reservation (Reservation BC)
         $reservation = Reservation::create(
             // ...
-            $sejour, // Référence au Sejour
+            $sejour, // Référence au Séjour
         );
 
         $this->reservationRepository->save($reservation);

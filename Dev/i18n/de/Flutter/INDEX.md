@@ -58,10 +58,10 @@ Obligatorische Methodik vor dem Codieren:
 Clean Architecture für Flutter:
 - Die 3 Schichten (Domain, Data, Presentation)
 - Detaillierte Ordnerstruktur
-- Entities, Repositories, Use Cases
+- Entitäten, Repositories, Use Cases
 - Models, DataSources
 - Vollständiges BLoC-Muster
-- Dependency Injection
+- Dependency Injection (Abhängigkeitsinjektion)
 - Vollständige Code-Beispiele
 
 ### 03-coding-standards.md (24 KB)
@@ -78,11 +78,11 @@ Dart/Flutter-Code-Standards:
 
 ### 04-solid-principles.md (38 KB)
 SOLID-Prinzipien mit Flutter-Beispielen:
-- S - Single Responsibility Principle
-- O - Open/Closed Principle
-- L - Liskov Substitution Principle
-- I - Interface Segregation Principle
-- D - Dependency Inversion Principle
+- S - Single-Responsibility-Prinzip
+- O - Open/Closed-Prinzip
+- L - Liskovsches Substitutionsprinzip
+- I - Interface-Segregation-Prinzip
+- D - Dependency-Inversion-Prinzip
 - Konkrete Beispiele für jedes Prinzip
 - Widgets, BLoCs, Repositories
 - Abhängigkeitsdiagramme
@@ -284,8 +284,8 @@ Checkliste für Sicherheitsaudit:
 - ✅ Architektur (vollständige Clean Architecture)
 - ✅ Coding-Standards (Effective Dart)
 - ✅ Design-Prinzipien (SOLID, KISS, DRY, YAGNI)
-- ✅ Testing (Unit, Widget, Integration, Golden)
-- ✅ Tooling (CLI, Docker, Makefile, CI/CD)
+- ✅ Tests (Unit, Widget, Integration, Golden Tests)
+- ✅ Werkzeuge (CLI, Docker, Makefile, CI/CD)
 - ✅ Qualität (Analyze, Linters, Metrics)
 - ✅ Git-Workflow (Conventional Commits, Branching)
 - ✅ Dokumentation (Dartdoc, README, CHANGELOG)

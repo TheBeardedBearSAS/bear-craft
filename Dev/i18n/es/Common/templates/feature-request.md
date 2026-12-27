@@ -6,42 +6,66 @@ labels: enhancement
 assignees: ''
 ---
 
-## Problema a Resolver
-¿Tu solicitud de funcionalidad está relacionada con un problema? Describe claramente el problema.
-Ej. Siempre me frustra cuando [...]
+## Descripción de la funcionalidad
 
-## Solución Propuesta
-Una descripción clara y concisa de lo que quieres que suceda.
+<!-- Una descripción clara y concisa de la funcionalidad deseada -->
 
-## Alternativas Consideradas
-Una descripción clara y concisa de cualquier solución o funcionalidad alternativa que hayas considerado.
+## Problema a resolver
 
-## Casos de Uso
-Describe casos de uso específicos donde esta funcionalidad sería útil:
-1. Como [tipo de usuario], quiero [acción] para que [beneficio]
-2. ...
+<!-- Describe el problema que resolvería esta funcionalidad -->
+Como [tipo de usuario], quiero [objetivo] para que [beneficio].
 
-## Beneficios Esperados
-- Beneficio 1
-- Beneficio 2
-- Beneficio 3
+## Solución propuesta
 
-## Impacto en Usuarios Existentes
-¿Cómo afectará esta funcionalidad a los usuarios existentes?
-- [ ] Sin impacto
-- [ ] Mejora de funcionalidad existente
-- [ ] Cambio significativo (breaking change)
+<!-- Describe la solución que te gustaría ver -->
 
-## Mocks/Diseños
-Si es aplicable, agrega maquetas, wireframes o capturas de pantalla para ayudar a explicar tu solicitud.
+## Alternativas consideradas
 
-## Prioridad
-- [ ] Alta - Funcionalidad crítica
-- [ ] Media - Funcionalidad importante
-- [ ] Baja - Nice to have
+<!-- Describe las alternativas que has considerado -->
 
-## Contexto Adicional
-Agrega cualquier otro contexto o capturas de pantalla sobre la solicitud de funcionalidad aquí.
+## Maquetas / wireframes
 
-## Consideraciones Técnicas
-Si tienes ideas sobre la implementación técnica, compártelas aquí.
+<!-- Si procede, añade maquetas o wireframes -->
+
+## Criterios de aceptación
+
+<!-- Lista de criterios que definen cuándo está terminada la funcionalidad -->
+- [ ]
+- [ ]
+- [ ]
+
+## Impacto en los usuarios
+
+<!-- ¿A quién afectará esta funcionalidad? -->
+- Número de usuarios afectados: [p. ej., Todos, 50 %, Un grupo concreto]
+- Frecuencia de uso prevista: [p. ej., Diaria, Semanal, Ocasional]
+
+## Complejidad estimada
+
+- [ ] 🟢 Simple (unas horas)
+- [ ] 🟡 Media (unos días)
+- [ ] 🟠 Compleja (una semana o más)
+- [ ] 🔴 Muy compleja (varias semanas)
+
+## Prioridad sugerida
+
+- [ ] 🔴 Crítica (bloquea un flujo principal)
+- [ ] 🟠 Alta (mejora significativa)
+- [ ] 🟡 Media (deseable)
+- [ ] 🟢 Baja (mejora menor)
+
+## Dependencias
+
+<!-- ¿Hay dependencias con otras funcionalidades o sistemas? -->
+
+## Riesgos y consideraciones
+
+<!-- ¿Hay riesgos o consideraciones particulares? -->
+- Rendimiento:
+- Seguridad:
+- Compatibilidad:
+- Migración:
+
+## Información adicional
+
+<!-- Cualquier otro contexto o información útil -->

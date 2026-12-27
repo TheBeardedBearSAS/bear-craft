@@ -157,7 +157,7 @@ Configuration complète de :
 
 - **XSS Prevention** : Sanitization du HTML
 - **CSRF Protection** : Tokens et validation
-- **Input Validation** : Zod schemas
+- **Input Validation** : Zod schémas
 - **Authentication** : JWT, protected routes
 - **Dependencies** : Audit régulier
 

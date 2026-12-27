@@ -1,59 +1,84 @@
-# Pull Request
+# Plantilla de Pull Request
 
 ## Descripción
-Descripción breve de los cambios en este PR.
 
-## Tipo de Cambio
-- [ ] Bug fix (cambio que no rompe compatibilidad y que corrige un problema)
-- [ ] Nueva funcionalidad (cambio que no rompe compatibilidad y que agrega funcionalidad)
-- [ ] Breaking change (corrección o funcionalidad que causaría que la funcionalidad existente no funcione como se esperaba)
-- [ ] Este cambio requiere una actualización de documentación
+<!-- Describe brevemente los cambios realizados -->
 
-## Issues Relacionados
-Closes #123
-Related to #456
+## Tipo de cambio
 
-## Cambios Realizados
-- Agregado flujo de autenticación de usuario
-- Implementada validación de token JWT
-- Creados formularios de login y registro
-- Agregados tests unitarios para componentes de autenticación
+- [ ] 🐛 Corrección de error (cambio compatible que corrige un problema)
+- [ ] ✨ Nueva funcionalidad (cambio compatible que añade funcionalidad)
+- [ ] 💥 Breaking change (corrección o funcionalidad que haría que lo existente deje de funcionar como se espera)
+- [ ] 📝 Documentación (solo actualización de documentación)
+- [ ] 🔧 Configuración (cambios de configuración, CI/CD)
+- [ ] ♻️ Refactorización (cambio de código que no añade funcionalidad ni corrige errores)
+- [ ] 🎨 Estilo (formato, espacios, etc. - sin cambios de código)
+- [ ] ⚡ Rendimiento (cambio que mejora el rendimiento)
+- [ ] 🧪 Tests (añadir o modificar tests)
 
-## Capturas de Pantalla (si aplica)
-[Agregar capturas de pantalla aquí]
+## Tickets relacionados
 
-## Testing
+<!-- Enlaces a las issues/tickets asociados -->
+- Closes #
+- Relates to #
 
-### ¿Cómo se ha Probado Esto?
-- [ ] Tests unitarios
-- [ ] Tests de integración
-- [ ] Tests E2E
-- [ ] Pruebas manuales
+## Cambios realizados
 
-### Configuración de Prueba
-- Versión de Node: 20.x
-- Navegador: Chrome 120
+<!-- Lista de los cambios principales -->
+-
+-
+-
+
+## Capturas de pantalla / vídeos
+
+<!-- Si procede, añade capturas de pantalla o vídeos -->
+
+| Antes | Después |
+|-------|---------|
+|       |         |
 
 ## Checklist
-- [ ] Mi código sigue el estilo de código de este proyecto
-- [ ] He realizado una auto-revisión de mi propio código
-- [ ] He comentado mi código, particularmente en áreas difíciles de entender
-- [ ] He realizado los cambios correspondientes en la documentación
+
+### Calidad del código
+- [ ] Mi código sigue las convenciones del proyecto
+- [ ] He revisado yo mismo mi código
+- [ ] He comentado mi código, sobre todo en las partes difíciles de entender
 - [ ] Mis cambios no generan nuevas advertencias
-- [ ] He agregado tests que prueban que mi corrección es efectiva o que mi funcionalidad funciona
-- [ ] Los tests unitarios nuevos y existentes pasan localmente con mis cambios
-- [ ] Cualquier cambio dependiente ha sido fusionado y publicado
 
-## Impacto en Rendimiento
-- [ ] Sin impacto en rendimiento
-- [ ] Mejora menor de rendimiento
-- [ ] Mejora significativa de rendimiento
-- [ ] Regresión de rendimiento (explicar por qué es aceptable)
+### Tests
+- [ ] He añadido tests que demuestran que mi corrección es efectiva o que mi funcionalidad funciona
+- [ ] Los tests unitarios existentes pasan en local
+- [ ] Los tests de integración pasan
 
-## Consideraciones de Seguridad
-- [ ] Sin impacto en seguridad
-- [ ] Mejora de seguridad
-- [ ] Posible preocupación de seguridad (explicado abajo)
+### Documentación
+- [ ] He actualizado la documentación si es necesario
+- [ ] He actualizado el CHANGELOG si procede
 
-## Notas Adicionales
-Cualquier información adicional que los revisores deban saber.
+### Seguridad
+- [ ] He comprobado que no se introducen vulnerabilidades de seguridad
+- [ ] No se exponen datos sensibles en los logs ni en el código
+
+### Rendimiento
+- [ ] He valorado el impacto en el rendimiento
+- [ ] No se introducen consultas N+1
+- [ ] No se introducen fugas de memoria
+
+## Cómo probar
+
+<!-- Instrucciones para probar los cambios -->
+1.
+2.
+3.
+
+## Notas para los revisores
+
+<!-- Información importante para la revisión -->
+
+## Checklist del revisor
+
+- [ ] El código es legible y está bien estructurado
+- [ ] La lógica de negocio es correcta
+- [ ] Se gestionan los casos límite
+- [ ] Los tests son pertinentes
+- [ ] No hay código duplicado innecesario
+- [ ] Los mensajes de error son claros
