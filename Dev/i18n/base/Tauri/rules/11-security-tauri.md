@@ -136,7 +136,7 @@ Rules:
 Rules:
 - `default-src 'self'` baseline, explicit `connect-src` (keep `ipc:` and `http://ipc.localhost` for IPC), no `unsafe-eval`, no `*` origins; `unsafe-inline` only when a framework forces it, documented
 - Keep `devCsp` differences out of production
-- **Isolation pattern** (`app.security.pattern` set to `isolation` with a `dir`): an isolation application intercepts and can validate/modify IPC messages before they reach the core. Enable it for apps with many frontend dependencies; keep the isolation script tiny and dependency-free
+- **Isolation pattern** (`app.security.pattern` set to `isolation` with a `dir`): an isolation application intercepts and can validate/modify IPC messages before they reach the core. Enable it for apps with many frontend dependencies; keep the isolation script tiny and dependency-free. The `tauri` and `tauri-build` dependencies both need the `isolation` Cargo feature: `tauri dev` / `tauri build` add it, but plain `cargo check`, `clippy` or `test` fail without it
 - **`app.withGlobalTauri` stays `false`**: it exposes the Tauri API on `window.__TAURI__` for any script (including injected ones). Use `@tauri-apps/api` imports through the bundler instead; enable only for no-bundler setups with a documented reason
 - Restrict the asset protocol scope if enabled; never serve arbitrary local paths. On Linux (Tauri 2.13), audio and video playback of `asset://` URLs is **not** restricted by `assetProtocol > scope`: enable the protocol only if needed and never build media URLs from untrusted paths ([release 2.13.0](https://github.com/tauri-apps/tauri/releases/tag/tauri-v2.13.0))
 - Do not load remote content in a privileged window; restrict navigation to expected origins

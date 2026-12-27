@@ -18,7 +18,7 @@ One error type for the HTTP layer. Domain and application crates keep their own 
 pub enum UserError {
     #[error("invalid email address")]
     InvalidEmail,
-    #[error("password must contain at least 12 characters")]
+    #[error("password must contain at least 15 characters")]
     WeakPassword,
     #[error("email already registered")]
     EmailTaken,
@@ -72,8 +72,10 @@ pub enum AppError {
     #[error("malformed request body: {0}")]
     BadRequest(String),
     #[error("authentication required")]
+    #[allow(dead_code, reason = "returned by your authentication layer")]
     Unauthorized,
     #[error("access denied")]
+    #[allow(dead_code, reason = "returned by your authorization layer")]
     Forbidden,
     #[error("resource not found")]
     NotFound,

@@ -33,7 +33,7 @@ class BaseRepository:
 ### Code-Formatierung
 
 - **Einrückung**: 4 Leerzeichen (keine Tabs)
-- **Zeilenlänge**: Maximal 88 Zeichen (Black-Standard)
+- **Zeilenlänge**: Maximal 88 Zeichen (ruff format)
 - **Leerzeilen**:
   - 2 Leerzeilen vor Klassen und Funktionen auf oberster Ebene
   - 1 Leerzeile zwischen Methoden in einer Klasse
@@ -185,11 +185,8 @@ def cleanup_resource(resource: Closeable) -> None:
 ### Generics
 
 ```python
-from typing import TypeVar, Generic
-
-T = TypeVar('T')
-
-class Repository(Generic[T]):
+# PEP 695 (Python 3.12+)
+class Repository[T]:
     """Generisches Repository."""
 
     def find_by_id(self, entity_id: str) -> T | None:
@@ -212,6 +209,27 @@ Python 3.15 (stabil seit dem 9. Oktober 2026) bringt unter anderem:
 - **PEP 686 / PEP 798**: UTF-8 als Standard für `open()` ohne `encoding`; `*` / `**`-Entpacken in Comprehensions.
 - **PEP 799** (`profiling`): `profiling.tracing` (früher `cProfile`, bleibt als Alias) und `profiling.sampling` (statistischer Profiler Tachyon); das Modul `profile` ist veraltet (Entfernung in 3.17).
 - **`re.prefixmatch()`**: expliziter Name für `re.match()`, jetzt "soft deprecated".
+
+### asyncio: TaskGroup und Abkündigungen
+
+`asyncio.TaskGroup` (3.11+) gegenüber `asyncio.gather()` bevorzugen, wenn der Fehler einer Task die anderen abbrechen soll; die Fehler kommen als `ExceptionGroup` an. Python 3.15 ergänzt `TaskGroup.cancel()`, um eine Gruppe vorzeitig zu beenden.
+
+```python
+import asyncio
+
+
+async def fetch(i: int) -> int:
+    await asyncio.sleep(0)
+    return i
+
+
+async def fetch_all(ids: list[int]) -> list[int]:
+    async with asyncio.TaskGroup() as tg:
+        tasks = [tg.create_task(fetch(i)) for i in ids]
+    return [task.result() for task in tasks]
+```
+
+Seit 3.14 veraltet, Entfernung in 3.16: `asyncio.iscoroutinefunction()` (stattdessen `inspect.iscoroutinefunction()`) und das Event-Loop-Policy-System, einschließlich `get_event_loop_policy()` / `set_event_loop_policy()` (stattdessen `asyncio.run(main(), loop_factory=...)` oder `asyncio.Runner`). Seit 3.14 löst `asyncio.get_event_loop()` ohne aktuelle Schleife einen `RuntimeError` aus. Quelle: https://docs.python.org/3.15/deprecations/pending-removal-in-3.16.html
 
 Source: docs.python.org/3.15/whatsnew/3.15.html
 
@@ -547,18 +565,15 @@ class TestUser:
 ### pyproject.toml
 
 ```toml
-[tool.black]
+[tool.ruff]
 line-length = 88
-target-version = ['py312']
-include = '\.pyi?$'
+target-version = "py314"
 
-[tool.isort]
-profile = "black"
-line_length = 88
-multi_line_output = 3
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 strict = true
 warn_return_any = true
 disallow_untyped_defs = true
@@ -580,6 +595,6 @@ Vor dem Commit:
 - [ ] Keine fest codierten Geheimnisse
 - [ ] Exceptions sind spezifisch und gut behandelt
 - [ ] Imports sind organisiert
-- [ ] `black` und `isort` angewendet
+- [ ] `ruff format` angewendet
 - [ ] `ruff` läuft ohne Fehler
 - [ ] `mypy` läuft im Strict-Modus

@@ -87,8 +87,8 @@ const handleSubmit = (data: any) => {
 import { z } from 'zod';
 
 const schema = z.object({
-  email: z.string().email(),
-  password: z.string().min(8),
+  email: z.email(),
+  password: z.string().min(15),
   age: z.number().min(0).max(120)
 });
 

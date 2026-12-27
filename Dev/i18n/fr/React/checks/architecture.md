@@ -291,9 +291,11 @@ src/features/users/types/
 
 ### Règles ESLint pour l'Architecture
 
-```json
-// .eslintrc.json
-{
+```javascript
+// eslint.config.mjs
+import { defineConfig } from 'eslint/config';
+
+export default defineConfig({
   "rules": {
     "no-restricted-imports": [
       "error",
@@ -311,7 +313,7 @@ src/features/users/types/
       }
     ]
   }
-}
+});
 ```
 
 ### Script Personnalisé
@@ -395,8 +397,8 @@ const checkImports = async () => {
 📚 RÉFÉRENCES
 ═══════════════════════════════════════════════════
 
-• rules/02-architecture.md - Standards architecturaux
-• rules/03-coding-standards.md - Conventions de code
+• .claude/references/react/architecture.md - Standards architecturaux
+• .claude/references/react/coding-standards.md - Conventions de code
 ```
 
 ## Bonnes Pratiques

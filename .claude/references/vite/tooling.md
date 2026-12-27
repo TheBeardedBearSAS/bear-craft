@@ -103,6 +103,7 @@ export default defineConfig({
       exclude: ['src/**/*.test.ts'],
       bundleTypes: true, // Bundles all .d.ts into a single file
       insertTypesEntry: true,
+      outDirs: ['dist', { dir: 'dist', moduleFormat: 'cjs' }], // .d.cts for the `require` condition
     }),
   ],
   build: {
@@ -123,7 +124,7 @@ export default defineConfig({
 ## Linting: ESLint (Flat Config)
 
 ```javascript
-// eslint.config.js (Flat config - ESLint 9+)
+// eslint.config.js (Flat config - ESLint 10)
 import js from '@eslint/js'
 import typescript from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
@@ -144,6 +145,7 @@ export default [
     },
     rules: {
       ...typescript.configs.recommended.rules,
+      'no-undef': 'off', // TypeScript already checks this; browser globals would be flagged
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-restricted-globals': ['error', 'process'], // use import.meta.env instead in client code
@@ -200,6 +202,8 @@ package-lock.json
 
 ## Type Checking: `tsc --noEmit`
 
+> Épingler TypeScript 6 (`~6.0.3`) : `typescript-eslint` 8 exige `<6.1.0`, et `vite-plugin-dts` utilise l'API JavaScript absente de TypeScript 7 (sous TS 7, ajouter `@typescript/typescript6`, qui réinstalle aussi un `tsc` 6). Le template `create-vite` livre `~7.1` : le rétrograder.
+
 ```json
 // tsconfig.json
 {
@@ -218,6 +222,7 @@ package-lock.json
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
+    "types": ["vite/client"],
     "paths": {
       "@/*": ["./src/*"]
     }
@@ -310,9 +315,14 @@ npm run test
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "eslint": "^9.0.0",
+    "@eslint/js": "^10.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "eslint": "^10.0.0",
+    "jsdom": "^31.0.0",
     "prettier": "^3.0.0",
-    "typescript": "^5.6.0",
+    "typescript": "~6.0.3",
     "vite": "^8.4.0",
     "vitest": "^5.1.0"
   }
@@ -331,9 +341,8 @@ npm run test
   "types": "./dist/my-lib.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/my-lib.js",
-      "require": "./dist/my-lib.cjs",
-      "types": "./dist/my-lib.d.ts"
+      "import": { "types": "./dist/my-lib.d.ts", "default": "./dist/my-lib.js" },
+      "require": { "types": "./dist/my-lib.d.cts", "default": "./dist/my-lib.cjs" }
     }
   },
   "files": ["dist"],

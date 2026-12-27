@@ -5,7 +5,7 @@
 > - Adapter packages at `packages/adapters/*` — e.g. `@paperclipai/adapter-claude-local`
 > - Docs: https://docs.paperclip.ing/
 >
-> **Observed in repo at** https://github.com/paperclipai/paperclip **(originally observed at v2026.609.0; current release: v2026.1214.0).** APIs evolve — when in doubt, open the package `.d.ts` and the official docs.
+> **Observed in repo at** https://github.com/paperclipai/paperclip **(originally observed at v2026.609.0; current release: v2026.1221.0).** APIs evolve — when in doubt, open the package `.d.ts` and the official docs.
 
 Paperclip exposes **two extension points**. Don't mix them up.
 
@@ -98,9 +98,10 @@ paperclipai plugin init my-plugin
 ```ts
 // src/worker.ts
 import { definePlugin, runWorker, z } from "@paperclipai/plugin-sdk";
+import type { EnvSecretRefBinding } from "@paperclipai/shared";
 
 const configSchema = z.object({
-  apiKey: z.string().describe("Your API key"),
+  apiKeyRef: z.object({ type: z.literal("secret_ref"), secretId: z.string().uuid() }).describe("Your API key secret"),
   workspace: z.string().optional(),
 });
 
@@ -109,10 +110,10 @@ const plugin = definePlugin({
     ctx.logger.info("Plugin starting");
 
     ctx.events.on("issue.created", async (event) => {
-      const config = await ctx.config.get();
+      const config = await ctx.config.get(event.companyId);
       await ctx.http.fetch("https://api.example.com/webhook", {
         method: "POST",
-        headers: { Authorization: `Bearer ${await ctx.secrets.resolve(config.apiKeyRef as string)}` },
+        headers: { Authorization: `Bearer ${await ctx.secrets.resolve(config.apiKeyRef as EnvSecretRefBinding, { companyId: event.companyId, configPath: "apiKeyRef" })}` },
         body: JSON.stringify({ issueId: event.entityId }),
       });
     });
@@ -147,7 +148,7 @@ runWorker(plugin, import.meta.url);
 |---|---|
 | `ctx.logger` | Structured logs |
 | `ctx.config` | Resolved instance config (validated by Zod) |
-| `ctx.events` | Subscribe to platform events (`issue.created`, `agent.hired`, …) |
+| `ctx.events` | Subscribe to platform events (`issue.created`, `agent.created`, …) |
 | `ctx.jobs` | Register long-running background jobs |
 | `ctx.launchers` | Register launcher UI entries |
 | `ctx.http` | Host-controlled HTTP client (respects allowlist / capabilities) |
@@ -155,7 +156,7 @@ runWorker(plugin, import.meta.url);
 | `ctx.activity` | Emit activity log entries (`PluginActivityLogEntry`) |
 | `ctx.state` | Scoped state store (scope: company, project, issue, …) |
 | `ctx.entities`, `ctx.projects`, `ctx.companies`, `ctx.issues`, `ctx.agents`, `ctx.goals` | Typed domain reads |
-| `ctx.agentSessions` | Drive an agent session programmatically |
+| `ctx.agents.sessions` | Drive an agent session programmatically |
 | `ctx.data`, `ctx.actions`, `ctx.streams`, `ctx.tools` | Register provider surfaces |
 | `ctx.metrics`, `ctx.telemetry` | Metrics and telemetry |
 
@@ -197,7 +198,7 @@ await harness.emit("issue.created", { issueId: "iss-1" }, { entityId: "iss-1", e
 
 Neither adapters nor plugins own governance. The **platform** (server) enforces:
 
-- **Budgets** — token and dollar caps. Enforced at agent runtime in the server.
+- **Budgets** — caps on spend (`billed_cents`) and on attempted runs (`attempted_runs`), per company, agent or project. Enforced by the server at run admission.
 - **Approvals** — gates on sensitive actions. Decided by operators in the UI; adapters/plugins are notified via events.
 - **Activity log** — append-only. Adapters contribute activity indirectly; plugins may emit entries via `ctx.activity`.
 - **Secrets** — encrypted at rest. Accessed through `ctx.secrets.resolve(ref)`; raw values are never shipped to the plugin.

@@ -28,7 +28,7 @@ Security audit for PHP applications following OWASP guidelines.
    - PHP configuration
    - Framework security settings
 
-## OWASP Top 10 Checklist
+## OWASP Top 10:2025 Checklist
 
 ### A01: Broken Access Control
 
@@ -57,7 +57,76 @@ public function show(string $id): JsonResponse
 - [ ] Deny by default policy
 - [ ] No IDOR vulnerabilities
 
-### A02: Cryptographic Failures
+#### Server-Side Request Forgery (SSRF)
+
+```php
+<?php
+// ✅ Secure - URL validation
+public function fetch(string $url): string
+{
+    $parsed = parse_url($url);
+
+    // Whitelist check
+    if (!in_array($parsed['host'], $this->allowedHosts, true)) {
+        throw new InvalidUrlException('Host not allowed');
+    }
+
+    // Block private IPs
+    $ip = gethostbyname($parsed['host']);
+    if ($this->isPrivateIp($ip)) {
+        throw new InvalidUrlException('Private IP not allowed');
+    }
+
+    return file_get_contents($url);
+}
+```
+
+**Checklist:**
+- [ ] URL whitelist implemented
+- [ ] Private IP ranges blocked
+- [ ] Redirects not followed blindly
+- [ ] Timeout limits set
+
+### A02: Security Misconfiguration
+
+```php
+<?php
+// ✅ Secure - Security headers — X-XSS-Protection est déprécié, s'appuyer sur CSP Level 3
+$response->headers->set('X-Content-Type-Options', 'nosniff');
+$response->headers->set('X-Frame-Options', 'DENY');
+$response->headers->set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests");
+$response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+$response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+$response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
+```
+
+**Checklist:**
+- [ ] Security headers configured
+- [ ] Debug mode disabled in production
+- [ ] Error messages don't leak info
+- [ ] Default credentials changed
+- [ ] Unnecessary features disabled
+
+### A03: Software Supply Chain Failures
+
+```bash
+# Check for vulnerabilities
+composer audit
+
+# Check for outdated packages
+composer outdated
+
+# Update dependencies
+composer update
+```
+
+**Checklist:**
+- [ ] Regular dependency audits
+- [ ] Automated vulnerability scanning
+- [ ] Update policy in place
+- [ ] SBOM maintained
+
+### A04: Cryptographic Failures
 
 ```php
 <?php
@@ -85,7 +154,7 @@ $hash = sha1($password);  // NEVER DO THIS!
 - [ ] Secure random number generation
 - [ ] No hardcoded secrets
 
-### A03: Injection
+### A05: Injection
 
 ```php
 <?php
@@ -108,7 +177,7 @@ $sql = "SELECT * FROM users WHERE email = '$email'";  // SQL INJECTION!
 - [ ] Input validation before use
 - [ ] Output encoding applied
 
-### A04: Insecure Design
+### A06: Insecure Design
 
 ```php
 <?php
@@ -128,45 +197,6 @@ if ($user->getFailedLoginAttempts() >= 5) {
 - [ ] Account lockout after failed attempts
 - [ ] CAPTCHA for sensitive operations
 - [ ] Threat modeling performed
-
-### A05: Security Misconfiguration
-
-```php
-<?php
-// ✅ Secure - Security headers — X-XSS-Protection est déprécié, s'appuyer sur CSP Level 3
-$response->headers->set('X-Content-Type-Options', 'nosniff');
-$response->headers->set('X-Frame-Options', 'DENY');
-$response->headers->set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests");
-$response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
-$response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
-$response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
-```
-
-**Checklist:**
-- [ ] Security headers configured
-- [ ] Debug mode disabled in production
-- [ ] Error messages don't leak info
-- [ ] Default credentials changed
-- [ ] Unnecessary features disabled
-
-### A06: Vulnerable Components
-
-```bash
-# Check for vulnerabilities
-composer audit
-
-# Check for outdated packages
-composer outdated
-
-# Update dependencies
-composer update
-```
-
-**Checklist:**
-- [ ] Regular dependency audits
-- [ ] Automated vulnerability scanning
-- [ ] Update policy in place
-- [ ] SBOM maintained
 
 ### A07: Authentication Failures
 
@@ -200,7 +230,7 @@ $payload = [
 - [ ] JWT with short expiration
 - [ ] Credential stuffing protection
 
-### A08: Data Integrity Failures
+### A08: Software or Data Integrity Failures
 
 ```php
 <?php
@@ -233,7 +263,7 @@ public function validate(UploadedFile $file): void
 - [ ] Integrity checks on updates
 - [ ] Signed requests for sensitive ops
 
-### A09: Logging Failures
+### A09: Security Logging and Alerting Failures
 
 ```php
 <?php
@@ -258,35 +288,43 @@ $this->logger->info('Login attempt', [
 - [ ] Logs protected from tampering
 - [ ] Alerting on suspicious activity
 
-### A10: SSRF
+### A10: Mishandling of Exceptional Conditions
 
 ```php
 <?php
-// ✅ Secure - URL validation
-public function fetch(string $url): string
+
+declare(strict_types=1);
+
+// ✅ Fail closed: log the details, return a generic error
+final class PaymentController
 {
-    $parsed = parse_url($url);
+    public function __construct(
+        private readonly PaymentGatewayInterface $gateway,
+        private readonly LoggerInterface $logger,
+    ) {}
 
-    // Whitelist check
-    if (!in_array($parsed['host'], $this->allowedHosts, true)) {
-        throw new InvalidUrlException('Host not allowed');
+    public function pay(Order $order): JsonResponse
+    {
+        try {
+            $this->gateway->charge($order);
+        } catch (\Throwable $e) {
+            $this->logger->error('Payment failed', ['exception' => $e]);
+
+            return new JsonResponse(['error' => 'Payment failed'], 502);
+        }
+
+        return new JsonResponse(['status' => 'paid']);
     }
-
-    // Block private IPs
-    $ip = gethostbyname($parsed['host']);
-    if ($this->isPrivateIp($ip)) {
-        throw new InvalidUrlException('Private IP not allowed');
-    }
-
-    return file_get_contents($url);
 }
+
+// ❌ BAD: an empty catch block that carries on as if the payment had succeeded
 ```
 
 **Checklist:**
-- [ ] URL whitelist implemented
-- [ ] Private IP ranges blocked
-- [ ] Redirects not followed blindly
-- [ ] Timeout limits set
+- [ ] Errors caught at the boundaries, logged, generic message returned
+- [ ] Deny by default when a check fails with an error
+- [ ] No empty `catch` block
+- [ ] Transactions rolled back on failure
 
 ## Security Configuration
 
@@ -330,7 +368,6 @@ security:
             algorithm: argon2id
             memory_cost: 65536
             time_cost: 4
-            threads: 3
 
     firewalls:
         main:
@@ -401,7 +438,13 @@ composer require --dev roave/security-advisories:dev-latest
 security:
   runs-on: ubuntu-latest
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
+
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.5'
+
+    - run: composer install --prefer-dist --no-progress
 
     - name: Dependency Audit
       run: composer audit --format=json
@@ -410,10 +453,4 @@ security:
       run: |
         vendor/bin/phpstan analyse
         vendor/bin/psalm --taint-analysis
-
-    - name: Security Scan
-      uses: shivammathur/setup-php@v2
-      with:
-        php-version: '8.5'
-        tools: security-checker
 ```

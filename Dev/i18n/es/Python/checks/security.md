@@ -24,7 +24,7 @@ Escanear código con Bandit para detectar vulnerabilidades:
 
 **Comando**: Ejecutar `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install bandit && bandit -r /app -f json"`
 
-**Referencia**: `rules/06-tooling.md` sección "Análisis de Seguridad"
+**Referencia**: `.claude/references/python/tooling.md` sección "Análisis de Seguridad"
 
 ### Paso 2: Detección de Secretos
 
@@ -44,7 +44,7 @@ Buscar secretos y credenciales en el código:
 - `secret\s*=\s*["'][^"']+["']`
 - `token\s*=\s*["'][^"']+["']`
 
-**Referencia**: `rules/03-coding-standards.md` sección "Mejores Prácticas de Seguridad"
+**Referencia**: `.claude/references/python/coding-standards.md` sección "Mejores Prácticas de Seguridad"
 
 ### Paso 3: Validación de Entrada de Usuario
 
@@ -56,7 +56,7 @@ Verificar validación y sanitización de datos:
 - [ ] Validación de tipo y formato
 - [ ] Límites en tamaño de entrada
 
-**Referencia**: `rules/03-coding-standards.md` sección "Validación de Entrada"
+**Referencia**: `.claude/references/python/coding-standards.md` sección "Validación de Entrada"
 
 ### Paso 4: Dependencias y Vulnerabilidades
 
@@ -69,7 +69,7 @@ Analizar dependencias para vulnerabilidades conocidas:
 
 **Comando**: Ejecutar `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install pip-audit && pip-audit --requirement /app/requirements.txt"`
 
-**Referencia**: `rules/06-tooling.md` sección "Gestión de Dependencias"
+**Referencia**: `.claude/references/python/tooling.md` sección "Gestión de Dependencias"
 
 ### Paso 5: Manejo de Errores y Logs
 
@@ -81,7 +81,7 @@ Verificar manejo seguro de errores:
 - [ ] Manejo apropiado de excepciones
 - [ ] Registro de eventos de seguridad
 
-**Referencia**: `rules/03-coding-standards.md` sección "Manejo de Errores"
+**Referencia**: `.claude/references/python/coding-standards.md` sección "Manejo de Errores"
 
 ### Paso 6: Autenticación y Autorización
 
@@ -93,7 +93,7 @@ Verificar seguridad de autenticación:
 - [ ] Rate limiting en endpoints sensibles
 - [ ] Validación de permisos (RBAC/ABAC)
 
-**Referencia**: `rules/02-architecture.md` sección "Capa de Seguridad"
+**Referencia**: `.claude/references/python/architecture.md` sección "Capa de Seguridad"
 
 ### Paso 7: Configuración y Entorno
 
@@ -105,7 +105,7 @@ Analizar configuración de seguridad:
 - [ ] .env.example documentado
 - [ ] DEBUG=False en producción
 
-**Referencia**: `rules/06-tooling.md` sección "Configuración de Entorno"
+**Referencia**: `.claude/references/python/tooling.md` sección "Configuración de Entorno"
 
 ### Paso 8: Inyecciones y XSS
 
@@ -117,7 +117,7 @@ Verificar protección contra inyecciones:
 - [ ] Content-Security-Policy si aplicación web
 - [ ] Sanitización de entrada HTML
 
-**Referencia**: `rules/03-coding-standards.md` sección "Mejores Prácticas de Seguridad"
+**Referencia**: `.claude/references/python/coding-standards.md` sección "Mejores Prácticas de Seguridad"
 
 ### Paso 9: Calcular Puntuación
 

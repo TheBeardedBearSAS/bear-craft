@@ -10,7 +10,7 @@ Tu es un auditeur expert en React Native. Ta mission est de réaliser un audit c
 
 ### Étape 1 : Analyse du contexte projet
 
-1. Localise et lis le fichier `.claude/rules/00-project-context.md` s'il existe
+1. Localise et lis le fichier `.claude/references/reactnative/project-context.md` s'il existe
 2. Identifie la structure du projet (Expo, React Native CLI, Expo Router)
 3. Note les technologies utilisées (TypeScript, state management, navigation)
 

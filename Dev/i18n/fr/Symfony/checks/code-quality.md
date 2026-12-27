@@ -18,7 +18,7 @@ Tu es un expert qualité logicielle chargé d'auditer la qualité du code d'un p
 2. Vérifie la présence des outils de qualité dans composer.json
 3. Vérifie la version de PHP utilisée
 
-**Référence aux règles** : `.claude/rules/symfony-code-quality.md`
+**Référence aux règles** : `.claude/references/symfony/quality-tools.md`
 
 ### Étape 2 : Vérification PSR-12
 
@@ -29,7 +29,7 @@ Exécute PHP_CodeSniffer pour vérifier le respect de PSR-12 :
 docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/phpcs && echo "✅ phpcs trouvé" || echo "❌ phpcs manquant"
 
 # Exécuter phpcs
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpcs --standard=PSR12 src/ --report=summary
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpcs --standard=PSR12 src/ --report=summary
 ```
 
 #### Standards PSR-12 (5 points)
@@ -56,7 +56,7 @@ Exécute PHPStan au niveau 10 :
 docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/phpstan && echo "✅ PHPStan trouvé" || echo "❌ PHPStan manquant"
 
 # Exécuter PHPStan niveau 10
-docker run --rm -v $(pwd):/app phpstan/phpstan analyse src --level=10 --error-format=table
+docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10 --error-format=table
 ```
 
 #### PHPStan Niveau 10 (10 points)
@@ -123,7 +123,7 @@ Analyse la complexité du code :
 ```bash
 # Installer phpmetrics si nécessaire
 # Analyser la complexité
-docker run --rm -v $(pwd):/app php:8.5-cli php -r "
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli php -r "
 require '/app/vendor/autoload.php';
 // Analyse basique de complexité
 "
@@ -150,7 +150,7 @@ Vérifie la qualité de la documentation :
 
 ```bash
 # Vérifier les PHPDoc manquants
-docker run --rm -v $(pwd):/app phpstan/phpstan analyse src --level=10 | grep -i "phpdoc"
+docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10 | grep -i "phpdoc"
 ```
 
 #### Documentation (2 points)
@@ -247,7 +247,7 @@ Exemples :
 
 1. 🎯 [ACTION CRITIQUE] - Corriger les erreurs PHPStan niveau 10
    Impact : ⭐⭐⭐⭐⭐ | Effort : 🔥🔥🔥
-   Commande : docker run --rm -v $(pwd):/app phpstan/phpstan analyse src --level=10
+   Commande : docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10
 
 2. 🎯 [ACTION IMPORTANTE] - Ajouter declare(strict_types=1) partout
    Impact : ⭐⭐⭐⭐ | Effort : 🔥
@@ -255,7 +255,7 @@ Exemples :
 
 3. 🎯 [ACTION RECOMMANDÉE] - Formatter le code selon PSR-12
    Impact : ⭐⭐⭐ | Effort : 🔥
-   Commande : docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpcbf --standard=PSR12 src/
+   Commande : docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpcbf --standard=PSR12 src/
 
 =================================================
    RECOMMANDATIONS
@@ -266,7 +266,7 @@ Outils à installer :
 composer require --dev phpstan/phpstan ^2.4
 composer require --dev phpstan/phpstan-symfony
 composer require --dev phpstan/phpstan-doctrine
-composer require --dev squizlabs/php_codesniffer ^3.7
+composer require --dev squizlabs/php_codesniffer ^4.0
 composer require --dev friendsofphp/php-cs-fixer ^3.95
 ```
 
@@ -298,22 +298,22 @@ CI/CD :
 
 ```bash
 # Vérifier PSR-12
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpcs --standard=PSR12 src/ --report=summary
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpcs --standard=PSR12 src/ --report=summary
 
 # Corriger automatiquement PSR-12
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpcbf --standard=PSR12 src/
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpcbf --standard=PSR12 src/
 
 # PHPStan niveau 10
-docker run --rm -v $(pwd):/app phpstan/phpstan analyse src --level=10 --error-format=table
+docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10 --error-format=table
 
 # Générer une baseline PHPStan (pour projets legacy)
-docker run --rm -v $(pwd):/app phpstan/phpstan analyse src --level=10 --generate-baseline
+docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10 --generate-baseline
 
 # PHP CS Fixer
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/php-cs-fixer fix src --dry-run --diff
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/php-cs-fixer fix src --dry-run --diff
 
 # Vérifier declare(strict_types=1) partout
-docker run --rm -v $(pwd):/app php:8.5-cli sh -c 'for f in $(find /app/src -name "*.php"); do grep -q "declare(strict_types=1)" "$f" || echo "❌ Manquant: $f"; done'
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli sh -c 'for f in $(find /app/src -name "*.php"); do grep -q "declare(strict_types=1)" "$f" || echo "❌ Manquant: $f"; done'
 ```
 
 ## IMPORTANT

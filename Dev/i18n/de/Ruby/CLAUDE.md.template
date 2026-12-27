@@ -32,7 +32,7 @@ spec/ or test/        # RSpec oder Minitest (Systemtests mit Capybara)
 - **Service / Form / Query Objects**: nur extrahiert, wenn Models oder Controller wachsen
 - Keine verpflichtende hexagonale Schichtung: Konventionen befolgen, bei echtem Schmerz extrahieren
 
-Siehe `rules/02-architecture-ruby.md` für vollständige Muster.
+Siehe `.claude/references/ruby/architecture.md` für vollständige Muster.
 
 ### Kritische Regeln
 | Regel | Grund |
@@ -74,13 +74,13 @@ docker compose exec app bin/ci                      # Vollständige lokale CI (R
 | Thema | Regeldatei |
 |-------|------------|
 | Analyse | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture-ruby.md` |
-| Ruby-Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/ruby/architecture.md` |
+| Ruby-Standards | `.claude/references/ruby/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Tooling | `rules/06-tooling.md` |
-| Tests | `rules/07-testing-ruby.md` |
-| Qualität | `rules/08-quality-tools.md` |
-| Sicherheit | `rules/11-security-ruby.md` |
+| Tooling | `.claude/references/ruby/tooling.md` |
+| Tests | `.claude/references/ruby/testing.md` |
+| Qualität | `.claude/references/ruby/quality-tools.md` |
+| Sicherheit | `.claude/references/ruby/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Projektspezifisches

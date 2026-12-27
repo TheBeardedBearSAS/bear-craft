@@ -57,16 +57,18 @@ export default defineConfig({
         '**/*.d.ts',
         'vite.config.ts'
       ],
-      all: true,
-      lines: 80,
-      functions: 80,
-      branches: 80,
-      statements: 80
+      include: ['src/**/*.{ts,tsx}'],
+      thresholds: {
+        lines: 80,
+        functions: 80,
+        branches: 80,
+        statements: 80
+      }
     }
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src')
+      '@': path.resolve(import.meta.dirname, './src')
     }
   }
 });
@@ -441,6 +443,8 @@ describe('useAuth', () => {
 npm install -D msw
 ```
 
+> MSW 3 ist reines ESM und verlangt Node ≥ 22; `onUnhandledRequest` heißt jetzt `onUnhandledFrame` (die alte Option wird stillschweigend ignoriert).
+
 ### Configuration (src/test/mocks/handlers.ts)
 
 ```typescript
@@ -467,7 +471,7 @@ export const handlers = [
 
   // POST /api/users
   http.post('/api/users', async ({ request }) => {
-    const newUser = await request.json();
+    const newUser = (await request.json()) as Record<string, unknown>;
     return HttpResponse.json(
       {
         id: '3',
@@ -480,7 +484,7 @@ export const handlers = [
   // PUT /api/users/:id
   http.put('/api/users/:id', async ({ params, request }) => {
     const { id } = params;
-    const updates = await request.json();
+    const updates = (await request.json()) as Record<string, unknown>;
     return HttpResponse.json({
       id,
       ...updates
@@ -516,7 +520,7 @@ import { beforeAll, afterEach, afterAll } from 'vitest';
 import { server } from './mocks/server';
 
 // Start server before all tests
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 
 // Reset handlers after each test
 afterEach(() => server.resetHandlers());

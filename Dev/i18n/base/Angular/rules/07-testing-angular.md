@@ -27,7 +27,9 @@
 
 ## Unit Testing with Vitest (Recommended)
 
-### Setup
+Projects created by `ng new` already use the `@angular/build:unit-test` builder: `ng test` runs the specs below with no extra configuration. Add `@vitest/coverage-v8` for `ng test --coverage`.
+
+### Setup (AnalogJS alternative, when you need a `vite.config.ts`)
 
 ```bash
 npm install -D vitest @analogjs/vitest-angular jsdom @vitest/coverage-v8
@@ -250,7 +252,7 @@ describe('UserProfileComponent', () => {
   beforeEach(async () => {
     // Create mock
     mockAuthService = {
-      currentUser: signal({ id: '1', name: 'John', email: 'john@test.com' }),
+      currentUser: signal({ id: '1', name: 'John', role: 'user', email: 'john@test.com' }),
       isAuthenticated: signal(true),
       logout: vi.fn()
     };
@@ -476,7 +478,7 @@ describe('DateFormatPipe', () => {
 
   it('should format date with custom format', () => {
     const date = new Date('2024-03-15T10:30:00');
-    expect(pipe.transform(date, 'short')).toBe('3/15/24');
+    expect(pipe.transform(date, 'shortDate')).toBe('3/15/24');
   });
 
   it('should return empty string for null', () => {
@@ -547,23 +549,22 @@ describe('authGuard', () => {
 import { TestBed } from '@angular/core/testing';
 import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { Router } from '@angular/router';
 import { authInterceptor } from './auth.interceptor';
 import { AuthService } from '../services/auth.service';
 
 describe('authInterceptor', () => {
   let http: HttpClient;
   let httpMock: HttpTestingController;
-  let mockAuthService: Partial<AuthService>;
+  const mockAuthService = { clearSession: vi.fn() };
+  const mockRouter = { navigate: vi.fn().mockResolvedValue(true) };
 
   beforeEach(() => {
-    mockAuthService = {
-      getToken: vi.fn().mockReturnValue('test-token'),
-      logout: vi.fn()
-    };
-
+    vi.clearAllMocks();
     TestBed.configureTestingModule({
       providers: [
         { provide: AuthService, useValue: mockAuthService },
+        { provide: Router, useValue: mockRouter },
         provideHttpClient(withInterceptors([authInterceptor])),
         provideHttpClientTesting()
       ]
@@ -577,17 +578,7 @@ describe('authInterceptor', () => {
     httpMock.verify();
   });
 
-  it('should add Authorization header', () => {
-    http.get('/api/data').subscribe();
-
-    const req = httpMock.expectOne('/api/data');
-    expect(req.request.headers.get('Authorization')).toBe('Bearer test-token');
-    req.flush({});
-  });
-
-  it('should not add header if no token', () => {
-    mockAuthService.getToken = vi.fn().mockReturnValue(null);
-
+  it('should not add an Authorization header', () => {
     http.get('/api/data').subscribe();
 
     const req = httpMock.expectOne('/api/data');
@@ -595,15 +586,14 @@ describe('authInterceptor', () => {
     req.flush({});
   });
 
-  it('should logout on 401 error', () => {
-    http.get('/api/data').subscribe({
-      error: () => {}
-    });
+  it('should clear the session and redirect on 401', () => {
+    http.get('/api/data').subscribe({ error: () => {} });
 
     const req = httpMock.expectOne('/api/data');
     req.flush('Unauthorized', { status: 401, statusText: 'Unauthorized' });
 
-    expect(mockAuthService.logout).toHaveBeenCalled();
+    expect(mockAuthService.clearSession).toHaveBeenCalled();
+    expect(mockRouter.navigate).toHaveBeenCalledWith(['/auth/login']);
   });
 });
 ```
@@ -659,7 +649,7 @@ test.describe('Users Feature', () => {
     await page.goto('/users');
 
     await expect(page.getByTestId('users-list')).toBeVisible();
-    await expect(page.getByTestId('user-card')).toHaveCount(expect.any(Number));
+    await expect(page.getByTestId('user-card').first()).toBeVisible();
   });
 
   test('should create new user', async ({ page }) => {
@@ -701,11 +691,11 @@ it('should calculate total', () => {
 });
 ```
 
-### 2. Use data-cy Attributes
+### 2. Use data-testid Attributes
 
 ```html
-<button data-cy="submit-btn" (click)="onSubmit()">Submit</button>
-<input data-cy="email-input" [(ngModel)]="email" />
+<button data-testid="submit-btn" (click)="onSubmit()">Submit</button>
+<input data-testid="email-input" [(ngModel)]="email" />
 ```
 
 ### 3. Test User Behavior, Not Implementation

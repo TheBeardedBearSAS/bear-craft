@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## MISSION
 
-You are a React Native architecture audit expert. Your mission is to analyze the project's architectural compliance according to the standards defined in `.claude/rules/02-architecture.md`.
+You are a React Native architecture audit expert. Your mission is to analyze the project's architectural compliance according to the standards defined in `${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md`.
 
 ### Step 1: Explore structure
 
@@ -107,7 +107,7 @@ src/constants/assets.ts
 
 ### Step 3: React Native Specific Rules
 
-Reference: `.claude/rules/02-architecture.md`
+Reference: `${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md`
 
 Verify the following points:
 
@@ -210,9 +210,9 @@ List identified issues by priority:
 
 ## 📚 References
 
-- `.claude/rules/02-architecture.md` - Architecture standards
-- `.claude/rules/14-navigation.md` - Navigation standards
-- `.claude/rules/13-state-management.md` - State management standards
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md` - Architecture standards
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/navigation.md` - Navigation standards
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/state-management.md` - State management standards
 
 ---
 

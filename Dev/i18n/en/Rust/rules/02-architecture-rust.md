@@ -74,6 +74,7 @@ use std::sync::Arc;
 #[derive(Clone)]
 pub struct AppState {
     pub place_order: Arc<PlaceOrder<PgOrderRepository>>,
+    pub orders: Arc<PgOrderRepository>,
     pub db: sqlx::PgPool, // PgPool is already a cheap, reference-counted handle
 }
 ```
@@ -336,6 +337,7 @@ async fn main() -> anyhow::Result<()> {
     Ok(())
 }
 
+#[expect(clippy::expect_used, reason = "startup only, not a request path")]
 async fn shutdown_signal() {
     let ctrl_c = async { tokio::signal::ctrl_c().await.expect("install Ctrl+C handler") };
     #[cfg(unix)]
@@ -348,7 +350,7 @@ async fn shutdown_signal() {
     #[cfg(not(unix))]
     let terminate = std::future::pending::<()>();
 
-    tokio::select! { _ = ctrl_c => {}, _ = terminate => {} }
+    tokio::select! { () = ctrl_c => {}, () = terminate => {} }
 }
 ```
 
@@ -372,7 +374,7 @@ async fn shutdown_signal() {
 - sqlx 0.9.0 changelog: https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md
 - RFC 9457 (Problem Details for HTTP APIs): https://www.rfc-editor.org/rfc/rfc9457
 
-Versions cited: axum 0.8.9, tokio 1.54.2, sqlx 0.9.1, tower-http 0.7.1 (crates.io).
+Versions cited: axum 0.8.9, tokio 1.55.0, sqlx 0.9.1, tower-http 0.7.1 (crates.io).
 
 ## Checklist
 

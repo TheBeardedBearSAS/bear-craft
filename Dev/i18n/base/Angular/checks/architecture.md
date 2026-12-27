@@ -96,17 +96,17 @@ export class UserListContainerComponent {
 }
 
 // ✅ Presenter (Dumb) Component
-// - Only @Input/@Output
+// - Only input() / output()
 // - No service injection
 // - Pure display logic
 @Component({
   selector: 'app-user-list',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  template: `...`
 })
 export class UserListComponent {
-  @Input({ required: true }) users!: User[];
-  @Input() loading = false;
-  @Output() userSelected = new EventEmitter<string>();
+  readonly users = input.required<User[]>();
+  readonly loading = input(false);
+  readonly userSelected = output<string>();
 }
 ```
 

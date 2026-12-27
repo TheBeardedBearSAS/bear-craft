@@ -7,4 +7,4 @@ description: Ferramentas de Qualidade de Codigo. Use when setting up quality too
 
 This skill provides guidelines and best practices.
 
-See ../../rules/08-quality-tools.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/react/quality-tools.md for detailed documentation.

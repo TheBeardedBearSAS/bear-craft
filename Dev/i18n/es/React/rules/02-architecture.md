@@ -398,7 +398,7 @@ export const useTheme = () => {
 
 ## Enrutamiento
 
-### React Router v6
+### React Router 8
 
 ```typescript
 // routes.tsx

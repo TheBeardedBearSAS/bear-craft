@@ -17,7 +17,7 @@ my-plugin/
 ├── includes/ (src/)    # Clases PHP con namespace (hooks, REST, servicios)
 ├── src/blocks/<name>/  # block.json (apiVersion 3), edit.js, render.php
 ├── languages/          # .pot / traducciones (text domain = slug del plugin)
-└── tests/              # PHPUnit (WP_UnitTestCase), Jest, e2e con Playwright
+└── tests/              # PHPUnit (WP_UnitTestCase), Vitest, e2e con Playwright
 ```
 Los temas de bloques siguen el mismo espíritu: `theme.json`, `templates/`, `parts/`, `patterns/`.
 
@@ -31,7 +31,7 @@ Los temas de bloques siguen el mismo espíritu: `theme.json`, `templates/`, `par
 - Mantén la lógica en clases simples testeables sin una petición completa; callbacks de hooks delgados
 - PHP general: consulta el stack `php`
 
-Consulta `rules/02-architecture-wordpress.md` para los patrones completos.
+Consulta `.claude/references/wordpress/architecture.md` para los patrones completos.
 
 ### Reglas críticas
 | Regla | Razón |
@@ -63,7 +63,7 @@ docker compose exec app npx @wordpress/create-block my-block  # Scaffold a block
 docker compose exec app composer exec phpcs          # WPCS
 docker compose exec app composer exec phpstan analyse  # PHPStan + phpstan-wordpress
 docker compose exec app npx wp-env run tests-cli --env-cwd=wp-content/plugins/my-plugin composer exec phpunit
-docker compose exec app npx wp-scripts test-unit-js  # Jest
+docker compose exec app npx wp-scripts test-unit-js  # Vitest
 docker compose exec app npx wp-scripts lint-js       # ESLint (@wordpress/eslint-plugin)
 docker compose exec app npx playwright test          # E2E
 ```
@@ -82,13 +82,13 @@ docker compose exec app npx playwright test          # E2E
 | Tema | Archivo de reglas |
 |-------|-----------|
 | Análisis | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture-wordpress.md` |
-| Estándares de código | `rules/03-coding-standards.md` |
+| Arquitectura | `.claude/references/wordpress/architecture.md` |
+| Estándares de código | `.claude/references/wordpress/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Herramientas | `rules/06-tooling.md` |
-| Testing | `rules/07-testing-wordpress.md` |
-| Calidad | `rules/08-quality-tools.md` |
-| Seguridad | `rules/11-security-wordpress.md` |
+| Herramientas | `.claude/references/wordpress/tooling.md` |
+| Testing | `.claude/references/wordpress/testing.md` |
+| Calidad | `.claude/references/wordpress/quality-tools.md` |
+| Seguridad | `.claude/references/wordpress/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Específicos del proyecto

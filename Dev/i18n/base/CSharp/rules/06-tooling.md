@@ -43,8 +43,8 @@ dotnet publish -c Release --self-contained -r linux-x64
   <PackageReference Include="MediatR" Version="15.*" />
 
   <!-- Validation -->
-  <PackageReference Include="FluentValidation" Version="11.*" />
-  <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.*" />
+  <PackageReference Include="FluentValidation" Version="12.*" />
+  <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.*" />
 
   <!-- Object mapping: Riok.Mapperly by default (source generator, Apache-2.0), or hand-written.
        Security: AutoMapper < 15.1.4 and 16.0.0-16.2.x have High-severity DoS advisories
@@ -58,7 +58,8 @@ dotnet publish -c Release --self-contained -r linux-x64
   <!-- <PackageReference Include="AutoMapper" Version="16.3.0" /> -->
 
   <!-- Guard clauses -->
-  <PackageReference Include="Ardalis.GuardClauses" Version="4.*" />
+  <!-- 6.0.0 is the last MIT release; later releases will require a (possibly free) commercial license -->
+  <PackageReference Include="Ardalis.GuardClauses" Version="6.0.0" />
 </ItemGroup>
 
 <!-- Entity Framework Core -->
@@ -74,7 +75,10 @@ dotnet publish -c Release --self-contained -r linux-x64
 
 <!-- Testing -->
 <ItemGroup>
-  <PackageReference Include="xunit.v3" Version="4.*" />
+  <!-- mtp-off keeps VSTest mode: with plain xunit.v3 4.x, `dotnet test` fails on the .NET 10 SDK
+       unless global.json opts in to Microsoft.Testing.Platform. Test projects need <OutputType>Exe</OutputType>. -->
+  <PackageReference Include="xunit.v3.mtp-off" Version="4.*" />
+  <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.*" />
   <PackageReference Include="xunit.runner.visualstudio" Version="4.*">
     <PrivateAssets>all</PrivateAssets>
   </PackageReference>
@@ -82,16 +86,17 @@ dotnet publish -c Release --self-contained -r linux-x64
        4.20.70 is clean and MIT. New projects may prefer NSubstitute (MIT, cleaner API). -->
   <PackageReference Include="Moq" Version="4.*" />
   <!-- Alternative: NSubstitute (MIT, .NET community default 2026)
-  <PackageReference Include="NSubstitute" Version="5.*" /> -->
-  <PackageReference Include="FluentAssertions" Version="6.*" />
+  <PackageReference Include="NSubstitute" Version="6.*" /> -->
+  <!-- FluentAssertions 8.x requires a commercial license for commercial use; Apache-2.0 alternative: AwesomeAssertions -->
+  <PackageReference Include="FluentAssertions" Version="8.*" />
   <PackageReference Include="Bogus" Version="35.*" />
-  <PackageReference Include="Testcontainers" Version="3.*" />
+  <PackageReference Include="Testcontainers.PostgreSql" Version="4.*" />
 </ItemGroup>
 
 <!-- API Documentation -->
 <ItemGroup>
-  <PackageReference Include="Swashbuckle.AspNetCore" Version="6.*" />
   <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.*" />
+  <PackageReference Include="Scalar.AspNetCore" Version="3.*" />
 </ItemGroup>
 
 <!-- Resilience & Observability -->
@@ -202,16 +207,16 @@ trim_trailing_whitespace = false
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
 
-  <!-- Code analysis -->
+  <!-- Code analysis (no Version here: NU1008 with central package management) -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.*">
+    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="StyleCop.Analyzers" Version="1.2.*">
+    <PackageReference Include="StyleCop.Analyzers">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.*">
+    <PackageReference Include="SonarAnalyzer.CSharp">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
@@ -228,32 +233,34 @@ trim_trailing_whitespace = false
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- ASP.NET Core (.NET 10 LTS — 10.0.15 latest patch) -->
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <!-- ASP.NET Core (.NET 10 LTS — 10.0.16 latest patch) -->
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.6.0" />
 
-    <!-- Entity Framework Core (10.0.15 — aligned with .NET 10 LTS patch cycle) -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15" />
+    <!-- Entity Framework Core (10.0.16 — aligned with .NET 10 LTS patch cycle) -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
 
     <!-- Application Layer -->
     <!-- MediatR 13+ = commercial (RPL-1.5). Community license: revenue <$5M and <=$10M outside capital. -->
     <PackageVersion Include="MediatR" Version="15.0.0" />
-    <PackageVersion Include="FluentValidation" Version="11.9.0" />
-    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.9.0" />
+    <PackageVersion Include="FluentValidation" Version="12.1.1" />
+    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
     <PackageVersion Include="Riok.Mapperly" Version="4.3.1" />
     <!-- If AutoMapper is required: 16.3.0+ (or 15.1.4), older releases are vulnerable; 15+ = RPL-1.5 / commercial. -->
     <!-- <PackageVersion Include="AutoMapper" Version="16.3.0" /> -->
-    <PackageVersion Include="Ardalis.GuardClauses" Version="4.5.0" />
+    <PackageVersion Include="Ardalis.GuardClauses" Version="6.0.0" />
 
     <!-- Testing -->
-    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.4" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="Moq" Version="4.20.70" />
-    <PackageVersion Include="FluentAssertions" Version="6.12.0" />
+    <PackageVersion Include="NSubstitute" Version="6.2.0" />
+    <PackageVersion Include="FluentAssertions" Version="8.10.0" />
     <PackageVersion Include="Bogus" Version="35.4.0" />
-    <PackageVersion Include="Testcontainers" Version="4.16.0" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.1" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
 
@@ -262,8 +269,8 @@ trim_trailing_whitespace = false
     <PackageVersion Include="Polly" Version="8.9.1" />
 
     <!-- Analyzers -->
-    <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.0" />
-    <PackageVersion Include="StyleCop.Analyzers" Version="1.2.0-beta.556" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.405" />
+    <PackageVersion Include="StyleCop.Analyzers" Version="1.3.180" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
   </ItemGroup>
 </Project>
@@ -418,10 +425,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: ${{ env.DOTNET_VERSION }}
 
@@ -435,7 +442,7 @@ jobs:
       run: dotnet test --no-build -c Release --logger trx --collect:"XPlat Code Coverage"
 
     - name: Upload coverage
-      uses: codecov/codecov-action@v4
+      uses: codecov/codecov-action@v7
       with:
         files: '**/coverage.cobertura.xml'
 
@@ -443,15 +450,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: ${{ env.DOTNET_VERSION }}
-
-    - name: Install dotnet-format
-      run: dotnet tool install -g dotnet-format
 
     - name: Check formatting
       run: dotnet format --verify-no-changes --verbosity diagnostic
@@ -494,7 +498,7 @@ jobs:
 
 ## Tooling Checklist
 
-- [ ] .NET 10 SDK installed (LTS; .NET 9 reached end of support on 2026-11-10)
+- [ ] .NET 10 SDK installed (LTS; 10.0.405 / runtime 10.0.16 on 2026-12-08, security fixes; .NET 9 reached end of support on 2026-11-10)
 - [ ] EF Core 11 / ASP.NET Core 11 upgrade: review breaking changes first (EF Core: Cosmos unmapped properties no longer preserved, `Microsoft.Data.SqlClient` 7.0 needs `Microsoft.Data.SqlClient.Extensions.Azure` for Entra ID, SQL Server compat level 160 by default, `Migrate()` throws without migrations; ASP.NET Core: `ConcurrencyLimiter` removed, Microsoft.OpenApi 3.x, Kestrel stricter HTTP compliance). Sources: https://learn.microsoft.com/ef/core/what-is-new/ef-core-11.0/breaking-changes, https://learn.microsoft.com/aspnet/core/breaking-changes/11/overview
 - [ ] EditorConfig configured
 - [ ] Directory.Build.props set up

@@ -140,40 +140,71 @@ dev_dependencies:
 
 ## Custom Lint Rules
 
+`custom_lint` (0.8.1) exige `analyzer` 8 et ne cohabite pas avec `freezed` 4 : utiliser les plugins d'analyseur officiels (Dart 3.10+). Dépendances du paquet `custom_lints/` : `analysis_server_plugin: ^0.3.27`, `analyzer: 14.8.0`.
+
 ```dart
-// custom_lints/lib/custom_lints.dart
+// custom_lints/lib/main.dart
+import 'package:analysis_server_plugin/plugin.dart';
+import 'package:analysis_server_plugin/registry.dart';
+import 'package:analyzer/analysis_rule/analysis_rule.dart';
+import 'package:analyzer/analysis_rule/rule_context.dart';
+import 'package:analyzer/analysis_rule/rule_visitor_registry.dart';
+import 'package:analyzer/dart/ast/ast.dart';
+import 'package:analyzer/dart/ast/visitor.dart';
+import 'package:analyzer/error/error.dart';
 
-import 'package:custom_lint_builder/custom_lint_builder.dart';
+final plugin = _ExamplePlugin();
 
-PluginBase createPlugin() => _ExamplePlugin();
-
-class _ExamplePlugin extends PluginBase {
+class _ExamplePlugin extends Plugin {
   @override
-  List<LintRule> getLintRules(CustomLintConfigs configs) => [
-        NoHardcodedStringsRule(),
-      ];
-}
-
-class NoHardcodedStringsRule extends DartLintRule {
-  NoHardcodedStringsRule() : super(code: _code);
-
-  static const _code = LintCode(
-    name: 'no_hardcoded_strings',
-    problemMessage: 'Avoid hardcoded strings, use localization',
-  );
+  String get name => 'custom_lints';
 
   @override
-  void run(
-    CustomLintResolver resolver,
-    ErrorReporter reporter,
-    CustomLintContext context,
-  ) {
-    context.registry.addStringLiteral((node) {
-      // Logic to detect hardcoded strings in Text widgets
-      reporter.reportErrorForNode(code, node);
-    });
+  void register(PluginRegistry registry) {
+    registry.registerWarningRule(NoHardcodedStringsRule());
   }
 }
+
+class NoHardcodedStringsRule extends AnalysisRule {
+  static const LintCode code = LintCode(
+    'no_hardcoded_strings',
+    'Avoid hardcoded strings, use localization.',
+  );
+
+  NoHardcodedStringsRule()
+      : super(name: 'no_hardcoded_strings', description: 'Use localization.');
+
+  @override
+  DiagnosticCode get diagnosticCode => code;
+
+  @override
+  void registerNodeProcessors(
+    RuleVisitorRegistry registry,
+    RuleContext context,
+  ) {
+    registry.addSimpleStringLiteral(this, _Visitor(this));
+  }
+}
+
+class _Visitor extends SimpleAstVisitor<void> {
+  final AnalysisRule rule;
+
+  _Visitor(this.rule);
+
+  @override
+  void visitSimpleStringLiteral(SimpleStringLiteral node) {
+    // Logic to detect hardcoded strings in Text widgets
+    rule.reportAtNode(node);
+  }
+}
+```
+
+Activation dans l'`analysis_options.yaml` de l'application :
+
+```yaml
+plugins:
+  custom_lints:
+    path: custom_lints
 ```
 
 ---
@@ -190,10 +221,10 @@ jobs:
   analyze:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.50.2'
+          flutter-version: '3.50.4'
       
       - name: Get dependencies
         run: flutter pub get

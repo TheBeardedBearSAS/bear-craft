@@ -33,7 +33,7 @@ npm install -D @storybook/addon-a11y @storybook/addon-docs
 
 ```typescript
 // Button.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button';
 
 /**
@@ -334,13 +334,13 @@ export const Tablet: Story = {
 
 ```typescript
 export const OnDark: Story = {
-  parameters: {
-    backgrounds: {
-      default: 'dark'
-    }
+  globals: {
+    backgrounds: { value: 'dark' }
   }
 };
 ```
+
+> `msw-storybook-addon` 3.x exige `msw` ^2 (peer dependency, diciembre de 2026): con este addon, mantener MSW 2 en el proyecto.
 
 ## Organizacion de Historias
 
@@ -403,7 +403,7 @@ export default config;
 
 ```typescript
 // .storybook/preview.ts
-import type { Preview } from '@storybook/react';
+import type { Preview } from '@storybook/react-vite';
 import '../src/index.css';
 
 const preview: Preview = {
@@ -416,13 +416,13 @@ const preview: Preview = {
       }
     },
     backgrounds: {
-      default: 'light',
-      values: [
-        { name: 'light', value: '#ffffff' },
-        { name: 'dark', value: '#1a1a1a' }
-      ]
+      options: {
+        light: { name: 'light', value: '#ffffff' },
+        dark: { name: 'dark', value: '#1a1a1a' }
+      }
     }
-  }
+  },
+  initialGlobals: { backgrounds: { value: 'light' } }
 };
 
 export default preview;
@@ -497,7 +497,7 @@ export const WithValidation: Story = {
 
 ```typescript
 // Button.test.tsx
-import { composeStories } from '@storybook/react';
+import { composeStories } from '@storybook/react-vite';
 import { render, screen } from '@testing-library/react';
 import * as stories from './Button.stories';
 

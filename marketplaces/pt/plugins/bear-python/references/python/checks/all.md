@@ -225,11 +225,11 @@ MÊS 2-3 (Médio prazo):
 
 REFERÊNCIAS:
 
-Arquitetura       : rules/02-architecture.md
-Padrões Código    : rules/03-coding-standards.md
+Arquitetura       : ${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md
+Padrões Código    : ${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md
 SOLID             : ${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md
 KISS/DRY/YAGNI    : ${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md
-Ferramentas       : rules/06-tooling.md
+Ferramentas       : ${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md
 Testes            : ${CLAUDE_PLUGIN_ROOT}/references/base/testing.md
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

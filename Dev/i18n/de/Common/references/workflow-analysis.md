@@ -215,7 +215,7 @@ Vor jeder Änderung:
 
 ## Zugehörige Vorlagen
 
-- `.claude/templates/analysis.md` - Detaillierte Analyse-Vorlage
+- `analysis.md` - Detaillierte Analyse-Vorlage (nur Symfony-Stack)
 - `.claude/checklists/new-feature.md` - Checkliste neues Feature
 - `.claude/checklists/refactoring.md` - Checkliste Refactoring
 

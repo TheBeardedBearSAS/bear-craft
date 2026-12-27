@@ -28,7 +28,7 @@ Grundhaltung: **jede Eingabe ist feindlich, jede Ausgabe wird escaped, jeder Ein
 | Coding-Standards | 15 | WPCS, Präfixe/Namespaces, i18n, Komplexität |
 | Sicherheit | 30 | Capabilities, Nonces, Sanitize/Escape, `$wpdb->prepare`, REST-Berechtigungen |
 | Performance | 15 | `WP_Query`, Transients/Object-Cache, Autoload, Asset-Enqueue |
-| Tests | 15 | PHPUnit `WP_UnitTestCase`, Jest, Playwright, Abdeckung |
+| Tests | 15 | PHPUnit `WP_UnitTestCase`, Vitest, Playwright, Abdeckung |
 
 ---
 
@@ -37,22 +37,22 @@ Grundhaltung: **jede Eingabe ist feindlich, jede Ausgabe wird escaped, jeder Ein
 ### Entscheidungsbaum: Architekturanalyse
 
 ```
-Does the main plugin file carry a valid header (Plugin Name, Requires at least, Requires PHP, Text Domain) and an ABSPATH guard?
-  NO --> MAJOR: missing metadata, direct file access possible
-  YES --> Are functions, classes, options, hooks and script handles prefixed or namespaced?
-    NO --> CRITICAL: global-namespace collisions with core and other plugins
-    YES --> Are hooks registered in one bootstrap/loader and callbacks thin?
-      NO --> MAJOR: logic scattered in files executed on include
-      YES --> Is Composer autoloading (PSR-4) used instead of manual require chains?
-        NO --> MINOR
-        YES --> OK
+Hat die Haupt-Plugin-Datei einen gültigen Header (Plugin Name, Requires at least, Requires PHP, Text Domain) und eine ABSPATH-Absicherung?
+  NEIN --> MAJOR: fehlende Metadaten, direkter Dateizugriff möglich
+  JA --> Sind Funktionen, Klassen, Optionen, Hooks und Script-Handles mit Präfix oder Namespace versehen?
+    NEIN --> CRITICAL: Kollisionen im globalen Namensraum mit Core und anderen Plugins
+    JA --> Werden die Hooks in einem einzigen Bootstrap/Loader registriert und sind die Callbacks schlank?
+      NEIN --> MAJOR: Logik verstreut in Dateien, die beim Include ausgeführt werden
+      JA --> Wird Composer-Autoloading (PSR-4) statt manueller require-Ketten verwendet?
+        NEIN --> MINOR
+        JA --> OK
 
-Does activation/deactivation/uninstall behave correctly (register_activation_hook, uninstall.php cleaning options/tables)?
-  NO --> MAJOR: leaves data behind or does work on every request
-Do blocks use block.json with apiVersion 3 and register via register_block_type()?
-  NO --> MAJOR: legacy JS-only registration
-Do custom REST routes use register_rest_route() with args schema and permission_callback?
-  NO --> CRITICAL: see Security
+Verhalten sich Aktivierung/Deaktivierung/Deinstallation korrekt (register_activation_hook, uninstall.php räumt Optionen/Tabellen auf)?
+  NEIN --> MAJOR: hinterlässt Daten oder arbeitet bei jeder Anfrage
+Verwenden die Blöcke block.json mit apiVersion 3 und werden sie über register_block_type() registriert?
+  NEIN --> MAJOR: veraltete Registrierung nur in JS
+Verwenden eigene REST-Routen register_rest_route() mit args-Schema und permission_callback?
+  NEIN --> CRITICAL: siehe Sicherheit
 ```
 
 ### Erwartete Organisation
@@ -112,18 +112,18 @@ add_action( 'init', static function () {
 ### Entscheidungsbaum: Codequalität
 
 ```
-Does phpcs with the WordPress ruleset (WPCS 3.x) pass?
-  NO --> MAJOR: style and API-usage debt
-Are all user-facing strings wrapped in __(), _e(), esc_html__() etc. with the plugin text domain?
-  NO --> MAJOR: untranslatable strings
-Are text domains literal strings (not variables)?
-  NO --> MINOR: extraction tools cannot read them
-Does PHPStan (with phpstan-wordpress and WordPress stubs) pass at the agreed level?
-  NO --> MINOR
-Are functions long or deeply nested (cognitive complexity > 10)?
-  YES --> MINOR: extract, use early returns
-Does JS pass ESLint with @wordpress/eslint-plugin?
-  NO --> MINOR
+Besteht phpcs mit dem WordPress-Regelwerk (WPCS 3.x)?
+  NEIN --> MAJOR: Schulden bei Stil und API-Nutzung
+Sind alle für Benutzer sichtbaren Zeichenketten mit __(), _e(), esc_html__() usw. und der Text Domain des Plugins umschlossen?
+  NEIN --> MAJOR: nicht übersetzbare Zeichenketten
+Sind die Text Domains Zeichenketten-Literale (keine Variablen)?
+  NEIN --> MINOR: Extraktionswerkzeuge können sie nicht lesen
+Besteht PHPStan (mit phpstan-wordpress und WordPress-Stubs) auf der vereinbarten Stufe?
+  NEIN --> MINOR
+Sind Funktionen lang oder tief verschachtelt (kognitive Komplexität > 10)?
+  JA --> MINOR: extrahieren, frühe Rückgaben verwenden
+Besteht das JS ESLint mit @wordpress/eslint-plugin?
+  NEIN --> MINOR
 ```
 
 ### Prüfpunkte
@@ -148,24 +148,24 @@ Does JS pass ESLint with @wordpress/eslint-plugin?
 ### Entscheidungsbaum: Sicherheit
 
 ```
-Does every state-changing handler (admin-post, AJAX, form, REST) verify a nonce AND current_user_can()?
-  NO --> CRITICAL: CSRF and privilege escalation
-  YES --> Does every register_rest_route() define a permission_callback?
-    NO --> CRITICAL: route is public (and WordPress emits a notice)
-    YES --> Is input sanitized (sanitize_text_field, absint, wp_unslash, validated REST args)?
-      NO --> MAJOR
-      YES --> Is output escaped late (esc_html, esc_attr, esc_url, esc_js, wp_kses_post)?
-        NO --> CRITICAL: stored/reflected XSS
-        YES --> Do all queries with variable data use $wpdb->prepare()?
-          NO --> CRITICAL: SQL injection
-          YES --> OK
+Prüft jeder zustandsändernde Handler (admin-post, AJAX, Formular, REST) eine Nonce UND current_user_can()?
+  NEIN --> CRITICAL: CSRF und Rechteausweitung
+  JA --> Definiert jedes register_rest_route() einen permission_callback?
+    NEIN --> CRITICAL: Route ist öffentlich (und WordPress gibt einen Hinweis aus)
+    JA --> Werden Eingaben bereinigt (sanitize_text_field, absint, wp_unslash, validierte REST-Argumente)?
+      NEIN --> MAJOR
+      JA --> Werden Ausgaben spät escaped (esc_html, esc_attr, esc_url, esc_js, wp_kses_post)?
+        NEIN --> CRITICAL: gespeichertes/reflektiertes XSS
+        JA --> Verwenden alle Abfragen mit variablen Daten $wpdb->prepare()?
+          NEIN --> CRITICAL: SQL-Injection
+          JA --> OK
 
-Does every PHP file that is not a pure class/definition guard with defined( 'ABSPATH' )?
-  NO --> MINOR: direct access
-Are file uploads validated (wp_check_filetype_and_ext, wp_handle_upload) and redirects done with wp_safe_redirect?
-  NO --> MAJOR
-Are secrets stored outside the repo (wp-config.php constants, environment)?
-  NO --> CRITICAL
+Ist jede PHP-Datei, die keine reine Klasse/Definition ist, mit defined( 'ABSPATH' ) abgesichert?
+  NEIN --> MINOR: direkter Zugriff
+Werden Datei-Uploads validiert (wp_check_filetype_and_ext, wp_handle_upload) und Weiterleitungen mit wp_safe_redirect durchgeführt?
+  NEIN --> MAJOR
+Werden Geheimnisse außerhalb des Repositorys gespeichert (wp-config.php-Konstanten, Umgebung)?
+  NEIN --> CRITICAL
 ```
 
 ### Zu erkennende Schwachstellen
@@ -224,18 +224,18 @@ register_rest_route( 'acme/v1', '/items/(?P<id>\d+)', array(
 ### Entscheidungsbaum: Performance
 
 ```
-Does any query use posts_per_page => -1 or an unbounded loop over posts?
-  YES --> MAJOR: paginate or limit; set no_found_rows when pagination is not needed
-Are expensive results cached (transients, or wp_cache_* with an object cache)?
-  NO --> MAJOR when computed on every request
-Are options loaded on every request (autoload yes) large or rarely used?
-  YES --> MAJOR: pass autoload false to add_option / update_option
-Are scripts and styles registered with wp_enqueue_* only where needed, with versions and in-footer/defer strategy?
-  NO --> MINOR: assets loaded on every page
-Are remote HTTP calls made synchronously on page render without caching or timeout?
-  YES --> MAJOR
-Are meta_query / tax_query patterns causing full table scans on large sites?
-  YES --> MINOR: consider dedicated tables or indexes
+Verwendet eine Abfrage posts_per_page => -1 oder eine unbegrenzte Schleife über Beiträge?
+  JA --> MAJOR: paginieren oder begrenzen; no_found_rows setzen, wenn keine Paginierung nötig ist
+Werden teure Ergebnisse gecacht (Transients oder wp_cache_* mit Object Cache)?
+  NEIN --> MAJOR, wenn bei jeder Anfrage berechnet
+Sind bei jeder Anfrage geladene Optionen (autoload yes) groß oder selten genutzt?
+  JA --> MAJOR: autoload false an add_option / update_option übergeben
+Werden Skripte und Styles mit wp_enqueue_* nur dort eingebunden, wo nötig, mit Versionen und in-footer/defer-Strategie?
+  NEIN --> MINOR: Assets werden auf jeder Seite geladen
+Werden entfernte HTTP-Aufrufe beim Seitenaufbau synchron ohne Cache oder Timeout ausgeführt?
+  JA --> MAJOR
+Verursachen meta_query-/tax_query-Muster vollständige Tabellenscans auf großen Sites?
+  JA --> MINOR: eigene Tabellen oder Indizes erwägen
 ```
 
 ### Bewertung
@@ -254,16 +254,16 @@ Are meta_query / tax_query patterns causing full table scans on large sites?
 ### Entscheidungsbaum: Teststrategie
 
 ```
-Are PHP units/integration covered with PHPUnit and WP_UnitTestCase running inside wp-env?
-  NO --> MAJOR
-Is yoast/phpunit-polyfills installed so the suite runs across PHPUnit versions?
-  NO --> MINOR
-Do JS components/utilities have Jest tests (wp-scripts test-unit-js)?
-  NO --> MAJOR when custom blocks exist
-Are critical paths covered by Playwright using @wordpress/e2e-test-utils-playwright?
-  NO --> MINOR
-Coverage >= 80% on core logic?
-  NO --> MAJOR
+Sind PHP-Unit- und Integrationstests mit PHPUnit und WP_UnitTestCase innerhalb von wp-env abgedeckt?
+  NEIN --> MAJOR
+Ist yoast/phpunit-polyfills installiert, damit die Suite über PHPUnit-Versionen hinweg läuft?
+  NEIN --> MINOR
+Haben JS-Komponenten und -Hilfsfunktionen Vitest-Tests (wp-scripts test-unit-js; test-unit-jest für eine bestehende Jest-Suite)?
+  NEIN --> MAJOR, wenn eigene Blöcke existieren
+Sind kritische Pfade mit Playwright und @wordpress/e2e-test-utils-playwright abgedeckt?
+  NEIN --> MINOR
+Abdeckung >= 80 % der Kernlogik?
+  NEIN --> MAJOR
 ```
 
 ### Testprinzipien
@@ -284,7 +284,7 @@ Factories für Testdaten verwenden, ein Verhalten pro Test prüfen und keine Abh
 | Kriterium | Punkte |
 |-----------|--------|
 | PHPUnit mit WP_UnitTestCase (wp-env) | 6 |
-| Jest für Blocks/JS | 3 |
+| Vitest für Blocks/JS | 3 |
 | Playwright-E2E | 3 |
 | Abdeckung >= 80 %, Testqualität | 3 |
 
@@ -314,7 +314,7 @@ Factories für Testdaten verwenden, ein Verhalten pro Test prüfen und keine Abh
 2. Abfragen, Caching, per Autoload geladene Optionen
 
 ### Phase 5: Tests (10 Min.)
-1. Einrichtung von PHPUnit, Jest und Playwright sowie Ausführung in der CI, Abdeckung
+1. Einrichtung von PHPUnit, Vitest und Playwright sowie Ausführung in der CI, Abdeckung
 
 ---
 

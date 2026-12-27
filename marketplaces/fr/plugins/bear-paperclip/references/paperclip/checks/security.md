@@ -8,7 +8,7 @@ Examiner l'isolation de tenancy, la gestion des secrets, les barrières d'approb
 
 ### 1. Isolation de tenant
 
-- [ ] Aucun endpoint ne reçoit `companyId` depuis le corps / la chaîne de requête du client — il dérive toujours de la session authentifiée
+- [ ] `companyId` vient du chemin d'URL ou de l'acteur authentifié et est vérifié avec `assertCompanyAccess`, jamais repris du corps
 - [ ] Chaque requête de repository filtre par `companyId`
 - [ ] Un test d'intégration d'isolation inter-tenants existe par module
 - [ ] Le journal d'audit capture les tentatives inter-tenants rejetées
@@ -31,9 +31,9 @@ Grep pour les patterns suspects : `req.body.companyId`, `req.query.companyId`, `
 
 ### 4. Budgets (limites strictes)
 
-- [ ] Un test existe qui vérifie que `BUDGET_EXCEEDED` est retourné quand un agent dépasse son budget
+- [ ] Un test vérifie qu'au hard stop le périmètre est mis en pause (`pauseReason: "budget"`) et que tout nouveau travail est refusé en HTTP 409
 - [ ] L'usage non tarifé (modèles sans prix) est revu : depuis 2026.1023.0 le réglage `unpricedUsagePolicy` de la politique de budget (usage non tarifé) vaut `block` par défaut, les budgets bloquent donc au lieu de continuer silencieusement ; ne jamais le passer à `allow` sans décision budgétaire explicite
-- [ ] Aucun chemin de code n'incrémente la consommation au-delà de `budgetTokens` silencieusement
+- [ ] Aucun chemin de code ne dépasse silencieusement `budgetMonthlyCents` (métrique `billed_cents`) ni un plafond `attempted_runs`
 - [ ] Les changements de budget émettent des événements d'activité
 
 ### 5. Sandbox de plugin & frontières d'adaptateur
@@ -57,8 +57,8 @@ Vérifier les en-têtes fournis :
 
 ### 7. Authentification
 
-- [ ] Mots de passe hachés avec Argon2id (128 MiB RAM, t=3, p=1)
-- [ ] Cookies de session `HttpOnly`, `Secure`, `SameSite=Strict`
+- [ ] Hachage des mots de passe laissé à Better Auth (scrypt par défaut) ou surcharge Argon2id plus forte
+- [ ] Cookies de session `HttpOnly`, `Secure`, `SameSite=Lax`/`Strict`
 - [ ] JWT (si utilisé) — EdDSA / Ed25519, expiration 15 minutes, DPoP sur endpoints sensibles
 
 ### 8. Chaîne d'approvisionnement
@@ -66,13 +66,13 @@ Vérifier les en-têtes fournis :
 - [ ] `pnpm audit --audit-level=high` propre
 - [ ] `packageManager` épinglé dans `package.json`
 - [ ] Allowlist `pnpm.onlyBuiltDependencies` présente
-- [ ] Les releases d'Adapter SDK signées avec Sigstore (vérifier avec `cosign`)
+- [ ] Les paquets et images publiés portent une provenance vérifiable (provenance npm, signatures `cosign`)
 
 ### 9. Réponse aux incidents
 
-- [ ] Kill switch à l'échelle de l'entreprise testé
-- [ ] La révocation d'adaptateur invalide les signatures immédiatement
-- [ ] Export d'audit par entreprise disponible (JSON + manifeste signé)
+- [ ] Emergency STOP et reprise d'une company testés
+- [ ] Les clés API d'agent sont révocables et la révocation est testée
+- [ ] Export d'audit par company disponible (`/api/companies/{companyId}/audit/agent-actions.csv`)
 
 ## Sortie
 

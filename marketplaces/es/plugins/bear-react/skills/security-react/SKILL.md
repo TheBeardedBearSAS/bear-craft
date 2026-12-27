@@ -7,4 +7,4 @@ description: Seguridad React. Use when reviewing security, implementing auth, or
 
 This skill provides guidelines and best practices.
 
-See ../../rules/11-security-react.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/react/security.md for detailed documentation.

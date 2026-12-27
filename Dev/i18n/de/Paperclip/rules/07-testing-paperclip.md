@@ -1,6 +1,6 @@
 # Testing — Paperclip
 
-> Coverage-Ziel: **80%+**. Adapter-Vertragstests: **100% verpflichtend**.
+> Abdeckungsziel: **80 %+**. Jeder Adapter bringt eigene Tests mit (upstream gibt es keine gemeinsame Contract-Suite).
 > Framework: **Vitest** (siehe `vitest.config.ts` im Paperclip-Repo).
 
 ## Pyramide
@@ -33,7 +33,7 @@ export default defineConfig({
         branches: 75,
         statements: 80,
       },
-      include: ['server/src/**', 'adapters/**', 'shared/**'],
+      include: ['server/src/**', 'packages/adapters/**', 'packages/shared/**'],
       exclude: ['**/*.test.ts', '**/*.d.ts', '**/__mocks__/**'],
     },
     include: ['**/*.{test,spec}.{ts,tsx}'],
@@ -56,14 +56,14 @@ import { ApprovalService } from './approval-service';
 describe('ApprovalService.approve', () => {
   it('lehnt Genehmigung ab, wenn Agent über Budget ist', async () => {
     const repo = {
-      findAgent: vi.fn().mockResolvedValue({ id: 'a1', budgetRemaining: 0 }),
+      findAgent: vi.fn().mockResolvedValue({ id: 'a1', budgetRemainingCents: 0 }),
       recordDecision: vi.fn(),
     };
     const activity = { emit: vi.fn() };
     const service = new ApprovalService(repo, activity);
 
     await expect(service.approve('req-1', 'a1')).rejects.toMatchObject({
-      code: 'BUDGET_EXCEEDED',
+      status: 409, // conflict: budget hard stop reached
     });
 
     expect(repo.recordDecision).not.toHaveBeenCalled();
@@ -90,14 +90,15 @@ describe('agents module (integration)', () => {
   const ctx = setupTestDb();
 
   it('das Einstellen eines Agents emittiert ein Activity-Event und reserviert Budget', async () => {
-    const res = await ctx.api.post('/api/agents').json({
+    const res = await ctx.api.post(`/api/companies/${ctx.companyId}/agents`).json({
       name: 'coder-1',
       role: 'engineer',
-      budgetTokens: 50_000,
+      adapterType: 'claude_local',
+      budgetMonthlyCents: 5_000,
     });
     expect(res.status).toBe(201);
 
-    const activity = await ctx.db.query('SELECT * FROM activity_log WHERE event = $1', ['agent.hired']);
+    const activity = await ctx.db.query('SELECT * FROM activity_log WHERE action = $1', ['agent.created']);
     expect(activity.rows).toHaveLength(1);
   });
 });
@@ -146,7 +147,7 @@ Testen Sie **nicht** Governance-Logik in der UI — sie lebt auf dem Server. UI-
 
 ## Test-Daten
 
-- Factories statt Fixtures: `makeAgent({ budgetTokens: 100 })` statt JSON-Dateien.
+- Factories statt Fixtures: `makeAgent({ budgetMonthlyCents: 100 })` statt JSON-Dateien.
 - Deterministische IDs (`crypto.randomUUID` in Produktion, geseeded in Tests).
 - Keine Sleeps. Injizieren Sie die Clock. Verwenden Sie `vi.useFakeTimers()` für Heartbeat-Interval-Tests.
 
@@ -166,9 +167,9 @@ Testen Sie **nicht** Governance-Logik in der UI — sie lebt auf dem Server. UI-
 
 ```bash
 pnpm test                    # Alles
-pnpm test --coverage         # Mit Coverage
-pnpm test --project=server   # Workspace-Scope
-pnpm test adapters           # Pfad-Filter
+pnpm exec vitest run --coverage                        # needs @vitest/coverage-v8
+pnpm exec vitest run --project @paperclipai/server     # Workspace scope
+pnpm exec vitest run packages/adapters                 # Path filter
 pnpm test:e2e                # Playwright
 ```
 
@@ -188,7 +189,7 @@ Kein Fix ohne Regressions-Test.
 ## Checklist
 
 - [ ] Vitest konfiguriert, Coverage ≥ 80%
-- [ ] Adapter-Vertragstests laufen für jeden Adapter durch
+- [ ] Jeder geänderte Adapter hat grüne Tests
 - [ ] Integration-Tests treffen eine echte DB
 - [ ] Factories statt Fixtures verwendet
 - [ ] Keine Sleeps, keine `.only` / `.skip` in main

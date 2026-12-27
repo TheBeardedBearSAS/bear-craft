@@ -69,6 +69,7 @@ my-lib/
 dist/                              # Generated — not committed
 ├── my-lib.js                     # ESM output
 ├── my-lib.cjs                    # CJS output
+├── my-lib.d.cts                  # Same declarations, for `require`
 └── my-lib.d.ts                   # Bundled type declarations (vite-plugin-dts bundleTypes: true)
 ```
 
@@ -78,7 +79,7 @@ import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts'; // bundleTypes requires @microsoft/api-extractor
 
 export default defineConfig({
-  plugins: [dts({ include: ['src'], bundleTypes: true })],
+  plugins: [dts({ include: ['src'], bundleTypes: true, outDirs: ['dist', { dir: 'dist', moduleFormat: 'cjs' }] })],
   build: {
     lib: {
       entry: 'src/index.ts',
@@ -125,9 +126,9 @@ import { resolve } from 'node:path';
 export default defineConfig({
   // top-level `input` (also used by the dev server); build.rolldownOptions.input overrides it for build only
   input: {
-    main: resolve(__dirname, 'index.html'),
-    admin: resolve(__dirname, 'admin/index.html'),
-    docs: resolve(__dirname, 'docs/index.html'),
+    main: resolve(import.meta.dirname, 'index.html'),
+    admin: resolve(import.meta.dirname, 'admin/index.html'),
+    docs: resolve(import.meta.dirname, 'docs/index.html'),
   },
 });
 ```

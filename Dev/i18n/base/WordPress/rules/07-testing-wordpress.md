@@ -8,14 +8,14 @@
 |---------|---------|---------|
 | Pure PHP logic | PHPUnit, optionally Brain Monkey or Mockery for a few WordPress functions | Plain PHP container, no WordPress |
 | WordPress integration | PHPUnit + `WP_UnitTestCase`, `yoast/phpunit-polyfills` 4.0.0 | `wp-env` tests site (`tests-cli`) |
-| JavaScript / blocks | Jest through `wp-scripts test-unit-js` | Node container |
-| End-to-end | Playwright 1.65.2 + `@wordpress/e2e-test-utils-playwright` 3.4.0 | Against the `wp-env` tests site |
+| JavaScript / blocks | Vitest 5 through `wp-scripts test-unit-js` | Node container |
+| End-to-end | Playwright 1.66.1 + `@wordpress/e2e-test-utils-playwright` 3.5.1 | Against the `wp-env` tests site |
 
 Keep domain logic free of WordPress calls so most tests are fast unit tests; use integration tests for hooks, REST routes, database access, capabilities and rendering.
 
 ## PHPUnit Setup
 
-`composer.json`: `phpunit/phpunit` (the major supported by the WordPress test suite you target) and `yoast/phpunit-polyfills` in `require-dev`. `phpunit.xml.dist` defines separate test suites.
+`composer.json`: `phpunit/phpunit` `^9.6` (what the WordPress 7.2 test classes run on) and `yoast/phpunit-polyfills` in `require-dev`. `phpunit.xml.dist` defines separate test suites.
 
 ```xml
 <phpunit bootstrap="tests/bootstrap.php" colors="true">
@@ -92,7 +92,9 @@ class Report_Rest_Test extends WP_UnitTestCase {
 
 ## Block and JavaScript Tests
 
-- Name files `*.test.js` / `*.test.ts(x)` next to the code or in `__tests__/`; run with `wp-scripts test-unit-js` (Jest with the WordPress preset)
+- Name files `*.test.js` / `*.test.ts(x)` next to the code or in `__tests__/`; name files containing JSX `.jsx` / `.tsx`; run with `wp-scripts test-unit-js` (Vitest, with `vitest@^5` and `vite@^8` installed; import `test` and `expect` from `vitest`)
+- Add `// @vitest-environment jsdom` to component tests, and inline the WordPress packages in `vitest.config.mjs` (`test.server.deps.inline: [ /@wordpress\// ]`), otherwise Node fails on their JSON imports
+- An existing Jest suite can stay on `wp-scripts test-unit-jest` (maintenance only; Jest and its preset are no longer bundled)
 - Use Testing Library queries by role and text for `edit` components; assert `save()` output so changes to markup trigger a `deprecated` entry
 - Keep fixtures of previously saved markup to make sure old content still validates
 - Test `@wordpress/data` stores (actions, reducers, selectors) and Interactivity API stores (actions and derived state) as plain functions
@@ -107,10 +109,23 @@ test.describe( 'Report block', () => {
 		await admin.createNewPost();
 	} );
 
-	test( 'inserts and renders on the front end', async ( { editor, page } ) => {
-		await editor.insertBlock( { name: 'acme/report' } );
+	test( 'inserts and renders on the front end', async ( {
+		editor,
+		requestUtils,
+	} ) => {
+		const report = await requestUtils.rest( {
+			method: 'POST',
+			path: '/wp/v2/acme_report',
+			data: { title: 'Q4', status: 'publish' },
+		} );
+		await editor.insertBlock( {
+			name: 'acme/report',
+			attributes: { reportId: report.id },
+		} );
 		const preview = await editor.openPreviewPage();
-		await expect( preview.getByRole( 'region', { name: 'Report' } ) ).toBeVisible();
+		await expect(
+			preview.getByRole( 'heading', { name: 'Q4' } )
+		).toBeVisible();
 	} );
 } );
 ```
@@ -123,7 +138,7 @@ test.describe( 'Report block', () => {
 
 ## Coverage and CI
 
-- Coverage >= 80% on `src/` for PHP (Xdebug or PCOV in the test container) and JavaScript (`--coverage`), 100% on authorization, nonce, sanitization and uninstall paths
+- Coverage >= 80% on `src/` for PHP (Xdebug or PCOV in the test container) and JavaScript (`--coverage`, with `@vitest/coverage-v8`), 100% on authorization, nonce, sanitization and uninstall paths
 - Mutation testing (Infection for PHP, Stryker for JS) on critical logic: coverage lies, mutation scores tell the truth
 - CI matrix: minimum and latest PHP (7.4 and the 8.3+ line), minimum, latest and optionally trunk WordPress, plus multisite when supported
 - Fast gate on every commit (unit suites, lint); integration and E2E on every pull request

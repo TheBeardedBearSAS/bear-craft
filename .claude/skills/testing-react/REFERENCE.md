@@ -17,6 +17,8 @@ Source : [react.dev/blog/2025/10/07/react-compiler-1](https://react.dev/blog/202
 
 ## Configuration Vitest 5 Browser Mode
 
+Prérequis : Node ^22.12, ^24 ou >= 26 ; Vite >= 6.4 ([guide de migration](https://vitest.dev/guide/migration)). Paquets : `vitest`, `@vitest/browser-playwright`, `playwright`, `vitest-browser-react`, puis `npx playwright install`.
+
 ```typescript
 // vitest.config.ts
 import { defineConfig } from 'vitest/config';
@@ -57,7 +59,7 @@ test('handles click events', async () => {
 
 ## Playwright Component Testing
 
-Les paquets `@playwright/experimental-ct-*` ne sont plus mis à jour depuis Playwright 1.63 (dernière version publiée : 1.62.1) : seuls les projets qui en dépendent encore doivent rester en 1.62.x le temps de migrer ; les autres peuvent suivre la stable (1.66.0). Les tests composants sont des tests `@playwright/test` ordinaires, contre une page « galerie de stories » servie par votre serveur de dev (à mettre en place, voir la doc).
+Les paquets `@playwright/experimental-ct-*` ne sont plus mis à jour depuis Playwright 1.63 (dernière version publiée : 1.62.1) : seuls les projets qui en dépendent encore doivent rester en 1.62.x le temps de migrer ; les autres peuvent suivre la stable (1.66.x). Les tests composants sont des tests `@playwright/test` ordinaires, contre une page « galerie de stories » servie par votre serveur de dev (à mettre en place, voir la doc).
 
 ```tsx
 // src/components/Counter.story.tsx
@@ -98,8 +100,8 @@ npm install -D @stryker-mutator/core @stryker-mutator/vitest-runner
 {
   "testRunner": "vitest",
   "vitest": { "configFile": "vitest.stryker.config.ts" },
-  "mutate": ["src/**/*.ts", "src/**/*.tsx"],
-  "thresholds": { "high": 80, "low": 60, "break": 50 }
+  "mutate": ["src/**/*.ts", "src/**/*.tsx", "!src/**/*.{test,spec,story}.{ts,tsx}"],
+  "thresholds": { "high": 90, "low": 80, "break": 80 }
 }
 
 # Exécution
@@ -135,7 +137,7 @@ test('renders product list server component', async () => {
 
 ```typescript
 // vitest.config.ts
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 
 export default defineConfig({
@@ -145,6 +147,7 @@ export default defineConfig({
         test: {
           name: 'unit',
           include: ['src/**/*.test.{ts,tsx}'],
+          exclude: [...configDefaults.exclude, 'src/**/*.browser.test.{ts,tsx}'],
         },
       },
       {
@@ -169,7 +172,7 @@ export default defineConfig({
 
 ```typescript
 // fast-check pour générer des cas de test
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 test('calculateTotal is always positive', () => {
   fc.assert(

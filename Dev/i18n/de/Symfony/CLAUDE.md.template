@@ -31,7 +31,7 @@ src/
 - **Application**: Orchestrierung der Use Cases
 - **Infrastructure**: Technische Implementierungen
 
-Siehe `rules/02-architecture-clean-ddd.md` fuer Muster.
+Siehe `.claude/references/symfony/architecture.md` fuer Muster.
 
 ### Kritische Regeln
 | Regel | Beschreibung |
@@ -69,12 +69,12 @@ make hadolint       # Dockerfile Lint
 | Kontext | Datei |
 |---------|-------|
 | Vor Aenderungen | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture-clean-ddd.md` |
-| Code Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/symfony/architecture.md` |
+| Code Standards | `.claude/references/symfony/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Testing | `rules/07-testing-tdd-bdd.md` |
-| Sicherheit | `rules/11-security-rgpd.md` |
-| DDD Patterns | `rules/13-ddd-patterns.md` |
+| Testing | `.claude/references/symfony/testing.md` |
+| Sicherheit | `.claude/references/symfony/security.md` |
+| DDD Patterns | `.claude/references/symfony/ddd-patterns.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Projektspezifika

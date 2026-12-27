@@ -353,37 +353,28 @@ import { z } from 'zod';
 // Esquemas de validación seguros
 export const emailSchema = z
   .string()
-  .email('Formato de email inválido')
-  .max(255, 'Email demasiado largo')
+  .trim()
   .toLowerCase()
-  .trim();
+  .pipe(z.email('Formato de email inválido').max(255, 'Email demasiado largo'));
+
+// NIST SP 800-63B-4: 15 caracteres mínimo si la contraseña es el único factor (8 con MFA),
+// sin reglas de composición; rechazar contraseñas comunes o comprometidas
+const blockedPasswords = new Set(['passwordpassword', '123456789012345']);
 
 export const passwordSchema = z
   .string()
-  .min(8, 'La contraseña debe tener al menos 8 caracteres')
+  .min(15, 'La contraseña debe tener al menos 15 caracteres')
   .max(128, 'Contraseña demasiado larga')
-  .regex(/[A-Z]/, 'Debe contener al menos una letra mayúscula')
-  .regex(/[a-z]/, 'Debe contener al menos una letra minúscula')
-  .regex(/[0-9]/, 'Debe contener al menos un número')
-  .regex(/[^A-Za-z0-9]/, 'Debe contener al menos un carácter especial');
+  .refine((value) => !blockedPasswords.has(value.toLowerCase()), 'La contraseña es demasiado común');
 
 export const usernameSchema = z
   .string()
+  .trim()
   .min(3, 'El nombre de usuario debe tener al menos 3 caracteres')
   .max(20, 'Nombre de usuario demasiado largo')
-  .regex(/^[a-zA-Z0-9_]+$/, 'El nombre de usuario solo puede contener letras, números y guiones bajos')
-  .trim();
+  .regex(/^[a-zA-Z0-9_]+$/, 'El nombre de usuario solo puede contener letras, números y guiones bajos');
 
-export const urlSchema = z
-  .string()
-  .url('URL inválida')
-  .refine(
-    (url) => {
-      // Permitir solo http y https
-      return url.startsWith('https://') || url.startsWith('http://');
-    },
-    { message: 'La URL debe usar protocolo HTTP o HTTPS' }
-  );
+export const urlSchema = z.url({ protocol: /^https?$/, error: 'URL inválida' });
 
 // Esquema de formulario de registro
 export const registerSchema = z
@@ -589,6 +580,7 @@ Fuente: [React advisory](https://react.dev/blog/2025/12/03/critical-security-vul
 // ❌ MALO - NUNCA commitear secretos
 const API_KEY = '<YOUR_API_KEY>'; // ¡PELIGRO!
 
+// Las variables VITE_* se incluyen en el código cliente: solo valores públicos, nunca secretos
 // ✅ BUENO - Usar variables de entorno
 const API_KEY = import.meta.env.VITE_API_KEY;
 
@@ -612,7 +604,7 @@ VITE_AUTH_DOMAIN=auth.example.com
 ```env
 # .env (agregar a .gitignore)
 VITE_API_BASE_URL=https://api.production.com
-VITE_API_KEY=sk-real-secret-key
+VITE_API_KEY=your-public-client-key
 VITE_AUTH_DOMAIN=auth.production.com
 ```
 

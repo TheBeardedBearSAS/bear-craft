@@ -76,7 +76,7 @@ version: 1.0.0+1
 
 environment:
   sdk: '>=3.14.0 <4.0.0'
-  flutter: '>=3.50.2'
+  flutter: '>=3.50.4'
 
 dependencies:
   flutter:
@@ -414,11 +414,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.50.2'
+          flutter-version: '3.50.4'
           channel: 'stable'
 
       - name: Get dependencies
@@ -428,7 +428,7 @@ jobs:
         run: flutter build web --wasm --release
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-wasm
           path: build/web

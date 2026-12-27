@@ -17,6 +17,12 @@ Las pruebas garantizan la calidad y estabilidad de la aplicación React Native.
 
 ## Configuración de Jest
 
+Instalar `jest-expo` junto con `@react-native/jest-preset` (peer dependency de `jest-expo`):
+
+```bash
+npx expo install jest-expo jest @react-native/jest-preset -- --save-dev
+```
+
 ### jest.config.js
 
 ```javascript
@@ -51,10 +57,6 @@ module.exports = {
 
 // Mock expo modules
 jest.mock('expo-font');
-jest.mock('expo-asset');
-
-// Mock react-native modules
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 ```
 
 ---

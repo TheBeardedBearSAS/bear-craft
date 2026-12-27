@@ -7,4 +7,4 @@ description: Paperclip two-layer architecture (control plane + adapters). Use wh
 
 Two-layer system: control plane (server + web + DB) holds all governance state; adapters execute work and report. Adapters never decide budgets or approvals.
 
-See ../../rules/02-architecture-paperclip.md for detailed documentation.
+See ../../references/paperclip/architecture.md for detailed documentation.

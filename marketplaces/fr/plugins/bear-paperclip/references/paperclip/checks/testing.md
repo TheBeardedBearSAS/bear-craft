@@ -2,7 +2,7 @@
 
 ## MISSION
 
-Vérifier la couverture de tests, les tests de contrat d'adaptateur, la forme des tests d'intégration et l'hygiène des tests.
+Vérifier la couverture de tests, les tests des adaptateurs, la forme des tests d'intégration et l'hygiène des tests.
 
 ## Procédure
 
@@ -10,15 +10,15 @@ Vérifier la couverture de tests, les tests de contrat d'adaptateur, la forme de
 
 - [ ] Vitest configuré à la racine de l'espace de travail
 - [ ] Seuils de couverture ≥ 80 (lignes, fonctions, instructions), ≥ 75 (branches)
-- [ ] `pnpm test --coverage` se termine et respecte les seuils
+- [ ] `pnpm exec vitest run --coverage` se termine et respecte les seuils
 
 ### 2. Couverture par zone
 
 Exécuter la couverture, puis rapporter par zone :
-- `server/src/modules/agents/` : cible ≥ 90%
-- `server/src/modules/approvals/` : cible ≥ 90%
-- `server/src/modules/costs/` : cible ≥ 90%
-- `adapters/**` : cible ≥ 85%
+- `server/src/services/agent*` : cible ≥ 90%
+- `server/src/services/approvals*` : cible ≥ 90%
+- `server/src/services/{costs,budgets}*` : cible ≥ 90%
+- `packages/adapters/**` : cible ≥ 85%
 - Autres modules serveur : ≥ 80%
 - `ui/` : ≥ 70%
 

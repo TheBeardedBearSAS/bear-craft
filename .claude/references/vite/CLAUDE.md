@@ -9,7 +9,7 @@
 | Composant | Version | Notes |
 |-----------|---------|-------|
 | Vite | 8.4.x | Rolldown bundler par défaut (voir `rolldown.md`). Plancher sécurité (CVE-2026-140097) : voir `security.md` |
-| TypeScript | 5.6+ | Strict mode obligatoire |
+| TypeScript | 6.0 (`~6.0.3`) | Strict mode obligatoire ; TS 7 : voir `tooling.md` |
 | Vitest | 5.x | Browser Mode stable pour workers/WASM |
 | Node.js | `>=22.12.0` | Exigé par Vitest 5 ; Vite 8 seul accepte aussi `^20.19.0` (`engines`) |
 | vite-plugin-dts | 5.x | Génération `.d.ts` pour `build.lib` |
@@ -69,7 +69,7 @@ import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts'; // bundleTypes requiert @microsoft/api-extractor
 
 export default defineConfig({
-  plugins: [dts({ include: ['src'], bundleTypes: true })],
+  plugins: [dts({ include: ['src'], bundleTypes: true, outDirs: ['dist', { dir: 'dist', moduleFormat: 'cjs' }] })],
   build: {
     lib: {
       entry: 'src/index.ts',
@@ -92,8 +92,8 @@ import { resolve } from 'node:path';
 export default defineConfig({
   // top-level `input` (also used by the dev server); build.rolldownOptions.input overrides it for build only
   input: {
-    main: resolve(__dirname, 'index.html'),
-    admin: resolve(__dirname, 'admin/index.html'),
+    main: resolve(import.meta.dirname, 'index.html'),
+    admin: resolve(import.meta.dirname, 'admin/index.html'),
   },
 });
 ```

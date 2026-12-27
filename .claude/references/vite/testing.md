@@ -53,7 +53,7 @@ export default defineConfig({
 ### Installation
 
 ```bash
-npm install -D @vitest/browser-playwright playwright
+npm install -D vitest @vitest/coverage-v8 jsdom @vitest/browser-playwright playwright
 npx playwright install chromium
 ```
 
@@ -73,6 +73,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'unit',
+          setupFiles: ['./src/test/setup.ts'], // MSW server (msw/node: unit project only)
           include: ['src/**/*.{test,spec}.ts'],
           exclude: ['src/**/*.browser.{test,spec}.ts'],
           environment: 'jsdom',
@@ -215,7 +216,7 @@ import * as publicApi from './index'
 
 describe('public API surface', () => {
   it('exports every documented member', () => {
-    expect(Object.keys(publicApi).sort()).toEqual(['default', 'greet', 'GreetOptions'].sort())
+    expect(Object.keys(publicApi).sort()).toEqual(['greet']) // types such as GreetOptions do not exist at runtime
   })
 })
 ```

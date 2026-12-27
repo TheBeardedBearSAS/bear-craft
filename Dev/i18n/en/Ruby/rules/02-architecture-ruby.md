@@ -372,6 +372,54 @@ Guidelines:
 - Configure queues and recurring tasks in `config/queue.yml` and `config/recurring.yml`
 - Rails 8.1 adds job continuations for long-running, resumable jobs; use them for batch work instead of one huge job
 
+### Other Rails 8.1 additions
+
+A resumable job replays only the unfinished steps after a restart:
+
+```ruby
+class ImportCatalogJob < ApplicationJob
+  include ActiveJob::Continuable
+
+  def perform(import_id)
+    import = Import.find(import_id)
+
+    step :process do |step|
+      import.records.find_each(start: step.cursor) do |record|
+        record.process
+        step.advance! from: record.id
+      end
+    end
+
+    step :finalize do
+      import.update!(finished_at: Time.current)
+    end
+  end
+end
+```
+
+Also new: deprecated associations (usage is reported, `:warn` by default), Markdown responses, and `bin/rails credentials:fetch` to hand a secret to deployment tooling.
+
+```ruby
+class Author < ApplicationRecord
+  has_many :posts, deprecated: true
+end
+
+class PagesController < ApplicationController
+  def show
+    @page = Page.find(params.expect(:id))
+
+    respond_to do |format|
+      format.html
+      format.md { render markdown: @page } # calls @page.to_markdown
+    end
+  end
+end
+```
+
+```bash
+docker compose exec app bin/rails credentials:fetch kamal.registry_password
+```
+
 ---
 
 ## Hotwire (Turbo and Stimulus)

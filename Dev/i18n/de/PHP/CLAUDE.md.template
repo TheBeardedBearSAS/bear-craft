@@ -34,7 +34,7 @@ src/
 - **Application**: Commands/Queries fuer Use Cases
 - **Infrastructure**: Adapter fuer DB, APIs, etc.
 
-Siehe `rules/02-architecture.md` fuer Muster.
+Siehe `.claude/references/php/architecture.md` fuer Muster.
 
 ### Kritische Regeln
 | Regel | Beschreibung |
@@ -72,8 +72,8 @@ composer quality                         # Alle Pruefungen
 | Kontext | Datei |
 |---------|-------|
 | Vor Aenderungen | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture.md` |
-| Code Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/php/architecture.md` |
+| Code Standards | `.claude/references/php/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testing | `rules/07-testing.md` |
 | Sicherheit | `rules/11-security.md` |

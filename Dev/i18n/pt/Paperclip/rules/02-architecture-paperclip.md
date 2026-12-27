@@ -1,7 +1,7 @@
 # Arquitetura Paperclip — Princípios e Organização
 
 > Fonte da verdade: https://docs.paperclip.ing/ e o repositório em https://github.com/paperclipai/paperclip.
-> Última versão verificada: v2026.1202.0 (licença MIT, segundo os metadados de licença do GitHub do repositório). A estrutura do monorepo abaixo foi observada em versões anteriores: confirmá-la no repositório.
+> Última versão verificada: v2026.1221.0 (licença MIT, segundo os metadados de licença do GitHub do repositório).
 
 ## Estrutura do Monorepo (observada no repositório)
 
@@ -30,8 +30,13 @@ paperclip/
 │   ├── adapters/                    # Adaptadores built-in
 │   │   ├── claude-local/            # @paperclipai/adapter-claude-local
 │   │   ├── codex-local/
+│   │   ├── cursor-cloud/
 │   │   ├── cursor-local/
 │   │   ├── gemini-local/
+│   │   ├── grok-local/
+│   │   ├── hermes/
+│   │   ├── hermes-gateway/
+│   │   ├── kimi-local/
 │   │   ├── opencode-local/
 │   │   ├── openclaw-gateway/
 │   │   └── pi-local/
@@ -65,8 +70,8 @@ O `package.json` raiz / `pnpm-workspace.yaml` define os workspaces. Cada pacote 
 
 ## Domínios Centrais (rotas do servidor observadas)
 
-- **Companies** (`/companies/...`) — fronteira de tenant
-- **Agents** (`/agents`, `/companies/:companyId/agents`, `/agent-hires`) — trabalhadores registrados
+- **Companies** (`/api/companies/...`) — fronteira de tenant
+- **Agents** (`/api/agents`, `/api/companies/:companyId/agents`, `/api/companies/:companyId/agent-hires`) — trabalhadores registrados
 - **Approvals** (`/approvals/...`) — portas human-in-the-loop
 - **Activity** — auditoria append-only
 - **Issues / Projects / Goals** — construções de nível de produto

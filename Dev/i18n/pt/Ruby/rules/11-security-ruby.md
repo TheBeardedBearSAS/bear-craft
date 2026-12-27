@@ -116,6 +116,13 @@ redirect_back fallback_location: root_path, allow_other_host: false
 
 O Rails 7+ lança `UnsafeRedirectError` para hosts externos por padrão; nunca defina `allow_other_host: true` com entrada do usuário.
 
+Destinos relativos sem « / » inicial são um segundo vetor de redirecionamento aberto: `redirect_to "@evil.com"` produz `https://app.example.com@evil.com`, que o navegador envia para `evil.com`. O Rails 8.1 detecta-os; `config.load_defaults 8.1` lança uma exceção, enquanto uma aplicação que mantém padrões antigos apenas os registra. Defina a opção explicitamente após uma atualização:
+
+```ruby
+# config/application.rb
+config.action_controller.action_on_path_relative_redirect = :raise
+```
+
 ---
 
 ## A02: Security Misconfiguration

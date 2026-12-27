@@ -12,39 +12,39 @@ Ein Feature in Paperclip berührt typischerweise ein oder mehrere **Module** (`s
 
 ## 1. Schema (falls zutreffend)
 
-- [ ] Migrationsdatei unter `server/src/db/migrations/` (forward + down)
+- [ ] Migration unter `packages/db/src/migrations/` generiert (`pnpm db:generate`)
 - [ ] Neue Spalten nullable ODER in derselben Migration backfilled
 - [ ] Indizes auf allen Spalten, die in WHERE-Klauseln verwendet werden
 - [ ] Activity-Log-Tabelle unberührt (ist Append-only)
 - [ ] `pnpm db:migrate` läuft lokal erfolgreich
 
-## 2. Typen (`shared/types`)
+## 2. Typen (`packages/shared/src/types`)
 
-- [ ] Neue Domain-Typen in `shared/types/<domain>.ts` hinzugefügt
-- [ ] Kein Runtime-Code in `shared/types/`
+- [ ] Neue Domain-Typen in `packages/shared/src/types/<domain>.ts` hinzugefügt
+- [ ] Kein Runtime-Code in `packages/shared/src/types/`
 - [ ] Diskriminierte Unions für Variant-Typen verwendet
 - [ ] Re-Export-Pfad bei Bedarf aktualisiert
 
-## 3. Service (`server/src/modules/<domain>/service.ts`)
+## 3. Service (`server/src/services/<domain>.ts`)
 
 - [ ] Business-Logik lebt hier
-- [ ] Gibt typisierte Ergebnisse zurück oder wirft `DomainError`
+- [ ] Gibt typisierte Ergebnisse zurück oder wirft `HttpError`
 - [ ] Emittiert ein Activity-Event bei jeder Mutation
 - [ ] Setzt Budget- / Approval-Gates durch, wo relevant
-- [ ] Tenancy: leitet `companyId` aus Session ab, filtert entsprechend
+- [ ] Mandantentrennung: `companyId` mit `assertCompanyAccess` prüfen und entsprechend filtern
 - [ ] Unit-Tests mit gemocktem Repository
 
-## 4. Repository (`server/src/modules/<domain>/repository.ts`)
+## 4. Repository (`server/src/modules/<domain>/adapters/`)
 
 - [ ] Nur parametrisierte Queries
 - [ ] Keine Business-Logik
 - [ ] Integration-Tests gegen echtes Postgres
 
-## 5. Routes (`server/src/modules/<domain>/routes.ts`)
+## 5. Routes (`server/src/routes/<domain>.ts`)
 
 - [ ] Eine Route pro Operation
 - [ ] Input via Zod (oder äquivalent) validiert
-- [ ] Responses typisiert; Errors auf `DomainError`-Codes gemappt
+- [ ] Typisierte Antworten; Fehler mit den Helfern aus `server/src/errors.ts` werfen
 - [ ] Kein direkter DB-Zugriff
 - [ ] OpenAPI-Spec aktualisiert
 
@@ -76,9 +76,9 @@ Ein Feature in Paperclip berührt typischerweise ein oder mehrere **Module** (`s
 - [ ] Unit: Service-Logik + Error-Pfade
 - [ ] Integration: Modul-Routes + DB mit echtem Postgres
 - [ ] Cross-Tenant-Isolation: User A von Company X kann Company-Y-Daten nicht berühren
-- [ ] Budget-Enforcement: Über-Limit-Versuch gibt `BUDGET_EXCEEDED` zurück
+- [ ] Budget-Durchsetzung: Beim Hard Stop wird neue Arbeit mit HTTP 409 abgelehnt und der Geltungsbereich pausiert
 - [ ] Approval-Gating: Aktion blockiert, bis genehmigt oder Timeout
-- [ ] Adapter-Vertrag: Shared-Suite erneut ausführen
+- [ ] Adapter-Tests: die jedes geänderten Adapters erneut ausführen
 - [ ] Coverage-Schwellenwerte weiterhin grün (≥ 80 global, ≥ 90 für agents/approvals/costs)
 
 ## 9. Dokumentation
@@ -86,17 +86,17 @@ Ein Feature in Paperclip berührt typischerweise ein oder mehrere **Module** (`s
 - [ ] CHANGELOG-Eintrag unter `## Unreleased`
 - [ ] OpenAPI-Spec committed
 - [ ] Adapter-README aktualisiert, falls unterstützte Aktionen sich geändert haben
-- [ ] Runbook aktualisiert, falls Feature Incident-Response betrifft (Kill-Switch, Revocation, Export)
+- [ ] Runbook aktualisiert, falls Feature Incident-Response betrifft (Emergency STOP, Revocation, Export)
 
 ## 10. Review
 
 - [ ] Self-Review: `git diff main...HEAD`
 - [ ] `/bear-paperclip:check all` lokal ausführen
 - [ ] PR-Beschreibung: was, warum, Migrationsplan, Rollback-Plan
-- [ ] Adapter-Vertragstests grün für jeden berührten Adapter
+- [ ] Tests für jeden geänderten Adapter grün
 
 ## 11. Rollout
 
 - [ ] Deploy-Plan: Migrate forward, Code deployen, Health verifizieren
-- [ ] Kill-Switch nach Deploy weiterhin funktional
+- [ ] Emergency STOP nach dem Deployment weiterhin funktionsfähig
 - [ ] Activity-Log fängt sichtbar die Events des neuen Features ein

@@ -26,7 +26,7 @@ lib/
 - Domain nao depende de nada externo
 - Inversao de dependencias via interfaces
 
-Ver `rules/02-architecture.md` para padroes.
+Ver `.claude/references/flutter/architecture.md` para padroes.
 
 ### Regras criticas
 
@@ -65,12 +65,12 @@ make ci               # Pipeline completa
 | Contexto | Arquivo |
 |----------|---------|
 | Workflow | `rules/01-workflow-analysis.md` |
-| Arquitetura | `rules/02-architecture.md` |
-| Standards | `rules/03-coding-standards.md` |
+| Arquitetura | `.claude/references/flutter/architecture.md` |
+| Standards | `.claude/references/flutter/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
 | Seguranca | `rules/11-security.md` |
-| State | `rules/13-state-management.md` |
+| State | `.claude/references/flutter/state-management.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

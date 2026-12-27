@@ -176,8 +176,8 @@ $result = array_map('strtoupper', array_filter($items, fn($i) => $i !== ''));
 
 // GOOD: pipe operator PHP 8.5
 $result = $items
-    |> array_filter($$, fn($i) => $i !== '')
-    |> array_map('strtoupper', $$);
+    |> (fn(array $x) => array_filter($x, fn($i) => $i !== ''))
+    |> (fn(array $x) => array_map('strtoupper', $x));
 ```
 
 ```php
@@ -185,7 +185,7 @@ $result = $items
 $newOrder = clone $order;
 $newOrder->status = OrderStatus::CONFIRMED;
 
-// GOOD: clone with (PHP 8.5)
+// GOOD: clone with (PHP 8.5) — readonly properties: call it inside the class
 $newOrder = clone($order, ['status' => OrderStatus::CONFIRMED]);
 ```
 
@@ -209,6 +209,14 @@ $last = end($items);
 // GOOD: dedicated PHP 8.5 functions
 $first = array_first($items);
 $last = array_last($items);
+```
+
+```php
+// GOOD (PHP 8.6): partial application instead of a one-line closure
+$trimSlashes = trim(?, '/');
+
+// GOOD (PHP 8.6): clamp() instead of max(min())
+$page = clamp($page, 1, $maxPage);
 ```
 
 ### PER-CS 3.0 Conventions

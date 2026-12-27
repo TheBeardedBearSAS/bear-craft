@@ -11,6 +11,7 @@ testpaths = ["tests"]
 python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
+# --cov* : nécessite pytest-cov
 addopts = "--cov=app --cov-report=term-missing --cov-fail-under=80"
 
 [tool.ruff]
@@ -65,6 +66,12 @@ def test_create_user_returns_user_with_id(user_service):
 # Installation
 pip install mutmut
 
+# pyproject.toml : chemins du code à muter
+[tool.mutmut]
+source_paths = ["app/"]
+# sinon le seuil --cov-fail-under d'addopts fait échouer la collecte de mutmut
+pytest_add_cli_args = ["--no-cov"]
+
 # Exécution
 mutmut run
 
@@ -84,6 +91,7 @@ mutmut export-cicd-stats
 
 ```python
 # tests/test_calculator.py
+import pytest
 from hypothesis import given, strategies as st
 from app.calculator import calculate_total
 
@@ -98,7 +106,7 @@ def test_calculate_total_order_independent(prices):
     """L'ordre des prix ne change pas le total."""
     total1 = calculate_total(prices)
     total2 = calculate_total(prices[::-1])
-    assert total1 == total2
+    assert total1 == pytest.approx(total2)  # l'addition de flottants n'est pas associative
 ```
 
 **Source :** [Hypothesis](https://hypothesis.readthedocs.io/)

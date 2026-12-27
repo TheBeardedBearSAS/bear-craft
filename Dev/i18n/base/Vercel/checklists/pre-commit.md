@@ -14,7 +14,7 @@ npx eslint . && tsc --noEmit && npx vitest run && npm run lint:vercel-config
 
 ### `vercel.json`
 
-- [ ] **Validated against the platform schema** - `npx ajv validate -s schemas/vercel.schema.json -d vercel.json --strict=false`
+- [ ] **Validated against the platform schema** - `node scripts/validate-vercel.mjs`
 - [ ] **No key duplicated from a framework's own config** - check the decision tree in `02-architecture-vercel.md` before adding `headers`/`regions`/`functions`
 - [ ] **No invented `regions` or `functions.maxDuration` value** - every non-default value has a concrete, documented reason (YAGNI, rule 05); no `memory` key (dashboard setting)
 - [ ] **Existing `vercel.json` never silently overwritten** - a regenerated file was diffed and confirmed against the previous version, not blindly replaced
@@ -49,7 +49,7 @@ npx eslint . && tsc --noEmit && npx vitest run && npm run lint:vercel-config
 npx eslint . && tsc --noEmit && npx vitest run
 
 # Validate vercel.json against the platform schema
-npx ajv validate -s schemas/vercel.schema.json -d vercel.json --strict=false
+node scripts/validate-vercel.mjs
 
 # Check for deprecated storage packages
 grep -rn "@vercel/kv\|@vercel/postgres" api/ package.json

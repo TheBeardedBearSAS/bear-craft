@@ -27,6 +27,7 @@ tokio = { workspace = true }
 
 ```rust
 // crates/http/tests/common/mod.rs
+#![allow(clippy::expect_used, clippy::needless_pass_by_value, reason = "test helpers")]
 use axum::{
     body::{to_bytes, Body},
     http::{header, Method, Request, Response},
@@ -78,7 +79,7 @@ use common::{body_json, get, json_request, send, test_app};
 use serde_json::json;
 use sqlx::PgPool;
 
-#[sqlx::test] // fresh database per test; migrations applied (see the note below)
+#[sqlx::test(migrations = "../../migrations")] // fresh database per test (see the note below)
 async fn create_user_returns_201_and_persists(pool: PgPool) {
     let app = test_app(pool.clone());
 
@@ -101,7 +102,7 @@ async fn create_user_returns_201_and_persists(pool: PgPool) {
     assert_eq!(stored, 1);
 }
 
-#[sqlx::test]
+#[sqlx::test(migrations = "../../migrations")]
 async fn weak_password_returns_422_problem_json(pool: PgPool) {
     let app = test_app(pool);
 
@@ -118,7 +119,7 @@ async fn weak_password_returns_422_problem_json(pool: PgPool) {
     assert_eq!(body["errors"][0]["field"], "password");
 }
 
-#[sqlx::test]
+#[sqlx::test(migrations = "../../migrations")]
 async fn duplicate_email_returns_409(pool: PgPool) {
     let app = test_app(pool);
     let payload = json!({ "email": "ada@example.com", "password": "correct horse battery" });
@@ -130,7 +131,7 @@ async fn duplicate_email_returns_409(pool: PgPool) {
     assert_eq!(second.status(), StatusCode::CONFLICT);
 }
 
-#[sqlx::test]
+#[sqlx::test(migrations = "../../migrations")]
 async fn unknown_user_returns_404(pool: PgPool) {
     let app = test_app(pool);
 
@@ -140,7 +141,7 @@ async fn unknown_user_returns_404(pool: PgPool) {
     assert_eq!(response.headers()[header::CONTENT_TYPE], "application/problem+json");
 }
 
-#[sqlx::test]
+#[sqlx::test(migrations = "../../migrations")]
 async fn malformed_json_returns_400_without_internal_details(pool: PgPool) {
     let app = test_app(pool);
     let mut request = json_request(Method::POST, "/users", json!({}));
@@ -151,24 +152,18 @@ async fn malformed_json_returns_400_without_internal_details(pool: PgPool) {
     assert_eq!(response.status(), StatusCode::BAD_REQUEST);
 }
 
-#[sqlx::test]
-async fn protected_route_without_token_returns_401(pool: PgPool) {
-    let app = test_app(pool);
-
-    let response = send(&app, get("/me")).await;
-
-    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
-}
+// 401: these templates define no authentication layer. Once you add one, assert that a
+// protected route called without a token returns StatusCode::UNAUTHORIZED.
 ```
 
-Migrations are resolved relative to the crate running the test (`CARGO_MANIFEST_DIR`). With migrations at the workspace root, point the macro at them explicitly, for example `#[sqlx::test(migrations = "../../migrations")]`, after checking the attribute options in the sqlx documentation.
+Migrations are resolved relative to the crate running the test (`CARGO_MANIFEST_DIR`). The default is `./migrations`; here they sit at the workspace root, hence `migrations = "../../migrations"` on every test. Without it the tables do not exist.
 
 ## SQL Fixtures
 
 For tests needing existing rows, use scoped fixtures instead of inserting through the API:
 
 ```rust
-#[sqlx::test(fixtures("users"))] // loads the named SQL fixture (see the sqlx docs for the lookup path)
+#[sqlx::test(migrations = "../../migrations", fixtures("users"))] // loads the named SQL fixture (see the sqlx docs for the lookup path)
 async fn lists_seeded_users(pool: PgPool) {
     // ...
 }

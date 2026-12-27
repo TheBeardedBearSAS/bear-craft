@@ -8,7 +8,7 @@ Revisar isolamento de tenancy, tratamento de segredos, portas de aprovação, ap
 
 ### 1. Isolamento de tenant
 
-- [ ] Nenhum endpoint recebe `companyId` do corpo / query string do cliente — sempre deriva da sessão autenticada
+- [ ] `companyId` vem do caminho da URL ou do ator autenticado e é verificado com `assertCompanyAccess`, nunca aceito do corpo
 - [ ] Toda query de repositório filtra por `companyId`
 - [ ] Existe um teste de integração de isolamento cross-tenant por módulo
 - [ ] Log de auditoria captura tentativas cross-tenant rejeitadas
@@ -31,9 +31,9 @@ Grep para padrões suspeitos: `req.body.companyId`, `req.query.companyId`, `WHER
 
 ### 4. Orçamentos (limites rígidos)
 
-- [ ] Existe um teste que verifica que `BUDGET_EXCEEDED` é retornado quando um agente excede seu orçamento
+- [ ] Um teste verifica que no hard stop o escopo é pausado (`pauseReason: "budget"`) e novo trabalho é recusado com HTTP 409
 - [ ] O uso sem tarifa (modelos sem preço) é revisado: desde 2026.1023.0 a configuração `unpricedUsagePolicy` da política de orçamento (uso sem tarifa) vale `block` por padrão, então os orçamentos bloqueiam em vez de continuar silenciosamente; nunca mudá-la para `allow` sem uma decisão orçamentária explícita
-- [ ] Nenhum caminho de código incrementa consumo além de `budgetTokens` silenciosamente
+- [ ] Nenhum caminho de código ultrapassa silenciosamente `budgetMonthlyCents` (métrica `billed_cents`) nem um teto `attempted_runs`
 - [ ] Mudanças de orçamento emitem eventos de atividade
 
 ### 5. Sandbox de plugin & fronteiras de adaptador
@@ -57,8 +57,8 @@ Verifique cabeçalhos enviados:
 
 ### 7. Autenticação
 
-- [ ] Senhas com hash Argon2id (128 MiB RAM, t=3, p=1)
-- [ ] Cookies de sessão `HttpOnly`, `Secure`, `SameSite=Strict`
+- [ ] Hash de senhas deixado ao Better Auth (scrypt por padrão) ou substituído por Argon2id, mais forte
+- [ ] Cookies de sessão `HttpOnly`, `Secure`, `SameSite=Lax`/`Strict`
 - [ ] JWT (se usado) — EdDSA / Ed25519, expiração de 15 minutos, DPoP em endpoints sensíveis
 
 ### 8. Cadeia de suprimentos
@@ -66,13 +66,13 @@ Verifique cabeçalhos enviados:
 - [ ] `pnpm audit --audit-level=high` limpo
 - [ ] `packageManager` fixado em `package.json`
 - [ ] Lista de permissões `pnpm.onlyBuiltDependencies` presente
-- [ ] Releases do SDK de adaptador assinadas com Sigstore (verifique com `cosign`)
+- [ ] Pacotes e imagens publicados têm proveniência verificável (provenance do npm, assinaturas `cosign`)
 
 ### 9. Resposta a incidentes
 
-- [ ] Kill switch de toda a empresa testado
-- [ ] Revogação de adaptador invalida assinaturas imediatamente
-- [ ] Exportação de auditoria por empresa disponível (JSON + manifesto assinado)
+- [ ] Emergency STOP e retomada de uma company testados
+- [ ] As chaves de API de agente podem ser revogadas e a revogação é testada
+- [ ] Exportação de auditoria por company disponível (`/api/companies/{companyId}/audit/agent-actions.csv`)
 
 ## Saída
 

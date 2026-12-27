@@ -477,7 +477,7 @@ async def handle_error(request, exc):
 1. Verify directory structure (src/ or app/, tests/, pyproject.toml)
 2. Examine pyproject.toml / requirements.txt (versions, vulnerabilities)
 3. Verify mypy/pyright configuration (strict mode)
-4. Analyze Ruff / Black configuration
+4. Analyze Ruff (lint + format) configuration
 5. Verify .env.example and .gitignore
 
 ### Phase 2: Architecture and Typing (15 min)
@@ -600,7 +600,7 @@ async def handle_error(request, exc):
 
 | Tool | Usage |
 |------|-------|
-| **Ruff** | Ultra-fast linter + formatter (replaces flake8, isort, Black) |
+| **Ruff** | Ultra-fast linter + formatter (replaces Black, isort, flake8) |
 | **mypy --strict** / **pyright** | Type hint verification |
 | **pytest** + pytest-asyncio | Unit and async tests |
 | **httpx.AsyncClient** | FastAPI endpoint tests |

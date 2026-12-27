@@ -1,7 +1,7 @@
 # Template: Aggregate Root (DDD)
 
 > **DDD-Pattern** - Zentrale Entität, die ein Aggregate verwaltet und Invarianten sichert
-> Referenz: `.claude/rules/13-ddd-patterns.md`
+> Referenz: `.claude/references/symfony/ddd-patterns.md`
 
 ## Charakteristiken eines Aggregate Root
 
@@ -563,6 +563,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Domain\Catalog\Entity;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Domain\Catalog\Entity\Sejour;
 use App\Domain\Catalog\Exception\InvalidSejourException;
 use App\Domain\Catalog\Exception\SejourFullException;
@@ -573,7 +574,7 @@ use PHPUnit\Framework\TestCase;
 
 class SejourTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_creates_sejour_in_draft_status(): void
     {
         // ARRANGE
@@ -590,7 +591,7 @@ class SejourTest extends TestCase
         $this->assertCount(1, $sejour->pullDomainEvents()); // SejourCreatedEvent
     }
 
-    /** @test */
+    #[Test]
     public function it_publishes_sejour_when_valid(): void
     {
         // ARRANGE
@@ -605,7 +606,7 @@ class SejourTest extends TestCase
         $this->assertCount(1, $sejour->pullDomainEvents()); // SejourPublishedEvent
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_publishing_without_description(): void
     {
         // ARRANGE
@@ -620,7 +621,7 @@ class SejourTest extends TestCase
         $sejour->publish();
     }
 
-    /** @test */
+    #[Test]
     public function it_reserves_places_successfully(): void
     {
         // ARRANGE
@@ -633,7 +634,7 @@ class SejourTest extends TestCase
         $this->assertEquals(7, $sejour->getAvailablePlaces()); // 10 - 3
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_not_enough_places(): void
     {
         // ARRANGE
@@ -646,7 +647,7 @@ class SejourTest extends TestCase
         $sejour->reservePlaces(15); // Mehr als Kapazität
     }
 
-    /** @test */
+    #[Test]
     public function it_releases_places_on_cancellation(): void
     {
         // ARRANGE
@@ -660,7 +661,7 @@ class SejourTest extends TestCase
         $this->assertEquals(10, $sejour->getAvailablePlaces());
     }
 
-    /** @test */
+    #[Test]
     public function it_prevents_price_change_with_reservations(): void
     {
         // ARRANGE
@@ -675,7 +676,7 @@ class SejourTest extends TestCase
         $sejour->updatePrice(Money::fromEuros(1499.99));
     }
 
-    /** @test */
+    #[Test]
     public function it_detects_when_full(): void
     {
         // ARRANGE

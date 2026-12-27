@@ -143,7 +143,6 @@ show_column_numbers = true
 # Plugins
 plugins = [
     "pydantic.mypy",
-    "sqlalchemy.ext.mypy.plugin",
 ]
 
 # Modulspezifische Ueberschreibungen
@@ -190,6 +189,7 @@ python_files = ["test_*.py", "*_test.py"]
 python_functions = ["test_*"]
 python_classes = ["Test*"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 addopts = [
     "-v",
     "--strict-markers",
@@ -251,16 +251,17 @@ pre-commit install
 ```yaml
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
+        files: ^src/
         additional_dependencies:
           - types-requests
           - pydantic
@@ -280,7 +281,7 @@ repos:
         args: ['--branch', 'main', '--branch', 'master']
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.20.1
+    rev: v4.21.1
     hooks:
       - id: commitizen
         stages: [commit-msg]
@@ -334,13 +335,13 @@ skips = ["*_test.py", "test_*.py"]
 
 ```bash
 # Sicherheitsanalyse ausfuehren
-bandit -r src/
+bandit -c pyproject.toml -r src/
 
 # Ausgabe in Datei
-bandit -r src/ -f json -o bandit-report.json
+bandit -c pyproject.toml -r src/ -f json -o bandit-report.json
 
 # Nach Schweregrad filtern
-bandit -r src/ -ll  # Nur mittel und hoch
+bandit -c pyproject.toml -r src/ -ll  # Nur mittel und hoch
 ```
 
 ## Coverage.py - Code-Abdeckung
@@ -466,10 +467,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.14'
           cache: 'pip'
@@ -489,13 +490,13 @@ jobs:
         run: mypy src/
 
       - name: Security check with Bandit
-        run: bandit -r src/
+        run: bandit -c pyproject.toml -r src/
 
       - name: Test with pytest
         run: pytest --cov=src --cov-report=xml
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: coverage.xml
 ```
@@ -525,7 +526,7 @@ coverage:
 	open htmlcov/index.html
 
 security:
-	bandit -r src/
+	bandit -c pyproject.toml -r src/
 
 clean:
 	rm -rf .pytest_cache .mypy_cache .ruff_cache htmlcov .coverage

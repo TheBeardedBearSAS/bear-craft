@@ -56,7 +56,7 @@ Python/
    - `{{PROJECT_VERSION}}` - Version (e.g., 0.1.0)
    - `{{TECH_STACK}}` - Technology stack
    - `{{WEB_FRAMEWORK}}` - FastAPI/Django/Flask
-   - `{{PYTHON_VERSION}}` - Python version (e.g., 3.11)
+   - `{{PYTHON_VERSION}}` - Python version (e.g., 3.14)
    - `{{ORM}}` - SQLAlchemy/Django ORM/etc.
    - `{{TASK_QUEUE}}` - Celery/RQ/arq
    - `{{PACKAGE_MANAGER}}` - poetry/uv
@@ -153,7 +153,7 @@ With numerous violation and correction examples.
 - Docker + docker-compose
 - Complete Makefile
 - Pre-commit hooks
-- Ruff, Black, isort (linting/formatting)
+- Ruff (linting/formatting)
 - mypy (type checking)
 - Bandit (security)
 - CI/CD (GitHub Actions)

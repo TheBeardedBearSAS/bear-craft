@@ -18,6 +18,7 @@ Vitest reuses `vite.config.ts` resolution (aliases, plugins) automatically when 
 
 ```typescript
 // vite.config.ts
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -163,7 +164,7 @@ import { describe, it, expect } from 'vitest'
 describe('published build', () => {
   it('the ESM build exposes the public API', async () => {
     const mod = await import('../dist/my-lib.js')
-    expect(mod.default).toBeTypeOf('function')
+    expect(mod.greet).toBeTypeOf('function') // your public export
   })
 
   it('the CJS build is requireable', () => {

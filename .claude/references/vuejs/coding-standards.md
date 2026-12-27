@@ -270,7 +270,7 @@ const inputAttrs = computed(() => ({
 
 ```typescript
 // composables/useCounter.ts
-import { ref, computed, readonly } from 'vue'
+import { ref, computed, readonly, type Ref, type ComputedRef } from 'vue'
 
 interface UseCounterOptions {
   min?: number
@@ -538,7 +538,7 @@ const fieldId = useId() // 'v-0', 'v-1', ...
 
 ### onWatcherCleanup
 
-Déclare le cleanup directement à l'intérieur du watcher, au lieu de retourner une fonction ou d'utiliser `onScopeDispose`. Plus lisible et colocalisé avec la logique de l'effet.
+Déclare le cleanup directement à l'intérieur du watcher, au lieu de passer par l'argument `onCleanup` du callback (toujours valide) ; une fonction retournée par le callback est ignorée. Plus lisible et colocalisé avec la logique de l'effet.
 
 ```typescript
 import { watch, onWatcherCleanup } from 'vue'

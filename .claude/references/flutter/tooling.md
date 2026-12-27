@@ -28,7 +28,7 @@ flutter test test/unit/specific_test.dart
 
 # Analysis and format
 flutter analyze
-flutter format lib/ test/
+dart format lib/ test/
 dart fix --dry-run          # See possible fixes
 dart fix --apply            # Apply fixes
 
@@ -47,8 +47,8 @@ flutter pub outdated         # See outdated packages
 flutter pub deps             # Dependency tree
 
 # Code generation
-flutter pub run build_runner build --delete-conflicting-outputs
-flutter pub run build_runner watch  # Watch mode
+dart run build_runner build --delete-conflicting-outputs
+dart run build_runner watch  # Watch mode
 ```
 
 ---
@@ -59,24 +59,40 @@ flutter pub run build_runner watch  # Watch mode
 
 ```dockerfile
 # Dockerfile.flutter
-FROM ghcr.io/cirruslabs/flutter:stable
+# Pas d'image Docker officielle Flutter : SDK officiel installé sur Debian
+# (ghcr.io/cirruslabs/flutter n'est plus mise à jour depuis mai 2026)
+FROM debian:trixie-slim
+
+ARG FLUTTER_VERSION=3.50.4
+ENV PATH="/opt/flutter/bin:$PATH" HOME=/tmp PUB_CACHE=/var/pub-cache
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl git unzip xz-utils \
+ && rm -r /var/lib/apt/lists/*
+
+# Écriture ouverte : les commandes tournent avec l'UID de l'hôte
+RUN curl -fsSL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" \
+      | tar -xJ -C /opt \
+ && git config --system --add safe.directory /opt/flutter \
+ && HOME=/root flutter precache --web --linux \
+ && mkdir -p "$PUB_CACHE" \
+ && chmod -R a+rwX /opt/flutter "$PUB_CACHE"
 
 WORKDIR /app
+```
 
-# Copy pubspec
-COPY pubspec.yaml pubspec.lock ./
+```dockerfile
+# Dockerfile.android — image communautaire avec SDK Android (non officielle)
+FROM ghcr.io/gmeligio/flutter-android:3.50.4 AS build
+WORKDIR /home/flutter/app
+COPY --chown=flutter:flutter . .
+RUN flutter pub get \
+ && dart run build_runner build \
+ && flutter build apk --release \
+ && flutter build appbundle --release
 
-# Install dependencies
-RUN flutter pub get
-
-# Copy source code
-COPY . .
-
-# Generate code if necessary
-RUN flutter pub run build_runner build --delete-conflicting-outputs
-
-# Default command
-CMD ["flutter", "test"]
+FROM scratch
+COPY --from=build /home/flutter/app/build/app/outputs/ /
 ```
 
 ### docker-compose.yml
@@ -87,9 +103,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.flutter
+    user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - .:/app
-      - flutter-pub-cache:/root/.pub-cache
+      - flutter-pub-cache:/var/pub-cache
     working_dir: /app
     command: flutter test
 
@@ -105,26 +122,26 @@ volumes:
 .PHONY: help setup run build test clean analyze format fix generate docker-run docker-test
 
 # Configuration
-FLUTTER := docker run --rm -v $(PWD):/app -w /app ghcr.io/cirruslabs/flutter:stable flutter
-DART := docker run --rm -v $(PWD):/app -w /app ghcr.io/cirruslabs/flutter:stable dart
+IMAGE := flutter-dev:3.50.4
+DOCKER_RUN := docker run --rm --user $(shell id -u):$(shell id -g) -v $(PWD):/app -v flutter-pub-cache:/var/pub-cache
+FLUTTER := $(DOCKER_RUN) $(IMAGE) flutter
+DART := $(DOCKER_RUN) $(IMAGE) dart
 
 help: ## Show help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-setup: ## Install dependencies
+setup: docker-build ## Install dependencies
 	$(FLUTTER) pub get
 
 run: ## Run application
-	$(FLUTTER) run
+	$(DOCKER_RUN) -p 8080:8080 $(IMAGE) flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080
 
-build-apk: ## Build Android APK
-	$(FLUTTER) build apk --release
+build-apk: ## Build APK Android (via Dockerfile.android)
+	docker build -f Dockerfile.android --output build/android .
 
-build-appbundle: ## Build Android App Bundle
-	$(FLUTTER) build appbundle --release
+build-appbundle: build-apk ## Build App Bundle (via Dockerfile.android)
 
-build-ios: ## Build iOS
-	$(FLUTTER) build ios --release
+# iOS : impossible dans Docker, lancer `flutter build ios --release` sur macOS
 
 build-web: ## Build Web
 	$(FLUTTER) build web --release
@@ -158,10 +175,10 @@ fix: ## Apply automatic fixes
 	$(DART) fix --apply
 
 generate: ## Generate code (freezed, json_serializable, etc.)
-	$(FLUTTER) pub run build_runner build --delete-conflicting-outputs
+	$(DART) run build_runner build --delete-conflicting-outputs
 
 generate-watch: ## Generate code in watch mode
-	$(FLUTTER) pub run build_runner watch --delete-conflicting-outputs
+	$(DART) run build_runner watch --delete-conflicting-outputs
 
 clean: ## Clean project
 	$(FLUTTER) clean
@@ -180,16 +197,14 @@ outdated: ## Check outdated dependencies
 	$(FLUTTER) pub outdated
 
 docker-build: ## Build Docker image
-	docker build -t my-flutter-app -f Dockerfile.flutter .
+	docker build -t $(IMAGE) -f Dockerfile.flutter .
 
-docker-run: ## Run in Docker
-	docker run --rm -it -v $(PWD):/app my-flutter-app flutter run
+docker-run: run ## Run in Docker
 
-docker-test: ## Tests in Docker
-	docker run --rm -v $(PWD):/app my-flutter-app flutter test
+docker-test: test ## Tests in Docker
 
 docker-shell: ## Interactive shell in Docker
-	docker run --rm -it -v $(PWD):/app my-flutter-app /bin/bash
+	$(DOCKER_RUN) -it $(IMAGE) bash
 
 ci: analyze format-check test ## Complete CI pipeline
 	@echo "✅ CI passed!"
@@ -218,8 +233,8 @@ fvm install stable
 fvm use stable
 
 # Specific versions
-fvm install 3.50.2
-fvm use 3.50.2
+fvm install 3.50.4
+fvm use 3.50.4
 
 # List versions
 fvm list
@@ -230,7 +245,7 @@ fvm releases
 
 ```json
 {
-  "flutter": "3.50.2"
+  "flutter": "3.50.4"
 }
 ```
 
@@ -270,7 +285,7 @@ echo "📦 Installing dependencies..."
 flutter pub get
 
 echo "=' Generating code..."
-flutter pub run build_runner build --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs
 
 echo "✅ Setup complete!"
 ```
@@ -343,12 +358,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.50.2'
+          flutter-version: '3.50.4'
           channel: 'stable'
 
       - name: Get dependencies
@@ -364,7 +379,7 @@ jobs:
         run: flutter test --coverage
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
         with:
           files: coverage/lcov.info
 
@@ -373,18 +388,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.50.2'
+          flutter-version: '3.50.4'
 
       - name: Build APK
         run: flutter build apk --release
 
       - name: Upload APK
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
@@ -394,7 +409,8 @@ jobs:
 
 ```yaml
 # .gitlab-ci.yml
-image: ghcr.io/cirruslabs/flutter:stable
+# Image construite depuis Dockerfile.flutter et poussée dans le registre du projet
+image: $CI_REGISTRY_IMAGE/flutter-dev:3.50.4
 
 stages:
   - test
@@ -414,13 +430,14 @@ test:
     paths:
       - coverage/
 
-build:android:
+# Les builds Android exigent le SDK Android : voir Dockerfile.android
+build:web:
   stage: build
   script:
-    - flutter build apk --release
+    - flutter build web --release
   artifacts:
     paths:
-      - build/app/outputs/flutter-apk/app-release.apk
+      - build/web/
   only:
     - main
     - tags
@@ -492,8 +509,7 @@ build:android:
 
 ```bash
 # From running app
-flutter pub global activate devtools
-flutter pub global run devtools
+dart devtools
 
 # Or in app
 # 1. flutter run
@@ -598,14 +614,14 @@ flutter:
 
 ### Android Gradle Plugin (AGP) 9
 
-Flutter 3.50 exige au minimum **AGP 9.1.1**, Gradle 9.3.1, KGP 2.4.10 et Java 17 (recommandés : AGP 9.3.1, Gradle 9.5.0, KGP 2.4.20 ; AGP 10 non supporté ; utiliser Flutter ≥ 3.50.2). Mettre à jour `android/build.gradle` :
+Flutter 3.50 exige au minimum **AGP 9.1.1**, Gradle 9.3.1, KGP 2.4.10 et Java 17 (recommandés : AGP 9.3.1, Gradle 9.5.0, KGP 2.4.20 ; AGP 10 non supporté ; utiliser Flutter ≥ 3.50.4). Mettre à jour `android/settings.gradle.kts` :
 
-```groovy
-// android/build.gradle
-buildscript {
-  dependencies {
-    classpath 'com.android.tools.build:gradle:9.3.1'  // AGP 9.3.1 (KGP 2.4.20, Java 17+)
-  }
+```kotlin
+// android/settings.gradle.kts
+plugins {
+    id("dev.flutter.flutter-plugin-loader") version "1.0.0"
+    id("com.android.application") version "9.3.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.4.20" apply false
 }
 ```
 
@@ -613,6 +629,8 @@ buildscript {
 # android/gradle/wrapper/gradle-wrapper.properties
 distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-bin.zip
 ```
+
+**Kotlin intégré (AGP 9) :** le template Flutter 3.50 garde `android.builtInKotlin=false` et `android.newDsl=false` dans `gradle.properties`. Migrer en retirant le plugin `kotlin-android` et le bloc `kotlinOptions` de `android/app/build.gradle.kts` (au profit de `kotlin { compilerOptions { … } }`), puis passer à `android.builtInKotlin=true` quand tous les plugins ont migré. Source : https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
 
 **Breaking AGP 9 :** `android.enableR8.fullMode=true` par défaut (proguard plus agressif) ; vérifier les règles de keep pour la réflexion.
 
@@ -674,6 +692,15 @@ import 'package:material_ui/material_ui.dart';
 - **Exemples de ce framework** : les exemples de code utilisent encore `package:flutter/material.dart` (qui compile toujours en 3.50, avec des avertissements de dépréciation). Dans un projet en Flutter 3.50+, lancer la commande `dart fix` ci-dessus sur le code généré plutôt que d'éditer chaque exemple.
 
 **Source :** https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
+
+### Monter de version Dart
+
+```bash
+dart migrate --dry-run   # Aperçu sans modification
+dart migrate --apply     # Appliquer
+```
+
+**Correctifs :** Flutter 3.50.4 ajoute la validation `Host`/`Origin`/`Sec-Fetch-Site` des outils de debug. Dart 3.14.5 (22/12/2026 : extraction des archives `pub`, `shelf_static`, DevTools) n'est pas encore embarqué par Flutter (3.50.4 = Dart 3.14.4) : suivre le prochain hotfix.
 
 ### Breaking changes Flutter 3.44, 3.47 et 3.50
 

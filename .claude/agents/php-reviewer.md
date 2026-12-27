@@ -202,8 +202,8 @@ $result = array_map('strtoupper', array_filter($items, fn($i) => $i !== ''));
 
 // BON : pipe operator PHP 8.5
 $result = $items
-    |> array_filter($$, fn($i) => $i !== '')
-    |> array_map('strtoupper', $$);
+    |> (fn(array $x) => array_filter($x, fn($i) => $i !== ''))
+    |> (fn(array $x) => array_map('strtoupper', $x));
 ```
 
 ```php
@@ -211,8 +211,8 @@ $result = $items
 $newOrder = clone $order;
 $newOrder->status = OrderStatus::CONFIRMED;
 
-// BON : clone with (PHP 8.5)
-$newOrder = clone $order with { status: OrderStatus::CONFIRMED };
+// BON : clone with (PHP 8.5) — proprietes readonly : l'appeler dans la classe
+$newOrder = clone($order, ['status' => OrderStatus::CONFIRMED]);
 ```
 
 ```php
@@ -235,6 +235,14 @@ $last = end($items);
 // BON : fonctions dediees PHP 8.5
 $first = array_first($items);
 $last = array_last($items);
+```
+
+```php
+// BON (PHP 8.6) : application partielle plutôt qu'une closure d'une ligne
+$trimSlashes = trim(?, '/');
+
+// BON (PHP 8.6) : clamp() plutôt que max(min())
+$page = clamp($page, 1, $maxPage);
 ```
 
 ### Conventions PER-CS 3.0
@@ -563,7 +571,7 @@ $orders = $repository->findAllWithItems(); // JOIN ou batch loading
 | **Pest** | Tests modernes, browser testing integre | Pest 5 (PHPUnit 13, Playwright via pest-plugin-browser) |
 | **Infection** | Mutation testing (MSI >= 80%) | v0.30+ |
 | **Deptrac** | Verification des dependances entre couches | v4.0+ |
-| **PHPat** | Tests d'architecture | v1.0+ |
+| **PHPat** | Tests d'architecture | v0.12+ |
 | **Rector** | Refactoring automatise, migration PHP 8.5 | Compatible PHP 8.5 |
 | **composer audit** | Audit de securite des dependances | Composer 2.9+ |
 | **Psalm** | Analyse statique complementaire | v7.0+ |

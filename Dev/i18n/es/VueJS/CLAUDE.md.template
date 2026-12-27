@@ -34,7 +34,7 @@ src/
 - **Estado**: Pinia stores
 - **Composables**: Prefijo `use`
 
-Ver `rules/02-architecture.md` para patrones detallados.
+Ver `.claude/references/vuejs/architecture.md` para patrones detallados.
 
 ### Reglas criticas
 
@@ -74,11 +74,10 @@ pnpm test:coverage   # Con cobertura
 | Contexto | Archivo |
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture.md` |
-| Estandares codigo | `rules/03-coding-standards.md` |
+| Arquitectura | `.claude/references/vuejs/architecture.md` |
+| Estandares codigo | `.claude/references/vuejs/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| State Management | `rules/13-state-management.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades del proyecto

@@ -363,6 +363,26 @@ const CartScreen = () => {
 };
 ```
 
+### useShallow — Varios campos sin re-renders inútiles
+
+Cuando un selector devuelve un **objeto o un array**, se crea una nueva referencia en cada llamada, lo que provoca un re-render aunque los valores no hayan cambiado. Usar `useShallow` de `zustand/shallow` para comparar de forma superficial.
+
+```typescript
+import { useShallow } from 'zustand/shallow';
+
+// ❌ Mal: devuelve un objeto nuevo en cada render → re-render sistemático
+const { nuts, honey } = useBearStore((state) => ({ nuts: state.nuts, honey: state.honey }));
+
+// ✅ Bien, opción 1: useShallow — comparación superficial del objeto devuelto
+const { nuts, honey } = useBearStore(
+  useShallow((state) => ({ nuts: state.nuts, honey: state.honey }))
+);
+
+// ✅ Bien, opción 2: selectores primitivos individuales (sin useShallow)
+const nuts = useBearStore((state) => state.nuts);
+const honey = useBearStore((state) => state.honey);
+```
+
 ### Patrón de Slices
 
 ```typescript

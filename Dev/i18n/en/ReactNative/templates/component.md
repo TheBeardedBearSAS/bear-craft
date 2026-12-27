@@ -35,7 +35,7 @@ import type { {{COMPONENT_NAME}}Props } from './{{COMPONENT_NAME}}.types';
  */
 export const {{COMPONENT_NAME}}: FC<{{COMPONENT_NAME}}Props> = ({
   prop1,
-  prop2,
+  prop2 = 'default value',
   onAction,
   style,
   children,
@@ -58,11 +58,6 @@ export const {{COMPONENT_NAME}}: FC<{{COMPONENT_NAME}}Props> = ({
       {children}
     </View>
   );
-};
-
-// Default props (if needed)
-{{COMPONENT_NAME}}.defaultProps = {
-  prop2: 'default value',
 };
 ```
 

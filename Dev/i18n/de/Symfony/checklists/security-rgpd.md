@@ -1,7 +1,7 @@
 # Checkliste: Sicherheit & DSGVO
 
 > **Sicherheitsaudit und DSGVO-Konformität** - Vor jedem Release zu prüfen
-> Referenz: `.claude/rules/07-security-rgpd.md`
+> Referenz: `.claude/references/symfony/security.md`
 
 ## Kontext Atoll Tourisme
 

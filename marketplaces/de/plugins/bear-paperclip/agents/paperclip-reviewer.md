@@ -35,14 +35,14 @@ Ich produziere kein generisches TypeScript-Feedback. Ich suche nach dem, was den
 ### Kritisch (Blocker)
 
 - Governance-Entscheidung (Budget-Check, Approval-Check, Permission-Check) innerhalb `adapters/**` — Blocker.
-- DB-Mutation ohne angrenzenden `activity.emit(...)`-Aufruf — Blocker.
-- Route-Datei (`routes.ts`) führt DB-Zugriff direkt aus — Blocker.
+- DB-Mutation ohne angrenzenden `logActivity(...)`-Aufruf — Blocker.
+- Routendatei (`server/src/routes/`), die die Mandantenprüfung (`assertCompanyAccess`) umgeht — Blocker.
 - Cross-Modul-Import, der die Service-API umgeht — Blocker.
 
 ### Major
 
-- Modul-Ordner fehlt eines von `routes.ts` / `service.ts` / `repository.ts`.
-- `shared/types/` enthält Runtime-Code (Funktionen, Klassen).
+- Feature-Modul, das die Schichtung `adapters → application → domain` verletzt (`pnpm check:module-boundaries`).
+- `packages/shared/src/types/` enthält Runtime-Code (Funktionen, Klassen).
 - Web-UI trifft Governance-Entscheidungen lokal (versteckt Buttons basierend auf Budget-Mathematik, die client-seitig statt über Server-Flag erfolgt).
 
 ### Minor
@@ -110,13 +110,13 @@ Ich produziere kein generisches TypeScript-Feedback. Ich suche nach dem, was den
 
 - Endpoint liest `companyId` aus Client-Payload.
 - Secret-Wert geloggt.
-- Adapter-Channel nicht signiert oder TLS < 1.3 in Prod-Config.
+- TLS < 1.3 in der Prod-Konfiguration.
 - Budget-Increment, das die Grenze stillschweigend überschreiten kann.
 
 ### Major
 
 - Fehlende CSP / HSTS / COOP / CORP-Header.
-- Passwörter mit schwächerem Hash als Argon2id gespeichert.
+- Passwörter mit einem schwächeren Hash als scrypt / Argon2id gespeichert.
 - `pnpm audit --audit-level=high` nicht in CI verdrahtet.
 
 ### Minor
@@ -128,7 +128,7 @@ Ich produziere kein generisches TypeScript-Feedback. Ich suche nach dem, was den
 ### Kritisch
 
 - Coverage-Schwellenwert fehlt oder unter 80% global gesenkt.
-- Adapter fehlt `contract.test.ts`.
+- Adapter ohne Tests.
 - Bug-Fix-Commit ohne neuen / modifizierten Test.
 
 ### Major

@@ -24,7 +24,7 @@ Scanner le code avec Bandit pour détecter les vulnérabilités :
 
 **Commande** : Exécuter `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install bandit && bandit -r /app -f json"`
 
-**Référence** : `rules/06-tooling.md` section "Security Analysis"
+**Référence** : `${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md` section "Security Analysis"
 
 ### Étape 2 : Détection de secrets
 
@@ -44,7 +44,7 @@ Rechercher les secrets et credentials dans le code :
 - `secret\s*=\s*["'][^"']+["']`
 - `token\s*=\s*["'][^"']+["']`
 
-**Référence** : `rules/03-coding-standards.md` section "Security Best Practices"
+**Référence** : `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` section "Security Best Practices"
 
 ### Étape 3 : Validation des entrées utilisateur
 
@@ -56,7 +56,7 @@ Vérifier la validation et sanitization des données :
 - [ ] Validation des types et formats
 - [ ] Limites sur la taille des inputs
 
-**Référence** : `rules/03-coding-standards.md` section "Input Validation"
+**Référence** : `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` section "Input Validation"
 
 ### Étape 4 : Dépendances et vulnérabilités
 
@@ -69,7 +69,7 @@ Analyser les dépendances pour vulnérabilités connues :
 
 **Commande** : Exécuter `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install pip-audit && pip-audit --requirement /app/requirements.txt"`
 
-**Référence** : `rules/06-tooling.md` section "Dependency Management"
+**Référence** : `${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md` section "Dependency Management"
 
 ### Étape 5 : Gestion des erreurs et logs
 
@@ -81,7 +81,7 @@ Contrôler la gestion sécurisée des erreurs :
 - [ ] Gestion appropriée des exceptions
 - [ ] Logging des événements de sécurité
 
-**Référence** : `rules/03-coding-standards.md` section "Error Handling"
+**Référence** : `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` section "Error Handling"
 
 ### Étape 6 : Authentification et Autorisation
 
@@ -93,7 +93,7 @@ Vérifier la sécurité de l'authentification :
 - [ ] Rate limiting sur les endpoints sensibles
 - [ ] Validation des permissions (RBAC/ABAC)
 
-**Référence** : `rules/02-architecture.md` section "Security Layer"
+**Référence** : `${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md` section "Security Layer"
 
 ### Étape 7 : Configuration et environnement
 
@@ -105,7 +105,7 @@ Analyser la configuration de sécurité :
 - [ ] .env.example documenté
 - [ ] DEBUG=False en production
 
-**Référence** : `rules/06-tooling.md` section "Environment Configuration"
+**Référence** : `${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md` section "Environment Configuration"
 
 ### Étape 8 : Injection et XSS
 
@@ -117,7 +117,7 @@ Vérifier la protection contre les injections :
 - [ ] Content-Security-Policy si application web
 - [ ] Sanitization des inputs HTML
 
-**Référence** : `rules/03-coding-standards.md` section "Security Best Practices"
+**Référence** : `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` section "Security Best Practices"
 
 ### Étape 9 : Calcul du score
 

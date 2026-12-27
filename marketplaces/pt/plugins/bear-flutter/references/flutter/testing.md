@@ -652,7 +652,7 @@ test-coverage: ## Testes com cobertura
 		'**/main.dart' \
 		-o coverage/lcov_cleaned.info
 	genhtml coverage/lcov_cleaned.info -o coverage/html
-	@echo "=� Relatorio de cobertura: coverage/html/index.html"
+	@echo "📊 Relatório de cobertura: coverage/html/index.html"
 
 test-coverage-check: test-coverage ## Verificar limite de cobertura
 	@COVERAGE=$$(lcov --summary coverage/lcov_cleaned.info | grep lines | awk '{print $$2}' | sed 's/%//'); \

@@ -26,7 +26,7 @@ lib/
 - Domain hat KEINE externen Abhaengigkeiten
 - Dependency Inversion fuer Testbarkeit
 
-Siehe `rules/02-architecture.md` fuer Muster.
+Siehe `.claude/references/flutter/architecture.md` fuer Muster.
 
 ### Kritische Regeln
 | Regel | Beschreibung |
@@ -65,12 +65,12 @@ make quality        # Alle Pruefungen
 | Kontext | Datei |
 |---------|-------|
 | Vor Aenderungen | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture.md` |
-| Code Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/flutter/architecture.md` |
+| Code Standards | `.claude/references/flutter/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testing | `rules/07-testing.md` |
 | Sicherheit | `rules/11-security.md` |
-| State Management | `rules/13-state-management.md` |
+| State Management | `.claude/references/flutter/state-management.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Projektspezifika

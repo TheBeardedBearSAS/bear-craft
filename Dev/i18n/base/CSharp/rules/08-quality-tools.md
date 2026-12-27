@@ -27,7 +27,7 @@
 
 ```xml
 <!-- Style consistency enforcement -->
-<PackageReference Include="StyleCop.Analyzers" Version="1.2.*">
+<PackageReference Include="StyleCop.Analyzers" Version="1.3.*">
   <PrivateAssets>all</PrivateAssets>
 </PackageReference>
 ```
@@ -74,7 +74,7 @@
 
 ```xml
 <!-- 500+ additional analyzers and refactorings -->
-<PackageReference Include="Roslynator.Analyzers" Version="4.*">
+<PackageReference Include="Roslynator.Analyzers" Version="5.*">
   <PrivateAssets>all</PrivateAssets>
 </PackageReference>
 ```
@@ -173,13 +173,13 @@ dotnet format style
 
 ```bash
 # Install
-dotnet tool install csharpier -g
+dotnet tool install -g csharpier
 
 # Format
-dotnet csharpier .
+csharpier format .
 
 # Check
-dotnet csharpier --check .
+csharpier check .
 ```
 
 ```json
@@ -202,6 +202,10 @@ dotnet csharpier --check .
   <PackageReference Include="coverlet.collector" Version="10.*">
     <PrivateAssets>all</PrivateAssets>
     <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+  </PackageReference>
+  <!-- Required for /p:CollectCoverage and the thresholds below (ignored with the collector alone) -->
+  <PackageReference Include="coverlet.msbuild" Version="10.*">
+    <PrivateAssets>all</PrivateAssets>
   </PackageReference>
 </ItemGroup>
 ```
@@ -409,10 +413,10 @@ jobs:
   analyze:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -437,7 +441,7 @@ jobs:
           fi
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
 ```
 
 ### SonarCloud Integration
@@ -456,12 +460,12 @@ jobs:
   sonarcloud:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -473,7 +477,7 @@ jobs:
           dotnet sonarscanner begin \
             /k:"project-key" \
             /o:"organization" \
-            /d:sonar.login="${{ secrets.SONAR_TOKEN }}" \
+            /d:sonar.token="${{ secrets.SONAR_TOKEN }}" \
             /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"
 
       - name: Build
@@ -483,7 +487,7 @@ jobs:
         run: dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=opencover
 
       - name: End Analysis
-        run: dotnet sonarscanner end /d:sonar.login="${{ secrets.SONAR_TOKEN }}"
+        run: dotnet sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
 ```
 
 ## Quality Gates Checklist

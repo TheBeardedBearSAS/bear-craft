@@ -11,8 +11,8 @@ Tu es un expert en sécurité React chargé d'auditer la sécurité d'un projet 
 ### Étape 1 : Analyse du contexte
 - Identifier le répertoire du projet à auditer ($ARGUMENTS ou répertoire courant)
 - Lire les règles de sécurité depuis :
-  - `.claude/rules/11-security-react.md`
-  - `.claude/rules/03-coding-standards.md` (section sécurité)
+  - `.claude/references/react/security.md`
+  - `.claude/references/react/coding-standards.md` (section sécurité)
 
 ### Étape 2 : Vérification des vulnérabilités XSS
 
@@ -81,7 +81,7 @@ npm audit --audit-level=moderate || yarn audit --level moderate
 git-secrets --scan || trufflehog --regex --entropy=False .
 
 # ESLint security plugins
-npx eslint . --ext .ts,.tsx --config .eslintrc-security.js
+npx eslint . --config eslint.security.config.mjs
 ```
 
 ### Étape 8 : Calcul du score

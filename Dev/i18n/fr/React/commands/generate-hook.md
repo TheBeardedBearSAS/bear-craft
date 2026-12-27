@@ -455,15 +455,16 @@ export function usePrefersReducedMotion(): boolean {
 
 ```typescript
 // src/hooks/{hookName}/{hookName}.test.ts
+import { vi, type Mock } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useDebounce } from './useDebounce';
 
 // Mock timers
-jest.useFakeTimers();
+vi.useFakeTimers();
 
 describe('useDebounce', () => {
   afterEach(() => {
-    jest.clearAllTimers();
+    vi.clearAllTimers();
   });
 
   it('returns initial value immediately', () => {
@@ -487,7 +488,7 @@ describe('useDebounce', () => {
 
     // Fast-forward time
     act(() => {
-      jest.advanceTimersByTime(500);
+      vi.advanceTimersByTime(500);
     });
 
     // Now value should be updated
@@ -506,7 +507,7 @@ describe('useDebounce', () => {
 
     // Should not throw
     act(() => {
-      jest.advanceTimersByTime(500);
+      vi.advanceTimersByTime(500);
     });
   });
 
@@ -523,7 +524,7 @@ describe('useDebounce', () => {
     });
 
     act(() => {
-      jest.advanceTimersByTime(500);
+      vi.advanceTimersByTime(500);
     });
 
     // Value should not have updated
@@ -562,7 +563,7 @@ describe('useDebounce', () => {
     expect(result.current.debouncedValue).toBe('initial');
 
     act(() => {
-      jest.advanceTimersByTime(500);
+      vi.advanceTimersByTime(500);
     });
 
     expect(result.current.debouncedValue).toBe('updated');
@@ -572,16 +573,16 @@ describe('useDebounce', () => {
 // Test for useFetch
 describe('useFetch', () => {
   beforeEach(() => {
-    global.fetch = jest.fn();
+    global.fetch = vi.fn();
   });
 
   afterEach(() => {
-    jest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   it('fetches data successfully', async () => {
     const mockData = { id: 1, name: 'Test' };
-    (global.fetch as jest.Mock).mockResolvedValue({
+    (global.fetch as Mock).mockResolvedValue({
       ok: true,
       json: () => Promise.resolve(mockData),
     });
@@ -602,7 +603,7 @@ describe('useFetch', () => {
   });
 
   it('handles fetch error', async () => {
-    (global.fetch as jest.Mock).mockRejectedValue(new Error('Network error'));
+    (global.fetch as Mock).mockRejectedValue(new Error('Network error'));
 
     const { result } = renderHook(() =>
       useFetch('https://api.example.com/data')

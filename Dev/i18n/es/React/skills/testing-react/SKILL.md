@@ -7,4 +7,4 @@ description: Estrategia de Testing React. Use when writing tests, reviewing test
 
 This skill provides guidelines and best practices.
 
-See ../../rules/07-testing-react.md for detailed documentation.
+See ../../references/react/testing.md for detailed documentation.

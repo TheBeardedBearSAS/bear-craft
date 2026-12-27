@@ -2,7 +2,7 @@
 
 ## MISIÓN
 
-Verificar cobertura de tests, tests de contrato de adaptador, forma de tests de integración e higiene de tests.
+Verificar la cobertura, los tests de los adaptadores, la forma de los tests de integración y la higiene de los tests.
 
 ## Procedimiento
 
@@ -10,15 +10,15 @@ Verificar cobertura de tests, tests de contrato de adaptador, forma de tests de 
 
 - [ ] Vitest configurado en raíz del workspace
 - [ ] Umbrales de cobertura ≥ 80 (líneas, funciones, statements), ≥ 75 (branches)
-- [ ] `pnpm test --coverage` completa y respeta los umbrales
+- [ ] `pnpm exec vitest run --coverage` completa y respeta los umbrales
 
 ### 2. Cobertura por área
 
 Ejecutar cobertura, luego reportar por área:
-- `server/src/modules/agents/` : objetivo ≥ 90%
-- `server/src/modules/approvals/` : objetivo ≥ 90%
-- `server/src/modules/costs/` : objetivo ≥ 90%
-- `adapters/**` : objetivo ≥ 85%
+- `server/src/services/agent*` : objetivo ≥ 90%
+- `server/src/services/approvals*` : objetivo ≥ 90%
+- `server/src/services/{costs,budgets}*` : objetivo ≥ 90%
+- `packages/adapters/**` : objetivo ≥ 85%
 - Otros módulos del servidor: ≥ 80%
 - `ui/` : ≥ 70%
 

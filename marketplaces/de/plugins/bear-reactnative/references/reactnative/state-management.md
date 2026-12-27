@@ -117,7 +117,7 @@ export const useCreateArticle = () => {
       queryClient.setQueryData(['article', newArticle.id], newArticle);
 
       // Navigate to new article
-      router.push(\`/article/\${newArticle.id}\`);
+      router.push(`/article/${newArticle.id}`);
     },
     onError: (error) => {
       console.error('Failed to create article:', error);
@@ -357,10 +357,30 @@ const CartScreen = () => {
   return (
     <View>
       <Text>Items: {itemCount}</Text>
-      <Text>Total: \${total}</Text>
+      <Text>Total: ${total}</Text>
     </View>
   );
 };
+```
+
+### useShallow — Mehrere Felder ohne unnötige Re-Renders
+
+Gibt ein Selektor ein **Objekt oder Array** zurück, entsteht bei jedem Aufruf eine neue Referenz – das löst ein Re-Render aus, auch wenn sich die Werte nicht geändert haben. `useShallow` aus `zustand/shallow` für einen flachen Vergleich verwenden.
+
+```typescript
+import { useShallow } from 'zustand/shallow';
+
+// ❌ Schlecht: liefert bei jedem Render ein neues Objekt → Re-Render bei jedem Mal
+const { nuts, honey } = useBearStore((state) => ({ nuts: state.nuts, honey: state.honey }));
+
+// ✅ Gut, Option 1: useShallow — flacher Vergleich des zurückgegebenen Objekts
+const { nuts, honey } = useBearStore(
+  useShallow((state) => ({ nuts: state.nuts, honey: state.honey }))
+);
+
+// ✅ Gut, Option 2: einzelne primitive Selektoren (ohne useShallow)
+const nuts = useBearStore((state) => state.nuts);
+const honey = useBearStore((state) => state.honey);
 ```
 
 ### Slices Pattern

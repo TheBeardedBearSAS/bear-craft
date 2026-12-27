@@ -64,7 +64,7 @@ cp /path/to/ReactNative/CLAUDE.md.template .claude/CLAUDE.md
 ### Technische Platzhalter
 
 ```markdown
-{{REACT_NATIVE_VERSION}}   → React Native-Version (z.B. "0.73")
+{{REACT_NATIVE_VERSION}}   → React Native-Version (z.B. "0.88")
 {{EXPO_SDK_VERSION}}       → Expo SDK-Version (z.B. "50")
 {{TYPESCRIPT_VERSION}}     → TypeScript-Version (z.B. "5.3")
 {{NODE_VERSION}}           → Node-Version (z.B. "18")
@@ -154,7 +154,7 @@ npm install react-hook-form zod
 # Dev Dependencies
 npm install --save-dev @types/react @types/react-native
 npm install --save-dev typescript
-npm install --save-dev eslint prettier
+npm install --save-dev eslint@^9 eslint-config-expo@~58.0.0 eslint-config-prettier prettier
 npm install --save-dev jest @testing-library/react-native
 npm install --save-dev husky lint-staged
 ```
@@ -171,7 +171,7 @@ npx tsc --init
 ### 3. Configure ESLint
 
 ```bash
-# .eslintrc.js erstellen
+# eslint.config.js erstellen
 # Konfiguration aus rules/08-quality-tools.md kopieren
 ```
 
@@ -238,7 +238,7 @@ npx husky init
 
 # 2. Konfiguration
 [ ] tsconfig.json konfiguriert (strict mode)
-[ ] .eslintrc.js konfiguriert
+[ ] eslint.config.js konfiguriert
 [ ] .prettierrc.js konfiguriert
 [ ] package.json scripts (lint, format, test)
 
@@ -362,7 +362,7 @@ Claude Code erkennt `.claude/CLAUDE.md` im Projekt automatisch.
 - Claude Code neu starten
 
 **ESLint-Fehler zu streng**:
-- `.eslintrc.js` an das Projekt anpassen
+- `eslint.config.js` an das Projekt anpassen
 - Ausnahmen in CLAUDE.md dokumentieren
 
 **Tests schlagen fehl**:

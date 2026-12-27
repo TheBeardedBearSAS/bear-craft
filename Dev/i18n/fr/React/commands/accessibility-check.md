@@ -26,7 +26,7 @@ Exemple : `/bear-react:accessibility-check AA` ou `/bear-react:accessibility-che
 
 ```bash
 # ESLint plugin
-npm install --save-dev eslint-plugin-jsx-a11y
+npm install --save-dev eslint-plugin-jsx-a11y-x
 
 # Test automatisé
 npm install --save-dev jest-axe @axe-core/react
@@ -38,23 +38,24 @@ npm install --save-dev @storybook/addon-a11y
 ### Étape 2 : Configuration ESLint
 
 ```javascript
-// .eslintrc.js
-module.exports = {
-  extends: [
-    'plugin:jsx-a11y/recommended',
-    // ou 'plugin:jsx-a11y/strict' pour plus de règles
-  ],
-  plugins: ['jsx-a11y'],
+// eslint.config.mjs
+import { defineConfig } from 'eslint/config';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
+
+export default defineConfig({
+  files: ['**/*.{jsx,tsx}'],
+  // ou jsxA11y.configs.strict pour plus de règles
+  extends: [jsxA11y.configs.recommended],
   rules: {
     // Règles personnalisées
-    'jsx-a11y/anchor-is-valid': [
+    'jsx-a11y-x/anchor-is-valid': [
       'error',
       {
         components: ['Link'],
         specialLink: ['to'],
       },
     ],
-    'jsx-a11y/label-has-associated-control': [
+    'jsx-a11y-x/label-has-associated-control': [
       'error',
       {
         labelComponents: ['Label'],
@@ -63,9 +64,9 @@ module.exports = {
         depth: 3,
       },
     ],
-    'jsx-a11y/no-autofocus': 'warn',
+    'jsx-a11y-x/no-autofocus': 'warn',
   },
-};
+});
 ```
 
 ### Étape 3 : Tests Automatisés
@@ -608,5 +609,5 @@ L'application n'a pas de lien "Aller au contenu principal".
 4. [ ] Rendre éléments cliquables accessibles
 5. [ ] Corriger les contrastes
 6. [ ] Ajouter lang="fr" au HTML
-7. [ ] Configurer eslint-plugin-jsx-a11y
+7. [ ] Configurer eslint-plugin-jsx-a11y-x
 ```

@@ -139,7 +139,7 @@ mypy 2.0 (mai 2026) introduit des changements de défauts et le parallélisme :
 **mypy 2.1 à 2.4 :** depuis 2.4, le parseur natif (basé sur Ruff) est activé par défaut (retour possible avec `--no-native-parser`, suppression de l'ancien parseur prévue début 2027 ; les commentaires de type des variables de `for`/`with` sont ignorés) et le parallélisme n'est plus expérimental (`-n auto` ou `--num-workers N`, ou `num_workers = "auto"` dans `[tool.mypy]` ; il exige le parseur natif ; défaut prévu dans une version future). mypy 2.4 gère Python 3.15 (`sentinel`, imports paresseux).
 
 **Migration depuis mypy 1.x :**
-1. Mettre à jour `mirrors-mypy` en `v2.4.0` dans `.pre-commit-config.yaml`
+1. Mettre à jour `mirrors-mypy` en `v2.5.0` dans `.pre-commit-config.yaml`
 2. Lancer `mypy --num-workers 4 src/` et corriger les nouvelles erreurs
 3. Si besoin de l'ancien comportement de redéfinition : utiliser `--allow-redefinition-old`
 
@@ -169,7 +169,6 @@ show_column_numbers = true
 # Plugins
 plugins = [
     "pydantic.mypy",
-    "sqlalchemy.ext.mypy.plugin",
 ]
 
 # Per-module overrides
@@ -230,6 +229,7 @@ python_files = ["test_*.py", "*_test.py"]
 python_functions = ["test_*"]
 python_classes = ["Test*"]
 asyncio_mode = "auto"  # "strict" pour projets mixtes sync/async
+asyncio_default_fixture_loop_scope = "function"
 addopts = [
     "-v",
     "--strict-markers",
@@ -293,16 +293,17 @@ pre-commit install
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # ruff lint (remplace flake8 + isort) + ruff format (remplace black)
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
+        files: ^src/
         additional_dependencies:
           - types-requests
           - pydantic
@@ -322,7 +323,7 @@ repos:
         args: ['--branch', 'main', '--branch', 'master']
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.20.1
+    rev: v4.21.1
     hooks:
       - id: commitizen
         stages: [commit-msg]
@@ -376,13 +377,13 @@ skips = ["*_test.py", "test_*.py"]
 
 ```bash
 # Run security scan
-bandit -r src/
+bandit -c pyproject.toml -r src/
 
 # Output to file
-bandit -r src/ -f json -o bandit-report.json
+bandit -c pyproject.toml -r src/ -f json -o bandit-report.json
 
 # Severity filter
-bandit -r src/ -ll  # Only medium and high
+bandit -c pyproject.toml -r src/ -ll  # Only medium and high
 ```
 
 ## Coverage.py - Code Coverage
@@ -508,10 +509,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.14'
           cache: 'pip'
@@ -531,13 +532,13 @@ jobs:
         run: mypy src/
 
       - name: Security check with Bandit
-        run: bandit -r src/
+        run: bandit -c pyproject.toml -r src/
 
       - name: Test with pytest
         run: pytest --cov=src --cov-report=xml
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: coverage.xml
 ```
@@ -567,7 +568,7 @@ coverage:
 	open htmlcov/index.html
 
 security:
-	bandit -r src/
+	bandit -c pyproject.toml -r src/
 
 clean:
 	rm -rf .pytest_cache .mypy_cache .ruff_cache htmlcov .coverage

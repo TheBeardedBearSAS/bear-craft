@@ -74,7 +74,7 @@ const handleSubmit = (email: string) => {
 // ✅ GUT - Validierung mit Zod
 import { z } from 'zod';
 
-const emailSchema = z.string().email().max(255);
+const emailSchema = z.email().max(255);
 
 const handleSubmit = (email: string) => {
   const result = emailSchema.safeParse(email);
@@ -302,33 +302,34 @@ const UserProfile = () => {
 // Frontend: Immer parametrisierte Abfragen im Backend verwenden
 // ✅ GUT - Zod-Validierung vor dem Senden
 const userSchema = z.object({
-  email: z.string().email(),
+  email: z.email(),
   name: z.string().max(100).regex(/^[a-zA-Z\s]+$/),
 });
 ```
 
 ## ESLint-Sicherheitsregeln
 
-```json
-// .eslintrc.json
-{
-  "plugins": ["security"],
-  "extends": ["plugin:security/recommended"],
-  "rules": {
-    "security/detect-object-injection": "warn",
-    "security/detect-non-literal-regexp": "warn",
-    "security/detect-unsafe-regex": "error",
-    "security/detect-buffer-noassert": "error",
-    "security/detect-child-process": "error",
-    "security/detect-disable-mustache-escape": "error",
-    "security/detect-eval-with-expression": "error",
-    "security/detect-no-csrf-before-method-override": "error",
-    "security/detect-non-literal-fs-filename": "error",
-    "security/detect-non-literal-require": "error",
-    "security/detect-possible-timing-attacks": "error",
-    "security/detect-pseudoRandomBytes": "error"
+```javascript
+// eslint.config.mjs
+import { defineConfig } from 'eslint/config';
+import security from 'eslint-plugin-security';
+
+export default defineConfig(security.configs.recommended, {
+  rules: {
+    'security/detect-object-injection': 'warn',
+    'security/detect-non-literal-regexp': 'warn',
+    'security/detect-unsafe-regex': 'error',
+    'security/detect-buffer-noassert': 'error',
+    'security/detect-child-process': 'error',
+    'security/detect-disable-mustache-escape': 'error',
+    'security/detect-eval-with-expression': 'error',
+    'security/detect-no-csrf-before-method-override': 'error',
+    'security/detect-non-literal-fs-filename': 'error',
+    'security/detect-non-literal-require': 'error',
+    'security/detect-possible-timing-attacks': 'error',
+    'security/detect-pseudoRandomBytes': 'error'
   }
-}
+});
 ```
 
 ## Sicherheits-Checkliste

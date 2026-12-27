@@ -11,34 +11,34 @@ argument-hint: [agent-name]
 
 ## MISSAO
 
-Produzir um payload bem-formado para contratar um agente Paperclip. Paperclip **não** contrata agentes de um arquivo `.yaml` via CLI (verificado no código da CLI em v2026.1214.0) — a contratação acontece através do dashboard, `paperclipai agent hire --payload-json '<json>'` ou `POST /companies/:companyId/agents`. Este comando rascunha o payload JSON e guia o operador atraves do preenchimento.
+Produzir um payload bem-formado para contratar um agente Paperclip. Paperclip **não** contrata agentes de um arquivo `.yaml` via CLI (verificado no código da CLI em v2026.1221.0) — a contratação acontece através do dashboard, `paperclipai agent hire --payload-json '<json>'` ou `POST /api/companies/:companyId/agents`. Este comando rascunha o payload JSON e guia o operador atraves do preenchimento.
 
 ## Procedimento
 
 ### 1. Coletar entradas (interativo)
 
-Pergunte em ordem:
-- `companyId` alvo (deve existir — veja `/bear-paperclip:setup-company` ou `paperclipai company list`)
-- `adapterType` — um dos tipos registrados (ex. `claude_local`, `codex_local`, `gemini_local`, `cursor`, `opencode_local`, `pi_local`). O `agentConfigurationDoc` do adapter escolhido informa quais sub-campos sao aceitos.
-- Nome exibicao agente (`$1`)
-- Papel / titulo (ex. "Engenheiro TypeScript Senior")
-- Goal para associar (opcional; obtenha de `paperclipai company get <companyId>`)
-- Model id (deve estar na lista `models` do adapter)
-- Orcamento (tokens, opcional; defina um limite **rigido** se voce quer aplicacao)
-- Configuracao especifica adapter: `cwd`, `model`, `extraArgs`, `env`, `workspaceStrategy`, `timeoutSec`, `graceSec`, e quaisquer flags especificos adapter (ex. `dangerouslySkipPermissions` para `claude_local`)
+Pergunte nesta ordem:
+- `companyId` de destino (precisa existir — veja `/bear-paperclip:setup-company` ou `paperclipai company list`)
+- `adapterType` — um tipo registrado (ex.: `claude_local`, `codex_local`, `gemini_local`, `cursor`, `opencode_local`, `pi_local`). O `agentConfigurationDoc` do adaptador lista os subcampos aceitos.
+- Nome do agente (`$1`)
+- `role` — um entre `ceo`, `cto`, `cmo`, `cfo`, `security`, `engineer`, `designer`, `pm`, `qa`, `devops`, `researcher`, `general`
+- `title` e `capabilities` (texto livre, opcionais)
+- Id do modelo (precisa estar na lista `models` do adaptador)
+- `budgetMonthlyCents` (inteiro, centavos por mês civil; `0` ou omitido = sem orçamento; um valor positivo exige um usuário board)
+- Configuração específica do adaptador: `cwd`, `model`, `extraArgs`, `env`, `workspaceStrategy`, `timeoutSec`, `graceSec` e suas opções próprias (ex.: `dangerouslySkipPermissions` para `claude_local`)
 
 ### 2. Emitir o payload
 
 ```json
 {
   "name": "{{AGENT_NAME}}",
-  "displayName": "{{DISPLAY_NAME}}",
   "role": "{{ROLE}}",
-  "goalId": "{{GOAL_ID_OR_NULL}}",
+  "title": "{{TITLE}}",
+  "capabilities": "{{CAPABILITIES}}",
   "adapterType": "{{ADAPTER_TYPE}}",
   "adapterConfig": {
     "model": "{{MODEL_ID}}",
-    "cwd": "{{CWD_OR_NULL}}",
+    "cwd": "{{CWD}}",
     "timeoutSec": 900,
     "graceSec": 15,
     "extraArgs": [],
@@ -48,13 +48,11 @@ Pergunte em ordem:
       "baseRef": "main"
     }
   },
-  "budget": {
-    "tokens": {{TOKEN_BUDGET_OR_NULL}}
-  }
+  "budgetMonthlyCents": {{BUDGET_MONTHLY_CENTS}}
 }
 ```
 
-> **Verifique o shape real.** Antes de POST, abra `server/src/routes/agents.ts` (ou a spec OpenAPI servida pela instancia) para confirmar o schema exato — o acima reflete o que foi observado em v2026.609.0 mas nomes de campos podem evoluir.
+> **Schema:** `createAgentSchema` / `createAgentHireSchema` em `packages/shared/src/validators/agent.ts` (verificado na v2026.1221.0). Chaves desconhecidas são descartadas sem erro: um campo de orçamento escrito errado cria um agente sem orçamento.
 
 ### 3. Enviar
 
@@ -63,7 +61,8 @@ Pergunte em ordem:
 **B — API:**
 ```bash
 paperclipai agent list -C <companyId>                      # confirme que a empresa e acessivel
-curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
+curl -X POST "http://localhost:3100/api/companies/<companyId>/agent-hires" \
+  -H "Origin: http://localhost:3100" \
   -H "Content-Type: application/json" \
   -H "Cookie: <session cookie do dashboard>" \
   -d @./agent-hire.json
@@ -76,14 +75,14 @@ curl -X POST "http://localhost:3100/companies/<companyId>/agents" \
 ```bash
 paperclipai agent list -C <companyId>
 paperclipai agent get <agentId>
-paperclipai activity list -C <companyId>       # procure 'agent.hired'
+paperclipai activity list -C <companyId>       # procure 'agent.hire_created'
 ```
 
 ## Checklist pos-rascunho
 
 - [ ] `adapterType` corresponde a um adapter atualmente registrado
 - [ ] `model` existe na lista `models` desse adapter
-- [ ] Orcamento definido como inteiro positivo quando aplicacao e desejada
+- [ ] `budgetMonthlyCents` como inteiro positivo quando a aplicação é desejada
 - [ ] Config especifico adapter passa o validador proprio do adapter (o dashboard rejeitara se nao)
 - [ ] Sem valores secret inline — use refs secret onde o adapter suporta
 

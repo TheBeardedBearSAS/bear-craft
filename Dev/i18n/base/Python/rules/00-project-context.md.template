@@ -20,7 +20,7 @@
 - **Cache** : {{CACHE}} (Redis/Memcached)
 - **Queue/Tasks** : {{TASK_QUEUE}} (Celery/RQ/arq)
 - **Testing** : pytest, pytest-cov, pytest-mock
-- **Linting/Formatting** : ruff, mypy, black, isort
+- **Linting/Formatting** : ruff (lint + format), mypy
 
 ## Architecture
 

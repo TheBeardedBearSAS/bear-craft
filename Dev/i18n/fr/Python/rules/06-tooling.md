@@ -17,21 +17,19 @@ authors = ["Your Name <you@example.com>"]
 
 [tool.poetry.dependencies]
 python = "^3.14"
-fastapi = "^0.104.0"
-sqlalchemy = "^2.0.0"
-pydantic = "^2.5.0"
-redis = "^5.0.0"
-celery = "^5.3.0"
+fastapi = "^0.168.0"
+sqlalchemy = {extras = ["asyncio"], version = "^2.1.0"}
+pydantic = "^2.14.0"
+redis = "^8.0.0"
+celery = "^5.7.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.0"
-pytest-cov = "^6.0.0"
-pytest-mock = "^3.12.0"
-ruff = "^0.15.0"
-mypy = "^1.7.0"
-black = "^23.11.0"
-isort = "^5.12.0"
-bandit = "^1.7.5"
+pytest-cov = "^7.0.0"
+pytest-mock = "^3.17.0"
+ruff = "^0.17.0"
+mypy = "^2.5.0"
+bandit = "^1.9.0"
 
 [build-system]
 requires = ["poetry-core"]
@@ -50,8 +48,9 @@ poetry add --group dev pytest  # Ajouter une dépendance dev
 poetry remove requests     # Supprimer une dépendance
 poetry update              # Mettre à jour les dépendances
 poetry lock                # Générer poetry.lock
-poetry shell               # Activer l'environnement virtuel
+eval $(poetry env activate)  # Activer l'environnement virtuel
 poetry run python script.py  # Exécuter un script
+poetry self add poetry-plugin-export  # Requis pour export (Poetry 2.0+)
 poetry export -f requirements.txt --output requirements.txt  # Export requirements
 ```
 
@@ -85,14 +84,14 @@ eval "$(pyenv init -)"
 eval "$(pyenv virtualenv-init -)"
 
 # Commandes
-pyenv install 3.11.6      # Installer Python 3.11.6
+pyenv install 3.14.11      # Installer Python 3.14.11
 pyenv versions            # Lister versions installées
-pyenv global 3.11.6       # Version globale
-pyenv local 3.11.6        # Version pour projet (créé .python-version)
-pyenv shell 3.11.6        # Version pour session shell
+pyenv global 3.14.11       # Version globale
+pyenv local 3.14.11        # Version pour projet (créé .python-version)
+pyenv shell 3.14.11        # Version pour session shell
 
 # Créer virtual env
-pyenv virtualenv 3.11.6 myproject
+pyenv virtualenv 3.14.11 myproject
 pyenv activate myproject
 pyenv deactivate
 ```
@@ -114,14 +113,14 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Install poetry
-RUN pip install poetry==1.7.1
+RUN pip install poetry==2.5.3
 
 # Copy dependency files
 COPY pyproject.toml poetry.lock ./
 
 # Install dependencies (without dev dependencies for prod)
 RUN poetry config virtualenvs.create false \
-    && poetry install --no-dev --no-interaction --no-ansi
+    && poetry install --without dev --no-root --no-interaction --no-ansi
 
 # Copy application
 COPY src/ ./src/
@@ -142,13 +141,13 @@ RUN apt-get update && apt-get install -y \
     make \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install poetry==1.7.1
+RUN pip install poetry==2.5.3
 
 COPY pyproject.toml poetry.lock ./
 
 # Install ALL dependencies (including dev)
 RUN poetry config virtualenvs.create false \
-    && poetry install --no-interaction --no-ansi
+    && poetry install --no-root --no-interaction --no-ansi
 
 COPY . .
 
@@ -274,9 +273,6 @@ test-e2e: ## Tests end-to-end
 test-cov: ## Tests avec couverture
 	$(PYTEST) tests/ -v --cov=src --cov-report=html --cov-report=term
 
-test-watch: ## Tests en mode watch
-	$(PYTEST) tests/ -v --watch
-
 # Qualité de code
 lint: ## Linting avec ruff
 	$(DOCKER_EXEC) ruff check src/ tests/
@@ -284,13 +280,13 @@ lint: ## Linting avec ruff
 lint-fix: ## Linting avec auto-fix
 	$(DOCKER_EXEC) ruff check --fix src/ tests/
 
-format: ## Formatage avec black + isort
-	$(DOCKER_EXEC) black src/ tests/
-	$(DOCKER_EXEC) isort src/ tests/
+format: ## Formatage avec ruff
+	$(DOCKER_EXEC) ruff format src/ tests/
+	$(DOCKER_EXEC) ruff check --fix --select I src/ tests/
 
 format-check: ## Vérifie le formatage
-	$(DOCKER_EXEC) black --check src/ tests/
-	$(DOCKER_EXEC) isort --check-only src/ tests/
+	$(DOCKER_EXEC) ruff format --check src/ tests/
+	$(DOCKER_EXEC) ruff check --select I src/ tests/
 
 type-check: ## Vérification des types avec mypy
 	$(DOCKER_EXEC) mypy src/
@@ -299,7 +295,7 @@ security-check: ## Analyse de sécurité avec bandit
 	$(DOCKER_EXEC) bandit -r src/ -ll
 
 deps-audit: ## Audit des dépendances
-	$(POETRY) audit
+	$(DOCKER_EXEC) sh -c "pip install pip-audit && pip-audit"
 
 quality: lint type-check security-check ## Tous les checks de qualité
 
@@ -358,26 +354,18 @@ repos:
       - id: debug-statements
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix, --exit-non-zero-on-fix]
-
-  - repo: https://github.com/psf/black
-    rev: 26.12.0
-    hooks:
-      - id: black
-
-  - repo: https://github.com/pycqa/isort
-    rev: 9.0.2
-    hooks:
-      - id: isort
+      - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
-        additional_dependencies: [pydantic, sqlalchemy]
+        files: ^src/
+        additional_dependencies: [pydantic, 'sqlalchemy>=2.1']
 
   - repo: https://github.com/PyCQA/bandit
     rev: 1.9.4
@@ -440,7 +428,7 @@ select = [
 ]
 
 ignore = [
-    "E501",  # line too long (géré par black)
+    "E501",  # line too long (géré par ruff format)
     "PLR0913",  # too many arguments
 ]
 
@@ -455,45 +443,7 @@ ignore = [
 # Commandes
 ruff check .              # Check
 ruff check --fix .        # Fix auto
-ruff format .             # Format (comme black)
-```
-
-### Black
-
-```toml
-# pyproject.toml
-[tool.black]
-line-length = 88
-target-version = ['py314']
-include = '\.pyi?$'
-```
-
-```bash
-# Commandes
-black src/ tests/         # Format
-black --check src/        # Check seulement
-black --diff src/         # Voir les changements
-```
-
-### isort
-
-```toml
-# pyproject.toml
-[tool.isort]
-profile = "black"
-line_length = 88
-multi_line_output = 3
-include_trailing_comma = true
-force_grid_wrap = 0
-use_parentheses = true
-ensure_newline_before_comments = true
-```
-
-```bash
-# Commandes
-isort src/ tests/         # Sort imports
-isort --check src/        # Check seulement
-isort --diff src/         # Voir les changements
+ruff format .             # Format (remplace Black et, avec la règle I, isort)
 ```
 
 ## Type Checking
@@ -537,11 +487,11 @@ mypy --install-types      # Installer stubs manquants
 
 ### Bandit
 
-```yaml
+```ini
 # .bandit
 [bandit]
-exclude_dirs = ["/tests", "/scripts"]
-skips = ["B101", "B601"]
+exclude = /tests,/scripts
+skips = B101,B601
 ```
 
 ```bash
@@ -600,10 +550,10 @@ jobs:
           - 6379:6379
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: '3.14'
 
@@ -632,9 +582,9 @@ jobs:
           poetry run pytest tests/ -v --cov=src --cov-report=xml
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
         with:
-          file: ./coverage.xml
+          files: ./coverage.xml
 ```
 
 ## Configuration Complète
@@ -651,38 +601,28 @@ authors = ["Author <author@example.com>"]
 
 [tool.poetry.dependencies]
 python = "^3.14"
-fastapi = "^0.104.0"
-uvicorn = {extras = ["standard"], version = "^0.24.0"}
-sqlalchemy = "^2.0.0"
-alembic = "^1.12.0"
-pydantic = "^2.5.0"
-pydantic-settings = "^2.1.0"
-asyncpg = "^0.29.0"
-redis = "^5.0.0"
-celery = "^5.3.0"
-python-jose = {extras = ["cryptography"], version = "^3.3.0"}
-passlib = {extras = ["bcrypt"], version = "^1.7.4"}
-python-multipart = "^0.0.6"
+fastapi = "^0.168.0"
+uvicorn = {extras = ["standard"], version = "^0.58.0"}
+sqlalchemy = {extras = ["asyncio"], version = "^2.1.0"}
+alembic = "^1.20.0"
+pydantic = "^2.14.0"
+pydantic-settings = "^2.16.0"
+asyncpg = "^0.32.0"
+redis = "^8.0.0"
+celery = "^5.7.0"
+pyjwt = {extras = ["crypto"], version = "^2.13.0"}
+pwdlib = {extras = ["argon2"], version = "^0.4.0"}
+python-multipart = "^0.0.32"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.0"
-pytest-cov = "^6.0.0"
-pytest-mock = "^3.12.0"
-pytest-asyncio = "^0.21.0"
-ruff = "^0.15.0"
-mypy = "^1.7.0"
-black = "^23.11.0"
-isort = "^5.12.0"
-bandit = "^1.7.5"
-pre-commit = "^3.5.0"
-
-[tool.black]
-line-length = 88
-target-version = ['py314']
-
-[tool.isort]
-profile = "black"
-line_length = 88
+pytest-cov = "^7.0.0"
+pytest-mock = "^3.17.0"
+pytest-asyncio = "^1.5.0"
+ruff = "^0.17.0"
+mypy = "^2.5.0"
+bandit = "^1.9.0"
+pre-commit = "^4.7.0"
 
 [tool.mypy]
 python_version = "3.14"
@@ -723,8 +663,7 @@ build-backend = "poetry.core.masonry.api"
 - [ ] Makefile avec commandes Docker
 - [ ] Pre-commit hooks configurés
 - [ ] Ruff pour linting
-- [ ] Black pour formatting
-- [ ] isort pour imports
+- [ ] ruff format pour le formatage et les imports
 - [ ] mypy pour type checking
 - [ ] Bandit pour sécurité
 - [ ] CI/CD configuré (GitHub Actions)

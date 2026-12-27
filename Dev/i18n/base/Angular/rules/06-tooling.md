@@ -136,48 +136,10 @@ package-lock.json
 ### ESLint Configuration
 
 ```bash
-ng add @angular-eslint/schematics
+ng add angular-eslint
 ```
 
-**eslint.config.js**
-```javascript
-import angular from '@angular-eslint/eslint-plugin';
-import angularTemplate from '@angular-eslint/eslint-plugin-template';
-import typescript from '@typescript-eslint/eslint-plugin';
-import parser from '@typescript-eslint/parser';
-import templateParser from '@angular-eslint/template-parser';
-
-export default [
-  {
-    files: ['**/*.ts'],
-    languageOptions: {
-      parser,
-      parserOptions: {
-        project: './tsconfig.json'
-      }
-    },
-    plugins: {
-      '@typescript-eslint': typescript,
-      '@angular-eslint': angular
-    },
-    rules: {
-      '@angular-eslint/prefer-on-push-component-change-detection': 'warn',
-      '@angular-eslint/prefer-standalone': 'error',
-      '@angular-eslint/use-lifecycle-interface': 'error',
-      '@typescript-eslint/no-explicit-any': 'error'
-    }
-  },
-  {
-    files: ['**/*.html'],
-    languageOptions: { parser: templateParser },
-    plugins: { '@angular-eslint/template': angularTemplate },
-    rules: {
-      '@angular-eslint/template/prefer-control-flow': 'error',
-      '@angular-eslint/template/use-track-by-function': 'warn'
-    }
-  }
-];
-```
+This installs ESLint 10 and generates a flat `eslint.config.js` with the recommended TypeScript, template and accessibility rules; `ng lint` runs it. Full project configuration (RxJS, NgRx): see the coding standards. `eslint-plugin-rxjs` only supports ESLint 8 and `eslint-plugin-ngrx` is deprecated: use `eslint-plugin-rxjs-x` and `@ngrx/eslint-plugin`.
 
 ### Stylelint Configuration
 
@@ -202,7 +164,26 @@ npm install -D stylelint stylelint-config-standard-scss stylelint-order
 
 ## Testing Tools
 
-### Vitest (Recommended for Angular 22+)
+### Vitest with `@angular/build:unit-test` (CLI default)
+
+`ng new` configures this builder; it needs `vitest` and `jsdom` only, and `@vitest/coverage-v8` for coverage.
+
+```json
+// angular.json, architect
+"test": {
+  "builder": "@angular/build:unit-test",
+  "options": {
+    "coverageThresholds": { "lines": 80, "functions": 80, "branches": 75, "statements": 80 }
+  }
+}
+```
+
+```bash
+npm install -D @vitest/coverage-v8
+ng test --no-watch --coverage
+```
+
+### Vitest through AnalogJS (alternative, when you need a `vite.config.ts`)
 
 ```bash
 npm install -D vitest @analogjs/vitest-angular jsdom @vitest/coverage-v8
@@ -239,7 +220,14 @@ setupTestBed({ zoneless: true });
 ### Jest (Alternative)
 
 ```bash
-npm install -D jest @types/jest jest-preset-angular
+npm install -D jest @types/jest jest-preset-angular jest-environment-jsdom
+```
+
+**setup-jest.ts**
+```typescript
+import { setupZonelessTestEnv } from 'jest-preset-angular/setup-env/zoneless';
+
+setupZonelessTestEnv();
 ```
 
 **jest.config.js**
@@ -312,6 +300,7 @@ npm install @ngrx/signals
 ```
 
 ```typescript
+import { computed } from '@angular/core';
 import { signalStore, withState, withComputed, withMethods, patchState } from '@ngrx/signals';
 
 type UsersState = {
@@ -362,24 +351,56 @@ export const appConfig = {
 
 ## Forms
 
-### Reactive Forms Setup
+### Signal Forms (stable, Angular 22)
+
+No provider is needed: import `FormField` (the `[formField]` directive) in the component. The API lives in `@angular/forms/signals` (public API since 22.0.0).
 
 ```typescript
-// app.config.ts
-import { provideFormsModule } from '@angular/forms';
+import { Component, signal } from '@angular/core';
+import { email, form, FormField, required } from '@angular/forms/signals';
 
-export const appConfig = {
-  providers: [
-    // For template-driven forms
-    provideFormsModule()
-  ]
-};
+interface LoginData {
+  email: string;
+  password: string;
+}
+
+@Component({
+  selector: 'app-login',
+  imports: [FormField],
+  template: `
+    <form (submit)="onSubmit($event)">
+      <input type="email" [formField]="loginForm.email" />
+      <input type="password" [formField]="loginForm.password" />
+      <button type="submit">Log in</button>
+    </form>
+  `
+})
+export class LoginComponent {
+  loginModel = signal<LoginData>({ email: '', password: '' });
+
+  loginForm = form(this.loginModel, (schemaPath) => {
+    required(schemaPath.email, { message: 'Email is required' });
+    email(schemaPath.email, { message: 'Enter a valid email address' });
+    required(schemaPath.password, { message: 'Password is required' });
+  });
+
+  onSubmit(event: Event): void {
+    event.preventDefault();
+    console.log(this.loginModel());
+  }
+}
 ```
 
-### Typed Forms
+Source: https://angular.dev/essentials/signal-forms
+
+> For template-driven forms, import `FormsModule` in the component; for Reactive Forms, import `ReactiveFormsModule`.
+
+### Typed Reactive Forms (existing applications)
+
+Reactive Forms remain supported (interop through `SignalFormControl`); prefer Signal Forms for new code.
 
 ```typescript
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 interface UserForm {
   name: FormControl<string>;
@@ -387,7 +408,10 @@ interface UserForm {
   age: FormControl<number | null>;
 }
 
-@Component({...})
+@Component({
+  imports: [ReactiveFormsModule],
+  // ...
+})
 export class UserFormComponent {
   private fb = inject(FormBuilder);
 
@@ -401,12 +425,11 @@ export class UserFormComponent {
 
 ## Build and Bundle Analysis
 
-### Bundle Analyzer
+### esbuild Bundle Analyzer
 
 ```bash
-npm install -D webpack-bundle-analyzer
 ng build --stats-json
-npx webpack-bundle-analyzer dist/my-app/stats.json
+# Upload dist/my-app/browser-stats.json to https://esbuild.github.io/analyze/
 ```
 
 ### Source Map Explorer
@@ -414,7 +437,7 @@ npx webpack-bundle-analyzer dist/my-app/stats.json
 ```bash
 npm install -D source-map-explorer
 ng build --source-map
-npx source-map-explorer dist/my-app/main.*.js
+npx source-map-explorer 'dist/my-app/browser/main-*.js' --no-border-checks
 ```
 
 ## Dev Tools
@@ -483,10 +506,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -504,9 +527,9 @@ jobs:
         run: npm run build:prod
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
-          file: ./coverage/lcov.info
+          files: ./coverage/lcov.info
 ```
 
 ## Summary
@@ -521,5 +544,5 @@ Essential Angular tooling:
 | Vitest/Jest | Unit testing |
 | Playwright | E2E testing |
 | NgRx/Signals | State management |
-| Webpack Bundle Analyzer | Bundle analysis |
+| esbuild Bundle Analyzer | Bundle analysis |
 | Angular DevTools | Debugging |

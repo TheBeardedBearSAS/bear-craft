@@ -759,11 +759,6 @@ final class EncryptedTextType extends Type
         return EncryptedData::fromEncrypted($value);
     }
 
-    public function getName(): string
-    {
-        return 'encrypted_text';
-    }
-
     public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
         return $platform->getClobTypeDeclarationSQL($column);

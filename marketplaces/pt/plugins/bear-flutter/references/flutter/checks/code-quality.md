@@ -16,7 +16,7 @@ Você é um especialista Flutter responsável por auditar a qualidade do código
 
 - [ ] Identificar todos os arquivos Dart do projeto
 - [ ] Analisar o arquivo `analysis_options.yaml`
-- [ ] Referenciar as regras de `/rules/03-coding-standards.md`
+- [ ] Referenciar as regras de `/${CLAUDE_PLUGIN_ROOT}/references/flutter/coding-standards.md`
 - [ ] Referenciar os princípios de `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md`
 - [ ] Verificar a configuração do linter
 

@@ -17,7 +17,8 @@ WORKDIR /app
 
 # Imagem de desenvolvimento usada pelo compose.yaml, nunca distribuída
 FROM chef AS dev
-RUN cargo install bacon --locked
+RUN rustup component add rustfmt clippy llvm-tools-preview
+RUN cargo install bacon cargo-nextest cargo-llvm-cov cargo-deny cargo-audit cargo-mutants --locked
 RUN cargo install sqlx-cli --locked --no-default-features --features rustls,postgres
 
 FROM chef AS planner
@@ -25,9 +26,6 @@ COPY . .
 RUN cargo chef prepare --recipe-path recipe.json
 
 FROM chef AS builder
-RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y pkg-config libssl-dev && \
-    rm -rf /var/lib/apt/lists/*
 COPY --from=planner /app/recipe.json recipe.json
 # Compila apenas as dependências: em cache até Cargo.toml / Cargo.lock mudarem
 RUN cargo chef cook --release --recipe-path recipe.json
@@ -92,7 +90,7 @@ volumes:
   pgdata:
 ```
 
-Os volumes nomeados para o registry e para o `target/` mantêm as recompilações incrementais dentro do container. Ajuste a imagem e a versão do banco de dados à escolha real do projeto. A imagem de desenvolvimento (estágio `dev`) fornece `bacon` e `sqlx-cli`.
+Os volumes nomeados para o registry e para o `target/` mantêm as recompilações incrementais dentro do container. Ajuste a imagem e a versão do banco de dados à escolha real do projeto. A imagem de desenvolvimento (estágio `dev`) fornece `bacon`, `sqlx-cli`, `cargo-nextest`, `cargo-llvm-cov`, `cargo-deny`, `cargo-audit` e `cargo-mutants`.
 
 ---
 
@@ -125,10 +123,11 @@ rust-version = "1.100"
 ```
 
 - Fixe uma versão stable exata para aplicações; atualize de forma deliberada, depois de ler o changelog
-- O Rust stable era a 1.100.1 no momento da redação (1.100.0 lançada em 2026-11-12, 1.100.1 em 2026-11-27); uma nova versão stable é publicada a cada seis semanas
+- A toolchain de referência é o Rust 1.100.1 (1.100.0 lançada em 2026-11-12, 1.100.1 em 2026-11-27); uma nova versão stable é publicada a cada seis semanas
 - Compatibilidade 1.100 para um projeto Axum: o tipo never foi estabilizado (`Infallible` passa a ser um alias de `!` e o fallback do tipo never é `!` em todas as edições); verifique o tratamento de erros baseado em `Infallible` e o código genérico que dependia do antigo fallback `()`; closures capturam variáveis com mais precisão em `if let`, o que pode revelar novos erros de empréstimo; o Cargo usa um novo layout do diretório de build (não analise os caminhos de `target/`, use as mensagens JSON do Cargo)
 - Novidades do Cargo 1.100 a adotar: a tabela `[lints.cargo]` com o lint `cargo::unused_dependencies` e a idade mínima de publicação (cooldown de dependências, RFC 3923) para atrasar versões de crates recém-publicadas; `cargo install` agora usa por padrão o lockfile do tarball `.crate`, então `--locked` passa a não ter efeito
 - A 1.100.1 corrige apenas uma regressão em que alguns tipos deixavam de ser inferidos como `Iterator`; prefira-a à 1.100.0
+- O Rust 1.101.0 foi lançado em 2026-12-24, mas ainda não há imagem oficial `rust:1.101`: permanecer na 1.100 por enquanto. Ele adiciona as opções `build.profile` / `install.profile`, `trim-paths`, `#[optimize(...)]`, e o Cargo baixa dependências git com a CLI `git` quando instalada ([anúncio](https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/))
 - A edition 2024 usa o resolver 3 por padrão em novos workspaces; defina-o explicitamente em workspaces virtuais
 - `rust-version` documenta o MSRV e permite que o Cargo selecione versões de dependências compatíveis
 
@@ -168,7 +167,7 @@ axum.workspace = true
 tokio.workspace = true
 ```
 
-Os requisitos foram conferidos no crates.io (tower 0.5.3, thiserror 2.0.21, anyhow 1.0.104, tracing 0.1.44, tracing-subscriber 0.3.23). Os nomes das features de runtime e TLS do SQLx mudaram na 0.9 (as features combinadas no estilo `runtime-tokio-native-tls` foram removidas); siga a documentação da 0.9 para a lista exata de features.
+Os requisitos foram conferidos no crates.io (tower 0.5.3, thiserror 2.0.24, anyhow 1.0.105, tracing 0.1.45, tracing-subscriber 0.3.24). Os nomes das features de runtime e TLS do SQLx mudaram na 0.9 (as features combinadas no estilo `runtime-tokio-native-tls` foram removidas); siga a documentação da 0.9 para a lista exata de features.
 
 | Regra | Detalhe |
 |-------|---------|
@@ -258,7 +257,7 @@ Fluxos baseados em containers: use um devcontainer ou remote-container para que 
 ```yaml
 # .github/workflows/ci.yml (etapas essenciais)
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
   - run: docker compose run --rm app cargo fmt --check
   - run: docker compose run --rm app cargo clippy --workspace --all-targets --all-features -- -D warnings
   - run: docker compose run --rm app cargo nextest run --workspace
@@ -266,7 +265,7 @@ steps:
   - run: docker compose run --rm app cargo sqlx prepare --check --workspace
 ```
 
-Consulte `rules/08-quality-tools.md` para o pipeline completo (cobertura, audit, testes de mutação).
+Consulte `.claude/references/rust/quality-tools.md` para o pipeline completo (cobertura, audit, testes de mutação).
 
 ---
 
@@ -287,7 +286,7 @@ Consulte `rules/08-quality-tools.md` para o pipeline completo (cobertura, audit,
 - Releases do Rust: https://releases.rs/ e https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/
 - cargo-chef: https://github.com/LukeMathWalker/cargo-chef
 - sqlx-cli (modo offline): https://github.com/launchbadge/sqlx/blob/main/sqlx-cli/README.md
-- Versões do crates.io (axum 0.8.9, tokio 1.54.2, sqlx 0.9.1, tower-http 0.7.1, cargo-nextest 0.9.152, cargo-deny 0.22.3)
+- Versões do crates.io (axum 0.8.9, tokio 1.55.0, sqlx 0.9.1, tower-http 0.7.1, cargo-nextest 0.9.154, cargo-deny 0.22.3)
 
 ## Checklist
 

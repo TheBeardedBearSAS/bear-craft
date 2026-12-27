@@ -205,8 +205,8 @@ Vor Einreichung einer ADR im PR prüfen:
 ### Interne Dokumentation
 
 - **Projektkonfiguration**: [`.claude/CLAUDE.md`](../CLAUDE.md)
-- **Architekturregeln**: [`.claude/rules/02-architecture-clean-ddd.md`](../rules/02-architecture-clean-ddd.md)
-- **DSGVO-Sicherheitsregeln**: [`.claude/rules/11-security-rgpd.md`](../rules/11-security-rgpd.md)
+- **Architekturregeln**: [`.claude/references/symfony/architecture.md`](../references/symfony/architecture.md)
+- **DSGVO-Sicherheitsregeln**: [`.claude/references/symfony/security.md`](../references/symfony/security.md)
 - **Entwicklungstemplates**: [`.claude/templates/`](../templates/)
 - **Qualitätschecklisten**: [`.claude/checklists/`](../checklists/)
 

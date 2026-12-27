@@ -1,7 +1,7 @@
 # Plantilla: Value Object (DDD)
 
 > **Patrón DDD** - Objeto inmutable que representa un valor de negocio
-> Referencia: `.claude/rules/01-architecture-ddd.md`
+> Referencia: `.claude/references/symfony/architecture.md`
 
 ## Características de un Value Object
 
@@ -245,7 +245,7 @@ final readonly class Money
 
 **Tests:**
 ```php
-/** @test */
+#[Test]
 public function it_creates_money_from_euros(): void
 {
     $money = Money::fromEuros(1299.99);
@@ -255,7 +255,7 @@ public function it_creates_money_from_euros(): void
     $this->assertEquals('1 299,99 €', $money->toString());
 }
 
-/** @test */
+#[Test]
 public function it_adds_two_amounts(): void
 {
     $sejour = Money::fromEuros(1299.99);
@@ -266,7 +266,7 @@ public function it_adds_two_amounts(): void
     $this->assertEquals(1349.99, $total->toEuros());
 }
 
-/** @test */
+#[Test]
 public function it_throws_exception_for_negative_amount(): void
 {
     $this->expectException(InvalidArgumentException::class);
@@ -452,7 +452,7 @@ final readonly class DateRange
 
 **Tests:**
 ```php
-/** @test */
+#[Test]
 public function it_calculates_duration_in_days(): void
 {
     $range = DateRange::fromStrings('2025-02-15', '2025-02-22');
@@ -460,7 +460,7 @@ public function it_calculates_duration_in_days(): void
     $this->assertEquals(7, $range->getDurationInDays());
 }
 
-/** @test */
+#[Test]
 public function it_detects_overlapping_periods(): void
 {
     $sejour1 = DateRange::fromStrings('2025-02-15', '2025-02-22');
@@ -469,7 +469,7 @@ public function it_detects_overlapping_periods(): void
     $this->assertTrue($sejour1->overlaps($sejour2));
 }
 
-/** @test */
+#[Test]
 public function it_throws_exception_when_start_after_end(): void
 {
     $this->expectException(InvalidArgumentException::class);

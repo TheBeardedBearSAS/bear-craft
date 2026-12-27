@@ -28,7 +28,7 @@ Core stance: **all input is hostile, all output is escaped, every entry point ch
 | Coding Standards | 15 | WPCS, prefixing/namespaces, i18n, complexity |
 | Security | 30 | Capabilities, nonces, sanitize/escape, `$wpdb->prepare`, REST permissions |
 | Performance | 15 | `WP_Query`, transients/object cache, autoload, asset enqueue |
-| Testing | 15 | PHPUnit `WP_UnitTestCase`, Jest, Playwright, coverage |
+| Testing | 15 | PHPUnit `WP_UnitTestCase`, Vitest, Playwright, coverage |
 
 ---
 
@@ -258,7 +258,7 @@ Are PHP units/integration covered with PHPUnit and WP_UnitTestCase running insid
   NO --> MAJOR
 Is yoast/phpunit-polyfills installed so the suite runs across PHPUnit versions?
   NO --> MINOR
-Do JS components/utilities have Jest tests (wp-scripts test-unit-js)?
+Do JS components/utilities have Vitest tests (wp-scripts test-unit-js; test-unit-jest for an existing Jest suite)?
   NO --> MAJOR when custom blocks exist
 Are critical paths covered by Playwright using @wordpress/e2e-test-utils-playwright?
   NO --> MINOR
@@ -284,7 +284,7 @@ Use factories for data, one behaviour per test, and no dependency on a pre-exist
 | Criteria | Points |
 |----------|--------|
 | PHPUnit with WP_UnitTestCase (wp-env) | 6 |
-| Jest for blocks/JS | 3 |
+| Vitest for blocks/JS | 3 |
 | Playwright E2E | 3 |
 | Coverage >= 80%, test quality | 3 |
 
@@ -314,7 +314,7 @@ Apply `.claude/skills/woocommerce/checklist.md`. Minimum signals: HPOS (custom o
 2. Queries, caching, autoloaded options
 
 ### Phase 5: Tests (10 min)
-1. PHPUnit, Jest, Playwright setup and CI execution, coverage
+1. PHPUnit, Vitest, Playwright setup and CI execution, coverage
 
 ---
 

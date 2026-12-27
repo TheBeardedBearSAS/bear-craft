@@ -7,4 +7,4 @@ description: "Regla 06: Herramientas. Use when working with tooling."
 
 This skill provides guidelines and best practices.
 
-See ../../rules/06-tooling.md for detailed documentation.
+See ../../references/python/tooling.md for detailed documentation.

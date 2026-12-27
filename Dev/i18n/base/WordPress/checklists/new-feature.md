@@ -22,7 +22,7 @@ Use this checklist when adding a feature to a plugin or block theme (a block, an
 
 ## 3. Implementation (TDD)
 
-- [ ] Failing tests written first (unit for domain, `WP_UnitTestCase` for hooks/REST/DB, Jest for blocks, Playwright for the main journey)
+- [ ] Failing tests written first (unit for domain, `WP_UnitTestCase` for hooks/REST/DB, Vitest for blocks, Playwright for the main journey)
 - [ ] Hooks registered in one `register()` method on the right hook (`init`, `rest_api_init`, `admin_init`, ...)
 - [ ] REST route: `permission_callback`, `args` with validate and sanitize callbacks, schema, proper `WP_Error` statuses (see `templates/rest-endpoint.md`)
 - [ ] Block: `block.json` apiVersion 3, `render.php` with late escaping, deprecations if markup changes, registration through the build manifest (see `templates/block.md`)

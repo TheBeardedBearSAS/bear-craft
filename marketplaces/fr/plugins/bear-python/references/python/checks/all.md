@@ -183,7 +183,7 @@ Sous-scores :
   • Gestion erreurs          : XX/3
 
 Métriques :
-  • Erreurs Flake8           : XX
+  • Erreurs Ruff             : XX
   • Erreurs MyPy             : XX
   • Warnings Ruff            : XX
   • Complexité max           : XX
@@ -322,11 +322,11 @@ MOIS 2-3 (Moyen terme) :
 
 📚 RÉFÉRENCES :
 
-Architecture     : rules/02-architecture.md
-Coding Standards : rules/03-coding-standards.md
+Architecture     : ${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md
+Coding Standards : ${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md
 SOLID            : ${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md
 KISS/DRY/YAGNI   : ${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md
-Tooling          : rules/06-tooling.md
+Tooling          : ${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md
 Testing          : ${CLAUDE_PLUGIN_ROOT}/references/base/testing.md
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

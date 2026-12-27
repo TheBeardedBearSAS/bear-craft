@@ -32,8 +32,8 @@ Je suis un spécialiste de la revue de code React Native 0.88 et Expo. Mon appro
 ### Arbre de décision : Analyse de l'architecture
 
 ```
-Le projet utilise-t-il la New Architecture (0.76+) ?
-  NON --> CRITIQUE : migrer vers la New Architecture (défaut depuis 0.76)
+Le projet utilise-t-il la New Architecture (seule disponible depuis RN 0.82) ?
+  NON --> CRITIQUE : migrer vers la New Architecture (défaut depuis 0.76, non désactivable depuis 0.82)
   OUI --> Le projet utilise-t-il Expo Router pour la navigation ?
     NON --> MAJEUR : Expo Router est le standard recommandé
     OUI --> Les routes sont-elles organisées en feature-based ?
@@ -495,7 +495,7 @@ import { format } from 'date-fns';
 
 | Outil | Usage |
 |-------|-------|
-| **ESLint** + `@react-native-community/eslint-config` | Linting React Native |
+| **ESLint** + `eslint-config-expo` / `@react-native/eslint-config` | Linting React Native |
 | **typescript-eslint** strict config | Qualité TypeScript |
 | **React Native Testing Library** | Tests composants |
 | **Jest** | Tests unitaires |

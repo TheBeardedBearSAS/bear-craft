@@ -176,8 +176,8 @@ $result = array_map('strtoupper', array_filter($items, fn($i) => $i !== ''));
 
 // BOM: pipe operator PHP 8.5
 $result = $items
-    |> array_filter($$, fn($i) => $i !== '')
-    |> array_map('strtoupper', $$);
+    |> (fn(array $x) => array_filter($x, fn($i) => $i !== ''))
+    |> (fn(array $x) => array_map('strtoupper', $x));
 ```
 
 ```php
@@ -185,7 +185,7 @@ $result = $items
 $newOrder = clone $order;
 $newOrder->status = OrderStatus::CONFIRMED;
 
-// BOM: clone with (PHP 8.5)
+// BOM: clone with (PHP 8.5) — propriedades readonly: chamar dentro da classe
 $newOrder = clone($order, ['status' => OrderStatus::CONFIRMED]);
 ```
 
@@ -209,6 +209,14 @@ $last = end($items);
 // BOM: funcoes dedicadas PHP 8.5
 $first = array_first($items);
 $last = array_last($items);
+```
+
+```php
+// BOM (PHP 8.6): aplicação parcial em vez de uma closure de uma linha
+$trimSlashes = trim(?, '/');
+
+// BOM (PHP 8.6): clamp() em vez de max(min())
+$page = clamp($page, 1, $maxPage);
 ```
 
 ### Convencoes PER-CS 3.0

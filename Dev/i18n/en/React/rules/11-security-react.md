@@ -353,37 +353,28 @@ import { z } from 'zod';
 // Secure validation schemas
 export const emailSchema = z
   .string()
-  .email('Invalid email format')
-  .max(255, 'Email too long')
+  .trim()
   .toLowerCase()
-  .trim();
+  .pipe(z.email('Invalid email format').max(255, 'Email too long'));
+
+// NIST SP 800-63B-4: 15+ characters when the password is the only factor (8 with MFA),
+// no composition rules; reject common or breached passwords
+const blockedPasswords = new Set(['passwordpassword', '123456789012345']);
 
 export const passwordSchema = z
   .string()
-  .min(8, 'Password must be at least 8 characters')
+  .min(15, 'Password must be at least 15 characters')
   .max(128, 'Password too long')
-  .regex(/[A-Z]/, 'Must contain at least one uppercase letter')
-  .regex(/[a-z]/, 'Must contain at least one lowercase letter')
-  .regex(/[0-9]/, 'Must contain at least one number')
-  .regex(/[^A-Za-z0-9]/, 'Must contain at least one special character');
+  .refine((value) => !blockedPasswords.has(value.toLowerCase()), 'Password is too common');
 
 export const usernameSchema = z
   .string()
+  .trim()
   .min(3, 'Username must be at least 3 characters')
   .max(20, 'Username too long')
-  .regex(/^[a-zA-Z0-9_]+$/, 'Username can only contain letters, numbers, and underscores')
-  .trim();
+  .regex(/^[a-zA-Z0-9_]+$/, 'Username can only contain letters, numbers, and underscores');
 
-export const urlSchema = z
-  .string()
-  .url('Invalid URL')
-  .refine(
-    (url) => {
-      // Allow only http and https
-      return url.startsWith('https://') || url.startsWith('http://');
-    },
-    { message: 'URL must use HTTP or HTTPS protocol' }
-  );
+export const urlSchema = z.url({ protocol: /^https?$/, error: 'Invalid URL' });
 
 // Registration form schema
 export const registerSchema = z
@@ -589,6 +580,7 @@ Source: [React advisory](https://react.dev/blog/2025/12/03/critical-security-vul
 // ❌ BAD - NEVER commit secrets
 const API_KEY = '<YOUR_API_KEY>'; // DANGER!
 
+// VITE_* values are bundled into client code: public values only, never secrets
 // ✅ GOOD - Use environment variables
 const API_KEY = import.meta.env.VITE_API_KEY;
 
@@ -612,7 +604,7 @@ VITE_AUTH_DOMAIN=auth.example.com
 ```env
 # .env (add to .gitignore)
 VITE_API_BASE_URL=https://api.production.com
-VITE_API_KEY=sk-real-secret-key
+VITE_API_KEY=your-public-client-key
 VITE_AUTH_DOMAIN=auth.production.com
 ```
 

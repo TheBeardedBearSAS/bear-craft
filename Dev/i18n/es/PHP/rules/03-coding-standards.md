@@ -329,6 +329,15 @@ class User
 
 Fuente: https://www.php.net/manual/en/migration85.php
 
+### PHP 8.6 — Novedades y deprecaciones
+
+- Aplicación parcial de funciones: los marcadores `?` devuelven una `Closure`, p. ej. `$trimSlashes = trim(?, '/');`.
+- Las propiedades `readonly` pueden declarar un valor por defecto; el constructor ya no puede asignarlas.
+- `clamp($value, $min, $max)`, `\Time\Duration`, el enum `SortDirection`; `#[\Override]` en constantes de clase y casos de enum.
+- Deprecado: `return` dentro de `finally`, `spl_object_hash()`, `is_double()` / `is_long()` / `is_integer()` / `doubleval()`, el 3.er argumento de `define()`.
+
+Fuente: https://www.php.net/releases/8.6/en.php
+
 ### Strict Types
 
 ```php

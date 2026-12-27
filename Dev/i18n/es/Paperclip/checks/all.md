@@ -23,7 +23,7 @@ Criterios evaluados:
 - Separación de dos capas (control plane vs adaptadores) — 6 pts
 - Límites de módulo bajo `server/src/modules/` — 5 pts
 - Sin lógica de gobernanza dentro de adaptadores — 6 pts
-- Forma de `shared/types` (tipos puros, sin runtime) — 3 pts
+- Forma de `packages/shared/src/types` (tipos puros, sin runtime) — 3 pts
 - Log de actividad emitido en cada mutación — 3 pts
 - Especificación OpenAPI cubre cada ruta — 2 pts
 
@@ -45,7 +45,7 @@ Invocar `/bear-paperclip:check testing`.
 
 Criterios evaluados:
 - Cobertura ≥ 80% (líneas, funciones, statements) — 6 pts
-- Tests de contrato de adaptador pasan para cada adaptador enviado — 6 pts
+- Los tests pasan para cada adaptador entregado — 6 pts
 - Tests de integración golpean un PostgreSQL real — 4 pts
 - Sin `.only` / `.skip` en main — 2 pts
 - Factories usadas sobre fixtures — 2 pts
@@ -55,7 +55,7 @@ Criterios evaluados:
 Invocar `/bear-paperclip:check security`.
 
 Criterios evaluados:
-- Todos los endpoints con scope de tenant por `companyId` desde sesión — 4 pts
+- Todos los endpoints con scope por `companyId` y `assertCompanyAccess` — 4 pts
 - Secretos cifrados en reposo, redactados en logs — 4 pts
 - Compuertas de aprobación solo del lado del servidor, eventos solo-agregar — 3 pts
 - Presupuestos = límites duros (aplicados en tests) — 3 pts

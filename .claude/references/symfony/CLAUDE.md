@@ -19,7 +19,7 @@
 | **7.4** | LTS | Nov. 2028 | Nov. 2029 | ✅ Recommandée (LTS) |
 | **8.0** | Standard | Juil. 2026 | Juil. 2026 | ❌ EOL (juil. 2026) — ne pas utiliser |
 | **8.1** | Standard | Jan. 2027 | Jan. 2027 | ✅ Supportée — non LTS, fin de support jan. 2027 |
-| **8.2** | Standard | Juil. 2027 | Juil. 2027 | ✅ Recommandée (dernière stable, 8.2.0) |
+| **8.2** | Standard | Juil. 2027 | Juil. 2027 | ✅ Recommandée (dernière stable, 8.2.2) |
 | **8.4** | LTS (attendue) | ~Nov. 2030 | ~Nov. 2031 | ⏳ Sortie prévue nov. 2027 |
 
 **Règle :** démarrer un nouveau projet sur **7.4 LTS** (support jusqu'à 2029) ou **8.2** (dernière stable). Ne jamais choisir **8.0** (EOL juillet 2026) ; la **6.4 LTS** n'a plus de correctifs de bugs à partir de nov. 2026.
@@ -37,6 +37,19 @@ src/
 ```
 
 **Règle d'or**: Domain ne dépend de RIEN d'externe.
+
+## Nouvelles Features Symfony 8.2
+
+> **Source:** [Symfony 8.2 curated new features](https://symfony.com/blog/symfony-8-2-curated-new-features)
+
+- **Messenger** : option de transport `outbox` (voir `domain-events.md`), `inbox` contre les doublons, `messenger:consume --concurrency`
+- **Sécurité** : composant KeyManagement, login OpenID Connect natif, mode sudo, `current_user()` dans les expressions
+- **Doctrine / Validation** : colonnes chiffrées `#[Encrypted]`, contrainte `EntityExists`
+- **Contrôleurs** : attribut `#[Lock]`
+- **ObjectMapper** : conversion des backed enums, cibles imbriquées (voir `object-mapper.md`)
+- **Composants** : un bundle par composant, sous-commandes console, formulaires et workflows déclarés par attributs, JsonSchema
+
+**API Platform 5.1** : `DateFilter` renvoie 422 sur opérateur inconnu ou vide quand la validation des paramètres est activée ; mutateurs de `Parameters` et `Parameter::setValue()` dépréciés — [notes de version](https://github.com/api-platform/core/releases/tag/v5.1.0)
 
 ## Nouvelles Features Symfony 8.1
 

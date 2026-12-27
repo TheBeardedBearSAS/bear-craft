@@ -657,8 +657,8 @@ final class Reservation
         "summary": "var/infection/summary.log",
         "json": "var/infection/infection.json",
         "github": true,
-        "badge": {
-            "branch": "main"
+        "stryker": {
+            "badge": "main"
         }
     },
 
@@ -692,11 +692,6 @@ final class Reservation
 
     // Bootstrap pour tests
     "bootstrap": "tests/bootstrap.php",
-
-    // Ignorer certains fichiers
-    "ignore": {
-        "sourceFiles": []
-    },
 
     // Utiliser PHPUnit
     "testFramework": "phpunit",

@@ -180,8 +180,8 @@ Antes de enviar um ADR no PR, verificar:
 ### Documentação Interna
 
 - **Configuração do projeto**: [`.claude/CLAUDE.md`](../CLAUDE.md)
-- **Regras de arquitetura**: [`.claude/rules/02-architecture-clean-ddd.md`](../rules/02-architecture-clean-ddd.md)
-- **Regras de segurança LGPD**: [`.claude/rules/11-security-rgpd.md`](../rules/11-security-rgpd.md)
+- **Regras de arquitetura**: [`.claude/references/symfony/architecture.md`](../references/symfony/architecture.md)
+- **Regras de segurança LGPD**: [`.claude/references/symfony/security.md`](../references/symfony/security.md)
 - **Templates de desenvolvimento**: [`.claude/templates/`](../templates/)
 - **Checklists de qualidade**: [`.claude/checklists/`](../checklists/)
 

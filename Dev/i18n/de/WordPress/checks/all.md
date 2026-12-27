@@ -56,7 +56,7 @@ Audit-Umgebung vorbereiten:
 **Bewertete Kriterien**:
 - Code-Abdeckung (Ziel >= 80 %) über PHP und JS (7 Pkt.)
 - PHPUnit mit `WP_UnitTestCase` über wp-env, `yoast/phpunit-polyfills` (6 Pkt.)
-- Jest über `@wordpress/scripts` für Blocks und JS (4 Pkt.)
+- Vitest über `@wordpress/scripts` für Blocks und JS (4 Pkt.)
 - Playwright-End-to-End-Tests mit `@wordpress/e2e-test-utils-playwright` (3 Pkt.)
 - Testqualität: AAA, Benennung, keine Flakiness, Ausführung in der CI (3 Pkt.)
 - Testisolation und Einsatz von Factories (2 Pkt.)

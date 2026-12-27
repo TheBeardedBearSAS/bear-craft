@@ -1,7 +1,7 @@
 # Template: Test Unitaire (PHPUnit)
 
 > **Pattern TDD** - Tests unitaires pour valider la logique métier en isolation
-> Reference: `.claude/rules/04-testing-tdd.md`
+> Reference: `.claude/references/symfony/testing.md`
 
 ## Qu'est-ce qu'un test unitaire ?
 
@@ -23,6 +23,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\[Namespace];
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use App\[Namespace]\[ClassToTest];
 use App\[Namespace]\[Dependency];
 use PHPUnit\Framework\TestCase;
@@ -35,9 +38,8 @@ use PHPUnit\Framework\MockObject\MockObject;
  * - [Comportement 1]
  * - [Comportement 2]
  * - [Cas limites]
- *
- * @covers \App\[Namespace]\[ClassToTest]
  */
+#[CoversClass(\App\[Namespace]\[ClassToTest]::class)]
 class [ClassToTest]Test extends TestCase
 {
     private [ClassToTest] $sut; // System Under Test
@@ -64,9 +66,9 @@ class [ClassToTest]Test extends TestCase
     }
 
     /**
-     * @test
      * Convention de nommage: it_[comportement_attendu]_when_[condition]
      */
+    #[Test]
     public function it_[comportement]_when_[condition](): void
     {
         // ========================================
@@ -92,10 +94,8 @@ class [ClassToTest]Test extends TestCase
         $this->assertEquals('expected result', $result);
     }
 
-    /**
-     * @test
-     * @dataProvider invalidDataProvider
-     */
+    #[Test]
+    #[DataProvider('invalidDataProvider')]
     public function it_throws_exception_when_invalid_data($invalidData, string $expectedMessage): void
     {
         // ASSERT
@@ -133,17 +133,19 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Domain\ValueObject;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use App\Domain\ValueObject\Money;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Tests unitaires: Money Value Object
- *
- * @covers \App\Domain\ValueObject\Money
  */
+#[CoversClass(\App\Domain\ValueObject\Money::class)]
 class MoneyTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_creates_money_from_euros(): void
     {
         // ACT
@@ -154,7 +156,7 @@ class MoneyTest extends TestCase
         $this->assertEquals(1299.99, $money->toEuros());
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_money_from_cents(): void
     {
         // ACT
@@ -164,7 +166,7 @@ class MoneyTest extends TestCase
         $this->assertEquals(1299.99, $money->toEuros());
     }
 
-    /** @test */
+    #[Test]
     public function it_formats_to_string_with_currency(): void
     {
         // ARRANGE
@@ -177,7 +179,7 @@ class MoneyTest extends TestCase
         $this->assertEquals('1 299,99 €', $formatted);
     }
 
-    /** @test */
+    #[Test]
     public function it_adds_two_amounts(): void
     {
         // ARRANGE
@@ -192,7 +194,7 @@ class MoneyTest extends TestCase
         $this->assertEquals(134999, $total->toCents());
     }
 
-    /** @test */
+    #[Test]
     public function it_subtracts_two_amounts(): void
     {
         // ARRANGE
@@ -206,7 +208,7 @@ class MoneyTest extends TestCase
         $this->assertEquals(1199.99, $final->toEuros());
     }
 
-    /** @test */
+    #[Test]
     public function it_multiplies_by_factor(): void
     {
         // ARRANGE
@@ -219,7 +221,7 @@ class MoneyTest extends TestCase
         $this->assertEquals(1200.00, $withTax->toEuros());
     }
 
-    /** @test */
+    #[Test]
     public function it_compares_two_amounts(): void
     {
         // ARRANGE
@@ -231,7 +233,7 @@ class MoneyTest extends TestCase
         $this->assertFalse($price2->isGreaterThan($price1));
     }
 
-    /** @test */
+    #[Test]
     public function it_checks_equality(): void
     {
         // ARRANGE
@@ -244,7 +246,7 @@ class MoneyTest extends TestCase
         $this->assertFalse($money1->equals($money3));
     }
 
-    /** @test */
+    #[Test]
     public function it_detects_zero_amount(): void
     {
         // ARRANGE
@@ -256,7 +258,7 @@ class MoneyTest extends TestCase
         $this->assertFalse($nonZero->isZero());
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_for_negative_amount(): void
     {
         // ASSERT
@@ -267,7 +269,7 @@ class MoneyTest extends TestCase
         Money::fromCents(-100);
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_for_amount_exceeding_limit(): void
     {
         // ASSERT
@@ -278,10 +280,8 @@ class MoneyTest extends TestCase
         Money::fromCents(100000000); // > 999 999,99 EUR
     }
 
-    /**
-     * @test
-     * @dataProvider validAmountsProvider
-     */
+    #[Test]
+    #[DataProvider('validAmountsProvider')]
     public function it_creates_money_with_valid_amounts(float $euros, int $expectedCents): void
     {
         // ACT
@@ -318,6 +318,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\Service;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use App\Application\Service\ReservationService;
 use App\Domain\Entity\Reservation;
 use App\Domain\Entity\Sejour;
@@ -333,9 +336,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 
 /**
  * Tests unitaires: ReservationService
- *
- * @covers \App\Application\Service\ReservationService
  */
+#[CoversClass(\App\Application\Service\ReservationService::class)]
 class ReservationServiceTest extends TestCase
 {
     private ReservationService $service;
@@ -364,7 +366,7 @@ class ReservationServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_reservation_successfully(): void
     {
         // ARRANGE
@@ -422,7 +424,7 @@ class ReservationServiceTest extends TestCase
         $this->assertCount(1, $reservation->getParticipants());
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_sejour_not_found(): void
     {
         // ARRANGE
@@ -447,7 +449,7 @@ class ReservationServiceTest extends TestCase
         $this->service->createReservation($data);
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_sejour_full(): void
     {
         // ARRANGE
@@ -476,7 +478,7 @@ class ReservationServiceTest extends TestCase
         $this->service->createReservation($data);
     }
 
-    /** @test */
+    #[Test]
     public function it_rollbacks_transaction_on_error(): void
     {
         // ARRANGE
@@ -519,10 +521,8 @@ class ReservationServiceTest extends TestCase
         $this->service->createReservation($data);
     }
 
-    /**
-     * @test
-     * @dataProvider invalidParticipantDataProvider
-     */
+    #[Test]
+    #[DataProvider('invalidParticipantDataProvider')]
     public function it_throws_exception_for_invalid_participant_data(array $participantData, string $expectedMessage): void
     {
         // ARRANGE

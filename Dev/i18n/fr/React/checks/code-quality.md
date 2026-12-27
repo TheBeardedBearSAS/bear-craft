@@ -55,23 +55,30 @@ npm run lint:fix
 ```
 
 **Configuration** :
-```json
-// .eslintrc.json
-{
-  "extends": [
-    "eslint:recommended",
-    "plugin:@typescript-eslint/recommended",
-    "plugin:react/recommended",
-    "plugin:react-hooks/recommended"
+```javascript
+// eslint.config.mjs
+import js from '@eslint/js';
+import { defineConfig } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+import eslintReact from '@eslint-react/eslint-plugin';
+import reactHooks from 'eslint-plugin-react-hooks';
+
+export default defineConfig({
+  files: ['**/*.{ts,tsx}'],
+  extends: [
+    js.configs.recommended,
+    tseslint.configs.recommended,
+    eslintReact.configs['recommended-typescript'],
+    reactHooks.configs.flat.recommended
   ],
-  "rules": {
-    "no-console": "warn",
-    "no-debugger": "error",
-    "@typescript-eslint/no-explicit-any": "error",
-    "react-hooks/rules-of-hooks": "error",
-    "react-hooks/exhaustive-deps": "warn"
+  rules: {
+    'no-console': 'warn',
+    'no-debugger': 'error',
+    '@typescript-eslint/no-explicit-any': 'error',
+    'react-hooks/rules-of-hooks': 'error',
+    'react-hooks/exhaustive-deps': 'warn'
   }
-}
+});
 ```
 
 ### 2. Vérification des Types (TypeScript)
@@ -239,17 +246,19 @@ npm install -D eslint-plugin-complexity
 npm run test:coverage
 ```
 
-```json
+```typescript
 // vitest.config.ts
 export default defineConfig({
   test: {
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
-      lines: 80,
-      functions: 80,
-      branches: 75,
-      statements: 80
+      thresholds: {
+        lines: 80,
+        functions: 80,
+        branches: 75,
+        statements: 80
+      }
     }
   }
 });
@@ -272,6 +281,7 @@ npx jscpd src/
 ### Vérifications Pré-Commit
 
 ```json
+// .husky/pre-commit : npx lint-staged
 // package.json
 {
   "lint-staged": {
@@ -296,8 +306,8 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
 
       - name: Install dependencies
         run: npm ci
@@ -315,7 +325,7 @@ jobs:
         run: npm run test:coverage
 
       - name: Check coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
 ```
 
 ## Odeurs de Code
@@ -482,10 +492,10 @@ Exemples de violations :
 📚 RÉFÉRENCES
 ═══════════════════════════════════════════════════
 
-• rules/03-coding-standards.md - Standards de code
+• .claude/references/react/coding-standards.md - Standards de code
 • .claude/references/base/solid-principles.md - Principes SOLID
 • .claude/references/base/kiss-dry-yagni.md - Principes de simplicité
-• rules/08-quality-tools.md - Outils de qualité
+• .claude/references/react/quality-tools.md - Outils de qualité
 ```
 
 ## Amélioration Continue

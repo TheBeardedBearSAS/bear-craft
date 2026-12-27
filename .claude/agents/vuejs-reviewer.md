@@ -675,7 +675,7 @@ L'element change-t-il frequemment de visibilite ?
 
 | Outil | Usage |
 |-------|-------|
-| **ESLint** + `eslint-plugin-vue` v10 | Verification des regles Vue.js (inclut `vue/no-deprecated-model-definition`, regles Vapor) |
+| **ESLint** + `eslint-plugin-vue` v10 | Verification des regles Vue.js (inclut `vue/no-deprecated-model-definition`) |
 | **vue-tsc** | Verification TypeScript dans les templates |
 | **Vitest** + **Vue Test Utils** | Tests unitaires et composants |
 | **Playwright** | Tests E2E |
@@ -692,7 +692,7 @@ L'element change-t-il frequemment de visibilite ?
 |-----|-------------|-------------------|
 | `useTemplateRef('name')` | `ref(null)` pour les refs template | Vue 3.5 |
 | `useId()` | IDs manuels, risque de collision SSR | Vue 3.5 |
-| `onWatcherCleanup()` | `return () => cleanup()` dans le watcher | Vue 3.5 |
+| `onWatcherCleanup()` | Argument `onCleanup` du callback `watch` (toujours valide) | Vue 3.5 |
 | `defineModel` | Props + emit manuels pour v-model | Vue 3.4 |
 
 **Signal de dette :** si un composant utilise `ref(null)` pour lier un element DOM alors que `useTemplateRef` est disponible, noter comme MINEUR.
@@ -705,7 +705,7 @@ Vue 3.6 introduit le **Vapor Mode** en phase RC (feature-complete depuis 3.6.0-r
 - **Principe** : le compilateur Vue genere des instructions DOM directes (comme du code vanilla JS optimise) au lieu de creer des VNodes.
 - **Impact perf** : reduction de la memoire heap et du temps de patch sur les composants a haute frequence de mise a jour.
 - **Compatibilite** : un composant Vapor est interoperable avec des composants classiques dans le meme arbre.
-- **Statut** : RC dans Vue 3.6 (rc.19), ne pas recommander en production sans validation explicite de l'equipe Vue.
+- **Statut** : RC dans Vue 3.6 (rc.21), ne pas recommander en production sans validation explicite de l'equipe Vue.
 
 **Audit Vapor :** si le projet est sur Vue 3.6+, verifier que les composants `<script vapor>` ne contiennent pas de patterns Virtual-DOM-dependants (VNode, h(), render functions). Depuis rc.2, les listeners DOM Vapor ne sont plus délégués par défaut (`.delegate` pour l'opt-in). Pinia 4 est ESM-only et requiert `@vue/devtools-api` v8 installé explicitement.
 

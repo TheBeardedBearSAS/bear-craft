@@ -7,4 +7,4 @@ description: Seguridad de Paperclip — tenencia, secretos, aprobaciones. Usar a
 
 `companyId` solo desde sesión/path (nunca body del cliente); secretos cifrados en reposo + redactados en logs + resueltos vía `ctx.secrets.resolve(ref)` en plugins; compuertas de aprobación solo-servidor y solo-agregar; presupuestos son límites duros aplicados al dispatch; Better Auth para auth de operador con `BETTER_AUTH_SECRET` rotado; CSP/HSTS/COOP/CORP enviados en UI; capacidades de plugin declaradas mínimamente; `pnpm audit --audit-level=high` en CI.
 
-Ver ../../rules/11-security-paperclip.md para documentación detallada.
+Ver ../../references/paperclip/security.md para documentación detallada.

@@ -72,6 +72,7 @@ my-lib/
 │   ├── my-lib.js               # ES build
 │   ├── my-lib.cjs              # CJS build
 │   ├── my-lib.d.ts             # Rolled-up type declarations
+│   ├── my-lib.d.cts            # Same declarations, for `require`
 │   └── my-lib.css              # extracted CSS, if any
 ├── vite.config.ts              # build.lib + vite-plugin-dts
 ├── tsconfig.json
@@ -88,9 +89,8 @@ my-lib/
   "types": "./dist/my-lib.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/my-lib.js",
-      "require": "./dist/my-lib.cjs",
-      "types": "./dist/my-lib.d.ts"
+      "import": { "types": "./dist/my-lib.d.ts", "default": "./dist/my-lib.js" },
+      "require": { "types": "./dist/my-lib.d.cts", "default": "./dist/my-lib.cjs" }
     }
   },
   "files": ["dist"],
@@ -132,9 +132,9 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        about: resolve(__dirname, 'about.html'),
-        admin: resolve(__dirname, 'admin/index.html'),
+        main: resolve(import.meta.dirname, 'index.html'),
+        about: resolve(import.meta.dirname, 'about.html'),
+        admin: resolve(import.meta.dirname, 'admin/index.html'),
       },
     },
   },

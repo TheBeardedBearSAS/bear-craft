@@ -44,6 +44,7 @@ Un **Aggregate** es un cluster de objetos del dominio tratados como una unidad c
 namespace App\Domain\Reservation\Entity;
 
 use App\Domain\Reservation\ValueObject\ReservationId;
+use App\Domain\Sejour\Entity\Sejour;
 use App\Domain\Reservation\ValueObject\Money;
 use App\Domain\Reservation\ValueObject\ReservationStatus;
 use App\Domain\Shared\ValueObject\Email;
@@ -54,6 +55,7 @@ final class Reservation
     private ReservationId $id;
     private Email $clientEmail;
     private Money $montantTotal;
+    private ?Sejour $sejour = null;
     private ReservationStatus $statut;
 
     // ✅ Colección de entidades hijas (partes del agregado)
@@ -190,6 +192,21 @@ final class Reservation
     public function getMontantTotal(): Money
     {
         return $this->montantTotal;
+    }
+
+    public function setMontantTotal(Money $montant): void
+    {
+        $this->montantTotal = $montant;
+    }
+
+    public function affecterSejour(Sejour $sejour): void
+    {
+        $this->sejour = $sejour;
+    }
+
+    public function getSejour(): Sejour
+    {
+        return $this->sejour ?? throw new \LogicException('Sejour non affecté');
     }
 
     public function getStatut(): ReservationStatus
@@ -929,6 +946,7 @@ Usar un Domain Service cuando:
 
 namespace App\Domain\Reservation\Service;
 
+use App\Domain\Reservation\Entity\Participant;
 use App\Domain\Reservation\Entity\Reservation;
 use App\Domain\Reservation\ValueObject\Money;
 use App\Domain\Reservation\Pricing\DiscountPolicyInterface;
@@ -1090,6 +1108,10 @@ use App\Domain\Reservation\Entity\Reservation;
 use App\Domain\Reservation\Entity\Participant;
 use App\Domain\Reservation\ValueObject\ReservationId;
 use App\Domain\Shared\ValueObject\Email;
+use App\Domain\Reservation\Service\ReservationPricingService;
+use App\Domain\Reservation\ValueObject\Money;
+use App\Domain\Reservation\ValueObject\ParticipantId;
+use App\Domain\Shared\ValueObject\PersonName;
 use App\Domain\Sejour\Entity\Sejour;
 
 final readonly class ReservationFactory
@@ -1122,6 +1144,8 @@ final readonly class ReservationFactory
 
             $reservation->addParticipant($participant);
         }
+
+        $reservation->affecterSejour($sejour);
 
         // Calcular precio
         $montant = $this->pricingService->calculateTotalPrice($reservation);

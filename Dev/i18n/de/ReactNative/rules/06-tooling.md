@@ -398,7 +398,7 @@ npx expo install expo-camera@latest
 
 ## React Native 0.88 und Expo SDK 58
 
-**Expo SDK 58 liefert RN 0.88** (0.88.1 `latest`, stabil). Ein Expo-Projekt folgt der RN-Version seines SDK.
+**Expo SDK 58 liefert RN 0.88** (0.88.2, letzter 0.88-Patch; npm-`latest` ist 0.89.1, nicht für SDK 58). Ein Expo-Projekt folgt der RN-Version seines SDK.
 
 - Expo Router (SDK 58): Der Navigationskern wurde überarbeitet (deterministischer Navigationszustand, der größte Teil der geforkten React-Navigation-API entfernt). Bei einem eigenen Navigator oder Imports aus `expo-router/react-navigation` wurden einige APIs verschoben oder entfernt: dem Migrationsleitfaden SDK 57 auf 58 folgen. `withLayoutContext` ist zugunsten von `integrateWithRouter` veraltet
 - Expo Router Web: `web.output` ist standardmäßig `"server"`, wenn nicht gesetzt (`"static"` setzen und die Option `apiRoutes` des Config-Plugins aktivieren, um das Verhalten von SDK 57 beizubehalten); asynchrone Routen sind im Web standardmäßig aktiviert (`asyncRoutes: { web: false }` zum Deaktivieren); Web-Safe-Areas verwenden jetzt das CSS `env(safe-area-inset-*)` statt `react-native-safe-area-context`
@@ -407,7 +407,7 @@ npx expo install expo-camera@latest
 - Node.js: 22.13+ (Linie 22), 24.3+ (Linie 24) oder 26+; ungerade Versionen (23, 25) werden nicht unterstützt
 - Highlights von RN 0.88: webbasiertes Event-Dispatching standardmäßig; `fontVariationSettings` (variable Schriften) für `Text` und `TextInput`; SceneDelegate-Lifecycle-Unterstützung unter iOS; `ArrayBuffer`-Unterstützung in Java-TurboModules; experimentelle Swift-Package-Manager-Unterstützung; React 19.3.0 und Metro 0.87. Keine Breaking Changes für Nutzer
 - Die strikte TypeScript-API ist in SDK 58 der Standard: Das Opt-out in `tsconfig.json` wird nach RN 0.89 entfernt
-- Reanimated 4.7.x unterstützt RN 0.86-0.88 (mit `react-native-worklets` 0.13.x); Expo SDK 58 enthält Reanimated 4.7.1 und `expo-router` ~58.0.30
+- Reanimated 4.7.x unterstützt RN 0.86-0.88 (mit `react-native-worklets` 0.13.x); Expo SDK 58 enthält Reanimated 4.7.1 und `expo-router` ~58.1.2
 - `expo-file-system` (SDK 58): `File.write()` ist jetzt asynchron (liefert ein Promise, mit `await` aufrufen); `File.writeSync()` behält das bisherige Verhalten
 - Der Worklets-Bundle-Modus ist experimentell und nicht unterstützt: **nicht in Produktion verwenden**
 - **Development Builds** gegenüber Expo Go bevorzugen, wenn die Stores angepeilt werden
@@ -416,7 +416,7 @@ npx expo install expo-camera@latest
 
 **Breaking Changes RN 0.87 (weiterhin gültig):** strikte TypeScript-API standardmäßig (Deep Imports von `react-native/Libraries/*` verboten, Opt-out wird nach 0.89 entfernt); `InteractionManager` entfernt (`requestIdleCallback` verwenden); `ImageBackground` veraltet (absolutes `Image` in einer `View`); Props `Modal.animated` und `StatusBar` `backgroundColor`/`translucent` entfernt; Node 22.13+, Kotlin 2.0+; AGP 9 unterstützt (`android.builtInKotlin=false` und `android.newDsl=false` behalten das alte Verhalten); experimenteller Swift Package Manager unter iOS als Opt-in (CocoaPods bleibt Standard).
 
-**Quellen:** [RN 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88), [Expo SDK 58](https://expo.dev/changelog/sdk-58), [RN 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87)
+**Quellen:** [RN 0.88](https://reactnative.dev/blog/2026/10/16/react-native-0.88), [Expo SDK 58](https://expo.dev/changelog/sdk-58), [RN 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87)
 
 ## React Native 0.89 (Expo SDK 59 Beta)
 
@@ -425,5 +425,6 @@ npx expo install expo-camera@latest
 - Swift Package Manager ist der Standard für neue Projekte: `init` führt `react-native spm add --deintegrate` aus und startet kein `pod install` mehr (experimentell seit 0.87). Ab 0.88: `@react-native/community-cli-plugin` in die `devDependencies` aufnehmen (gleiche Version wie `react-native`), `react-native spm update` ausführen und den Xcode-Build-Ordner einmal bereinigen (sonst kann der erste Build mit "failed to emit precompiled module" scheitern)
 - Shared Animation Backend standardmäßig aktiv (eingeführt in 0.85): Layout-Props werden mit dem Native Driver animiert (`useNativeDriver: true`); vor 0.89 erforderten sie `useNativeDriver: false`. Animationen nach dem Update prüfen; Bibliotheken, die unter iOS noch `RCTNativeAnimatedModule` referenzieren, müssen migrieren
 - Hook `useAppState`; `structuredClone` und `DOMException` als Globals; die Abschnitte "Breaking Changes" der offiziellen Ankündigung nennen die minimale Toolchain und die API-Änderungen
+- Breaking Changes: Android `targetSdk` 37, gebündeltes Kotlin 2.3.21 (Gradle-Plugin verlangt mindestens Kotlin-API 2.1); `TextInput` `blurOnSubmit` (stattdessen `submitBehavior`), `View` `hasTVPreferredFocus` und `@react-native/assets-registry` entfernt; `RCTNativeAnimatedModule` und `bridgelessEnabled` unter iOS entfernt; `@react-native/community-cli-plugin` muss in `devDependencies` stehen; Metro 0.88 ändert die Auflösung von `exports`
 
 **Quelle:** [RN 0.89](https://reactnative.dev/blog/2026/12/09/react-native-0.89)

@@ -393,10 +393,10 @@ Animated.timing(fadeAnim, {
 
 ```bash
 # Expo managed — Worklets géré automatiquement
-npx expo install react-native-reanimated  # installe ^4.0.0 pour RN 0.85+
+npx expo install react-native-reanimated  # installe la version du SDK (4.7.1 pour le SDK 58)
 
 # Bare React Native — installer les deux packages + mettre à jour babel.config.js
-# Aligner les versions : Reanimated 4.7.x -> worklets 0.13.x, 4.8.x -> 0.14.x
+# Aligner les versions : Reanimated 4.7.x -> worklets 0.13.x (Expo SDK 58), 4.8.x -> 0.14.x, 4.9.x -> 0.15.x
 npm install react-native-reanimated react-native-worklets
 # babel.config.js : remplacer 'react-native-reanimated/plugin' par 'react-native-worklets/plugin'
 ```
@@ -721,7 +721,7 @@ import { Profiler } from 'react';
 
 const onRenderCallback = (
   id: string,
-  phase: 'mount' | 'update',
+  phase: 'mount' | 'update' | 'nested-update',
   actualDuration: number
 ) => {
   console.log(`${id} (${phase}): ${actualDuration}ms`);

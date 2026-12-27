@@ -1,23 +1,23 @@
-# Architecture PHP - Clean Architecture & Patterns Modernes
+# Architecture PHP - Clean Architecture et patterns modernes
 
-## Principes Architecturaux
+## Principes architecturaux
 
-### 1. Couches Clean Architecture
+### 1. Couches de la Clean Architecture
 
 Les applications PHP doivent suivre la Clean Architecture avec une séparation claire des responsabilités :
 
 ```
 src/
-├── Domain/                    # Logique métier (aucune dépendance)
-│   ├── Entity/                # Entités métier
-│   ├── ValueObject/           # Types de valeur immuables
-│   ├── Repository/            # Interfaces de repository (contrats)
-│   ├── Service/               # Services de domaine
-│   ├── Event/                 # Événements de domaine
-│   └── Exception/             # Exceptions de domaine
+├── Domain/                    # Core business logic (no dependencies)
+│   ├── Entity/                # Business entities
+│   ├── ValueObject/           # Immutable value types
+│   ├── Repository/            # Repository interfaces (contracts)
+│   ├── Service/               # Domain services
+│   ├── Event/                 # Domain events
+│   └── Exception/             # Domain exceptions
 │
-├── Application/               # Cas d'utilisation & orchestration
-│   ├── UseCase/               # Cas d'utilisation applicatifs
+├── Application/               # Use cases & orchestration
+│   ├── UseCase/               # Application use cases
 │   │   ├── User/
 │   │   │   ├── CreateUser/
 │   │   │   │   ├── CreateUserCommand.php
@@ -25,57 +25,57 @@ src/
 │   │   │   │   └── CreateUserResponse.php
 │   │   │   └── GetUser/
 │   │   └── Order/
-│   ├── DTO/                   # Objets de transfert de données
-│   ├── Service/               # Services applicatifs
-│   └── Exception/             # Exceptions applicatives
+│   ├── DTO/                   # Data Transfer Objects
+│   ├── Service/               # Application services
+│   └── Exception/             # Application exceptions
 │
-├── Infrastructure/            # Préoccupations externes
-│   ├── Persistence/           # Implémentations base de données
-│   │   ├── Doctrine/          # Repositories Doctrine ORM
-│   │   └── PDO/               # Repositories PDO brut
-│   ├── Http/                  # Implémentations client HTTP
-│   ├── Mailer/                # Implémentations service email
-│   ├── Cache/                 # Implémentations cache
-│   └── Queue/                 # Implémentations file de messages
+├── Infrastructure/            # External concerns
+│   ├── Persistence/           # Database implementations
+│   │   ├── Doctrine/          # Doctrine ORM repositories
+│   │   └── PDO/               # Raw PDO repositories
+│   ├── Http/                  # HTTP client implementations
+│   ├── Mailer/                # Email service implementations
+│   ├── Cache/                 # Cache implementations
+│   └── Queue/                 # Queue implementations
 │
-└── Presentation/              # UI & couche API
-    ├── Controller/            # Contrôleurs HTTP
-    ├── Console/               # Commandes CLI
-    ├── Api/                   # Points d'entrée API
+└── Presentation/              # UI & API layer
+    ├── Controller/            # HTTP controllers
+    ├── Console/               # CLI commands
+    ├── Api/                   # API endpoints
     │   ├── v1/
     │   └── v2/
-    └── Middleware/            # Middleware HTTP
+    └── Middleware/            # HTTP middleware
 ```
 
-### 2. Règle de Dépendance
+### 2. Règle de dépendance
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                    Presentation                      │
-│            (Contrôleurs, Commandes CLI)              │
+│                   Presentation                       │
+│              (Controllers, Console)                  │
 └────────────────────────┬────────────────────────────┘
-                         │ dépend de
+                         │ depends on
 ┌────────────────────────▼────────────────────────────┐
 │                   Infrastructure                     │
-│          (Doctrine, Mailers, Caches)                 │
+│         (Doctrine, PDO, HTTP Clients)                │
 └────────────────────────┬────────────────────────────┘
-                         │ dépend de
+                         │ depends on
 ┌────────────────────────▼────────────────────────────┐
 │                    Application                       │
-│          (Use Cases, DTOs, Services)                 │
+│           (Use Cases, Services, DTOs)                │
 └────────────────────────┬────────────────────────────┘
-                         │ dépend de
+                         │ depends on
 ┌────────────────────────▼────────────────────────────┐
 │                      Domain                          │
-│     (Entités, Value Objects, Interfaces)             │
+│     (Entities, Value Objects, Interfaces)            │
 └─────────────────────────────────────────────────────┘
 ```
 
-**CRITIQUE** : Les dépendances doivent TOUJOURS pointer vers l'intérieur. Le Domain n'a AUCUNE dépendance externe.
+**CRITIQUE** : les dépendances DOIVENT pointer uniquement vers l'intérieur. Le Domain n'a AUCUNE dépendance externe.
 
 ## Couche Domain
 
-### Conception des Entités
+### Conception des entités
 
 ```php
 <?php
@@ -84,14 +84,13 @@ declare(strict_types=1);
 
 namespace App\Domain\Entity;
 
-use App\Domain\Event\UserCreatedEvent;
 use App\Domain\ValueObject\Email;
 use App\Domain\ValueObject\UserId;
-use App\Domain\Enum\UserStatus;
+use App\Domain\Event\UserCreatedEvent;
+use DateTimeImmutable;
 
 final class User
 {
-    /** @var DomainEvent[] */
     private array $domainEvents = [];
 
     private function __construct(
@@ -99,17 +98,20 @@ final class User
         private Email $email,
         private string $name,
         private UserStatus $status,
-        private readonly \DateTimeImmutable $createdAt,
+        private readonly DateTimeImmutable $createdAt,
     ) {}
 
-    public static function create(UserId $id, Email $email, string $name): self
-    {
+    public static function create(
+        UserId $id,
+        Email $email,
+        string $name,
+    ): self {
         $user = new self(
             id: $id,
             email: $email,
             name: $name,
             status: UserStatus::PENDING,
-            createdAt: new \DateTimeImmutable(),
+            createdAt: new DateTimeImmutable(),
         );
 
         $user->recordEvent(new UserCreatedEvent($id));
@@ -129,34 +131,39 @@ final class User
 
     public function changeEmail(Email $newEmail): void
     {
-        if ($this->email->equals($newEmail)) {
-            return;
-        }
-
-        $oldEmail = $this->email;
         $this->email = $newEmail;
-        $this->recordEvent(new UserEmailChangedEvent($this->id, $oldEmail, $newEmail));
     }
 
-    // Getters
-    public function getId(): UserId { return $this->id; }
-    public function getEmail(): Email { return $this->email; }
-    public function getName(): string { return $this->name; }
-    public function getStatus(): UserStatus { return $this->status; }
-    public function getCreatedAt(): \DateTimeImmutable { return $this->createdAt; }
-
-    // Gestion des événements de domaine
-    private function recordEvent(DomainEvent $event): void
+    public function getId(): UserId
     {
-        $this->domainEvents[] = $event;
+        return $this->id;
     }
 
-    /** @return DomainEvent[] */
+    public function getEmail(): Email
+    {
+        return $this->email;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    public function getStatus(): UserStatus
+    {
+        return $this->status;
+    }
+
     public function pullDomainEvents(): array
     {
         $events = $this->domainEvents;
         $this->domainEvents = [];
         return $events;
+    }
+
+    private function recordEvent(object $event): void
+    {
+        $this->domainEvents[] = $event;
     }
 }
 ```
@@ -180,15 +187,13 @@ final readonly class Email
 
     public static function fromString(string $email): self
     {
-        $normalized = strtolower(trim($email));
+        $email = trim(strtolower($email));
 
-        if (! filter_var($normalized, FILTER_VALIDATE_EMAIL)) {
-            throw new InvalidEmailException(
-                sprintf('"%s" n\'est pas une adresse email valide', $email)
-            );
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidEmailException($email);
         }
 
-        return new self($normalized);
+        return new self($email);
     }
 
     public function getValue(): string
@@ -208,7 +213,50 @@ final readonly class Email
 }
 ```
 
-### Interfaces Repository
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\ValueObject;
+
+use Ramsey\Uuid\Uuid;
+use Ramsey\Uuid\UuidInterface;
+
+final readonly class UserId
+{
+    private function __construct(
+        private UuidInterface $value,
+    ) {}
+
+    public static function generate(): self
+    {
+        return new self(Uuid::uuid4());
+    }
+
+    public static function fromString(string $id): self
+    {
+        return new self(Uuid::fromString($id));
+    }
+
+    public function getValue(): string
+    {
+        return $this->value->toString();
+    }
+
+    public function equals(self $other): bool
+    {
+        return $this->value->equals($other->value);
+    }
+
+    public function __toString(): string
+    {
+        return $this->value->toString();
+    }
+}
+```
+
+### Interface de Repository (Domain)
 
 ```php
 <?php
@@ -218,13 +266,11 @@ declare(strict_types=1);
 namespace App\Domain\Repository;
 
 use App\Domain\Entity\User;
-use App\Domain\ValueObject\Email;
 use App\Domain\ValueObject\UserId;
+use App\Domain\ValueObject\Email;
 
 interface UserRepositoryInterface
 {
-    public function nextIdentity(): UserId;
-
     public function find(UserId $id): ?User;
 
     public function findByEmail(Email $email): ?User;
@@ -234,13 +280,15 @@ interface UserRepositoryInterface
 
     public function save(User $user): void;
 
-    public function remove(User $user): void;
+    public function delete(User $user): void;
+
+    public function nextIdentity(): UserId;
 }
 ```
 
 ## Couche Application
 
-### Pattern Command/Handler
+### Pattern Use Case (Command/Handler)
 
 ```php
 <?php
@@ -270,20 +318,20 @@ use App\Domain\Entity\User;
 use App\Domain\Repository\UserRepositoryInterface;
 use App\Domain\ValueObject\Email;
 use App\Application\Exception\UserAlreadyExistsException;
+use App\Application\Service\PasswordHasherInterface;
 
 final readonly class CreateUserHandler
 {
     public function __construct(
         private UserRepositoryInterface $userRepository,
         private PasswordHasherInterface $passwordHasher,
-        private EventDispatcherInterface $eventDispatcher,
     ) {}
 
     public function handle(CreateUserCommand $command): CreateUserResponse
     {
         $email = Email::fromString($command->email);
 
-        // Vérifier si l'utilisateur existe déjà
+        // Vérifier si l'utilisateur existe
         if ($this->userRepository->findByEmail($email) !== null) {
             throw new UserAlreadyExistsException($email);
         }
@@ -295,13 +343,8 @@ final readonly class CreateUserHandler
             name: $command->name,
         );
 
-        // Persister
+        // Enregistrer
         $this->userRepository->save($user);
-
-        // Dispatcher les événements de domaine
-        foreach ($user->pullDomainEvents() as $event) {
-            $this->eventDispatcher->dispatch($event);
-        }
 
         return new CreateUserResponse(
             id: $user->getId()->getValue(),
@@ -312,9 +355,80 @@ final readonly class CreateUserHandler
 }
 ```
 
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Application\UseCase\User\CreateUser;
+
+final readonly class CreateUserResponse
+{
+    public function __construct(
+        public string $id,
+        public string $email,
+        public string $name,
+    ) {}
+}
+```
+
+### Pattern Query
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Application\UseCase\User\GetUser;
+
+final readonly class GetUserQuery
+{
+    public function __construct(
+        public string $userId,
+    ) {}
+}
+```
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Application\UseCase\User\GetUser;
+
+use App\Domain\Repository\UserRepositoryInterface;
+use App\Domain\ValueObject\UserId;
+use App\Application\Exception\UserNotFoundException;
+
+final readonly class GetUserHandler
+{
+    public function __construct(
+        private UserRepositoryInterface $userRepository,
+    ) {}
+
+    public function handle(GetUserQuery $query): GetUserResponse
+    {
+        $user = $this->userRepository->find(
+            UserId::fromString($query->userId)
+        );
+
+        if ($user === null) {
+            throw new UserNotFoundException($query->userId);
+        }
+
+        return new GetUserResponse(
+            id: $user->getId()->getValue(),
+            email: $user->getEmail()->getValue(),
+            name: $user->getName(),
+            status: $user->getStatus()->value,
+        );
+    }
+}
+```
+
 ## Couche Infrastructure
 
-### Implémentation Repository Doctrine
+### Implémentation du Repository Doctrine
 
 ```php
 <?php
@@ -328,41 +442,31 @@ use App\Domain\Repository\UserRepositoryInterface;
 use App\Domain\ValueObject\Email;
 use App\Domain\ValueObject\UserId;
 use Doctrine\ORM\EntityManagerInterface;
-use Ramsey\Uuid\Uuid;
+use Doctrine\ORM\EntityRepository;
 
-final readonly class DoctrineUserRepository implements UserRepositoryInterface
+final class DoctrineUserRepository implements UserRepositoryInterface
 {
-    public function __construct(
-        private EntityManagerInterface $entityManager,
-    ) {}
+    private EntityRepository $repository;
 
-    public function nextIdentity(): UserId
-    {
-        return UserId::fromString(Uuid::uuid4()->toString());
+    public function __construct(
+        private readonly EntityManagerInterface $entityManager,
+    ) {
+        $this->repository = $entityManager->getRepository(User::class);
     }
 
     public function find(UserId $id): ?User
     {
-        return $this->entityManager->find(User::class, $id->getValue());
+        return $this->repository->find($id->getValue());
     }
 
     public function findByEmail(Email $email): ?User
     {
-        return $this->entityManager
-            ->createQueryBuilder()
-            ->select('u')
-            ->from(User::class, 'u')
-            ->where('u.email.value = :email')
-            ->setParameter('email', $email->getValue())
-            ->getQuery()
-            ->getOneOrNullResult();
+        return $this->repository->findOneBy(['email.value' => $email->getValue()]);
     }
 
     public function findAll(): array
     {
-        return $this->entityManager
-            ->getRepository(User::class)
-            ->findAll();
+        return $this->repository->findAll();
     }
 
     public function save(User $user): void
@@ -371,35 +475,37 @@ final readonly class DoctrineUserRepository implements UserRepositoryInterface
         $this->entityManager->flush();
     }
 
-    public function remove(User $user): void
+    public function delete(User $user): void
     {
         $this->entityManager->remove($user);
         $this->entityManager->flush();
+    }
+
+    public function nextIdentity(): UserId
+    {
+        return UserId::generate();
     }
 }
 ```
 
 ## Couche Présentation
 
-### Contrôleur API
+### Contrôleur (indépendant du framework)
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-namespace App\Presentation\Api\v1;
+namespace App\Presentation\Controller;
 
 use App\Application\UseCase\User\CreateUser\CreateUserCommand;
 use App\Application\UseCase\User\CreateUser\CreateUserHandler;
 use App\Application\UseCase\User\GetUser\GetUserQuery;
 use App\Application\UseCase\User\GetUser\GetUserHandler;
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
-#[Route('/api/v1/users')]
 final readonly class UserController
 {
     public function __construct(
@@ -407,40 +513,34 @@ final readonly class UserController
         private GetUserHandler $getUserHandler,
     ) {}
 
-    #[Route('', methods: ['POST'])]
-    public function create(Request $request): JsonResponse
+    public function create(ServerRequestInterface $request): ResponseInterface
     {
-        $data = json_decode($request->getContent(), true, flags: JSON_THROW_ON_ERROR);
+        $data = $request->getParsedBody();
 
         $command = new CreateUserCommand(
-            email: $data['email'],
-            name: $data['name'],
-            password: $data['password'],
+            email: $data['email'] ?? '',
+            name: $data['name'] ?? '',
+            password: $data['password'] ?? '',
         );
 
         $response = $this->createUserHandler->handle($command);
 
-        return new JsonResponse($response, Response::HTTP_CREATED);
+        return new JsonResponse($response, 201);
     }
 
-    #[Route('/{id}', methods: ['GET'])]
-    public function show(string $id): JsonResponse
+    public function show(ServerRequestInterface $request, string $id): ResponseInterface
     {
         $query = new GetUserQuery($id);
         $response = $this->getUserHandler->handle($query);
-
-        if ($response === null) {
-            return new JsonResponse(['error' => 'Utilisateur non trouvé'], Response::HTTP_NOT_FOUND);
-        }
 
         return new JsonResponse($response);
     }
 }
 ```
 
-## Événements de Domaine
+## Événements de domaine
 
-### Implémentation
+Le Domain publie des faits ; la couche Application réagit, via un port et non une classe d'Infrastructure.
 
 ```php
 <?php
@@ -451,6 +551,7 @@ namespace App\Domain\Event;
 
 use App\Domain\ValueObject\UserId;
 
+// Domain : un fait passé, immuable
 final readonly class UserCreatedEvent implements DomainEvent
 {
     public function __construct(
@@ -460,8 +561,6 @@ final readonly class UserCreatedEvent implements DomainEvent
 }
 ```
 
-### Listener
-
 ```php
 <?php
 
@@ -469,38 +568,181 @@ declare(strict_types=1);
 
 namespace App\Application\EventListener;
 
+use App\Application\Port\WelcomeMailerInterface;
 use App\Domain\Event\UserCreatedEvent;
-use App\Infrastructure\Mailer\WelcomeMailer;
+use App\Domain\Repository\UserRepositoryInterface;
 
 final readonly class SendWelcomeEmailOnUserCreated
 {
     public function __construct(
-        private WelcomeMailer $mailer,
-        private UserRepositoryInterface $userRepository,
+        private WelcomeMailerInterface $mailer,
+        private UserRepositoryInterface $users,
     ) {}
 
     public function __invoke(UserCreatedEvent $event): void
     {
-        $user = $this->userRepository->find($event->userId);
+        $user = $this->users->find($event->userId);
 
-        if ($user === null) {
-            return;
+        if ($user !== null) {
+            $this->mailer->send($user->getEmail());
+        }
+    }
+}
+```
+
+## Structure d'un projet PHP moderne
+
+### Structure standard d'un package PHP
+
+```
+project/
+├── public/                    # Document root
+│   └── index.php              # Single entry point
+│
+├── src/                       # Application source code
+│   ├── Domain/
+│   ├── Application/
+│   ├── Infrastructure/
+│   └── Presentation/
+│
+├── config/                    # Configuration files
+│   ├── services.php           # DI container config
+│   ├── routes.php             # Route definitions
+│   └── packages/              # Package-specific config
+│
+├── tests/                     # Test suite
+│   ├── Unit/
+│   │   ├── Domain/
+│   │   └── Application/
+│   ├── Integration/
+│   │   └── Infrastructure/
+│   └── Functional/
+│       └── Presentation/
+│
+├── var/                       # Generated files (gitignored)
+│   ├── cache/
+│   └── log/
+│
+├── vendor/                    # Composer dependencies
+│
+├── composer.json              # Dependency management
+├── phpunit.xml                # PHPUnit configuration
+├── phpstan.neon               # PHPStan configuration
+└── .php-cs-fixer.php          # PHP-CS-Fixer config
+```
+
+## Design patterns
+
+### Pattern Repository
+
+```php
+// Le Domain définit le contrat
+interface OrderRepositoryInterface
+{
+    public function find(OrderId $id): ?Order;
+    public function save(Order $order): void;
+}
+
+// L'Infrastructure fournit l'implémentation
+final class DoctrineOrderRepository implements OrderRepositoryInterface
+{
+    // Détails d'implémentation masqués au Domain
+}
+```
+
+### Pattern Factory
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Factory;
+
+use App\Domain\Entity\Order;
+use App\Domain\Entity\OrderItem;
+use App\Domain\ValueObject\OrderId;
+use App\Domain\ValueObject\CustomerId;
+
+final class OrderFactory
+{
+    public function createFromCart(
+        CustomerId $customerId,
+        array $cartItems,
+    ): Order {
+        $order = Order::create(
+            id: OrderId::generate(),
+            customerId: $customerId,
+        );
+
+        foreach ($cartItems as $item) {
+            $order->addItem(
+                new OrderItem(
+                    productId: $item->getProductId(),
+                    quantity: $item->getQuantity(),
+                    price: $item->getPrice(),
+                )
+            );
         }
 
-        $this->mailer->send($user->getEmail());
+        return $order;
+    }
+}
+```
+
+### Pattern Strategy
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Service\Pricing;
+
+interface PricingStrategyInterface
+{
+    public function calculate(Money $basePrice, int $quantity): Money;
+}
+
+final readonly class StandardPricing implements PricingStrategyInterface
+{
+    public function calculate(Money $basePrice, int $quantity): Money
+    {
+        return $basePrice->multiply($quantity);
+    }
+}
+
+final readonly class BulkPricing implements PricingStrategyInterface
+{
+    public function __construct(
+        private int $threshold,
+        private float $discountPercent,
+    ) {}
+
+    public function calculate(Money $basePrice, int $quantity): Money
+    {
+        $total = $basePrice->multiply($quantity);
+
+        if ($quantity >= $this->threshold) {
+            return $total->subtract(
+                $total->multiply($this->discountPercent / 100)
+            );
+        }
+
+        return $total;
     }
 }
 ```
 
 ## Checklist Architecture
 
-- [ ] Le Domain n'a AUCUNE dépendance externe
-- [ ] Les Entités utilisent des méthodes factory et des setters privés
-- [ ] Les Value Objects sont immuables et auto-validants
-- [ ] Les interfaces Repository sont dans le Domain
-- [ ] Les Use Cases sont des classes uniques avec méthode handle()
+- [ ] La couche Domain n'a AUCUNE dépendance externe
+- [ ] La couche Application ne dépend que du Domain
 - [ ] L'Infrastructure implémente les interfaces du Domain
-- [ ] Les Contrôleurs sont fins et délèguent aux handlers
-- [ ] Les événements de domaine sont enregistrés dans les entités
-- [ ] Les DTOs sont utilisés pour le transfert de données
-- [ ] Les couches ne sont accessibles que par injection de dépendances
+- [ ] La Présentation dépend de l'Application (pas directement du Domain)
+- [ ] Les entités ont des setters privés et des méthodes de fabrique
+- [ ] Les Value Objects sont immuables (classes readonly)
+- [ ] Les interfaces de Repository sont dans la couche Domain
+- [ ] Des DTO servent au transfert de données, pas les entités
+- [ ] Les Use Cases respectent la responsabilité unique
+- [ ] Les dépendances sont injectées, pas créées en interne

@@ -48,17 +48,19 @@ npm run test:e2e
 
 ### Objectifs de Couverture
 
-```json
+```typescript
 // vitest.config.ts
 export default defineConfig({
   test: {
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],
-      lines: 80,
-      functions: 80,
-      branches: 75,
-      statements: 80,
+      thresholds: {
+        lines: 80,
+        functions: 80,
+        branches: 75,
+        statements: 80
+      },
       exclude: [
         'node_modules/',
         'src/test/',
@@ -528,7 +530,7 @@ Anti-patterns détectés :
 ═══════════════════════════════════════════════════
 
 • .claude/references/base/testing.md - Standards de testing
-• rules/06-tooling.md - Configuration des outils
+• .claude/references/react/tooling.md - Configuration des outils
 • https://testing-library.com/docs/queries/about/#priority
 ```
 
@@ -544,8 +546,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
 
       - name: Install dependencies
         run: npm ci
@@ -554,7 +556,7 @@ jobs:
         run: npm run test:coverage
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
 ```
 
 ## Checklist de Tests

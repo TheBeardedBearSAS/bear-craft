@@ -30,7 +30,7 @@ deny.toml               # Politique cargo-deny (advisories, licences, bans, sour
 - **api** : traduit HTTP vers les cas d'usage et inversement (extractors, `AppError`, middleware)
 - Un petit service peut démarrer en une seule crate avec des modules ; découpez quand les frontières deviennent douloureuses
 
-Voir `rules/02-architecture-rust.md` pour les patterns complets.
+Voir `.claude/references/rust/architecture.md` pour les patterns complets.
 
 ### Règles critiques
 | Règle | Raison |
@@ -76,13 +76,13 @@ docker compose exec app cargo sqlx prepare --check --workspace               # M
 | Sujet | Fichier de règles |
 |-------|-------------------|
 | Analyse | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture-rust.md` |
-| Standards Rust | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/rust/architecture.md` |
+| Standards Rust | `.claude/references/rust/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Outillage | `rules/06-tooling.md` |
-| Tests | `rules/07-testing-rust.md` |
-| Qualité | `rules/08-quality-tools.md` |
-| Sécurité | `rules/11-security-rust.md` |
+| Outillage | `.claude/references/rust/tooling.md` |
+| Tests | `.claude/references/rust/testing.md` |
+| Qualité | `.claude/references/rust/quality-tools.md` |
+| Sécurité | `.claude/references/rust/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Spécificités du projet

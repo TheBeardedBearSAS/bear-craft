@@ -32,7 +32,7 @@ src/
 - **Domain**: types/, utils/
 - **Data**: services/
 
-Siehe `rules/02-architecture.md` fuer Muster.
+Siehe `.claude/references/reactnative/architecture.md` fuer Muster.
 
 ### State Management Entscheidungsbaum
 | Datentyp | Loesung |
@@ -88,12 +88,12 @@ eas update --branch production --message "Update"
 | Kontext | Datei |
 |---------|-------|
 | Vor Aenderungen | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture.md` |
-| Code Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/reactnative/architecture.md` |
+| Code Standards | `.claude/references/reactnative/coding-standards.md` |
 | Testing | `rules/07-testing.md` |
 | Sicherheit | `rules/11-security.md` |
-| Performance | `rules/12-performance.md` |
-| Navigation | `rules/14-navigation.md` |
+| Performance | `.claude/references/reactnative/performance.md` |
+| Navigation | `.claude/references/reactnative/navigation.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Projektspezifika

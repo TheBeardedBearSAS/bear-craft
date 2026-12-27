@@ -1,7 +1,7 @@
 # Checklist: Antes de cada commit
 
 > **Obligatorio antes de git commit** - Garantizar la calidad del código
-> Referencia: `.claude/rules/04-testing-tdd.md`, `.claude/rules/03-coding-standards.md`
+> Referencia: `${CLAUDE_PLUGIN_ROOT}/references/symfony/testing.md`, `${CLAUDE_PLUGIN_ROOT}/references/symfony/coding-standards.md`
 
 ## Comando rápido
 
@@ -82,7 +82,7 @@ private array $participants;
 **Si hay fallo:**
 - 🔧 Añadir los tipos faltantes
 - 🔧 Corregir las inconsistencias de tipos
-- 📖 Referencia: `.claude/rules/03-coding-standards.md`
+- 📖 Referencia: `${CLAUDE_PLUGIN_ROOT}/references/symfony/coding-standards.md`
 
 ---
 
@@ -147,7 +147,7 @@ RUN apt-get update && apt-get install -y curl \
 
 **Si hay fallo:**
 - 🔧 Corregir el Dockerfile
-- 📖 Referencia: `.claude/rules/03-coding-standards.md` (sección Docker)
+- 📖 Referencia: `${CLAUDE_PLUGIN_ROOT}/references/symfony/coding-standards.md` (sección Docker)
 
 ---
 
@@ -180,7 +180,7 @@ open build/coverage/index.html
 **Acciones:**
 - 🔧 Añadir tests unitarios faltantes
 - 🔧 Añadir tests de integración si es necesario
-- 📖 Referencia: `.claude/rules/04-testing-tdd.md`
+- 📖 Referencia: `${CLAUDE_PLUGIN_ROOT}/references/symfony/testing.md`
 
 ---
 
@@ -282,7 +282,7 @@ de cálculo con los montos.
 
 **Si falta documentación:**
 - 🔧 Añadir la documentación necesaria
-- 📖 Referencia: `.claude/rules/03-coding-standards.md`
+- 📖 Referencia: `${CLAUDE_PLUGIN_ROOT}/references/symfony/coding-standards.md`
 
 ---
 
@@ -310,7 +310,7 @@ git diff --cached --name-only | grep '.env$'
 - ❌ NO commit
 - 🔧 Retirar los secretos
 - 🔧 Usar variables de entorno
-- 📖 Referencia: `.claude/rules/07-security-rgpd.md`
+- 📖 Referencia: `${CLAUDE_PLUGIN_ROOT}/references/symfony/security.md`
 
 ---
 

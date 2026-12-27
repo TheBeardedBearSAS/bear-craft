@@ -1,6 +1,6 @@
 # WooCommerce Extension Reference
 
-> Scope: extending WooCommerce 11.3 (reference 11.3.2; declared tested only up to WordPress 7.1.5, so validate on 7.2 before relying on it; requires WordPress 7.0 and PHP 7.4) from plugins. Complements the WordPress rules; does not repeat them. Out of scope: store operations, hosting, themes for stores beyond block theme basics.
+> Scope: extending WooCommerce 11.4 (reference 11.4.1; requires WordPress 7.1 and PHP 7.4, tested up to 7.2) from plugins. Complements the WordPress rules; does not repeat them. Out of scope: store operations, hosting, themes for stores beyond block theme basics.
 
 ## 1. Dependency and Bootstrap
 
@@ -133,6 +133,7 @@ The data appears under `extensions.acme_loyalty` in the Cart response. Use `Chec
 
 **Save checkout field values**: listen to `woocommerce_store_api_checkout_update_order_from_request` (receives `$order` and `$request`), validate and sanitize the extension data, then `$order->update_meta_data()`; the block checkout does not post classic form fields.
 
+- 11.4: `woocommerce_blocks_{block_name}_block_registration` of lazily loaded blocks now fires while the block renders, not on `init` (the `cart`, `checkout` and `mini-cart` hooks are unchanged): do setup that must precede rendering on `init`
 - Block checkout does not fire many classic hooks (`woocommerce_checkout_fields`, `woocommerce_after_order_notes`, ...): use Additional Checkout Fields (`woocommerce_register_additional_checkout_field()`) or the Store API extension
 - Keep the Store API contract stable: namespaced data only, no changes to core keys
 - Declare `cart_checkout_blocks` compatibility only after testing both blocks and the shortcode fallback
@@ -144,6 +145,7 @@ The data appears under `extensions.acme_loyalty` in the Cart response. Use `Chec
 - Webhooks: WooCommerce signs delivery with an HMAC-SHA256 base64 signature in `X-WC-Webhook-Signature` computed with the webhook secret over the raw body; as a receiver verify it with `hash_equals()` before processing
 - Respond quickly to incoming gateway webhooks and process asynchronously (Action Scheduler: `as_enqueue_async_action()`, `as_schedule_single_action()`), with idempotency keys so replays are safe
 
+- Security: WooCommerce 9.8.7 to 11.3.1 is vulnerable; run 11.3.2 or later, or the patched release of your branch
 - 11.3.1: cross-origin Store API requests that send credentials need their origin allow-listed with the `allowed_http_origins` filter (never allow every origin); the legacy wc-admin options endpoint now requires `manage_woocommerce`
 
 ### MCP (11.3 breaking change)
@@ -179,7 +181,7 @@ The data appears under `extensions.acme_loyalty` in the Cart response. Use `Chec
 
 | Surface | Setup |
 |---------|-------|
-| Static analysis | `php-stubs/woocommerce-stubs` 11.3.1 with PHPStan (`szepeviktor/phpstan-wordpress`); add it to `require-dev` and `scanDirectories` or `bootstrapFiles` as needed |
+| Static analysis | `php-stubs/woocommerce-stubs` 11.3.1 (latest published; no 11.4 stubs yet) with PHPStan (`szepeviktor/phpstan-wordpress`); add it to `require-dev` and `scanDirectories` or `bootstrapFiles` as needed |
 | Integration | `wp-env` with WooCommerce installed; `WP_UnitTestCase`; create fixtures with the CRUD API (`wc_create_order()`, `WC_Product_Simple`) in small helpers of your own |
 | E2E | Playwright against `wp-env`; seed products through the `wc/v3` REST API or WP-CLI (`wp wc product create`), test classic and block checkout |
 
@@ -218,7 +220,9 @@ class Acme_Order_Test extends WP_UnitTestCase {
 - https://developer.woocommerce.com/docs/block-development/reference/slot-fills
 - https://developer.woocommerce.com/docs/wc-cli/wc-cli-commands/wc-hpos
 - https://developer.woocommerce.com/docs/ (REST API, payment gateway API and webhook guides; verify the exact page for your version)
-- https://wordpress.org/plugins/woocommerce/ and https://api.wordpress.org/plugins/info/1.2/ (version 11.3.1, verified 2026-12-07)
+- https://wordpress.org/plugins/woocommerce/ and https://api.wordpress.org/plugins/info/1.2/ (version 11.4.1, verified 2026-12-27)
 - https://developer.woocommerce.com/2026/11/19/woocommerce-11-3-1/
+- https://developer.woocommerce.com/2026/12/10/security-update-for-woocommerce-9-8-7-11-3-1/
+- https://developer.woocommerce.com/2026/12/03/block-integration-hook-timing-11-4/
 - https://developer.woocommerce.com/2026/10/21/woocommerce-11-3-mcp/
 - https://packagist.org/packages/php-stubs/woocommerce-stubs

@@ -225,11 +225,11 @@ MONAT 2-3 (Mittelfristig):
 
 REFERENZEN:
 
-Architektur         : rules/02-architecture.md
-Coding-Standards    : rules/03-coding-standards.md
+Architektur         : .claude/references/python/architecture.md
+Coding-Standards    : .claude/references/python/coding-standards.md
 SOLID               : .claude/references/base/solid-principles.md
 KISS/DRY/YAGNI      : .claude/references/base/kiss-dry-yagni.md
-Tooling             : rules/06-tooling.md
+Tooling             : .claude/references/python/tooling.md
 Testing             : .claude/references/base/testing.md
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

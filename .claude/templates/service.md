@@ -1,7 +1,7 @@
 # Template: Service (Application/Domain)
 
 > **Pattern DDD** - Service contenant la logique métier ou orchestration
-> Référence: `.claude/rules/01-architecture-ddd.md`
+> Référence: `.claude/references/symfony/architecture.md`
 
 ## Types de services
 
@@ -318,7 +318,7 @@ class ReservationServiceTest extends KernelTestCase
         $this->entityManager = self::getContainer()->get(EntityManagerInterface::class);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_creates_reservation_successfully(): void
     {
         // ARRANGE
@@ -343,7 +343,7 @@ class ReservationServiceTest extends KernelTestCase
         $this->assertEquals(8, $sejour->getPlacesRestantes()); // 10 - 2
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_throws_exception_when_sejour_full(): void
     {
         // ARRANGE
@@ -366,7 +366,7 @@ class ReservationServiceTest extends KernelTestCase
         $this->service->createReservation($data);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_sends_emails_after_reservation(): void
     {
         // ARRANGE

@@ -132,7 +132,7 @@ RSpec.describe Orders::Place do
 
   let(:customer) { create(:customer) }
   let(:product) { create(:product, stock: 5) }
-  let(:items) { [{ product_id: product.id, quantity: 2 }] }
+  let(:items) { [ { product_id: product.id, quantity: 2 } ] }
 
   context "with valid items" do
     it "returns the persisted order" do
@@ -185,7 +185,7 @@ class Orders::PlaceTest < ActiveSupport::TestCase
   test "places an order and enqueues confirmation" do
     result = nil
     assert_enqueued_with(job: OrderConfirmationJob) do
-      result = Orders::Place.call(customer: @customer, items: [{ product_id: @product.id, quantity: 1 }])
+      result = Orders::Place.call(customer: @customer, items: [ { product_id: @product.id, quantity: 1 } ])
     end
 
     assert_predicate result, :success?

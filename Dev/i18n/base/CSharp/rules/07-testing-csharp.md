@@ -270,7 +270,7 @@ _loggerMock.Verify(
 
 > **Moq vs NSubstitute (2026):** Moq 4.20.0 (Aug 2023) briefly embedded SponsorLink (scraped git emails) — reverted in 4.20.2, 4.20.70 is clean and MIT. The .NET community has broadly adopted **NSubstitute** (MIT) for its cleaner API. Both frameworks are valid; NSubstitute is recommended for new projects.
 >
-> NuGet: `NSubstitute` Version 5.*
+> NuGet: `NSubstitute` Version 6.* (BSD-3-Clause; targets .NET 8+ and .NET Standard 2.0, legacy obsolete APIs removed)
 
 ```csharp
 // NSubstitute: equivalent of the Moq examples above
@@ -422,28 +422,34 @@ public class CustomerFaker : Faker<Customer>
 
 ## Integration Testing
 
-> **Critical anti-pattern: do not use `UseInMemoryDatabase` for integration tests.** The EF Core in-memory provider enforces no FK constraints, unique constraints, transactions, or `RowVersion`. Tests pass in-memory and silently fail against real PostgreSQL/SQL Server in production. Use **Testcontainers** (see below) or SQLite with `UseRelationalNulls()` as a Docker-free fallback.
+> **Critical anti-pattern: do not use `UseInMemoryDatabase` for integration tests.** The EF Core in-memory provider enforces no FK constraints, unique constraints, transactions, or `RowVersion`. Tests pass in-memory and silently fail against real PostgreSQL/SQL Server in production. Use **Testcontainers** (see below) or SQLite as a Docker-free fallback.
 
 ### WebApplicationFactory (with Testcontainers)
 
 ```csharp
-// NuGet: Testcontainers.PostgreSql 4.* (Version 4.x — always call WithImage explicitly)
+// NuGet: Testcontainers.PostgreSql 4.* (4.x — pass the image to the constructor)
 public class CustomWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private PostgreSqlContainer _postgres = null!;
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:16-alpine")
+        .WithDatabase("testdb")
+        .WithUsername("test")
+        .WithPassword("test")
+        .Build();
 
-    public async Task InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
-        _postgres = new PostgreSqlBuilder()
-            .WithImage("postgres:16-alpine")  // Required in 4.x — no default image
-            .WithDatabase("testdb")
-            .WithUsername("test")
-            .WithPassword("test")
-            .Build();
         await _postgres.StartAsync();
+
+        // Apply migrations on the test database
+        using var scope = Services.CreateScope();
+        await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.MigrateAsync();
     }
 
-    public new async Task DisposeAsync() => await _postgres.DisposeAsync();
+    public override async ValueTask DisposeAsync()
+    {
+        await base.DisposeAsync();
+        await _postgres.DisposeAsync();
+    }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -460,14 +466,6 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>, IAsyn
 
             // Replace external services with fakes
             services.AddScoped<IEmailService, FakeEmailService>();
-        });
-
-        builder.Configure(app =>
-        {
-            // Apply migrations on the test database
-            using var scope = app.ApplicationServices.CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-            db.Database.MigrateAsync().GetAwaiter().GetResult();
         });
     }
 }
@@ -519,10 +517,9 @@ public class DatabaseIntegrationTests : IAsyncLifetime
     private PostgreSqlContainer _postgres = null!;
     private ApplicationDbContext _context = null!;
 
-    public async Task InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
-        _postgres = new PostgreSqlBuilder()
-            .WithImage("postgres:16-alpine")
+        _postgres = new PostgreSqlBuilder("postgres:16-alpine")
             .WithDatabase("testdb")
             .WithUsername("test")
             .WithPassword("test")
@@ -538,7 +535,7 @@ public class DatabaseIntegrationTests : IAsyncLifetime
         await _context.Database.MigrateAsync();
     }
 
-    public async Task DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         await _context.DisposeAsync();
         await _postgres.DisposeAsync();

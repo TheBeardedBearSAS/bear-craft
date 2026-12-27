@@ -61,12 +61,14 @@ export default defineConfig({
     })
   ],
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router'],
-          'query-vendor': ['@tanstack/react-query'],
-          'form-vendor': ['react-hook-form', 'zod']
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/, priority: 3 },
+            { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 2 },
+            { name: 'form-vendor', test: /node_modules[\\/](react-hook-form|zod)[\\/]/, priority: 1 }
+          ]
         }
       }
     }
@@ -114,10 +116,12 @@ import { format } from 'date-fns';
 // ✅ Gut - In gemeinsamen Chunk extrahieren
 // vite.config.ts
 build: {
-  rollupOptions: {
+  rolldownOptions: {
     output: {
-      manualChunks: {
-        'shared': ['./src/utils/common.ts']
+      codeSplitting: {
+        groups: [
+          { name: 'shared', test: /src[\\/]utils[\\/]common/, priority: 1 }
+        ]
       }
     }
   }
@@ -224,17 +228,17 @@ npx depcheck
 
 ### Budget-Konfiguration
 
-```json
+```typescript
 // vite.config.ts
 export default defineConfig({
   build: {
     chunkSizeWarningLimit: 500, // KB
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            return 'vendor';
-          }
+        codeSplitting: {
+          groups: [
+            { name: 'vendor', test: /node_modules/, priority: 1 }
+          ]
         }
       }
     }
@@ -276,8 +280,8 @@ jobs:
   check-size:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
       - run: npm ci
       - run: npm run build
       - uses: andresz1/size-limit-action@v1
@@ -291,10 +295,13 @@ jobs:
 
 **Lösung**: Vendor-Code aufteilen
 ```typescript
-manualChunks: {
-  'react-vendor': ['react', 'react-dom'],
-  'router-vendor': ['react-router'],
-  'query-vendor': ['@tanstack/react-query']
+// vite.config.ts: build.rolldownOptions.output
+codeSplitting: {
+  groups: [
+    { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 3 },
+    { name: 'router-vendor', test: /node_modules[\\/](react-router)[\\/]/, priority: 2 },
+    { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 1 }
+  ]
 }
 ```
 

@@ -518,12 +518,12 @@ var postgres = builder.AddPostgres("postgres")
 
 var redis = builder.AddRedis("cache");
 
-var api = builder.AddProject<Projects.WebAPI>("api")
+var api = builder.AddDotnetProject("api", "../WebAPI/WebAPI.csproj")
     .WithReference(postgres)
     .WithReference(redis)
     .WithExternalHttpEndpoints();
 
-builder.AddProject<Projects.MigrationService>("migrations")
+builder.AddDotnetProject("migrations", "../MigrationService/MigrationService.csproj")
     .WithReference(postgres);
 
 builder.Build().Run();

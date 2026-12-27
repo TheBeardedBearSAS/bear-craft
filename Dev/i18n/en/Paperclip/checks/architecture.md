@@ -17,14 +17,13 @@ Validate the two-layer architecture (control plane + adapters) and module bounda
 
 ### 2. Control plane modules
 
-Under `server/src/modules/` expect one folder per domain (agents, approvals, costs, companies, goals, activity, secrets). For each module:
+HTTP routes live in `server/src/routes/`, services in `server/src/services/`. Feature modules in `server/src/modules/<name>/` use three layers (`adapters → application → domain`, see its README). For each module:
 
-- [ ] `routes.ts` — HTTP only, calls services, no DB access
-- [ ] `service.ts` — business logic, emits activity events
-- [ ] `repository.ts` — parameterized queries, no business rules
-- [ ] `types.ts` — re-exported via `shared/`
-- [ ] `*.test.ts` colocated
-- [ ] No imports crossing into another module's internals (only via its service API)
+- [ ] `domain/` — pure rules: no `drizzle-orm`, `@paperclipai/db`, services, routes or Node I/O
+- [ ] `application/` — use cases and ports: no SQL client, concrete adapter or HTTP error helper
+- [ ] `adapters/` — port implementations (Postgres, transactions, processes)
+- [ ] Outside code imports the module `index.ts` only
+- [ ] `pnpm check:module-boundaries` passes
 
 Flag: any route that reads the DB directly, any service that builds SQL strings, any cross-module import bypassing the service layer.
 
@@ -45,7 +44,7 @@ Flag: any route that reads the DB directly, any service that builds SQL strings,
 
 ### 4. Shared types
 
-- [ ] `shared/types/` contains only `.ts` type declarations
+- [ ] `packages/shared/src/types/` contains only `.ts` type declarations
 - [ ] No runtime code (no functions, no classes)
 - [ ] No framework imports (React, Express, etc.)
 
@@ -56,11 +55,11 @@ Flag: any route that reads the DB directly, any service that builds SQL strings,
 
 ### 6. Activity log coverage
 
-Grep for each DB mutation (`INSERT`, `UPDATE`, `DELETE` not in migrations/seeds). Each must be adjacent to an activity event emission. Report mutations without a matching `activity.emit(...)`.
+Grep for each DB mutation (`INSERT`, `UPDATE`, `DELETE` not in migrations/seeds). Each must be adjacent to an activity event emission. Report mutations without a matching `logActivity(...)`.
 
 ### 7. OpenAPI spec
 
-- [ ] `server/src/api/openapi.yaml` (or generated) is committed
+- [ ] `server/src/routes/openapi.ts` describes the routes (served at `GET /api/openapi.json`)
 - [ ] Every route has a matching operation
 - [ ] API client in sync with the server routes (types shared via `@paperclipai/shared`)
 

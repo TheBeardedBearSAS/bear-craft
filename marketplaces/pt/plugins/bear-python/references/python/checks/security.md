@@ -24,7 +24,7 @@ Escanear código com Bandit para detectar vulnerabilidades:
 
 **Comando**: Executar `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install bandit && bandit -r /app -f json"`
 
-**Referência**: `rules/06-tooling.md` seção "Security Analysis"
+**Referência**: `${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md` seção "Security Analysis"
 
 ### Passo 2: Detecção de Secrets
 
@@ -44,7 +44,7 @@ Buscar secrets e credenciais no código:
 - `secret\s*=\s*["'][^"']+["']`
 - `token\s*=\s*["'][^"']+["']`
 
-**Referência**: `rules/03-coding-standards.md` seção "Security Best Practices"
+**Referência**: `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` seção "Security Best Practices"
 
 ### Passo 3: Validação de Entrada do Usuário
 
@@ -56,7 +56,7 @@ Verificar validação e sanitização de dados:
 - [ ] Validação de tipo e formato
 - [ ] Limites no tamanho de entrada
 
-**Referência**: `rules/03-coding-standards.md` seção "Input Validation"
+**Referência**: `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` seção "Input Validation"
 
 ### Passo 4: Dependências e Vulnerabilidades
 
@@ -69,7 +69,7 @@ Analisar dependências para vulnerabilidades conhecidas:
 
 **Comando**: Executar `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install pip-audit && pip-audit --requirement /app/requirements.txt"`
 
-**Referência**: `rules/06-tooling.md` seção "Dependency Management"
+**Referência**: `${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md` seção "Dependency Management"
 
 ### Passo 5: Gerenciamento de Erros e Logs
 
@@ -81,7 +81,7 @@ Verificar tratamento seguro de erros:
 - [ ] Tratamento adequado de exceções
 - [ ] Logging de eventos de segurança
 
-**Referência**: `rules/03-coding-standards.md` seção "Error Handling"
+**Referência**: `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` seção "Error Handling"
 
 ### Passo 6: Autenticação e Autorização
 
@@ -93,7 +93,7 @@ Verificar segurança de autenticação:
 - [ ] Rate limiting em endpoints sensíveis
 - [ ] Validação de permissões (RBAC/ABAC)
 
-**Referência**: `rules/02-architecture.md` seção "Security Layer"
+**Referência**: `${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md` seção "Security Layer"
 
 ### Passo 7: Configuração e Ambiente
 
@@ -105,7 +105,7 @@ Analisar configuração de segurança:
 - [ ] .env.example documentado
 - [ ] DEBUG=False em produção
 
-**Referência**: `rules/06-tooling.md` seção "Environment Configuration"
+**Referência**: `${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md` seção "Environment Configuration"
 
 ### Passo 8: Injeção e XSS
 
@@ -117,7 +117,7 @@ Verificar proteção contra injeções:
 - [ ] Content-Security-Policy se aplicação web
 - [ ] Sanitização de entrada HTML
 
-**Referência**: `rules/03-coding-standards.md` seção "Security Best Practices"
+**Referência**: `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` seção "Security Best Practices"
 
 ### Passo 9: Calcular Pontuação
 

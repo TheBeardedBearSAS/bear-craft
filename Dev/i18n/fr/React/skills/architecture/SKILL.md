@@ -7,4 +7,4 @@ description: Architecture React - Principes. Use when designing architecture or 
 
 This skill provides guidelines and best practices.
 
-See ../../rules/02-architecture.md for detailed documentation.
+See ../../references/react/architecture.md for detailed documentation.

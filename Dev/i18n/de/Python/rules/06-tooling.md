@@ -74,6 +74,7 @@ Konfiguration in `pyproject.toml`:
 line-length = 88
 target-version = "py314"
 
+[tool.ruff.lint]
 select = [
     "E",  # pycodestyle errors
     "F",  # pyflakes
@@ -88,41 +89,24 @@ select = [
 
 ignore = ["E501"]  # line too long
 
-[tool.ruff.per-file-ignores]
+[tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
 "tests/*" = ["S101"]  # assert in Tests erlaubt
 ```
 
-### Black (Code-Formatierer)
+### Formatierung mit ruff format
+
+Ruff sortiert die Imports (Regel `I`); `ruff format` ersetzt Black.
 
 ```bash
-# Installieren
-pip install black
-
 # Code formatieren
-black src/ tests/
+ruff format src/ tests/
 
-# Ohne Änderung prüfen
-black --check src/
-
-# Konfiguration
-black --line-length 88 src/
-```
-
-### isort (Import-Sortierer)
-
-```bash
-# Installieren
-pip install isort
+# Prüfen ohne Änderungen
+ruff format --check src/ tests/
 
 # Imports sortieren
-isort src/ tests/
-
-# Nur prüfen
-isort --check src/
-
-# Konfiguration mit Black
-isort --profile black src/
+ruff check --select I --fix src/ tests/
 ```
 
 ## Typprüfung
@@ -245,20 +229,17 @@ repos:
       - id: check-added-large-files
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix]
-
-  - repo: https://github.com/psf/black
-    rev: 26.12.0
-    hooks:
-      - id: black
+      - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
+        files: ^src/
         additional_dependencies: [types-requests, pydantic]
 ```
 
@@ -299,12 +280,12 @@ lint-fix:
 	ruff check --fix src/ tests/
 
 format:
-	black src/ tests/
-	isort src/ tests/
+	ruff format src/ tests/
+	ruff check --fix --select I src/ tests/
 
 format-check:
-	black --check src/ tests/
-	isort --check src/ tests/
+	ruff format --check src/ tests/
+	ruff check --select I src/ tests/
 
 type-check:
 	mypy src/
@@ -345,7 +326,7 @@ clean:
 
 - [ ] Package-Manager konfiguriert (uv oder poetry)
 - [ ] Ruff konfiguriert und integriert
-- [ ] Black konfiguriert
+- [ ] ruff format konfiguriert
 - [ ] MyPy im Strict-Modus
 - [ ] Pytest mit Coverage
 - [ ] Pre-commit Hooks installiert

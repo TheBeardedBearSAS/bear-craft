@@ -4,6 +4,12 @@
 
 .NET Aspire is Microsoft's opinionated stack for building observable, production-ready distributed applications. It simplifies orchestration, observability, and configuration management for cloud-native .NET apps.
 
+> **Aspire 17** (17.0.0 le 2026-11-17) : .NET 10 minimum, Helm 4+ pour le déploiement Kubernetes. Le SDK MSBuild
+> `Aspire.AppHost.Sdk` est obsolète (`ASPIRE012`) : l'AppHost utilise `Microsoft.NET.Sdk` avec les packages
+> `Aspire.Hosting.AppHost` et `Aspire.Hosting.Dotnet`, et `AddDotnetProject(nom, chemin)` remplace
+> `AddProject<Projects.X>` / `AddCSharpApp`. Mise à jour : `aspire update --self` puis `aspire update`
+> ([nouveautés](https://aspire.dev/whats-new/aspire-17/)).
+
 ## Project Structure
 
 ```
@@ -51,17 +57,17 @@ var rabbitmq = builder.AddRabbitMQ("messaging")
     .WithManagementPlugin();
 
 // Add services
-var api = builder.AddProject<Projects.MySolution_WebAPI>("api")
+var api = builder.AddDotnetProject("api", "../MySolution.WebAPI/MySolution.WebAPI.csproj")
     .WithReference(postgres)
     .WithReference(redis)
     .WithReference(rabbitmq)
     .WithExternalHttpEndpoints();
 
-var worker = builder.AddProject<Projects.MySolution_Worker>("worker")
+var worker = builder.AddDotnetProject("worker", "../MySolution.Worker/MySolution.Worker.csproj")
     .WithReference(postgres)
     .WithReference(rabbitmq);
 
-var web = builder.AddProject<Projects.MySolution_Web>("web")
+var web = builder.AddDotnetProject("web", "../MySolution.Web/MySolution.Web.csproj")
     .WithReference(api)
     .WithExternalHttpEndpoints();
 
@@ -93,7 +99,7 @@ var elasticsearch = builder.AddElasticsearch("search")
     .WithDataVolume();
 
 // Configure API with all dependencies
-var api = builder.AddProject<Projects.MySolution_WebAPI>("api")
+var api = builder.AddDotnetProject("api", "../MySolution.WebAPI/MySolution.WebAPI.csproj")
     .WithReference(postgres)
     .WithReference(redis)
     .WithReference(kafka)
@@ -286,13 +292,13 @@ builder.AddKafkaConsumer<string, Order>("kafka");
 
 ```csharp
 // Azure Blob Storage
-builder.AddAzureBlobClient("blobs");
+builder.AddAzureBlobServiceClient("blobs");
 
 // Azure Queue Storage
-builder.AddAzureQueueClient("queues");
+builder.AddAzureQueueServiceClient("queues");
 
-// MinIO (S3-compatible)
-builder.AddMinio("storage");
+// MinIO (S3-compatible) — CommunityToolkit.Aspire.Minio.Client
+builder.AddMinioClient("storage");
 ```
 
 ## Resilience Patterns

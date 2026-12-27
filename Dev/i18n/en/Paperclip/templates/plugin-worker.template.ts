@@ -3,6 +3,7 @@
 // Docs: https://docs.paperclip.ing/  SDK: @paperclipai/plugin-sdk
 
 import { definePlugin, runWorker, z } from "@paperclipai/plugin-sdk";
+import type { EnvSecretRefBinding } from "@paperclipai/shared";
 
 // --- Config --------------------------------------------------------------
 // Declare the shape of this plugin's per-instance configuration. Paperclip
@@ -10,7 +11,7 @@ import { definePlugin, runWorker, z } from "@paperclipai/plugin-sdk";
 // manifest's JSON Schema.
 
 const configSchema = z.object({
-  apiKeyRef: z.string().describe("Secret reference for the upstream API key"),
+  apiKeyRef: z.object({ type: z.literal("secret_ref"), secretId: z.string().uuid() }).describe("Secret reference for the upstream API key"),
   baseUrl: z.string().url().default("https://api.example.com"),
 });
 

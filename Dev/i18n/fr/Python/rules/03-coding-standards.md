@@ -55,7 +55,7 @@ from myproject.infrastructure.models.user import User as UserModel
 ### Longueur de Ligne
 
 ```python
-# Maximum 88 caractères (Black) ou 79 (PEP 8)
+# Maximum 88 caractères (ruff format) ou 79 (PEP 8)
 # Pour les docstrings et commentaires: 72 caractères
 
 # ✅ BON: Continuation implicite
@@ -269,20 +269,18 @@ def process_data(data: Any) -> Any:  # ❌ Trop vague
 
 ```python
 from typing import (
-    Protocol, TypeVar, Generic, Callable,
+    Protocol, Callable,
     Literal, Final, TypedDict, NewType
 )
 from collections.abc import Sequence, Iterable, Mapping
 
-# Generic Types
-T = TypeVar('T')
-
-def first(items: list[T]) -> T | None:
+# Generics (PEP 695, Python 3.12+)
+def first[T](items: list[T]) -> T | None:
     """Retourne le premier élément ou None."""
     return items[0] if items else None
 
 # Generic Class
-class Stack(Generic[T]):
+class Stack[T]:
     def __init__(self) -> None:
         self._items: list[T] = []
 
@@ -441,6 +439,27 @@ Python 3.15 (stable depuis le 9 octobre 2026) apporte notamment :
 - **PEP 686 / PEP 798**: UTF-8 par défaut pour `open()` sans `encoding` ; dépaquetage `*` / `**` dans les compréhensions.
 - **PEP 799** (`profiling`): `profiling.tracing` (ex-`cProfile`, conservé comme alias) et `profiling.sampling` (profileur statistique Tachyon) ; le module `profile` est déprécié (retrait en 3.17).
 - **`re.prefixmatch()`**: nom explicite de `re.match()`, désormais "soft deprecated".
+
+### asyncio : TaskGroup et dépréciations
+
+Préférer `asyncio.TaskGroup` (3.11+) à `asyncio.gather()` quand l'échec d'une tâche doit annuler les autres ; les erreurs arrivent dans un `ExceptionGroup`. Python 3.15 ajoute `TaskGroup.cancel()` pour arrêter un groupe avant son terme.
+
+```python
+import asyncio
+
+
+async def fetch(i: int) -> int:
+    await asyncio.sleep(0)
+    return i
+
+
+async def fetch_all(ids: list[int]) -> list[int]:
+    async with asyncio.TaskGroup() as tg:
+        tasks = [tg.create_task(fetch(i)) for i in ids]
+    return [task.result() for task in tasks]
+```
+
+Dépréciés depuis 3.14, suppression en 3.16 : `asyncio.iscoroutinefunction()` (utiliser `inspect.iscoroutinefunction()`) et le système de politiques de boucle, dont `get_event_loop_policy()` / `set_event_loop_policy()` (utiliser `asyncio.run(main(), loop_factory=...)` ou `asyncio.Runner`). Depuis 3.14, `asyncio.get_event_loop()` lève `RuntimeError` sans boucle courante. Source : https://docs.python.org/3.15/deprecations/pending-removal-in-3.16.html
 
 Source: docs.python.org/3.15/whatsnew/3.15.html
 
@@ -892,18 +911,8 @@ def _fetch_order(order_id: int) -> Order:
 ### pyproject.toml
 
 ```toml
-[tool.black]
-line-length = 88
-target-version = ['py311']
-include = '\.pyi?$'
-
-[tool.isort]
-profile = "black"
-line_length = 88
-multi_line_output = 3
-
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.14"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
@@ -911,7 +920,7 @@ disallow_untyped_defs = true
 
 [tool.ruff]
 line-length = 88
-target-version = "py311"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = [
@@ -935,7 +944,7 @@ python_functions = ["test_*"]
 ## Checklist
 
 - [ ] Imports organisés (stdlib, third-party, local)
-- [ ] Ligne max 88 caractères (Black) ou 79 (PEP 8)
+- [ ] Ligne max 88 caractères (ruff format) ou 79 (PEP 8)
 - [ ] Naming conventions respectées
 - [ ] Type hints sur toutes les fonctions publiques
 - [ ] Docstrings Google style sur toutes les fonctions/classes publiques

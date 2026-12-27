@@ -291,9 +291,11 @@ src/features/users/types/
 
 ### ESLint-Regeln für Architektur
 
-```json
-// .eslintrc.json
-{
+```javascript
+// eslint.config.mjs
+import { defineConfig } from 'eslint/config';
+
+export default defineConfig({
   "rules": {
     "no-restricted-imports": [
       "error",
@@ -311,7 +313,7 @@ src/features/users/types/
       }
     ]
   }
-}
+});
 ```
 
 ### Benutzerdefiniertes Skript

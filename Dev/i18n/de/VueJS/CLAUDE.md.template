@@ -34,7 +34,7 @@ src/
 - **Pinia**: State Management
 - **Composables**: Wiederverwendbare Logik
 
-Siehe `rules/02-architecture.md` fuer Muster.
+Siehe `.claude/references/vuejs/architecture.md` fuer Muster.
 
 ### Kritische Regeln
 | Regel | Beschreibung |
@@ -74,10 +74,9 @@ pnpm test:e2e      # Playwright E2E
 | Kontext | Datei |
 |---------|-------|
 | Vor Aenderungen | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture.md` |
-| Code Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/vuejs/architecture.md` |
+| Code Standards | `.claude/references/vuejs/coding-standards.md` |
 | Testing | `rules/07-testing.md` |
-| State Management | `rules/13-state-management.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Projektspezifika

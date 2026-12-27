@@ -385,6 +385,6 @@ tests/
 - [ ] Review and customize validation rules
 - [ ] Add proper relationships to Resource
 - [ ] Customize Policy authorization logic
-- [ ] Register Policy in AuthServiceProvider
+- [ ] Policy is auto-discovered (`App\Models\X` → `App\Policies\XPolicy`); otherwise register it with `Gate::policy()` in `AppServiceProvider::boot()`
 - [ ] Run tests to verify functionality
 - [ ] Add rate limiting if needed

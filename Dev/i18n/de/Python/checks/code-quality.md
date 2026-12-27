@@ -17,14 +17,14 @@ Führen Sie ein vollständiges Codequalitäts-Audit des Python-Projekts durch, i
 Überprüfen Sie die Einhaltung der Python-Konventionen:
 - [ ] Benennung: snake_case für Funktionen/Variablen, PascalCase für Klassen
 - [ ] Einrückung: 4 Leerzeichen (keine Tabs)
-- [ ] Zeilenlänge: maximal 88 Zeichen (Black)
+- [ ] Zeilenlänge: maximal 88 Zeichen (ruff format)
 - [ ] Imports: organisiert (stdlib, third-party, lokal) und sortiert
 - [ ] Leerzeichen: um Operatoren, nach Kommas
 - [ ] Docstrings: vorhanden für Module, Klassen, öffentliche Funktionen
 
-**Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install flake8 && flake8 /app --max-line-length=88"`
+**Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install ruff && ruff check /app"`
 
-**Referenz**: `rules/03-coding-standards.md` Abschnitt "PEP 8 Compliance"
+**Referenz**: `.claude/references/python/coding-standards.md` Abschnitt "PEP 8 Compliance"
 
 ### Schritt 2: Type Hints und MyPy
 
@@ -37,7 +37,7 @@ Prüfen Sie die Verwendung statischer Typisierung:
 
 **Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install mypy && mypy /app --strict"`
 
-**Referenz**: `rules/03-coding-standards.md` Abschnitt "Type Hints"
+**Referenz**: `.claude/references/python/coding-standards.md` Abschnitt "Type Hints"
 
 ### Schritt 3: Linting mit Ruff
 
@@ -50,19 +50,19 @@ Code mit Ruff analysieren (ersetzt Flake8, isort, pydocstyle):
 
 **Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install ruff && ruff check /app"`
 
-**Referenz**: `rules/06-tooling.md` Abschnitt "Linting and Formatting"
+**Referenz**: `.claude/references/python/tooling.md` Abschnitt "Linting and Formatting"
 
-### Schritt 4: Formatierung mit Black
+### Schritt 4: Formatierung mit Ruff
 
 Formatierungskonsistenz überprüfen:
-- [ ] Code mit Black formatiert
-- [ ] Black-Konfiguration in pyproject.toml
-- [ ] Keine Unterschiede nach `black --check`
+- [ ] Code mit `ruff format` formatiert
+- [ ] `[tool.ruff.format]`-Konfiguration in pyproject.toml
+- [ ] Keine Unterschiede nach `ruff format --check`
 - [ ] Konsistente Zeilenlänge (88 Zeichen)
 
-**Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install black && black --check /app"`
+**Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install ruff && ruff format --check /app"`
 
-**Referenz**: `rules/06-tooling.md` Abschnitt "Code Formatting"
+**Referenz**: `.claude/references/python/tooling.md` Abschnitt "Code Formatting"
 
 ### Schritt 5: KISS, DRY, YAGNI-Prinzipien
 
@@ -85,7 +85,7 @@ Dokumentationsqualität bewerten:
 - [ ] Kein auskommentierter Code (git verwenden)
 - [ ] Dokumentation wichtiger Architekturentscheidungen
 
-**Referenz**: `rules/03-coding-standards.md` Abschnitt "Documentation"
+**Referenz**: `.claude/references/python/coding-standards.md` Abschnitt "Documentation"
 
 ### Schritt 7: Fehlerbehandlung
 
@@ -96,7 +96,7 @@ Code-Robustheit überprüfen:
 - [ ] Benutzereingabe-Validierung
 - [ ] Ordnungsgemäße Ressourcenverwaltung (Context Manager)
 
-**Referenz**: `rules/03-coding-standards.md` Abschnitt "Error Handling"
+**Referenz**: `.claude/references/python/coding-standards.md` Abschnitt "Error Handling"
 
 ### Schritt 8: Bewertung berechnen
 
@@ -129,8 +129,8 @@ DETAILS NACH KATEGORIE:
 
 1. PEP8 UND FORMATIERUNG (XX/5)
    Status: [Python-Standards-Konformität]
-   Flake8-Fehler: XX
-   Black-Unterschiede: XX Dateien
+   Ruff-Fehler: XX
+   Nicht formatierte Dateien: XX
 
 2. TYPE HINTS (XX/5)
    Status: [Statische Typisierungsabdeckung]

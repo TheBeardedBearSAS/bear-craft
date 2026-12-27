@@ -276,6 +276,7 @@ export type {
 
 ```tsx
 // src/components/{ComponentName}/{ComponentName}.test.tsx
+import { vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
@@ -355,7 +356,7 @@ describe('{ComponentName}', () => {
 
   describe('Interactions', () => {
     it('calls onClick when clicked', async () => {
-      const handleClick = jest.fn();
+      const handleClick = vi.fn();
       const user = userEvent.setup();
 
       render(<{ComponentName} onClick={handleClick}>Click me</{ComponentName}>);
@@ -366,7 +367,7 @@ describe('{ComponentName}', () => {
     });
 
     it('does not call onClick when disabled', async () => {
-      const handleClick = jest.fn();
+      const handleClick = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -381,7 +382,7 @@ describe('{ComponentName}', () => {
     });
 
     it('does not call onClick when loading', async () => {
-      const handleClick = jest.fn();
+      const handleClick = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -408,7 +409,7 @@ describe('{ComponentName}', () => {
     });
 
     it('supports keyboard navigation', async () => {
-      const handleClick = jest.fn();
+      const handleClick = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -440,7 +441,7 @@ describe('{ComponentName}', () => {
 
 ```tsx
 // src/components/{ComponentName}/{ComponentName}.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { {ComponentName} } from './{ComponentName}';
 

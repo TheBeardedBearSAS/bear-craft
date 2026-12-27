@@ -1,9 +1,9 @@
 ---
 name: testing-flutter
-description: . Use when writing tests, reviewing test coverage, or setting up testing.
+description: Estrategia de tests Flutter. Use when writing tests, reviewing test coverage, or setting up testing.
 ---
 
-# 
+# Estrategia de tests Flutter
 
 This skill provides guidelines and best practices.
 

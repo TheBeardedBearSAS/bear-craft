@@ -30,7 +30,7 @@ src/
 - **Application** orchestrates use cases via CQRS
 - **Infrastructure** implements technical details
 
-See `rules/02-architecture-clean-ddd.md` for complete patterns.
+See `.claude/references/symfony/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
@@ -78,20 +78,20 @@ make db-reset     # Full reset
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture-clean-ddd.md` |
-| PHP Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/symfony/architecture.md` |
+| PHP Standards | `.claude/references/symfony/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Docker | `rules/06-docker-hadolint.md` |
-| Testing | `rules/07-testing-tdd-bdd.md` |
-| Quality | `rules/08-quality-tools.md` |
-| Security | `rules/11-security-rgpd.md` |
-| DDD Patterns | `rules/13-ddd-patterns.md` |
+| Docker | `.claude/references/symfony/docker.md` |
+| Testing | `.claude/references/symfony/testing.md` |
+| Quality | `.claude/references/symfony/quality-tools.md` |
+| Security | `.claude/references/symfony/security.md` |
+| DDD Patterns | `.claude/references/symfony/ddd-patterns.md` |
 
 ### Symfony-Specific Rules
-- Value Objects: `rules/18-value-objects.md`
-- Aggregates: `rules/19-aggregates.md`
-- Domain Events: `rules/20-domain-events.md`
-- CQRS: `rules/21-cqrs.md`
+- Value Objects: `.claude/references/symfony/value-objects.md`
+- Aggregates: `.claude/references/symfony/aggregates.md`
+- Domain Events: `.claude/references/symfony/domain-events.md`
+- CQRS: `.claude/references/symfony/cqrs.md`
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Project Specifics

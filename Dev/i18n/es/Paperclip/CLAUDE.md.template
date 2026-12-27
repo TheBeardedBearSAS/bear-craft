@@ -5,7 +5,7 @@
 ## Qué (Stack y Estructura)
 
 **Stack**: Node.js 24.11+ LTS, TypeScript 5.x (strict), React 19+, Vitest 5.0+, pnpm 9.15+, PostgreSQL 15+
-**Paperclip**: 2026.1214.0+ (MIT) — https://docs.paperclip.ing/
+**Paperclip**: 2026.1221.0+ (MIT) — https://docs.paperclip.ing/
 
 **Paperclip es un sistema de dos capas**: un plano de control (server + web + DB) que posee todo el estado de gobernanza, y adapters que ejecutan el trabajo y reportan de vuelta. Los adapters nunca deciden presupuestos o aprobaciones.
 
@@ -31,9 +31,9 @@ paperclip/
 | Los presupuestos son límites estrictos | Sin fugas silenciosas |
 | Las aprobaciones bloquean la ejecución | Human-in-the-loop es real |
 | Cada mutación emite un evento de actividad | Pista de auditoría append-only |
-| `companyId` desde sesión, nunca desde cliente | Aislamiento de tenant |
+| `companyId` autorizado en el servidor, nunca del cuerpo | Aislamiento de tenant |
 
-Ver `rules/02-architecture-paperclip.md` y `rules/12-adapter-protocol.md`.
+Ver `.claude/references/paperclip/architecture.md` y `.claude/references/paperclip/adapter-protocol.md`.
 
 ## Cómo (Comandos y Flujos)
 
@@ -43,7 +43,7 @@ Ver `rules/02-architecture-paperclip.md` y `rules/12-adapter-protocol.md`.
 pnpm install
 pnpm dev                # server + web en modo watch
 pnpm test               # Vitest
-pnpm test --coverage
+pnpm exec vitest run --coverage   # needs @vitest/coverage-v8
 pnpm lint               # si tu proyecto lo define
 pnpm typecheck
 pnpm build
@@ -70,8 +70,8 @@ paperclipai approval list -C <companyId>
 ### Flujo de Trabajo
 
 1. **Analizar** — Identificar módulos afectados, impacto de gobernanza (`rules/01-workflow-analysis.md`)
-2. **TDD** — Red → Green → Refactor (`rules/07-testing-paperclip.md`)
-3. **Cambios en adapters** → ejecutar la suite de contrato compartido (`rules/12-adapter-protocol.md`)
+2. **TDD** — Red → Green → Refactor (`.claude/references/paperclip/testing.md`)
+3. **Cambios de adaptador** → ejecutar los tests propios de ese adaptador (`.claude/references/paperclip/adapter-protocol.md`)
 4. **Verificación de gobernanza** — Log de actividad, presupuesto, aprobaciones conectadas
 5. **Cumplimiento** — Ejecutar `/bear-paperclip:check all` antes de PR
 6. **Commit** — Conventional Commits
@@ -81,13 +81,13 @@ paperclipai approval list -C <companyId>
 | Tema | Archivo de Regla |
 |---|---|
 | Análisis | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture-paperclip.md` |
-| Estándares de Código | `rules/03-coding-standards.md` |
-| Herramientas | `rules/06-tooling.md` |
-| Testing | `rules/07-testing-paperclip.md` |
-| Herramientas de Calidad | `rules/08-quality-tools.md` |
-| Seguridad | `rules/11-security-paperclip.md` |
-| Protocolo de Adapter | `rules/12-adapter-protocol.md` |
+| Arquitectura | `.claude/references/paperclip/architecture.md` |
+| Estándares de Código | `.claude/references/paperclip/coding-standards.md` |
+| Herramientas | `.claude/references/paperclip/tooling.md` |
+| Testing | `.claude/references/paperclip/testing.md` |
+| Herramientas de Calidad | `.claude/references/paperclip/quality-tools.md` |
+| Seguridad | `.claude/references/paperclip/security.md` |
+| Protocolo de Adapter | `.claude/references/paperclip/adapter-protocol.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificaciones del Proyecto

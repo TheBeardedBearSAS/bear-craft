@@ -7,4 +7,4 @@ description: Python Clean & Hexagonal Architecture. Use when designing architect
 
 This skill provides guidelines and best practices.
 
-See ../../rules/02-architecture.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md for detailed documentation.

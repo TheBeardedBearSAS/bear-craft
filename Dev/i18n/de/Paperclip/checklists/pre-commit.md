@@ -13,14 +13,14 @@
 
 ### Tests
 
-- [ ] `pnpm test --changed` läuft durch
+- [ ] `pnpm exec vitest run --changed` läuft durch
 - [ ] Neues Feature → neue(r) Test(s) hinzugefügt
 - [ ] Bug-Fix → Regressions-Test hinzugefügt
-- [ ] Adapter-Änderung → `contract.test.ts` noch grün
+- [ ] Adapter-Änderung → seine Tests bleiben grün
 
 ### Governance & Sicherheit
 
-- [ ] Keine Governance-Entscheidung zu irgendeinem Adapter hinzugefügt (`adapters/**`)
+- [ ] Keine Governance-Entscheidung zu irgendeinem Adapter hinzugefügt (`packages/adapters/**`)
 - [ ] Jede neue DB-Mutation emittiert ein Activity-Event
 - [ ] Keine `companyId` aus Client-Body/Query
 - [ ] Kein Secret-Wert hart codiert
@@ -53,7 +53,7 @@
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged",
     "commit-msg": "npx --no-install commitlint --edit \"$1\"",
-    "pre-push": "pnpm typecheck && pnpm test --changed"
+    "pre-push": "pnpm typecheck && pnpm exec vitest run --changed"
   },
   "lint-staged": {
     "*.{ts,tsx}": ["eslint --fix", "prettier --write", "vitest related --run"],
@@ -68,7 +68,7 @@
 pnpm lint
 pnpm lint --fix
 pnpm typecheck
-pnpm test --changed
+pnpm exec vitest run --changed
 pnpm format
 pnpm audit --audit-level=high
 ```
@@ -78,18 +78,18 @@ pnpm audit --audit-level=high
 ### "Test requires a real DB" in CI
 Testcontainers verwenden oder Postgres im Workflow hochfahren — in Integrationstests niemals die DB mocken.
 
-### "Adapter contract test fails"
-Die Erwartungen der Suite nicht senken. Den Adapter fixen. Die Suite IST der Vertrag.
+### „Ein Adapter-Test schlägt fehl“
+Die Erwartungen des Tests nicht senken. Den Adapter korrigieren.
 
 ### "Activity log entry missing"
-`this.activity.emit({ event: '<domain>.<action>', ... })` im Service nach der erfolgreichen Mutation hinzufügen.
+`logActivity(db, { action: '<domain>.<action>', ... })` im Service nach der erfolgreichen Mutation hinzufügen.
 
 ## Vor dem Push
 
 - [ ] Alle Commits folgen Conventional Commits
 - [ ] Branch rebased auf `main`
 - [ ] CI wird grün sein (lint + typecheck + test + build)
-- [ ] Adapter-Contract-Tests laufen lokal für jeden berührten Adapter durch
+- [ ] Tests jedes geänderten Adapters laufen lokal grün
 
 ## Hinweise
 

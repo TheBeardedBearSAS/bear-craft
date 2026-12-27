@@ -1,7 +1,7 @@
 # Plantilla: Servicio (Application/Domain)
 
 > **Patrón DDD** - Servicio que contiene lógica de negocio u orquestación
-> Referencia: `.claude/rules/01-architecture-ddd.md`
+> Referencia: `.claude/references/symfony/architecture.md`
 
 ## Tipos de servicios
 
@@ -318,7 +318,7 @@ class ReservationServiceTest extends KernelTestCase
         $this->entityManager = self::getContainer()->get(EntityManagerInterface::class);
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_reservation_successfully(): void
     {
         // ARRANGE
@@ -343,7 +343,7 @@ class ReservationServiceTest extends KernelTestCase
         $this->assertEquals(8, $sejour->getPlacesRestantes()); // 10 - 2
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_sejour_full(): void
     {
         // ARRANGE
@@ -366,7 +366,7 @@ class ReservationServiceTest extends KernelTestCase
         $this->service->createReservation($data);
     }
 
-    /** @test */
+    #[Test]
     public function it_sends_emails_after_reservation(): void
     {
         // ARRANGE

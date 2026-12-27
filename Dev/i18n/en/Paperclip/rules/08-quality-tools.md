@@ -73,7 +73,7 @@ rules: {
 - pnpm format --check           # Prettier
 - pnpm lint                     # ESLint (if your project defines it)
 - pnpm typecheck                # tsc --noEmit
-- pnpm test --coverage          # Vitest
+- pnpm exec vitest run --coverage   # Vitest (needs @vitest/coverage-v8)
 - pnpm build                    # Ensures no build-only breakage
 - pnpm knip                     # Dead code (warn)
 - pnpm audit --prod --audit-level=high
@@ -112,7 +112,7 @@ Before cutting a release:
 - [ ] `pnpm ci` green on main for last 10 commits
 - [ ] No `TODO: remove before release` in the diff
 - [ ] CHANGELOG updated (Keep a Changelog)
-- [ ] Adapter contract tests pass for all shipped adapters
+- [ ] Tests pass for all shipped adapters
 - [ ] `pnpm audit` clean at `high` level
 - [ ] Migration guide written if any DB migration or API break
 

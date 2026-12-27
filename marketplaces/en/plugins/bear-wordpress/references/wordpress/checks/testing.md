@@ -10,7 +10,7 @@ $ARGUMENTS (optional: path to the plugin or theme to analyze)
 
 ## MISSION
 
-Audit the test strategy of a WordPress plugin or block theme. Three test surfaces: PHP integration/unit tests (PHPUnit with `WP_UnitTestCase` running inside `wp-env`, `yoast/phpunit-polyfills` 4.0.0 for cross-version compatibility), JavaScript unit tests (`wp-scripts test-unit-js`, Jest) and end-to-end tests (Playwright with `@wordpress/e2e-test-utils-playwright`). TDD (Red, Green, Refactor) and 80% minimum coverage apply, with the pyramid 70% unit / 20% integration / 10% E2E. Pure PHP logic is kept free of WordPress calls so it can be unit-tested without loading WordPress.
+Audit the test strategy of a WordPress plugin or block theme. Three test surfaces: PHP integration/unit tests (PHPUnit with `WP_UnitTestCase` running inside `wp-env`, `yoast/phpunit-polyfills` 4.0.0 for cross-version compatibility), JavaScript unit tests (`wp-scripts test-unit-js`, Vitest; `test-unit-jest` only for an existing Jest suite) and end-to-end tests (Playwright with `@wordpress/e2e-test-utils-playwright`). TDD (Red, Green, Refactor) and 80% minimum coverage apply, with the pyramid 70% unit / 20% integration / 10% E2E. Pure PHP logic is kept free of WordPress calls so it can be unit-tested without loading WordPress.
 
 All commands run in Docker. WordPress-dependent suites run inside the `wp-env` containers (`npx wp-env run tests-cli ...`); `wp-env` itself uses Docker.
 
@@ -19,7 +19,7 @@ All commands run in Docker. WordPress-dependent suites run inside the `wp-env` c
 ```bash
 docker compose exec app npx wp-env start
 docker compose exec app npx wp-env run tests-cli --env-cwd=wp-content/plugins/<plugin-slug> vendor/bin/phpunit
-docker compose exec app npx wp-scripts test-unit-js --coverage
+docker compose exec app npx wp-scripts test-unit-js --coverage            # needs @vitest/coverage-v8
 docker compose exec app npx playwright test
 ```
 
@@ -29,7 +29,7 @@ Record: number of tests per suite, failures, skipped tests, flaky tests, duratio
 
 ```bash
 docker compose exec app npx wp-env run tests-cli --env-cwd=wp-content/plugins/<plugin-slug> env XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-text
-docker compose exec app npx wp-scripts test-unit-js --coverage --coverageReporters=text-summary
+docker compose exec app npx wp-scripts test-unit-js --coverage --coverage.reporter=text-summary   # Jest suite: test-unit-jest --coverage --coverage.reporter=text-summary   # Jest suite: test-unit-jest --coverage --coverageReporters=text-summary
 ```
 
 Checklist:
@@ -67,11 +67,11 @@ Checklist:
 ```bash
 docker compose exec app grep -rnE '"test:unit"|"test:e2e"|test-unit-js|wp-scripts' package.json
 docker compose exec app find src -name '*.test.*' -o -name '__tests__' -type d
-docker compose exec app grep -rnE '@testing-library|jest-dom|@wordpress/jest' package.json
+docker compose exec app grep -rnE '"vitest"|"jest"|@testing-library|jest-dom|@wordpress/jest' package.json
 ```
 
 Checklist:
-- [ ] `npm run test:unit` maps to `wp-scripts test-unit-js` and runs in CI; test files live next to the code or in `__tests__/`
+- [ ] `npm run test:unit` maps to `wp-scripts test-unit-js` (or `test-unit-jest` for an existing Jest suite) and runs in CI; test files live next to the code or in `__tests__/`
 - [ ] Block `edit` / `save` and utility functions are tested with Testing Library semantics (roles, text), not implementation details; `save()` output is asserted so deprecations are not forgotten when markup changes
 - [ ] Stores (`@wordpress/data`) and Interactivity API stores have tests for actions, selectors and state transitions
 - [ ] Block fixtures cover deprecated markup so saved content keeps validating
@@ -127,7 +127,7 @@ WORDPRESS TESTING AUDIT
 
 SCORE: XX/25
 
-WordPress: X.Y   PHP: X.Y   PHPUnit tests: N   Jest tests: N   E2E tests: N   Coverage: PHP XX% / JS XX%
+WordPress: X.Y   PHP: X.Y   PHPUnit tests: N   JS tests: N   E2E tests: N   Coverage: PHP XX% / JS XX%
 
 SUB-SCORES:
   Coverage                           : XX/5

@@ -437,7 +437,7 @@ COPY docker/php/php.ini /usr/local/etc/php/conf.d/custom.ini
 COPY docker/php/php-fpm.conf /usr/local/etc/php-fpm.d/zz-custom.conf
 
 # Composer (feste Version)
-COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # Workdir
 WORKDIR /app
@@ -512,7 +512,7 @@ COPY docker/php/php.ini /usr/local/etc/php/conf.d/custom.ini
 COPY docker/php/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 
 # Composer
-COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 
@@ -583,7 +583,7 @@ services:
 
   # Nginx
   nginx:
-    image: nginx:1.25-alpine
+    image: nginx:1.30-alpine
     container_name: atoll_nginx
     restart: unless-stopped
     ports:

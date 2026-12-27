@@ -385,21 +385,29 @@ export const Button: FC<ButtonProps> = ({ children, ...props }) => {
 
 ### Configuracion ESLint
 
-```json
-{
-  "extends": [
-    "eslint:recommended",
-    "plugin:@typescript-eslint/recommended",
-    "plugin:react/recommended",
-    "plugin:react-hooks/recommended"
+```javascript
+// eslint.config.mjs
+import js from '@eslint/js';
+import { defineConfig } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+import eslintReact from '@eslint-react/eslint-plugin';
+import reactHooks from 'eslint-plugin-react-hooks';
+
+export default defineConfig({
+  files: ['**/*.{ts,tsx}'],
+  extends: [
+    js.configs.recommended,
+    tseslint.configs.recommended,
+    eslintReact.configs['recommended-typescript'],
+    reactHooks.configs.flat.recommended
   ],
-  "rules": {
-    "react/jsx-key": "error",
-    "@typescript-eslint/no-explicit-any": "error",
-    "no-console": "warn",
-    "prefer-const": "error"
+  rules: {
+    '@eslint-react/no-missing-key': 'error',
+    '@typescript-eslint/no-explicit-any': 'error',
+    'no-console': 'warn',
+    'prefer-const': 'error'
   }
-}
+});
 ```
 
 ### Configuracion Prettier

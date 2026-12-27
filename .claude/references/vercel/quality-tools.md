@@ -66,22 +66,38 @@ tsc --noEmit
 `vercel.json` is easy to get subtly wrong (typo'd keys, malformed `headers`/`rewrites` entries silently ignored at deploy time). Validate it against the published schema in CI rather than discovering the mistake in production.
 
 ```bash
-npm install -D ajv ajv-cli
+npm install -D ajv
 ```
 
 ```bash
 # Fetch the schema once, commit it, and re-validate in CI (avoids a network dependency at test time)
+mkdir -p schemas
 curl -s https://openapi.vercel.sh/vercel.json -o schemas/vercel.schema.json
 
 # Validate
-npx ajv validate -s schemas/vercel.schema.json -d vercel.json --strict=false
+node scripts/validate-vercel.mjs
+```
+
+```javascript
+// scripts/validate-vercel.mjs
+import { readFileSync } from 'node:fs'
+import Ajv from 'ajv'
+
+// The schema declares draft-04 and mixes in later keywords: drop `$schema`, skip meta-validation.
+const { $schema, ...schema } = JSON.parse(readFileSync('schemas/vercel.schema.json', 'utf8'))
+const validate = new Ajv({ strict: false, allErrors: true, validateSchema: false }).compile(schema)
+
+if (!validate(JSON.parse(readFileSync('vercel.json', 'utf8')))) {
+  console.error(validate.errors)
+  process.exit(1)
+}
 ```
 
 ```json
 // package.json
 {
   "scripts": {
-    "lint:vercel-config": "ajv validate -s schemas/vercel.schema.json -d vercel.json --strict=false"
+    "lint:vercel-config": "node scripts/validate-vercel.mjs"
   }
 }
 ```
@@ -130,10 +146,10 @@ jobs:
       contents: read
       id-token: write # OIDC exchange, no long-lived token
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'

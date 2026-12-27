@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## MISSION
 
-You are a React Native code quality audit expert. Your mission is to analyze code compliance according to the standards defined in `.claude/rules/03-coding-standards.md`, `${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md` and `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md`.
+You are a React Native code quality audit expert. Your mission is to analyze code compliance according to the standards defined in `${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md`, `${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md` and `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md`.
 
 ### Step 1: Configuration analysis
 
@@ -58,7 +58,7 @@ src/**/*.ts
 
 #### 🔍 ESLint Configuration
 
-- [ ] **(2 pts)** `.eslintrc.js` or `.eslintrc.json` present and configured
+- [ ] **(2 pts)** `eslint.config.js` present and configured
 - [ ] **(1 pt)** Plugin `@react-native` or equivalent configured
 - [ ] **(1 pt)** Plugin `@typescript-eslint` configured
 - [ ] **(1 pt)** React Hooks rules enabled (`react-hooks/rules-of-hooks`, `react-hooks/exhaustive-deps`)
@@ -66,8 +66,7 @@ src/**/*.ts
 
 **Files to check:**
 ```bash
-.eslintrc.js
-.eslintrc.json
+eslint.config.js
 package.json
 ```
 
@@ -138,7 +137,7 @@ src/**/*.tsx
 
 ### Step 7: React Native Code Standards
 
-Reference: `.claude/rules/03-coding-standards.md`
+Reference: `${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md`
 
 #### 📱 Specific Best Practices
 
@@ -276,10 +275,10 @@ If SonarQube or other tool available:
 
 ## 📚 References
 
-- `.claude/rules/03-coding-standards.md` - Code standards
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md` - Code standards
 - `${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md` - SOLID principles
 - `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md` - KISS, DRY, YAGNI principles
-- `.claude/rules/06-tooling.md` - Tool configuration
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/tooling.md` - Tool configuration
 
 ---
 

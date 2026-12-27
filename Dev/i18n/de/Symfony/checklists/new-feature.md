@@ -1,7 +1,7 @@
 # Checkliste: Neue Funktion
 
 > **Vollständiger Prozess** zur Implementierung einer neuen Funktion
-> Referenz: `.claude/rules/01-architecture-ddd.md`, `.claude/rules/04-testing-tdd.md`
+> Referenz: `.claude/references/symfony/architecture.md`, `.claude/references/symfony/testing.md`
 
 ## Überblick
 
@@ -105,7 +105,7 @@ vim tests/Unit/Service/PrixCalculatorServiceTest.php
 
 class PrixCalculatorServiceTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_applies_single_supplement_when_one_participant(): void
     {
         // ARRANGE
@@ -136,7 +136,7 @@ vim tests/Integration/Controller/ReservationControllerTest.php
 ```
 
 ```php
-/** @test */
+#[Test]
 public function it_calculates_price_with_single_supplement(): void
 {
     // ARRANGE

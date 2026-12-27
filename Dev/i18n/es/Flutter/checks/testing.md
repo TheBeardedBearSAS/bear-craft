@@ -17,7 +17,7 @@ Eres un experto en Flutter encargado de auditar la estrategia y la cobertura de 
 - [ ] Localizar la carpeta `/test/` y su estructura
 - [ ] Verificar las dependencias de test en `pubspec.yaml` (flutter_test, mockito, bloc_test)
 - [ ] Referenciar las reglas desde `.claude/references/base/testing.md`
-- [ ] Referenciar las herramientas desde `/rules/08-quality-tools.md`
+- [ ] Referenciar las herramientas desde `/.claude/references/flutter/quality-tools.md`
 - [ ] Verificar la configuración de cobertura
 
 ### Paso 2: Verificaciones Tests (25 puntos)
@@ -60,7 +60,7 @@ Eres un experto en Flutter encargado de auditar la estrategia y la cobertura de 
 #### 2.4 Mocks y fixtures (4 puntos)
 - [ ] **Mocks limpios** generados con mockito/mocktail (0-2 pts)
   - Archivos `*.mocks.dart` actualizados
-  - Comando: `flutter pub run build_runner build`
+  - Comando: `dart run build_runner build`
 - [ ] **Fixtures/test data** organizados (0-2 pts)
   - Carpeta `/test/fixtures/` con JSON, datos test
   - Reutilizables entre tests

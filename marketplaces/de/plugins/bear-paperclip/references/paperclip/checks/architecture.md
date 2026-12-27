@@ -17,14 +17,13 @@ Die Two-Layer-Architektur (Control-Plane + Adapter) und Modulgrenzen eines Paper
 
 ### 2. Control-Plane-Module
 
-Unter `server/src/modules/` einen Ordner pro Domain erwarten (agents, approvals, costs, companies, goals, activity, secrets). Für jedes Modul:
+HTTP-Routen liegen in `server/src/routes/`, Services in `server/src/services/`. Feature-Module in `server/src/modules/<name>/` haben drei Schichten (`adapters → application → domain`, siehe README). Für jedes Modul:
 
-- [ ] `routes.ts` — nur HTTP, ruft Services auf, kein DB-Zugriff
-- [ ] `service.ts` — Business-Logik, emittiert Activity-Events
-- [ ] `repository.ts` — parametrisierte Queries, keine Business-Rules
-- [ ] `types.ts` — re-exportiert via `shared/`
-- [ ] `*.test.ts` co-located
-- [ ] Keine Imports, die in Internals eines anderen Moduls greifen (nur via dessen Service-API)
+- [ ] `domain/` — reine Regeln: kein `drizzle-orm`, `@paperclipai/db`, keine Services, Routen oder Node-I/O
+- [ ] `application/` — Use Cases und Ports: kein SQL-Client, konkreter Adapter oder HTTP-Fehlerhelfer
+- [ ] `adapters/` — Implementierungen der Ports (Postgres, Transaktionen, Prozesse)
+- [ ] Externer Code importiert nur die `index.ts` des Moduls
+- [ ] `pnpm check:module-boundaries` läuft durch
 
 Flaggen: Jede Route, die DB direkt liest, jeder Service, der SQL-Strings baut, jeder cross-modul Import, der die Service-Schicht umgeht.
 
@@ -45,7 +44,7 @@ Flaggen: Jede Route, die DB direkt liest, jeder Service, der SQL-Strings baut, j
 
 ### 4. Shared-Types
 
-- [ ] `shared/types/` enthält nur `.ts`-Typ-Deklarationen
+- [ ] `packages/shared/src/types/` enthält nur `.ts`-Typ-Deklarationen
 - [ ] Kein Runtime-Code (keine Funktionen, keine Klassen)
 - [ ] Keine Framework-Imports (React, Express, etc.)
 
@@ -56,11 +55,11 @@ Flaggen: Jede Route, die DB direkt liest, jeder Service, der SQL-Strings baut, j
 
 ### 6. Activity-Log-Abdeckung
 
-Jede DB-Mutation greppen (`INSERT`, `UPDATE`, `DELETE` nicht in Migrations/Seeds). Jede muss benachbart zu einer Activity-Event-Emission sein. Mutationen ohne passendes `activity.emit(...)` reporten.
+Jede DB-Mutation greppen (`INSERT`, `UPDATE`, `DELETE` nicht in Migrations/Seeds). Jede muss benachbart zu einer Activity-Event-Emission sein. Mutationen ohne passendes `logActivity(...)` reporten.
 
 ### 7. OpenAPI-Spec
 
-- [ ] `server/src/api/openapi.yaml` (oder generiert) ist committet
+- [ ] `server/src/routes/openapi.ts` beschreibt die Routen (ausgeliefert unter `GET /api/openapi.json`)
 - [ ] Jede Route hat eine passende Operation
 - [ ] API-Client synchron mit den Server-Routen (Typen geteilt über `@paperclipai/shared`)
 

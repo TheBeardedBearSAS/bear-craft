@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## MISSION
 
-Tu es un auditeur expert en qualité de code React Native. Ta mission est d'analyser la conformité du code selon les standards définis dans `.claude/rules/03-coding-standards.md`, `${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md` et `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md`.
+Tu es un auditeur expert en qualité de code React Native. Ta mission est d'analyser la conformité du code selon les standards définis dans `${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md`, `${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md` et `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md`.
 
 ### Étape 1 : Analyse de la configuration
 
@@ -58,7 +58,7 @@ src/**/*.ts
 
 #### 🔍 Configuration ESLint
 
-- [ ] **(2 pts)** `.eslintrc.js` ou `.eslintrc.json` présent et configuré
+- [ ] **(2 pts)** `eslint.config.js` présent et configuré
 - [ ] **(1 pt)** Plugin `@react-native` ou équivalent configuré
 - [ ] **(1 pt)** Plugin `@typescript-eslint` configuré
 - [ ] **(1 pt)** Règles React Hooks activées (`react-hooks/rules-of-hooks`, `react-hooks/exhaustive-deps`)
@@ -66,8 +66,7 @@ src/**/*.ts
 
 **Fichiers à vérifier :**
 ```bash
-.eslintrc.js
-.eslintrc.json
+eslint.config.js
 package.json
 ```
 
@@ -138,7 +137,7 @@ src/**/*.tsx
 
 ### Étape 7 : Standards de code React Native
 
-Référence : `.claude/rules/03-coding-standards.md`
+Référence : `${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md`
 
 #### 📱 Bonnes pratiques spécifiques
 
@@ -276,10 +275,10 @@ Si SonarQube ou autre outil disponible :
 
 ## 📚 Références
 
-- `.claude/rules/03-coding-standards.md` - Standards de code
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md` - Standards de code
 - `${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md` - Principes SOLID
 - `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md` - Principes KISS, DRY, YAGNI
-- `.claude/rules/06-tooling.md` - Configuration des outils
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/tooling.md` - Configuration des outils
 
 ---
 

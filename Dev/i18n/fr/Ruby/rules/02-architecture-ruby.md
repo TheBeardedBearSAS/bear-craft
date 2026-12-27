@@ -372,6 +372,54 @@ Directives :
 - Configurer les files et les tâches récurrentes dans `config/queue.yml` et `config/recurring.yml`
 - Rails 8.1 ajoute les job continuations pour les jobs longs et reprenables ; les utiliser pour les traitements par lot plutôt qu'un unique job gigantesque
 
+### Autres nouveautés de Rails 8.1
+
+Un job reprenable ne rejoue que les étapes inachevées après un redémarrage :
+
+```ruby
+class ImportCatalogJob < ApplicationJob
+  include ActiveJob::Continuable
+
+  def perform(import_id)
+    import = Import.find(import_id)
+
+    step :process do |step|
+      import.records.find_each(start: step.cursor) do |record|
+        record.process
+        step.advance! from: record.id
+      end
+    end
+
+    step :finalize do
+      import.update!(finished_at: Time.current)
+    end
+  end
+end
+```
+
+Également nouveaux : les associations dépréciées (leur usage est signalé, `:warn` par défaut), les réponses Markdown et `bin/rails credentials:fetch` pour transmettre un secret à l'outillage de déploiement.
+
+```ruby
+class Author < ApplicationRecord
+  has_many :posts, deprecated: true
+end
+
+class PagesController < ApplicationController
+  def show
+    @page = Page.find(params.expect(:id))
+
+    respond_to do |format|
+      format.html
+      format.md { render markdown: @page } # calls @page.to_markdown
+    end
+  end
+end
+```
+
+```bash
+docker compose exec app bin/rails credentials:fetch kamal.registry_password
+```
+
 ---
 
 ## Hotwire (Turbo et Stimulus)

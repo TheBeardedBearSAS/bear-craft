@@ -30,7 +30,7 @@
 - **Application** layer: Use case orchestration
 - **Infrastructure** layer: Framework/database specifics
 
-See `rules/02-architecture.md` for complete patterns.
+See `.claude/references/python/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
@@ -48,7 +48,7 @@ make install          # Install dependencies
 make run              # Start server
 make test             # Run tests
 make lint             # Ruff + mypy
-make format           # Black + isort
+make format           # ruff format + imports
 ```
 
 ### Quality Pipeline
@@ -69,11 +69,11 @@ make security         # Bandit security check
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| Python Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/python/architecture.md` |
+| Python Standards | `.claude/references/python/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testing | `rules/07-testing.md` |
-| Quality | `rules/08-quality-tools.md` |
+| Quality | `.claude/references/python/quality-tools.md` |
 | Security | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->

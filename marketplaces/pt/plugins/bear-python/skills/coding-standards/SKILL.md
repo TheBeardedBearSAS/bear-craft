@@ -7,4 +7,4 @@ description: "Regra 03: Padrões de Codificação. Use when reviewing code style
 
 This skill provides guidelines and best practices.
 
-See ../../rules/03-coding-standards.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md for detailed documentation.

@@ -74,30 +74,27 @@ export const appConfig = {
 ### 3. Authentication Security
 
 ```typescript
-// ✅ Good - Secure token handling
+// ✅ Good - session in an HttpOnly, Secure, SameSite=Strict cookie set by the server;
+// the client only keeps the user profile, in memory
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  // Use sessionStorage (not localStorage) for tokens
-  private getToken(): string | null {
-    return sessionStorage.getItem('token');
-  }
+  private readonly http = inject(HttpClient);
+  private readonly user = signal<User | null>(null);
+  readonly isAuthenticated = computed(() => this.user() !== null);
 
-  // Check token expiration
-  isTokenValid(): boolean {
-    const token = this.getToken();
-    if (!token) return false;
-
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return payload.exp * 1000 > Date.now();
-    } catch {
-      return false;
-    }
+  login(email: string, password: string) {
+    // GET first: it (re)issues the XSRF cookie for the current session
+    return this.http.get<User>('/api/auth/me').pipe(
+      catchError(() => of(null)),
+      switchMap(() => this.http.post<User>('/api/auth/login', { email, password })),
+      tap(user => this.user.set(user))
+    );
   }
 }
 
-// ❌ Bad - Insecure token storage
-localStorage.setItem('token', token);  // Vulnerable to XSS
+// ❌ Bad - any XSS reads web storage (localStorage and sessionStorage alike)
+localStorage.setItem('token', token);
+sessionStorage.setItem('token', token);
 ```
 
 ### 4. Route Protection
@@ -193,10 +190,10 @@ No critical vulnerabilities found.
    Risk: XSS vulnerability
    Fix: Remove bypassSecurityTrustHtml or validate input server-side
 
-2. [H002] JWT stored in localStorage
+2. [H002] JWT stored in web storage
    File: src/app/core/services/auth.service.ts:23
    Risk: Token theft via XSS
-   Fix: Use sessionStorage or httpOnly cookies
+   Fix: Use an HttpOnly, Secure, SameSite=Strict session cookie
 
 🟡 MEDIUM (3)
 ──────────────────────────────────────────────────────────────
@@ -253,7 +250,7 @@ Outdated packages:
 
 - [ ] No bypassSecurityTrust* with user input
 - [ ] CSRF protection enabled
-- [ ] Tokens stored securely (not localStorage)
+- [ ] No token in localStorage/sessionStorage (HttpOnly, Secure, SameSite=Strict cookie)
 - [ ] All sensitive routes protected
 - [ ] No secrets in source code
 - [ ] Input validation on all forms

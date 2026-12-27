@@ -7,4 +7,4 @@ description: Arquitectura de dos capas de Paperclip. Usar al diseñar o revisar 
 
 Sistema de dos capas: control plane (servidor + web + DB) mantiene todo el estado de gobernanza; los adaptadores ejecutan trabajo y reportan. Los adaptadores nunca deciden presupuestos o aprobaciones.
 
-Ver ../../rules/02-architecture-paperclip.md para documentación detallada.
+Ver ../../references/paperclip/architecture.md para documentación detallada.

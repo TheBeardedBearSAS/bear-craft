@@ -28,7 +28,7 @@ Postura central: **toda entrada é hostil, toda saída é escapada, todo ponto d
 | Padrões de Código | 15 | WPCS, prefixos/namespaces, i18n, complexidade |
 | Segurança | 30 | Capabilities, nonces, sanitize/escape, `$wpdb->prepare`, permissões REST |
 | Desempenho | 15 | `WP_Query`, transients/cache de objetos, autoload, enfileiramento de assets |
-| Testes | 15 | PHPUnit `WP_UnitTestCase`, Jest, Playwright, cobertura |
+| Testes | 15 | PHPUnit `WP_UnitTestCase`, Vitest, Playwright, cobertura |
 
 ---
 
@@ -258,7 +258,7 @@ As unidades/integração PHP são cobertas com PHPUnit e WP_UnitTestCase executa
   NÃO --> MAJOR
 O yoast/phpunit-polyfills está instalado para que a suíte rode em várias versões do PHPUnit?
   NÃO --> MINOR
-Os componentes/utilitários JS têm testes Jest (wp-scripts test-unit-js)?
+Os componentes/utilitários JS têm testes Vitest (wp-scripts test-unit-js; test-unit-jest para uma suíte Jest existente)?
   NÃO --> MAJOR quando existem blocos personalizados
 Os caminhos críticos são cobertos pelo Playwright usando @wordpress/e2e-test-utils-playwright?
   NÃO --> MINOR
@@ -284,7 +284,7 @@ Use factories para os dados, um comportamento por teste e nenhuma dependência d
 | Critério | Pontos |
 |----------|--------|
 | PHPUnit com WP_UnitTestCase (wp-env) | 6 |
-| Jest para blocos/JS | 3 |
+| Vitest para blocos/JS | 3 |
 | Playwright E2E | 3 |
 | Cobertura >= 80%, qualidade dos testes | 3 |
 
@@ -314,7 +314,7 @@ Aplique `${CLAUDE_PLUGIN_ROOT}/skills/woocommerce/checklist.md`. Sinais mínimos
 2. Consultas, cache, opções com autoload
 
 ### Fase 5: Testes (10 min)
-1. Configuração de PHPUnit, Jest, Playwright e execução na CI, cobertura
+1. Configuração de PHPUnit, Vitest, Playwright e execução na CI, cobertura
 
 ---
 

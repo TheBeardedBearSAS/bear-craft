@@ -27,7 +27,7 @@ src/
 - **Domain**: types/, utils/
 - **Data**: services/
 
-See `rules/02-architecture.md` for complete patterns.
+See `.claude/references/reactnative/architecture.md` for complete patterns.
 
 ### State Management Decision Tree
 ```
@@ -81,13 +81,13 @@ npm run lint && npm run type-check && npm test
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| TypeScript | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/reactnative/architecture.md` |
+| TypeScript | `.claude/references/reactnative/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| State | `rules/13-state-management.md` |
-| Navigation | `rules/14-navigation.md` |
+| State | `.claude/references/reactnative/state-management.md` |
+| Navigation | `.claude/references/reactnative/navigation.md` |
 | Testing | `rules/07-testing.md` |
-| Performance | `rules/12-performance.md` |
+| Performance | `.claude/references/reactnative/performance.md` |
 | Security | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->

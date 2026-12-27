@@ -85,7 +85,7 @@ docker compose exec app grep -rnE "Path<|Query<" crates/http src/http | head -30
 Checklist:
 - [ ] Passwords hashed with Argon2id (the `argon2` crate): minimum OWASP 19 MiB / t=2 / p=1, internal recommendation 128 MiB / t>=3 / p=1; unique random salt per hash; verification in constant time; MD5 and SHA1 never; bcrypt accepted as legacy only
 - [ ] Hashing runs in `spawn_blocking` (CPU-bound), never directly on an async worker
-- [ ] No composition rules for passwords (NIST SP 800-63B-4); minimum length 12; no forced rotation
+- [ ] No composition rules for passwords (NIST SP 800-63B-4); minimum length 15 for single-factor, 8 with MFA; no forced rotation
 - [ ] JWT: EdDSA (Ed25519) preferred, then ES256; the verifier pins the algorithm explicitly (`Validation::new(Algorithm::EdDSA)`), never trusts the token `alg` header; `exp`, `nbf`, `iss` and `aud` validated; short expiry (15 min); no signature validation disabled
 - [ ] Tokens kept in `HttpOnly`, `Secure`, `SameSite=Strict` cookies for browsers (never `localStorage`); CSRF protection when cookies authenticate state-changing requests
 - [ ] Authentication is a Tower layer or an extractor (`FromRequestParts`), applied to the whole protected router (deny by default); public routes are the explicit exception

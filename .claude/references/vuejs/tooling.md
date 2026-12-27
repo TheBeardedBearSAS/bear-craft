@@ -126,41 +126,24 @@ const isProd = import.meta.env.PROD
 
 ### Configuration
 
-```javascript
-// eslint.config.js (Flat config - ESLint 9+)
-import js from '@eslint/js'
-import vue from 'eslint-plugin-vue'
-import typescript from '@typescript-eslint/eslint-plugin'
-import typescriptParser from '@typescript-eslint/parser'
-import vueParser from 'vue-eslint-parser'
+```bash
+pnpm add -D eslint @eslint/js eslint-plugin-vue @vue/eslint-config-typescript typescript@~6.0
+```
 
-export default [
+```javascript
+// eslint.config.js (Flat config - ESLint 10)
+import js from '@eslint/js'
+import pluginVue from 'eslint-plugin-vue'
+import { withVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
+import { globalIgnores } from 'eslint/config'
+
+export default withVueTs(
+  globalIgnores(['dist/**', 'coverage/**', '**/*.d.ts']),
   js.configs.recommended,
-  ...vue.configs['flat/recommended'],
+  pluginVue.configs['flat/recommended'],
+  vueTsConfigs.recommended,
   {
-    files: ['**/*.vue'],
-    languageOptions: {
-      parser: vueParser,
-      parserOptions: {
-        parser: typescriptParser,
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-      },
-    },
-  },
-  {
-    files: ['**/*.ts', '**/*.tsx'],
-    languageOptions: {
-      parser: typescriptParser,
-    },
-    plugins: {
-      '@typescript-eslint': typescript,
-    },
-    rules: {
-      ...typescript.configs.recommended.rules,
-    },
-  },
-  {
+    files: ['**/*.{ts,tsx,vue}'],
     rules: {
       // Vue specific
       'vue/multi-word-component-names': 'error',
@@ -173,8 +156,7 @@ export default [
       }],
       'vue/define-emits-declaration': ['error', 'type-based'],
       'vue/define-props-declaration': ['error', 'type-based'],
-      // eslint-plugin-vue v10 — nouvelles règles pertinentes
-      'vue/no-deprecated-model-definition': 'error',     // enforce defineModel (Vue 3.4+)
+      'vue/no-deprecated-model-definition': 'error', // forbids the Vue 2 `model` option
 
       // TypeScript
       '@typescript-eslint/explicit-function-return-type': 'off',
@@ -187,11 +169,10 @@ export default [
       'no-debugger': 'warn',
     },
   },
-  {
-    ignores: ['dist/**', 'node_modules/**', '*.d.ts'],
-  },
-]
+)
 ```
+
+> ESLint 9 est en fin de vie depuis le 6 août 2026 : utiliser ESLint 10 (flat config uniquement). `withVueTs` existe depuis `@vue/eslint-config-typescript` 14.9. `typescript-eslint` exige TypeScript < 6.1 : rester en TypeScript 6 même si TypeScript 7 est publié.
 
 ### Package.json Scripts
 
@@ -314,11 +295,13 @@ pnpm-lock.yaml
 ### Configuration
 
 ```yaml
-# .npmrc
-shamefully-hoist=true
-strict-peer-dependencies=false
-auto-install-peers=true
+# pnpm-workspace.yaml
+shamefullyHoist: true
+strictPeerDependencies: false
+autoInstallPeers: true
 ```
+
+> Depuis pnpm 11, ces réglages sont ignorés dans `.npmrc` (réservé à l'authentification et au registre) : les placer dans `pnpm-workspace.yaml`. Source : https://pnpm.io/settings
 
 ### Common Commands
 
@@ -374,14 +357,22 @@ pnpm test
     "@vue/devtools-api": "^8.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.65.0",
     "@types/node": "^22.12.0",
     "@vitejs/plugin-vue": "^6.0.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
-    "eslint": "^9.0.0",
+    "eslint": "^10.0.0",
     "eslint-plugin-vue": "^10.0.0",
+    "husky": "^9.0.0",
+    "jsdom": "^31.0.0",
+    "lint-staged": "^17.0.0",
+    "npm-run-all2": "^9.0.0",
     "prettier": "^3.0.0",
     "typescript": "~6.0.0",
-    "vite": "^8.0.0",
+    "vite": "^8.3.7",
     "vitest": "^5.1.0",
     "vue-tsc": "^3.4.0"
   }

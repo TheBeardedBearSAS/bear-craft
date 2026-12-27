@@ -126,13 +126,13 @@ import dts from 'vite-plugin-dts';
 // bundleTypes requires: npm install -D @microsoft/api-extractor
 
 export default defineConfig({
-  plugins: [dts({ bundleTypes: true, insertTypesEntry: true })],
+  plugins: [dts({ bundleTypes: true, insertTypesEntry: true, outDirs: ['dist', { dir: 'dist', moduleFormat: 'cjs' }] })],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
+      entry: resolve(import.meta.dirname, 'src/index.ts'),
       name: 'MyLib',
       formats: ['es', 'cjs'],
-      fileName: (format) => `my-lib.${format}.js`,
+      fileName: (format) => `my-lib.${format === 'es' ? 'js' : 'cjs'}`,
     },
     rolldownOptions: {
       // Never bundle peer dependencies
@@ -158,9 +158,9 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        about: resolve(__dirname, 'pages/about.html'),
-        admin: resolve(__dirname, 'pages/admin/index.html'),
+        main: resolve(import.meta.dirname, 'index.html'),
+        about: resolve(import.meta.dirname, 'pages/about.html'),
+        admin: resolve(import.meta.dirname, 'pages/admin/index.html'),
       },
       output: {
         codeSplitting: {
@@ -252,7 +252,7 @@ export function vitePluginMyTransform(): Plugin {
 strict: true in tsconfig.json?
   NO --> CRITICAL: enable strict mode
   YES --> Is moduleResolution: "bundler" configured (recommended for Vite 8)?
-    NO --> MAJOR: module resolution inconsistent with Vite/esbuild's algorithm
+    NO --> MAJOR: module resolution inconsistent with Vite (Oxc/Rolldown)'s algorithm
     YES --> Is types: ["vite/client"] present (or /// <reference types="vite/client" />)?
       NO --> MAJOR: import.meta.env and asset imports (.css, .svg) are untyped
       YES --> Is the project a library (vite-plugin-dts)?
@@ -390,7 +390,7 @@ export default mergeConfig(
 import { myFunction } from '../src/index';
 
 // GOOD: smoke test on the artifact actually consumed
-import { myFunction } from '../dist/my-lib.es.js';
+import { myFunction } from '../dist/my-lib.js';
 
 describe('published build', () => {
   it('exposes the public API', () => {
@@ -433,7 +433,7 @@ describe('published build', () => {
 
 ```
 Does package.json declare "sideEffects": false?
-  NO --> MAJOR: Rollup cannot safely eliminate dead code
+  NO --> MAJOR: Rolldown cannot safely eliminate dead code
   YES --> Does the code use explicit named exports (no blanket export *)?
     NO --> MINOR to MAJOR depending on the scale of the unfiltered re-export
     YES --> Does package.json expose a coherent ESM/CJS/types exports map?
@@ -468,9 +468,8 @@ Does the app have several pages (rolldownOptions.input)?
   "sideEffects": false,
   "exports": {
     ".": {
-      "import": "./dist/my-lib.es.js",
-      "require": "./dist/my-lib.cjs.js",
-      "types": "./dist/my-lib.d.ts"
+      "import": { "types": "./dist/my-lib.d.ts", "default": "./dist/my-lib.js" },
+      "require": { "types": "./dist/my-lib.d.cts", "default": "./dist/my-lib.cjs" }
     }
   }
 }
@@ -687,7 +686,7 @@ build: {
 | **rollup-plugin-visualizer** / **vite-bundle-visualizer** | Bundle size analysis |
 | **Vitest** (`vitest/config`, `mergeConfig`) | Unit tests reusing the Vite config |
 | **publint** | Validation of the published package.json (exports, types) |
-| **arethetypeswrong (attw)** | Verification that published types match actual ESM/CJS imports |
+| **@arethetypeswrong/cli** (`attw`) | Verification that published types match actual ESM/CJS imports |
 | **vite-plugin-wasm** | Advanced WASM support (top-level await, ESM imports) |
 | **@vitejs/plugin-legacy** | Legacy browser support when a wide build.target is needed |
 | **ESLint** + `typescript-eslint` | General and TypeScript rule verification |
@@ -701,7 +700,7 @@ build: {
 | **Environment API** | Multi-environment builds (client/ssr/edge) properly isolated, no server code leaking client-side |
 | **Rolldown (default bundler)** | Verify custom Rollup plugin compatibility and migrate `rollupOptions` to `rolldownOptions` |
 | **Dev server security** | CVE-2026-140097 (RCE, critical) when exposed to the network (`--host` / `server.host`): require Vite >= 8.3.7 / 8.2.5 / 8.1.7 / 7.3.8 / 6.4.6 (8.4.x not affected) |
-| **moduleResolution: "bundler"** | Recommended alignment between tsconfig.json and Vite/esbuild's resolution algorithm |
+| **moduleResolution: "bundler"** | Recommended alignment between tsconfig.json and Vite (Oxc/Rolldown)'s resolution algorithm |
 | **Top-level await** | Requires a `build.target` supporting modern ESM (esnext or equivalent) for WASM modules with async init |
 
 **Debt signal:** a project still on `moduleResolution: "node"` with Vite 8.x is a MINOR to MAJOR signal depending on actual usage of exports-map specifics.

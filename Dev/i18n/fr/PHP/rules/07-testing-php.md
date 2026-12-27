@@ -15,6 +15,7 @@ use App\Domain\Entity\User;
 use App\Domain\ValueObject\Email;
 use App\Domain\ValueObject\UserId;
 use App\Domain\Enum\UserStatus;
+use App\Domain\Exception\InvalidUserStateException;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -91,6 +92,7 @@ use App\Domain\Entity\User;
 use App\Domain\ValueObject\Email;
 use App\Domain\ValueObject\UserId;
 use App\Domain\Enum\UserStatus;
+use App\Domain\Event\UserCreatedEvent;
 use App\Domain\Exception\InvalidUserStateException;
 
 describe('Entité User', function () {
@@ -222,6 +224,7 @@ use App\Domain\ValueObject\Email;
 use App\Domain\ValueObject\UserId;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\Test;
 
 final class CreateUserHandlerTest extends TestCase
 {
@@ -280,7 +283,11 @@ final class CreateUserHandlerTest extends TestCase
             password: 'password123',
         );
 
-        $existingUser = $this->createMock(User::class);
+        $existingUser = User::create(
+            UserId::generate(),
+            Email::fromString('existing@example.com'),
+            'Existing User',
+        );
 
         $this->userRepository
             ->method('findByEmail')
@@ -323,7 +330,11 @@ it('crée un utilisateur avec succès avec mockery', function () {
         ->with(m::type(User::class));
 
     $handler = new CreateUserHandler($repository);
-    $response = $handler->handle(new CreateUserCommand(...));
+    $response = $handler->handle(new CreateUserCommand(
+        email: 'john@example.com',
+        name: 'John Doe',
+        password: 'password123',
+    ));
 
     expect($response->email)->toBe('john@example.com');
 });
@@ -343,6 +354,8 @@ afterEach(function () {
 declare(strict_types=1);
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 final class EmailTest extends TestCase
 {
@@ -424,8 +437,10 @@ namespace App\Tests\Integration\Infrastructure\Persistence;
 
 use App\Domain\Entity\User;
 use App\Domain\ValueObject\Email;
+use App\Domain\ValueObject\UserId;
 use App\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\Test;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class DoctrineUserRepositoryTest extends KernelTestCase
@@ -492,21 +507,23 @@ final class DoctrineUserRepositoryTest extends KernelTestCase
 
 declare(strict_types=1);
 
-use Testcontainers\Container\PostgresContainer;
+use Testcontainers\Modules\PostgresContainer;
 
-beforeAll(function () {
-    $this->container = PostgresContainer::make('16-alpine', 'test')
-        ->withUsername('test')
-        ->withPassword('test');
-    $this->container->start();
+// composer require --dev testcontainers/testcontainers
+beforeEach(function () {
+    $this->container = (new PostgresContainer('16-alpine', 'test', 'test', 'test'))->start();
 });
 
-afterAll(function () {
+afterEach(function () {
     $this->container->stop();
 });
 
-it('persiste l\'utilisateur dans postgres', function () {
-    $dsn = $this->container->getDsn();
+it('persists user to postgres', function () {
+    $dsn = sprintf(
+        'pgsql:host=%s;port=%d;dbname=test',
+        $this->container->getHost(),
+        $this->container->getMappedPort(5432),
+    );
     $pdo = new PDO($dsn, 'test', 'test');
 
     // Exécuter les migrations et tester
@@ -524,6 +541,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Api;
 
+use PHPUnit\Framework\Attributes\Test;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class UserApiTest extends WebTestCase

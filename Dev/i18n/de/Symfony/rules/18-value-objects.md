@@ -474,6 +474,10 @@ final readonly class EmailCollection
 ```php
 // Shared/Infrastructure/Doctrine/Type/EmailType.php
 
+use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Types\Exception\InvalidType;
+use Doctrine\DBAL\Types\StringType;
+
 final class EmailType extends StringType
 {
     public const NAME = 'email';
@@ -494,19 +498,14 @@ final class EmailType extends StringType
         }
 
         if (!$value instanceof Email) {
-            throw ConversionException::conversionFailedInvalidType(
+            throw InvalidType::new(
                 $value,
-                $this->getName(),
+                static::class,
                 ['null', Email::class]
             );
         }
 
         return $value->getValue();
-    }
-
-    public function getName(): string
-    {
-        return self::NAME;
     }
 }
 ```

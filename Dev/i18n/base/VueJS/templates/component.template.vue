@@ -38,11 +38,6 @@ const emit = defineEmits<{
    * Emitted when the component is clicked
    */
   click: []
-
-  /**
-   * Emitted when value changes
-   */
-  'update:modelValue': [value: string]
 }>()
 
 // ============================================================================
@@ -80,7 +75,12 @@ function handleClick() {
   <div
     :class="classes"
     data-testid="component"
+    role="button"
+    :tabindex="isDisabled ? -1 : 0"
+    :aria-disabled="isDisabled"
     @click="handleClick"
+    @keydown.enter="handleClick"
+    @keydown.space.prevent="handleClick"
   >
     <!-- Loading indicator -->
     <span v-if="loading" class="component__loader">

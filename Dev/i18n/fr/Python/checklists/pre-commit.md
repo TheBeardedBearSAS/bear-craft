@@ -15,8 +15,8 @@
   ```bash
   make format-check
   # ou
-  black --check src/ tests/
-  isort --check src/ tests/
+  ruff format --check src/ tests/
+  ruff check --select I src/ tests/
   ```
 
 - [ ] **Type Checking** - Pas d'erreurs de types
@@ -305,8 +305,8 @@ ruff check --fix src/ tests/
 # Auto-format
 make format
 # ou
-black src/ tests/
-isort src/ tests/
+ruff format src/ tests/
+ruff check --fix --select I src/ tests/
 ```
 
 ### Tests Failing

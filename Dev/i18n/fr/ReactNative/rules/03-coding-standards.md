@@ -564,11 +564,11 @@ useEffect(() => {
 }, [fetchData]);
 
 // ✅ BON: Exhaustive deps avec ESLint
-// .eslintrc.js
+// eslint.config.js
 {
-  "rules": {
-    "react-hooks/exhaustive-deps": "error"
-  }
+  rules: {
+    'react-hooks/exhaustive-deps': 'error',
+  },
 }
 ```
 
@@ -841,14 +841,14 @@ if (Platform.OS === 'ios') {
 }
 
 // ✅ BON: Version check
-if (Platform.Version >= 23) {
+if (Platform.OS === 'android' && Platform.Version >= 23) {
   // Android API 23+
 }
 
 // ✅ BON: isPad
 import { Platform } from 'react-native';
 
-const isTablet = Platform.isPad || Platform.isTV;
+const isTablet = (Platform.OS === 'ios' && Platform.isPad) || Platform.isTV;
 ```
 
 ---

@@ -33,7 +33,7 @@ Identifier :
 
 ```python
 # app/models/{model}.py
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
@@ -41,7 +41,6 @@ from uuid import UUID, uuid4
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
-    Column,
     DateTime,
     ForeignKey,
     Index,
@@ -131,12 +130,12 @@ class {Model}(Base):
     # Timestamps
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        onupdate=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
+        onupdate=lambda: datetime.now(UTC),
     )
 
     # Relations
@@ -284,7 +283,7 @@ class ProductTag(Base):
         ForeignKey("tags.id", ondelete="CASCADE"),
         primary_key=True,
     )
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
 
 class Product(Base):
     tags: Mapped[list["Tag"]] = relationship(
@@ -337,14 +336,13 @@ def upgrade() -> None:
         sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
         sa.PrimaryKeyConstraint('id'),
         sa.ForeignKeyConstraint(['category_id'], ['categories.id'], ondelete='SET NULL'),
-        sa.UniqueConstraint('slug'),
         sa.UniqueConstraint('name', 'category_id', name='uq_{model}_name_category'),
         sa.CheckConstraint('price >= 0', name='ck_{model}_price_positive'),
     )
 
     # Index
     op.create_index('ix_{model}s_name', '{model}s', ['name'])
-    op.create_index('ix_{model}s_slug', '{model}s', ['slug'])
+    op.create_index('ix_{model}s_slug', '{model}s', ['slug'], unique=True)
     op.create_index('ix_{model}s_is_active', '{model}s', ['is_active'])
     op.create_index('ix_{model}s_category_id', '{model}s', ['category_id'])
     op.create_index('ix_{model}s_category_active', '{model}s', ['category_id', 'is_active'])

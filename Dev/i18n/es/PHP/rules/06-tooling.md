@@ -1,10 +1,10 @@
 # PHP Development Tools
 
-> **Nivel de parche:** apuntar a PHP ≥ 8.5.13 (19 nov. 2026), versión de seguridad (Core, FPM, Session, Phar, SOAP, etc.). Fuente: https://www.php.net/ChangeLog-8.php#8.5.13
+> **Nivel de parche:** apuntar a PHP ≥ 8.5.14 (17 dic. 2026), versión de seguridad (Core, FPM, Session, Phar, SOAP, etc.). Fuente: https://www.php.net/ChangeLog-8.php#8.5.14
 
-> **PHP 8.6:** 8.6.0 es estable. Objetivo: PHP 8.6; PHP 8.5 (≥ 8.5.13) sigue soportado. Fuente: https://www.php.net/releases/8.6/en.php
+> **PHP 8.6:** 8.6.1 es estable. Objetivo: PHP 8.6 (≥ 8.6.1); PHP 8.5 (≥ 8.5.14) sigue soportado. Fuente: https://www.php.net/releases/8.6/en.php
 
-> **Los ejemplos Docker/CI siguen en 8.5** (comprobado en dic. 2026): PHP-CS-Fixer 3.95.33 se niega a ejecutarse en 8.6 sin `setUnsupportedPhpVersionAllowed(true)`, y las imágenes oficiales `php:8.6` no activan `mbstring` (requerido por PHPUnit).
+> **Los ejemplos Docker/CI siguen en 8.5** (comprobado el 27 dic. 2026): PHP-CS-Fixer 3.95.33 se niega a ejecutarse en 8.6 sin `setUnsupportedPhpVersionAllowed(true)`, y las imágenes oficiales `php:8.6` (8.6.1) no activan `mbstring` (requerido por PHPUnit): añadirla con `docker-php-ext-install mbstring` (necesita `libonig-dev`, u `oniguruma-dev` en Alpine).
 
 ## PHP 8.6 — Qué cambia
 
@@ -214,8 +214,8 @@ parameters:
         - tests
 
     excludePaths:
-        - src/Kernel.php
-        - tests/bootstrap.php
+        - src/Kernel.php (?)
+        - tests/bootstrap.php (?)
 
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
 
@@ -316,7 +316,8 @@ vendor/bin/rector process src/Domain
          failOnRisky="true"
          failOnWarning="true"
          cacheDirectory=".phpunit.cache"
-         executionOrder="depends,defects"
+         executionOrder="defects"
+         resolveDependencies="true"
          requireCoverageMetadata="true"
          beStrictAboutCoverageMetadata="true"
          beStrictAboutOutputDuringTests="true">
@@ -338,7 +339,7 @@ vendor/bin/rector process src/Domain
             <directory>src</directory>
         </include>
         <exclude>
-            <directory>src/Kernel.php</directory>
+            <file>src/Kernel.php</file>
         </exclude>
     </source>
 
@@ -374,12 +375,12 @@ vendor/bin/phpunit tests/Unit/Domain/Entity/UserTest.php
 vendor/bin/phpunit --filter testUserCanBeCreated
 
 # Run with verbose output
-vendor/bin/phpunit -v
+vendor/bin/phpunit --testdox
 ```
 
 ## Pest - Modern Testing
 
-### Configuration (pest.php in tests/)
+### Configuration (Pest.php in tests/)
 
 ```php
 <?php

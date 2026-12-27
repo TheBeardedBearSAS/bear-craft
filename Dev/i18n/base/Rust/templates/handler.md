@@ -42,6 +42,20 @@ pub struct User {
 }
 ```
 
+## Validated Command (application crate)
+
+Defined next to the use case that consumes it: the application crate cannot depend on the HTTP crate.
+
+```rust
+// crates/application/src/users.rs (excerpt)
+use domain::user::Email;
+
+pub struct RegisterUser {
+    pub email: Email,
+    pub password: String, // hashed (Argon2id) inside the use case, never stored or logged as is
+}
+```
+
 ## DTOs and Conversion (http crate)
 
 ```rust
@@ -49,6 +63,7 @@ pub struct User {
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
+use application::users::RegisterUser;
 use domain::user::{Email, User, UserError};
 
 #[derive(Debug, Deserialize)]
@@ -58,17 +73,11 @@ pub struct CreateUserRequest {
     pub password: String,
 }
 
-/// Validated command handed to the application layer.
-pub struct RegisterUser {
-    pub email: Email,
-    pub password: String, // hashed (Argon2id) inside the use case, never stored or logged as is
-}
-
 impl TryFrom<CreateUserRequest> for RegisterUser {
     type Error = UserError;
 
     fn try_from(dto: CreateUserRequest) -> Result<Self, Self::Error> {
-        if dto.password.chars().count() < 12 {
+        if dto.password.chars().count() < 15 {
             return Err(UserError::WeakPassword);
         }
         Ok(Self { email: Email::parse(&dto.email)?, password: dto.password })
@@ -102,7 +111,8 @@ use axum::{
 use uuid::Uuid;
 
 use crate::{error::AppError, state::AppState};
-use dto::{CreateUserRequest, RegisterUser, UserResponse};
+use application::users::RegisterUser;
+use dto::{CreateUserRequest, UserResponse};
 
 mod dto;
 
@@ -142,6 +152,12 @@ use application::users::UserService;
 #[derive(Clone)]
 pub struct AppState {
     pub users: Arc<UserService>,
+}
+
+impl AppState {
+    pub fn new(pool: sqlx::PgPool) -> Self {
+        Self { users: Arc::new(UserService::new(pool)) }
+    }
 }
 ```
 
@@ -201,6 +217,7 @@ async fn main() -> anyhow::Result<()> {
     Ok(())
 }
 
+#[expect(clippy::expect_used, reason = "startup only, not a request path")]
 async fn shutdown_signal() {
     let ctrl_c = async { signal::ctrl_c().await.expect("failed to install Ctrl+C handler") };
 
@@ -215,8 +232,8 @@ async fn shutdown_signal() {
     let terminate = std::future::pending::<()>();
 
     tokio::select! {
-        _ = ctrl_c => {},
-        _ = terminate => {},
+        () = ctrl_c => {},
+        () = terminate => {},
     }
 }
 ```

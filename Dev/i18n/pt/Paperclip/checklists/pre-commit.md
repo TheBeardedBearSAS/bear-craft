@@ -13,14 +13,14 @@
 
 ### Testes
 
-- [ ] `pnpm test --changed` passa
+- [ ] `pnpm exec vitest run --changed` passa
 - [ ] Nova feature → novo(s) teste(s) adicionado(s)
 - [ ] Correcao bug → teste regressao adicionado
-- [ ] Mudanca adapter → `contract.test.ts` ainda verde
+- [ ] Mudança de adaptador → os testes dele continuam verdes
 
 ### Governanca e Seguranca
 
-- [ ] Sem decisao governanca adicionada a qualquer adapter (`adapters/**`)
+- [ ] Sem decisao governanca adicionada a qualquer adapter (`packages/adapters/**`)
 - [ ] Toda nova mutacao DB emite um evento atividade
 - [ ] Sem `companyId` vindo de corpo/query cliente
 - [ ] Sem valor secret hard-coded
@@ -53,7 +53,7 @@
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged",
     "commit-msg": "npx --no-install commitlint --edit \"$1\"",
-    "pre-push": "pnpm typecheck && pnpm test --changed"
+    "pre-push": "pnpm typecheck && pnpm exec vitest run --changed"
   },
   "lint-staged": {
     "*.{ts,tsx}": ["eslint --fix", "prettier --write", "vitest related --run"],
@@ -68,7 +68,7 @@
 pnpm lint
 pnpm lint --fix
 pnpm typecheck
-pnpm test --changed
+pnpm exec vitest run --changed
 pnpm format
 pnpm audit --audit-level=high
 ```
@@ -78,18 +78,18 @@ pnpm audit --audit-level=high
 ### "Test requires a real DB" em CI
 Use testcontainers ou suba Postgres no workflow — nunca mock o DB em testes integracao.
 
-### "Adapter contract test fails"
-Nao abaixe as expectativas da suite. Corrija o adapter. A suite E o contrato.
+### "Um teste de adaptador falha"
+Não reduza as expectativas do teste. Corrija o adaptador.
 
 ### "Activity log entry missing"
-Adicione `this.activity.emit({ event: '<domain>.<action>', ... })` no service apos a mutacao bem-sucedida.
+Adicione `logActivity(db, { action: '<domain>.<action>', ... })` no service apos a mutacao bem-sucedida.
 
 ## Antes de Fazer Push
 
 - [ ] Todos commits seguem Conventional Commits
 - [ ] Branch rebaseado em `main`
 - [ ] CI vai estar verde (lint + typecheck + test + build)
-- [ ] Testes contrato adapter passam localmente para qualquer adapter tocado
+- [ ] Os testes passam localmente para cada adaptador alterado
 
 ## Notas
 

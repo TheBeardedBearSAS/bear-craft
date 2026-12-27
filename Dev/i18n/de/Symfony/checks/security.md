@@ -19,7 +19,7 @@ Du bist ein Experte für Anwendungssicherheit, der mit der Sicherheitsprüfung e
 3. Analysiere die Konfiguration in config/packages/security.yaml
 4. Überprüfe die Umgebungsvariablen (.env)
 
-**Verweis auf Regeln** : `.claude/rules/symfony-security.md`
+**Verweis auf Regeln** : `.claude/references/symfony/security.md`
 
 ### Schritt 2: Audit Symfony Security Bundle
 
@@ -203,7 +203,7 @@ docker run --rm -v $(pwd):/app php:8.5-cli grep -r "csrf_protection" /app/config
 docker run --rm -v $(pwd):/app php:8.5-cli grep "APP_ENV" /app/.env.example
 
 # Auf anfällige Abhängigkeiten prüfen
-docker run --rm -v $(pwd):/app php:8.5-cli composer audit
+docker run --rm -v $(pwd):/app composer:2 composer audit
 ```
 
 - [ ] APP_ENV=prod in Produktion
@@ -223,10 +223,10 @@ docker run --rm -v $(pwd):/app php:8.5-cli composer audit
 
 ```bash
 # Composer Sicherheitsaudit
-docker run --rm -v $(pwd):/app php:8.5-cli composer audit
+docker run --rm -v $(pwd):/app composer:2 composer audit
 
 # Symfony-Versionen überprüfen
-docker run --rm -v $(pwd):/app php:8.5-cli composer show symfony/* | grep "versions"
+docker run --rm -v $(pwd):/app composer:2 composer show "symfony/*" | grep "versions"
 ```
 
 - [ ] Symfony aktuell (neueste LTS oder stabile Version)
@@ -526,23 +526,19 @@ framework:
 
 ```bash
 # Composer Audit
-docker run --rm -v $(pwd):/app php:8.5-cli composer audit
-
-# Symfony Security Checker
-docker run --rm -v $(pwd):/app php:8.5-cli composer require --dev symfony/security-checker
-docker run --rm -v $(pwd):/app php:8.5-cli ./vendor/bin/security-checker security:check
+docker run --rm -v $(pwd):/app composer:2 composer audit
 
 # PHPStan zur Erkennung von Sicherheitsproblemen
-docker run --rm -v $(pwd):/app phpstan/phpstan analyse src --level=9
+docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10
 
 # Psalm (Alternative zu PHPStan)
-docker run --rm -v $(pwd):/app vimeo/psalm --show-info=true
+docker run --rm -v $(pwd):/app ghcr.io/danog/psalm --show-info=true
 
 # OWASP Dependency Check
 docker run --rm -v $(pwd):/app owasp/dependency-check --project "MyApp" --scan /app
 
 # SonarQube (vollständige Analyse)
-docker run --rm -v $(pwd):/usr/src sonarqube:latest sonar-scanner
+docker run --rm -v $(pwd):/usr/src sonarsource/sonar-scanner-cli
 ```
 
 =================================================
@@ -552,7 +548,7 @@ docker run --rm -v $(pwd):/usr/src sonarqube:latest sonar-scanner
 
 ```bash
 # Abhängigkeiten-Audit
-docker run --rm -v $(pwd):/app php:8.5-cli composer audit
+docker run --rm -v $(pwd):/app composer:2 composer audit
 
 # Secrets im Code prüfen
 docker run --rm -v $(pwd):/app php:8.5-cli grep -rE "(password|secret|api_key|token).*=.*['\"]" /app/src --include="*.php"
@@ -568,10 +564,6 @@ docker run --rm -v $(pwd):/app php:8.5-cli grep "APP_DEBUG" /app/.env
 
 # SQL-Abfragen prüfen
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "createNativeQuery\|createQuery" /app/src --include="*.php"
-
-# Security Checker
-docker run --rm -v $(pwd):/app php:8.5-cli composer require --dev symfony/security-checker
-docker run --rm -v $(pwd):/app php:8.5-cli ./vendor/bin/security-checker security:check composer.lock
 ```
 
 ## WICHTIG

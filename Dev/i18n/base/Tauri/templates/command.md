@@ -116,7 +116,8 @@ pub async fn save_note<R: Runtime>(
 
 #[tauri::command]
 pub fn set_theme(state: State<'_, SettingsState>, theme: String) {
-    state.lock().expect("settings lock poisoned").theme = theme;
+    // a poisoned lock still holds a usable String: recover instead of panicking
+    state.lock().unwrap_or_else(std::sync::PoisonError::into_inner).theme = theme;
 }
 ```
 
@@ -135,6 +136,7 @@ use std::sync::Mutex;
 use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
+#[expect(clippy::expect_used, reason = "process boundary")]
 pub fn run() {
     tauri::Builder::default()
         .setup(|app| {
@@ -218,5 +220,5 @@ export function onProgress(cb: (pct: number) => void): Promise<UnlistenFn> {
 - [ ] Command wiring tested on the mock runtime (see `ipc-mock-test.md`)
 - [ ] Wrapper tested with `mockIPC` and `clearMocks()`
 - [ ] Command registered once in `generate_handler!`
-- [ ] No `unwrap()` / `expect()` in the new command path (the lock `expect` above is a poisoned-lock invariant; prefer mapping it to an error variant when the state is critical)
+- [ ] No `unwrap()` / `expect()` in the new command path
 - [ ] Capability updated only with what the frontend needs

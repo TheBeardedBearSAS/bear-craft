@@ -2,7 +2,7 @@
 //
 // Generic dev+build config skeleton for framework-agnostic Vite projects.
 // Delete whichever {{SHAPE}} block does not apply to this project — keep exactly one.
-// See Dev/i18n/base/Vite/rules/02-architecture-vite.md for the four supported shapes.
+// See .claude/references/vite/architecture.md for the four supported shapes.
 
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
@@ -11,12 +11,12 @@ import { defineConfig } from 'vite'
 export default defineConfig(({ mode, command }) => ({
   plugins: [
     // {{CUSTOM_PLUGINS}} — import from ./vite-plugins/vite-plugin-{{purpose}}.ts, one per concern
-    // {{IF_SHAPE_LIBRARY}} dts({ bundleTypes: true }), // requires @microsoft/api-extractor
+    // {{IF_SHAPE_LIBRARY}} dts({ bundleTypes: true, outDirs: ['dist', { dir: 'dist', moduleFormat: 'cjs' }] }), // requires @microsoft/api-extractor
   ],
 
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
+      '@': resolve(import.meta.dirname, 'src'),
     },
   },
 
@@ -54,8 +54,9 @@ export default defineConfig(({ mode, command }) => ({
     // ============================================================
     // {{SHAPE: library}} — see templates/library-entry.template.ts
     // ============================================================
+    // copyPublicDir: false,
     // lib: {
-    //   entry: resolve(__dirname, 'src/index.ts'),
+    //   entry: resolve(import.meta.dirname, 'src/index.ts'),
     //   formats: ['es', 'cjs'],
     //   fileName: (format) => `{{PACKAGE_NAME}}.${format === 'es' ? 'js' : 'cjs'}`,
     // },
@@ -68,9 +69,9 @@ export default defineConfig(({ mode, command }) => ({
     // ============================================================
     // rolldownOptions: {
     //   input: {
-    //     main: resolve(__dirname, 'index.html'),
-    //     about: resolve(__dirname, 'about.html'),
-    //     admin: resolve(__dirname, 'admin/index.html'),
+    //     main: resolve(import.meta.dirname, 'index.html'),
+    //     about: resolve(import.meta.dirname, 'about.html'),
+    //     admin: resolve(import.meta.dirname, 'admin/index.html'),
     //   },
     // },
 

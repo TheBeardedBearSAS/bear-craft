@@ -96,6 +96,7 @@ Configuration in `pyproject.toml`:
 line-length = 88
 target-version = "py314"
 
+[tool.ruff.lint]
 select = [
     "E",  # pycodestyle errors
     "F",  # pyflakes
@@ -110,7 +111,7 @@ select = [
 
 ignore = ["E501"]  # line too long
 
-[tool.ruff.per-file-ignores]
+[tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
 "tests/*" = ["S101"]  # assert allowed in tests
 ```
@@ -131,14 +132,20 @@ ruff format --check src/ tests/
 > `ruff format` (formatage) et `ruff check --select I` (tri des imports via `[tool.ruff.lint.isort]`).
 > Supprimer `black` et `isort` des dépendances et du pre-commit lors de la migration.
 
-### Black (legacy — remplacé par ruff format)
+### Formatage avec ruff format
 
-Black reste fonctionnel mais n'est plus recommandé pour les nouveaux projets. La configuration
-`[tool.black]` dans `pyproject.toml` peut être migrée vers `[tool.ruff.format]`.
+Le tri des imports est assuré par Ruff (règle `I`) ; `ruff format` remplace Black.
 
-### isort (legacy — remplacé par ruff lint isort)
+```bash
+# Formater le code
+ruff format src/ tests/
 
-isort est remplacé par la règle `I` de ruff avec la section `[tool.ruff.lint.isort]`.
+# Vérifier sans modifier
+ruff format --check src/ tests/
+
+# Trier les imports
+ruff check --select I --fix src/ tests/
+```
 
 ## Type Checking
 
@@ -230,6 +237,7 @@ addopts = "-ra -q --strict-markers"
 # asyncio_mode : "auto" pour projets full-async/FastAPI (pas de @pytest.mark.asyncio requis)
 #                "strict" (défaut depuis pytest-asyncio 0.21) pour projets mixtes sync/async
 asyncio_mode = "strict"  # changer en "auto" pour projets FastAPI full-async
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "unit: Unit tests",
     "integration: Integration tests",
@@ -285,16 +293,17 @@ repos:
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # ruff lint (remplace flake8 + isort) + ruff format (remplace black)
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
+        files: ^src/
         additional_dependencies: [types-requests, pydantic]
 ```
 

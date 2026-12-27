@@ -33,7 +33,7 @@ src/
 - Komponenten-Hierarchie fuer Wiederverwendbarkeit
 - TypeScript Strict Mode fuer Typsicherheit
 
-Siehe `rules/02-architecture.md` fuer Muster.
+Siehe `.claude/references/react/architecture.md` fuer Muster.
 
 ### Kritische Regeln
 | Regel | Beschreibung |
@@ -70,11 +70,9 @@ Siehe `rules/02-architecture.md` fuer Muster.
 | Kontext | Datei |
 |---------|-------|
 | Vor Aenderungen | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture.md` |
-| Code Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/react/architecture.md` |
+| Code Standards | `.claude/references/react/coding-standards.md` |
 | Testing | `rules/07-testing.md` |
-| State Management | `rules/13-state-management.md` |
-| Styling | `rules/14-styling.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Projektspezifika

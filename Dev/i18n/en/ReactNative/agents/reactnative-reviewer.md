@@ -32,8 +32,8 @@ I am a specialist in React Native 0.88 and Expo code review. My approach focuses
 ### Decision Tree: Architecture Analysis
 
 ```
-Does the project use the New Architecture (0.76+)?
-  NO --> CRITICAL: migrate to the New Architecture (default since 0.76)
+Does the project use the New Architecture (the only one since RN 0.82)?
+  NO --> CRITICAL: migrate to the New Architecture (default since 0.76, cannot be disabled since 0.82)
   YES --> Does the project use Expo Router for navigation?
     NO --> MAJOR: Expo Router is the recommended standard
     YES --> Are routes organized in feature-based structure?
@@ -495,7 +495,7 @@ import { format } from 'date-fns';
 
 | Tool | Usage |
 |------|-------|
-| **ESLint** + `@react-native-community/eslint-config` | React Native linting |
+| **ESLint** + `eslint-config-expo` / `@react-native/eslint-config` | React Native linting |
 | **typescript-eslint** strict config | TypeScript quality |
 | **React Native Testing Library** | Component tests |
 | **Jest** | Unit tests |

@@ -1,6 +1,6 @@
 # Laravel 13 - Nouvelles Fonctionnalités Majeures
 
-**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.46.0 au 2026-12-15)
+**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.49.0 au 2026-12-27)
 **Source :** https://laravel.com/docs/13.x/releases
 
 ---
@@ -18,6 +18,8 @@ composer require laravel/ai
 php artisan vendor:publish --provider="Laravel\Ai\AiServiceProvider"
 php artisan migrate   # crée agent_conversations et agent_conversation_messages
 ```
+
+Série courante : 1.x. Depuis 0.x, la table des messages change de schéma (`steps`, `status`) et `laravel/mcp`, s'il est utilisé, doit passer en `^1.0` : suivre https://github.com/laravel/ai/blob/1.x/UPGRADE.md. Plancher de sécurité : `laravel/ai` >= 1.3.0.
 
 ### Caractéristiques
 
@@ -103,9 +105,14 @@ $response = (new SalesCoach)->prompt(
 );
 
 return $response['score'];   // sortie structurée
+```
 
-// Streaming
-Route::get('/coach', fn () => (new SalesCoach)->stream('Analyze this sales transcript...'));
+```php
+use function Laravel\Ai\{agent};
+
+// Streaming : non pris en charge avec HasStructuredOutput (InvalidArgumentException)
+Route::get('/coach', fn () => agent(instructions: 'You are a sales coach.')
+    ->stream('Analyze this sales transcript...'));
 ```
 
 ### Exemple : Agent anonyme

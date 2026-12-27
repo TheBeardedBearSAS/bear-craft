@@ -383,8 +383,8 @@ public function testApiEnforcesTenan tIsolation(): void
     $data = json_decode($client->getResponse()->getContent(), true);
 
     // Sollte nur Client A enthalten
-    $this->assertCount(1, $data['hydra:member']);
-    $this->assertEquals($clientA->getId(), $data['hydra:member'][0]['id']);
+    $this->assertCount(1, $data['member']);
+    $this->assertEquals($clientA->getId(), $data['member'][0]['id']);
 }
 ```
 

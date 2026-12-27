@@ -68,7 +68,7 @@ afterEach(() => clearMocks())
 
 describe('readNote', () => {
   it('invokes read_note with the name', async () => {
-    const handler = vi.fn((cmd: string, args: unknown) => {
+    const handler = vi.fn((cmd: string) => {
       if (cmd === 'read_note') return 'hello'
     })
     mockIPC(handler)

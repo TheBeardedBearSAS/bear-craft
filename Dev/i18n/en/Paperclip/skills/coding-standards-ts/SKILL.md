@@ -7,4 +7,4 @@ description: Paperclip TypeScript standards — strict mode, no any, structured 
 
 Node 24.11+, TypeScript strict + `noUncheckedIndexedAccess`, pnpm 9.15+ workspaces, kebab-case files, PascalCase types, camelCase vars, no `any`, structured logs with redaction.
 
-See ../../rules/03-coding-standards.md for detailed documentation.
+See ../../references/paperclip/coding-standards.md for detailed documentation.

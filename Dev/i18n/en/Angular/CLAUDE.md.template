@@ -25,7 +25,7 @@ src/app/
 - **Signal I/O**: `input()`, `output()`, `model()` instead of `@Input`/`@Output`/`EventEmitter`; no `standalone: true` (default)
 - **Modern Control Flow**: @if, @for, @switch syntax
 
-See `rules/02-architecture.md` for complete patterns.
+See `.claude/references/angular/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
@@ -62,10 +62,9 @@ ng generate service core/services/{{name}}
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| TypeScript | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/angular/architecture.md` |
+| TypeScript | `.claude/references/angular/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| State Management | `rules/06-state-management.md` |
 | Testing | `rules/07-testing.md` |
 
 {{STYLING_INSTRUCTIONS}}

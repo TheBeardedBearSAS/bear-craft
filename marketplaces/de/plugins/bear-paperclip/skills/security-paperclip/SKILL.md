@@ -7,4 +7,4 @@ description: Paperclip-Sicherheit — Tenancy-Isolation, Secrets, Approval-Gates
 
 `companyId` nur aus Session/Pfad (niemals Client-Body); Secrets at rest verschlüsselt + in Logs redaktiert + aufgelöst via `ctx.secrets.resolve(ref)` in Plugins; Approval-Gates nur server-seitig und Append-only; Budgets sind harte Grenzen, durchgesetzt bei Dispatch; Better Auth für Operator-Auth mit rotiertem `BETTER_AUTH_SECRET`; CSP/HSTS/COOP/CORP auf UI ausgeliefert; Plugin-Capabilities minimal deklariert; `pnpm audit --audit-level=high` in CI.
 
-Siehe ../../rules/11-security-paperclip.md für ausführliche Dokumentation.
+Siehe ${CLAUDE_PLUGIN_ROOT}/references/paperclip/security.md für ausführliche Dokumentation.

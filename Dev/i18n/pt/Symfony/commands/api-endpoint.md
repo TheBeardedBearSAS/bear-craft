@@ -22,6 +22,8 @@ Exemple : `/bear-symfony:api-endpoint Product "list,get,post,patch,delete"`
 
 ## MISSION
 
+> Requisitos: `symfony/expression-language` (atributo `security`); para os testes, `api-platform/test` e `zenstruck/foundry`.
+
 ### Step 1 : Configurer la Ressource API Platform
 
 #### Entity avec API Platform Attributes
@@ -35,15 +37,17 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\ApiProperty;
-use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
+use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
 use ApiPlatform\Doctrine\Orm\Filter\DateFilter;
+use App\Filter\{Entity}StatusFilter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -57,6 +61,13 @@ use Symfony\Component\Serializer\Attribute\Groups;
             normalizationContext: ['groups' => ['{entity}:list']],
             paginationEnabled: true,
             paginationItemsPerPage: 20,
+            parameters: [
+                'name' => new QueryParameter(filter: new PartialSearchFilter()),
+                'status' => new QueryParameter(filter: new ExactFilter()),
+                'createdAt' => new QueryParameter(filter: new DateFilter()),
+                'order[:property]' => new QueryParameter(filter: new SortFilter(), properties: ['createdAt', 'name']),
+                'activeOnly' => new QueryParameter(filter: new {Entity}StatusFilter()),
+            ],
         ),
         new Get(
             uriTemplate: '/{entities}/{id}',
@@ -80,12 +91,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
     ],
     order: ['createdAt' => 'DESC'],
 )]
-#[ApiFilter(SearchFilter::class, properties: [
-    'name' => 'partial',
-    'status' => 'exact',
-])]
-#[ApiFilter(OrderFilter::class, properties: ['createdAt', 'name'])]
-#[ApiFilter(DateFilter::class, properties: ['createdAt'])]
 class {Entity}
 {
     #[ORM\Id]
@@ -209,44 +214,31 @@ declare(strict_types=1);
 
 namespace App\Filter;
 
-use ApiPlatform\Doctrine\Orm\Filter\AbstractFilter;
+use ApiPlatform\Doctrine\Orm\Filter\FilterInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
+use ApiPlatform\Metadata\BackwardCompatibleFilterDescriptionTrait;
 use ApiPlatform\Metadata\Operation;
 use Doctrine\ORM\QueryBuilder;
 
-final class {Entity}StatusFilter extends AbstractFilter
+final class {Entity}StatusFilter implements FilterInterface
 {
-    protected function filterProperty(
-        string $property,
-        mixed $value,
+    use BackwardCompatibleFilterDescriptionTrait;
+
+    public function apply(
         QueryBuilder $queryBuilder,
         QueryNameGeneratorInterface $queryNameGenerator,
         string $resourceClass,
         ?Operation $operation = null,
         array $context = []
     ): void {
-        if ($property !== 'activeOnly') {
+        if (!\in_array($context['parameter']->getValue(), ['true', '1', true], true)) {
             return;
         }
 
-        if ($value === 'true' || $value === '1') {
-            $alias = $queryBuilder->getRootAliases()[0];
-            $queryBuilder
-                ->andWhere("$alias.status = :status")
-                ->setParameter('status', 'published');
-        }
-    }
-
-    public function getDescription(string $resourceClass): array
-    {
-        return [
-            'activeOnly' => [
-                'property' => 'activeOnly',
-                'type' => 'bool',
-                'required' => false,
-                'description' => 'Filtrer uniquement les éléments publiés',
-            ],
-        ];
+        $alias = $queryBuilder->getRootAliases()[0];
+        $queryBuilder
+            ->andWhere("$alias.status = :status")
+            ->setParameter('status', 'published');
     }
 }
 ```
@@ -261,9 +253,10 @@ declare(strict_types=1);
 namespace App\OpenApi;
 
 use ApiPlatform\OpenApi\Factory\OpenApiFactoryInterface;
-use ApiPlatform\OpenApi\Model;
 use ApiPlatform\OpenApi\OpenApi;
+use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 
+#[AsDecorator('api_platform.openapi.factory')]
 final class {Entity}OpenApiDecorator implements OpenApiFactoryInterface
 {
     public function __construct(
@@ -278,23 +271,15 @@ final class {Entity}OpenApiDecorator implements OpenApiFactoryInterface
         $pathItem = $openApi->getPaths()->getPath('/api/{entities}');
 
         if ($pathItem?->getPost()) {
-            $operation = $pathItem->getPost()->withRequestBody(
-                new Model\RequestBody(
-                    content: new \ArrayObject([
-                        'application/json' => [
-                            'schema' => [
-                                '$ref' => '#/components/schemas/{Entity}-{entity}:write',
-                            ],
-                            'example' => [
-                                'name' => 'Exemple de produit',
-                                'description' => 'Description détaillée',
-                                'price' => '29.99',
-                                'status' => 'draft',
-                            ],
-                        ],
-                    ])
-                )
-            );
+            $requestBody = $pathItem->getPost()->getRequestBody();
+            $content = $requestBody->getContent();
+            $content['application/ld+json'] = $content['application/ld+json']->withExample([
+                'name' => 'Exemple de produit',
+                'description' => 'Description détaillée',
+                'price' => '29.99',
+                'status' => 'draft',
+            ]);
+            $operation = $pathItem->getPost()->withRequestBody($requestBody->withContent($content));
 
             $openApi->getPaths()->addPath('/api/{entities}', $pathItem->withPost($operation));
         }
@@ -334,10 +319,10 @@ class {Entity}ApiTest extends ApiTestCase
         $this->assertResponseIsSuccessful();
         $this->assertJsonContains([
             '@context' => '/api/contexts/{Entity}',
-            '@type' => 'hydra:Collection',
-            'hydra:totalItems' => 30,
+            '@type' => 'Collection',
+            'totalItems' => 30,
         ]);
-        $this->assertCount(20, $response->toArray()['hydra:member']); // Pagination
+        $this->assertCount(20, $response->toArray()['member']); // Pagination
     }
 
     public function testGetItem(): void
@@ -429,14 +414,14 @@ class {Entity}ApiTest extends ApiTestCase
 
         $response = static::createClient()->request('GET', '/api/{entities}?status=published');
 
-        $this->assertCount(3, $response->toArray()['hydra:member']);
+        $this->assertCount(3, $response->toArray()['member']);
     }
 
     private function getToken(object $user): string
     {
         // Générer un JWT token pour les tests
-        return $this->getContainer()->get('lexik_jwt_authentication.jwt_manager')
-            ->create($user->object());
+        return static::getContainer()->get('lexik_jwt_authentication.jwt_manager')
+            ->create($user);
     }
 }
 ```

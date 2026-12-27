@@ -17,7 +17,7 @@ Tu es un expert Flutter chargé d'auditer la stratégie et la couverture de test
 - [ ] Localiser le dossier `/test/` et sa structure
 - [ ] Vérifier les dépendances de test dans `pubspec.yaml` (flutter_test, mockito, bloc_test)
 - [ ] Référencer les règles depuis `.claude/references/base/testing.md`
-- [ ] Référencer les outils depuis `/rules/08-quality-tools.md`
+- [ ] Référencer les outils depuis `/.claude/references/flutter/quality-tools.md`
 - [ ] Vérifier la configuration de couverture
 
 ### Étape 2 : Vérifications Tests (25 points)
@@ -60,7 +60,7 @@ Tu es un expert Flutter chargé d'auditer la stratégie et la couverture de test
 #### 2.4 Mocks et fixtures (4 points)
 - [ ] **Mocks propres** générés avec mockito/mocktail (0-2 pts)
   - Fichiers `*.mocks.dart` à jour
-  - Commande : `flutter pub run build_runner build`
+  - Commande : `dart run build_runner build`
 - [ ] **Fixtures/test data** organisés (0-2 pts)
   - Dossier `/test/fixtures/` avec JSON, données test
   - Réutilisables entre tests

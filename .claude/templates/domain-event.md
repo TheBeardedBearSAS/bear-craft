@@ -1,7 +1,7 @@
 # Template: Domain Event (DDD)
 
 > **Pattern DDD** - Événement métier représentant un fait qui s'est produit
-> Référence: `.claude/rules/01-architecture-ddd.md`
+> Référence: `.claude/references/symfony/architecture.md`
 
 ## Qu'est-ce qu'un Domain Event ?
 
@@ -588,11 +588,12 @@ namespace App\Tests\Unit\Domain\Event;
 use App\Domain\Entity\Reservation;
 use App\Domain\Entity\Sejour;
 use App\Domain\Event\ReservationCreated;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class ReservationCreatedTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_creates_event_from_reservation(): void
     {
         // ARRANGE
@@ -609,7 +610,7 @@ class ReservationCreatedTest extends TestCase
         $this->assertInstanceOf(\DateTimeImmutable::class, $event->getOccurredOn());
     }
 
-    /** @test */
+    #[Test]
     public function it_serializes_to_array(): void
     {
         // ARRANGE
@@ -638,10 +639,11 @@ use App\Domain\Entity\Reservation;
 use App\Domain\Event\ReservationCreated;
 use App\Application\EventSubscriber\ReservationNotificationSubscriber;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ReservationNotificationSubscriberTest extends KernelTestCase
 {
-    /** @test */
+    #[Test]
     public function it_sends_email_on_reservation_created(): void
     {
         // ARRANGE

@@ -1,6 +1,6 @@
 # PHP Security Best Practices
 
-## OWASP Top 10 Protection
+## OWASP Top 10:2025 Protection
 
 ### A01: Broken Access Control
 
@@ -75,7 +75,171 @@ final class OrderVoter extends Voter
 }
 ```
 
-### A02: Cryptographic Failures
+#### Server-Side Request Forgery (SSRF)
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// ✅ SSRF-safe HTTP client
+final class SafeHttpClient
+{
+    private const ALLOWED_SCHEMES = ['https'];
+
+    private const BLOCKED_HOSTS = [
+        '127.0.0.1',
+        'localhost',
+        '0.0.0.0',
+        '169.254.169.254', // AWS metadata
+        '::1',
+    ];
+
+    public function __construct(
+        private readonly HttpClientInterface $httpClient,
+        private readonly array $allowedHosts = [],
+    ) {}
+
+    public function request(string $method, string $url, array $options = []): ResponseInterface
+    {
+        $parsedUrl = parse_url($url);
+
+        if ($parsedUrl === false) {
+            throw new InvalidArgumentException('Invalid URL');
+        }
+
+        // Validate scheme
+        $scheme = $parsedUrl['scheme'] ?? '';
+        if (!in_array($scheme, self::ALLOWED_SCHEMES, true)) {
+            throw new SecurityException('Only HTTPS URLs are allowed');
+        }
+
+        // Validate host
+        $host = $parsedUrl['host'] ?? '';
+
+        if (in_array($host, self::BLOCKED_HOSTS, true)) {
+            throw new SecurityException('Access to internal hosts is not allowed');
+        }
+
+        // Check if it's a private IP
+        $ip = gethostbyname($host);
+        if ($this->isPrivateIp($ip)) {
+            throw new SecurityException('Access to private IPs is not allowed');
+        }
+
+        // Whitelist check if configured
+        if (!empty($this->allowedHosts) && !in_array($host, $this->allowedHosts, true)) {
+            throw new SecurityException('Host not in allowed list');
+        }
+
+        return $this->httpClient->request($method, $url, $options);
+    }
+
+    private function isPrivateIp(string $ip): bool
+    {
+        return filter_var(
+            $ip,
+            FILTER_VALIDATE_IP,
+            FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE,
+        ) === false;
+    }
+}
+```
+
+### A02: Security Misconfiguration
+
+```php
+<?php
+
+// php.ini security settings (production)
+
+// ✅ Disable dangerous functions
+// disable_functions = exec,passthru,shell_exec,system,proc_open,popen
+
+// ✅ Error handling
+// display_errors = Off
+// display_startup_errors = Off
+// log_errors = On
+// error_log = /var/log/php/error.log
+
+// ✅ Session security
+// PHP 8.6: use_strict_mode and cookie_httponly default to 1, cookie_samesite defaults to Lax; keep these settings explicit
+// session.cookie_httponly = 1
+// session.cookie_secure = 1
+// session.cookie_samesite = Strict
+// session.use_strict_mode = 1
+// session.use_only_cookies = 1
+
+// ✅ File uploads
+// file_uploads = On
+// upload_max_filesize = 2M
+// max_file_uploads = 5
+
+// ✅ Expose less information
+// expose_php = Off
+// allow_url_fopen = Off
+// allow_url_include = Off
+```
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// ✅ Security headers middleware
+final class SecurityHeadersMiddleware
+{
+    public function process(
+        ServerRequestInterface $request,
+        RequestHandlerInterface $handler,
+    ): ResponseInterface {
+        $response = $handler->handle($request);
+
+        // X-XSS-Protection is deprecated — rely on CSP Level 3
+        return $response
+            ->withHeader('X-Content-Type-Options', 'nosniff')
+            ->withHeader('X-Frame-Options', 'DENY')
+            ->withHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->withHeader('Permissions-Policy', 'geolocation=(), camera=()')
+            ->withHeader(
+                'Content-Security-Policy',
+                "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; upgrade-insecure-requests"
+            )
+            ->withHeader('Cross-Origin-Opener-Policy', 'same-origin')
+            ->withHeader('Cross-Origin-Embedder-Policy', 'require-corp')
+            ->withHeader(
+                'Strict-Transport-Security',
+                'max-age=31536000; includeSubDomains'
+            );
+    }
+}
+```
+
+### A03: Software Supply Chain Failures
+
+```bash
+# Check for known vulnerabilities
+composer audit
+
+# Update dependencies
+composer update
+
+# Check outdated packages
+composer outdated
+```
+
+```yaml
+# .github/dependabot.yml
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+```
+
+### A04: Cryptographic Failures
 
 ```php
 <?php
@@ -186,7 +350,7 @@ final class Encryptor
 }
 ```
 
-### A03: Injection
+### A05: Injection
 
 ```php
 <?php
@@ -275,7 +439,7 @@ final class ReportGenerator
 }
 ```
 
-### A04: Insecure Design - Rate Limiting
+### A06: Insecure Design
 
 ```php
 <?php
@@ -362,99 +526,6 @@ final class LoginController
 }
 ```
 
-### A05: Security Misconfiguration
-
-```php
-<?php
-
-// php.ini security settings (production)
-
-// ✅ Disable dangerous functions
-// disable_functions = exec,passthru,shell_exec,system,proc_open,popen
-
-// ✅ Error handling
-// display_errors = Off
-// display_startup_errors = Off
-// log_errors = On
-// error_log = /var/log/php/error.log
-
-// ✅ Session security
-// PHP 8.6: use_strict_mode and cookie_httponly default to 1, cookie_samesite defaults to Lax; keep these settings explicit
-// session.cookie_httponly = 1
-// session.cookie_secure = 1
-// session.cookie_samesite = Strict
-// session.use_strict_mode = 1
-// session.use_only_cookies = 1
-
-// ✅ File uploads
-// file_uploads = On
-// upload_max_filesize = 2M
-// max_file_uploads = 5
-
-// ✅ Expose less information
-// expose_php = Off
-// allow_url_fopen = Off
-// allow_url_include = Off
-```
-
-```php
-<?php
-
-declare(strict_types=1);
-
-// ✅ Security headers middleware
-final class SecurityHeadersMiddleware
-{
-    public function process(
-        ServerRequestInterface $request,
-        RequestHandlerInterface $handler,
-    ): ResponseInterface {
-        $response = $handler->handle($request);
-
-        // X-XSS-Protection is deprecated — rely on CSP Level 3
-        return $response
-            ->withHeader('X-Content-Type-Options', 'nosniff')
-            ->withHeader('X-Frame-Options', 'DENY')
-            ->withHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
-            ->withHeader('Permissions-Policy', 'geolocation=(), camera=()')
-            ->withHeader(
-                'Content-Security-Policy',
-                "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; upgrade-insecure-requests"
-            )
-            ->withHeader('Cross-Origin-Opener-Policy', 'same-origin')
-            ->withHeader('Cross-Origin-Embedder-Policy', 'require-corp')
-            ->withHeader(
-                'Strict-Transport-Security',
-                'max-age=31536000; includeSubDomains'
-            );
-    }
-}
-```
-
-### A06: Vulnerable Components
-
-```bash
-# Check for known vulnerabilities
-composer audit
-
-# Update dependencies
-composer update
-
-# Check outdated packages
-composer outdated
-```
-
-```yaml
-# .github/dependabot.yml
-version: 2
-updates:
-  - package-ecosystem: "composer"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-```
-
 ### A07: Authentication Failures
 
 ```php
@@ -533,7 +604,7 @@ final class CsrfTokenManager
 }
 ```
 
-### A08: Software and Data Integrity
+### A08: Software or Data Integrity Failures
 
 ```php
 <?php
@@ -594,7 +665,7 @@ final class FileUploader
 }
 ```
 
-### A09: Security Logging
+### A09: Security Logging and Alerting Failures
 
 ```php
 <?php
@@ -649,75 +720,36 @@ final class SecurityLogger
 }
 ```
 
-### A10: SSRF Prevention
+### A10: Mishandling of Exceptional Conditions
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-// ✅ SSRF-safe HTTP client
-final class SafeHttpClient
+// ✅ Fail closed: log the details, return a generic error
+final class PaymentController
 {
-    private const ALLOWED_SCHEMES = ['https'];
-
-    private const BLOCKED_HOSTS = [
-        '127.0.0.1',
-        'localhost',
-        '0.0.0.0',
-        '169.254.169.254', // AWS metadata
-        '::1',
-    ];
-
     public function __construct(
-        private readonly HttpClientInterface $httpClient,
-        private readonly array $allowedHosts = [],
+        private readonly PaymentGatewayInterface $gateway,
+        private readonly LoggerInterface $logger,
     ) {}
 
-    public function request(string $method, string $url, array $options = []): ResponseInterface
+    public function pay(Order $order): JsonResponse
     {
-        $parsedUrl = parse_url($url);
+        try {
+            $this->gateway->charge($order);
+        } catch (\Throwable $e) {
+            $this->logger->error('Payment failed', ['exception' => $e]);
 
-        if ($parsedUrl === false) {
-            throw new InvalidArgumentException('Invalid URL');
+            return new JsonResponse(['error' => 'Payment failed'], 502);
         }
 
-        // Validate scheme
-        $scheme = $parsedUrl['scheme'] ?? '';
-        if (!in_array($scheme, self::ALLOWED_SCHEMES, true)) {
-            throw new SecurityException('Only HTTPS URLs are allowed');
-        }
-
-        // Validate host
-        $host = $parsedUrl['host'] ?? '';
-
-        if (in_array($host, self::BLOCKED_HOSTS, true)) {
-            throw new SecurityException('Access to internal hosts is not allowed');
-        }
-
-        // Check if it's a private IP
-        $ip = gethostbyname($host);
-        if ($this->isPrivateIp($ip)) {
-            throw new SecurityException('Access to private IPs is not allowed');
-        }
-
-        // Whitelist check if configured
-        if (!empty($this->allowedHosts) && !in_array($host, $this->allowedHosts, true)) {
-            throw new SecurityException('Host not in allowed list');
-        }
-
-        return $this->httpClient->request($method, $url, $options);
-    }
-
-    private function isPrivateIp(string $ip): bool
-    {
-        return filter_var(
-            $ip,
-            FILTER_VALIDATE_IP,
-            FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE,
-        ) === false;
+        return new JsonResponse(['status' => 'paid']);
     }
 }
+
+// ❌ BAD: an empty catch block that carries on as if the payment had succeeded
 ```
 
 ## XSS Prevention
@@ -754,6 +786,26 @@ echo '<div data-value="' . HtmlEncoder::encodeAttribute($value) . '">';
 // ❌ BAD - Never do this
 echo $userInput;
 echo "<script>var data = '{$userInput}';</script>";
+```
+
+## Secrets Management
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// ✅ Read secrets from the environment (or a vault), never from the code
+$databaseUrl = $_ENV['DATABASE_URL'] ?? throw new RuntimeException('DATABASE_URL is not set');
+
+// ✅ #[\SensitiveParameter] (PHP 8.2+) hides the value in stack traces
+function connect(string $dsn, string $user, #[\SensitiveParameter] string $password): PDO
+{
+    return new PDO($dsn, $user, $password);
+}
+
+// ❌ BAD: hard-coded secret
+$apiKey = 'hard-coded-api-key';
 ```
 
 ## Security Checklist

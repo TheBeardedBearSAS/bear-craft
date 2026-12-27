@@ -68,7 +68,7 @@ export const secureMMKV = createMMKV({
 });
 
 // Usage
-secureMMKV.set('accessToken', token);
+secureMMKV.set('accessToken', accessToken);
 const token = secureMMKV.getString('accessToken');
 ```
 
@@ -164,7 +164,7 @@ export const tokenService = new TokenService();
 ```typescript
 // services/api/interceptors.ts
 import { tokenService } from '@/services/auth/token.service';
-import type { AxiosInstance, AxiosError } from 'axios';
+import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { router } from 'expo-router';
 
 export const setupInterceptors = (instance: AxiosInstance) => {
@@ -192,7 +192,9 @@ export const setupInterceptors = (instance: AxiosInstance) => {
   instance.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
-      const originalRequest = error.config;
+      const originalRequest = error.config as
+        | (InternalAxiosRequestConfig & { _retry?: boolean })
+        | undefined;
 
       // Token expired, try to refresh
       if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
@@ -291,7 +293,7 @@ const validateLogin = (data: unknown) => {
   } catch (error) {
     if (error instanceof z.ZodError) {
       // Handle validation errors
-      console.error(error.errors);
+      console.error(error.issues);
     }
     throw error;
   }
@@ -429,29 +431,12 @@ const LoginScreen = () => {
 
 ## Code Obfuscation
 
-### 1. react-native-obfuscating-transformer
+`react-native-obfuscating-transformer` (1.0.0, 2022) is unmaintained and breaks the bundle on a current project (`Cannot find module 'babylon'`): do not add it. R8 is enabled by default for Android release builds since Expo SDK 58. Obfuscation is not a security boundary: anything shipped in the app can be read.
 
-```bash
-npm install --save-dev react-native-obfuscating-transformer
-```
-
-### 2. metro.config.js
-
-```javascript
-const obfuscatingTransformer = require('react-native-obfuscating-transformer');
-
-module.exports = {
-  transformer: {
-    babelTransformerPath: obfuscatingTransformer,
-  },
-};
-```
-
-### 3. What to Obfuscate
+### What to Obfuscate
 
 ```typescript
 // ✅ Obfuscate
-// - API keys (but prefer env variables)
 // - Business logic
 // - Algorithms
 // - Sensitive constants
@@ -479,17 +464,15 @@ EXPO_PUBLIC_ENVIRONMENT=development
 ### 2. EAS Secrets
 
 ```bash
-# Set secret
-eas secret:create --name API_KEY --value "your-secret-key" --type string
+# Anything in `extra` or `EXPO_PUBLIC_*` ships inside the app and is readable: keep API secrets on your server
+eas env:set production --name SENTRY_AUTH_TOKEN --value "..." --visibility secret
+eas env:list production
 
-# List secrets
-eas secret:list
-
-# Use in app.config.ts
+# app.config.ts
 export default {
   expo: {
     extra: {
-      apiKey: process.env.API_KEY,
+      apiUrl: process.env.API_URL, // public
     },
   },
 };
@@ -503,7 +486,6 @@ import Constants from 'expo-constants';
 
 export const ENV = {
   API_URL: Constants.expoConfig?.extra?.apiUrl || 'https://api.example.com',
-  API_KEY: Constants.expoConfig?.extra?.apiKey,
   ENVIRONMENT: Constants.expoConfig?.extra?.environment || 'production',
 };
 
@@ -657,7 +639,7 @@ const handleDeepLink = (url: string) => {
 - [ ] No hardcoded secrets in code
 
 ### Pre-Production
-- [ ] Code obfuscation enabled
+- [ ] R8 enabled on Android release builds
 - [ ] Certificate pinning (if needed)
 - [ ] Screenshot prevention (if needed)
 - [ ] EAS Secrets configured
@@ -705,6 +687,10 @@ fetch('http://api.example.com/data'); // HTTP!
 fetch('https://api.example.com/data'); // HTTPS
 // + Certificate pinning for extra security
 ```
+
+### 4. CVE-2025-11953: React Native CLI (critical)
+
+`@react-native-community/cli` and `cli-server-api` start a Metro dev server that listens on external interfaces and allows unauthenticated OS command injection (CVSS 9.8). Upgrade to 20.0.0+ (or 19.1.2 / 18.0.1 on older lines); check with `npm ls @react-native-community/cli-server-api`. [GHSA-399j-vxmf-hjvr](https://github.com/advisories/GHSA-399j-vxmf-hjvr)
 
 ---
 

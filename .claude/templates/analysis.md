@@ -1,6 +1,6 @@
 # Analyse pré-implémentation
 
-> **Obligatoire avant toute implémentation** - Référence: `.claude/rules/03-coding-standards.md`
+> **Obligatoire avant toute implémentation** - Référence: `.claude/references/symfony/coding-standards.md`
 
 ## Objectif
 
@@ -113,7 +113,7 @@ ab -n 1000 -c 10 https://atoll.local/api/endpoint
 
 **Traite des données personnelles ?** ☐ OUI ☑ NON
 
-Référence: `.claude/rules/07-security-rgpd.md`
+Référence: `.claude/references/symfony/security.md`
 
 Si OUI:
 - [ ] Données collectées: [nom, prénom, email, téléphone, etc.]
@@ -151,7 +151,7 @@ class Participant
 
 ## Approche TDD
 
-Référence: `.claude/rules/01-architecture-ddd.md` et `.claude/rules/04-testing-tdd.md`
+Référence: `.claude/references/symfony/architecture.md` et `.claude/references/symfony/testing.md`
 
 ### 1. Tests à écrire AVANT implémentation
 
@@ -161,7 +161,7 @@ Référence: `.claude/rules/01-architecture-ddd.md` et `.claude/rules/04-testing
 // tests/Unit/Service/ReservationServiceTest.php
 class ReservationServiceTest extends TestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_creates_reservation_with_valid_data(): void
     {
         // ARRANGE
@@ -175,7 +175,7 @@ class ReservationServiceTest extends TestCase
         $this->assertInstanceOf(Reservation::class, $reservation);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_throws_exception_when_sejour_full(): void
     {
         // ARRANGE
@@ -192,7 +192,7 @@ class ReservationServiceTest extends TestCase
 // tests/Integration/Controller/ReservationControllerTest.php
 class ReservationControllerTest extends WebTestCase
 {
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_submits_reservation_form_successfully(): void
     {
         // ARRANGE
@@ -253,7 +253,7 @@ make test
 
 ### 3. Coverage attendu
 
-**Objectif:** 80% minimum (référence: `.claude/rules/04-testing-tdd.md`)
+**Objectif:** 80% minimum (référence: `.claude/references/symfony/testing.md`)
 
 ```bash
 make test-coverage
@@ -302,7 +302,7 @@ CREATE TABLE option_reservation (
 
 ### Tests TDD
 ```php
-/** @test */
+#[\PHPUnit\Framework\Attributes\Test]
 public function it_calculates_total_with_options(): void
 {
     // ARRANGE

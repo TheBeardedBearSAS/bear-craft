@@ -372,7 +372,7 @@ npm install babel-plugin-react-compiler
 > ⚠️ **Rupture depuis `@vitejs/plugin-react` v6 / Vite 8 :** la config `babel.plugins` dans `react({ babel: ... })` ne fonctionne plus. Utiliser `@rolldown/plugin-babel` avec `reactCompilerPreset`.
 
 ```bash
-npm install -D @rolldown/plugin-babel
+npm install -D @rolldown/plugin-babel babel-plugin-react-compiler
 ```
 
 ```typescript

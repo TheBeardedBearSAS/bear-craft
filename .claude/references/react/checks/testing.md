@@ -11,8 +11,8 @@ Tu es un expert en testing React chargé d'auditer la stratégie de tests d'un p
 ### Étape 1 : Analyse du contexte
 - Identifier le répertoire du projet à auditer ($ARGUMENTS ou répertoire courant)
 - Lire les règles de testing depuis :
-  - `.claude/rules/07-testing-react.md`
-  - `.claude/rules/06-tooling.md`
+  - `.claude/references/react/testing.md`
+  - `.claude/references/react/tooling.md`
 
 ### Étape 2 : Vérification de la configuration des tests
 
@@ -199,7 +199,7 @@ Anti-patterns détectés :
 ═══════════════════════════════════════════════════
 
 • rules/07-testing.md - Standards de testing
-• rules/06-tooling.md - Configuration des outils
+• .claude/references/react/tooling.md - Configuration des outils
 • https://testing-library.com/docs/queries/about/#priority
 ```
 

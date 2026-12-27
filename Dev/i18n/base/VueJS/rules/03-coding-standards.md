@@ -270,7 +270,7 @@ const inputAttrs = computed(() => ({
 
 ```typescript
 // composables/useCounter.ts
-import { ref, computed, readonly } from 'vue'
+import { ref, computed, readonly, type Ref, type ComputedRef } from 'vue'
 
 interface UseCounterOptions {
   min?: number
@@ -500,3 +500,77 @@ const theme = {
 }
 </style>
 ```
+
+## Vue 3.5 Composition APIs
+
+| API | Replaces |
+|-----|----------|
+| `useTemplateRef('name')` | `ref(null)` used as a template ref |
+| `useId()` | Hand-made IDs, which collide or mismatch in SSR |
+| `onWatcherCleanup()` | The `onCleanup` argument of the watch callback (still valid) |
+
+```vue
+<!-- SearchField.vue -->
+<script setup lang="ts">
+import { onMounted, onWatcherCleanup, ref, useId, useTemplateRef, watch } from 'vue'
+
+const emit = defineEmits<{ search: [query: string] }>()
+
+const id = useId()
+const input = useTemplateRef<HTMLInputElement>('field')
+const query = ref('')
+
+onMounted(() => input.value?.focus())
+
+watch(query, (value) => {
+  const timer = setTimeout(() => emit('search', value), 300)
+  // A value returned by a watcher callback is ignored: register the cleanup instead
+  onWatcherCleanup(() => clearTimeout(timer))
+})
+</script>
+
+<template>
+  <label :for="id">Search</label>
+  <input :id="id" ref="field" v-model="query" type="search">
+</template>
+```
+
+## Vapor Mode (Vue 3.6, release candidate)
+
+Vapor compiles a component to direct DOM operations, without the Virtual DOM. Vue 3.6 is still a release candidate (3.6.0-rc.21, 2026-12-25) and Vapor is marked unstable: keep production on 3.5 unless the team has validated it. Source: https://github.com/vuejs/core/releases
+
+Opt in per component with `<script setup lang="ts" vapor>` (or `<template vapor>` without a script):
+
+```vue
+<!-- Counter.vue -->
+<script setup lang="ts" vapor>
+import { ref } from 'vue'
+
+defineProps<{ title: string }>()
+const count = ref(0)
+</script>
+
+<template>
+  <button @click="count++">{{ title }}: {{ count }}</button>
+</template>
+```
+
+```typescript
+// main.ts — application made of Vapor components only
+import { createVaporApp } from 'vue'
+import Counter from './Counter.vue'
+
+createVaporApp(Counter, { title: 'Clicks' }).mount('#app')
+```
+
+To mix Vapor and Virtual DOM components, use `createApp(App).use(vaporInteropPlugin)`. Both runtimes are then shipped.
+
+Limits to check before adopting:
+
+- No Options API and no `app.config.globalProperties`; `getCurrentInstance()` returns `null`.
+- `Suspense` is not supported in a Vapor-only app.
+- `<Transition>`, `<KeepAlive>` and SSR hydration are still receiving fixes.
+- Vue Test Utils does not document Vapor support.
+- Since rc.2, DOM listeners are attached to the element: add `.delegate` to keep delegation.
+
+**Breaking change (rc.21):** `createVaporApp()` and `createVaporSSRApp()` take plain root props, like `createApp()`; a function is no longer called as a getter. Upgrade `@vue/compiler-vapor` and `@vue/runtime-vapor` together, and rebuild libraries that ship compiled Vapor components.

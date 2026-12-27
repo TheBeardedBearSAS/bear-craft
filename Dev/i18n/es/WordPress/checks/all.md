@@ -56,7 +56,7 @@ Preparar el entorno de auditoría:
 **Criterios evaluados**:
 - Cobertura de código (objetivo >= 80 %) en PHP y JS (7 pts)
 - PHPUnit con `WP_UnitTestCase` mediante wp-env, `yoast/phpunit-polyfills` (6 pts)
-- Jest mediante `@wordpress/scripts` para bloques y JS (4 pts)
+- Vitest mediante `@wordpress/scripts` para bloques y JS (4 pts)
 - Playwright de extremo a extremo con `@wordpress/e2e-test-utils-playwright` (3 pts)
 - Calidad de los tests: AAA, nomenclatura, sin tests inestables, ejecución en CI (3 pts)
 - Aislamiento de los tests y uso de factories (2 pts)

@@ -27,7 +27,7 @@ src/
 - **Hooks**: Logic extraction and reuse
 - **Services**: API abstraction layer
 
-See `rules/02-architecture.md` for complete patterns.
+See `.claude/references/react/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
@@ -67,12 +67,10 @@ npm run build         # Verify build
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| TypeScript | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/react/architecture.md` |
+| TypeScript | `.claude/references/react/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| State Management | `rules/06-state-management.md` |
 | Testing | `rules/07-testing.md` |
-| Performance | `rules/08-performance.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Project Specifics

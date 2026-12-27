@@ -75,6 +75,7 @@ Guidelines:
 ### Use Cases with Fake Ports
 
 ```rust
+#[derive(Default)]
 struct InMemoryOrders(std::sync::Mutex<Vec<Order>>);
 
 impl OrderRepository for InMemoryOrders {
@@ -313,7 +314,7 @@ Coverage lies; mutation testing tells the truth. Run `cargo mutants` on the doma
 
 ## Sources
 
-- cargo-nextest 0.9.152: https://nexte.st/
+- cargo-nextest 0.9.154: https://nexte.st/
 - sqlx `#[sqlx::test]`: https://docs.rs/sqlx/latest/sqlx/attr.test.html
 - axum testing example (`oneshot`): https://github.com/tokio-rs/axum/tree/main/examples/testing
 - cargo-llvm-cov: https://github.com/taiki-e/cargo-llvm-cov

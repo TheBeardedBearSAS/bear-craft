@@ -75,8 +75,7 @@
    - Exhaustive Makefile (100+ commands)
    - Pre-commit hooks configuration
    - Ruff (fast linting)
-   - Black (formatting)
-   - isort (imports)
+   - ruff format
    - mypy (type checking)
    - Bandit (security)
    - CI/CD (GitHub Actions)
@@ -235,7 +234,7 @@
 - Docker + docker-compose
 - Makefile (60+ commands)
 - Pre-commit hooks
-- Ruff, Black, isort, mypy, Bandit
+- Ruff, mypy, Bandit
 - pytest (fixtures, mocks, coverage)
 
 ✅ **Processes**
