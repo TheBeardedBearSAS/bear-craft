@@ -45,16 +45,18 @@ final class SendWelcomeEmail
 }
 
 // Handler
+#[AsMessageHandler]
 final class SendWelcomeEmailHandler
 {
     public function __invoke(SendWelcomeEmail $message): void
     {
-        // Idempotency check
-        if ($this->emailLog->wasSent($message->userId, 'welcome')) {
-            return;
-        }
-        $this->mailer->sendWelcome($message->userId);
-        $this->emailLog->record($message->userId, 'welcome');
+        // Transaction + clé unique (claim = INSERT ... ON CONFLICT DO NOTHING) :
+        // un doublon concurrent est ignoré, un échec d'envoi libère la clé
+        $this->connection->transactional(function () use ($message): void {
+            if ($this->emailLog->claim($message->userId, 'welcome')) {
+                $this->mailer->sendWelcome($message->userId);
+            }
+        });
     }
 }
 
@@ -64,7 +66,7 @@ $this->bus->dispatch(new SendWelcomeEmail($user->id));
 
 ## Anti-patterns critiques
 
-- ❌ Mettre une opération idempotente directement dans le handler sans clé d'idempotency (replay = double effet).
+- ❌ Mettre une opération non idempotente directement dans le handler sans clé d'idempotency (replay = double effet).
 - ❌ `try { ... } catch (\Throwable) { /* swallow */ }` dans un handler → le message est marqué traité alors qu'il a échoué.
 - ❌ Stocker la payload complète d'un email/PDF dans le message → préférer un ID + lookup, sinon RabbitMQ explose.
 - ❌ Pas de circuit breaker autour des appels tiers : un provider down fait monter la DLQ en flèche.

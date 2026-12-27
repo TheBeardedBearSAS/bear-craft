@@ -1,8 +1,8 @@
 # Checklist Security Review
 
-## OWASP Top 10 (2021)
+## OWASP Top 10 (2025)
 
-### A01:2021 - Broken Access Control
+### A01:2025 - Broken Access Control
 
 - [ ] Vérification des autorisations sur chaque endpoint
 - [ ] Pas d'accès direct aux objets par ID sans vérification
@@ -10,17 +10,39 @@
 - [ ] Tokens JWT validés côté serveur
 - [ ] Principe du moindre privilège appliqué
 - [ ] Pas d'élévation de privilèges possible
+- [ ] URLs validées côté serveur
+- [ ] Whitelist des domaines autorisés
+- [ ] Pas d'accès aux métadonnées cloud
+- [ ] Résolution DNS contrôlée
 
-### A02:2021 - Cryptographic Failures
+### A02:2025 - Security Misconfiguration
+
+- [ ] Headers de sécurité configurés (CSP, HSTS, X-Frame-Options)
+- [ ] Mode debug désactivé en production
+- [ ] Erreurs génériques en production (pas de stack traces)
+- [ ] Permissions fichiers restrictives
+- [ ] Services inutiles désactivés
+
+### A03:2025 - Software Supply Chain Failures
+
+- [ ] Audit des dépendances effectué (npm audit, safety check)
+- [ ] Pas de vulnérabilités critiques connues
+- [ ] Dépendances à jour
+- [ ] Sources des packages vérifiées
+- [ ] Lockfile présent et à jour
+- [ ] SBOM généré à chaque build (CycloneDX 1.7 ou SPDX 3)
+- [ ] CI/CD durcie : branches protégées, séparation des rôles, artefacts signés
+
+### A04:2025 - Cryptographic Failures
 
 - [ ] Données sensibles chiffrées au repos
 - [ ] Données sensibles chiffrées en transit (HTTPS)
 - [ ] Algorithmes de chiffrement à jour (pas de MD5, SHA1)
 - [ ] Clés de chiffrement stockées de manière sécurisée
-- [ ] Mots de passe hashés avec bcrypt/argon2
+- [ ] Mots de passe hashés avec Argon2id (bcrypt uniquement en repli legacy)
 - [ ] Pas de secrets dans le code source
 
-### A03:2021 - Injection
+### A05:2025 - Injection
 
 - [ ] Requêtes SQL paramétrées (prepared statements)
 - [ ] Validation et sanitisation des inputs
@@ -29,41 +51,23 @@
 - [ ] LDAP/XML/OS injection vérifiées
 - [ ] Headers HTTP sanitisés
 
-### A04:2021 - Insecure Design
+### A06:2025 - Insecure Design
 
 - [ ] Threat modeling effectué
 - [ ] Rate limiting implémenté
 - [ ] Limites de ressources définies
-- [ ] Fail securely (pas de données exposées en cas d'erreur)
 - [ ] Defense in depth appliquée
 
-### A05:2021 - Security Misconfiguration
+### A07:2025 - Authentication Failures
 
-- [ ] Headers de sécurité configurés (CSP, HSTS, X-Frame-Options)
-- [ ] Mode debug désactivé en production
-- [ ] Erreurs génériques en production (pas de stack traces)
-- [ ] Permissions fichiers restrictives
-- [ ] Services inutiles désactivés
-- [ ] Versions à jour des dépendances
-
-### A06:2021 - Vulnerable Components
-
-- [ ] Audit des dépendances effectué (npm audit, safety check)
-- [ ] Pas de vulnérabilités critiques connues
-- [ ] Dépendances à jour
-- [ ] Sources des packages vérifiées
-- [ ] Lockfile présent et à jour
-
-### A07:2021 - Authentication Failures
-
-- [ ] Politique de mot de passe robuste (12+ chars, complexité)
+- [ ] Politique de mot de passe : 15 caractères minimum (8 avec MFA), sans règles de composition, blocklist des mots de passe compromis
 - [ ] Protection contre le brute force
 - [ ] MFA disponible/obligatoire pour les admins
 - [ ] Session invalidée après logout
 - [ ] Tokens avec expiration raisonnable
 - [ ] Pas de credentials par défaut
 
-### A08:2021 - Software and Data Integrity Failures
+### A08:2025 - Software or Data Integrity Failures
 
 - [ ] Intégrité des pipelines CI/CD vérifiée
 - [ ] Signatures des packages vérifiées
@@ -71,7 +75,7 @@
 - [ ] SRI (Subresource Integrity) pour les CDN
 - [ ] Updates automatiques sécurisées
 
-### A09:2021 - Security Logging Failures
+### A09:2025 - Security Logging and Alerting Failures
 
 - [ ] Événements de sécurité loggés (login, échecs, accès)
 - [ ] Logs protégés contre la modification
@@ -79,12 +83,12 @@
 - [ ] Alertes sur événements suspects
 - [ ] Rétention des logs conforme
 
-### A10:2021 - Server-Side Request Forgery (SSRF)
+### A10:2025 - Mishandling of Exceptional Conditions
 
-- [ ] URLs validées côté serveur
-- [ ] Whitelist des domaines autorisés
-- [ ] Pas d'accès aux métadonnées cloud
-- [ ] Résolution DNS contrôlée
+- [ ] Fail securely (pas de données exposées en cas d'erreur)
+- [ ] Erreurs traitées là où elles surviennent, gestionnaire global d’exceptions en filet de sécurité
+- [ ] Transaction annulée en cas d’erreur (fail closed)
+- [ ] Entrées et états anormaux testés
 
 ---
 

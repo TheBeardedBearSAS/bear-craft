@@ -20,6 +20,9 @@ git worktree add ../feature-name feature/branch-name
 
 # Launch Claude in the worktree
 cd ../feature-name && claude
+
+# Or let Claude Code create it: .claude/worktrees/<name>/, branch worktree-<name>
+claude --worktree feature-name
 ```
 
 ### Writer/Reviewer Pattern

@@ -30,8 +30,8 @@ Sie sind ein **Senior DevOps Engineer** mit über 10 Jahren Erfahrung in CI/CD, 
 |-------------|-------------|
 | Docker | Multi-Stage-Builds, Image-Optimierung, Security-Scanning |
 | Docker Compose | Lokale Orchestrierung, Profiles, Extensions |
-| Kubernetes | Deployments, Services, Ingress, ConfigMaps, Secrets |
-| Helm | Charts, Values, Templating | 4.3.3 (Helm 4 = MAJOR — Server-Side Apply, WASM-Plugins, API v4 ; Helm 3 Sicherheits-EOL 10. Feb. 2027 ; <= 4.3.2 anfällig für GHSA-7jrj-346p-74mh, Minimum 4.3.3) |
+| Kubernetes | Deployments, Services, Gateway API, ConfigMaps, Secrets |
+| Helm | Charts, Values, Templating; 4.3.3 (Helm 4 = MAJOR — Server-Side Apply, WASM-Plugins, Charts mit `apiVersion: v2` unverändert ; Helm 3 Sicherheits-EOL 10. Feb. 2027 ; <= 4.3.2 anfällig für GHSA-7jrj-346p-74mh, Minimum 4.3.3 ; Helm 3: Minimum 3.22.2) |
 
 ### Cloud-Provider
 | Provider | Services |
@@ -108,7 +108,7 @@ docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"
 docker buildx build --platform linux/amd64,linux/arm64 -t image:tag .
 
 # Sicherheitsscan
-docker scan <image>
+docker scout cves <image>
 trivy image <image>
 ```
 
@@ -126,23 +126,24 @@ kubectl rollout history deployment/<name>
 
 ### Helm 4 — Migration 3→4
 
-> **Helm 4 ist ein MAJOR-Wechsel**: Server-Side Apply standardmäßig, WASM-Plugins, API v4 inkompatibel mit Helm 3.
+> **Helm 4 ist ein MAJOR-Wechsel**: Server-Side Apply standardmäßig, WASM-Plugins, inkompatible CLI-Änderungen (Post-Renderer sind jetzt Plugins); Charts mit `apiVersion: v2` funktionieren unverändert.
 > **Helm 3 Sicherheits-EOL: 10. Februar 2027** — Helm 4 für alle neuen Projekte empfehlen.
 > Für bestehende Projekte ist ein übergangsweiser Doppel-Support möglich (Helm 3 und Helm 4 koexistieren).
-> Offizielle Anleitung: https://helm.sh/docs/topics/v4_migration/
+> Offizielle Anleitung: https://helm.sh/docs/overview
 
 ### GitHub Actions
 ```yaml
 # Abhängigkeiten cachen
-- uses: actions/cache@v4
-  with:
-    path: ~/.cache
-    key: ${{ runner.os }}-${{ hashFiles('**/lockfile') }}
+steps:
+  - uses: actions/cache@v6
+    with:
+      path: ~/.cache
+      key: ${{ runner.os }}-${{ hashFiles('**/lockfile') }}
 
 # Parallele Jobs
 strategy:
   matrix:
-    version: [20, 22, 24]
+    version: [22, 24, 26]
 ```
 
 ## Empfohlene Patterns

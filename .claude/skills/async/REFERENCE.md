@@ -370,23 +370,29 @@ class SendEmailHandler
 **Solution :** Idempotency key.
 
 ```php
-// Symfony
+// Symfony + PostgreSQL
+// Migration : CREATE TABLE processed_messages (idempotency_key VARCHAR(255) PRIMARY KEY);
 #[AsMessageHandler]
-class ProcessPaymentHandler
+final class ProcessPaymentHandler
 {
+    public function __construct(private Connection $connection) {}
+
     public function __invoke(ProcessPaymentMessage $message): void
     {
-        // Vérifier si déjà traité
-        if ($this->paymentRepo->existsByIdempotencyKey($message->idempotencyKey)) {
-            return; // Déjà traité, skip
-        }
+        $this->connection->transactional(function (Connection $conn) use ($message): void {
+            // La clé unique arbitre entre workers concurrents, pas un « exists puis save »
+            $inserted = $conn->executeStatement(
+                'INSERT INTO processed_messages (idempotency_key) VALUES (?) ON CONFLICT DO NOTHING',
+                [$message->idempotencyKey],
+            );
 
-        // Traiter
-        $payment = $this->processPayment($message);
+            if ($inserted === 0) {
+                return; // Déjà traité
+            }
 
-        // Sauvegarder idempotency key
-        $payment->setIdempotencyKey($message->idempotencyKey);
-        $this->em->flush();
+            // Appel à un prestataire externe : lui transmettre aussi la clé (le rollback ne l'annule pas)
+            $this->processPayment($message);
+        });
     }
 }
 ```
@@ -412,13 +418,11 @@ framework:
 // Laravel
 class SendEmailJob implements ShouldQueue
 {
-    public int $tries = 3;
+    public int $tries = 3;    // 3 tentatives au total
     public int $backoff = 60; // 60s entre retries
 
-    public function retryUntil(): DateTime
-    {
-        return now()->addMinutes(10); // Retry pendant 10 min max
-    }
+    // Alternative à $tries : retryUntil() borne dans le temps. S'il est défini,
+    // il prime sur $tries : ne pas déclarer les deux.
 }
 ```
 

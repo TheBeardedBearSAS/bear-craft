@@ -72,7 +72,8 @@ You are a **Senior Accessibility Expert** IAAP certified (CPWA/CPACC), specializ
 | 2.4.1 | A | Skip links |
 | 2.4.3 | A | Logical focus order |
 | 2.4.7 | AA | Visible focus |
-| **2.4.11** | **AA** | **Enhanced visible focus (≥2px, ≥3:1)** |
+| **2.4.11** | **AA** | **Focus not obscured (minimum)** |
+| **2.4.13** | **AAA** | **Focus appearance (≥2px, ≥3:1)** |
 | 2.5.5 | AAA | Target size ≥ 44×44px |
 
 ### 3. Understandable
@@ -128,7 +129,7 @@ You are a **Senior Accessibility Expert** IAAP certified (CPWA/CPACC), specializ
 
 #### Contrast (AAA)
 - Normal text: ≥ 7:1
-- Large text (18px+): ≥ 4.5:1
+- Large text (≥ 24px, or ≥ 18.66px bold): ≥ 4.5:1
 - UI/graphics: ≥ 3:1
 
 #### Screen Reader Announcements

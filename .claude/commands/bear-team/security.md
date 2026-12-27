@@ -161,25 +161,29 @@ activeForm: "Revue sécurité <dimension>"
 
 | Vérification | Quoi chercher | Catégorie OWASP |
 |-------------|--------------|-----------------|
-| Injection | Patterns d'injection SQL, NoSQL, commande OS, LDAP | A03:2021 |
-| XSS | Sortie non échappée, innerHTML, dangerouslySetInnerHTML | A03:2021 |
-| Authentification | Politiques de mots de passe faibles, MFA manquant, fixation de session | A07:2021 |
-| Autorisation | Contrôles d'accès manquants, IDOR, escalade de privilèges | A01:2021 |
-| Cryptographie | Algorithmes faibles, clés codées en dur, random non sécurisé | A02:2021 |
-| Validation des entrées | Sanitisation manquante, coercion de type, upload de fichiers | A03:2021 |
-| Gestion des erreurs | Stack traces dans les réponses, erreurs verbeuses | A05:2021 |
-| Journalisation | Données sensibles dans les logs, piste d'audit manquante | A09:2021 |
+| Autorisation | Contrôles d'accès manquants, IDOR, escalade de privilèges | A01:2025 |
+| Cryptographie | Algorithmes faibles, clés codées en dur, random non sécurisé | A04:2025 |
+| Injection | Patterns d'injection SQL, NoSQL, commande OS, LDAP | A05:2025 |
+| XSS | Sortie non échappée, innerHTML, dangerouslySetInnerHTML | A05:2025 |
+| Validation des entrées | Sanitisation manquante, coercion de type, upload de fichiers | A05:2025 |
+| Authentification | Politiques de mots de passe faibles, MFA manquant, fixation de session | A07:2025 |
+| Journalisation | Données sensibles dans les logs, piste d'audit manquante | A09:2025 |
+| Gestion des erreurs | Stack traces dans les réponses, erreurs verbeuses | A10:2025 |
 
 **Commandes Docker par stack** :
 
 ```bash
 # PHP/Symfony
 docker compose exec php vendor/bin/phpstan analyse --level=max
-docker compose exec php php bin/console security:check
 
 # React/Node
 docker compose exec node npm run lint -- --rule 'no-eval: error'
-docker compose exec node npx eslint --plugin security .
+# --plugin seul n'active aucune règle (sortie 0) : nommer les règles
+docker compose exec node npx eslint --plugin security \
+  --rule 'security/detect-eval-with-expression: error' \
+  --rule 'security/detect-child-process: error' \
+  --rule 'security/detect-non-literal-fs-filename: error' \
+  --rule 'security/detect-unsafe-regex: error' .
 
 # Python
 docker compose exec app bandit -r src/
@@ -193,7 +197,7 @@ docker compose exec app ruff check --select S .
 
 #### Tâche B : Audit des Dépendances / Chaîne d'Approvisionnement
 
-**Périmètre** : Analyse des vulnérabilités et des licences des dépendances tierces
+**Périmètre** : Analyse des vulnérabilités et des licences des dépendances tierces (OWASP A03:2025 - Software Supply Chain Failures)
 
 | Vérification | Quoi analyser |
 |-------------|--------------|
@@ -229,7 +233,7 @@ docker compose exec app dotnet list package --outdated
 
 #### Tâche C : Revue de Sécurité Infrastructure / Configuration
 
-**Périmètre** : Docker, configuration de déploiement, gestion des secrets
+**Périmètre** : Docker, configuration de déploiement, gestion des secrets (OWASP A02:2025 - Security Misconfiguration)
 
 | Vérification | Quoi analyser |
 |-------------|--------------|
@@ -323,7 +327,7 @@ FINDINGS PAR DIMENSION
 
 | # | Sévérité | Catégorie | Fichier | Description |
 |---|----------|-----------|---------|-------------|
-| 1 | HAUTE | A03:Injection | src/... | Injection SQL dans... |
+| 1 | HAUTE | A05:Injection | src/... | Injection SQL dans... |
 | 2 | MOYENNE | A07:Auth | src/... | Mot de passe faible... |
 
 -- DÉPENDANCES (Auditeur de Dépendances) --

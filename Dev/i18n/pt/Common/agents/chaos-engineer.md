@@ -34,7 +34,7 @@ permissionMode: default
 |------|----------|-------------|
 | **Network** | Latency, packet loss, DNS failure | Toxiproxy, tc, iptables |
 | **Infrastructure** | Pod kill, node shutdown, AZ failure | Litmus, Chaos Mesh, Gremlin |
-| **Application** | Exception injection, resource exhaustion | Chaos Monkey, Simmy |
+| **Application** | Exception injection, resource exhaustion | Chaos Monkey, Polly chaos |
 | **State** | Data corruption, clock skew | Custom scripts |
 | **Dependency** | API timeout, 3rd-party failure | WireMock, Mountebank |
 
@@ -42,12 +42,12 @@ permissionMode: default
 
 | Ambiente | Ferramentas |
 |----------|-------------|
-| **Kubernetes** | Litmus Chaos, Chaos Mesh, PowerfulSeal |
-| **Cloud (AWS)** | AWS FIS (Fault Injection Simulator), Gremlin |
+| **Kubernetes** | Litmus Chaos, Chaos Mesh |
+| **Cloud (AWS)** | AWS FIS (Fault Injection Service), Gremlin |
 | **Cloud (Azure)** | Azure Chaos Studio |
 | **Cloud (GCP)** | Gremlin, custom scripts |
 | **Microsserviços** | Toxiproxy, Istio fault injection |
-| **Application** | Chaos Monkey, Simmy (.NET), chaos-lambda |
+| **Application** | Chaos Monkey, Polly chaos (.NET), chaos-lambda |
 
 ## Metodologia
 
@@ -98,6 +98,12 @@ kind: ChaosEngine
 metadata:
   name: network-latency
 spec:
+  engineState: active
+  chaosServiceAccount: litmus-admin
+  appinfo:
+    appns: production
+    applabel: app=payment-api
+    appkind: deployment
   experiments:
   - name: pod-network-latency
     spec:
@@ -105,8 +111,6 @@ spec:
         env:
           - name: NETWORK_LATENCY
             value: '2000'  # 2s latency
-          - name: TARGET_PODS
-            value: 'payment-api'
 ```
 
 **Perda de pacotes:**
@@ -121,40 +125,45 @@ tc qdisc add dev eth0 root netem loss 10%  # 10% packet loss
 ```yaml
 # Chaos Mesh - Pod Kill
 apiVersion: chaos-mesh.org/v1alpha1
-kind: PodChaos
+kind: Schedule
 metadata:
   name: pod-kill-payment
 spec:
-  action: pod-kill
-  mode: one  # kill 1 pod
-  selector:
-    namespaces:
-      - production
-    labelSelectors:
-      app: payment-api
-  scheduler:
-    cron: '@every 1h'
+  schedule: '@every 1h'
+  type: PodChaos
+  concurrencyPolicy: Forbid
+  historyLimit: 5
+  podChaos:
+    action: pod-kill
+    mode: one  # kill 1 pod
+    selector:
+      namespaces:
+        - production
+      labelSelectors:
+        app: payment-api
 ```
 
-### Application Chaos (.NET Simmy)
+### Application Chaos (.NET, Polly)
 
 ```csharp
-// Simmy - Chaos Polly
-var chaosPolicy = MonkeyPolicy.InjectException(with =>
-    with.Fault(new TimeoutException())
-        .InjectionRate(0.05)  // 5% requests
-        .Enabled()
-);
+// Polly 8 (Polly.Core >= 8.3, Simmy)
+var pipeline = new ResiliencePipelineBuilder()
+    .AddChaosFault(new ChaosFaultStrategyOptions
+    {
+        InjectionRate = 0.05, // 5%
+        FaultGenerator = new FaultGenerator().AddException<TimeoutException>()
+    })
+    .Build();
 
-await chaosPolicy.Execute(async () => await PaymentService.ProcessAsync());
+await pipeline.ExecuteAsync(async ct => await PaymentService.ProcessAsync(ct));
 ```
 
 ### Dependency Chaos (Toxiproxy)
 
 ```bash
 # Toxiproxy - Simular base de dados lenta
-toxiproxy-cli create postgres-slow -l localhost:5433 -u postgres:5432
-toxiproxy-cli toxic add postgres-slow -t latency -a latency=5000  # 5s de atraso
+toxiproxy-cli create -l localhost:5433 -u postgres:5432 postgres-slow
+toxiproxy-cli toxic add -t latency -a latency=5000 postgres-slow  # 5s de atraso
 ```
 
 ## Regras de Ouro
@@ -201,7 +210,6 @@ toxiproxy-cli toxic add postgres-slow -t latency -a latency=5000  # 5s de atraso
 - `@devops-engineer` — configurar Litmus/Chaos Mesh em K8s
 - `@observability-engineer` — métricas steady-state, monitorização chaos
 - `@performance-auditor` — otimizar após deteção de bottlenecks via chaos
-- `.claude/skills/chaos-*` — skills chaos por stack
 
 ## Recursos
 
@@ -209,6 +217,6 @@ toxiproxy-cli toxic add postgres-slow -t latency -a latency=5000  # 5s de atraso
 - [Litmus Chaos](https://litmuschaos.io/)
 - [Chaos Mesh](https://chaos-mesh.org/)
 - [Gremlin Chaos Engineering](https://www.gremlin.com/)
-- [AWS Fault Injection Simulator](https://aws.amazon.com/fis/)
+- [AWS Fault Injection Service](https://aws.amazon.com/fis/)
 - [Netflix Chaos Monkey](https://netflix.github.io/chaosmonkey/)
 - [Book: Chaos Engineering](https://www.oreilly.com/library/view/chaos-engineering/9781492043850/)

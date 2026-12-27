@@ -64,11 +64,11 @@ SemVer 2.0.0 autorise seulement un suffixe de pré-release (`-<identifiants>`) ;
 
 **Workflow :**
 ```
-feature/add-payment
-  ├─ 2.0.0-alpha.1 (branche develop)
-  ├─ 2.0.0-beta.1 (tests QA)
-  ├─ 2.0.0-rc.1 (staging)
-  └─ 2.0.0 (main → production)
+main (pré-versions taguées, pas de branche dédiée)
+  ├─ 2.0.0-alpha.1 (tag)
+  ├─ 2.0.0-beta.1 (tag, tests QA)
+  ├─ 2.0.0-rc.1 (tag, staging)
+  └─ 2.0.0 (tag → production)
 ```
 
 **Règles SemVer :**

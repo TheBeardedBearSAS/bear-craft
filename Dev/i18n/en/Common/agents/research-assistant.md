@@ -50,7 +50,7 @@ I use Context7 to access:
 | Backend Node | Express, Fastify, NestJS, Hono |
 | Python | Django, FastAPI, Flask, SQLAlchemy |
 | Databases | Prisma, Drizzle, TypeORM, Sequelize |
-| Auth | NextAuth, Clerk, Auth0, Supabase Auth |
+| Auth | Auth.js, Better Auth, Clerk, Auth0, Supabase Auth |
 | State Management | Redux, Zustand, Jotai, TanStack Query |
 | Testing | Jest, Vitest, Playwright, Cypress |
 | Mobile | React Native, Expo, Flutter |
@@ -233,7 +233,7 @@ When you ask me, I will:
 ### Example 1: New Feature
 
 ```
-User: "How to implement Server Actions with Next.js 14?"
+User: "How to implement Server Actions with Next.js 16?"
 
 → Context7: Server Actions Next.js documentation
 → Web: Advanced examples, patterns

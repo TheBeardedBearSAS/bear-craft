@@ -162,7 +162,7 @@ Date : {date}
 🎯 FOCUS VISIBLE
 ──────────────────────────────────────────────────────────────
 
-### Style requis (WCAG 2.4.11 AAA)
+### Style requis (WCAG 2.4.13 AAA)
 
 ```css
 .{composant}:focus-visible {

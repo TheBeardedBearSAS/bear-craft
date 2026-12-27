@@ -2,7 +2,7 @@
 
 Principes inspirés des observations d'Andrej Karpathy sur le développement piloté par LLM. **Obligatoires** pour tout code généré ou assisté par IA.
 
-> **Source :** [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) — observations "LLM coding pitfalls" de Karpathy (ex-OpenAI, Tesla AI).
+> **Source :** adaptation interne en 3 principes de [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (qui en liste 4), d’après les [observations de Karpathy](https://x.com/karpathy/status/2015883857489522876) sur les pièges du code par LLM.
 
 ## Les 3 principes fondamentaux
 
@@ -92,10 +92,10 @@ Avant de commit, vérifier :
 ## Ressources
 
 - Andrej Karpathy — [talks sur Software 2.0 et LLM-driven dev](https://karpathy.ai/)
-- [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills)
+- [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills)
 
 ---
 
-**Date de dernière mise à jour :** 2026-04-15
+**Date de dernière mise à jour :** 2026-12-27
 **Version :** 1.0.0
 **Auteur :** The Bearded Bear

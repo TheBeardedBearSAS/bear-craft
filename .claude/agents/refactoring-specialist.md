@@ -257,7 +257,7 @@ class ExpressShipping implements ShippingCalculator {
 phpmd src/ text codesize
 
 # Duplication
-phpcpd src/
+npx jscpd src/
 
 # Métriques
 phpmetrics --report-html=report src/
@@ -279,7 +279,7 @@ pylint src/
 ### JavaScript/TypeScript
 ```bash
 # Complexité
-npx complexity-report src/
+npx eslint --rule 'complexity: [error, 10]' src/
 
 # Duplication
 npx jscpd src/

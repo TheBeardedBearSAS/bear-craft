@@ -41,7 +41,7 @@ Uso Context7 para acceder a:
 | Backend Node | Express, Fastify, NestJS, Hono |
 | Python | Django, FastAPI, Flask, SQLAlchemy |
 | Bases de datos | Prisma, Drizzle, TypeORM, Sequelize |
-| Auth | NextAuth, Clerk, Auth0, Supabase Auth |
+| Auth | Auth.js, Better Auth, Clerk, Auth0, Supabase Auth |
 | Gestión de estado | Redux, Zustand, Jotai, TanStack Query |
 | Testing | Jest, Vitest, Playwright, Cypress |
 | Móvil | React Native, Expo, Flutter |

@@ -21,6 +21,9 @@ See ../../rules/12-context-management.md for detailed documentation.
 ```bash
 git worktree add ../feature-name feature/branch-name
 cd ../feature-name && claude
+
+# Or let Claude Code create it: .claude/worktrees/<name>/, branch worktree-<name>
+claude --worktree feature-name
 ```
 
 ### Writer/Reviewer Pattern
@@ -36,3 +39,16 @@ cd ../feature-name && claude
 - One worktree = one task
 - Remove completed worktrees
 - Never share sessions between worktrees
+
+### Cleanup
+
+```bash
+# List all worktrees
+git worktree list
+
+# Remove a worktree
+git worktree remove ../feature-name
+
+# Prune stale worktree entries
+git worktree prune
+```

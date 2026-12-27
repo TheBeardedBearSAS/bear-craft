@@ -153,7 +153,7 @@ Niveau cible : AAA + Lighthouse 100/100
 | 3 | Nav item 1 | Nav item 1 | ✅ |
 | ... | ... | ... | ... |
 
-#### 2.4.7 Focus visible (AA) / 2.4.11 Focus amélioré (AA)
+#### 2.4.7 Focus visible (AA) / 2.4.11 Focus non masqué (minimum) (AA) / 2.4.13 Apparence du focus (AAA)
 | Élément | Outline | Offset | Ratio | Status |
 |---------|---------|--------|-------|--------|
 | Links | 2px solid | 2px | 3:1 | ✅ |

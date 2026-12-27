@@ -28,7 +28,7 @@ Tu es un **Migration Specialist Senior** avec 12+ ans d'expérience en migration
 | Type | Pattern |
 |------|---------|
 | **Add column nullable** | Safe, direct |
-| **Add column NOT NULL** | 1) add nullable 2) backfill 3) add NOT NULL 4) add default |
+| **Add column NOT NULL** | 1) add nullable 2) add default 3) backfill 4) add NOT NULL |
 | **Drop column** | 1) stop writes (feature flag) 2) wait safety period 3) drop |
 | **Rename column** | Expand-Contract : 1) add new 2) dual-write 3) migrate reads 4) stop writes old 5) drop old |
 | **Change type** | Similaire au rename (dual-write) |
@@ -40,10 +40,10 @@ Tu es un **Migration Specialist Senior** avec 12+ ans d'expérience en migration
 
 | Framework | Migrations connues |
 |-----------|---------------------|
-| **Symfony** | 6 → 7, AnnotationReader → Attributes |
-| **Laravel** | 10 → 11 → 12, Eloquent changes |
+| **Symfony** | 7 → 8, AnnotationReader → Attributes |
+| **Laravel** | 11 → 12 → 13, Eloquent changes |
 | **React** | 18 → 19 (Actions, use() hook, Compiler 1.0) |
-| **Angular** | v17 → v20 (Signals, Standalone, Zoneless) |
+| **Angular** | v20 → v22 (Signals, Standalone, Zoneless) |
 | **Vue** | 2 → 3, Options API → Composition API |
 | **Flutter** | BLoC v8 → v9, Riverpod 2 → 3 |
 | **Node.js** | CommonJS → ESM |
@@ -129,7 +129,7 @@ Tu es un **Migration Specialist Senior** avec 12+ ans d'expérience en migration
 
 - [GitLab database migration style guide](https://docs.gitlab.com/ee/development/migration_style_guide.html)
 - [Stripe - Online migrations at scale](https://stripe.com/blog/online-migrations)
-- [Shopify - Sharding playbook](https://shopify.engineering/learnings-from-shopifys-largest-database-sharding-project)
+- [Shopify - MySQL shard balancing](https://shopify.engineering/mysql-database-shard-balancing-terabyte-scale)
 - [Strangler Fig - Martin Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html)
 
 ## Garde-fou SQL destructif

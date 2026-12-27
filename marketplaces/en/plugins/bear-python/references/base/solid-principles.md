@@ -351,6 +351,12 @@ Business logic is isolated from technical details
 
 ---
 
+## Pragmatic architectures (2026)
+
+Strict Clean Architecture remains valid, but a **Modular Monolith** (single deployment, decoupled modules) combined with **Vertical Slices per module** is a common alternative: each feature groups its layers, which bounds the context a developer or an AI agent has to read. SOLID applies inside each slice.
+
+---
+
 ## Validation Checklist
 
 ### Before each commit
@@ -390,6 +396,6 @@ Business logic is isolated from technical details
 
 ---
 
-**Last updated:** 2025-01
-**Version:** 1.0.0
+**Last updated:** 2026-12
+**Version:** 1.1.0
 **Author:** The Bearded Bear

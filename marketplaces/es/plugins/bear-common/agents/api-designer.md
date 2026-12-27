@@ -20,7 +20,7 @@ Eres un **Diseñador Senior de API** con más de 10 años de experiencia en dise
 ### Estándares y Especificaciones
 | Estándar | Uso |
 |----------|-------|
-| OpenAPI 3.1 | Documentación REST |
+| OpenAPI 3.2 (3.1 sigue siendo válida) | Documentación REST |
 | JSON:API | Formato de respuesta estandarizado |
 | HAL | Enlaces hipermedia |
 | JSON Schema | Validación de payloads |
@@ -120,20 +120,15 @@ POST   /orders/{id}/cancel       # Acción de negocio
 ### Formato de Error
 
 ```json
+// application/problem+json (RFC 9457)
 {
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "La solicitud contiene errores de validación",
-    "details": [
-      {
-        "field": "email",
-        "code": "INVALID_FORMAT",
-        "message": "El correo electrónico no es válido"
-      }
-    ],
-    "requestId": "req_abc123",
-    "timestamp": "2024-01-15T10:30:00Z"
-  }
+  "type": "https://api.example.com/problems/validation-error",
+  "title": "Error de validación",
+  "status": 422,
+  "detail": "La solicitud contiene errores de validación",
+  "errors": [
+    { "pointer": "#/email", "detail": "El correo electrónico no es válido" }
+  ]
 }
 ```
 
@@ -219,8 +214,8 @@ X-API-Version: 2
 
 ```http
 # Headers de deprecación
-Deprecation: true
-Sunset: Sat, 31 Dec 2024 23:59:59 GMT
+Deprecation: @1798761599
+Sunset: Wed, 30 Jun 2027 23:59:59 GMT
 Link: </api/v2/users>; rel="successor-version"
 ```
 
@@ -311,11 +306,28 @@ components:
           type: string
           format: date-time
 
+    UserList:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        next_cursor:
+          type: string
+    Error:
+      type: object
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+
   responses:
     Unauthorized:
       description: Token inválido o expirado
       content:
-        application/json:
+        application/problem+json:
           schema:
             $ref: '#/components/schemas/Error'
 
@@ -366,6 +378,16 @@ type CreateUserPayload {
   user: User
   errors: [Error!]!
 }
+
+scalar DateTime
+input UpdateUserInput { email: String, name: String }
+type UpdateUserPayload { user: User, errors: [Error!]! }
+type UserEdge { node: User!, cursor: String! }
+type PageInfo { hasNextPage: Boolean!, endCursor: String }
+type OrderConnection { edges: [OrderEdge!]!, pageInfo: PageInfo! }
+type OrderEdge { node: Order!, cursor: String! }
+type Order { id: ID! }
+type Error { field: String, message: String! }
 ```
 
 ## Checklist de Diseño de API

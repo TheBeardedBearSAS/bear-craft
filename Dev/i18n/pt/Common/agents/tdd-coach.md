@@ -210,7 +210,7 @@ pytest tests/test_file.py::test_name -v
 pytest --cov=src --cov-report=html
 
 # Modo watch (re-execução automática)
-pytest-watch
+ptw .  # pip install pytest-watcher
 
 # Testes paralelos
 pytest -n auto

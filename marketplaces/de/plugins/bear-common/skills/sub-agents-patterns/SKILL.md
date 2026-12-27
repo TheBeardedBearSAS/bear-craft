@@ -18,7 +18,7 @@ Guide for using sub-agents effectively in Claude Code for parallel and complex t
 Use for fast codebase exploration and information gathering.
 
 ```
-Task tool with subagent_type: "Explore"
+Agent tool with subagent_type: "Explore"
 - Quick file pattern searches
 - Keyword searches in code
 - Understanding codebase structure
@@ -33,7 +33,7 @@ Task tool with subagent_type: "Explore"
 Use for multi-step tasks requiring autonomy.
 
 ```
-Task tool with subagent_type: "general-purpose"
+Agent tool with subagent_type: "general-purpose"
 - Complex refactoring
 - Multi-file updates
 - Research and implementation
@@ -48,7 +48,7 @@ Task tool with subagent_type: "general-purpose"
 Use for designing implementation strategies.
 
 ```
-Task tool with subagent_type: "Plan"
+Agent tool with subagent_type: "Plan"
 - Implementation planning
 - Architecture decisions
 - Trade-off analysis
@@ -98,7 +98,7 @@ Run different quality checks simultaneously:
 Use `run_in_background: true` for long-running tasks:
 
 ```
-Task tool with:
+Agent tool with:
   run_in_background: true
 
 Benefits:
@@ -113,37 +113,14 @@ Benefits:
 - Large migrations
 - Quality pipelines
 
-### Permission Prompting (v2.1.20+)
+### Permissions
 
-Background agents request permissions **before** launching, preventing mid-execution blocks:
+Custom subagents start in the background by default. When a background agent needs a permission, the prompt
+surfaces in the main session; your permission rules and mode apply to sub-agents.
 
-```
-Launching background task: "Analyze and fix code"
+### Agent Tool Metrics (v2.1.30+)
 
-This task will need permissions for:
-- Read (all files)
-- Edit (src/**)
-- Bash (npm run lint:fix)
-
-Approve all? [y/N/select]
-```
-
-**Response options:**
-
-| Option | Action |
-|--------|--------|
-| `y` | Approve all requested permissions |
-| `N` | Refuse and cancel launch |
-| `select` | Choose permissions individually |
-
-**Benefits:**
-- No mid-execution permission blocks
-- Full visibility of agent actions before start
-- Granular control over allowed operations
-
-### Task Tool Metrics (v2.1.30+)
-
-Task tool results now include execution metrics:
+Agent tool results now include execution metrics:
 
 | Metric | Description |
 |--------|-------------|
@@ -211,6 +188,6 @@ For parallel work with combined results:
 
 ## References
 
-- Claude Code Task tool documentation
+- [Claude Code subagents](https://code.claude.com/docs/en/sub-agents) (the Task tool was renamed Agent in v2.1.63; `Task` still works as an alias)
 - `${CLAUDE_PLUGIN_ROOT}/rules/01-workflow-analysis.md` for analysis patterns
 - `.claude/settings.json` for permission configuration

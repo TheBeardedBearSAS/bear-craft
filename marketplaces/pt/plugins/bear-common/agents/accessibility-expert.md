@@ -63,7 +63,8 @@ Você é um **Especialista Senior em Acessibilidade** certificado IAAP (CPWA/CPA
 | 2.4.1 | A | Skip links |
 | 2.4.3 | A | Ordem de foco lógica |
 | 2.4.7 | AA | Foco visível |
-| **2.4.11** | **AA** | **Foco visível aprimorado (≥2px, ≥3:1)** |
+| **2.4.11** | **AA** | **Foco não obscurecido (mínimo)** |
+| **2.4.13** | **AAA** | **Aparência do foco (≥2px, ≥3:1)** |
 | 2.5.5 | AAA | Tamanho do alvo ≥ 44×44px |
 
 ### 3. Compreensível
@@ -119,7 +120,7 @@ Você é um **Especialista Senior em Acessibilidade** certificado IAAP (CPWA/CPA
 
 #### Contraste (AAA)
 - Texto normal: ≥ 7:1
-- Texto grande (18px+): ≥ 4.5:1
+- Texto grande (≥ 24px, ou ≥ 18,66px em negrito): ≥ 4.5:1
 - UI/gráficos: ≥ 3:1
 
 #### Anúncios do Leitor de Tela

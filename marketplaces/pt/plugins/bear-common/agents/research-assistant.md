@@ -41,7 +41,7 @@ Eu uso o Context7 para acessar:
 | Backend Node | Express, Fastify, NestJS, Hono |
 | Python | Django, FastAPI, Flask, SQLAlchemy |
 | Bancos de Dados | Prisma, Drizzle, TypeORM, Sequelize |
-| Auth | NextAuth, Clerk, Auth0, Supabase Auth |
+| Auth | Auth.js, Better Auth, Clerk, Auth0, Supabase Auth |
 | Gerenciamento de Estado | Redux, Zustand, Jotai, TanStack Query |
 | Testes | Jest, Vitest, Playwright, Cypress |
 | Mobile | React Native, Expo, Flutter |
@@ -224,7 +224,7 @@ Quando você me perguntar, eu vou:
 ### Exemplo 1: Novo Recurso
 
 ```
-Usuário: "Como implementar Server Actions com Next.js 14?"
+Usuário: "Como implementar Server Actions com Next.js 16?"
 
 → Context7: Documentação Server Actions Next.js
 → Web: Exemplos avançados, padrões

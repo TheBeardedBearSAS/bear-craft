@@ -164,25 +164,29 @@ activeForm: "Security review <dimension>"
 
 | Check | What to Look For | OWASP Category |
 |-------|-----------------|----------------|
-| Injection | SQL, NoSQL, OS command, LDAP injection patterns | A03:2021 |
-| XSS | Unescaped output, innerHTML, dangerouslySetInnerHTML | A03:2021 |
-| Authentication | Weak password policies, missing MFA, session fixation | A07:2021 |
-| Authorization | Missing access controls, IDOR, privilege escalation | A01:2021 |
-| Cryptography | Weak algorithms, hardcoded keys, insecure random | A02:2021 |
-| Input Validation | Missing sanitization, type coercion, file upload | A03:2021 |
-| Error Handling | Stack traces in responses, verbose errors | A05:2021 |
-| Logging | Sensitive data in logs, missing audit trail | A09:2021 |
+| Authorization | Missing access controls, IDOR, privilege escalation | A01:2025 |
+| Cryptography | Weak algorithms, hardcoded keys, insecure random | A04:2025 |
+| Injection | SQL, NoSQL, OS command, LDAP injection patterns | A05:2025 |
+| XSS | Unescaped output, innerHTML, dangerouslySetInnerHTML | A05:2025 |
+| Input Validation | Missing sanitization, type coercion, file upload | A05:2025 |
+| Authentication | Weak password policies, missing MFA, session fixation | A07:2025 |
+| Logging | Sensitive data in logs, missing audit trail | A09:2025 |
+| Error Handling | Stack traces in responses, verbose errors | A10:2025 |
 
 **Docker commands per stack**:
 
 ```bash
 # PHP/Symfony
 docker compose exec php vendor/bin/phpstan analyse --level=max
-docker compose exec php php bin/console security:check
 
 # React/Node
 docker compose exec node npm run lint -- --rule 'no-eval: error'
-docker compose exec node npx eslint --plugin security .
+# --plugin alone enables no rule (exit 0): name the rules
+docker compose exec node npx eslint --plugin security \
+  --rule 'security/detect-eval-with-expression: error' \
+  --rule 'security/detect-child-process: error' \
+  --rule 'security/detect-non-literal-fs-filename: error' \
+  --rule 'security/detect-unsafe-regex: error' .
 
 # Python
 docker compose exec app bandit -r src/
@@ -196,7 +200,7 @@ docker compose exec app ruff check --select S .
 
 #### Task B: Dependency / Supply Chain Audit
 
-**Scope**: Third-party dependency vulnerability and license analysis
+**Scope**: Third-party dependency vulnerability and license analysis (OWASP A03:2025 - Software Supply Chain Failures)
 
 | Check | What to Analyze |
 |-------|----------------|
@@ -232,7 +236,7 @@ docker compose exec app dotnet list package --outdated
 
 #### Task C: Infrastructure / Configuration Security Review
 
-**Scope**: Docker, deployment configuration, secrets management
+**Scope**: Docker, deployment configuration, secrets management (OWASP A02:2025 - Security Misconfiguration)
 
 | Check | What to Analyze |
 |-------|----------------|
@@ -326,7 +330,7 @@ FINDINGS BY DIMENSION
 
 | # | Severity | Category | File | Description |
 |---|----------|----------|------|-------------|
-| 1 | HIGH | A03:Injection | src/... | SQL injection in... |
+| 1 | HIGH | A05:Injection | src/... | SQL injection in... |
 | 2 | MEDIUM | A07:Auth | src/... | Weak password... |
 
 -- DEPENDENCIES (Dependency Auditor) --

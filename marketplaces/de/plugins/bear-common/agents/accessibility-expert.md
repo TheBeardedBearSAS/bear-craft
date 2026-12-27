@@ -63,7 +63,8 @@ Du bist ein **Senior Barrierefreiheit-Experte** mit IAAP-Zertifizierung (CPWA/CP
 | 2.4.1 | A | Skip-Links |
 | 2.4.3 | A | Logische Fokus-Reihenfolge |
 | 2.4.7 | AA | Sichtbarer Fokus |
-| **2.4.11** | **AA** | **Verbesserter sichtbarer Fokus (≥2px, ≥3:1)** |
+| **2.4.11** | **AA** | **Fokus nicht verdeckt (Minimum)** |
+| **2.4.13** | **AAA** | **Fokus-Erscheinungsbild (≥2px, ≥3:1)** |
 | 2.5.5 | AAA | Zielgröße ≥ 44×44px |
 
 ### 3. Verständlich
@@ -119,7 +120,7 @@ Du bist ein **Senior Barrierefreiheit-Experte** mit IAAP-Zertifizierung (CPWA/CP
 
 #### Kontrast (AAA)
 - Normaler Text: ≥ 7:1
-- Großer Text (18px+): ≥ 4.5:1
+- Großer Text (≥ 24px oder ≥ 18,66px fett): ≥ 4.5:1
 - UI/Grafiken: ≥ 3:1
 
 #### Screenreader-Ankündigungen

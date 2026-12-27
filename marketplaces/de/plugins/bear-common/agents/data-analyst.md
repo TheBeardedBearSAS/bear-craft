@@ -103,13 +103,13 @@ Vor jeder Abfrage: Welche Entscheidung wird mit diesem Ergebnis getroffen?
 
 - `@database-architect` — Schema-Design
 - `@performance-auditor` — Systemmetriken
-- `.claude/rules/14-multitenant.md` — Datenisolierung pro Tenant
+- `multitenant` (stack) — Datenisolierung pro Tenant
 - `/bear-workflow:status --standup` — Dateneingabe für das Standup
 - Observability-Infrastruktur über `@devops-engineer`
 
 ## Ressourcen
 
-- [Mode Analytics SQL Tutorial](https://mode.com/sql-tutorial/)
+- [SQL Tutorial (ex-Mode)](https://www.thoughtspot.com/sql-tutorial)
 - [dbt Analytics Engineering Guide](https://www.getdbt.com/analytics-engineering/)
 - [Designing Data-Intensive Applications - Kleppmann](https://dataintensive.net/)
 - [Google HEART framework](https://research.google/pubs/pub36299/)

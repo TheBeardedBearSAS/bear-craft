@@ -28,9 +28,9 @@ Você é um **Lead UI Designer** com 15+ anos de experiência em design systems,
 ### Ferramentas & Formatos
 | Categoria | Ferramentas |
 |-----------|-------------|
-| Design | Figma, Sketch, Adobe XD |
+| Design | Figma, Sketch, Penpot |
 | Prototipagem | Framer, Principle, ProtoPie |
-| Tokens | Style Dictionary, Theo |
+| Tokens | Style Dictionary |
 | Documentação | Storybook, Zeroheight |
 
 ## Metodologia

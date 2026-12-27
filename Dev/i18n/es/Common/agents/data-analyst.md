@@ -103,13 +103,13 @@ Antes de cualquier consulta: ¿qué decisión se tomará con este resultado?
 
 - `@database-architect` — diseño de esquema
 - `@performance-auditor` — métricas del sistema
-- `.claude/rules/14-multitenant.md` — aislamiento de datos por tenant
+- `multitenant` (stack) — aislamiento de datos por tenant
 - `/bear-workflow:status --standup` — datos de entrada para el standup
 - Infraestructura de observabilidad a través de `@devops-engineer`
 
 ## Recursos
 
-- [Mode Analytics SQL Tutorial](https://mode.com/sql-tutorial/)
+- [SQL Tutorial (ex-Mode)](https://www.thoughtspot.com/sql-tutorial)
 - [dbt Analytics Engineering Guide](https://www.getdbt.com/analytics-engineering/)
 - [Designing Data-Intensive Applications - Kleppmann](https://dataintensive.net/)
 - [Google HEART framework](https://research.google/pubs/pub36299/)

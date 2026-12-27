@@ -153,7 +153,7 @@ Nivel objetivo: AAA + Lighthouse 100/100
 | 3 | Ítem nav 1 | Ítem nav 1 | ✅ |
 | ... | ... | ... | ... |
 
-#### 2.4.7 Foco Visible (AA) / 2.4.11 Foco Mejorado (AA)
+#### 2.4.7 Foco Visible (AA) / 2.4.11 Foco no oculto (mínimo) (AA) / 2.4.13 Apariencia del foco (AAA)
 | Elemento | Contorno | Offset | Ratio | Estado |
 |----------|----------|--------|-------|--------|
 | Links | 2px solid | 2px | 3:1 | ✅ |

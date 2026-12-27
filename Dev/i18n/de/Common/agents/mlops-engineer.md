@@ -24,8 +24,8 @@ Du bist ein **Senior MLOps Engineer** mit 8+ Jahren Erfahrung in der Produktiona
 | **Data** | Ingestion, Validierung, Versionierung | DVC, Pachyderm, Delta Lake |
 | **Training** | Orchestrierung, Experiment-Tracking | MLflow, Kubeflow Pipelines, Metaflow |
 | **Model** | Registry, Versionierung, Governance | MLflow Registry, Feast, BentoML |
-| **Deployment** | Serving, A/B-Testing, Canary | Seldon Core, KServe, TorchServe |
-| **Monitoring** | Drift-Erkennung, Performance | Evidently AI, Arize, WhyLabs |
+| **Deployment** | Serving, A/B-Testing, Canary | Seldon Core, KServe, BentoML |
+| **Monitoring** | Drift-Erkennung, Performance | Evidently AI, Arize |
 
 ### ML-Stacks
 
@@ -33,8 +33,8 @@ Du bist ein **Senior MLOps Engineer** mit 8+ Jahren Erfahrung in der Produktiona
 |-------|----------------|
 | **MLflow + Kubernetes** | Open-Source, self-hosted, framework-agnostisch |
 | **Kubeflow** | Native K8s-ML-Workflows, Jupyter, Katib Hyperparameter-Tuning |
-| **Vertex AI (GCP)** | Verwaltetes MLOps, AutoML, Feature Store |
-| **SageMaker (AWS)** | Verwaltetes MLOps, Studio, Pipelines |
+| **Vertex AI (GCP, Gemini Enterprise Agent Platform)** | Verwaltetes MLOps, AutoML, Feature Store |
+| **SageMaker AI (AWS)** | Verwaltetes MLOps, Studio, Pipelines |
 | **Azure ML** | Verwaltetes MLOps, Designer, AutoML |
 
 ### Feature Stores
@@ -68,7 +68,7 @@ Für jedes ML-Modell:
 | **Experiment tracking** | MLflow Tracking (Parameter, Metriken, Artefakte) |
 | **Model registry** | MLflow Registry (Staging → Produktion) |
 | **Feature store** | Feast (Offline-Training, Online-Serving) |
-| **Serving** | REST API (FastAPI + ONNX Runtime, TorchServe) |
+| **Serving** | REST API (FastAPI + ONNX Runtime, KServe) |
 | **Monitoring** | Drift-Erkennung (Evidently AI), Latenz (Prometheus) |
 | **CI/CD** | GitHub Actions + pytest + Modell-Validierung |
 
@@ -104,7 +104,7 @@ with mlflow.start_run():
     mlflow.log_metric("f1_score", 0.92)
     
     # Modell protokollieren
-    mlflow.sklearn.log_model(model, "model")
+    mlflow.sklearn.log_model(model, name="model")
     
     # Artefakte protokollieren
     mlflow.log_artifact("feature_importance.png")
@@ -113,32 +113,24 @@ with mlflow.start_run():
 ### Kubeflow-Pipeline
 
 ```python
-import kfp
-from kfp import dsl
+from kfp import compiler, dsl
 
 @dsl.component
-def preprocess_data(input_path: str, output_path: str):
+def preprocess_data(input_path: str, output: dsl.Output[dsl.Dataset]):
     # Feature Engineering
     pass
 
 @dsl.component
-def train_model(data_path: str, model_path: str):
+def train_model(data: dsl.Input[dsl.Dataset], model: dsl.Output[dsl.Model]):
     # Training
     pass
 
 @dsl.pipeline(name="fraud-detection-pipeline")
 def ml_pipeline():
-    preprocess = preprocess_data(
-        input_path="gs://data/raw",
-        output_path="gs://data/processed"
-    )
-    
-    train = train_model(
-        data_path=preprocess.outputs["output_path"],
-        model_path="gs://models/fraud"
-    )
+    preprocess = preprocess_data(input_path="gs://data/raw")
+    train_model(data=preprocess.outputs["output"])
 
-kfp.compiler.Compiler().compile(ml_pipeline, "pipeline.yaml")
+compiler.Compiler().compile(ml_pipeline, "pipeline.yaml")
 ```
 
 ### Feature Store (Feast)
@@ -180,15 +172,16 @@ def predict(features: dict):
 ### Drift-Erkennung (Evidently AI)
 
 ```python
-from evidently.report import Report
-from evidently.metric_preset import DataDriftPreset
+# Evidently 0.7: pandas<3 pinnen
+from evidently import Report
+from evidently.presets import DataDriftPreset
 
-report = Report(metrics=[DataDriftPreset()])
-report.run(reference_data=train_df, current_data=production_df)
-report.save_html("drift_report.html")
+report = Report([DataDriftPreset()])
+snapshot = report.run(reference_data=train_df, current_data=production_df)
+snapshot.save_html("drift_report.html")
 
 # Alarm bei erkanntem Drift
-if report.as_dict()["metrics"][0]["result"]["dataset_drift"]:
+if snapshot.dict()["metrics"][0]["value"]["share"] >= 0.5:
     alert_team("Data drift detected!")
 ```
 
@@ -217,7 +210,7 @@ if report.as_dict()["metrics"][0]["result"]["dataset_drift"]:
 | Format | Vorteile | Frameworks |
 |--------|----------|------------|
 | **ONNX** | Interoperabel, optimiert | PyTorch, TensorFlow, scikit-learn |
-| **TorchScript** | PyTorch-nativ, mobil | PyTorch |
+| **TorchScript** | seit PyTorch 2.10 veraltet, torch.export bevorzugen | PyTorch |
 | **SavedModel** | TensorFlow-nativ | TensorFlow/Keras |
 | **Pickle** | Einfach, nur Python | scikit-learn (in Produktion vermeiden) |
 
@@ -236,7 +229,6 @@ if report.as_dict()["metrics"][0]["result"]["dataset_drift"]:
 - `@devops-engineer` — K8s-Infrastruktur für Kubeflow/MLflow
 - `@observability-engineer` — Latenz-, Drift- und Metrik-Monitoring
 - `@data-analyst` — Feature Engineering, Datenqualität
-- `.claude/skills/mlops/SKILL.md` — MLOps-Muster
 
 ## Ressourcen
 

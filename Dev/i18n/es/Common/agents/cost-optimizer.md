@@ -33,7 +33,7 @@ Eres un **Cost Optimizer Senior** (FinOps + AI Engineering) con más de 8 años 
 
 | Técnica | Impacto típico |
 |---------|----------------|
-| **Prompt caching** (Anthropic) | 90% de reducción en tokens de entrada en caché |
+| **Prompt caching** (Anthropic) | 90-97,5% de reducción en tokens de entrada en caché |
 | **Model tiering** | Haiku para lo simple → Sonnet estándar → Opus crítico |
 | **Batch API** | 50% de reducción vs realtime |
 | **Context compression** | Resumir, truncar, chunking semántico |
@@ -108,7 +108,7 @@ Priorizar: ahorro elevado × esfuerzo bajo × riesgo bajo.
 ## Recursos
 
 - [FinOps Foundation](https://www.finops.org/)
-- [Anthropic cost optimization](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching)
+- [Anthropic cost optimization](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [AWS Well-Architected - Cost Optimization Pillar](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html)
 - [OpenCost](https://www.opencost.io/) (coste Kubernetes)
-- [Anthropic costs docs](https://docs.anthropic.com/en/docs/about-claude/pricing)
+- [Anthropic costs docs](https://platform.claude.com/docs/en/about-claude/pricing)

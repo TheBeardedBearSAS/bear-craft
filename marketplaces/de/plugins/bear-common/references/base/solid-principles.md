@@ -351,6 +351,12 @@ Die Geschäftslogik ist von technischen Details isoliert
 
 ---
 
+## Pragmatische Architekturen (2026)
+
+Strikte Clean Architecture bleibt gültig, doch ein **Modular Monolith** (ein Deployment, entkoppelte Module) kombiniert mit **Vertical Slices pro Modul** ist eine gängige Alternative: Jedes Feature bündelt seine Schichten und begrenzt so den Kontext, den ein Entwickler oder ein KI-Agent lesen muss. SOLID gilt innerhalb jedes Slice.
+
+---
+
 ## Validierungs-Checkliste
 
 ### Vor jedem Commit
@@ -390,6 +396,6 @@ Die Geschäftslogik ist von technischen Details isoliert
 
 ---
 
-**Datum der letzten Aktualisierung:** 2025-01
-**Version:** 1.0.0
+**Datum der letzten Aktualisierung:** 2026-12
+**Version:** 1.1.0
 **Autor:** The Bearded Bear

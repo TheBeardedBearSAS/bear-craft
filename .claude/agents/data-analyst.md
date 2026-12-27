@@ -104,12 +104,12 @@ Avant toute query : quelle décision sera prise avec ce résultat ?
 - `@database-architect` — design de schéma
 - `@performance-auditor` — métriques système
 - `.claude/rules/14-multitenant.md` — isolation data par tenant
-- `/bear-common:daily-standup` — input data pour standup
+- `/bear-workflow:status --standup` — input data pour standup
 - Observability infra via `@devops-engineer`
 
 ## Ressources
 
-- [Mode Analytics SQL Tutorial](https://mode.com/sql-tutorial/)
+- [SQL Tutorial (ex-Mode)](https://www.thoughtspot.com/sql-tutorial)
 - [dbt Analytics Engineering Guide](https://www.getdbt.com/analytics-engineering/)
 - [Designing Data-Intensive Applications - Kleppmann](https://dataintensive.net/)
 - [Google HEART framework](https://research.google/pubs/pub36299/)

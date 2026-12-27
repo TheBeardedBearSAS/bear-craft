@@ -153,7 +153,7 @@ Nível alvo: AAA + Lighthouse 100/100
 | 3 | Item de nav 1 | Item de nav 1 | ✅ |
 | ... | ... | ... | ... |
 
-#### 2.4.7 Foco Visível (AA) / 2.4.11 Foco Aprimorado (AA)
+#### 2.4.7 Foco Visível (AA) / 2.4.11 Foco não obscurecido (mínimo) (AA) / 2.4.13 Aparência do foco (AAA)
 | Elemento | Contorno | Deslocamento | Proporção | Status |
 |----------|----------|--------------|-----------|--------|
 | Links | 2px solid | 2px | 3:1 | ✅ |

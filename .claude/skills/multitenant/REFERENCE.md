@@ -78,6 +78,9 @@ Tous les tenants partagent la même base de données et le même schéma. Isolat
 **Symfony (Doctrine) :**
 
 ```php
+use Doctrine\ORM\Mapping\ClassMetadata;
+use Doctrine\ORM\Query\Filter\SQLFilter;
+
 // Utiliser un filtre global Doctrine
 class TenantFilter extends SQLFilter
 {
@@ -95,7 +98,7 @@ class TenantFilter extends SQLFilter
 **Laravel :**
 
 ```php
-// Global scope
+// Global scope (en tête de fichier : use Illuminate\Database\Eloquent\Builder;)
 protected static function booted()
 {
     static::addGlobalScope('tenant', function (Builder $builder) {
@@ -142,7 +145,7 @@ database: app_prod
 
 ### Inconvénients
 
-- ❌ Limite de schémas par DB (PostgreSQL : ~10 000 max)
+- ❌ Catalogue PostgreSQL qui grossit avec le nombre de schémas et de tables (sauvegardes et migrations ralenties)
 - ❌ Migrations plus complexes (itérer sur tous les schémas)
 
 ### Implémentation
@@ -150,9 +153,19 @@ database: app_prod
 **Symfony (Doctrine) :**
 
 ```php
+use Doctrine\DBAL\Connection;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\HttpKernelInterface as RequestHandler;
+
 // Middleware pour switcher de schéma
 class TenantSchemaMiddleware
 {
+    public function __construct(
+        private Connection $connection,
+        private TenantRegistry $tenantRegistry,
+    ) {}
+
     public function process(Request $request, RequestHandler $handler): Response
     {
         // Tenant issu de l'identité authentifiée, puis lu dans un registre serveur
@@ -176,8 +189,10 @@ class TenantSchemaMiddleware
 
 ```php
 // Dynamic connection — $tenant vient du registre serveur, jamais de la requête brute
+// search_path et non schema : search_path est prioritaire, et une connexion pgsql qui le
+// définit déjà (défaut Laravel : 'public') ignorerait schema → écritures dans le mauvais schéma
 DB::purge('tenant');
-Config::set('database.connections.tenant.schema', $tenant->schemaName);
+Config::set('database.connections.tenant.search_path', $tenant->schemaName);
 DB::reconnect('tenant');
 ```
 
@@ -213,13 +228,17 @@ database: tenant_gamma_prod
 **Symfony (Doctrine) :**
 
 ```php
-// Connection pooling
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\DriverManager;
+
+// Une connexion par base de tenant
 class TenantConnectionFactory
 {
     public function getConnection(string $tenantId): Connection
     {
         // $tenantId : validé au préalable contre le registre des tenants
         $config = [
+            'driver' => 'pdo_pgsql', // obligatoire en DBAL 4
             'dbname' => "tenant_{$tenantId}_prod",
             'user' => 'app_user',
             'password' => getenv('DB_PASSWORD'),
@@ -236,7 +255,8 @@ class TenantConnectionFactory
 ```php
 // Multi-database config — $tenantId validé contre le registre des tenants
 Config::set("database.connections.tenant_{$tenantId}", [
-    'driver' => 'pgsql',
+    ...Config::get('database.connections.pgsql'), // driver et identifiants
+    'url' => null, // une URL primerait sur host et database
     'host' => "tenant-{$tenantId}.db.example.com",
     'database' => "tenant_{$tenantId}_prod",
 ]);
@@ -262,10 +282,20 @@ Au-delà de l'isolation par `tenant_id`, implémenter un contrôle d'accès fin 
 **Symfony :**
 
 ```php
+use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\Security\Core\Authorization\Voter\Vote;
+use Symfony\Component\Security\Core\Authorization\Voter\Voter;
+
 // Voter personnalisé
 class DocumentVoter extends Voter
 {
-    protected function voteOnAttribute(string $attribute, $subject, TokenInterface $token): bool
+    protected function supports(string $attribute, mixed $subject): bool
+    {
+        return $subject instanceof Document
+            && in_array($attribute, ['DOCUMENT_EDIT', 'DOCUMENT_DELETE'], true);
+    }
+
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
         $user = $token->getUser();
 
@@ -313,8 +343,10 @@ Chiffrer les champs sensibles (numéro de carte bancaire, données médicales) p
 **Symfony (ParagonIE Halite) :**
 
 ```php
-use ParagonIE\Halite\Symmetric\Crypto;
 use ParagonIE\Halite\KeyFactory;
+use ParagonIE\Halite\Symmetric\Crypto;
+use ParagonIE\Halite\Symmetric\EncryptionKey;
+use ParagonIE\HiddenString\HiddenString;
 
 class EncryptedField
 {
@@ -372,9 +404,10 @@ echo $user->credit_card;  // Déchiffré automatiquement
 **Exemple :**
 
 ```php
-// Test Symfony
+// Test Symfony (WebTestCase)
 public function testTenantIsolation(): void
 {
+    $client = static::createClient();
     $tenantA = $this->createTenant('acme');
     $tenantB = $this->createTenant('beta');
 
@@ -382,9 +415,10 @@ public function testTenantIsolation(): void
     $documentB = $this->createDocument($tenantB, 'Secret Beta');
 
     // User de tenantA ne peut pas voir documentB
-    $this->loginAs($tenantA->getUser());
-    $response = $this->get("/documents/{$documentB->getId()}");
-    $this->assertResponseStatusCodeSame(403);
+    $client->loginUser($tenantA->getUser());
+    $client->request('GET', "/documents/{$documentB->getId()}");
+    // 404 et non 403 : ne pas révéler que la ressource d'un autre tenant existe
+    $this->assertResponseStatusCodeSame(404);
 }
 ```
 

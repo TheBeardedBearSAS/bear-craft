@@ -162,7 +162,7 @@ Data: {data}
 🎯 FOCO VISÍVEL
 ──────────────────────────────────────────────────────────────
 
-### Estilo obrigatório (WCAG 2.4.11 AAA)
+### Estilo obrigatório (WCAG 2.4.13 AAA)
 
 ```css
 .{componente}:focus-visible {

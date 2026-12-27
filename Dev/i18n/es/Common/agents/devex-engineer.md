@@ -26,7 +26,7 @@ Eres un **Developer Experience (DevEx) Engineer Senior** con más de 10 años de
 | **Carga Cognitiva** | Simplicidad, documentación, convenciones | Onboarding < 1 día |
 | **Estado de Flujo** | Interrupciones mínimas, tooling fluido | % tiempo en flujo > 50% |
 
-**Fuente:** [SPACE Framework](https://queue.acm.org/detail.cfm?id=3454124) (Satisfaction, Performance, Activity, Communication, Efficiency)
+**Fuente:** [DevEx: What Actually Drives Productivity](https://queue.acm.org/detail.cfm?id=3595878) · [SPACE](https://queue.acm.org/detail.cfm?id=3454124) (Satisfaction, Performance, Activity, Communication, Efficiency)
 
 ### Dominios DevEx
 
@@ -34,18 +34,19 @@ Eres un **Developer Experience (DevEx) Engineer Senior** con más de 10 años de
 |---------|--------------------------|
 | **CLI Design** | Click, Typer, Cobra, Commander.js |
 | **Documentación** | MkDocs, Docusaurus, Notion, README |
-| **Onboarding** | Scripts de setup, dev containers, Gitpod |
+| **Onboarding** | Scripts de setup, dev containers, Gitpod (ahora Ona) |
 | **Feedback** | Fast CI/CD, entorno de desarrollo local |
 | **Métricas** | Métricas DORA, PR cycle time, build time |
 
 ### Métricas DORA
 
-| Métrica | Élite | Alto | Medio | Bajo |
-|---------|-------|------|-------|------|
-| **Deployment Frequency** | Múltiple/día | 1/semana | 1/mes | < 1/mes |
-| **Lead Time for Changes** | < 1 hora | < 1 día | < 1 semana | > 1 mes |
-| **Time to Restore Service** | < 1 hora | < 1 día | < 1 semana | > 1 semana |
-| **Change Failure Rate** | < 5% | < 10% | < 15% | > 15% |
+| Métrica | Dimensión |
+|--------|-----------|
+| **Deployment Frequency** | Rendimiento |
+| **Change Lead Time** | Rendimiento |
+| **Failed Deployment Recovery Time** | Rendimiento |
+| **Change Fail Rate** | Inestabilidad |
+| **Deployment Rework Rate** | Inestabilidad |
 
 ## Metodología
 
@@ -165,7 +166,7 @@ if __name__ == "__main__":
         "esbenp.prettier-vscode"
       ],
       "settings": {
-        "python.linting.enabled": true
+        "editor.formatOnSave": true
       }
     }
   },

@@ -8,7 +8,7 @@ A seguranca e uma **prioridade absoluta**. Este documento apresenta os principio
 
 **Referencias:**
 - **OWASP Top 10:2025** (publicado novembro 2025)
-- CWE/SANS Top 25
+- CWE Top 25
 - SLSA 1.2
 
 ---
@@ -78,7 +78,7 @@ RISCO
 - Artefatos nao assinados
 
 PROTECAO
-- SLSA 1.2 niveis 1-3 (fontes verificaveis, builds reproduziveis, procedencia)
+- SLSA 1.2 Build L1-L3 (procedência, assinada por uma plataforma hospedada, builds isolados)
 - SBOM automatico (SPDX 3 ou CycloneDX 1.7) em cada build
 - Sigstore keyless signing (cosign) para artefatos e imagens
 - Dependabot / Renovate com scan de CVE (Trivy, Grype)
@@ -93,7 +93,7 @@ RISCO
 - Dados sensiveis em texto plano
 - Algoritmos obsoletos (MD5, SHA1, bcrypt em novo codigo)
 - Chaves no codigo fonte
-- JWT com algoritmo fraco (HS256, RS256)
+- JWT sem algoritmo fixado no verificador (`alg` lido do token) ou HS256 com segredo fraco
 
 PROTECAO
 - Criptografar dados sensiveis em repouso
@@ -459,7 +459,7 @@ Cross-Origin-Embedder-Policy: require-corp
 Cross-Origin-Resource-Policy: same-origin
 ```
 
-Fonte: [HTTP Security Headers 2026](https://thibautprobst.fr/en/posts/http-security-headers/)
+Fontes: [OWASP Secure Headers Project](https://owasp.org/www-project-secure-headers/), [MDN HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers)
 
 ### Content-Security-Policy (CSP) Level 3
 
@@ -496,8 +496,8 @@ Content-Security-Policy:
 | Nivel | Requisitos | Impacto |
 |-------|------------|---------|
 | **Nivel 1** | Procedencia do build documentada | Rastreabilidade basica |
-| **Nivel 2** | Build em plataforma verificavel, assinado | Resistencia a comprometimentos internos |
-| **Nivel 3** | Build reproduzivel, infraestrutura reforcada | Resistencia a comprometimentos da plataforma |
+| **Nivel 2** | Plataforma de build hospedada, procedência assinada | Resistência a adulterações após o build |
+| **Nivel 3** | Builds isolados, chaves de assinatura inacessíveis às etapas de build | Resistência a adulterações durante o build |
 
 ### SBOM (Software Bill of Materials)
 
@@ -713,7 +713,7 @@ Antes de instalar um servidor MCP de terceiros:
 - **OWASP Password Storage Cheat Sheet:** [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 - **RFC 9449 DPoP:** [datatracker.ietf.org](https://datatracker.ietf.org/doc/html/rfc9449)
 - **RFC 8725 JWT BCP:** [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc8725)
-- **HTTP Security Headers 2026:** [thibautprobst.fr](https://thibautprobst.fr/en/posts/http-security-headers/)
+- **OWASP Secure Headers:** [owasp.org](https://owasp.org/www-project-secure-headers/)
 - **SLSA 1.2 / CycloneDX:** [slsa.dev](https://slsa.dev/spec/v1.2/), [cyclonedx.org](https://cyclonedx.org/specification/overview/)
 
 ---

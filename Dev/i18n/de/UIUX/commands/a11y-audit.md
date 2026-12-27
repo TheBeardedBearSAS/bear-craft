@@ -153,7 +153,7 @@ Zielstufe: AAA + Lighthouse 100/100
 | 3 | Navigationselement 1 | Navigationselement 1 | ✅ |
 | ... | ... | ... | ... |
 
-#### 2.4.7 Fokus sichtbar (AA) / 2.4.11 Fokus (Verbessert) (AA)
+#### 2.4.7 Fokus sichtbar (AA) / 2.4.11 Fokus nicht verdeckt (Minimum) (AA) / 2.4.13 Fokus-Erscheinungsbild (AAA)
 | Element | Umriss | Versatz | Verhältnis | Status |
 |---------|--------|---------|------------|--------|
 | Links | 2px solid | 2px | 3:1 | ✅ |

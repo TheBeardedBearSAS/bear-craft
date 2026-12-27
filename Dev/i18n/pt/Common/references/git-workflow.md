@@ -147,7 +147,7 @@ git commit -m "fix bug"
 # Sem tipo
 git commit -m "add new feature"
 
-# Sem scope
+# Vago demais (o scope é opcional)
 git commit -m "feat: stuff"
 
 # Muito longo (> 72 chars)

@@ -1,8 +1,8 @@
 # Security Review Checkliste
 
-## OWASP Top 10 (2021)
+## OWASP Top 10 (2025)
 
-### A01:2021 - Broken Access Control
+### A01:2025 - Broken Access Control
 
 - [ ] Autorisierungsprüfung bei jedem Endpoint
 - [ ] Kein direkter Objektzugriff per ID ohne Überprüfung
@@ -10,17 +10,39 @@
 - [ ] JWT-Tokens serverseitig validiert
 - [ ] Prinzip der geringsten Privilegien angewendet
 - [ ] Keine Privilege Escalation möglich
+- [ ] URLs serverseitig validiert
+- [ ] Whitelist erlaubter Domains
+- [ ] Kein Zugriff auf Cloud-Metadaten
+- [ ] Kontrollierte DNS-Auflösung
 
-### A02:2021 - Cryptographic Failures
+### A02:2025 - Security Misconfiguration
+
+- [ ] Security-Header konfiguriert (CSP, HSTS, X-Frame-Options)
+- [ ] Debug-Modus in Produktion deaktiviert
+- [ ] Generische Fehler in Produktion (keine Stack Traces)
+- [ ] Restriktive Dateiberechtigungen
+- [ ] Ungenutzte Dienste deaktiviert
+
+### A03:2025 - Software Supply Chain Failures
+
+- [ ] Dependency-Audit durchgeführt (npm audit, safety check)
+- [ ] Keine bekannten kritischen Schwachstellen
+- [ ] Dependencies aktuell
+- [ ] Package-Quellen überprüft
+- [ ] Lockfile vorhanden und aktuell
+- [ ] SBOM bei jedem Build erzeugt (CycloneDX 1.7 oder SPDX 3)
+- [ ] CI/CD gehärtet: geschützte Branches, Funktionstrennung, signierte Artefakte
+
+### A04:2025 - Cryptographic Failures
 
 - [ ] Sensible Daten im Ruhezustand verschlüsselt
 - [ ] Sensible Daten bei Übertragung verschlüsselt (HTTPS)
 - [ ] Aktuelle Verschlüsselungsalgorithmen (kein MD5, SHA1)
 - [ ] Verschlüsselungsschlüssel sicher gespeichert
-- [ ] Passwörter mit bcrypt/argon2 gehasht
+- [ ] Passwörter mit Argon2id gehasht (bcrypt nur als Legacy-Fallback)
 - [ ] Keine Secrets im Quellcode
 
-### A03:2021 - Injection
+### A05:2025 - Injection
 
 - [ ] Parametrisierte SQL-Queries (Prepared Statements)
 - [ ] Input-Validierung und -Bereinigung
@@ -29,41 +51,23 @@
 - [ ] LDAP/XML/OS-Injection überprüft
 - [ ] HTTP-Header bereinigt
 
-### A04:2021 - Insecure Design
+### A06:2025 - Insecure Design
 
 - [ ] Threat Modeling durchgeführt
 - [ ] Rate Limiting implementiert
 - [ ] Ressourcenlimits definiert
-- [ ] Sicher scheitern (keine Daten bei Fehler offengelegt)
 - [ ] Defense in Depth angewendet
 
-### A05:2021 - Security Misconfiguration
+### A07:2025 - Authentication Failures
 
-- [ ] Security-Header konfiguriert (CSP, HSTS, X-Frame-Options)
-- [ ] Debug-Modus in Produktion deaktiviert
-- [ ] Generische Fehler in Produktion (keine Stack Traces)
-- [ ] Restriktive Dateiberechtigungen
-- [ ] Ungenutzte Dienste deaktiviert
-- [ ] Aktuelle Dependency-Versionen
-
-### A06:2021 - Vulnerable Components
-
-- [ ] Dependency-Audit durchgeführt (npm audit, safety check)
-- [ ] Keine bekannten kritischen Schwachstellen
-- [ ] Dependencies aktuell
-- [ ] Package-Quellen überprüft
-- [ ] Lockfile vorhanden und aktuell
-
-### A07:2021 - Authentication Failures
-
-- [ ] Robuste Passwort-Policy (12+ Zeichen, Komplexität)
+- [ ] Passwortrichtlinie: mindestens 15 Zeichen (8 mit MFA), keine Zusammensetzungsregeln, Sperrliste kompromittierter Passwörter
 - [ ] Brute-Force-Schutz
 - [ ] MFA verfügbar/verpflichtend für Admins
 - [ ] Session nach Logout invalidiert
 - [ ] Tokens mit angemessener Ablaufzeit
 - [ ] Keine Standard-Credentials
 
-### A08:2021 - Software and Data Integrity Failures
+### A08:2025 - Software or Data Integrity Failures
 
 - [ ] CI/CD-Pipeline-Integrität überprüft
 - [ ] Package-Signaturen überprüft
@@ -71,7 +75,7 @@
 - [ ] SRI (Subresource Integrity) für CDNs
 - [ ] Sichere automatische Updates
 
-### A09:2021 - Security Logging Failures
+### A09:2025 - Security Logging and Alerting Failures
 
 - [ ] Sicherheitsereignisse geloggt (Login, Fehler, Zugriff)
 - [ ] Logs gegen Modifikation geschützt
@@ -79,12 +83,12 @@
 - [ ] Alerts bei verdächtigen Ereignissen
 - [ ] Konforme Log-Aufbewahrung
 
-### A10:2021 - Server-Side Request Forgery (SSRF)
+### A10:2025 - Mishandling of Exceptional Conditions
 
-- [ ] URLs serverseitig validiert
-- [ ] Whitelist erlaubter Domains
-- [ ] Kein Zugriff auf Cloud-Metadaten
-- [ ] Kontrollierte DNS-Auflösung
+- [ ] Sicher scheitern (keine Daten bei Fehler offengelegt)
+- [ ] Fehler dort behandelt, wo sie auftreten; globaler Exception-Handler als Sicherheitsnetz
+- [ ] Transaktion bei Fehlern zurückgerollt (fail closed)
+- [ ] Anormale Eingaben und Zustände getestet
 
 ---
 

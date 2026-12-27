@@ -8,7 +8,7 @@ Security is an **absolute priority**. This document presents the general securit
 
 **References:**
 - **OWASP Top 10:2025** (published November 2025)
-- CWE/SANS Top 25
+- CWE Top 25
 - SLSA 1.2
 
 ---
@@ -78,7 +78,7 @@ RISK
 - Unsigned artifacts
 
 PROTECTION
-- SLSA 1.2 levels 1-3 (verifiable sources, reproducible builds, provenance)
+- SLSA 1.2 Build L1-L3 (provenance, signed by a hosted platform, isolated builds)
 - Automatic SBOM (SPDX 3 or CycloneDX 1.7) on every build
 - Sigstore keyless signing (cosign) for artifacts and images
 - Dependabot / Renovate with CVE scanning (Trivy, Grype)
@@ -93,7 +93,7 @@ RISK
 - Sensitive data in plain text
 - Obsolete algorithms (MD5, SHA1, bcrypt in new code)
 - Keys in source code
-- JWT with weak algorithm (HS256, RS256)
+- JWT with an unpinned algorithm (`alg` read from the token) or HS256 with a weak secret
 
 PROTECTION
 - Encrypt sensitive data at rest
@@ -459,7 +459,7 @@ Cross-Origin-Embedder-Policy: require-corp
 Cross-Origin-Resource-Policy: same-origin
 ```
 
-Source: [HTTP Security Headers 2026](https://thibautprobst.fr/en/posts/http-security-headers/)
+Sources: [OWASP Secure Headers Project](https://owasp.org/www-project-secure-headers/), [MDN HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers)
 
 ### Content-Security-Policy (CSP) Level 3
 
@@ -496,8 +496,8 @@ Content-Security-Policy:
 | Level | Requirements | Impact |
 |-------|-------------|--------|
 | **Level 1** | Documented build provenance | Basic traceability |
-| **Level 2** | Build on verifiable platform, signed | Resistance to internal compromises |
-| **Level 3** | Reproducible build, hardened infrastructure | Resistance to platform compromises |
+| **Level 2** | Hosted build platform, signed provenance | Resistance to tampering after the build |
+| **Level 3** | Isolated builds, signing keys out of reach of build steps | Resistance to tampering during the build |
 
 ### SBOM (Software Bill of Materials)
 
@@ -715,7 +715,7 @@ Use Claude Code hooks to block dangerous patterns.
 - **OWASP Password Storage Cheat Sheet:** [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 - **RFC 9449 DPoP:** [datatracker.ietf.org](https://datatracker.ietf.org/doc/html/rfc9449)
 - **RFC 8725 JWT BCP:** [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc8725)
-- **HTTP Security Headers 2026:** [thibautprobst.fr](https://thibautprobst.fr/en/posts/http-security-headers/)
+- **OWASP Secure Headers:** [owasp.org](https://owasp.org/www-project-secure-headers/)
 - **SLSA 1.2 / CycloneDX:** [slsa.dev](https://slsa.dev/spec/v1.2/), [cyclonedx.org](https://cyclonedx.org/specification/overview/)
 
 ---
