@@ -37,6 +37,9 @@ open_app() {
     console.log(Object.values(devices).flat().filter((d) => d.name.startsWith("iPhone")).pop().udid)')"
   xcrun simctl boot "$udid" || true
   xcrun simctl bootstatus "$udid" -b >/dev/null
+  # enrolls a fingerprint or a face, otherwise biometrics are never available
+  xcrun simctl spawn "$udid" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1
+  xcrun simctl spawn "$udid" notifyutil -p com.apple.BiometricKit.enrollmentChanged
   xcrun simctl install "$udid" "$app"
   xcrun simctl launch "$udid" "$id"
   sleep 30
@@ -81,16 +84,20 @@ import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { createMMKV } from 'react-native-mmkv';
 import { AnimatedBox } from './components/AnimatedBox';
-import { isSupported } from './src/native/Biometrics';
+import { NativeBiometrics } from './src/native/Biometrics/NativeModule';
 
 const storage = createMMKV();
 storage.set('check', 'mmkv-ok');
 
 export default function App() {
   const [biometrics, setBiometrics] = useState('...');
+  const [error, setError] = useState<Error>();
   useEffect(() => {
-    isSupported().then((v) => setBiometrics(String(v)));
+    // Direct call: isSupported() of the example turns every error into false.
+    (async () => setBiometrics(String(await NativeBiometrics.isSupported())))().catch(setError);
   }, []);
+  // closes the application, so that the check fails
+  if (error) throw error;
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Text>{`${storage.getString('check')} biometrics=${biometrics}`}</Text>
