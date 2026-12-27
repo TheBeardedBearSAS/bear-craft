@@ -2,7 +2,7 @@
 
 `marketplaces/<lang>/plugins/bear-<namespace>/` is **generated** — do not edit it by hand. The generator is
 [`scripts/generate-plugins.mjs`](../../scripts/generate-plugins.mjs); this folder only keeps the plugin icon
-(`icon.png`, the logo; `icon-256.png` is the 256 px copy shipped in each plugin to keep the npm package small) copied into every plugin.
+(`icon.png`, the logo; `icon-128.png` is the 128 px copy shipped in each plugin to keep the npm package small) copied into every plugin.
 
 ```bash
 npm run plugins:generate    # or: make plugin-export-all  (regenerates the 5 language marketplaces and the root marketplace)

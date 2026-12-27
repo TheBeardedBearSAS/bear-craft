@@ -31,7 +31,7 @@ import { byCodeUnit, descriptionFromFrontmatter, trimTrailingPathPunctuation } f
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MARKETPLACE = path.join(ROOT, '.claude-plugin', 'marketplace.json');
-const ICON_SRC = path.join(ROOT, 'Tools', 'PluginExport', 'icon-256.png');
+const ICON_SRC = path.join(ROOT, 'Tools', 'PluginExport', 'icon-128.png');
 const HOOKS_SRC = path.join(ROOT, 'Dev', 'i18n', 'base', 'Common', 'hooks');
 const REPO_URL = 'https://github.com/TheBeardedBearSAS/bear-craft';
 const AUTHOR = { name: 'The Bearded Bear', url: 'https://the-bearded-bear.com' };
