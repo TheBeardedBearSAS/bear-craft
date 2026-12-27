@@ -16,6 +16,8 @@ readonly EXTRACT="$REPO/scripts/mobile/extract-doc-blocks.mjs"
 
 # tauri-cli only accepts true/false
 export CI=true
+# packages are only unpacked: none of them needs its install scripts here
+export npm_config_ignore_scripts=true
 
 step() { printf '\n==> %s\n' "$*"; }
 
@@ -104,11 +106,13 @@ check_reactnative() {
   dir="$(fresh_dir reactnative)"
   cd "$dir"
   step "Expo SDK ${EXPO_SDK} application"
-  npx --yes create-expo-app@5 my-app --template "blank-typescript@sdk-${EXPO_SDK}"
+  npm install --ignore-scripts --prefix "$dir/tools" create-expo-app@5 expo-doctor
+  export PATH="$PWD/my-app/node_modules/.bin:$dir/tools/node_modules/.bin:$PATH"
+  create-expo-app my-app --template "blank-typescript@sdk-${EXPO_SDK}"
   cd my-app
-  npx expo install react-native-reanimated react-native-worklets
-  npm install react-native-mmkv react-native-nitro-modules
-  npm install --save-dev @types/jest
+  expo install react-native-reanimated react-native-worklets
+  npm install --ignore-scripts react-native-mmkv react-native-nitro-modules
+  npm install --ignore-scripts --save-dev @types/jest
   node -e '
     const fs = require("fs");
     const p = require("./package.json");
@@ -117,15 +121,15 @@ check_reactnative() {
   '
 
   step "expo prebuild -p ios"
-  npx expo prebuild -p ios --no-install
+  expo prebuild -p ios --no-install
 
   app="$(basename ios/*.xcodeproj .xcodeproj)"
   ios_dir="ios/$app"
 
   step "documented native module and animation"
   write_reactnative_sources "$app"
-  npx tsc --noEmit
-  npx expo-doctor
+  tsc --noEmit --types jest
+  expo-doctor
   printf '\n#import "Biometrics-Bridging-Header.h"\n' >>"$ios_dir/$app-Bridging-Header.h"
   export GEM_HOME="$dir/gems"
   gem install --no-document xcodeproj
@@ -189,9 +193,9 @@ check_tauri() {
   npm create tauri-app@4 -- my-app --template vanilla-ts --manager npm \
     --identifier com.company.myapp --yes
   cd my-app
-  npm install
-  npm install --save-dev "@tauri-apps/cli@~${TAURI_VERSION}"
-  npm install "@tauri-apps/api@~${TAURI_VERSION}"
+  npm install --ignore-scripts
+  npm install --ignore-scripts --save-dev "@tauri-apps/cli@~${TAURI_VERSION}"
+  npm install --ignore-scripts "@tauri-apps/api@~${TAURI_VERSION}"
   (cd src-tauri && cargo add "tauri@~${TAURI_VERSION}" thiserror log)
   write_tauri_sources
 

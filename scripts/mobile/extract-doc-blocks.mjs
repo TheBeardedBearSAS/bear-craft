@@ -10,15 +10,19 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const BLOCK = /^```\w+\n(\/\/ (\S+\/\S+\.\w+)[^\n]*\n.*?)^```$/gms;
+const PATH_COMMENT = /^\/\/ ([^\s/]+\/\S+)/;
 
 export function extractBlocks(markdown, values = {}) {
   const fill = (text) =>
     Object.entries(values).reduce((out, [key, value]) => out.replaceAll(`{${key}}`, value), text);
   const files = new Map();
-  for (const [, code, path] of markdown.matchAll(BLOCK)) {
-    const target = fill(path);
-    files.set(target, (files.get(target) ?? '') + fill(code));
+  // Fences alternate between text and code: the odd parts are the blocks.
+  const blocks = markdown.split(/^```/m).filter((_, index) => index % 2 === 1);
+  for (const block of blocks) {
+    const code = block.slice(block.indexOf('\n') + 1);
+    const path = PATH_COMMENT.exec(code)?.[1];
+    if (!path) continue;
+    files.set(fill(path), (files.get(fill(path)) ?? '') + fill(code));
   }
   return files;
 }
