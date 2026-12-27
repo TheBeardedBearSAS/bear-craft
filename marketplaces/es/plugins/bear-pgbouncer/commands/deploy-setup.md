@@ -19,9 +19,9 @@ Example: `/bear-pgbouncer:deploy-setup "Production web app" method:kubernetes-st
 
 ## Plan Mode
 
-> **Plan mode es obligatorio.** Antes de ejecutar, Claude activa plan mode para analizar el entorno objetivo, proponer una estrategia de despliegue y esperar la validacion.
+> **Plan mode es obligatorio.** Antes de ejecutar, Claude activa plan mode para analizar el entorno objetivo, proponer una estrategia de despliegue y esperar la validación.
 
-## MISION
+## MISIÓN
 
 ### Paso 1: Analizar Entorno
 
@@ -33,7 +33,7 @@ PGBOUNCER DEPLOY SETUP
 Proyecto: {name}
 
 ──────────────────────────────────────────────────────────────
-DETECCION DE ENTORNO
+DETECCIÓN DE ENTORNO
 ──────────────────────────────────────────────────────────────
 
 | Componente | Detectado | Detalles |
@@ -42,7 +42,7 @@ DETECCION DE ENTORNO
 | Objetivo de despliegue | {Docker/K8s/systemd} | {detalles} |
 | PgBouncer existente | {si/no} | {version} |
 | Red | {topologia} | {privada/publica} |
-| Gestion de secretos | {metodo} | {K8s Secrets/Vault/env} |
+| Gestión de secretos | {metodo} | {K8s Secrets/Vault/env} |
 ```
 
 ### Paso 2: Elegir Estrategia de Despliegue
@@ -52,34 +52,34 @@ DETECCION DE ENTORNO
 ESTRATEGIA DE DESPLIEGUE
 ──────────────────────────────────────────────────────────────
 
-Metodo: {Docker Compose / K8s Standalone / K8s Sidecar / Systemd}
-HA: {Active-passive / Multiples replicas / Instancia unica}
+Método: {Docker Compose / K8s Standalone / K8s Sidecar / Systemd}
+HA: {Active-passive / Multiples replicas / Instancia única}
 Imagen: edoburu/pgbouncer:v1.26.2-p0
 
-| Decision | Eleccion | Justificacion |
+| Decisión | Elección | Justificación |
 |----------|----------|---------------|
-| Metodo de despliegue | {method} | {reason} |
+| Método de despliegue | {method} | {reason} |
 | Replicas | {count} | {reason} |
 | Health check | {pg_isready / TCP} | {reason} |
-| Gestion de config | {ConfigMap/env/file} | {reason} |
+| Gestión de config | {ConfigMap/env/file} | {reason} |
 ```
 
 ### Paso 3: Generar Archivos de Despliegue
 
-Generar todos los archivos de configuracion de despliegue:
-- Definicion de servicio Docker Compose (si Docker)
+Generar todos los archivos de configuración de despliegue:
+- Definición de servicio Docker Compose (si Docker)
 - Manifiestos de Kubernetes: Deployment, Service, ConfigMap, Secret (si K8s)
 - Archivo unit systemd (si bare metal)
-- Configuracion pgbouncer.ini
+- Configuración pgbouncer.ini
 - Script de health check
-- Script de reload para cambios de configuracion sin tiempo de inactividad
+- Script de reload para cambios de configuración sin tiempo de inactividad
 
 ### Paso 4: Generar Health Check
 
-Generar configuracion de health check apropiada para el objetivo de despliegue:
-- Docker: instruccion HEALTHCHECK
+Generar configuración de health check apropiada para el objetivo de despliegue:
+- Docker: instrucción HEALTHCHECK
 - Kubernetes: livenessProbe + readinessProbe
-- Systemd: verificacion ExecStartPost
+- Systemd: verificación ExecStartPost
 
 ### Paso 5: Generar Script de Reload
 
@@ -101,18 +101,18 @@ INFORME DE SETUP
 ARCHIVOS CREADOS
 ──────────────────────────────────────────────────────────────
 
-| Archivo | Descripcion |
+| Archivo | Descripción |
 |---------|-------------|
 | {file} | {description} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASOS
+PRÓXIMOS PASOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Configurar credenciales de base de datos en secrets
 2. [ ] Desplegar PgBouncer al entorno objetivo
 3. [ ] Verificar que los health checks pasan
-4. [ ] Actualizar DATABASE_URL de la aplicacion para apuntar a PgBouncer
+4. [ ] Actualizar DATABASE_URL de la aplicación para apuntar a PgBouncer
 5. [ ] Auditar seguridad con /bear-pgbouncer:security-audit
 6. [ ] Configurar monitoreo con /bear-pgbouncer:optimize
 ```

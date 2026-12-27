@@ -119,7 +119,7 @@ ansible target-host -m ansible.builtin.debug \
 ```ini
 # ansible.cfg -- Connection tuning
 [ssh_connection]
-ssh_args = -o ControlMaster=auto -o ControlPersist=60s -o StrictHostKeyChecking=accept-new
+ssh_args = -o ControlMaster=auto -o ControlPersist=60s
 pipelining = True
 retries = 3
 timeout = 30

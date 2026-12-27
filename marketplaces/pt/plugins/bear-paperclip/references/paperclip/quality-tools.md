@@ -1,20 +1,20 @@
 # Ferramentas de Qualidade — Paperclip
 
-Analise estatica, verificacao de tipos, e gates CI que mantem contribuicoes Paperclip saudaveis.
+Análise estática, verificação de tipos, e gates CI que mantém contribuições Paperclip saudáveis.
 
-## Ferramentas Obrigatorias
+## Ferramentas Obrigatórias
 
 | Ferramenta | Proposito | Gate |
 |---|---|---|
-| `tsc --noEmit` | Correcao de tipos | Falhar CI em erro |
+| `tsc --noEmit` | Correção de tipos | Falhar CI em erro |
 | ESLint flat config | Lint (regras tipadas) | Falhar CI em erro, warnings permitidos ≤ 0 |
-| Prettier | Formatacao | Falhar CI em diff |
+| Prettier | Formatação | Falhar CI em diff |
 | Vitest + v8 coverage | Testes + cobertura | Falhar CI abaixo dos thresholds |
 | knip | Dead code / exports nao usados | Warn em CI, corrigir antes release |
-| `pnpm audit` (high/critical) | Deps vulneraveis | Falhar CI em high / critical |
+| `pnpm audit` (high/critical) | Deps vulneráveis | Falhar CI em high / critical |
 | commitlint | Conventional Commits | Falhar CI em commit ruim |
 
-Opcional mas recomendado: **Stryker** mutation testing em modulos core (agents, approvals, costs) — meta mutation score ≥ 70%.
+Opcional mas recomendado: **Stryker** mutation testing em módulos core (agents, approvals, costs) — meta mutation score ≥ 70%.
 
 ---
 
@@ -22,7 +22,7 @@ Opcional mas recomendado: **Stryker** mutation testing em modulos core (agents, 
 
 Fonte: plugin SonarJS ou `eslint-plugin-sonarjs`.
 
-- Limite funcao: **< 10** (warn em 8).
+- Limite função: **< 10** (warn em 8).
 - Limite arquivo: **< 200** (warn em 150).
 
 Acima do limite → refatorar, nao silenciar.
@@ -46,7 +46,7 @@ Baseline `tsconfig.base.json` deve manter estes ON:
 
 ---
 
-## ESLint — Regras Inegociaveis
+## ESLint — Regras Inegociáveis
 
 ```js
 rules: {
@@ -96,10 +96,10 @@ Meta por modulo (mais estrito): agents, approvals, costs, adapters → 90%.
 
 ---
 
-## Higiene de Dependencias
+## Higiene de Dependências
 
 - `pnpm up -iL` semanalmente (patch/minor apenas sem PR review).
-- Bumps major = PR dedicado com notas de migracao.
+- Bumps major = PR dedicado com notas de migração.
 - Renovate ou Dependabot configurado com PRs agrupados.
 - Drift peer-dep rejeitado (`pnpm install` deve estar limpo).
 
@@ -109,12 +109,12 @@ Meta por modulo (mais estrito): agents, approvals, costs, adapters → 90%.
 
 Antes de cortar um release:
 
-- [ ] `pnpm ci` verde em main nos ultimos 10 commits
+- [ ] `pnpm ci` verde em main nos últimos 10 commits
 - [ ] Sem `TODO: remove before release` no diff
 - [ ] CHANGELOG atualizado (Keep a Changelog)
 - [ ] Os testes de todos os adaptadores entregues passam
-- [ ] `pnpm audit` limpo no nivel `high`
-- [ ] Guia de migracao escrito se qualquer migracao DB ou break API
+- [ ] `pnpm audit` limpo no nível `high`
+- [ ] Guia de migração escrito se qualquer migração DB ou break API
 
 ---
 
@@ -123,10 +123,10 @@ Antes de cortar um release:
 - [ ] ESLint flat config com strict-type-checked
 - [ ] `tsc --noEmit` passa nos workspaces
 - [ ] Thresholds de cobertura forcados em CI
-- [ ] Relatorios knip resolvidos antes release
+- [ ] Relatórios knip resolvidos antes release
 - [ ] `pnpm audit` verde em `high`
 - [ ] Commitlint habilitado
 
 ---
 
-**Ultima atualizacao:** 2026-04 | **Versao:** 1.0.0 | **Autor:** The Bearded Bear
+**Ultima atualização:** 2026-04 | **Versão:** 1.0.0 | **Autor:** The Bearded Bear

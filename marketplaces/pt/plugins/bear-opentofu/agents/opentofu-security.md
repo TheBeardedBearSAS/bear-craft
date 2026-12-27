@@ -57,6 +57,11 @@ tofu state pull | head -20
 
 ```hcl
 # PBKDF2 passphrase-based encryption
+variable "state_passphrase" {
+  type      = string
+  sensitive = true # definir TF_VAR_state_passphrase (mínimo de 16 caracteres)
+}
+
 terraform {
   encryption {
     key_provider "pbkdf2" "default" {
@@ -133,17 +138,25 @@ resource "aws_db_instance" "main" {
 # policy/enforce_encryption.rego
 package opentofu.policy
 
+# provider AWS v4+: a criptografia é um recurso separado, lido nas referências da configuração
 deny contains msg if {
-  resource := input.planned_values.root_module.resources[_]
+  resource := input.configuration.root_module.resources[_]
   resource.type == "aws_s3_bucket"
-  not resource.values.server_side_encryption_configuration
+  not bucket_encrypted(resource.address)
   msg := sprintf("S3 bucket '%s' must have encryption enabled", [resource.name])
+}
+
+bucket_encrypted(address) if {
+  sse := input.configuration.root_module.resources[_]
+  sse.type == "aws_s3_bucket_server_side_encryption_configuration"
+  sse.expressions.bucket.references[_] == address
 }
 
 deny contains msg if {
   resource := input.planned_values.root_module.resources[_]
   resource.type == "aws_db_instance"
-  not resource.values.storage_encrypted
+  # em Rego, null é avaliado como verdadeiro: comparar com true
+  not resource.values.storage_encrypted == true
   msg := sprintf("RDS instance '%s' must have storage encryption", [resource.name])
 }
 

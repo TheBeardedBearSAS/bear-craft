@@ -154,9 +154,12 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
+      - run: composer install --no-progress   # the tests container runs vendor/bin/phpunit
       - run: npx wp-scripts lint-js && npx wp-scripts test-unit-js
+      - run: npm run build                    # E2E needs the built blocks
       - run: npx wp-env start
       - run: npx wp-env run tests-cli --env-cwd=wp-content/plugins/my-plugin vendor/bin/phpunit
+      - run: npx wp-env reset tests           # PHPUnit reinstalls the tests site: plugins end up inactive
       - run: npx playwright install --with-deps chromium && npx playwright test
 ```
 

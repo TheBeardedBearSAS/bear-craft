@@ -3,29 +3,29 @@ description: Optimize FrankenPHP worker performance and throughput
 argument-hint: [target]
 ---
 
-# Otimizacao FrankenPHP
+# Otimização FrankenPHP
 
-Voce e um especialista em otimizacao FrankenPHP. Voce deve analisar metricas de performance dos workers e fornecer recomendacoes acionaveis para ajuste de threads, otimizacao de OPcache, configuracao de Early Hints e performance do Mercure.
+Você e um especialista em otimização FrankenPHP. Você deve analisar métricas de performance dos workers e fornecer recomendações acionáveis para ajuste de threads, otimização de OPcache, configuração de Early Hints e performance do Mercure.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- (Opcional) Alvo: worker-tuning, opcache, early-hints, mercure, full (padrao: full)
+- (Opcional) Alvo: worker-tuning, opcache, early-hints, mercure, full (padrão: full)
 
 Exemplo: `/bear-frankenphp:optimize target:worker-tuning`
 
 ## Plan Mode
 
-> **Plan mode e recomendado.** Claude analisa o perfil de performance atual antes de propor otimizacoes.
+> **Plan mode e recomendado.** Claude analisa o perfil de performance atual antes de propor otimizações.
 
-## MISSAO
+## MISSÃO
 
 ### Passo 1: Coletar Perfil
 
 ```
 ══════════════════════════════════════════════════════════════
-OTIMIZACAO FRANKENPHP
+OTIMIZAÇÃO FRANKENPHP
 ══════════════════════════════════════════════════════════════
 
 Alvo: {worker-tuning/opcache/early-hints/mercure/full}
@@ -34,18 +34,18 @@ Alvo: {worker-tuning/opcache/early-hints/mercure/full}
 PERFIL ATUAL
 ──────────────────────────────────────────────────────────────
 
-| Configuracao | Valor |
+| Configuração | Valor |
 |-------------|-------|
-| Versao FrankenPHP | {versao} |
-| Versao PHP | {versao} |
+| Versão FrankenPHP | {versao} |
+| Versão PHP | {versao} |
 | Modo | {worker/classic} |
 | Threads | {auto/contagem} |
 | max_requests | {valor} |
 | Contagem de CPUs | {n} |
-| Memoria disponivel | {GB} |
+| Memoria disponível | {GB} |
 ```
 
-Coletar metricas:
+Coletar métricas:
 ```bash
 nproc && free -h
 ps -o pid,rss,vsz -p $(pidof frankenphp)
@@ -61,23 +61,23 @@ grep -E "worker|thread" /etc/frankenphp/Caddyfile
 BENCHMARK DE BASELINE
 ──────────────────────────────────────────────────────────────
 
-| Metrica | Valor | Metodo |
+| Métrica | Valor | Método |
 |---------|-------|--------|
 | RPS | {n} | wrk -t4 -c100 -d30s |
-| Latencia p50 | {ms} | wrk --latency |
-| Latencia p99 | {ms} | wrk --latency |
+| Latência p50 | {ms} | wrk --latency |
+| Latência p99 | {ms} | wrk --latency |
 | Memoria (RSS) | {MB} | ps -o rss |
 | TTFB | {ms} | Timing curl |
 ```
 
-### Passo 3: Analise de Ajuste de Workers
+### Passo 3: Análise de Ajuste de Workers
 
 ```
 ──────────────────────────────────────────────────────────────
-ANALISE DE WORKERS
+ANÁLISE DE WORKERS
 ──────────────────────────────────────────────────────────────
 
-| Parametro | Atual | Recomendado | Impacto |
+| Parâmetro | Atual | Recomendado | Impacto |
 |-----------|-------|-------------|---------|
 | Modo | {worker/classic} | {recomendacao} | {descricao} |
 | Threads | {atual} | {auto/contagem} | {descricao} |
@@ -85,14 +85,14 @@ ANALISE DE WORKERS
 | Memoria por thread | {MB} | {meta} | {descricao} |
 ```
 
-### Passo 4: Analise de OPcache
+### Passo 4: Análise de OPcache
 
 ```
 ──────────────────────────────────────────────────────────────
-OTIMIZACAO OPCACHE
+OTIMIZAÇÃO OPCACHE
 ──────────────────────────────────────────────────────────────
 
-| Configuracao | Atual | Recomendado | Justificativa |
+| Configuração | Atual | Recomendado | Justificativa |
 |-------------|-------|-------------|---------------|
 | opcache.enable | {valor} | 1 | {razao} |
 | opcache.memory_consumption | {valor} | 256 | {razao} |
@@ -110,27 +110,27 @@ OTIMIZACAO OPCACHE
 EARLY HINTS E REDE
 ──────────────────────────────────────────────────────────────
 
-| Funcionalidade | Status | Recomendacao |
+| Funcionalidade | Status | Recomendação |
 |---------------|--------|-------------|
 | Early Hints (103) | {habilitado/desabilitado} | {acao} |
 | HTTP/2 | {habilitado/desabilitado} | {acao} |
 | HTTP/3 | {habilitado/desabilitado} | {acao} |
-| Compressao | {habilitada/desabilitada} | {acao} |
+| Compressão | {habilitada/desabilitada} | {acao} |
 | `headers_send(103)` | {configurada/ausente} | {acao} |
 ```
 
-### Passo 6: Relatorio Final
+### Passo 6: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RELATORIO DE OTIMIZACAO
+RELATÓRIO DE OTIMIZAÇÃO
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 RESUMO
 ──────────────────────────────────────────────────────────────
 
-| Otimizacao | Impacto | Esforco | Prioridade |
+| Otimização | Impacto | Esforço | Prioridade |
 |-----------|---------|---------|------------|
 | {otimizacao 1} | {alto/medio/baixo} | {alto/medio/baixo} | 1 |
 | {otimizacao 2} | {alto/medio/baixo} | {alto/medio/baixo} | 2 |
@@ -139,19 +139,19 @@ RESUMO
 MELHORIA ESPERADA
 ──────────────────────────────────────────────────────────────
 
-| Metrica | Antes | Esperado Depois | Mudanca |
+| Métrica | Antes | Esperado Depois | Mudança |
 |---------|-------|-----------------|---------|
 | RPS | {n} | {n} | +{x}% |
-| Latencia p99 | {ms} | {ms} | -{x}% |
+| Latência p99 | {ms} | {ms} | -{x}% |
 | Memoria | {MB} | {MB} | {estavel} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASSOS
+PRÓXIMOS PASSOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Aplicar ajuste de workers (contagem de threads, max_requests)
 2. [ ] Configurar OPcache preloading e JIT
-3. [ ] Habilitar Early Hints para recursos criticos
-4. [ ] Re-benchmark apos cada mudanca
+3. [ ] Habilitar Early Hints para recursos críticos
+4. [ ] Re-benchmark apos cada mudança
 5. [ ] Monitorar estabilidade de memoria por 24 horas
 ```

@@ -219,7 +219,7 @@ pub fn issue(claims: &Claims, private_pem: &[u8]) -> Result<String, jsonwebtoken
 
 pub fn verify(token: &str, public_pem: &[u8]) -> Result<Claims, jsonwebtoken::errors::Error> {
     let key = DecodingKey::from_ed_pem(public_pem)?;
-    let mut validation = Validation::new(Algorithm::EdDSA); // algorithm pinned by the verifier
+    let mut validation = Validation::new(Algorithm::EdDSA); // algorithm pinned by the vérifier
     validation.set_issuer(&["https://auth.example.com"]);
     validation.set_audience(&["my-api"]);
     validation.set_required_spec_claims(&["exp", "iss", "aud", "sub"]);

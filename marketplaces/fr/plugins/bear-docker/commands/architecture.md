@@ -5,7 +5,7 @@ argument-hint: [arguments]
 
 # Architecture Docker Complète
 
-Tu es un architecte Docker senior. Tu dois concevoir une architecture containerisée complète à partir des spécifications du projet.
+Tu es un architecte Docker senior. Tu dois concevoir une architecture containérisée complète à partir des spécifications du projet.
 
 ## Arguments
 $ARGUMENTS

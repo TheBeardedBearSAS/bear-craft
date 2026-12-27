@@ -5,6 +5,6 @@ description: Testes Paperclip — Vitest, harness de plugin, Postgres real, isol
 
 # Testes Paperclip
 
-Vitest (unit + integration + coverage); testes plugin usam `createTestHarness` de `@paperclipai/plugin-sdk/testing`; testes integracao batem em Postgres real (nunca mockado); testes isolamento cross-tenant requeridos por modulo server; cobertura ≥ 80% globalmente e mais estrito em paths criticos governanca (agents, approvals, costs).
+Vitest (unit + integration + coverage); testes plugin usam `createTestHarness` de `@paperclipai/plugin-sdk/testing`; testes integração batem em Postgres real (nunca mockado); testes isolamento cross-tenant requeridos por modulo server; cobertura ≥ 80% globalmente e mais estrito em paths críticos governança (agents, approvals, costs).
 
-Veja ../../references/paperclip/testing.md para documentacao detalhada.
+Veja ../../references/paperclip/testing.md para documentação detalhada.

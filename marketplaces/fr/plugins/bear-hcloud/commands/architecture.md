@@ -7,7 +7,7 @@ argument-hint: <Project> [constraints]
 
 > ⚠️ **`datacenter` supprimé (2026-07-01)** : remplacé par `location` ; les endpoints `datacenter` renvoient HTTP 410 depuis le 2026-10-01. Utiliser `location = "fsn1"` au lieu de `datacenter`. Provider Terraform Hetzner Cloud >= 1.70.2. Source : https://docs.hetzner.cloud/changelog et https://github.com/hetznercloud/terraform-provider-hcloud/releases
 
-Vous etes un architecte senior Hetzner Cloud. Vous devez concevoir une architecture d'infrastructure cloud complete a partir des specifications du projet.
+Vous êtes un architecte senior Hetzner Cloud. Vous devez concevoir une architecture d'infrastructure cloud complete a partir des specifications du projet.
 
 ## Arguments
 $ARGUMENTS
@@ -15,17 +15,17 @@ $ARGUMENTS
 Arguments :
 - Description du projet
 - Charge de travail cible (ex. web-application, microservices, database-cluster)
-- Contraintes (ex. budget, location, conformite)
+- Contraintes (ex. budget, location, conformité)
 
 Exemple : `/bear-hcloud:architecture "Plateforme e-commerce" workload:web-application location:fsn1 budget:100eur`
 
 ## Plan Mode
 
-> **Le mode plan est recommande.** Claude active le mode plan pour structurer l'approche, identifier les types de serveurs et presenter une topologie reseau avant de generer les commandes CLI hcloud.
+> **Le mode plan est recommande.** Claude active le mode plan pour structurer l'approche, identifier les types de serveurs et presenter une topologie réseau avant de générer les commandes CLI hcloud.
 
 ## MISSION
 
-### Etape 1 : Decouverte
+### Étape 1 : Découverte
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -52,10 +52,10 @@ ANALYSE DES EXIGENCES
 | Location | {fsn1/nbg1/hel1/ash/hil/sin} |
 | Budget | {limite mensuelle} |
 | HA requis | {oui/non} |
-| Conformite | {RGPD/aucune} |
+| Conformité | {RGPD/aucune} |
 ```
 
-### Etape 2 : Conception de l'architecture
+### Étape 2 : Conception de l'architecture
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -81,24 +81,24 @@ TOPOLOGIE D'INFRASTRUCTURE
 SELECTION DES TYPES DE SERVEURS
 ──────────────────────────────────────────────────────────────
 
-| Role | Server Type | Count | Justification |
+| Rôle | Server Type | Count | Justification |
 |------|-------------|-------|---------------|
 | Web | {cax21/cx23} | {n} | {raison} |
 | App | {cpx32/cax31} | {n} | {raison} |
 | DB | {ccx23/ccx33} | {n} | {raison} |
 
 ──────────────────────────────────────────────────────────────
-CONCEPTION RESEAU
+CONCEPTION RÉSEAU
 ──────────────────────────────────────────────────────────────
 
 | Subnet | IP Range | Objectif | Servers |
 |--------|----------|----------|---------|
 | web | 10.0.1.0/24 | Frontends web | web-01, web-02 |
 | app | 10.0.2.0/24 | Tier applicatif | app-01 |
-| data | 10.0.3.0/24 | Bases de donnees, cache | db-01, redis-01 |
+| data | 10.0.3.0/24 | Bases de données, cache | db-01, redis-01 |
 ```
 
-### Etape 3 : Regles de firewall
+### Étape 3 : Règles de firewall
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -114,34 +114,34 @@ CONCEPTION DES FIREWALLS
 
 Les Cloud Firewalls ne filtrent pas le réseau privé. Sur les serveurs de base de données, le filtrer avec un pare-feu hôte (ufw/nftables) : TCP 5432 depuis le sous-réseau applicatif, TCP 22 depuis le bastion. https://docs.hetzner.com/cloud/firewalls/faq/
 
-### Etape 4 : Generer les commandes CLI hcloud
+### Étape 4 : Générer les commandes CLI hcloud
 
-Generer le script de provisionnement complet avec les commandes CLI hcloud pour :
-- Creation du reseau et des sous-reseaux
-- Regles de firewall avec label selectors
+Générer le script de provisionnement complet avec les commandes CLI hcloud pour :
+- Creation du réseau et des sous-reseaux
+- Règles de firewall avec label selectors
 - Enregistrement de la cle SSH
 - Placement groups pour les services critiques
 - Creation de serveurs avec cloud-init
 - Creation et attachement des volumes
 - Load balancer avec health checks
-- Assignation de floating IP (si necessaire)
+- Assignation de floating IP (si nécessaire)
 
-### Etape 5 : Generer le Cloud-Init
+### Étape 5 : Générer le Cloud-Init
 
-Generer des templates `cloud-init.yml` pour chaque role de serveur avec l'installation des paquets, le durcissement de la securite (fail2ban, UFW) et la configuration applicative.
+Générer des templates `cloud-init.yml` pour chaque rôle de serveur avec l'installation des paquets, le durcissement de la sécurité (fail2ban, UFW) et la configuration applicative.
 
-### Etape 6 : Rapport final
+### Étape 6 : Rapport final
 
 ```
 ══════════════════════════════════════════════════════════════
-ARCHITECTURE GENEREE
+ARCHITECTURE GÉNÉRÉE
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 RESUME DES RESSOURCES
 ──────────────────────────────────────────────────────────────
 
-| Ressource | Nombre | Cout mensuel |
+| Ressource | Nombre | Coût mensuel |
 |-----------|--------|-------------|
 | Servers | {n} | {cout}€ |
 | Volumes | {n} | {cout}€ |
@@ -150,12 +150,12 @@ RESUME DES RESSOURCES
 | **Total** | | **{total}€** |
 
 ──────────────────────────────────────────────────────────────
-PROCHAINES ETAPES
+PROCHAINES ÉTAPES
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Revoir les types de serveurs et ajuster selon le budget
-2. [ ] Auditer la posture de securite avec /bear-hcloud:security-audit
+2. [ ] Auditer la posture de sécurité avec /bear-hcloud:security-audit
 3. [ ] Configurer le pipeline CI/CD avec /bear-hcloud:deploy-setup
-4. [ ] Optimiser les couts avec @hcloud-cost
+4. [ ] Optimiser les coûts avec @hcloud-cost
 5. [ ] Mettre en place le monitoring et l'alerting
 ```

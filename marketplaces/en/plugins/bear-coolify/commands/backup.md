@@ -30,7 +30,7 @@ Example: `/bear-coolify:backup audit` or `/bear-coolify:backup configure provide
 docker ps --format "table {{.Names}}\t{{.Status}}" | sort
 
 # Identify databases
-docker ps --filter "ancestor=postgres" --filter "ancestor=mysql" --filter "ancestor=mongo" --filter "ancestor=redis" --format "{{.Names}}"
+docker ps --format "{{.Names}}\t{{.Image}}" | grep -Ei 'postgres|mysql|mariadb|mongo|redis'
 
 # Check existing volumes
 docker volume ls --format "table {{.Name}}\t{{.Driver}}"

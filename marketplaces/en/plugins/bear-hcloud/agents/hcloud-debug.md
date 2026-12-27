@@ -160,7 +160,8 @@ hcloud firewall add-rule web-firewall \
 # After debug, remove the temp rule
 hcloud firewall delete-rule web-firewall \
   --direction in --protocol tcp --port 22 \
-  --source-ips 203.0.113.0/32
+  --source-ips 203.0.113.0/32 \
+  --description "temp-debug-ssh"
 ```
 
 #### Network Debugging

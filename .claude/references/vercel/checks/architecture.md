@@ -38,7 +38,7 @@ Validate `vercel.json` schema correctness, classify the project's deployment sha
 ```
 [ ] rewrites[] source patterns do not shadow static files unintentionally
 [ ] redirects[] use explicit `permanent: true|false` (never left implicit)
-[ ] headers[] scoped with precise `source` globs, not a blanket "/(.*)" for sensitive headers
+[ ] headers[] scoped with précise `source` globs, not a blanket "/(.*)" for sensitive headers
 [ ] No conflicting rules where two rewrites/redirects match the same source with different destinations
 ```
 

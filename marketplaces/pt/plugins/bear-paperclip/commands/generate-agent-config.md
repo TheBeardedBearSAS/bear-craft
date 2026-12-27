@@ -3,15 +3,15 @@ description: Rascunho de payload hire agente Paperclip (para a API ou o dashboar
 argument-hint: [agent-name]
 ---
 
-# Rascunhar uma Contratacao de Agente Paperclip
+# Rascunhar uma Contratação de Agente Paperclip
 
 ## Argumentos
 
-1. `agent-name` (obrigatorio) — rotulo kebab-case para o novo agente (ex. `senior-coder`, `qa-bot`)
+1. `agent-name` (obrigatório) — rotulo kebab-case para o novo agente (ex. `senior-coder`, `qa-bot`)
 
-## MISSAO
+## MISSÃO
 
-Produzir um payload bem-formado para contratar um agente Paperclip. Paperclip **não** contrata agentes de um arquivo `.yaml` via CLI (verificado no código da CLI em v2026.1221.0) — a contratação acontece através do dashboard, `paperclipai agent hire --payload-json '<json>'` ou `POST /api/companies/:companyId/agents`. Este comando rascunha o payload JSON e guia o operador atraves do preenchimento.
+Produzir um payload bem-formado para contratar um agente Paperclip. Paperclip **não** contrata agentes de um arquivo `.yaml` via CLI (verificado no código da CLI em v2026.1221.0) — a contratação acontece através do dashboard, `paperclipai agent hire --payload-json '<json>'` ou `POST /api/companies/:companyId/agents`. Este comando rascunha o payload JSON e guia o operador através do preenchimento.
 
 ## Procedimento
 
@@ -60,7 +60,7 @@ Pergunte nesta ordem:
 
 **B — API:**
 ```bash
-paperclipai agent list -C <companyId>                      # confirme que a empresa e acessivel
+paperclipai agent list -C <companyId>                      # confirme que a empresa e acessível
 curl -X POST "http://localhost:3100/api/companies/<companyId>/agent-hires" \
   -H "Origin: http://localhost:3100" \
   -H "Content-Type: application/json" \
@@ -68,7 +68,7 @@ curl -X POST "http://localhost:3100/api/companies/<companyId>/agent-hires" \
   -d @./agent-hire.json
 ```
 
-(Autentique via sessao Better Auth. Veja `docs.paperclip.ing` para a receita auth usada por seu deployment.)
+(Autentique via sessão Better Auth. Veja `docs.paperclip.ing` para a receita auth usada por seu deployment.)
 
 ### 4. Verificar
 
@@ -83,9 +83,9 @@ paperclipai activity list -C <companyId>       # procure 'agent.hire_created'
 - [ ] `adapterType` corresponde a um adapter atualmente registrado
 - [ ] `model` existe na lista `models` desse adapter
 - [ ] `budgetMonthlyCents` como inteiro positivo quando a aplicação é desejada
-- [ ] Config especifico adapter passa o validador proprio do adapter (o dashboard rejeitara se nao)
+- [ ] Config especifico adapter passa o validador próprio do adapter (o dashboard rejeitara se nao)
 - [ ] Sem valores secret inline — use refs secret onde o adapter suporta
 
 ## Output
 
-Imprima o JSON rascunhado mais as instrucoes exatas curl + dashboard. **Nao** envie automaticamente.
+Imprima o JSON rascunhado mais as instruções exatas curl + dashboard. **Nao** envie automaticamente.

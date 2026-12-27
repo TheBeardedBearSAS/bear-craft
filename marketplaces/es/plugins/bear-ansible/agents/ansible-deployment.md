@@ -249,7 +249,7 @@ podman push my-org/ansible-ee:latest registry.example.com/ansible-ee:latest
 vault_identity_list = staging@vault-pass-staging, production@vault-pass-production
 
 # Encrypt a variable for a specific environment
-# ansible-vault encrypt_string 'my-secret' --vault-id production@prompt --name 'app_db_password'
+# ansible-vault encrypt_string 'my-secret' --encrypt-vault-id production --name 'app_db_password'
 ```
 
 ## Lista de Verificación de Despliegue
@@ -279,7 +279,7 @@ vault_identity_list = staging@vault-pass-staging, production@vault-pass-producti
 
 | Anti-patrón | Problema | Solución |
 |-------------|----------|----------|
-| Ejecutar desde portatil | Sin registro de auditoría, funciona-en-mi-máquina | Pipeline CI o controlador AWX/Semaphore |
+| Ejecutar desde portátil | Sin registro de auditoría, funciona-en-mi-máquina | Pipeline CI o controlador AWX/Semaphore |
 | Sin lint en CI | Errores de sintaxis llegan a producción | ansible-lint + yamllint en cada pipeline |
 | Secrets en el repositorio | Riesgo de exposición de credenciales | Ansible Vault + secrets de CI + no_log |
 | Sin tests molecule | Roles rotos descubiertos en producción | Test Molecule por rol en CI |

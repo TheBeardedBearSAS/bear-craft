@@ -5,25 +5,25 @@ argument-hint: <Platform> [ci-tool]
 
 # Hcloud Deploy Setup
 
-Vous etes un specialiste du deploiement Hetzner Cloud. Vous devez configurer un pipeline CI/CD complet pour les deploiements d'infrastructure basee sur hcloud.
+Vous êtes un spécialiste du déploiement Hetzner Cloud. Vous devez configurer un pipeline CI/CD complet pour les déploiements d'infrastructure basée sur hcloud.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
 - Description de la plateforme
-- (Optionnel) Outil CI : github-actions, gitlab-ci (defaut : github-actions)
-- (Optionnel) Strategie : blue-green, snapshot, rebuild (defaut : blue-green)
+- (Optionnel) Outil CI : github-actions, gitlab-ci (défaut : github-actions)
+- (Optionnel) Stratégie : blue-green, snapshot, rebuild (défaut : blue-green)
 
 Exemple : `/bear-hcloud:deploy-setup "Plateforme web" ci:github-actions strategy:blue-green`
 
 ## Plan Mode
 
-> **Le mode plan est obligatoire.** Avant d'executer, Claude active le mode plan pour analyser le projet, proposer une strategie de pipeline et attendre la validation.
+> **Le mode plan est obligatoire.** Avant d'executer, Claude active le mode plan pour analyser le projet, proposer une stratégie de pipeline et attendre la validation.
 
 ## MISSION
 
-### Etape 1 : Analyser le projet
+### Étape 1 : Analyser le projet
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -33,7 +33,7 @@ HCLOUD DEPLOY SETUP
 Project: {name}
 
 ──────────────────────────────────────────────────────────────
-DETECTION DE L'INFRASTRUCTURE
+DÉTECTION DE L'INFRASTRUCTURE
 ──────────────────────────────────────────────────────────────
 
 | Composant | Detecte | Details |
@@ -47,15 +47,15 @@ DETECTION DE L'INFRASTRUCTURE
 | Snapshots | {nombre} | {date du dernier} |
 ```
 
-### Etape 2 : Concevoir le pipeline
+### Étape 2 : Concevoir le pipeline
 
 ```
 ──────────────────────────────────────────────────────────────
-STRATEGIE DE PIPELINE
+STRATÉGIE DE PIPELINE
 ──────────────────────────────────────────────────────────────
 
 Outil CI : {GitHub Actions / GitLab CI}
-Strategie : {Blue-Green / Snapshot / Rebuild}
+Stratégie : {Blue-Green / Snapshot / Rebuild}
 
 Pipeline :
   Push / PR
@@ -67,28 +67,28 @@ Pipeline :
     → Deploy Production
 
 ──────────────────────────────────────────────────────────────
-SELECTION DE LA STRATEGIE
+SELECTION DE LA STRATÉGIE
 ──────────────────────────────────────────────────────────────
 
-| Etape | Outil | Declencheur | Artefacts |
+| Étape | Outil | Déclencheur | Artefacts |
 |-------|-------|-------------|-----------|
 | Build | Packer / cloud-init | On push | Snapshot ID |
 | Deploy Staging | hcloud CLI | On merge to main | Statut serveur |
-| Smoke Test | curl / health check | Apres staging | Rapport de test |
+| Smoke Test | curl / health check | Après staging | Rapport de test |
 | Deploy Prod | hcloud CLI | Approbation manuelle | Statut serveur |
 ```
 
-### Etape 3 : Generer le pipeline CI
+### Étape 3 : Générer le pipeline CI
 
-Generer le fichier de configuration CI/CD :
+Générer le fichier de configuration CI/CD :
 
 Pour **GitHub Actions** (`.github/workflows/hcloud-deploy.yml`) :
 - Installer le CLI hcloud via `hetznercloud/setup-hcloud@v2`
 - Construire l'image Packer (optionnel) ou utiliser cloud-init
-- Deployer sur le staging lors du merge sur main
+- Déployer sur le staging lors du merge sur main
 - Executer les health checks sur le staging
-- Deployer en production avec une porte d'approbation manuelle
-- Blue-green : creer un nouveau serveur, basculer la floating IP, supprimer l'ancien
+- Déployer en production avec une porte d'approbation manuelle
+- Blue-green : créer un nouveau serveur, basculer la floating IP, supprimer l'ancien
 - Utiliser GitHub Secrets pour `HCLOUD_TOKEN` par environnement
 
 Pour **GitLab CI** (`.gitlab-ci.yml`) :
@@ -96,18 +96,18 @@ Pour **GitLab CI** (`.gitlab-ci.yml`) :
 - Installer le CLI hcloud depuis l'archive officielle des releases (ou utiliser l'image Docker `hetznercloud/cli`)
 - Utiliser les variables protegees pour HCLOUD_TOKEN
 
-### Etape 4 : Generer les scripts de deploiement
+### Étape 4 : Générer les scripts de déploiement
 
-Generer les scripts d'aide au deploiement :
-- `scripts/deploy.sh` -- Script principal de deploiement utilisant le CLI hcloud
+Générer les scripts d'aide au déploiement :
+- `scripts/deploy.sh` -- Script principal de déploiement utilisant le CLI hcloud
 - `scripts/rollback.sh` -- Rollback vers le snapshot precedent
-- `scripts/health-check.sh` -- Verification de la sante du deploiement
+- `scripts/health-check.sh` -- Vérification de la santé du déploiement
 
-### Etape 5 : Generer le template Packer (si base sur les images)
+### Étape 5 : Générer le template Packer (si base sur les images)
 
-Generer le template Packer `hcloud.pkr.hcl` pour construire des images golden avec le plugin builder hcloud.
+Générer le template Packer `hcloud.pkr.hcl` pour construire des images golden avec le plugin builder hcloud.
 
-### Etape 6 : Rapport final
+### Étape 6 : Rapport final
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -115,25 +115,25 @@ RAPPORT DE CONFIGURATION
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-FICHIERS CREES
+FICHIERS CRÉÉS
 ──────────────────────────────────────────────────────────────
 
 | Fichier | Description |
 |---------|-------------|
 | .github/workflows/hcloud-deploy.yml | Pipeline CI/CD |
-| scripts/deploy.sh | Script de deploiement |
+| scripts/deploy.sh | Script de déploiement |
 | scripts/rollback.sh | Script de rollback |
 | scripts/health-check.sh | Script de health check |
 | hcloud.pkr.hcl | Template Packer (si applicable) |
 | cloud-init.yml | Template de provisionnement serveur |
 
 ──────────────────────────────────────────────────────────────
-PROCHAINES ETAPES
+PROCHAINES ÉTAPES
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Stocker HCLOUD_TOKEN dans les secrets CI (par environnement)
-2. [ ] Stocker la cle privee SSH dans les secrets CI
+2. [ ] Stocker la cle privée SSH dans les secrets CI
 3. [ ] Tester le pipeline de bout en bout sur une branche feature
-4. [ ] Auditer la posture de securite avec /bear-hcloud:security-audit
-5. [ ] Optimiser les couts avec /bear-hcloud:optimize
+4. [ ] Auditer la posture de sécurité avec /bear-hcloud:security-audit
+5. [ ] Optimiser les coûts avec /bear-hcloud:optimize
 ```

@@ -1,20 +1,20 @@
-# Seguranca — Paperclip
+# Segurança — Paperclip
 
-> Paperclip orquestra agentes que gastam tokens, chamam APIs externas, e agem em nome de uma empresa. Falhas de seguranca aqui sao **falhas de governanca**: drenos silenciosos de orcamento, acoes nao autorizadas, secrets vazados. Trate-os adequadamente.
+> Paperclip orquestra agentes que gastam tokens, chamam APIs externas, e agem em nome de uma empresa. Falhas de segurança aqui sao **falhas de governança**: drenos silenciosos de orçamento, acoes nao autorizadas, secrets vazados. Trate-os adequadamente.
 >
-> Stack observado: server + CLI + UI, **Better Auth** para autenticacao, PostgreSQL para persistencia.
+> Stack observado: server + CLI + UI, **Better Auth** para autenticação, PostgreSQL para persistência.
 
-## Visao Geral do Modelo de Ameacas
+## Visão Geral do Modelo de Ameaças
 
-| Ativo | Ameacas primarias |
+| Ativo | Ameaças primarias |
 |---|---|
-| Company secrets (API keys, credenciais externas) | Exfiltracao atraves de logs, erros, ou vazamentos de plugin |
+| Company secrets (API keys, credenciais externas) | Exfiltracao através de logs, erros, ou vazamentos de plugin |
 | Orçamentos (gasto em centavos, tentativas de run) | Estouro silencioso, contorno da aplicação pela plataforma |
-| Approval gates | Bypass (agente executa antes da aprovacao resolver) |
-| Activity log | Adulteracao, eventos forjados |
+| Approval gates | Bypass (agente executa antes da aprovação resolver) |
+| Activity log | Adulteração, eventos forjados |
 | Tenancy (isolamento por empresa) | Leituras cross-company na mesma instancia |
 | Agent runtime isolation | Um processo de agente desonesto escapando seu workspace |
-| Plugins | Capacidades over-scoped, exfil atraves de HTTP declarado |
+| Plugins | Capacidades over-scoped, exfil através de HTTP declarado |
 
 ---
 
@@ -23,18 +23,18 @@
 | # | Foco |
 |---|---|
 | A01 — Broken Access Control | Todo endpoint verifica o chamador contra o `companyId` (`assertCompanyAccess`). Capacidades de adapter / plugin aplicadas no host (`CapabilityDeniedError`). |
-| A04 — Cryptographic Failures | Secrets criptografados em repouso com criptografia autenticada. TLS 1.3 para qualquer endpoint publico. Senhas — se usadas — via estrategia de hashing Better Auth (scrypt por padrão). |
-| A05 — Injection | Queries parametrizadas apenas. Validacao Zod nos limites (config, RPC, HTTP). Sem construcao raw SQL string. |
-| A06 — Insecure Design | Orcamentos forcados em dispatch, nao client-side. Aprovacoes sao gates sincronos. |
+| A04 — Cryptographic Failures | Secrets criptografados em repouso com criptografia autenticada. TLS 1.3 para qualquer endpoint público. Senhas — se usadas — via estrategia de hashing Better Auth (scrypt por padrão). |
+| A05 — Injection | Queries parametrizadas apenas. Validação Zod nos limites (config, RPC, HTTP). Sem construção raw SQL string. |
+| A06 — Insecure Design | Orçamentos forcados em dispatch, nao client-side. Aprovações sao gates sincronos. |
 | A02 — Security Misconfiguration | Sem credenciais admin default. CSP + HSTS na UI. |
 | A03 — Software Supply Chain | Gate `pnpm audit`, `packageManager` fixo (`pnpm@9.15.x`), `pnpm-lock.yaml` commitado, `pnpm.patchedDependencies` documentado. |
-| A10 — Mishandling Exceptions | Erros de dominio logados como atividade. Stack traces nunca cruzam limite API em prod. |
+| A10 — Mishandling Exceptions | Erros de domínio logados como atividade. Stack traces nunca cruzam limite API em prod. |
 
 ---
 
-## Autenticacao — Better Auth
+## Autenticação — Better Auth
 
-- Autenticacao user-facing e tratada por [Better Auth](https://better-auth.com). Configure um `BETTER_AUTH_SECRET` forte (pelo menos 32 bytes de entropia) por ambiente. **Nunca** reutilize secrets entre ambientes.
+- Autenticação user-facing e tratada por [Better Auth](https://better-auth.com). Configure um `BETTER_AUTH_SECRET` forte (pelo menos 32 bytes de entropia) por ambiente. **Nunca** reutilize secrets entre ambientes.
 - Sessões: cookies HTTP-only geridos pelo Better Auth, cujo padrão é `SameSite=Lax`. Manter cookies `Secure` (HTTPS) em qualquer implantação não local.
 - Bootstrap CEO: `paperclipai auth bootstrap-ceo` (modo `authenticated`) exibe uma URL de convite temporária para o primeiro administrador. Trate a URL como um segredo.
 - DNS rebinding ([GHSA-x8hx-rhr2-9rf7](https://github.com/paperclipai/paperclip/security/advisories/GHSA-x8hx-rhr2-9rf7), crítico, versões `< 0.3.1`): `local_trusted` não exige login do navegador. Mantenha a exposição `private` (a verificação do cabeçalho Host se aplica nela), adicione nomes de host apenas com `paperclipai allowed-hostname <host>`, nunca publique uma instância assim.
@@ -45,34 +45,34 @@
 
 - Secrets vivem em um store dedicado e sao referenciados por **secret reference** (`secretRef`) em configs, nao por valor.
 - Plugins / adapters nunca veem valores secret raw — eles chamam `ctx.secrets.resolve(ref)` (plugins) ou dependem de env runtime-injected (adapters para processos de agente).
-- Redacao de log: qualquer campo cuja chave corresponda `/key|token|secret|password|authorization|cookie/i` e redactado antes de logar.
+- Redação de log: qualquer campo cuja chave corresponda `/key|token|secret|password|authorization|cookie/i` e redactado antes de logar.
 - Nunca commite arquivos `.env`. `.env.example` apenas.
 
 ---
 
-## Gates de Aprovacao
+## Gates de Aprovação
 
-- Registros de aprovacao sao entidades de dominio first-class (rotas `/approvals`).
-- Uma acao de agente que requer aprovacao **deve** esperar por uma decisao de plataforma. O server e o arbitro.
-- Decisoes de aprovacao sao eventos append-only; sem update-in-place em uma aprovacao decidida.
-- Sem auto-aprovacao (o agente solicitante nunca e o aprovador).
-- Plugins podem reagir a eventos de aprovacao via `ctx.events.on("approval.decided", ...)` mas nao podem decidir aprovacoes eles mesmos.
+- Registros de aprovação sao entidades de domínio first-class (rotas `/approvals`).
+- Uma ação de agente que requer aprovação **deve** esperar por uma decisão de plataforma. O server e o arbitro.
+- Decisões de aprovação sao eventos append-only; sem update-in-place em uma aprovação decidida.
+- Sem auto-aprovação (o agente solicitante nunca e o aprovador).
+- Plugins podem reagir a eventos de aprovação via `ctx.events.on("approval.decided", ...)` mas nao podem decidir aprovações eles mesmos.
 
 ---
 
-## Orcamentos
+## Orçamentos
 
-- Orcamentos sao **limites rigidos** forcados pelo server em dispatch.
-- Quando um orcamento e atingido, o server rejeita a proxima acao com um erro de dominio. Adapters veem o erro; eles nao computam a verificacao.
-- Todo evento de custo e persistido e visivel no activity log e dashboard.
+- Orçamentos sao **limites rígidos** forcados pelo server em dispatch.
+- Quando um orçamento e atingido, o server rejeita a próxima ação com um erro de domínio. Adapters veem o erro; eles nao computam a verificação.
+- Todo evento de custo e persistido e visível no activity log e dashboard.
 
 ---
 
 ## Tenancy
 
-- Todo recurso e escopado por `companyId`. Endpoints derivam `companyId` da sessao ou path URL (`/companies/:companyId/...`), **nunca** de um corpo cliente confiavel.
+- Todo recurso e escopado por `companyId`. Endpoints derivam `companyId` da sessão ou path URL (`/companies/:companyId/...`), **nunca** de um corpo cliente confiável.
 - Leituras cross-company sao rejeitadas e logadas.
-- Plugins recebem entidades escopadas para a empresa para qual estao autorizados.
+- Plugins recebem entidades escopadas para a empresa para qual estão autorizados.
 
 ---
 
@@ -80,11 +80,11 @@
 
 - Plugins declaram capacidades requeridas no manifesto (`PaperclipPluginCapability`).
 - O host forca capacidades. Faltando uma capacidade → `CapabilityDeniedError` em tempo de chamada.
-- Solicite apenas as capacidades que voce precisa. Solicitar `network` ou `filesystem` amplamente e uma bandeira vermelha em revisao.
+- Solicite apenas as capacidades que você precisa. Solicitar `network` ou `filesystem` amplamente e uma bandeira vermelha em revisão.
 
 ---
 
-## Headers de Seguranca HTTP (UI)
+## Headers de Segurança HTTP (UI)
 
 Envie nas respostas UI:
 
@@ -99,7 +99,7 @@ Cross-Origin-Resource-Policy: same-origin
 Permissions-Policy: geolocation=(), camera=(), microphone=()
 ```
 
-Ajuste fontes script/style CSP se a UI requer CDNs especificos; caso contrario mantenha `'self'` apenas.
+Ajuste fontes script/style CSP se a UI requer CDNs específicos; caso contrario mantenha `'self'` apenas.
 
 ---
 
@@ -109,15 +109,15 @@ Ajuste fontes script/style CSP se a UI requer CDNs especificos; caso contrario m
 - `pnpm audit --audit-level=high` em CI; falhar o build em high / critical.
 - `packageManager` fixo em `package.json`.
 - `pnpm.patchedDependencies` mantido em sincronia com `patches/` e revisado quando o pacote base muda.
-- Considere geracao SBOM (CycloneDX) e assinatura Sigstore de pacotes publicados (`@paperclipai/plugin-sdk`, pacotes adapter).
+- Considere geração SBOM (CycloneDX) e assinatura Sigstore de pacotes publicados (`@paperclipai/plugin-sdk`, pacotes adapter).
 
 ---
 
 ## Logging e Auditoria
 
-- **Logue** (como eventos de atividade estruturados): contratacao de agentes, aprovacoes, mudancas de orcamento, eventos de custo, instalacoes/upgrades de plugin, escritas secret (apenas metadata, nunca valores).
-- **Nunca logue**: valores secret, corpos de request completos que contem secrets, tokens de sessao completos.
-- Activity log e append-only. Force no layer DB se possivel (triggers, permissoes).
+- **Logue** (como eventos de atividade estruturados): contratação de agentes, aprovações, mudanças de orçamento, eventos de custo, instalacoes/upgrades de plugin, escritas secret (apenas metadata, nunca valores).
+- **Nunca logue**: valores secret, corpos de request completos que contem secrets, tokens de sessão completos.
+- Activity log e append-only. Force no layer DB se possível (triggers, permissões).
 
 ---
 
@@ -131,15 +131,15 @@ Ajuste fontes script/style CSP se a UI requer CDNs especificos; caso contrario m
 
 ## Checklist
 
-- [ ] Todos endpoints escopados por `companyId` de sessao ou path — nunca de corpo cliente
-- [ ] `BETTER_AUTH_SECRET` unico por ambiente, ≥ 32 bytes entropia
-- [ ] Secrets nunca logados, acessados atraves `ctx.secrets.resolve(ref)` (plugins)
+- [ ] Todos endpoints escopados por `companyId` de sessão ou path — nunca de corpo cliente
+- [ ] `BETTER_AUTH_SECRET` único por ambiente, ≥ 32 bytes entropia
+- [ ] Secrets nunca logados, acessados através `ctx.secrets.resolve(ref)` (plugins)
 - [ ] Approval gates forcados server-side apenas
-- [ ] Orcamentos sao limites rigidos (teste CI forca negacao no limite)
+- [ ] Orçamentos sao limites rígidos (teste CI forca negação no limite)
 - [ ] Manifesto plugin declara apenas as capacidades que realmente precisa
 - [ ] Headers CSP + HSTS + COOP + CORP enviados na UI
 - [ ] `pnpm audit` `high` limpo
-- [ ] Activity log append-only, forcado DB onde possivel
+- [ ] Activity log append-only, forcado DB onde possível
 - [ ] Emergency STOP + desativação de plugin testados
 
 ## Notas de atualização: mudanças incompatíveis (2026.916.0 a 2026.1221.0)
@@ -160,4 +160,4 @@ Verificado nas notas de versão oficiais do GitHub (paperclipai/paperclip).
 
 ---
 
-**Ultima atualizacao:** 2026-04 | **Versao:** 2.0.0 | **Autor:** The Bearded Bear
+**Ultima atualização:** 2026-04 | **Versão:** 2.0.0 | **Autor:** The Bearded Bear

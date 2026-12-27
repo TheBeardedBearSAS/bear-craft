@@ -5,13 +5,13 @@ argument-hint: [arguments]
 
 # Diagnostics Coolify
 
-Tu es un expert en debug Coolify. Tu dois diagnostiquer et resoudre les problemes de deploiement et d'execution sur Coolify PaaS auto-heberge.
+Tu es un expert en debug Coolify. Tu dois diagnostiquer et résoudre les problèmes de déploiement et d'execution sur Coolify PaaS auto-heberge.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
-- Symptome ou message d'erreur
+- Symptôme ou message d'erreur
 - (Optionnel) Nom du service
 - (Optionnel) Contexte : build, runtime, networking, ssl
 
@@ -23,7 +23,7 @@ Exemple : `/bear-coolify:debug "502 Bad Gateway sur app.example.com"` ou `/bear-
 
 ## MISSION
 
-### Etape 1 : Collecter les Symptomes
+### Étape 1 : Collecter les Symptômes
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -31,33 +31,33 @@ DIAGNOSTICS COOLIFY
 ══════════════════════════════════════════════════════════════
 
 Service : {name}
-Type : {Application / Base de donnees / Docker Compose}
+Type : {Application / Base de données / Docker Compose}
 Build Pack : {Nixpacks / Dockerfile / Compose}
 
 ──────────────────────────────────────────────────────────────
-SYMPTOME RAPPORTE
+SYMPTÔME RAPPORTE
 ──────────────────────────────────────────────────────────────
 
-{description du probleme}
+{description du problème}
 
-### Classification du Symptome
-| Categorie | Probabilite |
+### Classification du Symptôme
+| Catégorie | Probabilité |
 |-----------|-------------|
-| Echec de build | {Haute/Moyenne/Faible} |
+| Échec de build | {Haute/Moyenne/Faible} |
 | Erreur runtime | {Haute/Moyenne/Faible} |
-| Reseau | {Haute/Moyenne/Faible} |
+| Réseau | {Haute/Moyenne/Faible} |
 | SSL/TLS | {Haute/Moyenne/Faible} |
 | Webhook/Git | {Haute/Moyenne/Faible} |
 | Stockage | {Haute/Moyenne/Faible} |
 ```
 
-### Etape 2 : Verifier le Statut du Deploiement et les Logs
+### Étape 2 : Vérifier le Statut du Déploiement et les Logs
 
 ```bash
-# Verifier les services Coolify
+# Vérifier les services Coolify
 docker ps --filter "name=coolify" --format "table {{.Names}}\t{{.Status}}"
 
-# Verifier les conteneurs applicatifs
+# Vérifier les conteneurs applicatifs
 docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
 # Logs de l'application (depuis le dashboard Coolify ou CLI)
@@ -66,30 +66,30 @@ docker logs <container-name> --tail 200 2>&1
 # Logs du proxy Traefik
 docker logs coolify-proxy --tail 100 2>&1 | grep -i "error\|warn"
 
-# Ressources systeme
+# Ressources système
 free -h
 df -h /var/lib/docker
 ```
 
 ```
 ──────────────────────────────────────────────────────────────
-STATUT DU DEPLOIEMENT
+STATUT DU DÉPLOIEMENT
 ──────────────────────────────────────────────────────────────
 
-| Verification | Resultat | Details |
+| Vérification | Résultat | Details |
 |--------------|----------|---------|
-| Etat du conteneur | {running/exited/restarting} | {uptime ou code de sortie} |
+| État du conteneur | {running/exited/restarting} | {uptime ou code de sortie} |
 | Health check | {healthy/unhealthy/none} | {resultat du dernier check} |
 | Route Traefik | {active/manquante} | {statut du routage du domaine} |
-| Dernier deploiement | {succes/echec} | {horodatage} |
+| Dernier déploiement | {succes/echec} | {horodatage} |
 | Ressources | {OK/avertissement} | CPU : {%}, RAM : {utilise/total} |
 | Disque | {OK/avertissement} | {utilise/total} ({pourcentage}) |
 ```
 
-### Etape 3 : Verifier le Statut du Conteneur
+### Étape 3 : Vérifier le Statut du Conteneur
 
 ```bash
-# Inspection detaillee du conteneur
+# Inspection détaillée du conteneur
 docker inspect <container-name> --format='
   State: {{.State.Status}}
   Exit Code: {{.State.ExitCode}}
@@ -106,28 +106,28 @@ docker exec <container-name> ps aux 2>/dev/null || echo "Cannot exec (container 
 docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.NetIO}}\t{{.BlockIO}}"
 ```
 
-### Etape 4 : Verifier le Reseau
+### Étape 4 : Vérifier le Réseau
 
 ```bash
 # Resolution DNS
 dig +short {domain}
 nslookup {domain} 8.8.8.8
 
-# Accessibilite du port (depuis l'exterieur)
+# Accessibilité du port (depuis l'extérieur)
 curl -s -o /dev/null -w "%{http_code}" https://{domain}
 curl -s -o /dev/null -w "%{http_code}" http://{domain}
 
 # Routage Traefik
 docker logs coolify-proxy 2>&1 | grep "{domain}"
 
-# Connectivite interne (depuis le conteneur)
+# Connectivité interne (depuis le conteneur)
 docker exec <container-name> wget -q -O- http://localhost:{port}/health 2>/dev/null
 
-# Verifier le firewall
+# Vérifier le firewall
 sudo ufw status verbose
 ```
 
-### Etape 5 : Verifier SSL et Let's Encrypt
+### Étape 5 : Vérifier SSL et Let's Encrypt
 
 ```bash
 # Details du certificat
@@ -140,11 +140,11 @@ docker logs coolify-proxy 2>&1 | grep -i "acme\|certificate\|letsencrypt"
 # Stockage ACME
 docker exec coolify-proxy cat /traefik/acme.json 2>/dev/null | jq '.[] | keys'
 
-# Verification du DNS challenge (si wildcard)
+# Vérification du DNS challenge (si wildcard)
 dig TXT _acme-challenge.{domain}
 ```
 
-### Etape 6 : Verifier les Webhooks et l'Integration Git
+### Étape 6 : Vérifier les Webhooks et l'Intégration Git
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -152,20 +152,20 @@ STATUT GIT & WEBHOOK
 ──────────────────────────────────────────────────────────────
 
 ### GitHub App
-- Verifier : GitHub > Settings > Applications > Coolify
-- Livraisons recentes : Settings > Developer settings > GitHub Apps > Advanced
-- Verifier : le depot a la Coolify app installee
+- Vérifier : GitHub > Settings > Applications > Coolify
+- Livraisons récentes : Settings > Developer settings > GitHub Apps > Advanced
+- Vérifier : le depot a la Coolify app installée
 
 ### Livraison du Webhook
-| Verification | Statut |
+| Vérification | Statut |
 |--------------|--------|
 | URL du webhook accessible | {oui/non} |
-| Statut de la derniere livraison | {succes/echec} |
-| Code de reponse | {200/404/500} |
+| Statut de la dernière livraison | {succes/echec} |
+| Code de réponse | {200/404/500} |
 | Correspondance de branche | {oui/non} |
 | Auto-deploy active | {oui/non} |
 
-### Test de Declenchement Manuel
+### Test de Déclenchement Manuel
 # Le token doit avoir la permission `deploy` (ou `root`) depuis Coolify 4.6.0
 curl -X POST https://coolify.example.com/api/v1/deploy \
   -H "Authorization: Bearer {token}" \
@@ -173,7 +173,7 @@ curl -X POST https://coolify.example.com/api/v1/deploy \
   -d '{"uuid": "{service-uuid}"}'
 ```
 
-### Etape 7 : Proposer le Correctif
+### Étape 7 : Proposer le Correctif
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -191,14 +191,14 @@ DIAGNOSTIC
 SOLUTION
 ──────────────────────────────────────────────────────────────
 
-### Hypothese 1 : {La Plus Probable}
+### Hypothèse 1 : {La Plus Probable}
 **Cause** : {description}
 **Correctif** :
 \`\`\`bash
 {commandes de resolution}
 \`\`\`
 
-### Hypothese 2 : {Alternative}
+### Hypothèse 2 : {Alternative}
 **Cause** : {description}
 **Correctif** :
 \`\`\`bash
@@ -209,7 +209,7 @@ SOLUTION
 PREVENTION
 ──────────────────────────────────────────────────────────────
 
-Pour eviter ce probleme a l'avenir :
+Pour éviter ce problème a l'avenir :
 - [ ] {Recommandation 1}
 - [ ] {Recommandation 2}
 - [ ] {Recommandation 3}
@@ -218,37 +218,37 @@ Pour eviter ce probleme a l'avenir :
 COMMANDES UTILES
 ──────────────────────────────────────────────────────────────
 
-# Redeployer le service
+# Redéployer le service
 # Dashboard > Service > Deploy (ou Rebuild without cache)
 
-# Redemarrer le proxy Traefik
+# Redémarrer le proxy Traefik
 docker restart coolify-proxy
 
 # Nettoyer les ressources Docker
 docker system prune -af
 
-# Verifier la sante de tous les conteneurs
+# Vérifier la santé de tous les conteneurs
 docker ps --format "{{.Names}}: {{.Status}}" | sort
 ```
 
 ## Checklist de Diagnostic
 
 ### Informations de Base
-- [ ] Message d'erreur ou symptome exact note
-- [ ] Moment de debut du probleme identifie
-- [ ] Changements recents examines (deploiement, config, DNS)
-- [ ] Reproductibilite confirmee
+- [ ] Message d'erreur ou symptôme exact note
+- [ ] Moment de début du problème identifie
+- [ ] Changements récents examines (déploiement, config, DNS)
+- [ ] Reproductibilité confirmée
 
 ### Environnement
-- [ ] Version de Coolify verifiee
-- [ ] Ressources du serveur verifiees (RAM, disque, CPU)
+- [ ] Version de Coolify vérifiée
+- [ ] Ressources du serveur vérifiées (RAM, disque, CPU)
 - [ ] Statut de Docker verifie
-- [ ] Connectivite reseau testee
+- [ ] Connectivité réseau testee
 
-### Verifications Effectuees
-- [ ] Logs de deploiement analyses
-- [ ] Etat du conteneur verifie
+### Vérifications Effectuées
+- [ ] Logs de déploiement analyses
+- [ ] État du conteneur verifie
 - [ ] Routage Traefik verifie
-- [ ] Resolution DNS confirmee
+- [ ] Resolution DNS confirmée
 - [ ] Certificat SSL valide
-- [ ] Livraison des webhooks verifiee
+- [ ] Livraison des webhooks vérifiée

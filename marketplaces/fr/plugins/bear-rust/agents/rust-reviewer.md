@@ -372,7 +372,7 @@ let order = repo.find_for_user(id, auth.user_id).await?.ok_or(AppError::NotFound
 
 **JWT :**
 ```rust
-// GOOD: pin the algorithm on the verifier side
+// GOOD: pin the algorithm on the vérifier side
 let validation = jsonwebtoken::Validation::new(jsonwebtoken::Algorithm::EdDSA);
 let data = jsonwebtoken::decode::<Claims>(&token, &decoding_key, &validation)?;
 ```

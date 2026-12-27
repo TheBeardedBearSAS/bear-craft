@@ -19,9 +19,9 @@ Example: `/bear-frankenphp:deploy-setup "Production API" method:kubernetes frame
 
 ## Plan Mode
 
-> **Plan mode es obligatorio.** Antes de ejecutar, Claude activa plan mode para analizar el entorno objetivo, proponer una estrategia de despliegue y esperar validacion.
+> **Plan mode es obligatorio.** Antes de ejecutar, Claude activa plan mode para analizar el entorno objetivo, proponer una estrategia de despliegue y esperar validación.
 
-## MISION
+## MISIÓN
 
 ### Paso 1: Analizar Entorno
 
@@ -33,7 +33,7 @@ FRANKENPHP DEPLOY SETUP
 Proyecto: {name}
 
 ──────────────────────────────────────────────────────────────
-DETECCION DE ENTORNO
+DETECCIÓN DE ENTORNO
 ──────────────────────────────────────────────────────────────
 
 | Componente | Detectado | Detalles |
@@ -42,7 +42,7 @@ DETECCION DE ENTORNO
 | Objetivo de despliegue | {Docker/K8s/standalone} | {detalles} |
 | FrankenPHP existente | {si/no} | {version} |
 | Estrategia TLS | {auto/proxy/manual} | {detalles} |
-| Gestion de secretos | {metodo} | {K8s Secrets/Vault/env} |
+| Gestión de secretos | {metodo} | {K8s Secrets/Vault/env} |
 ```
 
 ### Paso 2: Elegir Estrategia de Despliegue
@@ -52,34 +52,34 @@ DETECCION DE ENTORNO
 ESTRATEGIA DE DESPLIEGUE
 ──────────────────────────────────────────────────────────────
 
-Metodo: {Docker Compose / Kubernetes / Standalone Binary}
+Método: {Docker Compose / Kubernetes / Standalone Binary}
 Imagen: dunglas/frankenphp:1.14.3-php8.5-bookworm
 Worker mode: {si/no}
 
-| Decision | Eleccion | Justificacion |
+| Decisión | Elección | Justificación |
 |----------|----------|---------------|
-| Metodo de despliegue | {metodo} | {razon} |
+| Método de despliegue | {metodo} | {razon} |
 | Replicas | {conteo} | {razon} |
 | Health check | {HTTP /healthz} | {razon} |
-| Terminacion TLS | {FrankenPHP/proxy} | {razon} |
+| Terminación TLS | {FrankenPHP/proxy} | {razon} |
 ```
 
 ### Paso 3: Generar Archivos de Despliegue
 
-Generar todos los archivos de configuracion de despliegue:
-- Dockerfile (multi-stage, optimizado para produccion)
-- docker-compose.yml (si metodo Docker)
-- Manifiestos Kubernetes: Deployment, Service, HPA (si metodo K8s)
+Generar todos los archivos de configuración de despliegue:
+- Dockerfile (multi-stage, optimizado para producción)
+- docker-compose.yml (si método Docker)
+- Manifiestos Kubernetes: Deployment, Service, HPA (si método K8s)
 - Caddyfile para el entorno
-- Configuracion PHP (opcache, seguridad)
+- Configuración PHP (opcache, seguridad)
 - Endpoint de health check
 
 ### Paso 4: Generar Health Check
 
 Generar health check apropiado para el objetivo de despliegue:
-- Docker: Instruccion HEALTHCHECK
+- Docker: Instrucción HEALTHCHECK
 - Kubernetes: livenessProbe + readinessProbe (HTTP)
-- Standalone: verificacion systemd
+- Standalone: verificación systemd
 
 ### Paso 5: Generar Script de Reload
 
@@ -101,12 +101,12 @@ INFORME DE SETUP
 ARCHIVOS CREADOS
 ──────────────────────────────────────────────────────────────
 
-| Archivo | Descripcion |
+| Archivo | Descripción |
 |---------|-------------|
 | {archivo} | {descripcion} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASOS
+PRÓXIMOS PASOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Configurar variables de entorno (SERVER_NAME, secretos)

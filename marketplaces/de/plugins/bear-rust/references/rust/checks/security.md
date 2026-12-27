@@ -131,6 +131,7 @@ docker compose exec app grep -rnE "TimeoutLayer|ConcurrencyLimitLayer|RateLimit|
 docker compose exec app grep -rnE "rustls|native-tls|openssl" Cargo.toml crates/*/Cargo.toml
 docker compose exec app grep -rnE "RUST_LOG|log_level|debug" crates src config
 docker compose exec app grep -nE "USER |FROM |HEALTHCHECK" Dockerfile
+grep -rnE "healthcheck|livenessProbe|readinessProbe|/healthz" compose*.yaml deploy k8s 2>/dev/null
 ```
 
 Checklist:
@@ -140,7 +141,7 @@ Checklist:
 - [ ] Request timeout (`TimeoutLayer`), concurrency limit and body limit configured globally; outbound calls have timeouts
 - [ ] Rate limiting on authentication and expensive endpoints
 - [ ] Errors are generic (RFC 9457 `problem+json`) in production: no stack traces, SQL text or internal paths; `RUST_LOG` not at `debug`/`trace` in production
-- [ ] Container runs as a non-root user from a minimal image; health check present; read-only filesystem where possible
+- [ ] Container runs as a non-root user from a minimal image; health check present (`HEALTHCHECK`, or an HTTP probe on `/healthz` by the orchestrator or proxy: the documented runtime image has no HTTP client); read-only filesystem where possible
 - [ ] Auth failures and permission denials are logged and alerted; logs retained >= 1 year where compliance requires
 
 **Scoring**: 3 pts (1 transport/errors/container, 1 CORS and headers, 1 limits and rate limiting).

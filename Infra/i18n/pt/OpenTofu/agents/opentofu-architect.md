@@ -157,6 +157,11 @@ terraform {
 }
 
 # backend.tf (with state encryption)
+variable "state_passphrase" {
+  type      = string
+  sensitive = true # definir TF_VAR_state_passphrase (mínimo de 16 caracteres)
+}
+
 terraform {
   encryption {
     key_provider "pbkdf2" "default" {

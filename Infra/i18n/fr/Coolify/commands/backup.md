@@ -5,7 +5,7 @@ argument-hint: [arguments]
 
 # Configuration des Sauvegardes Coolify
 
-Tu es un expert en sauvegarde et reprise d'activite Coolify. Tu dois configurer les strategies de sauvegarde, tester les restaurations et documenter les procedures de reprise pour les services geres par Coolify.
+Tu es un expert en sauvegarde et reprise d'activité Coolify. Tu dois configurer les strategies de sauvegarde, tester les restaurations et documenter les procedures de reprise pour les services gérés par Coolify.
 
 ## Arguments
 $ARGUMENTS
@@ -23,16 +23,16 @@ Exemple : `/bear-coolify:backup audit` ou `/bear-coolify:backup configure provid
 
 ## MISSION
 
-### Etape 1 : Auditer l'Etat Actuel des Sauvegardes
+### Étape 1 : Auditer l'État Actuel des Sauvegardes
 
 ```bash
 # Inventaire de tous les services
 docker ps --format "table {{.Names}}\t{{.Status}}" | sort
 
-# Identifier les bases de donnees
-docker ps --filter "ancestor=postgres" --filter "ancestor=mysql" --filter "ancestor=mongo" --filter "ancestor=redis" --format "{{.Names}}"
+# Identifier les bases de données
+docker ps --format "{{.Names}}\t{{.Image}}" | grep -Ei 'postgres|mysql|mariadb|mongo|redis'
 
-# Verifier les volumes existants
+# Vérifier les volumes existants
 docker volume ls --format "table {{.Name}}\t{{.Driver}}"
 
 # Utilisation disque actuelle
@@ -49,7 +49,7 @@ AUDIT DES SAUVEGARDES COOLIFY
 INVENTAIRE DES SERVICES
 ──────────────────────────────────────────────────────────────
 
-| Service | Type | Taille Donnees | Statut Sauvegarde |
+| Service | Type | Taille Données | Statut Sauvegarde |
 |---------|------|----------------|-------------------|
 | {name} | {PostgreSQL/MySQL/Redis/App} | {size} | {configure/manquant} |
 
@@ -62,12 +62,12 @@ STATUT ACTUEL DES SAUVEGARDES
 | Stockage S3 | {configure/manquant} | {nom du fournisseur ou N/A} |
 | Sauvegardes BD | {actives/inactives} | {frequence ou N/A} |
 | Sauvegardes volumes | {actives/inactives} | {frequence ou N/A} |
-| Derniere sauvegarde | {date} | {taille} |
+| Dernière sauvegarde | {date} | {taille} |
 | Retention | {X jours} | {politique ou aucune} |
 | Restauration testee | {oui/non/jamais} | {date du dernier test} |
 ```
 
-### Etape 2 : Configurer le Stockage Compatible S3
+### Étape 2 : Configurer le Stockage Compatible S3
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -76,12 +76,12 @@ CONFIGURATION DU STOCKAGE S3
 
 ### Selection du Fournisseur
 
-| Fournisseur | Cout Mensuel (50 Go) | Egress | Ideal Pour |
+| Fournisseur | Coût Mensuel (50 Go) | Egress | Ideal Pour |
 |-------------|----------------------|--------|------------|
 | Backblaze B2 | 0,35 $ | Gratuit via CF | Budget |
 | Wasabi | 7,99 $ (1 TB min.) | Gratuit | Pas de frais d'egress |
 | Hetzner | 6,49 € (1 To inclus) | 1 To inclus | Conformité UE |
-| AWS S3 | 1,15 $ | 0,09 $/Go | Ecosysteme AWS |
+| AWS S3 | 1,15 $ | 0,09 $/Go | Écosystème AWS |
 | MinIO | Gratuit (auto-heberge) | N/A | Controle total |
 
 ### Configuration Coolify
@@ -98,21 +98,21 @@ Dashboard > Settings > S3 Storage > Add New :
 
 ### Tester la Connexion
 → Cliquer sur "Test Connection" dans le dashboard Coolify
-→ Verifier : fichier test uploade et supprime avec succes
+→ Vérifier : fichier test uploade et supprime avec succès
 ```
 
-### Etape 3 : Definir le Planning et la Retention des Sauvegardes
+### Étape 3 : Définir le Planning et la Retention des Sauvegardes
 
 ```
 ──────────────────────────────────────────────────────────────
 PLANNING DES SAUVEGARDES
 ──────────────────────────────────────────────────────────────
 
-### Sauvegardes de Base de Donnees (Integre Coolify)
-Pour chaque service de base de donnees :
+### Sauvegardes de Base de Données (Integre Coolify)
+Pour chaque service de base de données :
 Dashboard > Database > Backups
 
-| Base de Donnees | Frequence | Retention | Destination S3 |
+| Base de Données | Fréquence | Retention | Destination S3 |
 |-----------------|-----------|-----------|----------------|
 | {PostgreSQL} | {expression cron} | {N sauvegardes} | {nom du stockage} |
 | {MySQL} | {expression cron} | {N sauvegardes} | {nom du stockage} |
@@ -124,9 +124,9 @@ Plannings courants :
 - Critique :     0 * * * *        (toutes les heures)
 
 ### Sauvegardes de Volumes (Personnalise)
-Configurer via tache planifiee Coolify ou cron :
+Configurer via tâche planifiée Coolify ou cron :
 
-| Volume | Frequence | Retention | Methode |
+| Volume | Fréquence | Retention | Méthode |
 |--------|-----------|-----------|---------|
 | {uploads} | Quotidien | 14 jours | tar + S3 |
 | {config} | Hebdomadaire | 4 semaines | tar + S3 |
@@ -140,48 +140,48 @@ Configurer via tache planifiee Coolify ou cron :
 | Volumes hebdomadaire | 4 sauvegardes | {estimation taille} |
 | Complet mensuel | 3 sauvegardes | {estimation taille} |
 | Total | - | {estimation totale} |
-| Cout mensuel | - | {estimation cout} |
+| Coût mensuel | - | {estimation coût} |
 ```
 
-### Etape 4 : Tester la Sauvegarde et la Restauration
+### Étape 4 : Tester la Sauvegarde et la Restauration
 
 ```
 ──────────────────────────────────────────────────────────────
-VERIFICATION DES SAUVEGARDES
+VÉRIFICATION DES SAUVEGARDES
 ──────────────────────────────────────────────────────────────
 
-### 1. Verifier que la Sauvegarde Existe
+### 1. Vérifier que la Sauvegarde Existe
 \`\`\`bash
-# Lister les sauvegardes recentes dans S3
+# Lister les sauvegardes récentes dans S3
 aws s3 ls s3://{bucket}/databases/ --recursive --human-readable | tail -5
 
 # Ou via le dashboard Coolify
 # Database > Backups > View list
 \`\`\`
 
-### 2. Telecharger et Verifier l'Integrite
+### 2. Télécharger et Vérifier l'Intégrité
 \`\`\`bash
-# Telecharger la derniere sauvegarde
+# Télécharger la dernière sauvegarde
 aws s3 cp s3://{bucket}/databases/postgresql/{latest}.sql.gz /tmp/
 
-# Verifier que le fichier n'est pas corrompu
-gunzip -t /tmp/{latest}.sql.gz && echo "Integrite OK" || echo "CORROMPU"
+# Vérifier que le fichier n'est pas corrompu
+gunzip -t /tmp/{latest}.sql.gz && echo "Intégrité OK" || echo "CORROMPU"
 \`\`\`
 
-### 3. Tester la Restauration de Base de Donnees
+### 3. Tester la Restauration de Base de Données
 \`\`\`bash
-# Creer une base de donnees de test
+# Créer une base de données de test
 docker exec {postgres-container} psql -U {user} -c "CREATE DATABASE restore_test;"
 
 # Restaurer la sauvegarde
 gunzip -c /tmp/{latest}.sql.gz | \
   docker exec -i {postgres-container} psql -U {user} -d restore_test
 
-# Verifier les donnees
+# Vérifier les données
 docker exec {postgres-container} psql -U {user} -d restore_test \
   -c "SELECT schemaname, tablename FROM pg_tables WHERE schemaname='public';"
 
-# Verification du nombre de lignes
+# Vérification du nombre de lignes
 docker exec {postgres-container} psql -U {user} -d restore_test \
   -c "SELECT count(*) as rows FROM {main_table};"
 
@@ -191,7 +191,7 @@ docker exec {postgres-container} psql -U {user} -c "DROP DATABASE restore_test;"
 
 ### 4. Tester la Restauration de Volume
 \`\`\`bash
-# Telecharger la sauvegarde de volume
+# Télécharger la sauvegarde de volume
 aws s3 cp s3://{bucket}/volumes/{latest}.tar.gz /tmp/
 
 # Restaurer vers un volume de test
@@ -199,7 +199,7 @@ docker volume create test_restore
 docker run --rm -v test_restore:/data -v /tmp:/backup:ro \
   alpine tar xzf /backup/{latest}.tar.gz -C /data
 
-# Verifier le contenu
+# Vérifier le contenu
 docker run --rm -v test_restore:/data alpine ls -la /data/
 
 # Nettoyage
@@ -207,7 +207,7 @@ docker volume rm test_restore
 \`\`\`
 ```
 
-### Etape 5 : Configurer les Alertes
+### Étape 5 : Configurer les Alertes
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -217,7 +217,7 @@ CONFIGURATION DES ALERTES
 ### Notifications Coolify
 Dashboard > Settings > Notifications :
 
-| Canal | Type | Evenements |
+| Canal | Type | Événements |
 |-------|------|------------|
 | {Slack/Discord/Email} | {URL webhook} | Succes/echec de sauvegarde |
 
@@ -230,7 +230,7 @@ BUCKET="s3://{bucket}"
 MAX_AGE_HOURS=24
 WEBHOOK_URL="{slack-webhook-url}"
 
-# Verifier l'age de la derniere sauvegarde PostgreSQL
+# Vérifier l'age de la dernière sauvegarde PostgreSQL
 LATEST=$(aws s3 ls ${BUCKET}/databases/postgresql/ | sort | tail -1 | awk '{print $1" "$2}')
 LATEST_EPOCH=$(date -d "$LATEST" +%s 2>/dev/null || echo 0)
 NOW_EPOCH=$(date +%s)
@@ -243,20 +243,20 @@ fi
 \`\`\`
 ```
 
-### Etape 6 : Documenter le Plan de Reprise d'Activite
+### Étape 6 : Documenter le Plan de Reprise d'Activité
 
 ```
 ══════════════════════════════════════════════════════════════
-PLAN DE REPRISE D'ACTIVITE
+PLAN DE REPRISE D'ACTIVITÉ
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-METRIQUES DE REPRISE
+MÉTRIQUES DE REPRISE
 ──────────────────────────────────────────────────────────────
 
-| Metrique | Objectif | Atteint |
+| Métrique | Objectif | Atteint |
 |----------|----------|--------|
-| RPO (tolerance de perte de donnees) | {heures} | {heures} |
+| RPO (tolerance de perte de données) | {heures} | {heures} |
 | RTO (temps de reprise) | {heures} | {heures} |
 
 ──────────────────────────────────────────────────────────────
@@ -264,21 +264,21 @@ PROCEDURES DE REPRISE
 ──────────────────────────────────────────────────────────────
 
 ### Reprise d'un Seul Service
-1. Identifier le service en echec dans le dashboard Coolify
-2. Verifier les logs de deploiement pour l'erreur
-3. Redeployer ou revenir a la version precedente
-4. Si probleme de donnees : restaurer la base de donnees depuis la sauvegarde S3
+1. Identifier le service en échec dans le dashboard Coolify
+2. Vérifier les logs de déploiement pour l'erreur
+3. Redéployer ou revenir a la version précédente
+4. Si problème de données : restaurer la base de données depuis la sauvegarde S3
 Temps : 15-30 minutes
 
 ### Reprise Complete du Serveur
-1. Provisionner un nouveau VPS (memes specs)
+1. Provisionner un nouveau VPS (mêmes specs)
 2. Installer Coolify
    Avant de restaurer la base Coolify (même version de Coolify) : remettre l’APP_KEY sauvegardée
    dans /data/coolify/source/.env (copie à garder hors serveur), sinon les secrets sont illisibles.
    Sur un serveur de remplacement, restaurer aussi les clés de /data/coolify/ssh/keys/.
 3. Configurer la connexion au stockage S3
-4. Restaurer les bases de donnees depuis la sauvegarde
-5. Reconnecter les sources Git et redeployer les apps
+4. Restaurer les bases de données depuis la sauvegarde
+5. Reconnecter les sources Git et redéployer les apps
 6. Mettre a jour les enregistrements DNS
 Temps : 1-2 heures
 
@@ -292,12 +292,12 @@ RESUME DES SAUVEGARDES
 | {volumes} | {frequence} | {jours/nombre} | {s3://path} |
 
 ──────────────────────────────────────────────────────────────
-PROCHAINES ETAPES
+PROCHAINES ÉTAPES
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Planning de sauvegarde verifie et actif
-2. [ ] Procedure de restauration testee avec succes
-3. [ ] Notifications d'alerte verifiees
-4. [ ] Plan DR partage avec l'equipe
+2. [ ] Procedure de restauration testee avec succès
+3. [ ] Notifications d'alerte vérifiées
+4. [ ] Plan DR partage avec l'équipe
 5. [ ] Prochain test de restauration planifie : {date}
 ```

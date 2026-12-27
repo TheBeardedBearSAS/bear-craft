@@ -5,23 +5,23 @@ argument-hint: [scope]
 
 # Hcloud Security Audit
 
-Vous etes un specialiste de la securite Hetzner Cloud. Vous devez realiser un audit de securite complet de l'infrastructure Hetzner Cloud.
+Vous êtes un spécialiste de la sécurité Hetzner Cloud. Vous devez réaliser un audit de sécurité complet de l'infrastructure Hetzner Cloud.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
-- (Optionnel) Scope : firewall, ssh, network, tokens, certificates, full (defaut : full)
+- (Optionnel) Scope : firewall, ssh, network, tokens, certificates, full (défaut : full)
 
 Exemple : `/bear-hcloud:security-audit scope:full`
 
 ## Plan Mode
 
-> **Le mode plan est conditionnel.** S'active automatiquement quand le scope est "full" pour presenter le plan d'audit avant de proceder.
+> **Le mode plan est conditionnel.** S'active automatiquement quand le scope est "full" pour presenter le plan d'audit avant de procéder.
 
 ## MISSION
 
-### Etape 1 : Definition du scope
+### Étape 1 : Définition du scope
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -31,26 +31,26 @@ HCLOUD SECURITY AUDIT
 Scope : {firewall, ssh, network, tokens, certificates, full}
 
 ──────────────────────────────────────────────────────────────
-PERIMETRE DE L'AUDIT
+PÉRIMÈTRE DE L'AUDIT
 ──────────────────────────────────────────────────────────────
 
-| Categorie | Inclus | Poids |
+| Catégorie | Inclus | Poids |
 |-----------|--------|-------|
 | Firewalls | {oui/non} | 25% |
-| SSH et acces | {oui/non} | 20% |
-| Isolation reseau | {oui/non} | 20% |
+| SSH et accès | {oui/non} | 20% |
+| Isolation réseau | {oui/non} | 20% |
 | Tokens API | {oui/non} | 20% |
 | TLS et certificats | {oui/non} | 15% |
 ```
 
-### Etape 2 : Audit des firewalls
+### Étape 2 : Audit des firewalls
 
 ```
 ──────────────────────────────────────────────────────────────
 ANALYSE DES FIREWALLS
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | Tous les serveurs ont des firewalls | {oui/non} | {serveurs non proteges} |
 | SSH restreint aux IPs connues | {oui/non} | {ouvert a 0.0.0.0/0 ?} |
@@ -58,52 +58,52 @@ ANALYSE DES FIREWALLS
 | Pare-feu hôte sur le réseau privé | {oui/non} | {règles ufw/nftables} |
 | Label selectors utilises | {oui/non} | {statique vs dynamique} |
 | Deny-by-default | {oui/non} | {regles trop permissives} |
-| Regles IPv6 correspondant a IPv4 | {oui/non} | {regles manquantes} |
+| Règles IPv6 correspondant a IPv4 | {oui/non} | {regles manquantes} |
 ```
 
-Scanner tous les firewalls, verifier les serveurs sans protection firewall et identifier les regles trop permissives.
+Scanner tous les firewalls, vérifier les serveurs sans protection firewall et identifier les règles trop permissives.
 
-### Etape 3 : Audit SSH et acces
+### Étape 3 : Audit SSH et accès
 
 ```
 ──────────────────────────────────────────────────────────────
-SECURITE SSH ET ACCES
+SÉCURITÉ SSH ET ACCÈS
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | Algorithme de cle SSH | {ed25519/rsa} | {recommandation} |
-| Auth par mot de passe desactivee | {oui/non} | {verification cloud-init} |
+| Auth par mot de passe désactivée | {oui/non} | {verification cloud-init} |
 | fail2ban configure | {oui/non} | {sur quels serveurs} |
 | Politique login root | {prohibit-password/yes/no} | {parametre} |
 | Port SSH | {22/personnalise} | {protection firewall} |
-| Rotation des cles | {planifiee/aucune} | {derniere rotation} |
+| Rotation des clés | {planifiee/aucune} | {derniere rotation} |
 ```
 
-### Etape 4 : Audit de l'isolation reseau
+### Étape 4 : Audit de l'isolation réseau
 
 ```
 ──────────────────────────────────────────────────────────────
-ISOLATION RESEAU
+ISOLATION RÉSEAU
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
-| Reseau prive utilise | {oui/non} | {nom du reseau} |
+| Réseau prive utilise | {oui/non} | {nom du réseau} |
 | Segmentation par sous-reseau | {oui/non} | {tiers web/app/data} |
-| DB sans IP publique | {oui/non} | {bases exposees} |
-| Pattern bastion host | {oui/non} | {methode d'acces} |
-| Inter-service via reseau prive | {oui/non} | {utilisation IP publique} |
+| DB sans IP publique | {oui/non} | {bases exposées} |
+| Pattern bastion host | {oui/non} | {methode d'accès} |
+| Inter-service via réseau prive | {oui/non} | {utilisation IP publique} |
 ```
 
-### Etape 5 : Audit des tokens API
+### Étape 5 : Audit des tokens API
 
 ```
 ──────────────────────────────────────────────────────────────
-SECURITE DES TOKENS API
+SÉCURITÉ DES TOKENS API
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | Tokens par environnement | {oui/non} | {tokens partages ?} |
 | Tokens lecture seule pour CI | {oui/non} | {scope} |
@@ -112,14 +112,14 @@ SECURITE DES TOKENS API
 | Pas de tokens dans le code | {oui/non} | {tokens fuites} |
 ```
 
-### Etape 6 : Audit TLS et certificats
+### Étape 6 : Audit TLS et certificats
 
 ```
 ──────────────────────────────────────────────────────────────
 TLS ET CERTIFICATS
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | TLS sur le load balancer | {oui/non} | {protocole} |
 | Certificats manages | {oui/non} | {renouvellement auto} |
@@ -128,22 +128,22 @@ TLS ET CERTIFICATS
 | Trafic interne chiffre | {oui/non} | {methode} |
 ```
 
-### Etape 7 : Rapport final
+### Étape 7 : Rapport final
 
 ```
 ══════════════════════════════════════════════════════════════
-RAPPORT D'AUDIT DE SECURITE
+RAPPORT D'AUDIT DE SÉCURITÉ
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 SCORE
 ──────────────────────────────────────────────────────────────
 
-| Categorie | Score | Statut |
+| Catégorie | Score | Statut |
 |-----------|-------|--------|
 | Firewalls | {x}/100 | {passe/attention/echec} |
-| SSH et acces | {x}/100 | {passe/attention/echec} |
-| Isolation reseau | {x}/100 | {passe/attention/echec} |
+| SSH et accès | {x}/100 | {passe/attention/echec} |
+| Isolation réseau | {x}/100 | {passe/attention/echec} |
 | Tokens API | {x}/100 | {passe/attention/echec} |
 | TLS et certificats | {x}/100 | {passe/attention/echec} |
 | **Global** | **{x}/100** | **{statut}** |
@@ -159,12 +159,12 @@ CONSTATS CRITIQUES
 RECOMMANDATIONS
 ──────────────────────────────────────────────────────────────
 
-Priorite 1 (Immediat) :
+Priorité 1 (Immédiat) :
 - [ ] {recommandation}
 
-Priorite 2 (Ce sprint) :
+Priorité 2 (Ce sprint) :
 - [ ] {recommandation}
 
-Priorite 3 (Prochain trimestre) :
+Priorité 3 (Prochain trimestre) :
 - [ ] {recommandation}
 ```

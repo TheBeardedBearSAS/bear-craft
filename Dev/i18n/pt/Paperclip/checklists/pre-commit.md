@@ -1,37 +1,37 @@
 # Checklist Pre-Commit — Paperclip
 
-## Validacao Rapida Antes de Cada Commit
+## Validação Rápida Antes de Cada Commit
 
-### Qualidade de Codigo
+### Qualidade de Código
 
 - [ ] `pnpm format --check` passa
 - [ ] `pnpm lint` passa (0 erros, 0 warnings) — se o seu projeto o definir
 - [ ] `pnpm typecheck` passa nos workspaces
 - [ ] Sem `any`, sem `as any`, sem `// @ts-ignore`
-- [ ] Sem `console.log` / `debugger` em codigo runtime
+- [ ] Sem `console.log` / `debugger` em código runtime
 - [ ] Sem exports nao usados (execute `pnpm knip` localmente)
 
 ### Testes
 
 - [ ] `pnpm exec vitest run --changed` passa
 - [ ] Nova feature → novo(s) teste(s) adicionado(s)
-- [ ] Correcao bug → teste regressao adicionado
+- [ ] Correção bug → teste regressão adicionado
 - [ ] Mudança de adaptador → os testes dele continuam verdes
 
-### Governanca e Seguranca
+### Governança e Segurança
 
-- [ ] Sem decisao governanca adicionada a qualquer adapter (`packages/adapters/**`)
-- [ ] Toda nova mutacao DB emite um evento atividade
+- [ ] Sem decisão governança adicionada a qualquer adapter (`packages/adapters/**`)
+- [ ] Toda nova mutação DB emite um evento atividade
 - [ ] Sem `companyId` vindo de corpo/query cliente
 - [ ] Sem valor secret hard-coded
-- [ ] Logs nao expoem secrets, tokens, ou corpos completos
+- [ ] Logs nao expõem secrets, tokens, ou corpos completos
 
 ### Build
 
 - [ ] `pnpm build` sucesso
-- [ ] Sem novos warnings deprecacao
+- [ ] Sem novos warnings deprecação
 
-### Documentacao
+### Documentação
 
 - [ ] Spec OpenAPI atualizada para rotas novas/mudadas
 - [ ] README adapter atualizado se acoes suportadas mudaram
@@ -41,10 +41,10 @@
 
 - [ ] Mensagem commit segue Conventional Commits (`feat(adapters): …`, `fix(approvals): …`)
 - [ ] Branch rebaseado em `main`
-- [ ] Sem residuos `TODO: remove` ou declaracoes debug `console.log`
+- [ ] Sem resíduos `TODO: remove` ou declarações debug `console.log`
 - [ ] `.env` nao esta staged
 
-## Validacao Automatizada
+## Validação Automatizada
 
 `package.json`:
 
@@ -62,7 +62,7 @@
 }
 ```
 
-## Comandos Rapidos
+## Comandos Rápidos
 
 ```bash
 pnpm lint
@@ -76,13 +76,13 @@ pnpm audit --audit-level=high
 ## Problemas Comuns
 
 ### "Test requires a real DB" em CI
-Use testcontainers ou suba Postgres no workflow — nunca mock o DB em testes integracao.
+Use testcontainers ou suba Postgres no workflow — nunca mock o DB em testes integração.
 
 ### "Um teste de adaptador falha"
 Não reduza as expectativas do teste. Corrija o adaptador.
 
 ### "Activity log entry missing"
-Adicione `logActivity(db, { action: '<domain>.<action>', ... })` no service apos a mutacao bem-sucedida.
+Adicione `logActivity(db, { action: '<domain>.<action>', ... })` no service apos a mutação bem-sucedida.
 
 ## Antes de Fazer Push
 
@@ -95,4 +95,4 @@ Adicione `logActivity(db, { action: '<domain>.<action>', ... })` no service apos
 
 - Mantenha commits pequenos e focados
 - Nunca pule hooks (`--no-verify`) — se um hook falha, corrija a causa
-- Bugs governanca sao incidentes producao, nao warnings — trate com urgencia
+- Bugs governança sao incidentes produção, nao warnings — trate com urgência

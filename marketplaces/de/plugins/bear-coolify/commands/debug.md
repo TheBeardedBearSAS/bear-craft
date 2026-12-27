@@ -51,13 +51,13 @@ GEMELDETES SYMPTOM
 | Speicher | {Hoch/Mittel/Niedrig} |
 ```
 
-### Schritt 2: Deployment-Status und Logs prufen
+### Schritt 2: Deployment-Status und Logs prüfen
 
 ```bash
-# Coolify-Services prufen
+# Coolify-Services prüfen
 docker ps --filter "name=coolify" --format "table {{.Names}}\t{{.Status}}"
 
-# Anwendungscontainer prufen
+# Anwendungscontainer prüfen
 docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
 # Anwendungslogs (vom Coolify-Dashboard oder CLI)
@@ -76,7 +76,7 @@ df -h /var/lib/docker
 DEPLOYMENT-STATUS
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Ergebnis | Details |
+| Prüfung | Ergebnis | Details |
 |---------|----------|---------|
 | Container-Zustand | {running/exited/restarting} | {Laufzeit oder Exit-Code} |
 | Health Check | {healthy/unhealthy/none} | {Letztes Prufungsergebnis} |
@@ -86,7 +86,7 @@ DEPLOYMENT-STATUS
 | Festplatte | {OK/Warnung} | {verwendet/gesamt} ({Prozent}) |
 ```
 
-### Schritt 3: Container-Status prufen
+### Schritt 3: Container-Status prüfen
 
 ```bash
 # Detaillierte Container-Inspektion
@@ -106,7 +106,7 @@ docker exec <container-name> ps aux 2>/dev/null || echo "Exec nicht moglich (Con
 docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.NetIO}}\t{{.BlockIO}}"
 ```
 
-### Schritt 4: Netzwerk prufen
+### Schritt 4: Netzwerk prüfen
 
 ```bash
 # DNS-Auflosung
@@ -120,10 +120,10 @@ curl -s -o /dev/null -w "%{http_code}" http://{domain}
 # Traefik-Routing
 docker logs coolify-proxy 2>&1 | grep "{domain}"
 
-# Interne Konnektivitat (vom Container)
+# Interne Konnektivität (vom Container)
 docker exec <container-name> wget -q -O- http://localhost:{port}/health 2>/dev/null
 
-# Firewall prufen
+# Firewall prüfen
 sudo ufw status verbose
 ```
 
@@ -144,7 +144,7 @@ docker exec coolify-proxy cat /traefik/acme.json 2>/dev/null | jq '.[] | keys'
 dig TXT _acme-challenge.{domain}
 ```
 
-### Schritt 6: Webhooks und Git-Integration prufen
+### Schritt 6: Webhooks und Git-Integration prüfen
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -152,12 +152,12 @@ GIT- & WEBHOOK-STATUS
 ──────────────────────────────────────────────────────────────
 
 ### GitHub App
-- Prufen: GitHub > Settings > Applications > Coolify
-- Kurzliche Zustellungen: Settings > Developer settings > GitHub Apps > Advanced
+- Prüfen: GitHub > Settings > Applications > Coolify
+- Kürzliche Zustellungen: Settings > Developer settings > GitHub Apps > Advanced
 - Verifizieren: Repository hat Coolify App installiert
 
 ### Webhook-Zustellung
-| Prufung | Status |
+| Prüfung | Status |
 |---------|--------|
 | Webhook-URL erreichbar | {ja/nein} |
 | Status kurzlicher Zustellungen | {Erfolg/Fehler} |
@@ -206,16 +206,16 @@ LOSUNG
 \`\`\`
 
 ──────────────────────────────────────────────────────────────
-PRAVENTION
+PRÄVENTION
 ──────────────────────────────────────────────────────────────
 
-Um dieses Problem zukunftig zu vermeiden:
+Um dieses Problem zukünftig zu vermeiden:
 - [ ] {Empfehlung 1}
 - [ ] {Empfehlung 2}
 - [ ] {Empfehlung 3}
 
 ──────────────────────────────────────────────────────────────
-NUTZLICHE BEFEHLE
+NÜTZLICHE BEFEHLE
 ──────────────────────────────────────────────────────────────
 
 # Service redeployen
@@ -227,7 +227,7 @@ docker restart coolify-proxy
 # Docker-Ressourcen bereinigen
 docker system prune -af
 
-# Gesundheitsstatus aller Container prufen
+# Gesundheitsstatus aller Container prüfen
 docker ps --format "{{.Names}}: {{.Status}}" | sort
 ```
 
@@ -236,19 +236,19 @@ docker ps --format "{{.Names}}: {{.Status}}" | sort
 ### Grundlegende Informationen
 - [ ] Genaue Fehlermeldung oder Symptom notiert
 - [ ] Startzeit des Problems identifiziert
-- [ ] Kurzliche Anderungen uberpruft (Deploy, Konfiguration, DNS)
-- [ ] Reproduzierbarkeit bestatigt
+- [ ] Kürzliche Änderungen überprüft (Deploy, Konfiguration, DNS)
+- [ ] Reproduzierbarkeit bestätigt
 
 ### Umgebung
-- [ ] Coolify-Version gepruft
+- [ ] Coolify-Version geprüft
 - [ ] Server-Ressourcen verifiziert (RAM, Festplatte, CPU)
 - [ ] Docker-Status verifiziert
 - [ ] Netzwerkverbindung getestet
 
-### Durchgefuhrte Prufungen
+### Durchgeführte Prüfungen
 - [ ] Deployment-Logs analysiert
-- [ ] Container-Zustand gepruft
+- [ ] Container-Zustand geprüft
 - [ ] Traefik-Routing verifiziert
-- [ ] DNS-Auflosung bestatigt
+- [ ] DNS-Auflösung bestätigt
 - [ ] SSL-Zertifikat validiert
-- [ ] Webhook-Zustellung gepruft
+- [ ] Webhook-Zustellung geprüft

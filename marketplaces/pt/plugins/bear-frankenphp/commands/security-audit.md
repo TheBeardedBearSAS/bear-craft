@@ -3,15 +3,15 @@ description: Audit FrankenPHP security posture
 argument-hint: [scope]
 ---
 
-# Auditoria de Seguranca FrankenPHP
+# Auditoria de Segurança FrankenPHP
 
-Voce e um especialista em seguranca FrankenPHP. Voce deve realizar uma auditoria de seguranca abrangente do deployment FrankenPHP.
+Você e um especialista em segurança FrankenPHP. Você deve realizar uma auditoria de segurança abrangente do deployment FrankenPHP.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- (Opcional) Escopo: tls, headers, caddyfile, container, php, admin, full (padrao: full)
+- (Opcional) Escopo: tls, headers, caddyfile, container, php, admin, full (padrão: full)
 
 Exemplo: `/bear-frankenphp:security-audit scope:full`
 
@@ -19,13 +19,13 @@ Exemplo: `/bear-frankenphp:security-audit scope:full`
 
 > **Plan mode e condicional.** Ativa automaticamente quando o escopo e "full" para apresentar o plano de auditoria antes de prosseguir.
 
-## MISSAO
+## MISSÃO
 
-### Passo 1: Definicao do Escopo
+### Passo 1: Definição do Escopo
 
 ```
 ══════════════════════════════════════════════════════════════
-AUDITORIA DE SEGURANCA FRANKENPHP
+AUDITORIA DE SEGURANÇA FRANKENPHP
 ══════════════════════════════════════════════════════════════
 
 Escopo: {tls, headers, caddyfile, container, php, admin, full}
@@ -34,12 +34,12 @@ Escopo: {tls, headers, caddyfile, container, php, admin, full}
 ESCOPO DA AUDITORIA
 ──────────────────────────────────────────────────────────────
 
-| Categoria | Incluida | Peso |
+| Categoria | Incluída | Peso |
 |-----------|----------|------|
-| Configuracao TLS | {sim/nao} | 25% |
-| Headers de Seguranca | {sim/nao} | 20% |
+| Configuração TLS | {sim/nao} | 25% |
+| Headers de Segurança | {sim/nao} | 20% |
 | Hardening do Caddyfile | {sim/nao} | 20% |
-| Seguranca de Container | {sim/nao} | 15% |
+| Segurança de Container | {sim/nao} | 15% |
 | Hardening PHP | {sim/nao} | 10% |
 | Admin API | {sim/nao} | 10% |
 ```
@@ -48,13 +48,13 @@ ESCOPO DA AUDITORIA
 
 ```
 ──────────────────────────────────────────────────────────────
-CONFIGURACAO TLS
+CONFIGURAÇÃO TLS
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|---------|
 | Auto-HTTPS habilitado | {sim/nao/proxy} | {configuracao} |
-| Versao do protocolo TLS | {1.3/1.2} | {recomendacao} |
+| Versão do protocolo TLS | {1.3/1.2} | {recomendacao} |
 | Header HSTS | {definido/ausente} | {max-age, preload} |
 | Validade do certificado | {valido/expirando/expirado} | {dias restantes} |
 | HTTP/3 habilitado | {sim/nao} | {status UDP 443} |
@@ -63,11 +63,11 @@ CONFIGURACAO TLS
 | HTTP/3 0-RTT | {desativado/tratado} | {425 em `Early-Data: 1`} |
 ```
 
-### Passo 3: Auditoria de Headers de Seguranca
+### Passo 3: Auditoria de Headers de Segurança
 
 ```
 ──────────────────────────────────────────────────────────────
-HEADERS DE SEGURANCA
+HEADERS DE SEGURANÇA
 ──────────────────────────────────────────────────────────────
 
 | Header | Status | Valor |
@@ -88,10 +88,10 @@ HEADERS DE SEGURANCA
 HARDENING DO CADDYFILE
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|---------|
 | Rate limiting configurado | {sim/nao} | {limites} |
-| Filtragem de IP (se necessario) | {sim/nao} | {regras} |
+| Filtragem de IP (se necessário) | {sim/nao} | {regras} |
 | Endpoints de debug desabilitados | {sim/nao} | {caminhos} |
 | Paginas de erro customizadas | {sim/nao} | {sem vazamento de info} |
 | Secrets via env vars | {sim/nao} | {nao hardcoded} |
@@ -103,13 +103,13 @@ HARDENING DO CADDYFILE
 
 ```
 ──────────────────────────────────────────────────────────────
-SEGURANCA DE CONTAINER
+SEGURANÇA DE CONTAINER
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|---------|
-| Usuario nao-root | {sim/nao} | {usuario} |
-| Capabilities minimas | {sim/nao} | {capabilities} |
+| Usuário nao-root | {sim/nao} | {usuario} |
+| Capabilities mínimas | {sim/nao} | {capabilities} |
 | Filesystem read-only | {sim/nao} | {caminhos graváveis} |
 | Sem secrets nas camadas | {sim/nao} | {avaliacao} |
 | Scan de vulnerabilidades da imagem | {pass/fail} | {contagem CVE} |
@@ -119,48 +119,48 @@ SEGURANCA DE CONTAINER
 
 ```
 ──────────────────────────────────────────────────────────────
-SEGURANCA PHP
+SEGURANÇA PHP
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|---------|
 | disable_functions | {definido/vazio} | {funcoes} |
 | open_basedir | {definido/vazio} | {caminhos} |
 | expose_php | {off/on} | {recomendacao} |
-| Cookies de sessao seguros | {sim/nao} | {httpOnly, secure, sameSite} |
+| Cookies de sessão seguros | {sim/nao} | {httpOnly, secure, sameSite} |
 | allow_url_include | {off/on} | {recomendacao} |
 ```
 
-### Passo 7: Relatorio Final
+### Passo 7: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RELATORIO DE AUDITORIA DE SEGURANCA
+RELATÓRIO DE AUDITORIA DE SEGURANÇA
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-PONTUACAO
+PONTUAÇÃO
 ──────────────────────────────────────────────────────────────
 
-| Categoria | Pontuacao | Status |
+| Categoria | Pontuação | Status |
 |-----------|-----------|--------|
-| Configuracao TLS | {x}/100 | {pass/warn/fail} |
-| Headers de Seguranca | {x}/100 | {pass/warn/fail} |
+| Configuração TLS | {x}/100 | {pass/warn/fail} |
+| Headers de Segurança | {x}/100 | {pass/warn/fail} |
 | Hardening do Caddyfile | {x}/100 | {pass/warn/fail} |
-| Seguranca de Container | {x}/100 | {pass/warn/fail} |
+| Segurança de Container | {x}/100 | {pass/warn/fail} |
 | Hardening PHP | {x}/100 | {pass/warn/fail} |
 | Admin API | {x}/100 | {pass/warn/fail} |
 | **Geral** | **{x}/100** | **{status}** |
 
 ──────────────────────────────────────────────────────────────
-DESCOBERTAS CRITICAS
+DESCOBERTAS CRÍTICAS
 ──────────────────────────────────────────────────────────────
 
-1. [ ] {descoberta critica 1}
-2. [ ] {descoberta critica 2}
+1. [ ] {descoberta crítica 1}
+2. [ ] {descoberta crítica 2}
 
 ──────────────────────────────────────────────────────────────
-RECOMENDACOES
+RECOMENDAÇÕES
 ──────────────────────────────────────────────────────────────
 
 Prioridade 1 (Imediata):
@@ -169,6 +169,6 @@ Prioridade 1 (Imediata):
 Prioridade 2 (Este sprint):
 - [ ] {recomendacao}
 
-Prioridade 3 (Proximo trimestre):
+Prioridade 3 (Próximo trimestre):
 - [ ] {recomendacao}
 ```

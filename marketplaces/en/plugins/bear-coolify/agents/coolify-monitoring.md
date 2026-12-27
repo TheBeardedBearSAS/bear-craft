@@ -326,7 +326,7 @@ Time estimate: 15-30 minutes
 ## Scenario 2: Server Failure (Complete)
 
 1. Provision new VPS (same specs)
-2. Install Coolify: curl -fsSL https://cdn.coolify.io/install.sh | bash
+2. Install Coolify: curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 3. Restore Coolify database from backup
    Before restoring the Coolify database (same Coolify version): set the saved APP_KEY
    in /data/coolify/source/.env (keep a copy off the server), else secrets are unreadable.

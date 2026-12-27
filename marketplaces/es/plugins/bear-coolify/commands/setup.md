@@ -3,7 +3,7 @@ description: Initialize project for Coolify deployment
 argument-hint: [arguments]
 ---
 
-# Configuracion Coolify
+# Configuración Coolify
 
 Eres un especialista en despliegues Coolify. Debes analizar el proyecto y prepararlo para el despliegue en una instancia Coolify PaaS autoalojada.
 
@@ -11,7 +11,7 @@ Eres un especialista en despliegues Coolify. Debes analizar el proyecto y prepar
 $ARGUMENTS
 
 Argumentos:
-- Descripcion o ruta del proyecto
+- Descripción o ruta del proyecto
 - (Opcional) Build pack objetivo: nixpacks, dockerfile, compose
 - (Opcional) Servicios necesarios: postgres, redis, mysql, mongodb
 
@@ -21,7 +21,7 @@ Ejemplo: `/bear-coolify:setup "API Node.js con PostgreSQL y Redis"` o `/bear-coo
 
 > **El modo plan es obligatorio.** Antes de ejecutar, Claude activa el modo plan para analizar el código impactado, proponer un plan de implementación y esperar tu validación antes de realizar cualquier cambio.
 
-## MISION
+## MISIÓN
 
 ### Paso 1: Analizar el Stack del Proyecto
 
@@ -32,26 +32,26 @@ ls -la package.json composer.json requirements.txt go.mod Cargo.toml Gemfile *.c
 # Verificar archivos Docker existentes
 ls -la Dockerfile* docker-compose*.yml .dockerignore nixpacks.toml 2>/dev/null
 
-# Verificar configuracion de entorno
+# Verificar configuración de entorno
 ls -la .env .env.example .env.local 2>/dev/null
 
-# Identificar servicios desde el codigo
+# Identificar servicios desde el código
 grep -r "DATABASE_URL\|REDIS_URL\|MONGODB_URI\|MYSQL_" .env* 2>/dev/null
 ```
 
 ```
 ══════════════════════════════════════════════════════════════
-CONFIGURACION DE PROYECTO COOLIFY
+CONFIGURACIÓN DE PROYECTO COOLIFY
 ══════════════════════════════════════════════════════════════
 
 Proyecto: {nombre}
 Ruta: {ruta}
 
 ──────────────────────────────────────────────────────────────
-DETECCION DE STACK
+DETECCIÓN DE STACK
 ──────────────────────────────────────────────────────────────
 
-| Componente | Detectado | Version |
+| Componente | Detectado | Versión |
 |------------|----------|---------|
 | Lenguaje | {lenguaje} | {version} |
 | Framework | {framework} | {version} |
@@ -68,7 +68,7 @@ DETECCION DE STACK
 
 ```
 ──────────────────────────────────────────────────────────────
-RECOMENDACION DE BUILD PACK
+RECOMENDACIÓN DE BUILD PACK
 ──────────────────────────────────────────────────────────────
 
 Recomendado: {Nixpacks / Dockerfile / Docker Compose}
@@ -86,11 +86,11 @@ Razonamiento:
 Seleccionado: {build pack}
 ```
 
-### Paso 3: Generar/Validar Configuracion
+### Paso 3: Generar/Validar Configuración
 
 Para Nixpacks:
 ```toml
-# nixpacks.toml (si se necesita personalizacion)
+# nixpacks.toml (si se necesita personalización)
 [phases.setup]
 nixPkgs = ["..."]
 
@@ -113,7 +113,7 @@ Para Dockerfile (si no existe):
 Para Docker Compose (validar existente):
 ```yaml
 # Validar docker-compose.yml para compatibilidad con Coolify
-# Verificar conflictos de puertos, definiciones de volumenes, config de red
+# Verificar conflictos de puertos, definiciones de volúmenes, config de red
 ```
 
 ### Paso 4: Crear Plantilla de Entorno
@@ -129,10 +129,10 @@ Generar plantilla `.env.coolify`:
 # =============================================================================
 # Plantilla de Variables de Entorno Coolify
 # =============================================================================
-# Copiar estas variables a la configuracion de su servicio Coolify
+# Copiar estas variables a la configuración de su servicio Coolify
 # Dashboard > Service > Environment Variables
 
-# Aplicacion
+# Aplicación
 NODE_ENV=production
 APP_URL=https://{tu-dominio}
 PORT=3000
@@ -143,42 +143,42 @@ DATABASE_URL={postgres-internal-url}
 # Caché: copiar la «URL (internal)» del recurso Redis gestionado por Coolify
 REDIS_URL={redis-internal-url}
 
-# Secrets (generar valores unicos)
+# Secrets (generar valores únicos)
 SECRET_KEY={generar-con: openssl rand -hex 32}
 JWT_SECRET={generar-con: openssl rand -hex 64}
 
-# Servicios Externos (configurar segun necesidad)
+# Servicios Externos (configurar según necesidad)
 # SMTP_HOST=
 # SMTP_PORT=587
 # S3_ENDPOINT=
 # S3_BUCKET=
 ```
 
-### Paso 5: Generar Lista de Verificacion de Despliegue
+### Paso 5: Generar Lista de Verificación de Despliegue
 
 ```
 ──────────────────────────────────────────────────────────────
-LISTA DE VERIFICACION DE DESPLIEGUE
+LISTA DE VERIFICACIÓN DE DESPLIEGUE
 ──────────────────────────────────────────────────────────────
 
 ### Prerrequisitos del Servidor
 - [ ] VPS aprovisionado (min 4 GB RAM, 2 vCPU, 50 GB SSD)
-- [ ] Coolify instalado: curl -fsSL https://cdn.coolify.io/install.sh | bash
+- [ ] Coolify instalado: curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 - [ ] Firewall configurado: puertos 22, 80, 443 abiertos
-- [ ] Autenticacion SSH basada en clave habilitada
+- [ ] Autenticación SSH basada en clave habilitada
 
-### Configuracion DNS
+### Configuración DNS
 - [ ] Registro A: {dominio} → {server-ip}
 - [ ] (Opcional) Wildcard: *.{dominio} → {server-ip}
-- [ ] Propagacion DNS verificada: dig +short {dominio}
+- [ ] Propagación DNS verificada: dig +short {dominio}
 
-### Configuracion Coolify
+### Configuración Coolify
 - [ ] Fuente Git conectada (GitHub App / deploy key)
 - [ ] Proyecto creado en dashboard Coolify
 - [ ] Entorno creado (produccion/staging)
-- [ ] Servicio de aplicacion agregado
+- [ ] Servicio de aplicación agregado
 
-### Configuracion del Servicio
+### Configuración del Servicio
 - [ ] Build pack seleccionado: {recomendacion}
 - [ ] Comandos de build/inicio verificados
 - [ ] Puerto configurado: {puerto}
@@ -186,16 +186,16 @@ LISTA DE VERIFICACION DE DESPLIEGUE
 - [ ] Dominio configurado con SSL
 - [ ] Endpoint de health check: /health
 
-### Configuracion de Base de Datos (si aplica)
+### Configuración de Base de Datos (si aplica)
 - [ ] Servicio de base de datos creado en Coolify
-- [ ] URL de conexion establecida en variables de entorno
+- [ ] URL de conexión establecida en variables de entorno
 - [ ] Migracion/seed inicial lista
-- [ ] Programacion de backup configurada
+- [ ] Programación de backup configurada
 
 ### Post-Despliegue
 - [ ] Health check respondiendo
 - [ ] Certificado SSL valido
-- [ ] Aplicacion funcional
+- [ ] Aplicación funcional
 - [ ] Monitoreo configurado
 ```
 
@@ -203,23 +203,23 @@ LISTA DE VERIFICACION DE DESPLIEGUE
 
 ```
 ══════════════════════════════════════════════════════════════
-REPORTE DE CONFIGURACION
+REPORTE DE CONFIGURACIÓN
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 ARCHIVOS CREADOS/VERIFICADOS
 ──────────────────────────────────────────────────────────────
 
-| Archivo | Estado | Descripcion |
+| Archivo | Estado | Descripción |
 |---------|--------|-------------|
 | {archivo} | {creado/verificado/modificado} | {descripcion} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASOS
+PRÓXIMOS PASOS
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Revisar .env.coolify y establecer valores de produccion
-2. [ ] Completar lista de verificacion de prerrequisitos del servidor
+1. [ ] Revisar .env.coolify y establecer valores de producción
+2. [ ] Completar lista de verificación de prerrequisitos del servidor
 3. [ ] Configurar registros DNS
 4. [ ] Desplegar con /bear-coolify:deploy
 5. [ ] Configurar backups con /bear-coolify:backup

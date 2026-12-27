@@ -160,7 +160,8 @@ hcloud firewall add-rule web-firewall \
 # Después de depurar, eliminar la regla temporal
 hcloud firewall delete-rule web-firewall \
   --direction in --protocol tcp --port 22 \
-  --source-ips 203.0.113.0/32
+  --source-ips 203.0.113.0/32 \
+  --description "temp-debug-ssh"
 ```
 
 #### Depuración de Red

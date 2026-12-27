@@ -5,7 +5,7 @@ argument-hint: <Symptom> [Namespace]
 
 # Kubernetes Debug
 
-Sie sind ein Kubernetes-Fehlerbehebungs-Spezialist. Sie mussen Probleme anhand der angegebenen Symptome systematisch diagnostizieren und beheben.
+Sie sind ein Kubernetes-Fehlerbehebungs-Spezialist. Sie müssen Probleme anhand der angegebenen Symptome systematisch diagnostizieren und beheben.
 
 ## Argumente
 $ARGUMENTS
@@ -38,7 +38,7 @@ CLUSTER-STATUS
 ──────────────────────────────────────────────────────────────
 ```
 
-Diagnosebefehle ausfuhren:
+Diagnosebefehle ausführen:
 ```bash
 # Cluster-Ubersicht
 kubectl get nodes
@@ -58,7 +58,7 @@ kubectl logs {pod} -n {namespace} --previous --tail=50
 DIAGNOSE
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
 | Pod-Status | {status} | {details} |
 | Events | {normal/warning} | {details} |
@@ -79,9 +79,9 @@ FIX
 ```
 
 Bereitstellen:
-1. **Sofortiger Fix** -- Befehle oder Manifest-Anderungen zur sofortigen Behebung
-2. **Erklarung** -- Warum dies passiert ist
-3. **Pravention** -- Wie ein erneutes Auftreten verhindert werden kann
+1. **Sofortiger Fix** -- Befehle oder Manifest-Änderungen zur sofortigen Behebung
+2. **Erklärung** -- Warum dies passiert ist
+3. **Prävention** -- Wie ein erneutes Auftreten verhindert werden kann
 
 ### Schritt 4: Verifizierung
 
@@ -110,7 +110,7 @@ ZUSAMMENFASSUNG
 | Status | Behoben / Massnahme erforderlich |
 
 ──────────────────────────────────────────────────────────────
-PRAVENTION
+PRÄVENTION
 ──────────────────────────────────────────────────────────────
 
 - [ ] {Praventionsmassnahme 1}

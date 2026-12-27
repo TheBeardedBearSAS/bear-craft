@@ -1,11 +1,11 @@
 ---
-description: Vollstandige Kubernetes-Architektur entwerfen
+description: Vollständige Kubernetes-Architektur entwerfen
 argument-hint: <Projekt> [Einschrankungen]
 ---
 
 # Kubernetes Architecture
 
-Sie sind ein erfahrener Kubernetes-Architect. Sie mussen eine vollstandige Cluster-Architektur aus Projektspezifikationen entwerfen.
+Sie sind ein erfahrener Kubernetes-Architect. Sie müssen eine vollständige Cluster-Architektur aus Projektspezifikationen entwerfen.
 
 ## Argumente
 $ARGUMENTS
@@ -13,14 +13,14 @@ $ARGUMENTS
 Argumente:
 - Projektbeschreibung
 - Tech-Stack (z.B. node, python, go)
-- Benotigte Services (z.B. postgres, redis, rabbitmq)
-- Einschrankungen (z.B. aws-eks, multi-tenant, high-availability)
+- Benötigte Services (z.B. postgres, redis, rabbitmq)
+- Einschränkungen (z.B. aws-eks, multi-tenant, high-availability)
 
 Beispiel: `/bear-kubernetes:architecture "E-Commerce API" stack:node services:postgres,redis cloud:aws-eks`
 
 ## Plan-Modus
 
-> **Plan-Modus wird empfohlen.** Claude aktiviert den Plan-Modus, um den Ansatz zu strukturieren, Abhangigkeiten zu identifizieren und eine Architekturstrategie vorzustellen, bevor Manifeste erstellt werden.
+> **Plan-Modus wird empfohlen.** Claude aktiviert den Plan-Modus, um den Ansatz zu strukturieren, Abhängigkeiten zu identifizieren und eine Architekturstrategie vorzustellen, bevor Manifeste erstellt werden.
 
 ## AUFTRAG
 
@@ -45,8 +45,8 @@ ANFORDERUNGSANALYSE
 | Datenbank | {tech} | {version} |
 | Cache | {tech} | {version} |
 
-### Benotigte Services
-| Service | Verwendung | Kritikalitat |
+### Benötigte Services
+| Service | Verwendung | Kritikalität |
 |---------|------------|--------------|
 | {service} | {usage} | Hoch/Mittel/Niedrig |
 
@@ -54,7 +54,7 @@ ANFORDERUNGSANALYSE
 | Umgebung | Zweck | Besonderheiten |
 |----------|-------|----------------|
 | dev | Entwicklung | Lokal (kind/minikube) |
-| staging | Validierung | Produktionsahnlich |
+| staging | Validierung | Produktionsähnlich |
 | prod | Produktion | HA, Autoscaling |
 ```
 
@@ -140,14 +140,14 @@ k8s/
 Deployment-, Service-, HPA-, NetworkPolicy-, StatefulSet- und PVC-Manifeste fur jeden Workload nach Kubernetes-Best-Practices generieren:
 - Ressourcenanforderungen und -limits
 - Health-Probes (Liveness, Readiness, Startup)
-- Sicherheitskontext (Nicht-Root, schreibgeschutztes FS, Capabilities entfernen)
+- Sicherheitskontext (Nicht-Root, schreibgeschütztes FS, Capabilities entfernen)
 - Pod Disruption Budgets fur kritische Services
 
 ### Schritt 5: Kustomize-Overlays generieren
 
 Umgebungsspezifische Overlays mit passenden Patches erstellen:
 - Dev: reduzierte Replicas, lockere Ressourcen
-- Staging: Produktionsahnlich mit geringerer Skalierung
+- Staging: Produktionsähnlich mit geringerer Skalierung
 - Prod: Volles HA, Autoscaling, strikte Richtlinien
 
 ### Schritt 6: Abschlussbericht
@@ -169,10 +169,10 @@ ERSTELLTE DATEIEN
 | k8s/argocd/application.yaml | ArgoCD-Anwendung |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Ressourcenanforderungen/-limits prufen und anpassen
+1. [ ] Ressourcenanforderungen/-limits prüfen und anpassen
 2. [ ] Secrets mit External Secrets Operator konfigurieren
 3. [ ] GitOps mit /bear-kubernetes:deploy-setup einrichten
 4. [ ] Sicherheitsaudit mit /bear-kubernetes:security-audit durchfuhren

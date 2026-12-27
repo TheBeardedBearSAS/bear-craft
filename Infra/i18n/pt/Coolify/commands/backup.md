@@ -3,16 +3,16 @@ description: Configure and manage Coolify backups
 argument-hint: [arguments]
 ---
 
-# Configuracao de Backup Coolify
+# Configuração de Backup Coolify
 
-Voce e um especialista em backup e recuperacao de desastres Coolify. Voce deve configurar estrategias de backup, testar restauracoes e documentar procedimentos de recuperacao para servicos gerenciados pelo Coolify.
+Você e um especialista em backup e recuperação de desastres Coolify. Você deve configurar estrategias de backup, testar restaurações e documentar procedimentos de recuperação para serviços gerenciados pelo Coolify.
 
 ## Arguments
 $ARGUMENTS
 
 Argumentos:
-- Acao: audit, configure, test, restore
-- (Opcional) Nome ou tipo do servico
+- Ação: audit, configure, test, restore
+- (Opcional) Nome ou tipo do serviço
 - (Opcional) Provedor S3: backblaze, wasabi, aws, minio
 
 Exemplo: `/bear-coolify:backup audit` ou `/bear-coolify:backup configure provider:backblaze` ou `/bear-coolify:backup test service:postgres`
@@ -21,16 +21,16 @@ Exemplo: `/bear-coolify:backup audit` ou `/bear-coolify:backup configure provide
 
 > O modo plano é ativado automaticamente quando o escopo abrange vários módulos ou requer investigação transversal.
 
-## MISSAO
+## MISSÃO
 
 ### Etapa 1: Auditar Estado Atual de Backup
 
 ```bash
-# Inventario de todos os servicos
+# Inventario de todos os serviços
 docker ps --format "table {{.Names}}\t{{.Status}}" | sort
 
 # Identificar bancos de dados
-docker ps --filter "ancestor=postgres" --filter "ancestor=mysql" --filter "ancestor=mongo" --filter "ancestor=redis" --format "{{.Names}}"
+docker ps --format "{{.Names}}\t{{.Image}}" | grep -Ei 'postgres|mysql|mariadb|mongo|redis'
 
 # Verificar volumes existentes
 docker volume ls --format "table {{.Name}}\t{{.Driver}}"
@@ -46,10 +46,10 @@ AUDITORIA DE BACKUP COOLIFY
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-INVENTARIO DE SERVICOS
+INVENTARIO DE SERVIÇOS
 ──────────────────────────────────────────────────────────────
 
-| Servico | Tipo | Tamanho dos Dados | Status do Backup |
+| Serviço | Tipo | Tamanho dos Dados | Status do Backup |
 |---------|------|-------------------|------------------|
 | {nome} | {PostgreSQL/MySQL/Redis/App} | {tamanho} | {configurado/ausente} |
 
@@ -63,28 +63,28 @@ STATUS ATUAL DE BACKUP
 | Backups de BD | {ativo/inativo} | {frequencia ou N/A} |
 | Backups de volumes | {ativo/inativo} | {frequencia ou N/A} |
 | Ultimo backup | {data} | {tamanho} |
-| Retencao | {X dias} | {politica ou nenhuma} |
-| Restauracao testada | {sim/nao/nunca} | {data do ultimo teste} |
+| Retenção | {X dias} | {politica ou nenhuma} |
+| Restauração testada | {sim/nao/nunca} | {data do ultimo teste} |
 ```
 
-### Etapa 2: Configurar Armazenamento Compativel com S3
+### Etapa 2: Configurar Armazenamento Compatível com S3
 
 ```
 ──────────────────────────────────────────────────────────────
-CONFIGURACAO DE ARMAZENAMENTO S3
+CONFIGURAÇÃO DE ARMAZENAMENTO S3
 ──────────────────────────────────────────────────────────────
 
-### Selecao de Provedor
+### Seleção de Provedor
 
 | Provedor | Custo Mensal (50GB) | Egress | Melhor Para |
 |----------|---------------------|--------|-------------|
-| Backblaze B2 | $0.35 | Gratis via CF | Orcamento |
+| Backblaze B2 | $0.35 | Gratis via CF | Orçamento |
 | Wasabi | $7.99 (1 TB min.) | Gratis | Sem taxas de egress |
 | Hetzner | 6,49 € (1 TB incluído) | 1 TB incluído | Conformidade UE |
 | AWS S3 | $1.15 | $0.09/GB | Ecossistema AWS |
 | MinIO | Gratis (auto-host) | N/A | Controle total |
 
-### Configuracao no Coolify
+### Configuração no Coolify
 Dashboard > Settings > S3 Storage > Add New:
 
 | Campo | Valor |
@@ -92,16 +92,16 @@ Dashboard > Settings > S3 Storage > Add New:
 | Nome | {production-backups} |
 | Endpoint | {URL do endpoint do provedor} |
 | Bucket | {nome-do-bucket} |
-| Regiao | {regiao} |
+| Região | {regiao} |
 | Access Key | {access-key} |
 | Secret Key | {secret-key} |
 
-### Testar Conexao
+### Testar Conexão
 → Clicar "Test Connection" no dashboard Coolify
-→ Verificar: arquivo de teste enviado e excluido com sucesso
+→ Verificar: arquivo de teste enviado e excluído com sucesso
 ```
 
-### Etapa 3: Definir Agendamento e Retencao de Backup
+### Etapa 3: Definir Agendamento e Retenção de Backup
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -109,45 +109,45 @@ AGENDAMENTO DE BACKUP
 ──────────────────────────────────────────────────────────────
 
 ### Backups de Banco de Dados (Coolify Built-in)
-Para cada servico de banco de dados:
+Para cada serviço de banco de dados:
 Dashboard > Database > Backups
 
-| Banco de Dados | Frequencia | Retencao | Destino S3 |
+| Banco de Dados | Frequência | Retenção | Destino S3 |
 |----------------|------------|----------|------------|
 | {PostgreSQL} | {expressao cron} | {N backups} | {nome do armazenamento} |
 | {MySQL} | {expressao cron} | {N backups} | {nome do armazenamento} |
 | {Redis} | {expressao cron} | {N backups} | {nome do armazenamento} |
 
 Agendamentos comuns:
-- Projeto pequeno: 0 3 * * *        (diario as 3 AM)
-- Producao:        0 */6 * * *      (a cada 6 horas)
-- Critico:         0 * * * *        (a cada hora)
+- Projeto pequeno: 0 3 * * *        (diário as 3 AM)
+- Produção:        0 */6 * * *      (a cada 6 horas)
+- Crítico:         0 * * * *        (a cada hora)
 
 ### Backups de Volumes (Customizado)
 Configurar via tarefa agendada do Coolify ou cron:
 
-| Volume | Frequencia | Retencao | Metodo |
+| Volume | Frequência | Retenção | Método |
 |--------|------------|----------|--------|
-| {uploads} | Diario | 14 dias | tar + S3 |
+| {uploads} | Diário | 14 dias | tar + S3 |
 | {config} | Semanal | 4 semanas | tar + S3 |
 
-### Politica de Retencao
+### Politica de Retenção
 
 | Tipo de Backup | Manter | Armazenamento Estimado |
 |----------------|--------|------------------------|
 | BD por hora | 24 backups | {estimativa de tamanho} |
-| BD diario | 30 backups | {estimativa de tamanho} |
+| BD diário | 30 backups | {estimativa de tamanho} |
 | Volumes semanal | 4 backups | {estimativa de tamanho} |
 | Completo mensal | 3 backups | {estimativa de tamanho} |
 | Total | - | {estimativa total} |
 | Custo mensal | - | {estimativa de custo} |
 ```
 
-### Etapa 4: Testar Backup e Restauracao
+### Etapa 4: Testar Backup e Restauração
 
 ```
 ──────────────────────────────────────────────────────────────
-VERIFICACAO DE BACKUP
+VERIFICAÇÃO DE BACKUP
 ──────────────────────────────────────────────────────────────
 
 ### 1. Verificar se o Backup Existe
@@ -168,7 +168,7 @@ aws s3 cp s3://{bucket}/databases/postgresql/{latest}.sql.gz /tmp/
 gunzip -t /tmp/{latest}.sql.gz && echo "Integridade OK" || echo "CORROMPIDO"
 \`\`\`
 
-### 3. Testar Restauracao de Banco de Dados
+### 3. Testar Restauração de Banco de Dados
 \`\`\`bash
 # Criar banco de dados de teste
 docker exec {postgres-container} psql -U {user} -c "CREATE DATABASE restore_test;"
@@ -181,7 +181,7 @@ gunzip -c /tmp/{latest}.sql.gz | \
 docker exec {postgres-container} psql -U {user} -d restore_test \
   -c "SELECT schemaname, tablename FROM pg_tables WHERE schemaname='public';"
 
-# Verificacao de contagem de linhas
+# Verificação de contagem de linhas
 docker exec {postgres-container} psql -U {user} -d restore_test \
   -c "SELECT count(*) as rows FROM {main_table};"
 
@@ -189,7 +189,7 @@ docker exec {postgres-container} psql -U {user} -d restore_test \
 docker exec {postgres-container} psql -U {user} -c "DROP DATABASE restore_test;"
 \`\`\`
 
-### 4. Testar Restauracao de Volume
+### 4. Testar Restauração de Volume
 \`\`\`bash
 # Baixar backup de volume
 aws s3 cp s3://{bucket}/volumes/{latest}.tar.gz /tmp/
@@ -199,7 +199,7 @@ docker volume create test_restore
 docker run --rm -v test_restore:/data -v /tmp:/backup:ro \
   alpine tar xzf /backup/{latest}.tar.gz -C /data
 
-# Verificar conteudo
+# Verificar conteúdo
 docker run --rm -v test_restore:/data alpine ls -la /data/
 
 # Limpeza
@@ -211,10 +211,10 @@ docker volume rm test_restore
 
 ```
 ──────────────────────────────────────────────────────────────
-CONFIGURACAO DE ALERTAS
+CONFIGURAÇÃO DE ALERTAS
 ──────────────────────────────────────────────────────────────
 
-### Notificacoes do Coolify
+### Notificações do Coolify
 Dashboard > Settings > Notifications:
 
 | Canal | Tipo | Eventos |
@@ -243,40 +243,40 @@ fi
 \`\`\`
 ```
 
-### Etapa 6: Documentar Plano de Recuperacao de Desastres
+### Etapa 6: Documentar Plano de Recuperação de Desastres
 
 ```
 ══════════════════════════════════════════════════════════════
-PLANO DE RECUPERACAO DE DESASTRES
+PLANO DE RECUPERAÇÃO DE DESASTRES
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-METRICAS DE RECUPERACAO
+MÉTRICAS DE RECUPERAÇÃO
 ──────────────────────────────────────────────────────────────
 
-| Metrica | Alvo | Alcancado |
+| Métrica | Alvo | Alcancado |
 |---------|------|-----------|
-| RPO (tolerancia a perda de dados) | {horas} | {horas} |
-| RTO (tempo de recuperacao) | {horas} | {horas} |
+| RPO (tolerância a perda de dados) | {horas} | {horas} |
+| RTO (tempo de recuperação) | {horas} | {horas} |
 
 ──────────────────────────────────────────────────────────────
-PROCEDIMENTOS DE RECUPERACAO
+PROCEDIMENTOS DE RECUPERAÇÃO
 ──────────────────────────────────────────────────────────────
 
-### Recuperacao de Servico Unico
-1. Identificar servico com falha no dashboard Coolify
+### Recuperação de Serviço Único
+1. Identificar serviço com falha no dashboard Coolify
 2. Verificar logs de deploy para erro
-3. Refazer deploy ou rollback para versao anterior
+3. Refazer deploy ou rollback para versão anterior
 4. Se problema de dados: restaurar banco de dados do backup S3
 Tempo: 15-30 minutos
 
-### Recuperacao Completa do Servidor
+### Recuperação Completa do Servidor
 1. Provisionar novo VPS (mesmas specs)
 2. Instalar Coolify
    Antes de restaurar o banco do Coolify (mesma versão do Coolify): repor a APP_KEY salva
    em /data/coolify/source/.env (guardar uma cópia fora do servidor), senão os segredos ficam ilegíveis.
    Em um servidor substituto, restaurar também as chaves de /data/coolify/ssh/keys/.
-3. Configurar conexao de armazenamento S3
+3. Configurar conexão de armazenamento S3
 4. Restaurar bancos de dados a partir do backup
 5. Reconectar fontes Git e refazer deploy das apps
 6. Atualizar registros DNS
@@ -286,18 +286,18 @@ Tempo: 1-2 horas
 RESUMO DE BACKUP
 ──────────────────────────────────────────────────────────────
 
-| Componente | Agendamento | Retencao | Caminho S3 |
+| Componente | Agendamento | Retenção | Caminho S3 |
 |------------|-------------|----------|------------|
 | {banco de dados} | {frequencia} | {dias/contagem} | {s3://caminho} |
 | {volumes} | {frequencia} | {dias/contagem} | {s3://caminho} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASSOS
+PRÓXIMOS PASSOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Agendamento de backup verificado e ativo
-2. [ ] Procedimento de restauracao testado com sucesso
-3. [ ] Notificacoes de alerta verificadas
+2. [ ] Procedimento de restauração testado com sucesso
+3. [ ] Notificações de alerta verificadas
 4. [ ] Plano de DR compartilhado com a equipe
-5. [ ] Proximo teste de restauracao agendado: {data}
+5. [ ] Próximo teste de restauração agendado: {data}
 ```

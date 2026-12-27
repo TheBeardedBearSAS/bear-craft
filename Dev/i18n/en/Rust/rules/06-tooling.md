@@ -46,6 +46,7 @@ ENTRYPOINT ["/usr/local/bin/api"]
 ```
 
 Notes:
+- `api` is the binary crate of the layered layout (`.claude/references/rust/architecture.md`). If your binary crate has another name (`app` in `templates/handler.md`), change `-p api` and both `api` paths accordingly, otherwise the build fails on the unknown package
 - `SQLX_OFFLINE=true` makes `query!` macros use the committed `.sqlx` metadata, no database is needed at build time
 - Use `rustls` (SQLx and reqwest feature) to avoid the OpenSSL system dependency and enable a distroless or `scratch` runtime when the binary is statically linked
 - Run as a non-root user; mount no secrets in the image

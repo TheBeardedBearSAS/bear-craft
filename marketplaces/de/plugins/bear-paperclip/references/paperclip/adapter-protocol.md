@@ -16,7 +16,7 @@ Paperclip bietet **zwei Erweiterungspunkte**. Verwechseln Sie sie nicht.
 | SDK | keines für Built-ins erforderlich; kann `@paperclipai/adapter-utils` verwenden | `@paperclipai/plugin-sdk` |
 | Entry-Shape | `export const type, label, models, agentConfigurationDoc` + `./server`, `./ui`, `./cli` Subpaths | `definePlugin({ setup(ctx) })` + `runWorker(...)` |
 | Transport | In-process + gespawnte Child-Prozesse pro Run | JSON-RPC 2.0 über stdio zwischen Host und Worker |
-| Scaffolded via | Kopieren Sie einen existierenden Adapter (`claude-local`, `pi-local`) als Template | `npx @paperclipai/create-paperclip-plugin <name>` |
+| Scaffolded via | Kopieren Sie einen existierenden Adapter (`claude-local`, `pi-local`) als Template | `pnpm paperclipai plugin init <name>` |
 
 ---
 
@@ -88,10 +88,13 @@ Plugins fügen **Features** hinzu — Integrationen, Sync-Jobs, Dashboards, Laun
 ### Scaffolding
 
 ```bash
-npx @paperclipai/create-paperclip-plugin my-plugin
-# oder
-paperclipai plugin init my-plugin
+# Aus einem Paperclip-Checkout am Release-Tag, nach `pnpm install`
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins
+# danach im erzeugten Ordner (pnpm 9.15.x)
+cd /path/to/plugins/my-plugin && corepack pnpm@9.15.0 install
 ```
+
+In 2026.1221.0 funktionieren die über npm installierten Scaffolder nicht: `npx @paperclipai/create-paperclip-plugin` endet mit Code 0, ohne etwas anzulegen, und `paperclipai plugin init` scheitert mit `Package package.json not found`. Bleiben Sie im erzeugten Ordner bei pnpm 9.15.x: pnpm 12 ignoriert dessen `pnpm.overrides`, lädt `@paperclipai/shared` aus der Registry und die Tests schlagen fehl.
 
 ### Entry
 
@@ -229,7 +232,7 @@ Der Adapter-/Plugin-Autor **DARF NICHT** versuchen, diese lokal durchzusetzen. N
 
 ## Checklist — Neues Plugin
 
-- [ ] Scaffolded mit `npx @paperclipai/create-paperclip-plugin <name>`
+- [ ] Scaffolded mit `pnpm paperclipai plugin init <name>`
 - [ ] Manifest deklariert Jobs / Webhooks / Tools / Launcher
 - [ ] Nur die Capabilities, die Sie benötigen, sind deklariert
 - [ ] `setup(ctx)` registriert Handler, abonniert Events, kehrt synchron zurück

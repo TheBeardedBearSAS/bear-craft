@@ -163,7 +163,7 @@ DEPLOYMENT CHECKLIST
 
 ### Server Prerequisites
 - [ ] VPS provisioned (min 4 GB RAM, 2 vCPU, 50 GB SSD)
-- [ ] Coolify installed: curl -fsSL https://cdn.coolify.io/install.sh | bash
+- [ ] Coolify installed: curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 - [ ] Firewall configured: ports 22, 80, 443 open
 - [ ] SSH key-based authentication enabled
 

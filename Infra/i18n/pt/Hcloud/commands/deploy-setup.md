@@ -5,21 +5,21 @@ argument-hint: <Platform> [ci-tool]
 
 # Hcloud Deploy Setup
 
-Voce e um especialista em deployment Hetzner Cloud. Voce deve configurar um pipeline CI/CD completo para deployments de infraestrutura baseados em hcloud.
+Você e um especialista em deployment Hetzner Cloud. Você deve configurar um pipeline CI/CD completo para deployments de infraestrutura baseados em hcloud.
 
 ## Arguments
 $ARGUMENTS
 
 Argumentos:
-- Descricao da plataforma
-- (Opcional) Ferramenta CI: github-actions, gitlab-ci (padrao: github-actions)
-- (Opcional) Estrategia: blue-green, snapshot, rebuild (padrao: blue-green)
+- Descrição da plataforma
+- (Opcional) Ferramenta CI: github-actions, gitlab-ci (padrão: github-actions)
+- (Opcional) Estrategia: blue-green, snapshot, rebuild (padrão: blue-green)
 
 Exemplo: `/bear-hcloud:deploy-setup "Plataforma Web" ci:github-actions strategy:blue-green`
 
 ## Plan Mode
 
-> **O modo plan e obrigatorio.** Antes de executar, Claude ativa o modo plan para analisar o projeto, propor uma estrategia de pipeline e aguardar validacao.
+> **O modo plan e obrigatório.** Antes de executar, Claude ativa o modo plan para analisar o projeto, propor uma estrategia de pipeline e aguardar validação.
 
 ## MISSION
 
@@ -80,34 +80,34 @@ STRATEGY SELECTION
 
 ### Passo 3: Gerar Pipeline CI
 
-Gerar o arquivo de configuracao CI/CD:
+Gerar o arquivo de configuração CI/CD:
 
 Para **GitHub Actions** (`.github/workflows/hcloud-deploy.yml`):
 - Instalar hcloud CLI via `hetznercloud/setup-hcloud@v2`
 - Construir imagem Packer (opcional) ou usar cloud-init
 - Deploy no staging ao fazer merge para main
 - Executar health checks contra o staging
-- Deploy em producao com gate de aprovacao manual
+- Deploy em produção com gate de aprovação manual
 - Blue-green: criar novo servidor, trocar floating IP, deletar antigo
 - Usar GitHub Secrets para `HCLOUD_TOKEN` por ambiente
 
 Para **GitLab CI** (`.gitlab-ci.yml`):
 - Usar stages: build, deploy-staging, test, deploy-prod
 - Instalar o hcloud CLI a partir do arquivo oficial das releases (ou usar a imagem Docker `hetznercloud/cli`)
-- Usar variaveis protegidas para HCLOUD_TOKEN
+- Usar variáveis protegidas para HCLOUD_TOKEN
 
 ### Passo 4: Gerar Scripts de Deployment
 
 Gerar scripts auxiliares de deployment:
 - `scripts/deploy.sh` -- Script principal de deployment usando hcloud CLI
 - `scripts/rollback.sh` -- Rollback para snapshot anterior
-- `scripts/health-check.sh` -- Verificar saude do deployment
+- `scripts/health-check.sh` -- Verificar saúde do deployment
 
 ### Passo 5: Gerar Template Packer (se baseado em imagem)
 
-Gerar template Packer `hcloud.pkr.hcl` para construcao de golden images com o plugin hcloud builder.
+Gerar template Packer `hcloud.pkr.hcl` para construção de golden images com o plugin hcloud builder.
 
-### Passo 6: Relatorio Final
+### Passo 6: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -124,7 +124,7 @@ CREATED FILES
 | scripts/deploy.sh | Script de deployment |
 | scripts/rollback.sh | Script de rollback |
 | scripts/health-check.sh | Script de health check |
-| hcloud.pkr.hcl | Template Packer (se aplicavel) |
+| hcloud.pkr.hcl | Template Packer (se aplicável) |
 | cloud-init.yml | Template de provisionamento de servidor |
 
 ──────────────────────────────────────────────────────────────
@@ -134,6 +134,6 @@ NEXT STEPS
 1. [ ] Armazenar HCLOUD_TOKEN nos secrets do CI (por ambiente)
 2. [ ] Armazenar chave privada SSH nos secrets do CI
 3. [ ] Testar pipeline de ponta a ponta em uma feature branch
-4. [ ] Auditar postura de seguranca com /bear-hcloud:security-audit
+4. [ ] Auditar postura de segurança com /bear-hcloud:security-audit
 5. [ ] Otimizar custos com /bear-hcloud:optimize
 ```

@@ -169,7 +169,8 @@ deny contains msg if {
 deny contains msg if {
   resource := input.planned_values.root_module.resources[_]
   resource.type == "aws_db_instance"
-  not resource.values.tags.CostCenter
+  # tags_all contient aussi les default_tags du provider
+  not resource.values.tags_all.CostCenter
   msg := sprintf("RDS instance '%s' missing CostCenter tag", [resource.name])
 }
 ```

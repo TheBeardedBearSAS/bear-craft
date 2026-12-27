@@ -5,7 +5,7 @@ argument-hint: <Project> [constraints]
 
 # FrankenPHP Architecture
 
-Eres un arquitecto senior de FrankenPHP. Debes disenar una arquitectura completa de servicio PHP a partir de las especificaciones del proyecto.
+Eres un arquitecto senior de FrankenPHP. Debes diseñar una arquitectura completa de servicio PHP a partir de las especificaciones del proyecto.
 
 ## Arguments
 $ARGUMENTS
@@ -19,9 +19,9 @@ Example: `/bear-frankenphp:architecture "E-commerce platform" workload:web-appli
 
 ## Plan Mode
 
-> **Se recomienda plan mode.** Claude activa plan mode para estructurar el enfoque, seleccionar worker/classic mode y presentar una topologia de servicio antes de generar el Caddyfile.
+> **Se recomienda plan mode.** Claude activa plan mode para estructurar el enfoque, seleccionar worker/classic mode y presentar una topología de servicio antes de generar el Caddyfile.
 
-## MISION
+## MISIÓN
 
 ### Paso 1: Descubrimiento
 
@@ -31,52 +31,52 @@ ARQUITECTURA FRANKENPHP
 ══════════════════════════════════════════════════════════════
 
 Proyecto: {name}
-Descripcion: {description}
+Descripción: {description}
 
 ──────────────────────────────────────────────────────────────
-ANALISIS DE REQUISITOS
+ANÁLISIS DE REQUISITOS
 ──────────────────────────────────────────────────────────────
 
-### Stack de Aplicacion
-| Componente | Tecnologia | Detalles |
+### Stack de Aplicación
+| Componente | Tecnología | Detalles |
 |------------|------------|----------|
 | Framework | {Symfony/Laravel/PHP} | {version} |
-| Version PHP | {8.x} | {extensiones} |
+| Versión PHP | {8.x} | {extensiones} |
 | Estado Global | {ninguno/minimo/pesado} | {session files, statics} |
 | Servidor Actual | {nginx+fpm/Apache/ninguno} | {version} |
 
-### Patron de Trafico
+### Patrón de Trafico
 | Atributo | Valor |
 |----------|-------|
 | Pico concurrente | {requests} |
 | Tiempo de respuesta promedio | {ms} |
 | Real-time necesario | {si/no} |
-| Requests de larga duracion | {si/no} |
+| Requests de larga duración | {si/no} |
 ```
 
-### Paso 2: Decision de Modo
+### Paso 2: Decisión de Modo
 
 ```
 ──────────────────────────────────────────────────────────────
-SELECCION DE MODO
+SELECCIÓN DE MODO
 ──────────────────────────────────────────────────────────────
 
 Framework soporta worker mode? {si/no}
 Estado global impide worker mode? {si/no}
 OPcache preloading posible? {si/no}
 
-Decision: modo {worker / classic}
-Justificacion: {explicacion}
+Decisión: modo {worker / classic}
+Justificación: {explicacion}
 
-Configuracion de threads: {auto / conteo fijo}
+Configuración de threads: {auto / conteo fijo}
 max_requests: {500 / personalizado}
 ```
 
-### Paso 3: Diseno de Topologia
+### Paso 3: Diseño de Topología
 
 ```
 ──────────────────────────────────────────────────────────────
-TOPOLOGIA DE SERVICIO
+TOPOLOGÍA DE SERVICIO
 ──────────────────────────────────────────────────────────────
 
 [Diagrama ASCII: Client -> FrankenPHP (worker pool) -> Data tier]
@@ -85,7 +85,7 @@ TOPOLOGIA DE SERVICIO
 DIMENSIONAMIENTO DE THREADS
 ──────────────────────────────────────────────────────────────
 
-| Parametro | Valor | Formula |
+| Parámetro | Valor | Formula |
 |-----------|-------|---------|
 | Threads | {auto/conteo} | {cpu_count * 2 o auto} |
 | max_requests | {500} | {estabilidad de memoria} |
@@ -97,9 +97,9 @@ DIMENSIONAMIENTO DE THREADS
 Generar el Caddyfile completo con:
 - Bloque global frankenphp (worker o classic mode)
 - Bloque de sitio con root, php_server, headers de seguridad
-- Configuracion de Early Hints (si aplica)
+- Configuración de Early Hints (si aplica)
 - Hub Mercure (si se necesita real-time)
-- Configuracion de logging
+- Configuración de logging
 
 ### Paso 5: Generar Artefactos Docker
 
@@ -113,7 +113,7 @@ ARQUITECTURA GENERADA
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-RESUMEN DE CONFIGURACION
+RESUMEN DE CONFIGURACIÓN
 ──────────────────────────────────────────────────────────────
 
 | Ajuste | Valor |
@@ -126,7 +126,7 @@ RESUMEN DE CONFIGURACION
 | Mercure | {si/no} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASOS
+PRÓXIMOS PASOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Revisar Caddyfile y dimensionamiento de threads

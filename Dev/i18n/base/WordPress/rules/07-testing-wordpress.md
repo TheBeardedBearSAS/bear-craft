@@ -131,6 +131,7 @@ test.describe( 'Report block', () => {
 ```
 
 - Use the fixtures `admin`, `editor`, `pageUtils`, `requestUtils`, and a global setup that authenticates once (`requestUtils` creates sessions and content through REST)
+- PHPUnit reinstalls WordPress in the tests database (plugins inactive, unusable theme): run `npx wp-env reset tests` between a PHPUnit run and the E2E run
 - Create the content each test needs and delete it afterward; tests must not depend on order or on leftovers
 - Locators by role, label or test id; no `waitForTimeout`; retries only in CI with traces, screenshots and videos kept on failure
 - Add accessibility checks with `@axe-core/playwright` on key screens
