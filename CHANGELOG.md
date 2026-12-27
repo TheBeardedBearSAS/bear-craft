@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Minimum Claude Code version: 2.1.352**, the version of the `stable` channel (2.1.353 stays recommended).
 - The Python and Flutter rules of the French version, more complete, are now in the 5 languages.
+- **Smaller npm package**: the Kanban client sources, the bats tests and the plugin generation folder are no longer published, and the plugin icon is 128 px.
 
 ### Fixed
 

@@ -105,7 +105,12 @@
     "Infra/",
     "marketplaces/",
     "Project/",
-    "Tools/"
+    "Tools/",
+    "!cli/kanban/client/src",
+    "!cli/kanban/client/index.html",
+    "!cli/kanban/client/vite.config.js",
+    "!Tools/PluginExport",
+    "!**/*.bats"
   ],
   "dependencies": {
     "@hono/node-server": "^2.0.4",
