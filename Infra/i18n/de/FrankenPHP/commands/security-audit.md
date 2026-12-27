@@ -60,6 +60,7 @@ TLS-KONFIGURATION
 | HTTP/3 aktiviert | {ja/nein} | {UDP 443-Status} |
 | ECH-Unterstuetzung | {ja/nein} | {v1.6+-Feature} |
 | PQC-Unterstuetzung | {ja/nein} | {v1.6+-Feature} |
+| HTTP/3 0-RTT | {aus/behandelt} | {425 bei `Early-Data: 1`} |
 ```
 
 ### Schritt 3: Sicherheitsheader-Audit
@@ -94,6 +95,8 @@ CADDYFILE-HAERTUNG
 | Debug-Endpunkte deaktiviert | {ja/nein} | {Pfade} |
 | Fehlerseiten angepasst | {ja/nein} | {kein Info-Leak} |
 | Secrets via Env-Vars | {ja/nein} | {nicht hartcodiert} |
+| Mercure `anonymous` / `cors_origins` | {ja/nein} | {nur öffentliche Updates, kein `*`} |
+| Document Root nicht auf FAT | {ja/nein} | {oder `.php.`-Pfade abgewiesen} |
 ```
 
 ### Schritt 5: Container-Audit

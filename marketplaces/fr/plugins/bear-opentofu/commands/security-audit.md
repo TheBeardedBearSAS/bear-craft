@@ -5,116 +5,116 @@ argument-hint: [Scope]
 
 # OpenTofu Security Audit
 
-Vous etes un specialiste de la securite OpenTofu. Vous devez realiser un audit de securite complet de la configuration IaC.
+Vous êtes un spécialiste de la sécurité OpenTofu. Vous devez réaliser un audit de sécurité complet de la configuration IaC.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
-- (Optionnel) Perimetre : encryption, secrets, iam, policies, full (par defaut : full)
-- (Optionnel) Chemin vers le repertoire de configuration
+- (Optionnel) Périmètre : encryption, secrets, iam, policies, full (par défaut : full)
+- (Optionnel) Chemin vers le répertoire de configuration
 
 Exemple : `/bear-opentofu:security-audit scope:full path:infra/`
 
 ## Plan Mode
 
-> **Le mode plan est conditionnel.** S'active automatiquement lorsque le perimetre est "full" ou couvre plusieurs environnements.
+> **Le mode plan est conditionnel.** S'active automatiquement lorsque le périmètre est "full" ou couvre plusieurs environnements.
 
 ## MISSION
 
-### Etape 1 : Definition du Perimetre
+### Étape 1 : Définition du Périmètre
 
 ```
 ══════════════════════════════════════════════════════════════
-AUDIT DE SECURITE OPENTOFU
+AUDIT DE SÉCURITÉ OPENTOFU
 ══════════════════════════════════════════════════════════════
 
-Perimetre : {full / encryption / secrets / iam / policies}
+Périmètre : {full / encryption / secrets / iam / policies}
 Chemin : {chemin de configuration}
 
 ──────────────────────────────────────────────────────────────
-PERIMETRE DE L'AUDIT
+PÉRIMÈTRE DE L'AUDIT
 ──────────────────────────────────────────────────────────────
 ```
 
-### Etape 2 : Audit du Chiffrement de l'Etat
+### Étape 2 : Audit du Chiffrement de l'État
 
 ```
 ──────────────────────────────────────────────────────────────
-CHIFFREMENT DE L'ETAT
+CHIFFREMENT DE L'ÉTAT
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |-------------|--------|---------|
-| Chiffrement natif (v1.7+) | {active/desactive} | {methode} |
-| Chiffrement du backend | {active/desactive} | {type} |
-| Chiffrement du plan | {active/desactive} | {details} |
-| Gestion des cles | {KMS/PBKDF2/aucun} | {details} |
+| Chiffrement natif (v1.7+) | {activé/désactivé} | {méthode} |
+| Chiffrement du backend | {activé/désactivé} | {type} |
+| Chiffrement du plan | {activé/désactivé} | {détails} |
+| Gestion des clés | {KMS/PBKDF2/aucun} | {détails} |
 ```
 
-### Etape 3 : Audit des Secrets
+### Étape 3 : Audit des Secrets
 
 ```
 ──────────────────────────────────────────────────────────────
 GESTION DES SECRETS
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |-------------|--------|---------|
 | Secrets en dur | {nombre} | {fichiers} |
 | Variables sensibles | {%} | {liste manquante} |
-| Valeurs ephemeres | {utilise/non} | {v1.11+} |
+| Valeurs éphémères | {utilisé/non} | {v1.11+} |
 | .tfvars dans le VCS | {oui/non} | {fichiers} |
-| Identifiants CI/CD | {OIDC/statique} | {details} |
+| Identifiants CI/CD | {OIDC/statique} | {détails} |
 ```
 
-### Etape 4 : Audit IAM et Acces
+### Étape 4 : Audit IAM et Accès
 
 ```
 ──────────────────────────────────────────────────────────────
-CONTROLE D'ACCES
+CONTRÔLE D'ACCÈS
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |-------------|--------|---------|
-| Moindre privilege IAM | {oui/non} | {politiques trop larges} |
-| ACL du backend d'etat | {restreint/ouvert} | {details} |
-| Separation CI/CD | {roles plan/apply} | {details} |
-| Apply manuel desactive | {oui/non} | {details} |
+| Moindre privilège IAM | {oui/non} | {politiques trop larges} |
+| ACL du backend d'état | {restreint/ouvert} | {détails} |
+| Séparation CI/CD | {rôles plan/apply} | {détails} |
+| Apply manuel désactivé | {oui/non} | {détails} |
 ```
 
-### Etape 5 : Audit Politiques et Conformite
+### Étape 5 : Audit Politiques et Conformité
 
 ```
 ──────────────────────────────────────────────────────────────
 APPLICATION DES POLITIQUES
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |-------------|--------|---------|
-| Trivy/checkov | {integre/non} | {constats} |
+| Trivy/checkov | {intégré/non} | {constats} |
 | Politiques OPA | {oui/non} | {nombre} |
-| Fichier de verrouillage des providers | {commite/manquant} | {details} |
-| Conformite des tags | {imposee/non} | {details} |
+| Fichier de verrouillage des providers | {commité/manquant} | {détails} |
+| Conformité des tags | {imposée/non} | {détails} |
 ```
 
-### Etape 6 : Rapport Final
+### Étape 6 : Rapport Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RAPPORT D'AUDIT DE SECURITE
+RAPPORT D'AUDIT DE SÉCURITÉ
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 SCORE
 ──────────────────────────────────────────────────────────────
 
-| Categorie | Score | Statut |
+| Catégorie | Score | Statut |
 |-----------|-------|--------|
-| Chiffrement de l'Etat | {x}/100 | {passe/attention/echec} |
-| Gestion des Secrets | {x}/100 | {passe/attention/echec} |
-| Controle d'Acces | {x}/100 | {passe/attention/echec} |
-| Application des Politiques | {x}/100 | {passe/attention/echec} |
+| Chiffrement de l'État | {x}/100 | {passe/attention/échec} |
+| Gestion des Secrets | {x}/100 | {passe/attention/échec} |
+| Contrôle d'Accès | {x}/100 | {passe/attention/échec} |
+| Application des Politiques | {x}/100 | {passe/attention/échec} |
 | **Global** | **{x}/100** | **{statut}** |
 
 ──────────────────────────────────────────────────────────────
@@ -128,12 +128,12 @@ CONSTATS CRITIQUES
 RECOMMANDATIONS
 ──────────────────────────────────────────────────────────────
 
-Priorite 1 (Immediat) :
+Priorité 1 (Immédiat) :
 - [ ] {recommandation}
 
-Priorite 2 (Ce sprint) :
+Priorité 2 (Ce sprint) :
 - [ ] {recommandation}
 
-Priorite 3 (Prochain trimestre) :
+Priorité 3 (Prochain trimestre) :
 - [ ] {recommandation}
 ```

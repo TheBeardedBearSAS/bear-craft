@@ -140,7 +140,9 @@ Extract and clarify:
 
 Produce all necessary configurations:
 
-> OpenTofu 1.13 compatibility notes: WinRM is no longer supported for provisioners; `base64gzip` output is equivalent but no longer byte-for-byte identical; macOS 13+ is required; 1.13 is the last series with official 32-bit builds. Use 1.13.11: `ssh` provisioner connections now honour `bastion_host_key` (GHSA-fcgm-g35j-h6rw, High; fixed in 1.13.11 and 1.12.13). Breaking: `host_key` was previously used to verify the bastion, so if you combine `host_key` with a bastion, set `bastion_host_key`.
+> OpenTofu 1.13 compatibility notes: WinRM is no longer supported for provisioners; `base64gzip` output is equivalent but no longer byte-for-byte identical; macOS 13+ is required; 1.13 is the last series with official 32-bit builds. Use 1.13.13: `ssh` provisioner connections now honour `bastion_host_key` (GHSA-fcgm-g35j-h6rw, High; fixed in 1.13.11 and 1.12.13). Breaking: `host_key` was previously used to verify the bastion, so if you combine `host_key` with a bastion, set `bastion_host_key`.
+>
+> 1.13.13 and 1.12.15 also fix GHSA-3mc8-9hxh-qf8w (moderate): a third-party module could read arbitrary local files during `tofu init` through symlinks. Review modules before `tofu init` and pin them by content: `?ref=<commit SHA>` for Git, `?digest=sha256:...` for OCI (https://github.com/opentofu/opentofu/security/advisories/GHSA-3mc8-9hxh-qf8w).
 
 ```hcl
 # versions.tf
@@ -175,11 +177,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "myorg-tofu-state"
-    key            = "prod/networking/terraform.tfstate"
-    region         = "eu-west-1"
-    use_lockfile   = true  # native S3 locking; DynamoDB (dynamodb_table) remains a supported legacy option
-    encrypt        = true
+    bucket       = "myorg-tofu-state"
+    key          = "prod/networking/terraform.tfstate"
+    region       = "eu-west-1"
+    use_lockfile = true # native S3 locking; DynamoDB (dynamodb_table) remains a supported legacy option
+    encrypt      = true
   }
 }
 ```

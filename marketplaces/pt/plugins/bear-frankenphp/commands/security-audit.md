@@ -60,6 +60,7 @@ CONFIGURACAO TLS
 | HTTP/3 habilitado | {sim/nao} | {status UDP 443} |
 | Suporte ECH | {sim/nao} | {funcionalidade v1.6+} |
 | Suporte PQC | {sim/nao} | {funcionalidade v1.6+} |
+| HTTP/3 0-RTT | {desativado/tratado} | {425 em `Early-Data: 1`} |
 ```
 
 ### Passo 3: Auditoria de Headers de Seguranca
@@ -94,6 +95,8 @@ HARDENING DO CADDYFILE
 | Endpoints de debug desabilitados | {sim/nao} | {caminhos} |
 | Paginas de erro customizadas | {sim/nao} | {sem vazamento de info} |
 | Secrets via env vars | {sim/nao} | {nao hardcoded} |
+| Mercure `anonymous` / `cors_origins` | {sim/não} | {apenas atualizações públicas, sem `*`} |
+| Raiz de documentos fora de FAT | {sim/não} | {ou caminhos `.php.` rejeitados} |
 ```
 
 ### Passo 5: Auditoria de Container

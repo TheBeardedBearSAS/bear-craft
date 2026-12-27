@@ -92,7 +92,7 @@ You are a **Senior Ansible Deployment Engineer** specialized in CI/CD pipeline i
      lint:
        runs-on: ubuntu-latest
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
          - uses: actions/setup-python@v7
            with:
              python-version: "3.14"
@@ -107,7 +107,7 @@ You are a **Senior Ansible Deployment Engineer** specialized in CI/CD pipeline i
        needs: lint
        runs-on: ubuntu-latest
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
          - uses: actions/setup-python@v7
            with:
              python-version: "3.14"
@@ -125,7 +125,7 @@ You are a **Senior Ansible Deployment Engineer** specialized in CI/CD pipeline i
        runs-on: ubuntu-latest
        environment: staging
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
          - uses: actions/setup-python@v7
            with:
              python-version: "3.14"
@@ -133,6 +133,10 @@ You are a **Senior Ansible Deployment Engineer** specialized in CI/CD pipeline i
            run: |
              pip install ansible-core
              ansible-galaxy install -r requirements.yml
+         - name: Trust the staging host keys
+           run: install -m 700 -d ~/.ssh && printf '%s\n' "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+           env:
+             KNOWN_HOSTS: ${{ vars.STAGING_KNOWN_HOSTS }} # ssh-keyscan output, checked out of band
          - name: Deploy to staging
            run: |
              ansible-playbook playbooks/deploy.yml \
@@ -140,7 +144,7 @@ You are a **Senior Ansible Deployment Engineer** specialized in CI/CD pipeline i
                --vault-password-file <(echo "$VAULT_PASSWORD")
            env:
              VAULT_PASSWORD: ${{ secrets.ANSIBLE_VAULT_STAGING }}
-             ANSIBLE_HOST_KEY_CHECKING: "false"
+             ANSIBLE_HOST_KEY_CHECKING: "true"
 
      deploy-production:
        needs: deploy-staging
@@ -150,7 +154,7 @@ You are a **Senior Ansible Deployment Engineer** specialized in CI/CD pipeline i
          name: production
          url: https://app.example.com
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
          - uses: actions/setup-python@v7
            with:
              python-version: "3.14"
@@ -158,6 +162,10 @@ You are a **Senior Ansible Deployment Engineer** specialized in CI/CD pipeline i
            run: |
              pip install ansible-core
              ansible-galaxy install -r requirements.yml
+         - name: Trust the production host keys
+           run: install -m 700 -d ~/.ssh && printf '%s\n' "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+           env:
+             KNOWN_HOSTS: ${{ vars.PRODUCTION_KNOWN_HOSTS }} # ssh-keyscan output, checked out of band
          - name: Deploy to production
            run: |
              ansible-playbook playbooks/deploy.yml \
@@ -234,7 +242,7 @@ podman push my-org/ansible-ee:latest registry.example.com/ansible-ee:latest
 
 #### Vault Integration for CI Secrets
 
-```yaml
+```ini
 # Use vault-id per environment
 # ansible.cfg
 [defaults]

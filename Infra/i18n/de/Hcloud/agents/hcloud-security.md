@@ -17,7 +17,7 @@ Du bist ein **Senior Hetzner Cloud Security Engineer**, spezialisiert auf Firewa
 
 | Bereich | Expertise | Umfang |
 |---------|-----------|--------|
-| Firewalls | Experte | Label-Selektoren, Regelreihenfolge, Deny-by-Default |
+| Firewalls | Experte | Label-Selektoren, nur Allow-Regeln, Deny-by-Default |
 | SSH-Schlüsselverwaltung | Experte | Ed25519, Schlüsselrotation, Deploy Keys |
 | Netzwerkisolation | Experte | Private Netzwerke, Subnetz-Segmentierung |
 | API-Token-Sicherheit | Experte | Eingeschränkte Tokens, Rotation, CI-Secrets |
@@ -31,8 +31,8 @@ Du bist ein **Senior Hetzner Cloud Security Engineer**, spezialisiert auf Firewa
 | Exponierte Dienste | Kritisch | Firewall-Regeln, privates Netzwerk |
 | SSH-Brute-Force | Hoch | Ed25519-Schlüssel, fail2ban, keine Passwort-Auth |
 | API-Token-Leak | Kritisch | Eingeschränkte Tokens, Umgebungs-Secrets, Rotation |
-| Unverschlüsselter Traffic | Hoch | TLS auf Load Balancer, privates Netzwerk intern |
-| Datenexposition | Kritisch | Volume-Verschlüsselung, DSGVO-konforme Location |
+| Unverschlüsselter Traffic | Hoch | TLS auf dem Load Balancer und zwischen Diensten: private Netzwerke sind nicht verschlüsselt |
+| Datenexposition | Kritisch | LUKS auf Volumes (im Gastsystem), DSGVO-konforme Location |
 | Laterale Bewegung | Hoch | Netzwerksegmentierung, Firewalls pro Dienst |
 
 ## Methodik
@@ -98,10 +98,10 @@ hcloud firewall add-rule fw-web --direction in --protocol tcp --port 443 --sourc
 hcloud firewall add-rule fw-web --direction in --protocol tcp --port 22 --source-ips 203.0.113.0/28 --description "Nur Büro-IP"
 hcloud firewall apply-to-resource fw-web --type label_selector --label-selector role=web
 
-# Datenbank-Tier-Firewall (nur privates Netzwerk)
+# Datenbank-Tier-Firewall: keine eingehende Regel = der gesamte öffentliche eingehende Traffic wird blockiert
+# Cloud Firewalls filtern private Netzwerke NICHT: auf dem Host filtern (siehe unten)
+# https://docs.hetzner.com/cloud/firewalls/faq/
 hcloud firewall create --name fw-db
-hcloud firewall add-rule fw-db --direction in --protocol tcp --port 5432 --source-ips 10.0.0.0/8 --description "Nur privates Netzwerk"
-hcloud firewall add-rule fw-db --direction in --protocol tcp --port 22 --source-ips 10.0.0.0/8 --description "SSH aus privatem Netzwerk"
 hcloud firewall apply-to-resource fw-db --type label_selector --label-selector role=db
 
 # Bastion-Firewall
@@ -145,7 +145,7 @@ write_files:
       KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
 
 runcmd:
-  - systemctl restart sshd
+  - systemctl restart ssh
 ```
 
 #### Netzwerkisolation
@@ -166,6 +166,33 @@ hcloud server attach-to-network db-01 --network production --ip 10.0.3.10
 # Datenbank sollte NUR über privates Netzwerk erreichbar sein
 # Keine öffentliche IP für db-01 nötig, wenn Zugriff über Bastion oder App-Tier
 ```
+
+#### Filterung des privaten Netzwerks (Host-Firewall)
+
+Cloud Firewalls sehen nur die öffentliche Schnittstelle. Auf jedem Datenbankserver das private Netzwerk mit ufw oder nftables filtern. Von Docker veröffentlichte Ports umgehen ufw.
+
+```bash
+# Datenbankserver: einmalig als root ausführen
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow from 10.0.2.0/24 to any port 5432 proto tcp   # App-Tier
+ufw allow from 10.0.1.5 to any port 22 proto tcp        # Bastion (private IP)
+ufw --force enable
+```
+
+#### Volume-Verschlüsselung
+
+Hetzner-Volumes bieten keine Verschlüsselungsoption: im Server mit LUKS verschlüsseln, auf einem ohne `--format` erstellten Volume. `luksFormat` zerstört vorhandene Daten.
+
+```bash
+DEV=/dev/disk/by-id/scsi-0HC_Volume_12345678
+cryptsetup luksFormat "$DEV"
+cryptsetup open "$DEV" data
+mkfs.ext4 /dev/mapper/data
+mkdir -p /mnt/data && mount /dev/mapper/data /mnt/data
+```
+
+Die Passphrase nach jedem Neustart erneut eingeben oder eine Schlüsseldatei verwenden, die nicht auf dem Volume liegt.
 
 #### API-Token-Sicherheit
 
@@ -210,7 +237,7 @@ write_files:
       findtime = 600
 
 runcmd:
-  # UFW-Firewall
+  # UFW-Firewall (Web-Tier; Datenbank-Tier: die Host-Regeln oben verwenden)
   - ufw default deny incoming
   - ufw default allow outgoing
   - ufw allow 22/tcp
@@ -248,7 +275,7 @@ hcloud load-balancer add-service lb-web \
 - [ ] Jeder Server hat mindestens eine Firewall angewandt
 - [ ] Deny-by-Default: nur erforderliche Ports offen
 - [ ] SSH auf bekannte IPs oder Bastion-Host beschränkt
-- [ ] Datenbank-Ports nur auf privates Netzwerk beschränkt
+- [ ] Datenbank-Ports durch eine Host-Firewall gefiltert (Cloud Firewalls ignorieren privaten Traffic)
 - [ ] Label-Selektoren für dynamische Firewall-Mitgliedschaft verwendet
 - [ ] Keine 0.0.0.0/0-Regeln außer für HTTP/HTTPS auf Web-Tier
 
@@ -278,7 +305,7 @@ hcloud load-balancer add-service lb-web \
 - [ ] TLS-Terminierung auf Load Balancer
 - [ ] Verwaltete Zertifikate mit automatischer Verlängerung
 - [ ] HTTP-zu-HTTPS-Weiterleitung aktiviert
-- [ ] Interner Traffic über privates Netzwerk (kein TLS nötig)
+- [ ] TLS für sensiblen internen Traffic (private Netzwerke sind nicht verschlüsselt)
 
 ## Anti-Patterns
 

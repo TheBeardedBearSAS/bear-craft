@@ -45,10 +45,11 @@ free -h                                  # Available memory
 cat /proc/cpuinfo | grep "model name" | head -1
 
 # FrankenPHP configuration
-grep -E "worker|thread|max_requests" /etc/caddy/Caddyfile
+grep -E "worker|thread|max_requests" /etc/frankenphp/Caddyfile
 
 # PHP configuration
-frankenphp php-cli -i | grep -E "opcache|memory_limit|max_execution"
+# `frankenphp php-cli -i` / `-m` requieren PHP 8.6+: usar `php` en las imágenes Docker
+php -i | grep -E "opcache|memory_limit|max_execution"
 
 # Current memory usage
 ps -o pid,rss,vsz,command -p $(pidof frankenphp)
@@ -121,7 +122,9 @@ Bottleneck identification:
         worker /app/public/index.php
     }
 }
+```
 
+```
 # Caddyfile - Fixed thread count (for predictable memory)
 {
     frankenphp {
@@ -182,8 +185,8 @@ opcache.validate_timestamps=0          ; Disable in production
 opcache.preload=/app/config/preload.php ; Preload for faster startup
 opcache.preload_user=www-data
 
-; JIT compilation (PHP 8.5+)
-opcache.jit=1255
+; JIT tracing (desactivado por defecto)
+opcache.jit=tracing
 opcache.jit_buffer_size=128M
 ```
 
@@ -256,7 +259,7 @@ OPTIMIZACIONES APLICADAS
 | max_requests 500 | Medio | Previene acumulacion de memoria |
 | OPcache preloading | Medio | opcache.preload=/app/config/preload.php |
 | Early Hints (103) | Medio | `headers_send(103)` en PHP |
-| Compilacion JIT | Bajo-Medio | opcache.jit=1255 |
+| Compilacion JIT | Bajo-Medio | opcache.jit=tracing |
 ```
 
 ## Lista de Verificacion de Rendimiento
@@ -270,7 +273,7 @@ OPTIMIZACIONES APLICADAS
 ### OPcache
 - [ ] OPcache habilitado con memoria adecuada (256M+)
 - [ ] Preloading configurado para worker mode
-- [ ] JIT habilitado (PHP 8.5+)
+- [ ] JIT tracing habilitado
 - [ ] validate_timestamps deshabilitado en produccion
 
 ### Red
@@ -292,7 +295,7 @@ OPTIMIZACIONES APLICADAS
 | Sin benchmarking | Adivinando el rendimiento | Benchmark antes y despues de cada cambio |
 | Conteo de threads = 1 | Desperdicia CPUs disponibles | Iniciar con auto o cpu_count * 2 |
 | Sin max_requests | La memoria crece hasta OOM | Establecer max_requests 500 |
-| OPcache JIT deshabilitado | Se pierde 10-30% de ganancia de throughput | Habilitar JIT con buffer de 128M |
+| OPcache JIT deshabilitado | Se pierde 5-15% de tiempo de CPU por petición (benchmarks de FrankenPHP) | Habilitar JIT con buffer de 128M |
 | Sin Early Hints | El navegador espera respuesta completa antes de obtener recursos | `headers_send(103)` en PHP |
 | Optimizacion prematura | Complejidad sin beneficio medido | Perfilar primero, optimizar el cuello de botella |
 

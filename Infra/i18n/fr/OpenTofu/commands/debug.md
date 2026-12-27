@@ -5,13 +5,13 @@ argument-hint: <Symptom>
 
 # OpenTofu Debug
 
-Vous etes un specialiste du depannage OpenTofu. Vous devez diagnostiquer et resoudre systematiquement les problemes a partir des symptomes donnes.
+Vous êtes un spécialiste du dépannage OpenTofu. Vous devez diagnostiquer et résoudre systématiquement les problèmes à partir des symptômes donnés.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
-- Description du symptome (ex : "conflit de verrou d'etat", "derive detectee", "echec d'import")
+- Description du symptôme (ex : "conflit de verrou d'état", "dérive détectée", "échec d'import")
 - (Optionnel) Message d'erreur
 - (Optionnel) Adresse de la ressource
 
@@ -19,25 +19,25 @@ Exemple : `/bear-opentofu:debug "conflit de verrou d'etat sur l'environnement de
 
 ## Plan Mode
 
-> **Le mode plan n'est pas requis.** Il s'agit d'une commande de diagnostic qui procede immediatement a l'investigation.
+> **Le mode plan n'est pas requis.** Il s'agit d'une commande de diagnostic qui procède immédiatement à l'investigation.
 
 ## MISSION
 
-### Etape 1 : Collecte d'Informations
+### Étape 1 : Collecte d'Informations
 
 ```
 ══════════════════════════════════════════════════════════════
 OPENTOFU DEBUG
 ══════════════════════════════════════════════════════════════
 
-Symptome : {description}
+Symptôme : {description}
 
 ──────────────────────────────────────────────────────────────
 INFORMATIONS D'ENVIRONNEMENT
 ──────────────────────────────────────────────────────────────
 ```
 
-Executer les commandes de diagnostic :
+Exécuter les commandes de diagnostic :
 ```bash
 tofu version
 tofu providers
@@ -46,26 +46,26 @@ tofu validate
 TF_LOG=DEBUG tofu plan 2> debug.log
 ```
 
-### Etape 2 : Analyse de la Cause Racine
+### Étape 2 : Analyse de la Cause Racine
 
 ```
 ──────────────────────────────────────────────────────────────
 DIAGNOSTIC
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |-------------|--------|---------|
-| Sante de l'etat | {ok/corrompu} | {details} |
-| Statut du verrou | {libre/verrouille} | {details} |
-| Auth provider | {ok/echec} | {details} |
-| Connectivite backend | {ok/echec} | {details} |
-| Derive de ressource | {aucune/detectee} | {details} |
-| Validite de la config | {ok/erreurs} | {details} |
+| Santé de l'état | {ok/corrompu} | {détails} |
+| Statut du verrou | {libre/verrouillé} | {détails} |
+| Auth provider | {ok/échec} | {détails} |
+| Connectivité backend | {ok/échec} | {détails} |
+| Dérive de ressource | {aucune/détectée} | {détails} |
+| Validité de la config | {ok/erreurs} | {détails} |
 
 Cause racine : {explication}
 ```
 
-### Etape 3 : Resolution
+### Étape 3 : Résolution
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -74,11 +74,11 @@ CORRECTIF
 ```
 
 Fournir :
-1. **Correctif immediat** -- Commandes pour resoudre maintenant
+1. **Correctif immédiat** -- Commandes pour résoudre maintenant
 2. **Explication** -- Pourquoi cela s'est produit
-3. **Prevention** -- Comment eviter la recurrence
+3. **Prévention** -- Comment éviter la récurrence
 
-### Etape 4 : Verification
+### Étape 4 : Vérification
 
 ```bash
 # Verify fix
@@ -87,29 +87,29 @@ tofu plan
 tofu state list
 ```
 
-### Etape 5 : Rapport Final
+### Étape 5 : Rapport Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RAPPORT DE DEBOGAGE
+RAPPORT DE DÉBOGAGE
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-RESUME
+RÉSUMÉ
 ──────────────────────────────────────────────────────────────
 
-| Element | Valeur |
+| Élément | Valeur |
 |---------|--------|
-| Symptome | {symptome} |
+| Symptôme | {symptôme} |
 | Cause racine | {cause} |
-| Correctif applique | {correctif} |
-| Statut | Resolu / Action requise |
+| Correctif appliqué | {correctif} |
+| Statut | Résolu / Action requise |
 
 ──────────────────────────────────────────────────────────────
-PREVENTION
+PRÉVENTION
 ──────────────────────────────────────────────────────────────
 
-- [ ] {mesure de prevention 1}
-- [ ] {mesure de prevention 2}
+- [ ] {mesure de prévention 1}
+- [ ] {mesure de prévention 2}
 - [ ] {recommandation de monitoring}
 ```

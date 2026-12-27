@@ -8,7 +8,7 @@ Guia completo de todas as dependências necessárias para o Bear Craft.
 
 ### 1. Node.js (22+)
 
-Necessário para instalação NPX e ferramentas CLI. Versão mínima de segurança: 22.24.0, 24.24.0 ou 26.15.0 ([correções de dezembro de 2026](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)).
+Necessário para instalação NPX e ferramentas CLI. Versão mínima de segurança: 22.24.0, 24.24.0 ou 26.15.1 ([correções de dezembro de 2026](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases); a 26.15.0 é afetada pela falha crítica [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)).
 
 | SO | Comando de Instalação |
 |----|----------------------|

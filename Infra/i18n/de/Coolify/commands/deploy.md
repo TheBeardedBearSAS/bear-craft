@@ -69,7 +69,7 @@ Provider: {GitHub / GitLab / Bitbucket}
 3. Generierten offentlichen SSH-Schlussel kopieren
 4. GitLab > Repository > Settings > Repository > Deploy Keys > Add
 5. Webhook konfigurieren:
-   - URL: https://coolify.example.com/webhooks/source/gitlab
+   - URL: https://coolify.example.com/webhooks/source/gitlab/events/manual
    - Secret: {aus Coolify}
    - Triggers: Push-Events, Merge-Request-Events
 

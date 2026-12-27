@@ -78,9 +78,9 @@ CONFIGURATION DU STOCKAGE S3
 
 | Fournisseur | Cout Mensuel (50 Go) | Egress | Ideal Pour |
 |-------------|----------------------|--------|------------|
-| Backblaze B2 | 0,25 $ | Gratuit via CF | Budget |
-| Wasabi | 0,35 $ | Gratuit | Pas de frais d'egress |
-| Hetzner | 0,25 $ | Inclus | Conformite EU |
+| Backblaze B2 | 0,35 $ | Gratuit via CF | Budget |
+| Wasabi | 7,99 $ (1 TB min.) | Gratuit | Pas de frais d'egress |
+| Hetzner | 6,49 € (1 To inclus) | 1 To inclus | Conformité UE |
 | AWS S3 | 1,15 $ | 0,09 $/Go | Ecosysteme AWS |
 | MinIO | Gratuit (auto-heberge) | N/A | Controle total |
 

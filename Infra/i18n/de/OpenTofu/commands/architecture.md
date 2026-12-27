@@ -5,7 +5,7 @@ argument-hint: <Project> [cloud-provider] [constraints]
 
 # OpenTofu Architecture
 
-Sie sind ein Senior OpenTofu Architect. Sie mussen eine vollstandige Infrastructure-as-Code-Architektur aus Projektspezifikationen entwerfen.
+Sie sind ein Senior OpenTofu Architect. Sie müssen eine vollständige Infrastructure-as-Code-Architektur aus Projektspezifikationen entwerfen.
 
 ## Arguments
 $ARGUMENTS
@@ -13,8 +13,8 @@ $ARGUMENTS
 Argumente:
 - Projektbeschreibung
 - Cloud-Anbieter (z.B. aws, gcp, azure, multi-cloud)
-- Benotigte Services (z.B. compute, database, networking, storage)
-- Einschrankungen (z.B. multi-env, compliance, migration-from-terraform)
+- Benötigte Services (z.B. compute, database, networking, storage)
+- Einschränkungen (z.B. multi-env, compliance, migration-from-terraform)
 
 Beispiel: `/bear-opentofu:architecture "E-Commerce-Plattform" cloud:aws services:ecs,rds,redis compliance:soc2`
 
@@ -43,8 +43,8 @@ ANFORDERUNGSANALYSE
 |----------|--------|----------|
 | {provider} | {region} | {services} |
 
-### Benotigte Infrastruktur
-| Komponente | Technologie | Kritikalitat |
+### Benötigte Infrastruktur
+| Komponente | Technologie | Kritikalität |
 |------------|-------------|--------------|
 | {component} | {technology} | Hoch/Mittel/Niedrig |
 
@@ -52,8 +52,8 @@ ANFORDERUNGSANALYSE
 | Umg. | Zweck | Besonderheiten |
 |------|-------|----------------|
 | dev | Entwicklung | Minimale Ressourcen |
-| staging | Validierung | Produktionsahnlich |
-| prod | Produktion | HA, Verschlusselung, Monitoring |
+| staging | Validierung | Produktionsähnlich |
+| prod | Produktion | HA, Verschlüsselung, Monitoring |
 ```
 
 ### Schritt 2: Modul-Design
@@ -85,7 +85,7 @@ MODUL-ARCHITEKTUR
 └─────────────────────────────────────────────────────────────┘
 
 ──────────────────────────────────────────────────────────────
-MODUL-UBERSICHT
+MODUL-ÜBERSICHT
 ──────────────────────────────────────────────────────────────
 
 | Modul | Zweck | Wichtige Ressourcen |
@@ -143,18 +143,18 @@ infra/
 ### Schritt 4: Modul-Konfigurationen generieren
 
 Modul-Dateien generieren mit:
-- Variablen mit Typbeschrankungen und Validierungsblocken
-- Outputs fur modul-ubergreifende Referenzen
+- Variablen mit Typbeschränkungen und Validierungsblöcken
+- Outputs für modul-übergreifende Referenzen
 - Provider-Versions-Pinning
-- State-Verschlusselungskonfiguration (v1.7+)
-- Sicherheits-Best-Practices (Least-Privilege-IAM, Verschlusselung im Ruhezustand)
+- State-Verschlüsselungskonfiguration (v1.7+)
+- Sicherheits-Best-Practices (Least-Privilege-IAM, Verschlüsselung im Ruhezustand)
 
 ### Schritt 5: Umgebungskonfigurationen generieren
 
 Umgebungsspezifische Konfigurationen erstellen:
 - Dev: minimale Ressourcen, gelockerte Einstellungen
-- Staging: produktionsahnlich, reduzierte Skalierung
-- Prod: volle HA, Verschlusselung, Monitoring, Backups
+- Staging: produktionsähnlich, reduzierte Skalierung
+- Prod: volle HA, Verschlüsselung, Monitoring, Backups
 
 ### Schritt 6: Abschlussbericht
 
@@ -172,15 +172,15 @@ ERSTELLTE DATEIEN
 | infra/modules/networking/main.tf | VPC und Netzwerk |
 | infra/modules/compute/main.tf | Anwendungs-Compute |
 | infra/environments/prod/main.tf | Produktions-Konfiguration |
-| infra/environments/prod/backend.tf | State-Backend mit Verschlusselung |
+| infra/environments/prod/backend.tf | State-Backend mit Verschlüsselung |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Ressourcendimensionierung pro Umgebung uberprufen und anpassen
-2. [ ] State-Verschlusselungs-Passphrase/KMS-Schlussel konfigurieren
+1. [ ] Ressourcendimensionierung pro Umgebung überprüfen und anpassen
+2. [ ] State-Verschlüsselungs-Passphrase/KMS-Schlüssel konfigurieren
 3. [ ] CI/CD mit /bear-opentofu:deploy-setup einrichten
-4. [ ] Sicherheitsaudit mit /bear-opentofu:security-audit durchfuhren
-5. [ ] Kosten mit /bear-opentofu:optimize schatzen
+4. [ ] Sicherheitsaudit mit /bear-opentofu:security-audit durchführen
+5. [ ] Kosten mit /bear-opentofu:optimize schätzen
 ```

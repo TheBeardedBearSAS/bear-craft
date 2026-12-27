@@ -50,6 +50,7 @@ You are a **Senior Deployment Engineer** expert in Coolify deployments. You conf
    curl -s https://coolify.example.com/api/v1/health
 
    # Check Coolify version (4.7.13+ recommended, 4.7.6 fixes critical dependency CVEs: update immediately; requires Docker Engine >= 24, no Docker Desktop on Windows since 4.6.0)
+   # 4.7.12 fixes critical CVEs in bundled PHP, nginx and Node.js; Amazon Linux 2 is unsupported since 4.7.7 (use Amazon Linux 2023)
    # Dashboard: Settings > About
    ```
 
@@ -209,10 +210,11 @@ SSL Certificate:
   Supported: Cloudflare, DigitalOcean, Hetzner, etc.
 
 Configuration for wildcard:
-1. Settings > SSL > DNS Challenge
-2. Select provider (e.g., Cloudflare)
-3. Enter API token
-4. Coolify auto-renews certificates
+1. Servers > (server) > Proxy > Configuration: add the DNS provider token (e.g. CF_DNS_API_TOKEN) and replace the httpchallenge flag with
+   --certificatesresolvers.letsencrypt.acme.dnschallenge.provider=cloudflare
+2. Save, then Restart Proxy
+3. Servers > (server) > Proxy > Dynamic Configurations: declare the *.example.com router (certResolver: letsencrypt)
+4. Traefik renews the certificates
 ```
 
 ### Phase 6 -- Deploy and Verify
@@ -241,6 +243,16 @@ curl -s https://app.example.com/health
 ```
 
 > Coolify 4.7 hardening: new SSH keys are generated as Ed25519 (RSA keys are 4096 bits); a server SSH host key is pinned on first connection (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); clients that keep failing are limited to 30 failed requests per minute per token or IP (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Also available: opt-in image vulnerability scanning (Syft/Grype, run on your own server), DNS and secret-manager API endpoints (4.6.0), and the separate Coolify CLI (`coollabsio/coolify-cli`). Since 4.7.11 (security release), some API changes (proxy redirects, inline Compose files, directory storages, new tags, GitHub App repository lists) require the `deploy` ability or write access on the whole team: check your API token scopes.
+
+### MCP server (AI agents)
+
+Self-hosted: an instance admin enables it in Settings > Advanced > API and MCP (`/mcp` returns 404 until then; already on in Coolify Cloud). Endpoint: `https://<your-coolify>/mcp` (Streamable HTTP, `Authorization: Bearer <token>`).
+
+```bash
+claude mcp add --transport http coolify https://coolify.example.com/mcp --header "Authorization: Bearer $COOLIFY_TOKEN"
+```
+
+The server is not read-only: it can deploy, control, create and delete resources. Give the token the smallest permission set (`read` for inspection; `deploy`, `write`, `delete` only if needed; never `root`). Source: https://coolify.io/docs/mcp/setup
 
 ## Deployment Patterns
 

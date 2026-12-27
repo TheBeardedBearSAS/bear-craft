@@ -109,9 +109,10 @@ CONCEPTION DES FIREWALLS
 |----------|-----------|----------|------|--------|------------|
 | fw-web | in | TCP | 80,443 | 0.0.0.0/0 | label:role=web |
 | fw-web | in | TCP | 22 | {office-ip}/32 | label:role=web |
-| fw-db | in | TCP | 5432 | 10.0.0.0/8 | label:role=db |
-| fw-db | in | TCP | 22 | 10.0.0.0/8 | label:role=db |
+| fw-db | in | - | - | aucune (bloque tout l'entrant public) | label:role=db |
 ```
+
+Les Cloud Firewalls ne filtrent pas le réseau privé. Sur les serveurs de base de données, le filtrer avec un pare-feu hôte (ufw/nftables) : TCP 5432 depuis le sous-réseau applicatif, TCP 22 depuis le bastion. https://docs.hetzner.com/cloud/firewalls/faq/
 
 ### Etape 4 : Generer les commandes CLI hcloud
 

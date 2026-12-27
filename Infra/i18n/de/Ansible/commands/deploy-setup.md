@@ -5,7 +5,7 @@ argument-hint: <Platform> [ci-tool]
 
 # Ansible Deploy Setup
 
-Sie sind ein Ansible-Deployment-Spezialist. Sie mussen eine vollstandige CI/CD-Pipeline fur die Ansible-Playbook-Ausfuhrung konfigurieren.
+Sie sind ein Ansible-Deployment-Spezialist. Sie müssen eine vollständige CI/CD-Pipeline für die Ansible-Playbook-Ausführung konfigurieren.
 
 ## Argumente
 $ARGUMENTS
@@ -19,7 +19,7 @@ Beispiel: `/bear-ansible:deploy-setup "Web-Infrastruktur" ci:github-actions cont
 
 ## Plan-Modus
 
-> **Plan-Modus ist obligatorisch.** Vor der Ausfuhrung aktiviert Claude den Plan-Modus, um das Projekt zu analysieren, eine Pipeline-Strategie vorzuschlagen und auf Validierung zu warten.
+> **Plan-Modus ist obligatorisch.** Vor der Ausführung aktiviert Claude den Plan-Modus, um das Projekt zu analysieren, eine Pipeline-Strategie vorzuschlagen und auf Validierung zu warten.
 
 ## AUFTRAG
 
@@ -41,7 +41,7 @@ STACK-ERKENNUNG
 | Playbooks | {count} | {paths} |
 | Rollen | {count} | {names} |
 | Collections | {count} | {names} |
-| Vault-Nutzung | {ja/nein} | {verschlusselte Dateien} |
+| Vault-Nutzung | {ja/nein} | {verschlüsselte Dateien} |
 | Inventories | {count} | {Umgebungen} |
 | Molecule-Tests | {ja/nein} | {Szenarien} |
 ```
@@ -61,15 +61,15 @@ Pipeline:
     → Lint: ansible-lint + yamllint
     → Test: molecule converge + verify
     → Testlauf: ansible-playbook --check --diff
-    → Deploy Staging: Playbook gegen Staging ausfuhren
-    → Freigabe-Gate: Manuelle Freigabe fur Produktion
-    → Deploy Prod: Playbook gegen Produktion ausfuhren
+    → Deploy Staging: Playbook gegen Staging ausführen
+    → Freigabe-Gate: Manuelle Freigabe für Produktion
+    → Deploy Prod: Playbook gegen Produktion ausführen
 
 ──────────────────────────────────────────────────────────────
 STRATEGIEAUSWAHL
 ──────────────────────────────────────────────────────────────
 
-| Stufe | Tool | Ausloser | Artefakte |
+| Stufe | Tool | Auslöser | Artefakte |
 |-------|------|----------|-----------|
 | Lint | ansible-lint | Bei Push/PR | Lint-Bericht |
 | Test | Molecule | Bei Push/PR | Testergebnisse |
@@ -82,37 +82,37 @@ STRATEGIEAUSWAHL
 
 CI/CD-Konfigurationsdatei generieren:
 
-Fur **GitHub Actions** (`.github/workflows/ansible.yml`):
-- Ansible und Abhangigkeiten aus `requirements.yml` installieren
-- `yamllint` und `ansible-lint` auf alle Playbooks und Rollen ausfuhren
-- `molecule test` fur jede Rolle mit Testszenario ausfuhren
-- `ansible-playbook --check --diff` fur Syntax- und Testlauf-Validierung ausfuhren
+Für **GitHub Actions** (`.github/workflows/ansible.yml`):
+- Ansible und Abhängigkeiten aus `requirements.yml` installieren
+- `yamllint` und `ansible-lint` auf alle Playbooks und Rollen ausführen
+- `molecule test` für jede Rolle mit Testszenario ausführen
+- `ansible-playbook --check --diff` für Syntax- und Testlauf-Validierung ausführen
 - Auf Staging bei Merge auf main deployen
 - Auf Produktion mit manuellem Freigabe-Gate deployen
-- GitHub Secrets fur Vault-Passwort und SSH-Schlussel verwenden
+- GitHub Secrets für Vault-Passwort und SSH-Schlüssel verwenden
 
-Fur **GitLab CI** (`.gitlab-ci.yml`):
+Für **GitLab CI** (`.gitlab-ci.yml`):
 - Stages verwenden: lint, test, deploy-staging, deploy-prod
 - Ansible-Collections zwischen Laufen cachen
-- Geschutzte Variablen fur Vault-Passwort und SSH-Schlussel verwenden
+- Geschützte Variablen für Vault-Passwort und SSH-Schlüssel verwenden
 
 ### Schritt 4: Controller-Konfiguration generieren
 
 Falls Controller **AWX** ist:
 - Organisations-, Projekt- und Inventory-Definitionen
-- Jobvorlage fur jedes Playbook mit Survey-Variablen
+- Jobvorlage für jedes Playbook mit Survey-Variablen
 - Workflow-Vorlage die Lint -> Deploy Staging -> Deploy Prod verkettet
-- Credential-Typen fur Vault-Passwort, SSH-Schlussel und Cloud-Credentials
+- Credential-Typen für Vault-Passwort, SSH-Schlüssel und Cloud-Credentials
 
 Falls Controller **Semaphore** ist:
 - Projektkonfiguration mit Git-Repository
 - Umgebungsdefinitionen pro Inventory
-- Task-Vorlagen fur jedes Playbook
-- Planungskonfiguration fur wiederkehrende Aufgaben
+- Task-Vorlagen für jedes Playbook
+- Planungskonfiguration für wiederkehrende Aufgaben
 
 ### Schritt 5: Execution Environment generieren
 
-`execution-environment.yml` fur `ansible-builder` generieren:
+`execution-environment.yml` für `ansible-builder` generieren:
 
 ```yaml
 ---
@@ -135,7 +135,7 @@ additional_build_steps:
     - RUN pip3 install --upgrade pip
 ```
 
-Dies gewahrleistet eine reproduzierbare Ausfuhrungsumgebung uber CI, AWX und Entwickler-Workstations hinweg.
+Dies gewährleistet eine reproduzierbare Ausführungsumgebung über CI, AWX und Entwickler-Workstations hinweg.
 
 ### Schritt 6: Abschlussbericht
 
@@ -156,12 +156,12 @@ ERSTELLTE DATEIEN
 | .ansible-lint | Ansible-Lint-Konfiguration |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
 1. [ ] AWX/Semaphore auf Controller-Host installieren (falls zutreffend)
 2. [ ] Vault-Passwort in CI-Secrets speichern (ANSIBLE_VAULT_PASSWORD)
-3. [ ] Privaten SSH-Schlussel in CI-Secrets speichern (ANSIBLE_SSH_KEY)
+3. [ ] Privaten SSH-Schlüssel in CI-Secrets speichern (ANSIBLE_SSH_KEY)
 4. [ ] Pipeline End-to-End auf einem Feature-Branch testen
 5. [ ] Monitoring und Benachrichtigung mit @ansible-quality einrichten
 6. [ ] Sicherheitslage mit /bear-ansible:security-audit auditieren

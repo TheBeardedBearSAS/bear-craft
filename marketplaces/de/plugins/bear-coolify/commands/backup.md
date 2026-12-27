@@ -78,9 +78,9 @@ S3-SPEICHER-KONFIGURATION
 
 | Anbieter | Monatliche Kosten (50GB) | Egress | Optimal fur |
 |----------|--------------------------|--------|-------------|
-| Backblaze B2 | 0,25 $ | Kostenlos uber CF | Budget |
-| Wasabi | 0,35 $ | Kostenlos | Keine Egress-Gebuhren |
-| Hetzner | 0,25 $ | Inklusive | EU-Compliance |
+| Backblaze B2 | 0,35 $ | Kostenlos uber CF | Budget |
+| Wasabi | 7,99 $ (1 TB min.) | Kostenlos | Keine Egress-Gebuhren |
+| Hetzner | 6,49 € (1 TB inklusive) | 1 TB inklusive | EU-Compliance |
 | AWS S3 | 1,15 $ | 0,09 $/GB | AWS-Okosystem |
 | MinIO | Kostenlos (Self-Host) | N/A | Volle Kontrolle |
 

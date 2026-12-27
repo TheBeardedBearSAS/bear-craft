@@ -198,8 +198,12 @@ services:
       replicas: 3
 
   # Storage
-  minio:
-    image: minio/minio
+  storage:
+    image: chrislusf/seaweedfs:4.59
+    command: server -s3 -dir=/data
+    environment:
+      AWS_ACCESS_KEY_ID: user
+      AWS_SECRET_ACCESS_KEY: password
 
   # Base vectorielle
   qdrant:
@@ -207,7 +211,7 @@ services:
 
   # Notebooks (dev)
   jupyter:
-    image: jupyter/scipy-notebook
+    image: quay.io/jupyter/scipy-notebook
     profiles: ["dev"]
 ```
 

@@ -55,6 +55,7 @@ FIREWALL-ANALYSE
 | Alle Server haben Firewalls | {ja/nein} | {ungeschützte Server} |
 | SSH auf bekannte IPs beschränkt | {ja/nein} | {offen für 0.0.0.0/0?} |
 | DB-Ports nur privat | {ja/nein} | {exponierte Ports} |
+| Host-Firewall im privaten Netzwerk | {ja/nein} | {ufw/nftables-Regeln} |
 | Label-Selektoren verwendet | {ja/nein} | {statisch vs dynamisch} |
 | Deny-by-Default | {ja/nein} | {übermäßig permissive Regeln} |
 | IPv6-Regeln stimmen mit IPv4 überein | {ja/nein} | {fehlende Regeln} |
@@ -124,7 +125,7 @@ TLS & ZERTIFIKATE
 | Verwaltete Zertifikate | {ja/nein} | {automatische Verlängerung} |
 | HTTP-Weiterleitung zu HTTPS | {ja/nein} | {konfiguriert} |
 | Zertifikatsablauf | {ok/Warnung} | {verbleibende Tage} |
-| Interner Traffic verschlüsselt | {ja/nein/privates-Netz} | {Methode} |
+| Interner Traffic verschlüsselt | {ja/nein} | {Methode} |
 ```
 
 ### Schritt 7: Abschlussbericht

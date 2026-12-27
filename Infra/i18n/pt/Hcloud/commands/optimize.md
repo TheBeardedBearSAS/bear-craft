@@ -60,7 +60,7 @@ SERVER RIGHT-SIZING
 
 Verificar metricas de servidor e identificar:
 - **Servidores superdimensionados** (CPU < 20%): reduzir ou mudar para compartilhado (CX)
-- **Candidatos ARM** (workloads compativeis): mudar para CAX para 30-50% de economia
+- **Candidatos ARM** (workloads compativeis): mudar para CAX (mais barato que CPX/CCX, não que CX)
 - **Servidores subdimensionados** (CPU > 80%): upgrade ou escalar horizontalmente
 
 ### Passo 3: Avaliacao de Migracao ARM
@@ -86,8 +86,8 @@ UNUSED RESOURCES
 
 | Resource | Name | Status | Cost | Action |
 |----------|------|--------|------|--------|
-| Server | {name} | Stopped | {cost}€/mo | Snapshot + delete |
-| Volume | {name} | Unattached | {cost}€/mo | Archive or delete |
+| Server | {name} | Stopped | {cost}€/mo | Snapshot + delete (sem os Volumes) |
+| Volume | {name} | Unattached | {cost}€/mo | Copiar os dados e deletar (sem snapshot de Volume) |
 | Floating IP | {ip} | Unassigned | {cost}€/mo | Delete |
 | Snapshot | {name} | > 30 days | {cost}€ | Delete |
 ```

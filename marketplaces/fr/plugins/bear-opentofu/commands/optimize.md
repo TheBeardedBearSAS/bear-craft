@@ -5,24 +5,24 @@ argument-hint: [Target]
 
 # OpenTofu Optimize
 
-Vous etes un specialiste de l'optimisation des couts OpenTofu. Vous devez analyser les configurations d'infrastructure et fournir des recommandations actionnables de reduction des couts.
+Vous êtes un spécialiste de l'optimisation des coûts OpenTofu. Vous devez analyser les configurations d'infrastructure et fournir des recommandations actionnables de réduction des coûts.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
-- (Optionnel) Cible : resources, costs, tags, full (par defaut : full)
-- (Optionnel) Chemin vers le repertoire de configuration
+- (Optionnel) Cible : resources, costs, tags, full (par défaut : full)
+- (Optionnel) Chemin vers le répertoire de configuration
 
 Exemple : `/bear-opentofu:optimize target:full path:infra/`
 
 ## Plan Mode
 
-> **Le mode plan est recommande.** Claude analyse les configurations actuelles avant de proposer des optimisations.
+> **Le mode plan est recommandé.** Claude analyse les configurations actuelles avant de proposer des optimisations.
 
 ## MISSION
 
-### Etape 1 : Analyse des Ressources
+### Étape 1 : Analyse des Ressources
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -43,39 +43,39 @@ tofu state list | sort
 infracost breakdown --path=. --format=table
 ```
 
-### Etape 2 : Ventilation des Couts
+### Étape 2 : Ventilation des Coûts
 
 ```
 ──────────────────────────────────────────────────────────────
-ANALYSE DES COUTS
+ANALYSE DES COÛTS
 ──────────────────────────────────────────────────────────────
 
-| Type de Ressource | Nombre | Cout Mensuel | % Total |
+| Type de Ressource | Nombre | Coût Mensuel | % Total |
 |-------------------|--------|-------------|---------|
 | Compute | {n} | ${x} | {y}% |
-| Base de donnees | {n} | ${x} | {y}% |
+| Base de données | {n} | ${x} | {y}% |
 | Stockage | {n} | ${x} | {y}% |
-| Reseau | {n} | ${x} | {y}% |
+| Réseau | {n} | ${x} | {y}% |
 | **Total** | | **${x}** | **100%** |
 ```
 
-### Etape 3 : Recommandations de Dimensionnement
+### Étape 3 : Recommandations de Dimensionnement
 
 ```
 ──────────────────────────────────────────────────────────────
-DIMENSIONNEMENT ADEQUAT
+DIMENSIONNEMENT ADÉQUAT
 ──────────────────────────────────────────────────────────────
 
-| Ressource | Actuel | Recommande | Economies |
+| Ressource | Actuel | Recommandé | Économies |
 |-----------|--------|------------|-----------|
 | {ressource} | {type} | {type} | {x}% |
 ```
 
-### Etape 4 : Conformite des Tags
+### Étape 4 : Conformité des Tags
 
 ```
 ──────────────────────────────────────────────────────────────
-CONFORMITE DES TAGS
+CONFORMITÉ DES TAGS
 ──────────────────────────────────────────────────────────────
 
 | Tag Requis | Couverture | Ressources Manquantes |
@@ -85,16 +85,16 @@ CONFORMITE DES TAGS
 | Project | {x}% | {liste} |
 ```
 
-### Etape 5 : Actions d'Optimisation
+### Étape 5 : Actions d'Optimisation
 
-Generer les modifications specifiques de configuration OpenTofu :
-- Definitions de ressources correctement dimensionnees
+Générer les modifications spécifiques de configuration OpenTofu :
+- Définitions de ressources correctement dimensionnées
 - Configurations d'instances spot/preemptible
 - Optimisation des niveaux de stockage
-- Tags par defaut sur le provider
-- Politiques de cout OPA
+- Tags par défaut sur le provider
+- Politiques de coût OPA
 
-### Etape 6 : Rapport Final
+### Étape 6 : Rapport Final
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -102,34 +102,34 @@ RAPPORT D'OPTIMISATION
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-RESUME
+RÉSUMÉ
 ──────────────────────────────────────────────────────────────
 
-| Optimisation | Impact | Effort | Priorite |
+| Optimisation | Impact | Effort | Priorité |
 |-------------|--------|--------|----------|
-| Dimensionner les instances | Eleve | Faible | 1 |
-| Activer les instances spot | Eleve | Moyen | 2 |
-| Conformite des tags | Moyen | Faible | 3 |
-| Porte de cout Infracost CI | Moyen | Moyen | 4 |
+| Dimensionner les instances | Élevé | Faible | 1 |
+| Activer les instances spot | Élevé | Moyen | 2 |
+| Conformité des tags | Moyen | Faible | 3 |
+| Porte de coût Infracost CI | Moyen | Moyen | 4 |
 
 ──────────────────────────────────────────────────────────────
-ECONOMIES ESTIMEES
+ÉCONOMIES ESTIMÉES
 ──────────────────────────────────────────────────────────────
 
-| Domaine | Actuel | Optimise | Economies Mensuelles |
+| Domaine | Actuel | Optimisé | Économies Mensuelles |
 |---------|--------|----------|---------------------|
 | Compute | ${x} | ${y} | ${z} |
-| Base de donnees | ${x} | ${y} | ${z} |
+| Base de données | ${x} | ${y} | ${z} |
 | Stockage | ${x} | ${y} | ${z} |
 | **Total** | **${x}** | **${y}** | **${z}** |
 
 ──────────────────────────────────────────────────────────────
-PROCHAINES ETAPES
+PROCHAINES ÉTAPES
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Appliquer le dimensionnement adequat en dev d'abord
-2. [ ] Integrer Infracost dans le CI/CD
-3. [ ] Imposer la conformite des tags via OPA
-4. [ ] Evaluer les opportunites d'instances reservees
-5. [ ] Planifier une revue mensuelle des couts
+1. [ ] Appliquer le dimensionnement adéquat en dev d'abord
+2. [ ] Intégrer Infracost dans le CI/CD
+3. [ ] Imposer la conformité des tags via OPA
+4. [ ] Évaluer les opportunités d'instances réservées
+5. [ ] Planifier une revue mensuelle des coûts
 ```

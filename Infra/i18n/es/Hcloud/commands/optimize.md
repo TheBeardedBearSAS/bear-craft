@@ -60,7 +60,7 @@ DIMENSIONAMIENTO CORRECTO DE SERVIDORES
 
 Verificar métricas del servidor e identificar:
 - **Servidores sobredimensionados** (CPU < 20%): reducir o cambiar a compartido (CX)
-- **Candidatos ARM** (cargas compatibles): cambiar a CAX para 30-50% de ahorro
+- **Candidatos ARM** (cargas compatibles): cambiar a CAX (más barato que CPX/CCX, no que CX)
 - **Servidores subdimensionados** (CPU > 80%): aumentar o escalar horizontalmente
 
 ### Paso 3: Evaluación de Migración a ARM
@@ -86,8 +86,8 @@ RECURSOS SIN USO
 
 | Recurso | Nombre | Estado | Costo | Acción |
 |---------|--------|--------|-------|--------|
-| Servidor | {name} | Detenido | {cost}€/mes | Snapshot + eliminar |
-| Volumen | {name} | No adjuntado | {cost}€/mes | Archivar o eliminar |
+| Servidor | {name} | Detenido | {cost}€/mes | Snapshot + eliminar (sin los Volumes) |
+| Volumen | {name} | No adjuntado | {cost}€/mes | Copiar datos y eliminar (sin snapshots de Volume) |
 | Floating IP | {ip} | No asignada | {cost}€/mes | Eliminar |
 | Snapshot | {name} | > 30 días | {cost}€ | Eliminar |
 ```

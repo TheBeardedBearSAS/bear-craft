@@ -333,6 +333,7 @@ ls -la /data/coolify/proxy/dynamic/
 # O token precisa da permissão `deploy` (ou `root`) desde o Coolify 4.6.0
 curl -X POST https://coolify.example.com/api/v1/deploy \
   -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
   -d '{"uuid": "<service-uuid>"}'
 
 # Reiniciar proxy Traefik

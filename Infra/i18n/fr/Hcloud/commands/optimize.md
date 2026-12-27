@@ -60,7 +60,7 @@ DIMENSIONNEMENT DES SERVEURS
 
 Verifier les metriques serveur et identifier :
 - **Serveurs surdimensionnes** (CPU < 20%) : reduire ou passer en shared (CX)
-- **Candidats ARM** (charges compatibles) : passer en CAX pour 30-50% d'economies
+- **Candidats ARM** (charges compatibles) : passer en CAX (moins cher que CPX/CCX, pas que CX)
 - **Serveurs sous-dimensionnes** (CPU > 80%) : augmenter ou scaler horizontalement
 
 ### Etape 3 : Evaluation de la migration ARM
@@ -86,8 +86,8 @@ RESSOURCES INUTILISEES
 
 | Ressource | Nom | Statut | Cout | Action |
 |-----------|-----|--------|------|--------|
-| Server | {nom} | Arrete | {cout}€/mo | Snapshot + suppression |
-| Volume | {nom} | Non attache | {cout}€/mo | Archiver ou supprimer |
+| Server | {nom} | Arrete | {cout}€/mo | Snapshot + suppression (Volumes exclus) |
+| Volume | {nom} | Non attache | {cout}€/mo | Copier les données puis supprimer (pas de snapshot de Volume) |
 | Floating IP | {ip} | Non assignee | {cout}€/mo | Supprimer |
 | Snapshot | {nom} | > 30 jours | {cout}€ | Supprimer |
 ```

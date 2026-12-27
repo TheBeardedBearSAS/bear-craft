@@ -92,7 +92,7 @@ Du bist ein **Senior Hetzner Cloud Deployment Engineer**, spezialisiert auf CI/C
        outputs:
          image_id: ${{ steps.packer.outputs.image_id }}
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
          - uses: hetznercloud/setup-hcloud@v2
          - name: Build Packer image
            id: packer
@@ -109,7 +109,7 @@ Du bist ein **Senior Hetzner Cloud Deployment Engineer**, spezialisiert auf CI/C
        runs-on: ubuntu-latest
        environment: staging
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
          - uses: hetznercloud/setup-hcloud@v2
          - name: Deploy to staging
            run: |
@@ -129,7 +129,7 @@ Du bist ein **Senior Hetzner Cloud Deployment Engineer**, spezialisiert auf CI/C
          name: production
          url: https://app.example.com
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
          - uses: hetznercloud/setup-hcloud@v2
          - name: Blue-green deploy
            run: |
@@ -183,6 +183,11 @@ variable "hcloud_token" {
   sensitive = true
 }
 
+variable "app_version" {
+  type    = string
+  default = "1.0.0"
+}
+
 source "hcloud" "app" {
   token        = var.hcloud_token
   image        = "ubuntu-24.04"
@@ -193,7 +198,7 @@ source "hcloud" "app" {
   snapshot_name = "app-{{timestamp}}"
   snapshot_labels = {
     app     = "myapp"
-    version = "{{user `version`}}"
+    version = var.app_version
     built   = "{{timestamp}}"
   }
 }
@@ -253,6 +258,7 @@ runcmd:
 
 ```bash
 # Snapshot vor dem Deployment erstellen
+# Snapshots enthalten keine angehängten Volumes: deren Daten separat sichern
 hcloud server create-image prod-01 --type snapshot --description "pre-deploy-$(date +%Y%m%d)"
 
 # Bei fehlgeschlagenem Deployment Rollback durchführen

@@ -60,7 +60,7 @@ SERVER RIGHT-SIZING
 
 Server-Metriken prüfen und identifizieren:
 - **Überdimensionierte Server** (CPU < 20%): verkleinern oder auf Shared (CX) wechseln
-- **ARM-Kandidaten** (kompatible Workloads): auf CAX wechseln für 30-50% Einsparung
+- **ARM-Kandidaten** (kompatible Workloads): auf CAX wechseln (günstiger als CPX/CCX, nicht als CX)
 - **Unterdimensionierte Server** (CPU > 80%): upgraden oder horizontal skalieren
 
 ### Schritt 3: ARM-Migrationsbewertung
@@ -86,8 +86,8 @@ UNGENUTZTE RESSOURCEN
 
 | Ressource | Name | Status | Kosten | Aktion |
 |-----------|------|--------|--------|--------|
-| Server | {name} | Gestoppt | {Kosten}€/Mo | Snapshot + Löschen |
-| Volume | {name} | Nicht angehängt | {Kosten}€/Mo | Archivieren oder löschen |
+| Server | {name} | Gestoppt | {Kosten}€/Mo | Snapshot + Löschen (ohne Volumes) |
+| Volume | {name} | Nicht angehängt | {Kosten}€/Mo | Daten kopieren, dann löschen (keine Volume-Snapshots) |
 | Floating IP | {ip} | Nicht zugewiesen | {Kosten}€/Mo | Löschen |
 | Snapshot | {name} | > 30 Tage | {Kosten}€ | Löschen |
 ```

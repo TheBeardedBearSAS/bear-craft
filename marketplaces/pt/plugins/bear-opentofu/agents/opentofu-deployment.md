@@ -65,7 +65,7 @@ Você é um **Engenheiro de Implantação OpenTofu Sênior** especializado em pi
        branches: [main]
 
    env:
-     TOFU_VERSION: "1.13.12"
+     TOFU_VERSION: "1.13.13"
 
    jobs:
      plan:
@@ -126,12 +126,12 @@ Você é um **Engenheiro de Implantação OpenTofu Sênior** especializado em pi
      - apply
 
    variables:
-     TOFU_VERSION: "1.13.12"
+     TOFU_VERSION: "1.13.13"
 
    .tofu-base:
      # Desde a 1.10 as imagens oficiais não são usadas diretamente: construir e publicar a própria
-     #   FROM ghcr.io/opentofu/opentofu:1.13.12-minimal AS tofu
-     #   FROM alpine:3.23
+     #   FROM ghcr.io/opentofu/opentofu:1.13.13-minimal AS tofu
+     #   FROM alpine:3.25
      #   COPY --from=tofu /usr/local/bin/tofu /usr/local/bin/tofu
      image: $CI_REGISTRY_IMAGE/tofu:$TOFU_VERSION
      before_script:

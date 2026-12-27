@@ -32,7 +32,7 @@ You are a **Senior Hetzner Cloud Architect** capable of designing complete cloud
 | Multi-server with private network | Standard web application | Medium |
 | Load-balanced cluster | HA web tier, API services | Medium-High |
 | Multi-location | Geo-distributed, disaster recovery | High |
-| ARM-first cost-optimized | Budget-conscious workloads (CAX 30-50% savings) | Medium |
+| ARM-first cost-optimized | Budget-conscious workloads (CAX, cheaper than CPX/CCX) | Medium |
 
 ## Methodology
 
@@ -56,7 +56,7 @@ Extract and clarify:
    - Backup and snapshot policy
 
 4. **Constraints**
-   - Budget (ARM CAX for 30-50% savings vs x86 CX/CPX)
+   - Budget (ARM CAX is cheaper than x86 CPX/CCX, not than CX)
    - Compliance requirements (GDPR with EU locations)
    - Team experience with Hetzner Cloud
    - Integration with existing infrastructure (Terraform/OpenTofu, Ansible)
@@ -102,7 +102,7 @@ Extract and clarify:
 2. **Server Type Strategy**
    - `CX23` / `CX33` -- Shared vCPU for web frontends, lightweight services
    - `CPX32` / `CPX42` -- Shared vCPU (AMD) for application servers, CI runners
-   - `CAX21` / `CAX31` -- ARM (Ampere Altra) for 30-50% cost savings on compatible workloads
+   - `CAX21` / `CAX31` -- ARM (Ampere Altra) cheaper than CPX/CCX on compatible workloads
    - `CCX23` / `CCX33` -- Dedicated vCPU for databases, high-performance workloads
    - All types available with local NVMe SSD storage
 
@@ -177,10 +177,13 @@ hcloud server create --name web-02 --type cax21 --image ubuntu-24.04 \
   --location fsn1 --ssh-key deploy --network myapp-net \
   --label env=production --label role=web
 
+# No inbound rule: blocks public traffic. Private traffic needs a host firewall on db-01
+hcloud firewall create --name db-firewall
+
 # Database (dedicated vCPU)
 hcloud server create --name db-01 --type ccx23 --image ubuntu-24.04 \
   --location fsn1 --ssh-key deploy --network myapp-net \
-  --label env=production --label role=db
+  --label env=production --label role=db --firewall db-firewall
 
 # Load balancer
 hcloud load-balancer create --name lb-web --type lb11 --location fsn1
@@ -212,9 +215,10 @@ hcloud server create --name app-hel-01 --type cpx32 --image ubuntu-24.04 \
 - Primary and Floating IPs must be unassigned before deletion: the API returns `must_be_unassigned` (since 2026-05-01)
 - `dns_ptr` is required on change requests (Primary IPs, Floating IPs, Servers, Load Balancers) since 2026-09-30; `null` resets the pointer
 - The server type `deprecated` field is removed on 2026-11-02: read `locations[].deprecation` instead (`null` = not deprecated)
-- Terraform provider 1.69 drops Terraform 1.14 (1.16 added); keep `required_providers` hcloud at `>= 1.70.2` (latest provider 1.71.0), hcloud CLI 1.72.1
+- Terraform provider 1.69 drops Terraform 1.14 (1.16 added); keep `required_providers` hcloud at `>= 1.70.2` (latest provider 1.72.0), hcloud CLI 1.72.1
+- Terraform provider 1.72.0 drops Terraform 1.15 and OpenTofu 1.10/1.11, and adds Terraform 1.17 and OpenTofu 1.13
 - hcloud CLI 1.71.0: `hcloud server screenshot` and local VNC port forwarding; 1.72.0: experimental Inference API support (Inference tokens, models). Provider 1.70.2 marks the DNS zone `tsig_key` as sensitive (GHSA-jx87-47g9-rmx3): upgrade to avoid the key being printed in `terraform plan`/`apply` output
-- Server types cx22/cx32/cx42/cx52 and cpx11-cpx51 are no longer orderable since 2026-01-01: use cx23/cx33/cx43/cx53 and cpx12/cpx22/cpx32/cpx42/cpx52/cpx62
+- Server types cx22/cx32/cx42/cx52 and cpx11-cpx51 are no longer orderable since 2026-01-01: use cx23/cx33/cx43/cx53 and cpx12/cpx22/cpx32/cpx42/cpx52/cpx62 (cpx11-cpx51: FSN, NBG, HEL, SIN)
 - Ansible: use the `hetzner.hcloud` collection (7.3.0, requires a recent ansible-core, e.g. 2.22.1) and pin it in `requirements.yml`
 - hcloud CLI >= 1.70.0: `hcloud load-balancer create --primary-ipv4 <primary-ip> --primary-ipv6 <primary-ip>` assigns existing Primary IPs (omitted: a new one is allocated). Volume endpoints expose a generalised `assignee` property next to `server` (changelog 2026-10-27). `server` is deprecated and will be removed on 2027-10-27
 - Images: `ubuntu-26.04` is available (x86 and arm); `debian-11` can no longer be used to create new servers since 2026-11-30: prefer `ubuntu-26.04`
@@ -238,7 +242,7 @@ hcloud server create --name app-hel-01 --type cpx32 --image ubuntu-24.04 \
 
 ### Storage
 - [ ] Volumes for persistent data (databases, uploads)
-- [ ] Snapshot schedule for disaster recovery
+- [ ] Snapshot schedule for disaster recovery (Snapshots and Backups exclude Volumes: back up Volume data separately)
 - [ ] Volume size appropriate for workload growth
 
 ### Operations
@@ -284,7 +288,7 @@ hcloud server create --name app-hel-01 --type cpx32 --image ubuntu-24.04 \
 | Firewall | Rules | Applied To |
 |----------|-------|------------|
 | web-fw | TCP 80,443 from any | label: role=web |
-| db-fw | TCP 5432 from 10.0.0.0/8 | label: role=db |
+| db-fw | no inbound rule (private traffic: host firewall) | label: role=db |
 
 ## Load Balancers
 

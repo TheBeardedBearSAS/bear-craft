@@ -5,13 +5,13 @@ argument-hint: <Symptom> [playbook]
 
 # Ansible Debug
 
-Voce e um especialista em troubleshooting Ansible. Voce deve diagnosticar e resolver sistematicamente problemas de playbook a partir dos sintomas fornecidos.
+Você é um especialista em troubleshooting Ansible. Você deve diagnosticar e resolver sistematicamente problemas de playbook a partir dos sintomas fornecidos.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- Descricao do sintoma (ex.: "SSH connection refused", "undefined variable error", "handler not triggered")
+- Descrição do sintoma (ex.: "SSH connection refused", "undefined variable error", "handler not triggered")
 - (Opcional) Nome do playbook
 - (Opcional) Host ou grupo alvo
 
@@ -19,11 +19,11 @@ Exemplo: `/bear-ansible:debug "fatal: UNREACHABLE on web servers" playbook:site.
 
 ## Plan Mode
 
-> **Plan mode nao e necessario.** Este e um comando de diagnostico que procede imediatamente com a investigacao.
+> **Plan mode não é necessário.** Este é um comando de diagnóstico que procede imediatamente com a investigação.
 
-## MISSAO
+## MISSÃO
 
-### Passo 1: Coletar Informacoes
+### Passo 1: Coletar Informações
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -39,7 +39,7 @@ STATUS DO AMBIENTE
 ──────────────────────────────────────────────────────────────
 ```
 
-Executar comandos de diagnostico:
+Executar comandos de diagnóstico:
 ```bash
 # Ansible environment
 ansible --version
@@ -55,62 +55,62 @@ ansible-playbook {playbook} -i {inventory} --check --diff -vvv --limit {target}
 ansible {target} -m ansible.builtin.setup -i {inventory} | head -50
 ```
 
-### Passo 2: Analise de Causa Raiz
+### Passo 2: Análise de Causa Raiz
 
 ```
 ──────────────────────────────────────────────────────────────
-DIAGNOSTICO
+DIAGNÓSTICO
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Status | Detalhes |
+| Verificação | Status | Detalhes |
 |-------------|--------|----------|
 | Conectividade SSH | {ok/fail} | {details} |
-| Resolucao de inventario | {ok/fail} | {details} |
-| Precedencia de variaveis | {ok/warn} | {details} |
-| Disponibilidade de modulos | {ok/fail} | {details} |
-| Renderizacao de template | {ok/fail} | {details} |
-| Escalacao de privilegios | {ok/fail} | {details} |
-| Execucao de handlers | {ok/skip} | {details} |
+| Resolução de inventário | {ok/fail} | {details} |
+| Precedência de variáveis | {ok/warn} | {details} |
+| Disponibilidade de módulos | {ok/fail} | {details} |
+| Renderização de template | {ok/fail} | {details} |
+| Escalação de privilégios | {ok/fail} | {details} |
+| Execução de handlers | {ok/skip} | {details} |
 
 ──────────────────────────────────────────────────────────────
-ARVORE DE DECISAO
+ÁRVORE DE DECISÃO
 ──────────────────────────────────────────────────────────────
 
 Sintoma: {symptom}
-  ├── Erro de conexao?
-  │   ├── Chave SSH incompativel → Verificar ansible_ssh_private_key_file
-  │   ├── Host inacessivel → Verificar IP/DNS, security groups
-  │   └── Permissao negada → Verificar ansible_user, config de become
-  ├── Erro de variavel?
-  │   ├── Variavel indefinida → Verificar group_vars, host_vars, defaults
-  │   ├── Valor incorreto → Verificar precedencia de variaveis (22 niveis)
+  ├── Erro de conexão?
+  │   ├── Chave SSH incompatível → Verificar ansible_ssh_private_key_file
+  │   ├── Host inacessível → Verificar IP/DNS, security groups
+  │   └── Permissão negada → Verificar ansible_user, config de become
+  ├── Erro de variável?
+  │   ├── Variável indefinida → Verificar group_vars, host_vars, defaults
+  │   ├── Valor incorreto → Verificar precedência de variáveis (22 níveis)
   │   └── Erro de vault → Verificar senha do vault, arquivos criptografados
-  ├── Erro de modulo?
-  │   ├── Modulo nao encontrado → Verificar FQCN, collection instalada
-  │   ├── Erro de parametro → Verificar docs do modulo, params obrigatorios
-  │   └── Problema de idempotencia → Verificar state/changed_when
+  ├── Erro de módulo?
+  │   ├── Módulo não encontrado → Verificar FQCN, collection instalada
+  │   ├── Erro de parâmetro → Verificar docs do módulo, params obrigatórios
+  │   └── Problema de idempotência → Verificar state/changed_when
   └── Erro de template?
       ├── Sintaxe Jinja2 → Validar template offline
-      ├── Variavel ausente → Verificar contexto do template
+      ├── Variável ausente → Verificar contexto do template
       └── Erro de filtro → Verificar disponibilidade do filtro
 
 Causa Raiz: {explanation}
 ```
 
-### Passo 3: Resolucao
+### Passo 3: Resolução
 
 ```
 ──────────────────────────────────────────────────────────────
-CORRECAO
+CORREÇÃO
 ──────────────────────────────────────────────────────────────
 ```
 
 Fornecer:
-1. **Correcao imediata** -- Mudancas exatas em arquivos, ajustes de configuracao ou comandos para resolver o problema agora
-2. **Explicacao** -- Por que isso aconteceu, incluindo detalhes internos do Ansible relevantes (precedencia de variaveis, plugins de conexao, comportamento de callbacks)
-3. **Prevencao** -- Regras de lint, testes molecule ou verificacoes CI para prevenir recorrencia
+1. **Correção imediata** -- Mudanças exatas em arquivos, ajustes de configuração ou comandos para resolver o problema agora
+2. **Explicação** -- Por que isso aconteceu, incluindo detalhes internos do Ansible relevantes (precedência de variáveis, plugins de conexão, comportamento de callbacks)
+3. **Prevenção** -- Regras de lint, testes molecule ou verificações CI para prevenir recorrência
 
-### Passo 4: Verificacao
+### Passo 4: Verificação
 
 ```bash
 # Verify connectivity
@@ -123,11 +123,11 @@ ansible-playbook {playbook} -i {inventory} --check --diff --limit {target}
 ansible-playbook {playbook} -i {inventory} --limit {target} -v
 ```
 
-### Passo 5: Relatorio Final
+### Passo 5: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RELATORIO DE DEBUG
+RELATÓRIO DE DEBUG
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
@@ -138,15 +138,15 @@ RESUMO
 |------|-------|
 | Sintoma | {symptom} |
 | Causa raiz | {cause} |
-| Correcao aplicada | {fix} |
-| Status | Resolvido / Necessita acao |
+| Correção aplicada | {fix} |
+| Status | Resolvido / Necessita ação |
 
 ──────────────────────────────────────────────────────────────
-PREVENCAO
+PREVENÇÃO
 ──────────────────────────────────────────────────────────────
 
 - [ ] Adicionar regra ansible-lint para detectar {pattern}
-- [ ] Adicionar cenario Molecule para testar {condition}
+- [ ] Adicionar cenário Molecule para testar {condition}
 - [ ] Atualizar pipeline CI para validar {check}
-- [ ] Documentar correcao no runbook para referencia do @ansible-debug
+- [ ] Documentar correção no runbook para referência do @ansible-debug
 ```

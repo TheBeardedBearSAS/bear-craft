@@ -55,6 +55,7 @@ FIREWALL ANALYSIS
 | All servers have firewalls | {yes/no} | {unprotected servers} |
 | SSH restricted to known IPs | {yes/no} | {open to 0.0.0.0/0?} |
 | DB ports private-only | {yes/no} | {exposed ports} |
+| Host firewall on private network | {yes/no} | {ufw/nftables rules} |
 | Label selectors used | {yes/no} | {static vs dynamic} |
 | Deny-by-default | {yes/no} | {overly permissive rules} |
 | IPv6 rules match IPv4 | {yes/no} | {missing rules} |
@@ -124,7 +125,7 @@ TLS & CERTIFICATES
 | Managed certificates | {yes/no} | {auto-renewal} |
 | HTTP redirect to HTTPS | {yes/no} | {configured} |
 | Certificate expiry | {ok/warning} | {days remaining} |
-| Internal traffic encrypted | {yes/no/private-net} | {method} |
+| Internal traffic encrypted | {yes/no} | {method} |
 ```
 
 ### Step 7: Final Report

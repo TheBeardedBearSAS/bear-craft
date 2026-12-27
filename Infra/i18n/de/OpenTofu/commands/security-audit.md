@@ -5,7 +5,7 @@ argument-hint: [Scope]
 
 # OpenTofu Security Audit
 
-Sie sind ein OpenTofu-Sicherheitsspezialist. Sie mussen ein umfassendes Sicherheitsaudit der IaC-Konfiguration durchfuhren.
+Sie sind ein OpenTofu-Sicherheitsspezialist. Sie müssen ein umfassendes Sicherheitsaudit der IaC-Konfiguration durchführen.
 
 ## Arguments
 $ARGUMENTS
@@ -37,19 +37,19 @@ AUDIT-UMFANG
 ──────────────────────────────────────────────────────────────
 ```
 
-### Schritt 2: State-Verschlusselungs-Audit
+### Schritt 2: State-Verschlüsselungs-Audit
 
 ```
 ──────────────────────────────────────────────────────────────
-STATE-VERSCHLUSSELUNG
+STATE-VERSCHLÜSSELUNG
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
-| Native Verschlusselung (v1.7+) | {aktiviert/deaktiviert} | {Methode} |
-| Backend-Verschlusselung | {aktiviert/deaktiviert} | {Typ} |
-| Plan-Verschlusselung | {aktiviert/deaktiviert} | {Details} |
-| Schlusselverwaltung | {KMS/PBKDF2/keine} | {Details} |
+| Native Verschlüsselung (v1.7+) | {aktiviert/deaktiviert} | {Methode} |
+| Backend-Verschlüsselung | {aktiviert/deaktiviert} | {Typ} |
+| Plan-Verschlüsselung | {aktiviert/deaktiviert} | {Details} |
+| Schlüsselverwaltung | {KMS/PBKDF2/keine} | {Details} |
 ```
 
 ### Schritt 3: Secrets-Audit
@@ -59,7 +59,7 @@ STATE-VERSCHLUSSELUNG
 SECRET-VERWALTUNG
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
 | Hartcodierte Secrets | {Anzahl} | {Dateien} |
 | Sensible Variablen | {%} | {fehlende Liste} |
@@ -75,10 +75,10 @@ SECRET-VERWALTUNG
 ZUGRIFFSSTEUERUNG
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
-| IAM Least Privilege | {ja/nein} | {ubermassig breite Policies} |
-| State-Backend-ACL | {eingeschrankt/offen} | {Details} |
+| IAM Least Privilege | {ja/nein} | {übermäßig breite Policies} |
+| State-Backend-ACL | {eingeschränkt/offen} | {Details} |
 | CI/CD-Trennung | {Plan/Apply-Rollen} | {Details} |
 | Manuelles Apply deaktiviert | {ja/nein} | {Details} |
 ```
@@ -90,7 +90,7 @@ ZUGRIFFSSTEUERUNG
 POLICY-DURCHSETZUNG
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
 | Trivy/checkov | {integriert/nein} | {Ergebnisse} |
 | OPA-Policies | {ja/nein} | {Anzahl} |
@@ -111,7 +111,7 @@ BEWERTUNG
 
 | Kategorie | Bewertung | Status |
 |-----------|-----------|--------|
-| State-Verschlusselung | {x}/100 | {bestanden/Warnung/fehlgeschlagen} |
+| State-Verschlüsselung | {x}/100 | {bestanden/Warnung/fehlgeschlagen} |
 | Secret-Verwaltung | {x}/100 | {bestanden/Warnung/fehlgeschlagen} |
 | Zugriffssteuerung | {x}/100 | {bestanden/Warnung/fehlgeschlagen} |
 | Policy-Durchsetzung | {x}/100 | {bestanden/Warnung/fehlgeschlagen} |
@@ -128,12 +128,12 @@ KRITISCHE BEFUNDE
 EMPFEHLUNGEN
 ──────────────────────────────────────────────────────────────
 
-Prioritat 1 (Sofort):
+Priorität 1 (Sofort):
 - [ ] {Empfehlung}
 
-Prioritat 2 (Diesen Sprint):
+Priorität 2 (Diesen Sprint):
 - [ ] {Empfehlung}
 
-Prioritat 3 (Nachstes Quartal):
+Priorität 3 (Nächstes Quartal):
 - [ ] {Empfehlung}
 ```

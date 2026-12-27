@@ -277,6 +277,22 @@ default_pool_size = 20
 - **Verfolgte Parameter**: `search_path` (PostgreSQL 18+) und `default_transaction_read_only` werden standardmäßig verfolgt, ein `SET` leakt im Transaction-Modus daher nicht mehr zwischen Clients.
 - **Neue Einstellungen**: `pool_idle_timeout` (standardmäßig deaktiviert) entfernt ungenutzte Pools; `query_wait_timeout` ist pro Benutzer und pro Datenbank konfigurierbar; `SHOW STATS` liefert `client_login_count`.
 - **Entfernt**: Online-Restart (`-R`), `SHOW FDS` und `SUSPEND`; stattdessen Rolling Restarts mit `so_reuseport` verwenden.
+- **Peering**: Mehrere PgBouncer, die sich einen Port teilen (`so_reuseport`) oder hinter einem Load Balancer stehen, brauchen jeweils eine eindeutige `peer_id` und einen Abschnitt `[peers]`, sonst können Abfrageabbrüche beim falschen Prozess landen und verloren gehen.
+- **`transaction_timeout`** (Sekunden, standardmäßig deaktiviert) trennt einen Client, der zu lange in einer Transaktion bleibt.
+
+```ini
+;; Instanz 1 von 2 (Instanz 2: peer_id = 2, unix_socket_dir = /tmp/pgbouncer2)
+[peers]
+1 = host=/tmp/pgbouncer1
+2 = host=/tmp/pgbouncer2
+
+[pgbouncer]
+listen_addr = 127.0.0.1
+listen_port = 6432
+so_reuseport = 1
+peer_id = 1
+unix_socket_dir = /tmp/pgbouncer1
+```
 
 ## Dokumentationsvorlage
 

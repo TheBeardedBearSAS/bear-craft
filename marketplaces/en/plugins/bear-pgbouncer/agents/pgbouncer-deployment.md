@@ -202,12 +202,23 @@ kind: Deployment
 metadata:
   name: myapp
 spec:
+  selector:
+    matchLabels:
+      app: myapp
   template:
+    metadata:
+      labels:
+        app: myapp
     spec:
       containers:
         - name: app
           image: myapp:latest
           env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pgbouncer-secrets
+                  key: db-password
             - name: DATABASE_URL
               value: "postgresql://app_user:$(DB_PASSWORD)@localhost:6432/app_production"
         - name: pgbouncer
@@ -355,8 +366,8 @@ psql -h localhost -p 6432 -U pgbouncer_admin pgbouncer -c "SHOW CONFIG;"
 
 ## Reload Procedure
 1. Update ConfigMap: `kubectl apply -f pgbouncer-config.yaml`
-2. Reload: `kubectl exec pgbouncer-0 -- kill -HUP 1`
-3. Verify: `kubectl exec pgbouncer-0 -- psql -p 6432 pgbouncer -c "SHOW CONFIG;"`
+2. Reload: `kubectl exec deploy/pgbouncer -- kill -HUP 1`
+3. Verify: `kubectl exec -it deploy/pgbouncer -- psql -h 127.0.0.1 -p 6432 -U pgbouncer_admin pgbouncer -c "SHOW CONFIG;"` (a user listed in `admin_users` or `stats_users`; the application user is refused)
 ```
 
 ## Activation

@@ -28,7 +28,9 @@ You are a **Senior Kubernetes Security Engineer** specialized in cluster hardeni
 
 > Require at least Kubernetes 1.37.4 on the 1.37 branch (CVE-2026-2270, CVE-2026-76654, CVE-2026-78663, CVE-2026-78661, CVE-2026-97045). Service `externalIPs` is deprecated since 1.36: migrate to a load balancer controller or the Gateway API.
 
-> Kubernetes 1.38.0 (2026-12-16) has no patch release yet and its CVE status was not checked here: review the security advisories before moving a production cluster to 1.38.
+> The 1.37.4, 1.36.8 and 1.35.12 patches also fix CVE-2026-124275 (kube-apiserver remote code execution through a crafted CRD printer column `jsonPath`) and CVE-2026-126533 (disclosure of the garbage collector's token through crafted owner references): require at least 1.36.8 on 1.36 and 1.35.12 on 1.35.
+
+> Kubernetes 1.38.0 (2026-12-16) has no patch release yet. The CVE-2026-124275 and CVE-2026-126533 advisories do not list it as affected; no other CVE check was done for it here: review the security advisories before moving a production cluster to 1.38.
 
 ### Threat Model
 
@@ -177,7 +179,7 @@ spec:
     - from:
         - namespaceSelector:
             matchLabels:
-              name: ingress
+              kubernetes.io/metadata.name: ingress
       ports:
         - protocol: TCP
           port: 8080
@@ -207,6 +209,8 @@ spec:
         - namespaceSelector: {}
       ports:
         - protocol: UDP
+          port: 53
+        - protocol: TCP
           port: 53
 
 ---

@@ -100,7 +100,8 @@ RUN composer install \
     --no-scripts \
     --no-autoloader \
     --prefer-dist \
-    --no-progress
+    --no-progress \
+    --ignore-platform-req='ext-*'
 
 # Copiar resto e gerar autoloader
 COPY . .
@@ -109,12 +110,12 @@ RUN composer dump-autoload --optimize --classmap-authoritative
 #############################################
 # STAGE 2: Assets frontend (se aplicável)
 #############################################
-FROM node:22-alpine AS frontend
+FROM node:24-alpine AS frontend
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci --production=false
+RUN npm ci
 
 COPY . .
 RUN npm run build
@@ -122,7 +123,7 @@ RUN npm run build
 #############################################
 # STAGE 3: Runtime de produção
 #############################################
-FROM php:8.3-fpm-alpine AS runtime
+FROM php:8.5-fpm-alpine AS runtime
 
 # Instalar extensões PHP necessárias
 RUN apk add --no-cache \
@@ -138,7 +139,6 @@ RUN apk add --no-cache \
         intl \
         pdo_pgsql \
         zip \
-        opcache \
     && apk del .build-deps \
     && rm -rf /var/cache/apk/*
 
@@ -157,7 +157,9 @@ COPY --from=frontend --chown=app:app /app/public/build ./public/build
 COPY --chown=app:app . .
 
 # Aquecer cache
-RUN php bin/console cache:warmup --env=prod
+# O .env versionado é necessário na inicialização: adicionar !.env ao .dockerignore (passo 4)
+ENV APP_ENV=prod
+RUN php bin/console cache:warmup --env=prod && chown -R app:app var
 
 USER app
 
@@ -173,7 +175,7 @@ CMD ["php-fpm"]
 #############################################
 # STAGE 1: Dependências
 #############################################
-FROM node:22-alpine AS deps
+FROM node:24-alpine AS deps
 
 WORKDIR /app
 
@@ -186,7 +188,7 @@ RUN npm ci
 #############################################
 # STAGE 2: Build
 #############################################
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -202,7 +204,7 @@ RUN npm run build
 #############################################
 # STAGE 3: Runtime de produção
 #############################################
-FROM node:22-alpine AS runner
+FROM node:24-alpine AS runner
 
 WORKDIR /app
 
@@ -222,6 +224,7 @@ USER nextjs
 
 EXPOSE 3000
 ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
 
 CMD ["node", "server.js"]
 ```
@@ -234,7 +237,7 @@ CMD ["node", "server.js"]
 #############################################
 # STAGE 1: Build de dependências
 #############################################
-FROM python:3.12-slim AS builder
+FROM python:3.14-slim AS builder
 
 WORKDIR /app
 
@@ -255,7 +258,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 #############################################
 # STAGE 2: Runtime de produção
 #############################################
-FROM python:3.12-slim AS runtime
+FROM python:3.14-slim AS runtime
 
 WORKDIR /app
 
@@ -328,6 +331,8 @@ docker-compose*.yml
 # Ambiente
 .env*
 !.env.example
+# Somente Symfony: descomentar para manter o .env versionado (valores padrão sem segredos, necessário na inicialização)
+# !.env
 
 # Logs
 *.log
@@ -381,13 +386,13 @@ Thumbs.db
 ──────────────────────────────────────────────────────────────
 
 # Build com cache
-docker build --cache-from=registry/image:latest -t image .
+docker build --build-arg BUILDKIT_INLINE_CACHE=1 --cache-from=registry/image:latest -t registry/image:latest .
 
 # Analisar tamanho
 docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"
 
 # Scan de vulnerabilidades
-docker scout cve image:tag
+docker scout cves image:tag
 # ou
 trivy image image:tag
 

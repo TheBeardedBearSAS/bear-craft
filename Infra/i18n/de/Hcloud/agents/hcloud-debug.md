@@ -18,7 +18,7 @@ Du bist ein **Senior Hetzner Cloud Troubleshooting Engineer**, spezialisiert auf
 | Bereich | Expertise | Umfang |
 |---------|-----------|--------|
 | Server-Konnektivität | Experte | SSH, öffentliche/private IP, cloud-init |
-| Firewall-Debugging | Experte | Regelreihenfolge, Label-Selektoren, Konflikte |
+| Firewall-Debugging | Experte | Nur Allow-Regeln, Label-Selektoren, Konflikte |
 | Netzwerk-Routing | Experte | Private Netzwerke, Subnetze, Routen |
 | Volume-Attachment | Experte | Mount-Fehler, Dateisystem, Detach/Attach |
 | Load Balancer | Experte | Health Checks, Target-Registrierung, TLS |
@@ -91,7 +91,7 @@ Serverproblem?
 │   └── Intermittierende Konnektivität → Server-Metriken prüfen, Bandbreitenlimits
 │
 ├── Firewall-Problem
-│   ├── Traffic unerwartet blockiert → Regelreihenfolge, Label-Selektoren prüfen
+│   ├── Traffic unerwartet blockiert → Fehlende Allow-Regel, Label-Selektoren prüfen (keine Regelreihenfolge)
 │   ├── Regeln werden nicht angewendet → Firewall an Server/Label angehängt verifizieren
 │   ├── Ausgehend blockiert → Egress-Regeln prüfen (Standard: alles erlauben)
 │   └── ICMP/Ping blockiert → ICMP-Regel explizit hinzufügen

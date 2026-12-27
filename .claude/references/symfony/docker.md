@@ -20,8 +20,8 @@ L'utilisation de **Docker est OBLIGATOIRE** pour tout le projet Atoll Tourisme. 
 | Composant | Version | Notes |
 |-----------|---------|-------|
 | Docker Engine | 29.10.2 | BuildKit par défaut, SBOM natif |
-| Docker Compose | 5.7.0 | Champ `version:` obsolète |
-| FrankenPHP | 1.14.2 | PHP 8.5, Worker mode (2-3× gains) |
+| Docker Compose | 5.8.1 | Champ `version:` obsolète |
+| FrankenPHP | 1.14.3 | PHP 8.5, Worker mode (2-3× gains) |
 | PgBouncer | 1.26.2 | Prepared statements natifs (1.21+ requis ; CVE-2026-107348/107349/107350 et CVE-2026-145678 (contournement d'authentification `auth_query`) patchées) |
 
 **FrankenPHP** : Alternative moderne à PHP-FPM pour Symfony (Worker mode, HTTP/3, max_requests anti-leak).  
@@ -271,8 +271,8 @@ phpmetrics: ## Génère les métriques
 	docker-compose exec php vendor/bin/phpmetrics --report-html=var/phpmetrics src/
 
 hadolint: ## Valide les Dockerfiles
-	docker run --rm -i hadolint/hadolint:v2.16.1 < Dockerfile
-	docker run --rm -i hadolint/hadolint:v2.16.1 < Dockerfile.dev
+	docker run --rm -i hadolint/hadolint:v2.17.0 < Dockerfile
+	docker run --rm -i hadolint/hadolint:v2.17.0 < Dockerfile.dev
 
 quality: phpstan cs-fixer-dry rector-dry deptrac phpcpd ## Lance toutes les vérifications qualité
 
@@ -387,15 +387,15 @@ label-schema:
 
 ### Validation Hadolint
 
-**Version 2026** : Hadolint v2.16.1 (stable, décembre 2026)  
-**Source** : https://github.com/hadolint/hadolint/releases/tag/v2.16.1
+**Version 2026** : Hadolint v2.17.0 (stable, décembre 2026)  
+**Source** : https://github.com/hadolint/hadolint/releases/tag/v2.17.0
 
 ```bash
 # Via Makefile (OBLIGATOIRE)
 make hadolint
 
 # Direct (pour debug uniquement, version pinnée)
-docker run --rm -i hadolint/hadolint:v2.16.1 < Dockerfile
+docker run --rm -i hadolint/hadolint:v2.17.0 < Dockerfile
 ```
 
 ---
@@ -406,7 +406,7 @@ docker run --rm -i hadolint/hadolint:v2.16.1 < Dockerfile
 
 ```dockerfile
 # Dockerfile - Production - Atoll Tourisme
-# Validé par Hadolint v2.16.1
+# Validé par Hadolint v2.17.0
 # Docker Engine 29.10.2
 # Source: https://www.docker.com/blog/docker-engine-version-29/
 
@@ -453,7 +453,7 @@ COPY docker/php/php.ini /usr/local/etc/php/conf.d/custom.ini
 COPY docker/php/php-fpm.conf /usr/local/etc/php-fpm.d/zz-custom.conf
 
 # Composer (version fixe)
-COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # Workdir
 WORKDIR /app
@@ -529,7 +529,7 @@ COPY docker/php/php.ini /usr/local/etc/php/conf.d/custom.ini
 COPY docker/php/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 
 # Composer
-COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 
@@ -618,7 +618,7 @@ services:
 
   # Nginx
   nginx:
-    image: nginx:1.25-alpine
+    image: nginx:1.30-alpine
     container_name: atoll_nginx
     restart: unless-stopped
     ports:
@@ -807,12 +807,12 @@ make shell  # puis psql
 | Composant | Version | Notes |
 |-----------|---------|-------|
 | Docker Engine | 29.10.2 | BuildKit par défaut, SBOM natif |
-| Docker Compose | 5.7.0 | Champ `version:` obsolète depuis v2.40+ |
-| Hadolint | v2.16.1 | Version stable pinnée |
+| Docker Compose | 5.8.1 | Champ `version:` obsolète depuis v2.40+ |
+| Hadolint | v2.17.0 | Version stable pinnée |
 | Kubernetes | 1.37.4 | Gateway API v1.4+, sidecar-less architectures |
 
 **Sources** :  
 https://www.docker.com/blog/docker-engine-version-29/  
 https://www.compose-spec.io/  
-https://github.com/hadolint/hadolint/releases/tag/v2.16.1  
+https://github.com/hadolint/hadolint/releases/tag/v2.17.0  
 https://endoflife.date/kubernetes

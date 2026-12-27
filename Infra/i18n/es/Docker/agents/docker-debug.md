@@ -93,7 +93,7 @@ dmesg | grep -i oom
 journalctl -k | grep -i "killed process"
 
 # Inspeccionar cgroups
-cat /sys/fs/cgroup/memory/docker/<container_id>/memory.limit_in_bytes
+docker exec <container> cat /sys/fs/cgroup/memory.max   # cgroup v2
 ```
 
 ## Árboles de Decisión

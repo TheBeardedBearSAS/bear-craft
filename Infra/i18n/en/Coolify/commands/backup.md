@@ -78,9 +78,9 @@ S3 STORAGE CONFIGURATION
 
 | Provider | Monthly Cost (50GB) | Egress | Best For |
 |----------|---------------------|--------|----------|
-| Backblaze B2 | $0.25 | Free via CF | Budget |
-| Wasabi | $0.35 | Free | No egress fees |
-| Hetzner | $0.25 | Included | EU compliance |
+| Backblaze B2 | $0.35 | Free via CF | Budget |
+| Wasabi | $7.99 (1 TB min.) | Free | No egress fees |
+| Hetzner | €6.49 (1 TB included) | 1 TB included | EU compliance |
 | AWS S3 | $1.15 | $0.09/GB | AWS ecosystem |
 | MinIO | Free (self-host) | N/A | Full control |
 

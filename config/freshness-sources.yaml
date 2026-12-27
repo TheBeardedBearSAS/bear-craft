@@ -21,24 +21,24 @@ stacks:
     kind: endoflife
     pkg: dotnet
     lts: true # le dépôt cible la LTS ; .NET 11 est STS
-    paths: [Dev/i18n/en/CSharp, .claude/references/csharp, .claude/agents/csharp-reviewer.md, .claude/commands/bear-csharp]
+    paths: [Dev/i18n/base/CSharp, Dev/i18n/en/CSharp, .claude/references/csharp, .claude/agents/csharp-reviewer.md, .claude/commands/bear-csharp]
   symfony:
     kind: packagist
     pkg: symfony/framework-bundle
-    paths: [Dev/i18n/en/Symfony, .claude/references/symfony, .claude/agents/symfony-reviewer.md, .claude/commands/bear-symfony]
+    paths: [Dev/i18n/base/Symfony, Dev/i18n/en/Symfony, .claude/references/symfony, .claude/agents/symfony-reviewer.md, .claude/commands/bear-symfony]
   flutter:
     kind: flutter
-    paths: [Dev/i18n/en/Flutter, .claude/references/flutter, .claude/agents/flutter-reviewer.md, .claude/commands/bear-flutter]
+    paths: [Dev/i18n/base/Flutter, Dev/i18n/en/Flutter, .claude/references/flutter, .claude/agents/flutter-reviewer.md, .claude/commands/bear-flutter]
   react:
     kind: npm
     pkg: react
-    paths: [Dev/i18n/en/React, .claude/references/react, .claude/agents/react-reviewer.md, .claude/commands/bear-react]
+    paths: [Dev/i18n/base/React, Dev/i18n/en/React, .claude/references/react, .claude/agents/react-reviewer.md, .claude/commands/bear-react]
   reactnative:
     kind: npm
     pkg: react-native
     paths:
       [
-        Dev/i18n/en/ReactNative,
+        Dev/i18n/base/ReactNative, Dev/i18n/en/ReactNative,
         .claude/references/reactnative,
         .claude/agents/reactnative-reviewer.md,
         .claude/commands/bear-reactnative,
@@ -46,50 +46,50 @@ stacks:
   angular:
     kind: npm
     pkg: '@angular/core'
-    paths: [Dev/i18n/en/Angular, .claude/references/angular, .claude/agents/angular-reviewer.md, .claude/commands/bear-angular]
+    paths: [Dev/i18n/base/Angular, Dev/i18n/en/Angular, .claude/references/angular, .claude/agents/angular-reviewer.md, .claude/commands/bear-angular]
   laravel:
     kind: packagist
     pkg: laravel/framework
-    paths: [Dev/i18n/en/Laravel, .claude/references/laravel, .claude/agents/laravel-reviewer.md, .claude/commands/bear-laravel]
+    paths: [Dev/i18n/base/Laravel, Dev/i18n/en/Laravel, .claude/references/laravel, .claude/agents/laravel-reviewer.md, .claude/commands/bear-laravel]
   vuejs:
     kind: npm
     pkg: vue
-    paths: [Dev/i18n/en/VueJS, .claude/references/vuejs, .claude/agents/vuejs-reviewer.md, .claude/commands/bear-vuejs]
+    paths: [Dev/i18n/base/VueJS, Dev/i18n/en/VueJS, .claude/references/vuejs, .claude/agents/vuejs-reviewer.md, .claude/commands/bear-vuejs]
   vite:
     kind: npm
     pkg: vite
-    paths: [Dev/i18n/en/Vite, .claude/references/vite, .claude/agents/vite-reviewer.md, .claude/commands/bear-vite]
+    paths: [Dev/i18n/base/Vite, Dev/i18n/en/Vite, .claude/references/vite, .claude/agents/vite-reviewer.md, .claude/commands/bear-vite]
   vercel:
     kind: npm
     pkg: vercel
-    paths: [Dev/i18n/en/Vercel, .claude/references/vercel, .claude/agents/vercel-reviewer.md, .claude/commands/bear-vercel]
+    paths: [Dev/i18n/base/Vercel, Dev/i18n/en/Vercel, .claude/references/vercel, .claude/agents/vercel-reviewer.md, .claude/commands/bear-vercel]
   tauri:
     kind: crates
     pkg: tauri
-    paths: [Dev/i18n/en/Tauri]
+    paths: [Dev/i18n/base/Tauri, Dev/i18n/en/Tauri]
   wordpress:
     kind: wordpress
-    paths: [Dev/i18n/en/WordPress]
+    paths: [Dev/i18n/base/WordPress, Dev/i18n/en/WordPress]
   php:
     kind: endoflife
     pkg: php
-    paths: [Dev/i18n/en/PHP, .claude/references/php, .claude/agents/php-reviewer.md, .claude/commands/bear-php]
+    paths: [Dev/i18n/base/PHP, Dev/i18n/en/PHP, .claude/references/php, .claude/agents/php-reviewer.md, .claude/commands/bear-php]
   python:
     kind: endoflife
     pkg: python
-    paths: [Dev/i18n/en/Python, .claude/references/python, .claude/agents/python-reviewer.md, .claude/commands/bear-python]
+    paths: [Dev/i18n/base/Python, Dev/i18n/en/Python, .claude/references/python, .claude/agents/python-reviewer.md, .claude/commands/bear-python]
   ruby:
     # Version déclarée « 8.1 / Ruby 4.0 » : le premier token est Rails.
     kind: rubygems
     pkg: rails
     companion: { name: Ruby, kind: endoflife, pkg: ruby }
-    paths: [Dev/i18n/en/Ruby]
+    paths: [Dev/i18n/base/Ruby, Dev/i18n/en/Ruby]
   rust:
     # Version déclarée « 0.8 / Rust 1.100 » : le premier token est Axum.
     kind: crates
     pkg: axum
     companion: { name: Rust, kind: github, repo: rust-lang/rust }
-    paths: [Dev/i18n/en/Rust]
+    paths: [Dev/i18n/base/Rust, Dev/i18n/en/Rust]
   paperclip:
     kind: github
     repo: paperclipai/paperclip
@@ -148,6 +148,10 @@ families:
       - .claude/skills/solid-principles
       - .claude/skills/kiss-dry-yagni
       - .claude/skills/workflow-analysis
+      - Dev/i18n/base/Common/skills/solid-principles
+      - Dev/i18n/base/Common/skills/kiss-dry-yagni
+      - Dev/i18n/base/Common/skills/workflow-analysis
+      - .claude/rules/23-karpathy-principles.md
   testing:
     paths:
       - .claude/rules/07-testing.md
@@ -157,6 +161,7 @@ families:
       - .claude/skills/testing-python
       - .claude/skills/testing-symfony
       - .claude/skills/testing-flutter
+      - Dev/i18n/base/Common/skills/testing
   security:
     paths:
       - .claude/rules/11-security.md
@@ -166,6 +171,7 @@ families:
       - .claude/skills/security-reactnative
       - .claude/skills/security-flutter
       - .claude/skills/security-symfony
+      - Dev/i18n/base/Common/skills/security
   git-docs-ddd:
     paths:
       - .claude/rules/09-git-workflow.md
@@ -180,3 +186,14 @@ families:
       - .claude/skills/multitenant
       - .claude/skills/i18n
       - .claude/skills/async
+      - Dev/i18n/base/Common/skills/documentation
+      - Dev/i18n/base/Common/skills/git-workflow
+  # Agents communs (versions d'outils citées dans leurs tableaux) et skills Claude Code partagés.
+  agents-communs:
+    paths:
+      - .claude/agents/devops-engineer.md
+      - Dev/i18n/en/Common/agents
+      - Dev/i18n/base/Common/skills/dynamic-workflows
+      - Dev/i18n/base/Common/skills/ecosystem-tools
+      - Dev/i18n/base/Common/skills/parallel-worktrees
+      - Dev/i18n/base/Common/skills/sub-agents-patterns

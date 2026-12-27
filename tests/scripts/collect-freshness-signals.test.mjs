@@ -299,6 +299,21 @@ describe('collect-freshness-signals', () => {
       }
     });
 
+    it('la couche partagée Dev/i18n/base de chaque stack est auditée', () => {
+      const audited = new Set(Object.values(sources.stacks).flatMap((s) => s.paths));
+      const baseDirs = readdirSync(path.join(PROJECT_ROOT, 'Dev/i18n/base')).filter((d) => d !== 'Common');
+      expect(baseDirs.filter((d) => !audited.has(`Dev/i18n/base/${d}`))).toEqual([]);
+    });
+
+    it('la couche Common (skills partagés et agents) est auditée par les familles', () => {
+      const audited = Object.values(sources.families).flatMap((f) => f.paths);
+      const covered = (p) => audited.some((a) => p === a || p.startsWith(`${a}/`));
+      const skills = readdirSync(path.join(PROJECT_ROOT, 'Dev/i18n/base/Common/skills')).map(
+        (d) => `Dev/i18n/base/Common/skills/${d}`
+      );
+      expect([...skills, 'Dev/i18n/en/Common/agents'].filter((p) => !covered(p))).toEqual([]);
+    });
+
     it('chaque dossier Dev/i18n/en d’un stack est audité', () => {
       const audited = new Set(Object.values(sources.stacks).flatMap((s) => s.paths));
       const nonStacks = ['Common', 'QA', 'Team', 'UIUX', 'Workflow'];

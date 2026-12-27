@@ -55,6 +55,7 @@ FIREWALL ANALYSIS
 | Todos os servidores tem firewalls | {yes/no} | {servidores desprotegidos} |
 | SSH restrito a IPs conhecidos | {yes/no} | {aberto para 0.0.0.0/0?} |
 | Portas de DB somente privadas | {yes/no} | {portas expostas} |
+| Firewall de host na rede privada | {sim/não} | {regras ufw/nftables} |
 | Label selectors utilizados | {yes/no} | {estatico vs dinamico} |
 | Deny-by-default | {yes/no} | {regras excessivamente permissivas} |
 | Regras IPv6 correspondem a IPv4 | {yes/no} | {regras ausentes} |
@@ -124,7 +125,7 @@ TLS & CERTIFICATES
 | Certificados gerenciados | {yes/no} | {renovacao automatica} |
 | Redirecionamento HTTP para HTTPS | {yes/no} | {configurado} |
 | Expiracao do certificado | {ok/warning} | {dias restantes} |
-| Trafego interno criptografado | {yes/no/private-net} | {metodo} |
+| Trafego interno criptografado | {yes/no} | {metodo} |
 ```
 
 ### Passo 7: Relatorio Final

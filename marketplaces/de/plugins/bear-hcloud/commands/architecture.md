@@ -109,9 +109,10 @@ FIREWALL-DESIGN
 |----------|----------|-----------|------|--------|---------------|
 | fw-web | in | TCP | 80,443 | 0.0.0.0/0 | label:role=web |
 | fw-web | in | TCP | 22 | {office-ip}/32 | label:role=web |
-| fw-db | in | TCP | 5432 | 10.0.0.0/8 | label:role=db |
-| fw-db | in | TCP | 22 | 10.0.0.0/8 | label:role=db |
+| fw-db | in | - | - | keine (blockiert allen öffentlichen Eingang) | label:role=db |
 ```
+
+Cloud Firewalls filtern private Netzwerke nicht. Auf Datenbankservern mit einer Host-Firewall (ufw/nftables) filtern: TCP 5432 aus dem App-Subnetz, TCP 22 vom Bastion-Host. https://docs.hetzner.com/cloud/firewalls/faq/
 
 ### Schritt 4: hcloud-CLI-Befehle generieren
 

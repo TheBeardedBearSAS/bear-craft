@@ -121,7 +121,7 @@ const TECH_REGISTRY = {
     namespace: 'vercel',
     i18nDir: 'Vercel',
     installScript: 'install-vercel-rules.sh',
-    version: '69.6.0',
+    version: '69.10.0',
     tier: 3,
   },
   tauri: {
@@ -195,7 +195,7 @@ const TECH_REGISTRY = {
     namespace: 'paperclip',
     i18nDir: 'Paperclip',
     installScript: 'install-paperclip-rules.sh',
-    version: '2026.1214.0',
+    version: '2026.1221.0',
     tier: 2,
   },
   docker: {

@@ -55,6 +55,7 @@ ANALYSE DES FIREWALLS
 | Tous les serveurs ont des firewalls | {oui/non} | {serveurs non proteges} |
 | SSH restreint aux IPs connues | {oui/non} | {ouvert a 0.0.0.0/0 ?} |
 | Ports DB prives uniquement | {oui/non} | {ports exposes} |
+| Pare-feu hôte sur le réseau privé | {oui/non} | {règles ufw/nftables} |
 | Label selectors utilises | {oui/non} | {statique vs dynamique} |
 | Deny-by-default | {oui/non} | {regles trop permissives} |
 | Regles IPv6 correspondant a IPv4 | {oui/non} | {regles manquantes} |
@@ -124,7 +125,7 @@ TLS ET CERTIFICATS
 | Certificats manages | {oui/non} | {renouvellement auto} |
 | Redirection HTTP vers HTTPS | {oui/non} | {configure} |
 | Expiration du certificat | {ok/attention} | {jours restants} |
-| Trafic interne chiffre | {oui/non/reseau-prive} | {methode} |
+| Trafic interne chiffre | {oui/non} | {methode} |
 ```
 
 ### Etape 7 : Rapport final

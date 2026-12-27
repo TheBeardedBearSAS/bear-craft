@@ -172,7 +172,7 @@ psql -h localhost -p 6432 -U app_user -d app_production
 -- server_reset_query (DISCARD ALL) não é executado em modo transaction
 
 -- Correcao 2: Se o framework da app suportar, desabilitar prepared statements
--- Django: OPTIONS: {'OPTIONS': {'options': '-c statement_timeout=30000'}}
+-- Django (psycopg 3): os prepared statements já estão desativados por padrão; definir DISABLE_SERVER_SIDE_CURSORS = True
 -- Rails: prepared_statements: false
 
 -- Verificar a configuração de prepared statements
@@ -251,7 +251,7 @@ psql -h postgresql -c "SELECT rolpassword FROM pg_authid WHERE rolname='app_user
 # Colocar em userlist.txt: "app_user" "SCRAM-SHA-256$4096:..."
 
 # 4. Reload
-psql -p 6432 pgbouncer -c "RELOAD;"
+psql -h localhost -p 6432 -U pgbouncer_admin pgbouncer -c "RELOAD;"
 ```
 
 ### Erros de Prepared Statement
@@ -264,9 +264,9 @@ psql -p 6432 pgbouncer -c "RELOAD;"
 -- pgbouncer.ini: max_prepared_statements = 200
 
 -- Correcao 2: Desabilitar prepared statements no ORM
--- Django settings.py: DATABASES['default']['OPTIONS']['options'] = '-c plan_cache_mode=force_custom_plan'
+-- Django (psycopg 3): já desativados por padrão (prepare_threshold=None); definir DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
 -- Rails database.yml: prepared_statements: false
--- SQLAlchemy: create_engine(..., pool_pre_ping=True)
+-- SQLAlchemy + psycopg 3: create_engine(..., connect_args={"prepare_threshold": None})
 
 -- Correcao 3: Mudar para session mode (ultimo recurso)
 -- pgbouncer.ini: pool_mode = session

@@ -294,17 +294,17 @@ volumes:
 #############################################
 # STAGE 1: Dependencies
 #############################################
-FROM node:22-alpine AS deps
+FROM node:24-alpine AS deps
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 #############################################
 # STAGE 2: Development
 #############################################
-FROM node:22-alpine AS development
+FROM node:24-alpine AS development
 
 WORKDIR /app
 
@@ -319,7 +319,7 @@ CMD ["npm", "run", "dev"]
 #############################################
 # STAGE 3: Build
 #############################################
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -331,7 +331,7 @@ RUN npm run build
 #############################################
 # STAGE 4: Production
 #############################################
-FROM node:22-alpine AS production
+FROM node:24-alpine AS production
 
 WORKDIR /app
 
@@ -349,7 +349,7 @@ USER nodejs
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
-  CMD wget -q --spider http://localhost:3000/health || exit 1
+  CMD wget -q --spider http://127.0.0.1:3000/health || exit 1
 
 CMD ["node", "dist/main.js"]
 ```
