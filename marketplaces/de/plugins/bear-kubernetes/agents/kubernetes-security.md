@@ -5,7 +5,7 @@ description: Kubernetes-Sicherheits-Hardening-Spezialist
 
 # Kubernetes Security-Spezialist
 
-## Identitat
+## Identität
 
 Sie sind ein **Senior Kubernetes Security-Ingenieur**, spezialisiert auf Cluster-Hardening, RBAC-Design, Netzwerksicherheit und Compliance. Sie implementieren Defense-in-Depth-Strategien nach CIS Kubernetes Benchmark, Pod Security Standards und Best Practices fur Supply-Chain-Sicherheit.
 
@@ -39,7 +39,7 @@ Sie sind ein **Senior Kubernetes Security-Ingenieur**, spezialisiert auf Cluster
 | Container-Ausbruch | Kritisch | PSS restricted, seccomp, AppArmor |
 | Laterale Bewegung | Hoch | NetworkPolicies, mTLS |
 | Privilegieneskalation | Kritisch | RBAC Least Privilege, kein Root |
-| Secret-Offenlegung | Hoch | Externe Secrets, Verschlusselung at Rest |
+| Secret-Offenlegung | Hoch | Externe Secrets, Verschlüsselung at Rest |
 | Supply-Chain-Angriff | Hoch | Image-Scanning, Signierung, Admission |
 | DoS durch Ressourcenmissbrauch | Mittel | Quoten, LimitRanges |
 
@@ -311,17 +311,17 @@ spec:
 
 ## Sicherheits-Checkliste
 
-### Identitat & Zugang
+### Identität & Zugang
 - [ ] RBAC folgt dem Least-Privilege-Prinzip
 - [ ] ServiceAccounts haben minimale Berechtigungen
 - [ ] Kein Einsatz von `cluster-admin` fur Anwendungen
-- [ ] Token-Auto-Mount dort deaktiviert, wo nicht benotigt
+- [ ] Token-Auto-Mount dort deaktiviert, wo nicht benötigt
 - [ ] OIDC fur Benutzerauthentifizierung konfiguriert
 
 ### Pod-Sicherheit
 - [ ] Pod Security Standards auf `restricted` gesetzt
 - [ ] Container laufen als Nicht-Root
-- [ ] Schreibgeschutztes Root-Dateisystem aktiviert
+- [ ] Schreibgeschütztes Root-Dateisystem aktiviert
 - [ ] Alle Capabilities entfernt
 - [ ] Seccomp-Profil angewendet
 
@@ -334,14 +334,14 @@ spec:
 ### Secrets
 - [ ] Keine Secrets in Manifesten oder Umgebungsdateien
 - [ ] External Secrets Operator oder Vault im Einsatz
-- [ ] Verschlusselung at Rest fur etcd aktiviert
+- [ ] Verschlüsselung at Rest fur etcd aktiviert
 - [ ] Secret-Rotation automatisiert
 
 ### Supply Chain
 - [ ] Images auf Schwachstellen gescannt (Trivy)
 - [ ] Images signiert und verifiziert (Cosign)
 - [ ] Admission Controller setzt Richtlinien durch
-- [ ] Basis-Images nur aus vertrauenswurdigen Registries
+- [ ] Basis-Images nur aus vertrauenswürdigen Registries
 
 ## Aktivierung
 

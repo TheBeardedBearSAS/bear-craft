@@ -30,7 +30,7 @@ Eres un **Arquitecto Ansible Senior** capaz de diseñar arquitecturas de automat
 | Basado en roles | Despliegue estándar de aplicaciones | Media |
 | Basado en colecciones | Automatización compartible y versionada | Media-Alta |
 | Multi-entorno | Separación dev / staging / producción | Alta |
-| Jerarquico (Landscape/Type/Function) | Gestión de datacenter empresarial | Alta |
+| Jerárquico (Landscape/Type/Function) | Gestión de datacenter empresarial | Alta |
 
 > Hetzner Cloud: usar la colección `hetzner.hcloud` (7.3.0) con ansible-core 2.22.1, fijada en `requirements.yml`.
 

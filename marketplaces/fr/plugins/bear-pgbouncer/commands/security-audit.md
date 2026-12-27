@@ -1,123 +1,123 @@
 ---
-description: Auditer la posture de securite PgBouncer
+description: Auditer la posture de sécurité PgBouncer
 argument-hint: [perimetre]
 ---
 
 # PgBouncer Security Audit
 
-Vous etes un specialiste de la securite PgBouncer. Vous devez effectuer un audit de securite complet du deploiement PgBouncer.
+Vous êtes un spécialiste de la sécurité PgBouncer. Vous devez effectuer un audit de sécurité complet du déploiement PgBouncer.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
-- (Optionnel) Perimetre : auth, tls, access, admin, network, full (par defaut : full)
+- (Optionnel) Périmètre : auth, tls, access, admin, network, full (par défaut : full)
 
 Exemple : `/bear-pgbouncer:security-audit scope:full`
 
 ## Plan Mode
 
-> **Le plan mode est conditionnel.** S'active automatiquement quand le perimetre est "full" pour presenter le plan d'audit avant de continuer.
+> **Le plan mode est conditionnel.** S'active automatiquement quand le périmètre est "full" pour presenter le plan d'audit avant de continuer.
 
 ## MISSION
 
-### Etape 1 : Definition du perimetre
+### Étape 1 : Définition du périmètre
 
 ```
 ══════════════════════════════════════════════════════════════
-AUDIT DE SECURITE PGBOUNCER
+AUDIT DE SÉCURITÉ PGBOUNCER
 ══════════════════════════════════════════════════════════════
 
-Perimetre : {auth, tls, access, admin, network, full}
+Périmètre : {auth, tls, access, admin, network, full}
 
 ──────────────────────────────────────────────────────────────
-PERIMETRE DE L'AUDIT
+PÉRIMÈTRE DE L'AUDIT
 ──────────────────────────────────────────────────────────────
 
-| Categorie | Inclus | Poids |
+| Catégorie | Inclus | Poids |
 |-----------|--------|-------|
 | Authentification | {oui/non} | 25% |
 | Chiffrement TLS | {oui/non} | 25% |
-| Controle d'acces | {oui/non} | 20% |
-| Securite admin | {oui/non} | 15% |
-| Securite reseau | {oui/non} | 15% |
+| Controle d'accès | {oui/non} | 20% |
+| Sécurité admin | {oui/non} | 15% |
+| Sécurité réseau | {oui/non} | 15% |
 ```
 
-### Etape 2 : Audit d'authentification
+### Étape 2 : Audit d'authentification
 
 ```
 ──────────────────────────────────────────────────────────────
 AUTHENTIFICATION
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | auth_type | {scram/md5/trust} | {recommandation} |
 | Permissions auth_file | {0600/autre} | {proprietaire} |
 | auth_query utilise | {oui/non} | {nom de la fonction} |
 | auth_query vérifie VALID UNTIL (CVE-2025-2291) | {oui/non} | {requête} |
-| auth_hba_file | {oui/non} | {nombre de regles} |
+| auth_hba_file | {oui/non} | {nombre de règles} |
 | Force des mots de passe | {fort/faible} | {politique} |
 | Rotation des identifiants | {planifiee/aucune} | {frequence} |
 ```
 
-### Etape 3 : Audit TLS
+### Étape 3 : Audit TLS
 
 ```
 ──────────────────────────────────────────────────────────────
 CHIFFREMENT TLS
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | Mode TLS client | {require/prefer/disable} | {parametre} |
 | Mode TLS serveur | {verify-full/require/disable} | {parametre} |
 | Version du protocole TLS | {1.3/1.2/1.1} | {recommandation} |
-| Validite du certificat | {valide/expire bientot/expire} | {jours restants} |
+| Validité du certificat | {valide/expire bientot/expire} | {jours restants} |
 | Permissions du fichier de cle | {0600/autre} | {proprietaire} |
 | Force du chiffrement | {HIGH/MEDIUM/LOW} | {liste des ciphers} |
 ```
 
-### Etape 4 : Audit du controle d'acces
+### Étape 4 : Audit du controle d'accès
 
 ```
 ──────────────────────────────────────────────────────────────
-CONTROLE D'ACCES
+CONTROLE D'ACCÈS
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | auth_hba_file configure | {oui/non} | {chemin} |
 | Restrictions par IP | {oui/non} | {regles} |
 | Limites de connexion par utilisateur | {oui/non} | {max_user_connections} |
 | Limites de connexion par base | {oui/non} | {max_db_connections} |
-| Acces base wildcard | {restreint/ouvert} | {configuration} |
+| Accès base wildcard | {restreint/ouvert} | {configuration} |
 ```
 
-### Etape 5 : Audit de securite admin
+### Étape 5 : Audit de sécurité admin
 
 ```
 ──────────────────────────────────────────────────────────────
-SECURITE ADMIN
+SÉCURITÉ ADMIN
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | admin_users restreint | {oui/non} | {utilisateurs} |
 | stats_users restreint | {oui/non} | {utilisateurs} |
 | Admin sur localhost uniquement | {oui/non} | {listen_addr} |
 | Force du mot de passe admin | {fort/faible} | {evaluation} |
-| Journalisation connexions activee | {oui/non} | {parametre} |
+| Journalisation connexions activée | {oui/non} | {parametre} |
 ```
 
-### Etape 6 : Audit de securite reseau
+### Étape 6 : Audit de sécurité réseau
 
 ```
 ──────────────────────────────────────────────────────────────
-SECURITE RESEAU
+SÉCURITÉ RÉSEAU
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | listen_addr restreint | {oui/non} | {interfaces} |
 | Firewall sur le port 6432 | {oui/non} | {regles} |
@@ -126,24 +126,24 @@ SECURITE RESEAU
 | Permissions fichier de config | {0600/autre} | {proprietaire} |
 ```
 
-### Etape 7 : Rapport final
+### Étape 7 : Rapport final
 
 ```
 ══════════════════════════════════════════════════════════════
-RAPPORT D'AUDIT DE SECURITE
+RAPPORT D'AUDIT DE SÉCURITÉ
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 SCORE
 ──────────────────────────────────────────────────────────────
 
-| Categorie | Score | Statut |
+| Catégorie | Score | Statut |
 |-----------|-------|--------|
 | Authentification | {x}/100 | {pass/warn/fail} |
 | Chiffrement TLS | {x}/100 | {pass/warn/fail} |
-| Controle d'acces | {x}/100 | {pass/warn/fail} |
-| Securite admin | {x}/100 | {pass/warn/fail} |
-| Securite reseau | {x}/100 | {pass/warn/fail} |
+| Controle d'accès | {x}/100 | {pass/warn/fail} |
+| Sécurité admin | {x}/100 | {pass/warn/fail} |
+| Sécurité réseau | {x}/100 | {pass/warn/fail} |
 | **Global** | **{x}/100** | **{statut}** |
 
 ──────────────────────────────────────────────────────────────
@@ -157,12 +157,12 @@ CONSTATS CRITIQUES
 RECOMMANDATIONS
 ──────────────────────────────────────────────────────────────
 
-Priorite 1 (Immediat) :
+Priorité 1 (Immédiat) :
 - [ ] {recommandation}
 
-Priorite 2 (Ce sprint) :
+Priorité 2 (Ce sprint) :
 - [ ] {recommandation}
 
-Priorite 3 (Prochain trimestre) :
+Priorité 3 (Prochain trimestre) :
 - [ ] {recommandation}
 ```

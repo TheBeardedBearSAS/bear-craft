@@ -92,7 +92,7 @@ ESCALADE DE PRIVILÈGES
 | become_method | {sudo/su/autre} | {méthode} |
 | Périmètre become_user | {root/spécifique} | {utilisateurs} |
 | Sudoers NOPASSWD | {oui/non} | {niveau de risque} |
-| become au niveau tache | {nombre} | {tâches avec become: true} |
+| become au niveau tâche | {nombre} | {tâches avec become: true} |
 | Principe du moindre privilège | {oui/non} | {tâches sur-privilégiées} |
 ```
 

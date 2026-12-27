@@ -1,41 +1,41 @@
 ---
-description: Diagnostiquer les problemes de pool de connexions PgBouncer a partir des symptomes
+description: Diagnostiquer les problèmes de pool de connexions PgBouncer a partir des symptômes
 argument-hint: <Symptome> [ressource]
 ---
 
 # PgBouncer Debug
 
-Vous etes un specialiste du troubleshooting PgBouncer. Vous devez diagnostiquer et resoudre systematiquement les problemes de pool de connexions a partir des symptomes donnes.
+Vous êtes un spécialiste du troubleshooting PgBouncer. Vous devez diagnostiquer et résoudre systématiquement les problèmes de pool de connexions a partir des symptômes donnes.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
-- Description du symptome (ex : "clients waiting", "authentication failed", "prepared statement error")
-- (Optionnel) Nom de la base de donnees
+- Description du symptôme (ex : "clients waiting", "authentication failed", "prepared statement error")
+- (Optionnel) Nom de la base de données
 - (Optionnel) Pool mode
 
 Exemple : `/bear-pgbouncer:debug "clients waiting for connections, cl_waiting=50"`
 
 ## Plan Mode
 
-> **Le plan mode n'est pas requis.** Il s'agit d'une commande de diagnostic qui procede immediatement a l'investigation.
+> **Le plan mode n'est pas requis.** Il s'agit d'une commande de diagnostic qui procède immédiatement a l'investigation.
 
 ## MISSION
 
-### Etape 1 : Rassembler les informations
+### Étape 1 : Rassembler les informations
 
 ```
 ══════════════════════════════════════════════════════════════
 PGBOUNCER DEBUG
 ══════════════════════════════════════════════════════════════
 
-Symptome : {description}
-Base de donnees : {database}
+Symptôme : {description}
+Base de données : {database}
 Pool mode : {transaction/session}
 
 ──────────────────────────────────────────────────────────────
-ETAT DU POOL
+ÉTAT DU POOL
 ──────────────────────────────────────────────────────────────
 ```
 
@@ -49,48 +49,48 @@ SHOW CONFIG;
 SHOW DATABASES;
 ```
 
-### Etape 2 : Analyse de la cause racine
+### Étape 2 : Analyse de la cause racine
 
 ```
 ──────────────────────────────────────────────────────────────
 DIAGNOSTIC
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Details |
 |--------------|--------|---------|
 | PgBouncer en execution | {oui/non} | {pid, uptime} |
 | Utilisation du pool | {x}% | {sv_active/pool_size} |
 | Clients en attente | {nombre} | {temps d'attente max} |
-| Statut auth | {ok/en echec} | {methode} |
-| Connectivite serveur | {ok/en echec} | {PG joignable} |
+| Statut auth | {ok/en échec} | {methode} |
+| Connectivité serveur | {ok/en échec} | {PG joignable} |
 | Compat transaction mode | {ok/problemes} | {prepared stmts, SET} |
 
 ──────────────────────────────────────────────────────────────
-ARBRE DE DECISION
+ARBRE DE DÉCISION
 ──────────────────────────────────────────────────────────────
 
-Symptome : {symptome}
-  ├── Epuisement du pool ? (cl_waiting > 0)
-  │   ├── Toutes les connexions serveur occupees → Augmenter pool_size ou optimiser les requetes
-  │   ├── Connexions serveur bloquees → Verifier la charge PostgreSQL
-  │   └── Trop de pools → Consolider les bases de donnees
-  ├── Echec d'authentification ?
+Symptôme : {symptome}
+  ├── Épuisement du pool ? (cl_waiting > 0)
+  │   ├── Toutes les connexions serveur occupees → Augmenter pool_size ou optimiser les requêtes
+  │   ├── Connexions serveur bloquées → Vérifier la charge PostgreSQL
+  │   └── Trop de pools → Consolider les bases de données
+  ├── Échec d'authentification ?
   │   ├── Mismatch SCRAM → Faire correspondre auth_type avec PG
   │   ├── Mauvais identifiants → Mettre a jour userlist.txt
-  │   └── Erreur auth_query → Verifier la fonction de lookup
+  │   └── Erreur auth_query → Vérifier la fonction de lookup
   ├── Erreur transaction mode ?
   │   ├── Prepared statement → max_prepared_statements, mode session ou désactiver dans l'ORM
   │   ├── SET/variables de session → SET LOCAL ou mode session
   │   └── LISTEN/NOTIFY → Passer en session mode
-  └── Connectivite serveur ?
-      ├── max_connections PG atteint → Reduire pool_size
-      ├── Probleme reseau/DNS → Verifier la connectivite
-      └── Echec TLS → Verifier les certificats
+  └── Connectivité serveur ?
+      ├── max_connections PG atteint → Réduire pool_size
+      ├── Problème reseau/DNS → Vérifier la connectivité
+      └── Échec TLS → Vérifier les certificats
 
 Cause racine : {explication}
 ```
 
-### Etape 3 : Resolution
+### Étape 3 : Resolution
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -99,27 +99,27 @@ CORRECTIF
 ```
 
 Fournir :
-1. **Correctif immediat** -- Commandes admin PgBouncer ou changements de config pour resoudre maintenant
-2. **Explication** -- Pourquoi cela s'est produit, comportement specifique a PgBouncer
+1. **Correctif immédiat** -- Commandes admin PgBouncer ou changements de config pour résoudre maintenant
+2. **Explication** -- Pourquoi cela s'est produit, comportement spécifique a PgBouncer
 3. **Prevention** -- Ajustement de configuration, alertes de monitoring
 
-### Etape 4 : Verification
+### Étape 4 : Vérification
 
 ```sql
--- Verifier la sante du pool
+-- Vérifier la santé du pool
 SHOW POOLS;
--- cl_waiting devrait etre 0
+-- cl_waiting devrait être 0
 
--- Verifier la connectivite
+-- Vérifier la connectivité
 SHOW SERVERS;
--- sv_active devrait etre < pool_size
+-- sv_active devrait être < pool_size
 
--- Verifier les statistiques
+-- Vérifier les statistiques
 SHOW STATS;
--- avg_wait_time devrait etre < 100ms
+-- avg_wait_time devrait être < 100ms
 ```
 
-### Etape 5 : Rapport final
+### Étape 5 : Rapport final
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -132,16 +132,16 @@ RESUME
 
 | Element | Valeur |
 |---------|--------|
-| Symptome | {symptome} |
+| Symptôme | {symptome} |
 | Cause racine | {cause} |
 | Correctif applique | {correctif} |
-| Statut | Resolu / Action necessaire |
+| Statut | Résolu / Action nécessaire |
 
 ──────────────────────────────────────────────────────────────
 PREVENTION
 ──────────────────────────────────────────────────────────────
 
 - [ ] Ajouter une alerte de monitoring pour {condition}
-- [ ] Ajuster {parametre} pour prevenir {probleme}
-- [ ] Documenter le correctif pour reference @pgbouncer-debug
+- [ ] Ajuster {parametre} pour prévenir {probleme}
+- [ ] Documenter le correctif pour référence @pgbouncer-debug
 ```

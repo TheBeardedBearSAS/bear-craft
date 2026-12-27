@@ -249,7 +249,7 @@ podman push my-org/ansible-ee:latest registry.example.com/ansible-ee:latest
 vault_identity_list = staging@vault-pass-staging, production@vault-pass-production
 
 # Encrypt a variable for a specific environment
-# ansible-vault encrypt_string 'my-secret' --vault-id production@prompt --name 'app_db_password'
+# ansible-vault encrypt_string 'my-secret' --encrypt-vault-id production --name 'app_db_password'
 ```
 
 ## Deployment Checklist

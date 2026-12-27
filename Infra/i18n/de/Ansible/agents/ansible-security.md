@@ -79,7 +79,7 @@ vault_identity_list = dev@~/.vault-pass-dev, staging@~/.vault-pass-staging, prod
 ```bash
 # Encrypt individual variables (preferred over encrypting entire files)
 ansible-vault encrypt_string \
-  --vault-id production@prompt \
+  --encrypt-vault-id production \
   'SuperSecretPassword123!' \
   --name 'app_db_password'
 
@@ -146,12 +146,8 @@ retries = 2
     validate: "sshd -t -f %s"
   notify: Restart sshd
 
-- name: Ensure only Ed25519 keys are accepted
-  ansible.builtin.lineinfile:
-    path: /etc/ssh/sshd_config
-    regexp: "^#?HostKeyAlgorithms"
-    line: "HostKeyAlgorithms ssh-ed25519,ssh-ed25519-cert-v01@openssh.com"
-  notify: Restart sshd
+# HostKeyAlgorithms gehört in sshd_config.j2: ein lineinfile auf der aus dem Template erzeugten Datei würde bei jedem Lauf "changed" melden:
+# HostKeyAlgorithms ssh-ed25519,ssh-ed25519-cert-v01@openssh.com
 ```
 
 #### Privilege Escalation (Granulares become)
@@ -235,6 +231,8 @@ deploy ALL=(root) ALL
 
 ```ini
 # ansible.cfg -- Enable ARA for audit logging
+# Erfordert: pip install ara und den Plugin-Pfad in der Shell (sonst wird ara_default übersprungen):
+# export ANSIBLE_CALLBACK_PLUGINS="$(python3 -m ara.setup.callback_plugins)"
 [defaults]
 callbacks_enabled = ara_default
 

@@ -15,7 +15,7 @@ Eine "neue Extension" ist entweder ein **built-in Adapter** (AI-Runtime unter `p
 ### 1. Scaffold
 
 ```bash
-npx @paperclipai/create-paperclip-plugin <name>
+pnpm paperclipai plugin init <name> --output /path/to/plugins
 ```
 
 - [ ] Output-Verzeichnis enthält `src/worker.ts`, `src/manifest.ts`, `tests/`

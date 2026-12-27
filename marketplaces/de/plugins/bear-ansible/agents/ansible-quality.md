@@ -195,6 +195,8 @@ provisioner:
   name: ansible
   config_options:
     defaults:
+      # Molecule fügt das übergeordnete Rollenverzeichnis nicht hinzu: ohne es findet converge die Rolle nicht
+      roles_path: ${MOLECULE_PROJECT_DIRECTORY}/..
       # erfordert: ansible-galaxy collection install ansible.posix
       callbacks_enabled: ansible.posix.profile_tasks
   playbooks:

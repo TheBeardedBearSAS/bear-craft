@@ -74,7 +74,7 @@ control_path_dir = ~/.ansible/cp
 
 | Optimisation | Avant | Après | Amélioration |
 |-------------|-------|-------|--------------|
-| Pipelining | désactivé | activé | ~2x plus rapide par tache |
+| Pipelining | désactivé | activé | ~2x plus rapide par tâche |
 | ControlMaster | désactivé | auto | Réutilisation des connexions SSH |
 | Mise en cache des facts | aucune | jsonfile | Sauter gather_facts |
 | Forks | 5 | 25 | 5x parallélisme |

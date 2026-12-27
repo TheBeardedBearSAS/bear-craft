@@ -26,11 +26,13 @@ If in doubt: start with a plugin.
 Paperclip ships a first-party scaffolder.
 
 ```bash
-# In an empty directory (or monorepo root)
-npx @paperclipai/create-paperclip-plugin my-plugin
-# or
-paperclipai plugin init my-plugin
+# From a Paperclip checkout at the release tag, after `pnpm install`
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins
+# then, in the generated folder (pnpm 9.15.x)
+cd /path/to/plugins/my-plugin && corepack pnpm@9.15.0 install
 ```
+
+At 2026.1221.0 the npm-installed scaffolders do not work: `npx @paperclipai/create-paperclip-plugin` exits 0 without creating anything, and `paperclipai plugin init` fails with `Package package.json not found`. Keep pnpm 9.15.x in the generated folder: pnpm 12 ignores its `pnpm.overrides`, takes `@paperclipai/shared` from the registry and the tests fail.
 
 Output (default template):
 
@@ -166,8 +168,12 @@ Register the adapter server-side at boot:
 
 ```ts
 // server/src/adapters/index.ts
-import * as myAdapter from "@paperclipai/adapter-<name>/server";
-registerServerAdapter(myAdapter);
+// also add "@paperclipai/adapter-<name>": "workspace:*" to server/package.json
+import { type, models, agentConfigurationDoc } from "@paperclipai/adapter-<name>";
+import { execute, testEnvironment } from "@paperclipai/adapter-<name>/server";
+import { registerServerAdapter } from "./registry.js";
+
+registerServerAdapter({ type, execute, testEnvironment, models, agentConfigurationDoc });
 ```
 
 Adapters do **not** compute budgets or approvals. Governance is the server's job — the adapter just spawns and supervises the agent process.

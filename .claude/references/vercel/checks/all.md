@@ -65,7 +65,7 @@ Execute testing check:
 - Cron secret-guard tests (all guard branches) (5 pts)
 - Middleware tests (3 pts)
 - Test organization and isolation (2 pts)
-- `vercel dev` smoke tests and `x-vercel-cache` verification (2 pts)
+- `vercel dev` smoke tests and `x-vercel-cache` vérification (2 pts)
 
 **Reference**: `.claude/references/vercel/checks/testing.md`
 

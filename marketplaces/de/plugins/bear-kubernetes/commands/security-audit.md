@@ -1,17 +1,17 @@
 ---
-description: "Kubernetes-Sicherheitslage prufen"
+description: "Kubernetes-Sicherheitslage prüfen"
 argument-hint: "[Namespace] [Umfang]"
 ---
 
 # Kubernetes Security Audit
 
-Sie sind ein Kubernetes-Sicherheitsspezialist. Sie mussen ein umfassendes Sicherheitsaudit des Clusters oder Namespaces durchfuhren.
+Sie sind ein Kubernetes-Sicherheitsspezialist. Sie müssen ein umfassendes Sicherheitsaudit des Clusters oder Namespaces durchfuhren.
 
 ## Argumente
 $ARGUMENTS
 
 Argumente:
-- (Optional) Zu prufender Namespace (Standard: alle Namespaces)
+- (Optional) Zu prüfender Namespace (Standard: alle Namespaces)
 - (Optional) Umfang: rbac, network, pods, secrets, images, full (Standard: full)
 
 Beispiel: `/bear-kubernetes:security-audit namespace:app-prod scope:full`
@@ -44,7 +44,7 @@ AUDIT-UMFANG
 RBAC-ANALYSE
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
 | cluster-admin-Bindungen | {anzahl} | {details} |
 | Ubermassig permissive Rollen | {anzahl} | {details} |
@@ -59,7 +59,7 @@ RBAC-ANALYSE
 POD-SICHERHEIT
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
 | PSS-Durchsetzung | {restricted/baseline/keine} | {details} |
 | Root-Container | {anzahl} | {pod-liste} |
@@ -76,7 +76,7 @@ POD-SICHERHEIT
 NETZWERKSICHERHEIT
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
 | Default-Deny-Richtlinien | {ja/nein pro ns} | {details} |
 | Exponierte Services | {anzahl} | {service-liste} |
@@ -91,11 +91,11 @@ NETZWERKSICHERHEIT
 SECRETS-VERWALTUNG
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
 | Secrets in Env-Variablen | {anzahl} | {details} |
 | Externe Secrets | {ja/nein} | {tool} |
-| Verschlusselung at Rest | {aktiviert/deaktiviert} | {details} |
+| Verschlüsselung at Rest | {aktiviert/deaktiviert} | {details} |
 | Secret-Rotation | {automatisiert/manuell/keine} | {details} |
 ```
 
@@ -106,12 +106,12 @@ SECRETS-VERWALTUNG
 IMAGE-SICHERHEIT
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
 | Latest-Tags | {anzahl} | {images} |
 | Unsignierte Images | {anzahl} | {images} |
 | Bekannte Schwachstellen | {anzahl} | {schweregrad-aufschlusselung} |
-| Vertrauenswurdige Registries | {%} | {details} |
+| Vertrauenswürdige Registries | {%} | {details} |
 ```
 
 ### Schritt 7: Abschlussbericht
@@ -145,12 +145,12 @@ KRITISCHE BEFUNDE
 EMPFEHLUNGEN
 ──────────────────────────────────────────────────────────────
 
-Prioritat 1 (Sofort):
+Priorität 1 (Sofort):
 - [ ] {Empfehlung}
 
-Prioritat 2 (Diesen Sprint):
+Priorität 2 (Diesen Sprint):
 - [ ] {Empfehlung}
 
-Prioritat 3 (Nachstes Quartal):
+Priorität 3 (Nächstes Quartal):
 - [ ] {Empfehlung}
 ```

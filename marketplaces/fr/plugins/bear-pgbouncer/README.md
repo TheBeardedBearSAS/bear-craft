@@ -16,10 +16,10 @@ Requires Claude Code 2.1.353 or later. Version 11.3.1.
 ## Commands
 
 - `/bear-pgbouncer:architecture` — Concevoir une architecture complete de connection pooling PgBouncer
-- `/bear-pgbouncer:debug` — Diagnostiquer les problemes de pool de connexions PgBouncer a partir des symptomes
-- `/bear-pgbouncer:deploy-setup` — Configurer un deploiement PgBouncer avec Docker, Kubernetes ou systemd
+- `/bear-pgbouncer:debug` — Diagnostiquer les problèmes de pool de connexions PgBouncer a partir des symptômes
+- `/bear-pgbouncer:deploy-setup` — Configurer un déploiement PgBouncer avec Docker, Kubernetes ou systemd
 - `/bear-pgbouncer:optimize` — Optimiser les performances du pool PgBouncer et l'utilisation des connexions
-- `/bear-pgbouncer:security-audit` — Auditer la posture de securite PgBouncer
+- `/bear-pgbouncer:security-audit` — Auditer la posture de sécurité PgBouncer
 
 ## Agents
 

@@ -438,9 +438,9 @@ import { timingSafeEqual } from 'node:crypto';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const auth = req.headers.authorization ?? '';
   const expected = `Bearer ${process.env.CRON_SECRET}`;
-  const ok =
-    auth.length === expected.length &&
-    timingSafeEqual(Buffer.from(auth), Buffer.from(expected));
+  const a = Buffer.from(auth);
+  const b = Buffer.from(expected);
+  const ok = a.length === b.length && timingSafeEqual(a, b); // longitudes en bytes, no en caracteres
   if (!ok) {
     return res.status(401).json({ error: 'Unauthorized' });
   }

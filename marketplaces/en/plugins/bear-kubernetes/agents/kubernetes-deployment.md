@@ -185,10 +185,24 @@ spec:
 ```yaml
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
+# Needs the Services my-app-canary / my-app-stable and the AnalysisTemplate success-rate
 metadata:
   name: my-app
 spec:
   replicas: 5
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/org/my-app:abc1234
+          ports:
+            - containerPort: 8080
   strategy:
     canary:
       steps:

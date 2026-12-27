@@ -216,7 +216,7 @@ Choosing a runtime for an api/** handler or middleware:
 │     Vercel in favor of Fluid Compute. Do not extend or copy
 │     this pattern into new handlers. Flag it during a migration
 │     audit; plan removal of the `runtime = 'edge'` export and
-│     verification that the handler has no Edge-only API
+│     vérification that the handler has no Edge-only API
 │     dependency (e.g. no reliance on the restricted Edge subset)
 │     before switching it to the Node.js runtime.
 │

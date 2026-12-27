@@ -98,6 +98,7 @@ kubectl logs <pod> -n <ns> -c <container>
 kubectl exec -it <pod> -n <ns> -- /bin/sh
 
 # Container de debug efêmero
+# Namespace que aplica o Pod Security Standard "restricted": adicionar --profile=restricted
 kubectl debug -it <pod> -n <ns> --image=busybox:1.36 --target=<container>
 
 # Uso de recursos

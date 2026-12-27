@@ -5,7 +5,7 @@ argument-hint: [target]
 
 # PgBouncer Optimize
 
-Eres un especialista en optimizacion de PgBouncer. Debes analizar las metricas de utilizacion del pool y proporcionar recomendaciones accionables para ajuste de rendimiento, optimizacion de timeouts y evaluacion de migracion a transaction mode.
+Eres un especialista en optimización de PgBouncer. Debes analizar las métricas de utilización del pool y proporcionar recomendaciones accionables para ajuste de rendimiento, optimización de timeouts y evaluación de migración a transaction mode.
 
 ## Arguments
 $ARGUMENTS
@@ -17,15 +17,15 @@ Example: `/bear-pgbouncer:optimize target:pool-sizing`
 
 ## Plan Mode
 
-> **Se recomienda plan mode.** Claude analiza las metricas actuales del pool antes de proponer optimizaciones.
+> **Se recomienda plan mode.** Claude analiza las métricas actuales del pool antes de proponer optimizaciones.
 
-## MISION
+## MISIÓN
 
-### Paso 1: Recolectar Metricas
+### Paso 1: Recolectar Métricas
 
 ```
 ══════════════════════════════════════════════════════════════
-OPTIMIZACION PGBOUNCER
+OPTIMIZACIÓN PGBOUNCER
 ══════════════════════════════════════════════════════════════
 
 Objetivo: {pool-sizing/timeouts/txn-mode-migration/full}
@@ -34,12 +34,12 @@ Objetivo: {pool-sizing/timeouts/txn-mode-migration/full}
 PERFIL ACTUAL DEL POOL
 ──────────────────────────────────────────────────────────────
 
-| Base de datos | Pool Mode | Pool Size | cl_active | cl_waiting | sv_active | sv_idle | Utilizacion |
+| Base de datos | Pool Mode | Pool Size | cl_active | cl_waiting | sv_active | sv_idle | Utilización |
 |---------------|-----------|-----------|-----------|------------|-----------|---------|-------------|
 | {db} | {mode} | {size} | {n} | {n} | {n} | {n} | {%} |
 ```
 
-Recolectar metricas via comandos SHOW:
+Recolectar métricas via comandos SHOW:
 ```sql
 SHOW POOLS;
 SHOW STATS;
@@ -47,22 +47,22 @@ SHOW CONFIG;
 SHOW LISTS;
 ```
 
-### Paso 2: Analisis de Utilizacion de Pool
+### Paso 2: Análisis de Utilización de Pool
 
 ```
 ──────────────────────────────────────────────────────────────
-UTILIZACION DE POOL
+UTILIZACIÓN DE POOL
 ──────────────────────────────────────────────────────────────
 
-| Base de datos | Tamano Actual | Pico sv_active | Utilizacion Promedio | Recomendacion | Accion |
+| Base de datos | Tamaño Actual | Pico sv_active | Utilización Promedio | Recomendación | Acción |
 |---------------|--------------|----------------|----------------------|---------------|--------|
-| {db} | {size} | {peak} | {%} | {nuevo tamano} | {aumentar/disminuir/mantener} |
+| {db} | {size} | {peak} | {%} | {nuevo tamaño} | {aumentar/disminuir/mantener} |
 
 ──────────────────────────────────────────────────────────────
 RECOMENDACIONES DE DIMENSIONAMIENTO
 ──────────────────────────────────────────────────────────────
 
-| Parametro | Actual | Recomendado | Impacto |
+| Parámetro | Actual | Recomendado | Impacto |
 |-----------|--------|-------------|---------|
 | default_pool_size | {actual} | {nuevo} | {descripcion} |
 | min_pool_size | {actual} | {nuevo} | {descripcion} |
@@ -75,10 +75,10 @@ RECOMENDACIONES DE DIMENSIONAMIENTO
 
 ```
 ──────────────────────────────────────────────────────────────
-ANALISIS DE TIMEOUTS
+ANÁLISIS DE TIMEOUTS
 ──────────────────────────────────────────────────────────────
 
-| Timeout | Actual | Recomendado | Justificacion |
+| Timeout | Actual | Recomendado | Justificación |
 |---------|--------|-------------|---------------|
 | server_lifetime | {actual} | {nuevo} | {razon} |
 | server_idle_timeout | {actual} | {nuevo} | {razon} |
@@ -89,16 +89,16 @@ ANALISIS DE TIMEOUTS
 | reserve_pool_timeout | {actual} | {nuevo} | {razon} |
 ```
 
-### Paso 4: Evaluacion de Migracion a Transaction Mode
+### Paso 4: Evaluación de Migración a Transaction Mode
 
 ```
 ──────────────────────────────────────────────────────────────
-MIGRACION A TRANSACTION MODE
+MIGRACIÓN A TRANSACTION MODE
 ──────────────────────────────────────────────────────────────
 
 Modo actual: {session/transaction}
 
-| Verificacion de Compatibilidad | Estado | Detalles |
+| Verificación de Compatibilidad | Estado | Detalles |
 |-------------------------------|--------|----------|
 | Prepared statements | {compatible/necesita-correccion} | {detalles} |
 | Comandos SET | {compatible/necesita-correccion} | {detalles} |
@@ -106,50 +106,50 @@ Modo actual: {session/transaction}
 | Temp tables | {compatible/incompatible} | {detalles} |
 | Advisory locks | {compatible/necesita-session} | {detalles} |
 
-Migracion posible: {si/no/parcial}
-Ganancia estimada de multiplexion: {x}x reduccion de conexiones
+Migración posible: {si/no/parcial}
+Ganancia estimada de multiplexion: {x}x reducción de conexiones
 Estado de sesión utilizado: {ninguno / sí -> server_reset_query no se ejecuta en modo transaction}
 ```
 
-### Paso 5: Estadisticas de Rendimiento
+### Paso 5: Estadísticas de Rendimiento
 
 ```
 ──────────────────────────────────────────────────────────────
-METRICAS DE RENDIMIENTO
+MÉTRICAS DE RENDIMIENTO
 ──────────────────────────────────────────────────────────────
 
-| Metrica | Actual | Objetivo | Estado |
+| Métrica | Actual | Objetivo | Estado |
 |---------|--------|----------|--------|
 | avg_wait_time | {ms} | < 100ms | {ok/alto} |
 | avg_xact_time | {ms} | < 500ms | {ok/alto} |
 | avg_query_time | {ms} | < 100ms | {ok/alto} |
 | xact/s throughput | {n} | {objetivo} | {ok/bajo} |
-| Ratio de reutilizacion de conexiones | {x}:1 | > 10:1 | {ok/bajo} |
+| Ratio de reutilización de conexiones | {x}:1 | > 10:1 | {ok/bajo} |
 ```
 
 ### Paso 6: Informe Final
 
 ```
 ══════════════════════════════════════════════════════════════
-INFORME DE OPTIMIZACION
+INFORME DE OPTIMIZACIÓN
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 RESUMEN
 ──────────────────────────────────────────────────────────────
 
-| Optimizacion | Impacto | Esfuerzo | Prioridad |
+| Optimización | Impacto | Esfuerzo | Prioridad |
 |-------------|---------|----------|-----------|
 | {optimizacion 1} | {alto/medio/bajo} | {alto/medio/bajo} | 1 |
 | {optimizacion 2} | {alto/medio/bajo} | {alto/medio/bajo} | 2 |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASOS
+PRÓXIMOS PASOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Aplicar recomendaciones de dimensionamiento de pool (RELOAD, sin reinicio)
-2. [ ] Ajustar timeouts para el perfil de la aplicacion
-3. [ ] Evaluar migracion a transaction mode (si esta en session mode)
+2. [ ] Ajustar timeouts para el perfil de la aplicación
+3. [ ] Evaluar migración a transaction mode (si esta en session mode)
 4. [ ] Configurar monitoreo con @pgbouncer-monitoring
-5. [ ] Re-evaluar despues de 1 semana de trafico en produccion
+5. [ ] Re-evaluar después de 1 semana de trafico en producción
 ```

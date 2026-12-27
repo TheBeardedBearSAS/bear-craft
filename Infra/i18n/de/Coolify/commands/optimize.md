@@ -89,15 +89,15 @@ BUILD-OPTIMIERUNG
 #### Nixpacks-Optimierung
 | Optimierung | Auswirkung | Wie |
 |-------------|-----------|-----|
-| Abhangigkeiten cachen | Build -50% | Automatisch (Nixpacks cached Layers) |
-| .nixpacks ignore | Build -20% | .nixpacks-Datei zum Ausschliessen von Dateien hinzufugen |
+| Abhängigkeiten cachen | Build -50% | Automatisch (Nixpacks cached Layers) |
+| .nixpacks ignore | Build -20% | .nixpacks-Datei zum Ausschliessen von Dateien hinzufügen |
 | Vorgefertigtes Image | Build -80% | Vorgefertigtes Docker-Image stattdessen verwenden |
 
 #### Dockerfile-Optimierung
 | Optimierung | Auswirkung | Wie |
 |-------------|-----------|-----|
 | Multi-Stage Build | Grosse -60% | Build- und Runtime-Stages trennen |
-| Layer-Reihenfolge | Cache-Hit +50% | Abhangigkeiten vor Quellcode |
+| Layer-Reihenfolge | Cache-Hit +50% | Abhängigkeiten vor Quellcode |
 | .dockerignore | Kontext -70% | node_modules, .git, Tests ausschliessen |
 | Alpine-Basis | Grosse -40% | -alpine Image-Varianten verwenden |
 | BuildKit-Cache | Build -30% | --mount=type=cache fur Paketmanager |
@@ -124,13 +124,13 @@ AUTO-BEREINIGUNGS-KONFIGURATION
 
 ### Coolify integrierte Bereinigung
 Dashboard > Settings > Configuration:
-- Ungenutzte Docker-Images loschen: {aktivieren}
+- Ungenutzte Docker-Images löschen: {aktivieren}
 - Bereinigungshaufigkeit: {taglich/wochentlich}
 
 ### Docker-Bereinigungs-Skript
 \`\`\`bash
 #!/bin/bash
-# docker-cleanup.sh - Taglich uber Cron ausfuhren
+# docker-cleanup.sh - Täglich über Cron ausfuhren
 
 # Gestoppte Container alter als 24h entfernen
 docker container prune -f --filter "until=24h"
@@ -151,11 +151,11 @@ docker system df --format "table {{.Type}}\t{{.Size}}\t{{.Reclaimable}}"
 
 ### Cron-Konfiguration
 \`\`\`bash
-# Zu Crontab hinzufugen: crontab -e
+# Zu Crontab hinzufügen: crontab -e
 0 4 * * * /opt/scripts/docker-cleanup.sh >> /var/log/docker-cleanup.log 2>&1
 \`\`\`
 
-### Geschatzte Bereinigungsauswirkung
+### Geschätzte Bereinigungsauswirkung
 | Ressource | Aktuell | Nach Bereinigung | Einsparung |
 |-----------|---------|------------------|-----------|
 | Images | {grosse} | {geschatzt} | {gespart} |
@@ -164,7 +164,7 @@ docker system df --format "table {{.Type}}\t{{.Size}}\t{{.Reclaimable}}"
 | Gesamt | {gesamt} | {geschatzt} | {gespart} |
 ```
 
-### Schritt 4: Monitoring uberprufen und verbessern
+### Schritt 4: Monitoring überprüfen und verbessern
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -188,7 +188,7 @@ Start Period: 60s
 \`\`\`
 
 ### Ressourcenlimits
-| Service | Aktuelles Limit | Empfohlen | Begrundung |
+| Service | Aktuelles Limit | Empfohlen | Begründung |
 |---------|----------------|-----------|-----------|
 | {name} | {keins/aktuell} | {empfohlen} | {basierend auf Nutzung} |
 
@@ -213,7 +213,7 @@ NETZWERK-OPTIMIERUNG
 | Einstellung | Aktuell | Empfohlen |
 |-------------|---------|-----------|
 | Komprimierung | {ein/aus} | gzip/brotli aktivieren |
-| Rate-Limiting | {ein/aus} | Fur offentliche APIs aktivieren |
+| Rate-Limiting | {ein/aus} | Fur öffentliche APIs aktivieren |
 | Verbindungslimits | {wert} | Basierend auf Traffic anpassen |
 | Access-Logs | {ein/aus} | Zum Debuggen aktivieren |
 

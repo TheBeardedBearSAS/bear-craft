@@ -16,7 +16,7 @@ Paperclip expone **dos puntos de extensión**. No los mezcles.
 | SDK | ninguno requerido para built-ins; puede usar `@paperclipai/adapter-utils` | `@paperclipai/plugin-sdk` |
 | Forma de entrada | `export const type, label, models, agentConfigurationDoc` + subpaths `./server`, `./ui`, `./cli` | `definePlugin({ setup(ctx) })` + `runWorker(...)` |
 | Transporte | In-process + procesos hijos spawneados por ejecución | JSON-RPC 2.0 sobre stdio entre host y worker |
-| Scaffoldeado vía | Copiar un adaptador existente (`claude-local`, `pi-local`) como template | `npx @paperclipai/create-paperclip-plugin <name>` |
+| Scaffoldeado vía | Copiar un adaptador existente (`claude-local`, `pi-local`) como template | `pnpm paperclipai plugin init <name>` |
 
 ---
 
@@ -88,10 +88,13 @@ Los plugins agregan **funcionalidades** — integraciones, trabajos de sincroniz
 ### Scaffolding
 
 ```bash
-npx @paperclipai/create-paperclip-plugin my-plugin
-# o
-paperclipai plugin init my-plugin
+# Desde un checkout de Paperclip en el tag de la versión, tras `pnpm install`
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins
+# después, en la carpeta generada (pnpm 9.15.x)
+cd /path/to/plugins/my-plugin && corepack pnpm@9.15.0 install
 ```
+
+En 2026.1221.0 los scaffolders instalados desde npm no funcionan: `npx @paperclipai/create-paperclip-plugin` termina con código 0 sin crear nada, y `paperclipai plugin init` falla con `Package package.json not found`. Mantén pnpm 9.15.x en la carpeta generada: pnpm 12 ignora sus `pnpm.overrides`, toma `@paperclipai/shared` del registro y las pruebas fallan.
 
 ### Entrada
 
@@ -229,7 +232,7 @@ El autor del adaptador/plugin **NO DEBE** intentar aplicar estos localmente. Nun
 
 ## Checklist — Nuevo Plugin
 
-- [ ] Scaffoldeado con `npx @paperclipai/create-paperclip-plugin <name>`
+- [ ] Scaffoldeado con `pnpm paperclipai plugin init <name>`
 - [ ] Manifiesto declara jobs / webhooks / tools / launchers
 - [ ] Solo las capacidades que necesitas están declaradas
 - [ ] `setup(ctx)` registra handlers, suscribe eventos, retorna sincrónicamente

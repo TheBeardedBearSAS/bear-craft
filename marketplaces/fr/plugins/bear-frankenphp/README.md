@@ -16,10 +16,10 @@ Requires Claude Code 2.1.353 or later. Version 11.3.1.
 ## Commands
 
 - `/bear-frankenphp:architecture` — Concevoir une architecture complete de serving FrankenPHP
-- `/bear-frankenphp:debug` — Diagnostiquer les problemes de worker et de Caddyfile FrankenPHP a partir des symptomes
-- `/bear-frankenphp:deploy-setup` — Generer les fichiers de deploiement FrankenPHP pour Docker, Kubernetes ou standalone
+- `/bear-frankenphp:debug` — Diagnostiquer les problèmes de worker et de Caddyfile FrankenPHP a partir des symptômes
+- `/bear-frankenphp:deploy-setup` — Générer les fichiers de déploiement FrankenPHP pour Docker, Kubernetes ou standalone
 - `/bear-frankenphp:optimize` — Optimiser la performance des workers FrankenPHP et le debit
-- `/bear-frankenphp:security-audit` — Auditer la posture de securite FrankenPHP
+- `/bear-frankenphp:security-audit` — Auditer la posture de sécurité FrankenPHP
 
 ## Agents
 

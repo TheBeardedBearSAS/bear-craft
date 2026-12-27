@@ -26,11 +26,13 @@ Si tienes duda: comienza con un plugin.
 Paperclip envía un scaffolder de primera parte.
 
 ```bash
-# En un directorio vacío (o raíz de monorepo)
-npx @paperclipai/create-paperclip-plugin my-plugin
-# o
-paperclipai plugin init my-plugin
+# Desde un checkout de Paperclip en el tag de la versión, tras `pnpm install`
+pnpm paperclipai plugin init my-plugin --output /path/to/plugins
+# después, en la carpeta generada (pnpm 9.15.x)
+cd /path/to/plugins/my-plugin && corepack pnpm@9.15.0 install
 ```
+
+En 2026.1221.0 los scaffolders instalados desde npm no funcionan: `npx @paperclipai/create-paperclip-plugin` termina con código 0 sin crear nada, y `paperclipai plugin init` falla con `Package package.json not found`. Mantén pnpm 9.15.x en la carpeta generada: pnpm 12 ignora sus `pnpm.overrides`, toma `@paperclipai/shared` del registro y las pruebas fallan.
 
 Salida (plantilla por defecto):
 
@@ -166,8 +168,12 @@ Registra el adaptador del lado del servidor al arranque:
 
 ```ts
 // server/src/adapters/index.ts
-import * as myAdapter from "@paperclipai/adapter-<name>/server";
-registerServerAdapter(myAdapter);
+// añade también "@paperclipai/adapter-<name>": "workspace:*" a server/package.json
+import { type, models, agentConfigurationDoc } from "@paperclipai/adapter-<name>";
+import { execute, testEnvironment } from "@paperclipai/adapter-<name>/server";
+import { registerServerAdapter } from "./registry.js";
+
+registerServerAdapter({ type, execute, testEnvironment, models, agentConfigurationDoc });
 ```
 
 Los adaptadores **no** computan presupuestos o aprobaciones. La gobernanza es trabajo del servidor — el adaptador solo spawnea y supervisa el proceso del agente.

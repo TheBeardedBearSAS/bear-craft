@@ -46,6 +46,7 @@ ENTRYPOINT ["/usr/local/bin/api"]
 ```
 
 Notas:
+- `api` é o crate binário da arquitetura em camadas (`.claude/references/rust/architecture.md`). Se o seu crate binário tiver outro nome (`app` em `templates/handler.md`), ajuste `-p api` e os dois caminhos `api`; caso contrário, o build falha por pacote desconhecido
 - `SQLX_OFFLINE=true` faz as macros `query!` usarem os metadados `.sqlx` versionados, sem necessidade de banco de dados durante o build
 - Use `rustls` (feature do SQLx e do reqwest) para evitar a dependência de sistema do OpenSSL e habilitar um runtime distroless ou `scratch` quando o binário for linkado estaticamente
 - Execute como usuário não root; não monte segredos na imagem
@@ -124,7 +125,7 @@ rust-version = "1.100"
 
 - Fixe uma versão stable exata para aplicações; atualize de forma deliberada, depois de ler o changelog
 - A toolchain de referência é o Rust 1.100.1 (1.100.0 lançada em 2026-11-12, 1.100.1 em 2026-11-27); uma nova versão stable é publicada a cada seis semanas
-- Compatibilidade 1.100 para um projeto Axum: o tipo never foi estabilizado (`Infallible` passa a ser um alias de `!` e o fallback do tipo never é `!` em todas as edições); verifique o tratamento de erros baseado em `Infallible` e o código genérico que dependia do antigo fallback `()`; closures capturam variáveis com mais precisão em `if let`, o que pode revelar novos erros de empréstimo; o Cargo usa um novo layout do diretório de build (não analise os caminhos de `target/`, use as mensagens JSON do Cargo)
+- Compatibilidade 1.100 para um projeto Axum: o tipo never foi estabilizado (`Infallible` passa a ser um alias de `!` e o fallback do tipo never é `!` em todas as edições); verifique o tratamento de erros baseado em `Infallible` e o código genérico que dependia do antigo fallback `()`; closures capturam variáveis com mais precisão em `if let`, o que pode revelar novos erros de empréstimo; o Cargo usa um novo layout do diretório de build (não análise os caminhos de `target/`, use as mensagens JSON do Cargo)
 - Novidades do Cargo 1.100 a adotar: a tabela `[lints.cargo]` com o lint `cargo::unused_dependencies` e a idade mínima de publicação (cooldown de dependências, RFC 3923) para atrasar versões de crates recém-publicadas; `cargo install` agora usa por padrão o lockfile do tarball `.crate`, então `--locked` passa a não ter efeito
 - A 1.100.1 corrige apenas uma regressão em que alguns tipos deixavam de ser inferidos como `Iterator`; prefira-a à 1.100.0
 - O Rust 1.101.0 foi lançado em 2026-12-24, mas ainda não há imagem oficial `rust:1.101`: permanecer na 1.100 por enquanto. Ele adiciona as opções `build.profile` / `install.profile`, `trim-paths`, `#[optimize(...)]`, e o Cargo baixa dependências git com a CLI `git` quando instalada ([anúncio](https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/))

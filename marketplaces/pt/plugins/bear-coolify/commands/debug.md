@@ -5,14 +5,14 @@ argument-hint: [arguments]
 
 # Diagnostico Coolify
 
-Voce e um especialista em debug Coolify. Voce deve diagnosticar e resolver problemas de deploy e runtime no Coolify PaaS auto-hospedado.
+Você e um especialista em debug Coolify. Você deve diagnosticar e resolver problemas de deploy e runtime no Coolify PaaS auto-hospedado.
 
 ## Arguments
 $ARGUMENTS
 
 Argumentos:
 - Sintoma ou mensagem de erro
-- (Opcional) Nome do servico
+- (Opcional) Nome do serviço
 - (Opcional) Contexto: build, runtime, networking, ssl
 
 Exemplo: `/bear-coolify:debug "502 Bad Gateway em app.example.com"` ou `/bear-coolify:debug "Build falha com OOM" service:api`
@@ -21,7 +21,7 @@ Exemplo: `/bear-coolify:debug "502 Bad Gateway em app.example.com"` ou `/bear-co
 
 > O modo plano é ativado automaticamente quando o escopo abrange vários módulos ou requer investigação transversal.
 
-## MISSAO
+## MISSÃO
 
 ### Etapa 1: Coletar Sintomas
 
@@ -30,7 +30,7 @@ Exemplo: `/bear-coolify:debug "502 Bad Gateway em app.example.com"` ou `/bear-co
 DIAGNOSTICO COOLIFY
 ══════════════════════════════════════════════════════════════
 
-Servico: {nome}
+Serviço: {nome}
 Tipo: {Application / Database / Docker Compose}
 Build Pack: {Nixpacks / Dockerfile / Compose}
 
@@ -40,7 +40,7 @@ SINTOMA REPORTADO
 
 {descricao do problema}
 
-### Classificacao do Sintoma
+### Classificação do Sintoma
 | Categoria | Probabilidade |
 |-----------|---------------|
 | Falha de build | {Alta/Media/Baixa} |
@@ -54,13 +54,13 @@ SINTOMA REPORTADO
 ### Etapa 2: Verificar Status do Deploy e Logs
 
 ```bash
-# Verificar servicos Coolify
+# Verificar serviços Coolify
 docker ps --filter "name=coolify" --format "table {{.Names}}\t{{.Status}}"
 
-# Verificar containers da aplicacao
+# Verificar containers da aplicação
 docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
-# Logs da aplicacao (do dashboard Coolify ou CLI)
+# Logs da aplicação (do dashboard Coolify ou CLI)
 docker logs <container-name> --tail 200 2>&1
 
 # Logs do proxy Traefik
@@ -76,11 +76,11 @@ df -h /var/lib/docker
 STATUS DO DEPLOY
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Resultado | Detalhes |
+| Verificação | Resultado | Detalhes |
 |-------------|-----------|---------|
-| Estado do container | {rodando/parado/reiniciando} | {uptime ou codigo de saida} |
-| Health check | {saudavel/nao saudavel/nenhum} | {resultado da ultima verificacao} |
-| Rota Traefik | {ativa/ausente} | {status do roteamento do dominio} |
+| Estado do container | {rodando/parado/reiniciando} | {uptime ou código de saída} |
+| Health check | {saudavel/nao saudavel/nenhum} | {resultado da ultima verificação} |
+| Rota Traefik | {ativa/ausente} | {status do roteamento do domínio} |
 | Ultimo deploy | {sucesso/falha} | {timestamp} |
 | Recursos | {OK/aviso} | CPU: {%}, RAM: {usado/total} |
 | Disco | {OK/aviso} | {usado/total} ({percentual}) |
@@ -89,7 +89,7 @@ STATUS DO DEPLOY
 ### Etapa 3: Verificar Status do Container
 
 ```bash
-# Inspecao detalhada do container
+# Inspeção detalhada do container
 docker inspect <container-name> --format='
   State: {{.State.Status}}
   Exit Code: {{.State.ExitCode}}
@@ -109,7 +109,7 @@ docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\
 ### Etapa 4: Verificar Rede
 
 ```bash
-# Resolucao DNS
+# Resolução DNS
 dig +short {dominio}
 nslookup {dominio} 8.8.8.8
 
@@ -140,11 +140,11 @@ docker logs coolify-proxy 2>&1 | grep -i "acme\|certificate\|letsencrypt"
 # Armazenamento ACME
 docker exec coolify-proxy cat /traefik/acme.json 2>/dev/null | jq '.[] | keys'
 
-# Verificacao de DNS challenge (se wildcard)
+# Verificação de DNS challenge (se wildcard)
 dig TXT _acme-challenge.{dominio}
 ```
 
-### Etapa 6: Verificar Webhooks e Integracao Git
+### Etapa 6: Verificar Webhooks e Integração Git
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -154,14 +154,14 @@ STATUS GIT & WEBHOOK
 ### GitHub App
 - Verificar: GitHub > Settings > Applications > Coolify
 - Entregas recentes: Settings > Developer settings > GitHub Apps > Advanced
-- Verificar: repositorio tem o app Coolify instalado
+- Verificar: repositório tem o app Coolify instalado
 
 ### Entrega de Webhook
-| Verificacao | Status |
+| Verificação | Status |
 |-------------|--------|
-| URL do webhook acessivel | {sim/nao} |
+| URL do webhook acessível | {sim/nao} |
 | Status da entrega recente | {sucesso/falha} |
-| Codigo de resposta | {200/404/500} |
+| Código de resposta | {200/404/500} |
 | Branch correspondente | {sim/nao} |
 | Auto-deploy habilitado | {sim/nao} |
 
@@ -173,7 +173,7 @@ curl -X POST https://coolify.example.com/api/v1/deploy \
   -d '{"uuid": "{service-uuid}"}'
 ```
 
-### Etapa 7: Propor Correcao
+### Etapa 7: Propor Correção
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -188,25 +188,25 @@ DIAGNOSTICO
 - {evidencia 2}
 
 ──────────────────────────────────────────────────────────────
-SOLUCAO
+SOLUÇÃO
 ──────────────────────────────────────────────────────────────
 
-### Hipotese 1: {Mais Provavel}
+### Hipótese 1: {Mais Provável}
 **Causa**: {descricao}
-**Correcao**:
+**Correção**:
 \`\`\`bash
-{comandos de resolucao}
+{comandos de resolução}
 \`\`\`
 
-### Hipotese 2: {Alternativa}
+### Hipótese 2: {Alternativa}
 **Causa**: {descricao}
-**Correcao**:
+**Correção**:
 \`\`\`bash
-{comandos de resolucao}
+{comandos de resolução}
 \`\`\`
 
 ──────────────────────────────────────────────────────────────
-PREVENCAO
+PREVENÇÃO
 ──────────────────────────────────────────────────────────────
 
 Para evitar este problema no futuro:
@@ -218,7 +218,7 @@ Para evitar este problema no futuro:
 COMANDOS UTEIS
 ──────────────────────────────────────────────────────────────
 
-# Refazer deploy do servico
+# Refazer deploy do serviço
 # Dashboard > Service > Deploy (ou Rebuild without cache)
 
 # Reiniciar proxy Traefik
@@ -227,28 +227,28 @@ docker restart coolify-proxy
 # Limpar recursos Docker
 docker system prune -af
 
-# Verificar saude de todos os containers
+# Verificar saúde de todos os containers
 docker ps --format "{{.Names}}: {{.Status}}" | sort
 ```
 
 ## Checklist de Diagnostico
 
-### Informacoes Basicas
+### Informações Básicas
 - [ ] Mensagem de erro exata ou sintoma anotado
 - [ ] Hora de inicio do problema identificada
-- [ ] Mudancas recentes revisadas (deploy, config, DNS)
+- [ ] Mudanças recentes revisadas (deploy, config, DNS)
 - [ ] Reprodutibilidade confirmada
 
 ### Ambiente
-- [ ] Versao do Coolify verificada
+- [ ] Versão do Coolify verificada
 - [ ] Recursos do servidor verificados (RAM, disco, CPU)
 - [ ] Status do Docker verificado
 - [ ] Conectividade de rede testada
 
-### Verificacoes Realizadas
+### Verificações Realizadas
 - [ ] Logs de deploy analisados
 - [ ] Estado do container verificado
 - [ ] Roteamento Traefik verificado
-- [ ] Resolucao DNS confirmada
+- [ ] Resolução DNS confirmada
 - [ ] Certificado SSL validado
 - [ ] Entrega de webhooks verificada

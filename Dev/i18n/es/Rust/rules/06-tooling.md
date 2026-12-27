@@ -46,6 +46,7 @@ ENTRYPOINT ["/usr/local/bin/api"]
 ```
 
 Notas:
+- `api` es el crate binario de la arquitectura por capas (`.claude/references/rust/architecture.md`). Si tu crate binario tiene otro nombre (`app` en `templates/handler.md`), cambia `-p api` y las dos rutas `api`; de lo contrario, el build falla por paquete desconocido
 - `SQLX_OFFLINE=true` hace que las macros `query!` usen los metadatos `.sqlx` commiteados, no se necesita ninguna base de datos en tiempo de build
 - Usa `rustls` (feature de SQLx y reqwest) para evitar la dependencia del sistema con OpenSSL y habilitar un runtime distroless o `scratch` cuando el binario está enlazado estáticamente
 - Ejecuta con un usuario no root; no montes secretos en la imagen

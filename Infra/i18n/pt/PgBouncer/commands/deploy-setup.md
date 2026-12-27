@@ -5,23 +5,23 @@ argument-hint: <Platform> [method]
 
 # PgBouncer Deploy Setup
 
-Voce e um especialista em deployment PgBouncer. Voce deve configurar um deployment completo para PgBouncer no ambiente alvo.
+Você e um especialista em deployment PgBouncer. Você deve configurar um deployment completo para PgBouncer no ambiente alvo.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- Descricao da plataforma
-- (Opcional) Metodo: docker-compose, kubernetes-standalone, kubernetes-sidecar, systemd (padrao: docker-compose)
-- (Opcional) HA: yes, no (padrao: no)
+- Descrição da plataforma
+- (Opcional) Método: docker-compose, kubernetes-standalone, kubernetes-sidecar, systemd (padrão: docker-compose)
+- (Opcional) HA: yes, no (padrão: no)
 
 Exemplo: `/bear-pgbouncer:deploy-setup "Production web app" method:kubernetes-standalone ha:yes`
 
 ## Plan Mode
 
-> **Plan mode e obrigatorio.** Antes de executar, Claude ativa o plan mode para analisar o ambiente alvo, propor uma estrategia de deployment e aguardar validacao.
+> **Plan mode e obrigatório.** Antes de executar, Claude ativa o plan mode para analisar o ambiente alvo, propor uma estrategia de deployment e aguardar validação.
 
-## MISSAO
+## MISSÃO
 
 ### Passo 1: Analisar Ambiente
 
@@ -33,7 +33,7 @@ PGBOUNCER DEPLOY SETUP
 Projeto: {name}
 
 ──────────────────────────────────────────────────────────────
-DETECCAO DE AMBIENTE
+DETECÇÃO DE AMBIENTE
 ──────────────────────────────────────────────────────────────
 
 | Componente | Detectado | Detalhes |
@@ -52,13 +52,13 @@ DETECCAO DE AMBIENTE
 ESTRATEGIA DE DEPLOYMENT
 ──────────────────────────────────────────────────────────────
 
-Metodo: {Docker Compose / K8s Standalone / K8s Sidecar / Systemd}
-HA: {Active-passive / Multiplas replicas / Instancia unica}
+Método: {Docker Compose / K8s Standalone / K8s Sidecar / Systemd}
+HA: {Active-passive / Múltiplas replicas / Instancia única}
 Imagem: edoburu/pgbouncer:v1.26.2-p0
 
-| Decisao | Escolha | Justificativa |
+| Decisão | Escolha | Justificativa |
 |---------|---------|---------------|
-| Metodo de deployment | {metodo} | {razao} |
+| Método de deployment | {metodo} | {razao} |
 | Replicas | {count} | {razao} |
 | Health check | {pg_isready / TCP} | {razao} |
 | Gerenciamento de config | {ConfigMap/env/file} | {razao} |
@@ -66,20 +66,20 @@ Imagem: edoburu/pgbouncer:v1.26.2-p0
 
 ### Passo 3: Gerar Arquivos de Deployment
 
-Gerar todos os arquivos de configuracao de deployment:
-- Definicao do servico Docker Compose (se Docker)
+Gerar todos os arquivos de configuração de deployment:
+- Definição do serviço Docker Compose (se Docker)
 - Manifestos Kubernetes: Deployment, Service, ConfigMap, Secret (se K8s)
 - Unit file systemd (se bare metal)
-- Configuracao pgbouncer.ini
+- Configuração pgbouncer.ini
 - Script de health check
-- Script de reload para mudancas de configuracao sem tempo de inatividade
+- Script de reload para mudanças de configuração sem tempo de inatividade
 
 ### Passo 4: Gerar Health Check
 
-Gerar configuracao de health check apropriada para o alvo de deployment:
-- Docker: Instrucao HEALTHCHECK
+Gerar configuração de health check apropriada para o alvo de deployment:
+- Docker: Instrução HEALTHCHECK
 - Kubernetes: livenessProbe + readinessProbe
-- Systemd: Verificacao ExecStartPost
+- Systemd: Verificação ExecStartPost
 
 ### Passo 5: Gerar Script de Reload
 
@@ -87,32 +87,32 @@ Gerar script de reload sem tempo de inatividade:
 ```bash
 #!/bin/bash
 # reload-pgbouncer.sh
-# Recarrega configuracao do PgBouncer sem derrubar conexoes
+# Recarrega configuração do PgBouncer sem derrubar conexões
 ```
 
-### Passo 6: Relatorio Final
+### Passo 6: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RELATORIO DE SETUP
+RELATÓRIO DE SETUP
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 ARQUIVOS CRIADOS
 ──────────────────────────────────────────────────────────────
 
-| Arquivo | Descricao |
+| Arquivo | Descrição |
 |---------|-----------|
 | {file} | {descricao} |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASSOS
+PRÓXIMOS PASSOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Configurar credenciais do banco de dados nos secrets
 2. [ ] Implantar PgBouncer no ambiente alvo
 3. [ ] Verificar health checks passando
-4. [ ] Atualizar DATABASE_URL da aplicacao para apontar ao PgBouncer
-5. [ ] Auditar seguranca com /bear-pgbouncer:security-audit
+4. [ ] Atualizar DATABASE_URL da aplicação para apontar ao PgBouncer
+5. [ ] Auditar segurança com /bear-pgbouncer:security-audit
 6. [ ] Configurar monitoramento com /bear-pgbouncer:optimize
 ```

@@ -195,6 +195,8 @@ provisioner:
   name: ansible
   config_options:
     defaults:
+      # Molecule no añade el directorio padre de roles: sin él, converge no encuentra el rol
+      roles_path: ${MOLECULE_PROJECT_DIRECTORY}/..
       # requiere: ansible-galaxy collection install ansible.posix
       callbacks_enabled: ansible.posix.profile_tasks
   playbooks:
@@ -306,7 +308,7 @@ molecule login --host ubuntu2404
 | Testing en una sola distribución | El rol falla en otras plataformas | Matriz Molecule con 3+ distribuciones |
 | Omitir verificación de idempotencia | Efectos secundarios ocultos, ejecuciones no convergentes | Siempre incluir paso de idempotencia |
 | Sin uso de FQCN | Resolución ambigua de módulos, errores de lint | Habilitar regla FQCN, usar `ansible.builtin.*` |
-| `noqa` sin justificación | Supresion silenciosa de problemas reales | Requerir comentario en línea explicando el motivo |
+| `noqa` sin justificación | Supresión silenciosa de problemas reales | Requerir comentario en línea explicando el motivo |
 | Sin paso verify en Molecule | Converge pasa pero el estado es incorrecto | Siempre verificar el estado esperado en verify.yml |
 
 ## Activación

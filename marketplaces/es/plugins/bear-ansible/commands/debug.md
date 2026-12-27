@@ -86,7 +86,7 @@ Síntoma: {symptom}
   │   ├── Valor incorrecto → Verificar precedencia de variables (22 niveles)
   │   └── Error de Vault → Verificar contraseña de vault, archivos cifrados
   ├── Error de módulo?
-  │   ├── Módulo no encontrado → Verificar FQCN, coleccion instalada
+  │   ├── Módulo no encontrado → Verificar FQCN, colección instalada
   │   ├── Error de parámetro → Verificar docs del módulo, parámetros requeridos
   │   └── Problema de idempotencia → Verificar state/changed_when
   └── Error de plantilla?

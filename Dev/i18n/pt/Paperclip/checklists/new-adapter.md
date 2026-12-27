@@ -1,8 +1,8 @@
-# Checklist Nova Extensao — Paperclip
+# Checklist Nova Extensão — Paperclip
 
-Uma "nova extensao" e ou um **adapter built-in** (runtime AI sob `packages/adapters/<name>/`) ou um **plugin** (feature, distribuido via `@paperclipai/plugin-sdk` e `@paperclipai/create-paperclip-plugin`). Escolha um primeiro.
+Uma "nova extensão" e ou um **adapter built-in** (runtime AI sob `packages/adapters/<name>/`) ou um **plugin** (feature, distribuído via `@paperclipai/plugin-sdk` e `@paperclipai/create-paperclip-plugin`). Escolha um primeiro.
 
-## 0. Decisao
+## 0. Decisão
 
 - [ ] Confirme: isso e um novo runtime AI (**adapter**) ou uma feature (**plugin**)?
 - [ ] Verifique os adapters Paperclip existentes (`claude-local`, `codex-local`, `cursor-local`, `gemini-local`, `opencode-local`, `openclaw-gateway`, `pi-local`) — talvez um ja se encaixe
@@ -15,10 +15,10 @@ Uma "nova extensao" e ou um **adapter built-in** (runtime AI sob `packages/adapt
 ### 1. Scaffold
 
 ```bash
-npx @paperclipai/create-paperclip-plugin <name>
+pnpm paperclipai plugin init <name> --output /path/to/plugins
 ```
 
-- [ ] Diretorio output contem `src/worker.ts`, `src/manifest.ts`, `tests/`
+- [ ] Diretório output contem `src/worker.ts`, `src/manifest.ts`, `tests/`
 - [ ] `pnpm install` sucesso
 
 ### 2. Manifesto
@@ -36,8 +36,8 @@ npx @paperclipai/create-paperclip-plugin <name>
 - [ ] `setup(ctx)` registra handlers sincronamente (sem await chamadas upstream durante setup)
 - [ ] Eventos inscritos via `ctx.events.on(...)`
 - [ ] Jobs registrados via `ctx.jobs.register(...)`
-- [ ] Secrets resolvidos via `ctx.secrets.resolve(ref)` — sem chaves raw em codigo
-- [ ] State persistido via `ctx.state` com escopo proprio (company / project / issue)
+- [ ] Secrets resolvidos via `ctx.secrets.resolve(ref)` — sem chaves raw em código
+- [ ] State persistido via `ctx.state` com escopo próprio (company / project / issue)
 - [ ] Chamadas HTTP usam `ctx.http.fetch` (respeita capacidades e allowlist)
 
 ### 4. Testes
@@ -60,10 +60,10 @@ paperclipai plugin list
 - [ ] Eventos que ele escuta disparam seus handlers
 - [ ] Uninstall nao deixa estado residual que nao deveria manter
 
-### 6. Documentacao
+### 6. Documentação
 
 - [ ] `README.md` lista: proposito, campos config, capacidades requeridas, eventos tratados, jobs expostos, limites conhecidos
-- [ ] `CHANGELOG.md` comeca em `0.1.0`
+- [ ] `CHANGELOG.md` começa em `0.1.0`
 
 ---
 
@@ -75,22 +75,22 @@ Adicionar um adapter built-in significa contribuir para (ou fazer fork) Papercli
 
 - [ ] Nova pasta `packages/adapters/<name>/`
 - [ ] `package.json` nomeado `@paperclipai/adapter-<name>`, no escopo `@paperclipai/*`
-- [ ] Exports: `.`, `./server`, `./ui`, `./cli` (apenas os que voce implementa)
+- [ ] Exports: `.`, `./server`, `./ui`, `./cli` (apenas os que você implementa)
 
 ### 2. Entrada (`src/index.ts`)
 
-- [ ] Exporta `type` (identificador wire estavel, ex. `<name>_local`)
-- [ ] Exporta `label` (legivel humano)
+- [ ] Exporta `type` (identificador wire estável, ex. `<name>_local`)
+- [ ] Exporta `label` (legível humano)
 - [ ] Exporta `models` (lista id + label)
 - [ ] Exporta `agentConfigurationDoc` (markdown descrevendo todos campos precisamente)
 
-### 3. Superficie server (`src/server/index.ts`)
+### 3. Superfície server (`src/server/index.ts`)
 
-- [ ] Codigo spawn + supervisao processo
+- [ ] Código spawn + supervisão processo
 - [ ] Tratamento timeout + graca SIGTERM
 - [ ] Suporte estrategia workspace (`git_worktree` etc.)
 - [ ] Env vars runtime Paperclip (`PAPERCLIP_WORKSPACE_*`, `PAPERCLIP_RUNTIME_*`) propagadas para o filho
-- [ ] **Sem** verificacoes budget / aprovacao / permissao aqui — server possui isso
+- [ ] **Sem** verificações budget / aprovação / permissão aqui — server possui isso
 
 ### 4. Registro
 
@@ -99,16 +99,16 @@ Adicionar um adapter built-in significa contribuir para (ou fazer fork) Papercli
 
 ### 5. Superficies UI / CLI (opcional)
 
-- [ ] `src/ui/index.ts` — pecas React para o formulario config adapter
+- [ ] `src/ui/index.ts` — pecas React para o formulário config adapter
 - [ ] `src/cli/index.ts` — subcomandos sob `paperclipai` se o adapter precisa deles
 
 ### 6. Testes
 
-- [ ] Testes unitarios para logica spawn / parse / env
+- [ ] Testes unitários para logica spawn / parse / env
 - [ ] Adapter e exercitado end-to-end nos testes e2e do repo se relevante amplamente
 
-### 7. Documentacao
+### 7. Documentação
 
 - [ ] `agentConfigurationDoc` e completo e correto
-- [ ] `CHANGELOG.md` comeca em `0.1.0`
+- [ ] `CHANGELOG.md` começa em `0.1.0`
 - [ ] Entrada adicionada ao site docs Paperclip sob "Adapters"

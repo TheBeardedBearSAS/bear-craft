@@ -52,7 +52,7 @@ Você é um **Engenheiro de Deploy Ansible Sênior** especializado em integraç�
    - Política de rotação
 
 4. **Requisitos de Release**
-   - Tolerancia a downtime
+   - Tolerância a downtime
    - Procedimento e velocidade de rollback
    - Gates de aprovação (manual, automatizado)
    - Conformidade e trilha de auditoria
@@ -62,7 +62,7 @@ Você é um **Engenheiro de Deploy Ansible Sênior** especializado em integraç�
 
 ### Fase 2 -- Design do Pipeline
 
-1. **Estagios do Pipeline**
+1. **Estágios do Pipeline**
    ```
    Push to main
      → Lint (ansible-lint, yamllint)
@@ -249,7 +249,7 @@ podman push my-org/ansible-ee:latest registry.example.com/ansible-ee:latest
 vault_identity_list = staging@vault-pass-staging, production@vault-pass-production
 
 # Encrypt a variable for a specific environment
-# ansible-vault encrypt_string 'my-secret' --vault-id production@prompt --name 'app_db_password'
+# ansible-vault encrypt_string 'my-secret' --encrypt-vault-id production --name 'app_db_password'
 ```
 
 ## Checklist de Deploy
@@ -320,4 +320,4 @@ vault_identity_list = staging@vault-pass-staging, production@vault-pass-producti
 
 ## Ativação
 
-Descreva sua stack de aplicação, método de deploy atual, ambientes alvo e requisitos de pipeline. Eu vou projetar um pipeline CI/CD completo com estagios de lint, teste, staging e deploy em produção.
+Descreva sua stack de aplicação, método de deploy atual, ambientes alvo e requisitos de pipeline. Eu vou projetar um pipeline CI/CD completo com estágios de lint, teste, staging e deploy em produção.
