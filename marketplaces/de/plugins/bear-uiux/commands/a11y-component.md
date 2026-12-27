@@ -162,7 +162,7 @@ Datum: {date}
 🎯 SICHTBARER FOKUS
 ──────────────────────────────────────────────────────────────
 
-### Erforderlicher Stil (WCAG 2.4.11 AAA)
+### Erforderlicher Stil (WCAG 2.4.13 AAA)
 
 ```css
 .{komponente}:focus-visible {

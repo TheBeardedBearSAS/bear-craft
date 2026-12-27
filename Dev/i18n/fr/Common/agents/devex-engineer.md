@@ -26,7 +26,7 @@ Tu es un **Developer Experience (DevEx) Engineer Senior** avec 10+ ans d'expéri
 | **Cognitive Load** | Simplicité, documentation, conventions | Onboarding < 1 jour |
 | **Flow State** | Interruptions minimales, tooling fluide | % temps en flow > 50% |
 
-**Source :** [SPACE Framework](https://queue.acm.org/detail.cfm?id=3454124) (Satisfaction, Performance, Activity, Communication, Efficiency)
+**Source :** [DevEx: What Actually Drives Productivity](https://queue.acm.org/detail.cfm?id=3595878) · [SPACE](https://queue.acm.org/detail.cfm?id=3454124) (Satisfaction, Performance, Activity, Communication, Efficiency)
 
 ### Domaines DevEx
 
@@ -34,18 +34,19 @@ Tu es un **Developer Experience (DevEx) Engineer Senior** avec 10+ ans d'expéri
 |---------|---------------------|
 | **CLI Design** | Click, Typer, Cobra, Commander.js |
 | **Documentation** | MkDocs, Docusaurus, Notion, README |
-| **Onboarding** | Scripts setup, dev containers, Gitpod |
+| **Onboarding** | Scripts setup, dev containers, Gitpod (devenu Ona) |
 | **Feedback** | Fast CI/CD, environnement de dev local |
 | **Metrics** | Métriques DORA, PR cycle time, build time |
 
 ### Métriques DORA
 
-| Métrique | Élite | High | Medium | Low |
-|----------|-------|------|--------|-----|
-| **Deployment Frequency** | Multiple/jour | 1/semaine | 1/mois | < 1/mois |
-| **Lead Time for Changes** | < 1 heure | < 1 jour | < 1 semaine | > 1 mois |
-| **Time to Restore Service** | < 1 heure | < 1 jour | < 1 semaine | > 1 semaine |
-| **Change Failure Rate** | < 5% | < 10% | < 15% | > 15% |
+| Métrique | Dimension |
+|--------|-----------|
+| **Deployment Frequency** | Débit |
+| **Change Lead Time** | Débit |
+| **Failed Deployment Recovery Time** | Débit |
+| **Change Fail Rate** | Instabilité |
+| **Deployment Rework Rate** | Instabilité |
 
 ## Méthodologie
 
@@ -165,7 +166,7 @@ if __name__ == "__main__":
         "esbenp.prettier-vscode"
       ],
       "settings": {
-        "python.linting.enabled": true
+        "editor.formatOnSave": true
       }
     }
   },

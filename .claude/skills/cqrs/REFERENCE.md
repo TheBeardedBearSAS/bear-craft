@@ -51,7 +51,7 @@ CQRS sépare les opérations de lecture (Query) et d'écriture (Command) dans de
 
 **Règle :** CQRS est une optimisation. Ne l'utiliser que si le problème justifie la complexité.
 
-> **Quote :** "CQRS is a pattern that should be applied carefully. It's not a silver bullet." — Greg Young
+> **Citation :** "you should be very cautious about using CQRS." — [Martin Fowler](https://martinfowler.com/bliki/CQRS.html)
 
 ---
 

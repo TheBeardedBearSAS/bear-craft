@@ -61,7 +61,7 @@ Für jede Schwachstelle:
 
 | Feld | Inhalt |
 |------|--------|
-| **Schweregrad** | CVSS 3.1 (Critical / High / Medium / Low) |
+| **Schweregrad** | CVSS 4.0 (Critical / High / Medium / Low) |
 | **OWASP-Kategorie** | A01:2025 — Broken Access Control |
 | **Datei / Zeile** | `src/auth/login.ts:42` |
 | **Beschreibung** | Was es tut |
@@ -98,6 +98,6 @@ Für jede Schwachstelle:
 ## Ressourcen
 
 - [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
-- [CWE/SANS Top 25](https://cwe.mitre.org/top25/)
+- [CWE Top 25 (MITRE/CISA)](https://cwe.mitre.org/top25/)
 - [SLSA framework](https://slsa.dev/)
-- [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
+- [OWASP ASVS 5.0](https://owasp.org/www-project-application-security-verification-standard/)

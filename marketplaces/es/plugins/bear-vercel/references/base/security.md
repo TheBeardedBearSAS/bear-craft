@@ -8,7 +8,7 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 
 **Referencias:**
 - **OWASP Top 10:2025** (publicado noviembre 2025)
-- CWE/SANS Top 25
+- CWE Top 25
 - SLSA 1.2
 
 ---
@@ -78,7 +78,7 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 - Artefactos no firmados
 
 ✅ PROTECCION
-- SLSA 1.2 niveles 1-3 (fuentes verificables, builds reproducibles, procedencia)
+- SLSA 1.2 Build L1-L3 (procedencia, firmada por una plataforma alojada, builds aislados)
 - SBOM automatico (SPDX 3 o CycloneDX 1.7) en cada build
 - Sigstore keyless signing (cosign) para artefactos e imagenes
 - Dependabot / Renovate con escaneo de CVE (Trivy, Grype)
@@ -93,7 +93,7 @@ La seguridad es una **prioridad absoluta**. Este documento presenta los principi
 - Datos sensibles en texto plano
 - Algoritmos obsoletos (MD5, SHA1, bcrypt en nuevo codigo)
 - Claves en el codigo fuente
-- JWT con algoritmo debil (HS256, RS256)
+- JWT sin algoritmo fijado en el verificador (`alg` leído del token) o HS256 con secreto débil
 
 ✅ PROTECCION
 - Cifrar los datos sensibles en reposo
@@ -459,7 +459,7 @@ Cross-Origin-Embedder-Policy: require-corp
 Cross-Origin-Resource-Policy: same-origin
 ```
 
-Fuente: [HTTP Security Headers 2026](https://thibautprobst.fr/en/posts/http-security-headers/)
+Fuentes: [OWASP Secure Headers Project](https://owasp.org/www-project-secure-headers/), [MDN HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers)
 
 ### Content-Security-Policy (CSP) Level 3
 
@@ -496,8 +496,8 @@ Content-Security-Policy:
 | Nivel | Requisitos | Impacto |
 |-------|------------|---------|
 | **Nivel 1** | Procedencia del build documentada | Trazabilidad basica |
-| **Nivel 2** | Build en plataforma verificable, firmado | Resistencia a compromisos internos |
-| **Nivel 3** | Build reproducible, infraestructura reforzada | Resistencia a compromisos de la plataforma |
+| **Nivel 2** | Plataforma de build alojada, procedencia firmada | Resistencia a alteraciones después del build |
+| **Nivel 3** | Builds aislados, claves de firma inaccesibles para los pasos de build | Resistencia a alteraciones durante el build |
 
 ### SBOM (Software Bill of Materials)
 
@@ -713,7 +713,7 @@ Antes de instalar un servidor MCP de terceros:
 - **OWASP Password Storage Cheat Sheet:** [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 - **RFC 9449 DPoP:** [datatracker.ietf.org](https://datatracker.ietf.org/doc/html/rfc9449)
 - **RFC 8725 JWT BCP:** [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc8725)
-- **HTTP Security Headers 2026:** [thibautprobst.fr](https://thibautprobst.fr/en/posts/http-security-headers/)
+- **OWASP Secure Headers:** [owasp.org](https://owasp.org/www-project-secure-headers/)
 - **SLSA 1.2 / CycloneDX:** [slsa.dev](https://slsa.dev/spec/v1.2/), [cyclonedx.org](https://cyclonedx.org/specification/overview/)
 
 ---

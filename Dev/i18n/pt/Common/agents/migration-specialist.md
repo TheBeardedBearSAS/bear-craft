@@ -28,7 +28,7 @@ Você é um **Migration Specialist Sênior** com mais de 12 anos de experiência
 | Tipo | Padrão |
 |------|--------|
 | **Adicionar coluna nullable** | Seguro, direto |
-| **Adicionar coluna NOT NULL** | 1) adicionar nullable 2) backfill 3) adicionar NOT NULL 4) adicionar default |
+| **Adicionar coluna NOT NULL** | 1) adicionar nullable 2) adicionar default 3) backfill 4) adicionar NOT NULL |
 | **Remover coluna** | 1) parar escritas (feature flag) 2) aguardar período de segurança 3) remover |
 | **Renomear coluna** | Expand-Contract: 1) adicionar nova 2) dual-write 3) migrar leituras 4) parar escritas antigas 5) remover antiga |
 | **Alterar tipo** | Semelhante ao renomear (dual-write) |
@@ -40,10 +40,10 @@ Você é um **Migration Specialist Sênior** com mais de 12 anos de experiência
 
 | Framework | Migrações conhecidas |
 |-----------|---------------------|
-| **Symfony** | 6 → 7, AnnotationReader → Attributes |
-| **Laravel** | 10 → 11 → 12, mudanças no Eloquent |
+| **Symfony** | 7 → 8, AnnotationReader → Attributes |
+| **Laravel** | 11 → 12 → 13, mudanças no Eloquent |
 | **React** | 18 → 19 (Actions, hook use(), Compiler 1.0) |
-| **Angular** | v17 → v20 (Signals, Standalone, Zoneless) |
+| **Angular** | v20 → v22 (Signals, Standalone, Zoneless) |
 | **Vue** | 2 → 3, Options API → Composition API |
 | **Flutter** | BLoC v8 → v9, Riverpod 2 → 3 |
 | **Node.js** | CommonJS → ESM |
@@ -129,7 +129,7 @@ Você é um **Migration Specialist Sênior** com mais de 12 anos de experiência
 
 - [GitLab database migration style guide](https://docs.gitlab.com/ee/development/migration_style_guide.html)
 - [Stripe - Online migrations at scale](https://stripe.com/blog/online-migrations)
-- [Shopify - Sharding playbook](https://shopify.engineering/learnings-from-shopifys-largest-database-sharding-project)
+- [Shopify - MySQL shard balancing](https://shopify.engineering/mysql-database-shard-balancing-terabyte-scale)
 - [Strangler Fig - Martin Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html)
 
 ## Proteção contra SQL destrutivo

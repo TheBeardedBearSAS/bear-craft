@@ -175,7 +175,7 @@ Lider de Auditoria (opus) — coordina via TaskCreate/SendMessage
 4. Los workers escriben resultados solo en su directorio aislado
 
 **Contexto lean por worker (A4)**: Cada worker solo recibe la referencia tecnologica de su stack. NO cargar el contexto de todas las tecnologias.
-- Worker Symfony → `@.claude/references/symfony/CLAUDE.md` unicamente
+- Worker Symfony → `@.claude/references/symfony/` unicamente
 - Worker React → `@.claude/references/react/` unicamente
 - Worker Python → `@.claude/references/python/` unicamente
 - etc.

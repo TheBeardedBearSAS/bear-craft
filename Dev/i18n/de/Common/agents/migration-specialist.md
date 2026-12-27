@@ -28,7 +28,7 @@ Du bist ein **Senior Migration Specialist** mit über 12 Jahren Erfahrung in kri
 | Typ | Pattern |
 |-----|---------|
 | **Nullable Spalte hinzufügen** | Sicher, direkt |
-| **NOT NULL Spalte hinzufügen** | 1) nullable hinzufügen 2) backfill 3) NOT NULL hinzufügen 4) Default hinzufügen |
+| **NOT NULL Spalte hinzufügen** | 1) nullable hinzufügen 2) Default hinzufügen 3) backfill 4) NOT NULL hinzufügen |
 | **Spalte löschen** | 1) Schreibzugriffe stoppen (Feature Flag) 2) Sicherheitszeitraum abwarten 3) löschen |
 | **Spalte umbenennen** | Expand-Contract: 1) neue hinzufügen 2) dual-write 3) Lesezugriffe migrieren 4) alte Schreibzugriffe stoppen 5) alte löschen |
 | **Typ ändern** | Ähnlich wie Umbenennen (dual-write) |
@@ -40,10 +40,10 @@ Du bist ein **Senior Migration Specialist** mit über 12 Jahren Erfahrung in kri
 
 | Framework | Bekannte Migrationen |
 |-----------|---------------------|
-| **Symfony** | 6 → 7, AnnotationReader → Attributes |
-| **Laravel** | 10 → 11 → 12, Eloquent-Änderungen |
+| **Symfony** | 7 → 8, AnnotationReader → Attributes |
+| **Laravel** | 11 → 12 → 13, Eloquent-Änderungen |
 | **React** | 18 → 19 (Actions, use()-Hook, Compiler 1.0) |
-| **Angular** | v17 → v20 (Signals, Standalone, Zoneless) |
+| **Angular** | v20 → v22 (Signals, Standalone, Zoneless) |
 | **Vue** | 2 → 3, Options API → Composition API |
 | **Flutter** | BLoC v8 → v9, Riverpod 2 → 3 |
 | **Node.js** | CommonJS → ESM |
@@ -129,7 +129,7 @@ Du bist ein **Senior Migration Specialist** mit über 12 Jahren Erfahrung in kri
 
 - [GitLab database migration style guide](https://docs.gitlab.com/ee/development/migration_style_guide.html)
 - [Stripe - Online migrations at scale](https://stripe.com/blog/online-migrations)
-- [Shopify - Sharding playbook](https://shopify.engineering/learnings-from-shopifys-largest-database-sharding-project)
+- [Shopify - MySQL shard balancing](https://shopify.engineering/mysql-database-shard-balancing-terabyte-scale)
 - [Strangler Fig - Martin Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html)
 
 ## Schutz vor destruktivem SQL

@@ -351,6 +351,12 @@ Il vaut mieux plusieurs interfaces spécifiques qu'une interface générale.
 
 ---
 
+## Architectures pragmatiques (2026)
+
+La Clean Architecture stricte reste valide, mais un **Modular Monolith** (un seul déploiement, modules découplés) combiné à des **Vertical Slices par module** est une alternative courante : chaque feature regroupe ses couches, ce qui borne le contexte à lire pour un développeur comme pour un agent IA. SOLID s'applique à l'intérieur de chaque slice.
+
+---
+
 ## Checklist de validation
 
 ### Avant chaque commit
@@ -390,6 +396,6 @@ Il vaut mieux plusieurs interfaces spécifiques qu'une interface générale.
 
 ---
 
-**Date de dernière mise à jour:** 2025-01
-**Version:** 1.0.0
+**Date de dernière mise à jour:** 2026-12
+**Version:** 1.1.0
 **Auteur:** The Bearded Bear

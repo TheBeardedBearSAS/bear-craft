@@ -111,17 +111,14 @@ describe('Bug #XXX: [Beschreibung]', () => {
 
 ```php
 // PHP - PHPUnit
-/**
- * @testdox Bug #XXX: [Bug-Beschreibung]
- */
+#[\PHPUnit\Framework\Attributes\TestDox('Bug #XXX: [Bug-Beschreibung]')]
 class BugFixTest extends TestCase
 {
     /**
      * Aktuelles Verhalten: [was passiert]
      * Erwartetes Verhalten: [was passieren sollte]
-     *
-     * @test
      */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_should_expected_behavior_when_condition(): void
     {
         // Arrange

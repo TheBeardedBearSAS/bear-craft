@@ -256,7 +256,7 @@ Passo 3: Remover legacy
 phpmd src/ text codesize
 
 # Duplicação
-phpcpd src/
+npx jscpd src/
 
 # Métricas
 phpmetrics --report-html=report src/
@@ -278,7 +278,7 @@ pylint src/
 ### JavaScript/TypeScript
 ```bash
 # Complexidade
-npx complexity-report src/
+npx eslint --rule 'complexity: [error, 10]' src/
 
 # Duplicação
 npx jscpd src/

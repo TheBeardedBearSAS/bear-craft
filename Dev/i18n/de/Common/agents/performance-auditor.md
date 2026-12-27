@@ -29,7 +29,6 @@ Sie sind ein **Senior Performance Auditor** mit über 12 Jahren Erfahrung in Bac
 | Metrik | Guter Schwellenwert | Beschreibung |
 |----------|-----------|-------------|
 | LCP | < 2.5s | Largest Contentful Paint |
-| FID | < 100ms | First Input Delay |
 | CLS | < 0.1 | Cumulative Layout Shift |
 | INP | < 200ms | Interaction to Next Paint |
 | TTFB | < 800ms | Time to First Byte |
@@ -73,9 +72,9 @@ Sie sind ein **Senior Performance Auditor** mit über 12 Jahren Erfahrung in Bac
 
 ```sql
 -- Langsame Queries identifizieren (PostgreSQL)
-SELECT query, calls, mean_time, total_time
+SELECT query, calls, mean_exec_time, total_exec_time
 FROM pg_stat_statements
-ORDER BY mean_time DESC
+ORDER BY mean_exec_time DESC
 LIMIT 10;
 
 -- Query analysieren
@@ -83,7 +82,7 @@ EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT)
 SELECT * FROM orders WHERE user_id = 123;
 
 -- Fehlende Indizes
-SELECT schemaname, tablename,
+SELECT schemaname, relname,
        seq_scan, seq_tup_read,
        idx_scan, idx_tup_fetch
 FROM pg_stat_user_tables
@@ -259,13 +258,13 @@ k6 run load-test.js
 // Performance API
 const timing = performance.getEntriesByType('navigation')[0];
 console.log('TTFB:', timing.responseStart - timing.requestStart);
-console.log('DOM Load:', timing.domContentLoadedEventEnd - timing.navigationStart);
+console.log('DOM Load:', timing.domContentLoadedEventEnd - timing.startTime);
 
 // Core Web Vitals
-import { getLCP, getFID, getCLS } from 'web-vitals';
-getLCP(console.log);
-getFID(console.log);
-getCLS(console.log);
+import { onLCP, onINP, onCLS } from 'web-vitals';
+onLCP(console.log);
+onINP(console.log);
+onCLS(console.log);
 ```
 
 ## Performance-Checkliste
@@ -280,7 +279,7 @@ getCLS(console.log);
 
 ### Frontend
 - [ ] LCP < 2.5s
-- [ ] FID < 100ms
+- [ ] INP < 200ms
 - [ ] CLS < 0.1
 - [ ] Bundle < 200KB (gzipped)
 - [ ] Optimierte Bilder (WebP/AVIF)

@@ -8,7 +8,7 @@ La sécurité est une **priorité absolue**. Ce document présente les principes
 
 **Références:**
 - **OWASP Top 10:2025** (publié novembre 2025)
-- CWE/SANS Top 25
+- CWE Top 25
 - SLSA 1.2
 
 ---
@@ -78,7 +78,7 @@ La sécurité est une **priorité absolue**. Ce document présente les principes
 - Artefacts non signés
 
 ✅ PROTECTION
-- SLSA 1.2 niveaux 1-3 (sources vérifiables, builds reproductibles, provenance)
+- SLSA 1.2 Build L1-L3 (provenance, signée par une plateforme hébergée, builds isolés)
 - SBOM automatique (SPDX 3 ou CycloneDX 1.7) à chaque build
 - Sigstore keyless signing (cosign) pour artefacts et images
 - Dependabot / Renovate avec scan CVE (Trivy, Grype)
@@ -93,7 +93,7 @@ La sécurité est une **priorité absolue**. Ce document présente les principes
 - Données sensibles en clair
 - Algorithmes obsolètes (MD5, SHA1, bcrypt en nouveau code)
 - Clés dans le code source
-- JWT avec algorithme faible (HS256, RS256)
+- JWT sans algorithme fixé côté vérifieur (`alg` lu dans le token) ou HS256 avec secret faible
 
 ✅ PROTECTION
 - Chiffrer les données sensibles au repos
@@ -459,7 +459,7 @@ Cross-Origin-Embedder-Policy: require-corp
 Cross-Origin-Resource-Policy: same-origin
 ```
 
-Source : [HTTP Security Headers 2026](https://thibautprobst.fr/en/posts/http-security-headers/)
+Sources : [OWASP Secure Headers Project](https://owasp.org/www-project-secure-headers/), [MDN HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers)
 
 ### Content-Security-Policy (CSP) Level 3
 
@@ -496,8 +496,8 @@ Content-Security-Policy:
 | Niveau | Exigences | Impact |
 |--------|-----------|--------|
 | **Niveau 1** | Provenance documentée du build | Traçabilité basique |
-| **Niveau 2** | Build sur plateforme vérifiable, signé | Résistance aux compromissions internes |
-| **Niveau 3** | Build reproductible, infrastructure durcie | Résistance aux compromissions de la plateforme |
+| **Niveau 2** | Plateforme de build hébergée, provenance signée | Résistance aux altérations après le build |
+| **Niveau 3** | Builds isolés, clés de signature inaccessibles aux étapes de build | Résistance aux altérations pendant le build |
 
 ### SBOM (Software Bill of Materials)
 
@@ -715,7 +715,7 @@ Utiliser les hooks Claude Code pour bloquer les patterns dangereux.
 - **OWASP Password Storage Cheat Sheet:** [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 - **RFC 9449 DPoP:** [datatracker.ietf.org](https://datatracker.ietf.org/doc/html/rfc9449)
 - **RFC 8725 JWT BCP:** [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc8725)
-- **HTTP Security Headers 2026:** [thibautprobst.fr](https://thibautprobst.fr/en/posts/http-security-headers/)
+- **OWASP Secure Headers:** [owasp.org](https://owasp.org/www-project-secure-headers/)
 - **SLSA 1.2 / CycloneDX:** [slsa.dev](https://slsa.dev/spec/v1.2/), [cyclonedx.org](https://cyclonedx.org/specification/overview/)
 
 ---

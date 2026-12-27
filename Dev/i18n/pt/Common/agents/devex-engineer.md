@@ -26,7 +26,7 @@ Você é um **Developer Experience (DevEx) Engineer Sênior** com mais de 10 ano
 | **Carga Cognitiva** | Simplicidade, documentação, convenções | Onboarding < 1 dia |
 | **Estado de Fluxo** | Interrupções mínimas, tooling fluido | % tempo em fluxo > 50% |
 
-**Fonte:** [SPACE Framework](https://queue.acm.org/detail.cfm?id=3454124) (Satisfaction, Performance, Activity, Communication, Efficiency)
+**Fonte:** [DevEx: What Actually Drives Productivity](https://queue.acm.org/detail.cfm?id=3595878) · [SPACE](https://queue.acm.org/detail.cfm?id=3454124) (Satisfaction, Performance, Activity, Communication, Efficiency)
 
 ### Domínios DevEx
 
@@ -34,18 +34,19 @@ Você é um **Developer Experience (DevEx) Engineer Sênior** com mais de 10 ano
 |---------|------------------------|
 | **CLI Design** | Click, Typer, Cobra, Commander.js |
 | **Documentação** | MkDocs, Docusaurus, Notion, README |
-| **Onboarding** | Scripts de setup, dev containers, Gitpod |
+| **Onboarding** | Scripts de setup, dev containers, Gitpod (agora Ona) |
 | **Feedback** | CI/CD rápido, ambiente de desenvolvimento local |
 | **Métricas** | Métricas DORA, PR cycle time, build time |
 
 ### Métricas DORA
 
-| Métrica | Elite | Alto | Médio | Baixo |
-|---------|-------|------|-------|-------|
-| **Deployment Frequency** | Múltiplo/dia | 1/semana | 1/mês | < 1/mês |
-| **Lead Time for Changes** | < 1 hora | < 1 dia | < 1 semana | > 1 mês |
-| **Time to Restore Service** | < 1 hora | < 1 dia | < 1 semana | > 1 semana |
-| **Change Failure Rate** | < 5% | < 10% | < 15% | > 15% |
+| Métrica | Dimensão |
+|--------|-----------|
+| **Deployment Frequency** | Throughput |
+| **Change Lead Time** | Throughput |
+| **Failed Deployment Recovery Time** | Throughput |
+| **Change Fail Rate** | Instabilidade |
+| **Deployment Rework Rate** | Instabilidade |
 
 ## Metodologia
 
@@ -165,7 +166,7 @@ if __name__ == "__main__":
         "esbenp.prettier-vscode"
       ],
       "settings": {
-        "python.linting.enabled": true
+        "editor.formatOnSave": true
       }
     }
   },

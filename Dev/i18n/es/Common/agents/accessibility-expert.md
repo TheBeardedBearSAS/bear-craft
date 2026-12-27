@@ -63,7 +63,8 @@ Eres un **Experto Senior en Accesibilidad** certificado IAAP (CPWA/CPACC), espec
 | 2.4.1 | A | Skip links |
 | 2.4.3 | A | Orden de foco lógico |
 | 2.4.7 | AA | Foco visible |
-| **2.4.11** | **AA** | **Foco visible mejorado (≥2px, ≥3:1)** |
+| **2.4.11** | **AA** | **Foco no oculto (mínimo)** |
+| **2.4.13** | **AAA** | **Apariencia del foco (≥2px, ≥3:1)** |
 | 2.5.5 | AAA | Tamaño de objetivo ≥ 44×44px |
 
 ### 3. Comprensible
@@ -119,7 +120,7 @@ Eres un **Experto Senior en Accesibilidad** certificado IAAP (CPWA/CPACC), espec
 
 #### Contraste (AAA)
 - Texto normal: ≥ 7:1
-- Texto grande (18px+): ≥ 4.5:1
+- Texto grande (≥ 24px, o ≥ 18,66px en negrita): ≥ 4.5:1
 - UI/gráficos: ≥ 3:1
 
 #### Anuncios del Lector de Pantalla

@@ -164,25 +164,29 @@ activeForm: "Security Review <dimension>"
 
 | Prüfung | Wonach suchen | OWASP-Kategorie |
 |---------|--------------|-----------------|
-| Injection | SQL, NoSQL, OS-Command, LDAP-Injection-Muster | A03:2021 |
-| XSS | Nicht-escaped Ausgaben, innerHTML, dangerouslySetInnerHTML | A03:2021 |
-| Authentifizierung | Schwache Passwortrichtlinien, fehlendes MFA, Session-Fixierung | A07:2021 |
-| Autorisierung | Fehlende Zugriffskontrollen, IDOR, Privilegieneskalation | A01:2021 |
-| Kryptografie | Schwache Algorithmen, fest codierte Schlüssel, unsichere Zufallszahlen | A02:2021 |
-| Eingabevalidierung | Fehlende Bereinigung, Typ-Umwandlung, Datei-Upload | A03:2021 |
-| Fehlerbehandlung | Stack-Traces in Antworten, ausführliche Fehlermeldungen | A05:2021 |
-| Protokollierung | Sensible Daten in Logs, fehlender Audit-Trail | A09:2021 |
+| Autorisierung | Fehlende Zugriffskontrollen, IDOR, Privilegieneskalation | A01:2025 |
+| Kryptografie | Schwache Algorithmen, fest codierte Schlüssel, unsichere Zufallszahlen | A04:2025 |
+| Injection | SQL, NoSQL, OS-Command, LDAP-Injection-Muster | A05:2025 |
+| XSS | Nicht-escaped Ausgaben, innerHTML, dangerouslySetInnerHTML | A05:2025 |
+| Eingabevalidierung | Fehlende Bereinigung, Typ-Umwandlung, Datei-Upload | A05:2025 |
+| Authentifizierung | Schwache Passwortrichtlinien, fehlendes MFA, Session-Fixierung | A07:2025 |
+| Protokollierung | Sensible Daten in Logs, fehlender Audit-Trail | A09:2025 |
+| Fehlerbehandlung | Stack-Traces in Antworten, ausführliche Fehlermeldungen | A10:2025 |
 
 **Docker-Befehle pro Stack**:
 
 ```bash
 # PHP/Symfony
 docker compose exec php vendor/bin/phpstan analyse --level=max
-docker compose exec php php bin/console security:check
 
 # React/Node
 docker compose exec node npm run lint -- --rule 'no-eval: error'
-docker compose exec node npx eslint --plugin security .
+# --plugin allein aktiviert keine Regel (Exit 0): Regeln angeben
+docker compose exec node npx eslint --plugin security \
+  --rule 'security/detect-eval-with-expression: error' \
+  --rule 'security/detect-child-process: error' \
+  --rule 'security/detect-non-literal-fs-filename: error' \
+  --rule 'security/detect-unsafe-regex: error' .
 
 # Python
 docker compose exec app bandit -r src/
@@ -196,7 +200,7 @@ docker compose exec app ruff check --select S .
 
 #### Aufgabe B: Dependency-/Lieferketten-Audit
 
-**Umfang**: Schwachstellen- und Lizenzanalyse von Drittanbieter-Abhängigkeiten
+**Umfang**: Schwachstellen- und Lizenzanalyse von Drittanbieter-Abhängigkeiten (OWASP A03:2025 - Software Supply Chain Failures)
 
 | Prüfung | Was zu analysieren ist |
 |---------|----------------------|
@@ -232,7 +236,7 @@ docker compose exec app dotnet list package --outdated
 
 #### Aufgabe C: Infrastruktur-/Konfigurationssicherheitsreview
 
-**Umfang**: Docker, Deployment-Konfiguration, Geheimnissverwaltung
+**Umfang**: Docker, Deployment-Konfiguration, Geheimnissverwaltung (OWASP A02:2025 - Security Misconfiguration)
 
 | Prüfung | Was zu analysieren ist |
 |---------|----------------------|
@@ -326,7 +330,7 @@ FINDINGS BY DIMENSION
 
 | # | Severity | Category | File | Description |
 |---|----------|----------|------|-------------|
-| 1 | HIGH | A03:Injection | src/... | SQL injection in... |
+| 1 | HIGH | A05:Injection | src/... | SQL injection in... |
 | 2 | MEDIUM | A07:Auth | src/... | Weak password... |
 
 -- DEPENDENCIES (Dependency Auditor) --

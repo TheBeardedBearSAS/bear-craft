@@ -175,7 +175,7 @@ Audit Leader (opus) — coordinates via TaskCreate/SendMessage
 4. Workers write results to their isolated directory only
 
 **Lean context per worker (A4)**: Each worker only receives its stack's technology reference. Do NOT load context for all technologies.
-- Symfony worker → `@.claude/references/symfony/CLAUDE.md` only
+- Symfony worker → `@.claude/references/symfony/` only
 - React worker → `@.claude/references/react/` only
 - Python worker → `@.claude/references/python/` only
 - etc.

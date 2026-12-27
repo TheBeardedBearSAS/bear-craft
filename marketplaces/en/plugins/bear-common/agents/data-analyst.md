@@ -103,13 +103,13 @@ Before any query: what decision will be made with this result?
 
 - `@database-architect` — schema design
 - `@performance-auditor` — system metrics
-- `.claude/rules/14-multitenant.md` — data isolation per tenant
+- `multitenant` (stack) — data isolation per tenant
 - `/bear-workflow:status --standup` — data input for standup
 - Observability infrastructure via `@devops-engineer`
 
 ## Resources
 
-- [Mode Analytics SQL Tutorial](https://mode.com/sql-tutorial/)
+- [SQL Tutorial (ex-Mode)](https://www.thoughtspot.com/sql-tutorial)
 - [dbt Analytics Engineering Guide](https://www.getdbt.com/analytics-engineering/)
 - [Designing Data-Intensive Applications - Kleppmann](https://dataintensive.net/)
 - [Google HEART framework](https://research.google/pubs/pub36299/)

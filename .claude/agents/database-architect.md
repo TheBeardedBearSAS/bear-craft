@@ -70,14 +70,14 @@ EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT)
 SELECT * FROM orders WHERE user_id = 123;
 
 -- Identifier les index manquants
-SELECT schemaname, tablename, indexrelname, idx_scan
+SELECT schemaname, relname, indexrelname, idx_scan
 FROM pg_stat_user_indexes
 WHERE idx_scan = 0;
 
 -- Requêtes les plus lentes
-SELECT query, calls, mean_time, total_time
+SELECT query, calls, mean_exec_time, total_exec_time
 FROM pg_stat_statements
-ORDER BY total_time DESC
+ORDER BY total_exec_time DESC
 LIMIT 10;
 ```
 
@@ -155,7 +155,8 @@ ALTER TABLE users ADD COLUMN phone VARCHAR(20);
 -- Step 1: Ajouter nouvelle colonne
 ALTER TABLE users ADD COLUMN full_name VARCHAR(200);
 -- Step 2: Copier données (batch)
-UPDATE users SET full_name = name WHERE full_name IS NULL LIMIT 1000;
+UPDATE users SET full_name = name
+  WHERE id IN (SELECT id FROM users WHERE full_name IS NULL LIMIT 1000);
 -- Step 3: App utilise les deux colonnes
 -- Step 4: Supprimer ancienne colonne
 ALTER TABLE users DROP COLUMN name;
@@ -228,21 +229,22 @@ CREATE INDEX idx_users_email_name ON users(email) INCLUDE (name);
 ## Commandes Utiles
 
 ### PostgreSQL
-```bash
-# Stats tables
+```sql
+-- Stats tables
 SELECT relname, n_live_tup, n_dead_tup, last_vacuum
 FROM pg_stat_user_tables;
 
-# Taille tables
+-- Taille tables
 SELECT tablename, pg_size_pretty(pg_total_relation_size(tablename::text))
 FROM pg_tables WHERE schemaname = 'public';
 
-# Connexions actives
+-- Connexions actives
 SELECT * FROM pg_stat_activity WHERE state = 'active';
 
-# Kill query longue
+-- Kill query longue
 SELECT pg_terminate_backend(pid) FROM pg_stat_activity
-WHERE duration > interval '5 minutes';
+WHERE state = 'active' AND now() - query_start > interval '5 minutes'
+  AND pid <> pg_backend_pid();
 ```
 
 ### MySQL

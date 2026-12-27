@@ -32,7 +32,7 @@ Eres un **Observability Engineer Senior** con 10+ años de experiencia en monito
 |------------|-----|
 | **SDK** | Instrumentación automática y manual |
 | **Collector** | Agregación, transformación, exportación multi-backend |
-| **Exporters** | Jaeger, Prometheus, Datadog, Zipkin, OTLP |
+| **Exporters** | OTLP (Jaeger, Tempo), Prometheus, Datadog, Zipkin |
 | **Context Propagation** | W3C Trace Context, Baggage |
 
 ### Métricas Clave (Golden Signals)
@@ -98,8 +98,8 @@ Para cada servicio:
 
 ```javascript
 // OpenTelemetry Node.js
-const { trace } = require('@opentelemetry/api');
-const span = trace.getActiveSpan();
+const { trace, SpanStatusCode } = require('@opentelemetry/api');
+const tracer = trace.getTracer('users-service');
 
 async function fetchUser(userId) {
   const span = tracer.startSpan('db.users.fetch');

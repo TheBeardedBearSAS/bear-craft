@@ -6,7 +6,7 @@ context: fork
 
 # Atomic Tasks — Pattern GSD (Get Shit Done)
 
-Pattern inspiré de [gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done) (Lex Christopherson, adopté par Amazon/Google/Shopify/Webflow).
+Pattern inspiré de [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core) (à l’origine `gsd-build/get-shit-done` de Lex Christopherson, archivé).
 
 **Objectif :** combattre le **context rot** (dégradation de la qualité au-delà de ~50% de contexte utilisé) en découpant le travail en tâches atomiques exécutées dans des subagents à contexte frais.
 
@@ -39,7 +39,7 @@ Pour chaque tâche atomique, un plan **court** :
 
 ### 3. Fresh subagent contexts — Contexte neuf à chaque tâche
 
-**Règle fondamentale :** chaque tâche atomique s'exécute dans un **subagent à contexte frais** (via Task tool ou `/clear` entre tâches).
+**Règle fondamentale :** chaque tâche atomique s'exécute dans un **subagent à contexte frais** (via l’outil Agent ou `/clear` entre tâches).
 
 | Raison | Impact |
 |--------|--------|
@@ -101,7 +101,7 @@ Avant de passer à la tâche suivante, **vérifier explicitement** que l'objecti
 
 ## Intégration Bear Craft
 
-- **`/bear-workflow:analyze`** — phase d'analyse BMAD doit produire des tâches atomiques
+- **`/bear-workflow:start`** — la décomposition en tâches doit produire des tâches atomiques
 - **`/bear-common:ralph-run`** — Ralph doit itérer sur des tâches atomiques, une par boucle
 - **Agent tool** — chaque tâche complexe déléguée à un subagent frais
 - **Rule 12 (context-management)** — `/clear` obligatoire entre tâches non liées
@@ -109,12 +109,12 @@ Avant de passer à la tâche suivante, **vérifier explicitement** que l'objecti
 
 ## Ressources
 
-- [gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done)
+- [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core)
 - Rule `.claude/rules/01-workflow-analysis.md`
 - Rule `.claude/rules/12-context-management.md`
-- Command `/bear-common:sub-agents-patterns`
+- Skill `sub-agents-patterns`
 
 ---
 
-**Date de dernière mise à jour :** 2026-04-15
+**Date de dernière mise à jour :** 2026-12-27
 **Version :** 1.0.0

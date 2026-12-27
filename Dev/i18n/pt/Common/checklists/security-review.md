@@ -1,8 +1,8 @@
 # Checklist de Revisão de Segurança
 
-## OWASP Top 10 (2021)
+## OWASP Top 10 (2025)
 
-### A01:2021 - Controle de Acesso Quebrado
+### A01:2025 - Broken Access Control
 
 - [ ] Verificação de autorização em cada endpoint
 - [ ] Sem acesso direto a objetos por ID sem verificação
@@ -10,17 +10,39 @@
 - [ ] Tokens JWT validados no servidor
 - [ ] Princípio do menor privilégio aplicado
 - [ ] Não há possibilidade de escalação de privilégio
+- [ ] URLs validadas no servidor
+- [ ] Whitelist de domínios permitidos
+- [ ] Sem acesso a metadados da nuvem
+- [ ] Resolução DNS controlada
 
-### A02:2021 - Falhas Criptográficas
+### A02:2025 - Security Misconfiguration
+
+- [ ] Headers de segurança configurados (CSP, HSTS, X-Frame-Options)
+- [ ] Modo debug desativado em produção
+- [ ] Erros genéricos em produção (sem stack traces)
+- [ ] Permissões de arquivo restritivas
+- [ ] Serviços não utilizados desativados
+
+### A03:2025 - Software Supply Chain Failures
+
+- [ ] Auditoria de dependências realizada (npm audit, safety check)
+- [ ] Sem vulnerabilidades críticas conhecidas
+- [ ] Dependências atualizadas
+- [ ] Fontes de pacotes verificadas
+- [ ] Lockfile presente e atualizado
+- [ ] SBOM gerado a cada build (CycloneDX 1.7 ou SPDX 3)
+- [ ] CI/CD reforçada: branches protegidas, separação de funções, artefatos assinados
+
+### A04:2025 - Cryptographic Failures
 
 - [ ] Dados sensíveis criptografados em repouso
 - [ ] Dados sensíveis criptografados em trânsito (HTTPS)
 - [ ] Algoritmos de criptografia atualizados (sem MD5, SHA1)
 - [ ] Chaves de criptografia armazenadas com segurança
-- [ ] Senhas com hash bcrypt/argon2
+- [ ] Senhas com hash Argon2id (bcrypt apenas como alternativa legacy)
 - [ ] Sem secrets no código-fonte
 
-### A03:2021 - Injeção
+### A05:2025 - Injection
 
 - [ ] Queries SQL parametrizadas (prepared statements)
 - [ ] Validação e sanitização de entrada
@@ -29,41 +51,23 @@
 - [ ] LDAP/XML/OS injection verificado
 - [ ] Headers HTTP sanitizados
 
-### A04:2021 - Design Inseguro
+### A06:2025 - Insecure Design
 
 - [ ] Modelagem de ameaças realizada
 - [ ] Rate limiting implementado
 - [ ] Limites de recursos definidos
-- [ ] Falhar com segurança (sem dados expostos em erro)
 - [ ] Defesa em profundidade aplicada
 
-### A05:2021 - Configuração Incorreta de Segurança
+### A07:2025 - Authentication Failures
 
-- [ ] Headers de segurança configurados (CSP, HSTS, X-Frame-Options)
-- [ ] Modo debug desativado em produção
-- [ ] Erros genéricos em produção (sem stack traces)
-- [ ] Permissões de arquivo restritivas
-- [ ] Serviços não utilizados desativados
-- [ ] Versões de dependências atualizadas
-
-### A06:2021 - Componentes Vulneráveis
-
-- [ ] Auditoria de dependências realizada (npm audit, safety check)
-- [ ] Sem vulnerabilidades críticas conhecidas
-- [ ] Dependências atualizadas
-- [ ] Fontes de pacotes verificadas
-- [ ] Lockfile presente e atualizado
-
-### A07:2021 - Falhas de Autenticação
-
-- [ ] Política de senha robusta (12+ chars, complexidade)
+- [ ] Política de senhas: mínimo de 15 caracteres (8 com MFA), sem regras de composição, lista de bloqueio de senhas comprometidas
 - [ ] Proteção contra brute force
 - [ ] MFA disponível/obrigatório para admins
 - [ ] Sessão invalidada após logout
 - [ ] Tokens com expiração razoável
 - [ ] Sem credenciais padrão
 
-### A08:2021 - Falhas de Integridade de Software e Dados
+### A08:2025 - Software or Data Integrity Failures
 
 - [ ] Integridade do pipeline CI/CD verificada
 - [ ] Assinaturas de pacotes verificadas
@@ -71,7 +75,7 @@
 - [ ] SRI (Subresource Integrity) para CDNs
 - [ ] Atualizações automáticas seguras
 
-### A09:2021 - Falhas de Log e Monitoramento de Segurança
+### A09:2025 - Security Logging and Alerting Failures
 
 - [ ] Eventos de segurança logados (login, falhas, acessos)
 - [ ] Logs protegidos contra modificação
@@ -79,12 +83,12 @@
 - [ ] Alertas em eventos suspeitos
 - [ ] Retenção de logs conforme
 
-### A10:2021 - Server-Side Request Forgery (SSRF)
+### A10:2025 - Mishandling of Exceptional Conditions
 
-- [ ] URLs validadas no servidor
-- [ ] Whitelist de domínios permitidos
-- [ ] Sem acesso a metadados da nuvem
-- [ ] Resolução DNS controlada
+- [ ] Falhar com segurança (sem dados expostos em erro)
+- [ ] Erros tratados onde ocorrem, handler global de exceções como rede de segurança
+- [ ] Transação revertida em caso de erro (fail closed)
+- [ ] Entradas e estados anormais testados
 
 ---
 

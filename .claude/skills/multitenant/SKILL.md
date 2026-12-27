@@ -22,7 +22,7 @@ Servir plusieurs clients (tenants) sur la même base de code avec **isolation st
 
 1. **`tenant_id` propagé à chaque requête** (AsyncLocalStorage / SecurityContext / middleware).
 2. **PostgreSQL Row-Level Security (RLS) activée et forcée (`FORCE`) sur TOUTES les tables.** Filet de sécurité contre un oubli applicatif.
-3. **Tests d'isolation obligatoires.** Tenant A ne doit jamais lire/écrire les données de B — y compris via tri, requête nuée, agrégat.
+3. **Tests d'isolation obligatoires.** Tenant A ne doit jamais lire/écrire les données de B — y compris via tri, requête imbriquée, agrégat.
 4. **Audit trail isolé par tenant.** Pas de log multi-tenant cross-référencé sans permission explicite.
 5. **Field-level encryption** sur PII / secrets sensibles (Halite PHP, Eloquent Casts, libsodium).
 

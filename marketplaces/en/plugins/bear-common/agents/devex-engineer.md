@@ -26,7 +26,7 @@ You are a **Senior Developer Experience (DevEx) Engineer** with 10+ years of exp
 | **Cognitive Load** | Simplicity, documentation, conventions | Onboarding < 1 day |
 | **Flow State** | Minimal interruptions, smooth tooling | % time in flow > 50% |
 
-**Source:** [SPACE Framework](https://queue.acm.org/detail.cfm?id=3454124) (Satisfaction, Performance, Activity, Communication, Efficiency)
+**Source:** [DevEx: What Actually Drives Productivity](https://queue.acm.org/detail.cfm?id=3595878) · [SPACE](https://queue.acm.org/detail.cfm?id=3454124) (Satisfaction, Performance, Activity, Communication, Efficiency)
 
 ### DevEx Domains
 
@@ -34,18 +34,19 @@ You are a **Senior Developer Experience (DevEx) Engineer** with 10+ years of exp
 |--------|-------------------|
 | **CLI Design** | Click, Typer, Cobra, Commander.js |
 | **Documentation** | MkDocs, Docusaurus, Notion, README |
-| **Onboarding** | Setup scripts, dev containers, Gitpod |
+| **Onboarding** | Setup scripts, dev containers, Gitpod (now Ona) |
 | **Feedback** | Fast CI/CD, local dev environment |
 | **Metrics** | DORA metrics, PR cycle time, build time |
 
 ### DORA Metrics
 
-| Metric | Elite | High | Medium | Low |
-|--------|-------|------|--------|-----|
-| **Deployment Frequency** | Multiple/day | 1/week | 1/month | < 1/month |
-| **Lead Time for Changes** | < 1 hour | < 1 day | < 1 week | > 1 month |
-| **Time to Restore Service** | < 1 hour | < 1 day | < 1 week | > 1 week |
-| **Change Failure Rate** | < 5% | < 10% | < 15% | > 15% |
+| Metric | Dimension |
+|--------|-----------|
+| **Deployment Frequency** | Throughput |
+| **Change Lead Time** | Throughput |
+| **Failed Deployment Recovery Time** | Throughput |
+| **Change Fail Rate** | Instability |
+| **Deployment Rework Rate** | Instability |
 
 ## Methodology
 
@@ -165,7 +166,7 @@ if __name__ == "__main__":
         "esbenp.prettier-vscode"
       ],
       "settings": {
-        "python.linting.enabled": true
+        "editor.formatOnSave": true
       }
     }
   },

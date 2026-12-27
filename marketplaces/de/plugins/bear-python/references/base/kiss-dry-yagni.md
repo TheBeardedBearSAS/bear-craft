@@ -30,7 +30,7 @@ Der einfachste Code ist oft der beste Code.
 ### KISS-Regeln
 
 1. **Kurze Methoden:** Ziel < 10 Zeilen, harte Grenze 20 Zeilen pro Methode
-2. **Zyklomatische Komplexität:** Maximal 10 pro Methode
+2. **Zyklomatische Komplexität:** Maximal 10 pro Methode (kognitive Komplexität: Ziel < 7, Grenze 10)
 3. **Einrückungstiefe:** Maximal 3 Ebenen
 4. **Parameter:** Maximal 4 Parameter pro Methode
 5. **Klassen:** Maximal 200 Zeilen pro Klasse
@@ -413,6 +413,6 @@ class ConcreteRepository         // Infrastructure
 
 ---
 
-**Datum der letzten Aktualisierung:** 2025-01
-**Version:** 1.0.0
+**Datum der letzten Aktualisierung:** 2026-12
+**Version:** 1.1.0
 **Autor:** The Bearded Bear

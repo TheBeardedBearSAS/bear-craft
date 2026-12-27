@@ -30,7 +30,7 @@ The simplest code is often the best code.
 ### KISS Rules
 
 1. **Short methods:** Target < 10 lines, hard limit 20 lines per method
-2. **Cyclomatic complexity:** Maximum 10 per method
+2. **Cyclomatic complexity:** Maximum 10 per method (cognitive complexity: target < 7, limit 10)
 3. **Indentation depth:** Maximum 3 levels
 4. **Parameters:** Maximum 4 parameters per method
 5. **Classes:** Maximum 200 lines per class
@@ -413,6 +413,6 @@ class ConcreteRepository         // Infrastructure
 
 ---
 
-**Last updated:** 2025-01
-**Version:** 1.0.0
+**Last updated:** 2026-12
+**Version:** 1.1.0
 **Author:** The Bearded Bear

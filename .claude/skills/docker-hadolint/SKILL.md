@@ -16,16 +16,16 @@ context: fork
   Source : https://github.com/docker/compose/releases
 - **Buildx** : >= 0.38.1 (CVE-2026-121541 / CVE-2026-121542 / CVE-2026-93325 : contournement du consentement aux entitlements Bake)  
   Source : https://github.com/docker/buildx/security/advisories
-- **Hadolint** : v2.16.1 (version stable pinnée)  
-  Source : https://github.com/hadolint/hadolint/releases/tag/v2.16.1
+- **Hadolint** : v2.17.0 (version stable pinnée)  
+  Source : https://github.com/hadolint/hadolint/releases/tag/v2.17.0
 
 ## Validation Hadolint
 
-**TOUJOURS utiliser la version pinnée `v2.16.1`** (jamais `latest` ou sans tag).
+**TOUJOURS utiliser la version pinnée `v2.17.0`** (jamais `latest` ou sans tag).
 
 ```bash
 # Validation Dockerfile
-docker run --rm -i hadolint/hadolint:v2.16.1 < Dockerfile
+docker run --rm -i hadolint/hadolint:v2.17.0 < Dockerfile
 
 # Validation via Makefile (recommandé)
 make hadolint
@@ -35,14 +35,20 @@ make hadolint
 
 ### BuildKit Cache Mounts
 ```dockerfile
-RUN --mount=type=cache,target=/var/cache/apk \
-    apk add --no-cache postgresql-dev
+FROM composer:2
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN --mount=type=cache,target=/tmp/cache \
+    composer install --no-dev --no-scripts
 ```
 **Bénéfice** : Réduction temps build de 40-60%  
 **Source** : https://docs.docker.com/build/cache/
 
 ### BuildKit Secrets
 ```dockerfile
+FROM composer:2
+WORKDIR /app
+COPY composer.json composer.lock ./
 RUN --mount=type=secret,id=composer_token \
     COMPOSER_AUTH="$(cat /run/secrets/composer_token)" composer install
 ```
@@ -51,10 +57,12 @@ RUN --mount=type=secret,id=composer_token \
 
 ### Multi-Stage Builds
 ```dockerfile
-FROM php:8.4-fpm-alpine AS builder
-RUN composer install
+FROM composer:2 AS builder
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts
 
-FROM php:8.4-fpm-alpine AS runtime
+FROM php:8.5-fpm-alpine AS runtime
 COPY --from=builder /app /app
 ```
 **Bénéfice** : Réduction taille image de 60-97%  

@@ -174,7 +174,7 @@ Leader d'Audit (opus) — coordonne via TaskCreate/SendMessage
 4. Les workers écrivent les résultats uniquement dans leur répertoire isolé
 
 **Contexte lean par worker (A4)** : Chaque worker ne reçoit que la référence technologique de son stack. Ne PAS charger le contexte de toutes les technologies.
-- Worker Symfony → `@.claude/references/symfony/CLAUDE.md` uniquement
+- Worker Symfony → `@.claude/references/symfony/` uniquement
 - Worker React → `@.claude/references/react/` uniquement
 - Worker Python → `@.claude/references/python/` uniquement
 - etc.

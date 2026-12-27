@@ -89,7 +89,7 @@ Après la phase brainstorm, produire **une page** (max) avec :
 
 ## Intégration Bear Craft
 
-- **`/bear-workflow:analyze`** — phase d'analyse BMAD commence par ce skill
+- **`/bear-workflow:plan --research`** — la recherche préalable commence par ce skill
 - **`/bear-workflow:plan`** — PRD doit répondre aux 5 familles de questions
 - **Agent `@product-owner`** — peut conduire le brainstorm avec le demandeur
 - **Skill `atomic-tasks`** — l'output du brainstorm se découpe en tâches atomiques
@@ -119,5 +119,5 @@ Why 5: Pourquoi ? → Pas de checklist PR pour les migrations
 
 ---
 
-**Date de dernière mise à jour :** 2026-04-15
+**Date de dernière mise à jour :** 2026-12-27
 **Version :** 1.0.0

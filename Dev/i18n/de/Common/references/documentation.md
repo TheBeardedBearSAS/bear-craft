@@ -306,7 +306,7 @@ paths:
             type: integer
             default: 1
       responses:
-        200:
+        '200':
           description: Success
           content:
             application/json:
@@ -322,7 +322,7 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateUser'
       responses:
-        201:
+        '201':
           description: Created
 
 components:
@@ -333,6 +333,19 @@ components:
         id:
           type: string
           format: uuid
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+    UserList:
+      type: array
+      items:
+        $ref: '#/components/schemas/User'
+    CreateUser:
+      type: object
+      required: [email, name]
+      properties:
         email:
           type: string
           format: email
@@ -533,7 +546,7 @@ flowchart TD
 
 | Tool | Verwendung |
 |------|-----------|
-| **MkDocs** | Dokumentations-Website |
+| **Docusaurus** / **Zensical** (0.x) | Dokumentationsseite (MkDocs 1.x ohne Release seit August 2024) |
 | **Swagger UI** | API-Dokumentation |
 | **Mermaid** | Diagramme |
 | **ADR Tools** | ADR-Verwaltung |

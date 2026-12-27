@@ -30,7 +30,7 @@ El codigo mas simple es a menudo el mejor codigo.
 ### Reglas KISS
 
 1. **Metodos cortos:** Objetivo < 10 lineas, limite maximo 20 lineas por metodo
-2. **Complejidad ciclomatica:** Maximo 10 por metodo
+2. **Complejidad ciclomatica:** Maximo 10 por metodo (complejidad cognitiva: objetivo < 7, límite 10)
 3. **Profundidad de indentacion:** Maximo 3 niveles
 4. **Parametros:** Maximo 4 parametros por metodo
 5. **Clases:** Maximo 200 lineas por clase
@@ -413,6 +413,6 @@ class ConcreteRepository         // Infrastructure
 
 ---
 
-**Fecha de ultima actualizacion:** 2025-01
-**Version:** 1.0.0
+**Fecha de ultima actualizacion:** 2026-12
+**Version:** 1.1.0
 **Autor:** The Bearded Bear

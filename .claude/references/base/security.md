@@ -8,7 +8,7 @@ La securite est une **priorite absolue**. Ce document presente les principes gen
 
 **References:**
 - **OWASP Top 10:2025** (publie novembre 2025)
-- CWE/SANS Top 25
+- CWE Top 25
 - SLSA 1.2
 
 ---
@@ -78,7 +78,7 @@ RISQUE
 - Artefacts non signes
 
 PROTECTION
-- SLSA 1.2 niveaux 1-3 (sources verifiables, builds reproductibles, provenance)
+- SLSA 1.2 Build L1-L3 (provenance, signée par une plateforme hébergée, builds isolés)
 - SBOM automatique (SPDX 3 ou CycloneDX 1.7) a chaque build
 - Sigstore keyless signing (cosign) pour artefacts et images
 - Dependabot / Renovate avec scan CVE (Trivy, Grype)
@@ -93,7 +93,7 @@ RISQUE
 - Donnees sensibles en clair
 - Algorithmes obsoletes (MD5, SHA1, bcrypt en nouveau code)
 - Cles dans le code source
-- JWT avec algorithme faible (HS256, RS256)
+- JWT sans algorithme fixé côté vérifieur (`alg` lu dans le token) ou HS256 avec secret faible
 
 PROTECTION
 - Chiffrer les donnees sensibles au repos
@@ -250,7 +250,7 @@ Preferer VALIDATION (rejeter) a SANITIZATION (transformer)
 ### Mots de passe
 
 ```
-Regles NIST SP 800-63B-4 (2024) + OWASP Authentication Cheat Sheet:
+Regles NIST SP 800-63B-4 (2025) + OWASP Authentication Cheat Sheet:
 - Minimum 15 caracteres si mot de passe seul facteur (NIST SP 800-63B-4 SHALL) ; 8 s'il n'est utilise qu'au sein d'un MFA ; accepter au moins 64 caracteres (SHOULD)
 - PAS de regles de complexite obligatoires — NIST 800-63B-4 les interdit (SHALL NOT ; elles produisent 'P@ssw0rd!' plutot que des phrases fortes)
 - Autoriser tous les caracteres imprimables (ASCII + Unicode), encourager les passphrases
@@ -465,7 +465,7 @@ Cross-Origin-Embedder-Policy: require-corp
 Cross-Origin-Resource-Policy: same-origin
 ```
 
-Source : [HTTP Security Headers 2026](https://thibautprobst.fr/en/posts/http-security-headers/)
+Sources : [OWASP Secure Headers Project](https://owasp.org/www-project-secure-headers/), [MDN HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers)
 
 ### Content-Security-Policy (CSP) Level 3
 
@@ -502,8 +502,8 @@ Content-Security-Policy:
 | Niveau | Exigences | Impact |
 |--------|-----------|--------|
 | **Niveau 1** | Provenance documentee du build | Tracabilite basique |
-| **Niveau 2** | Build sur plateforme verifiable, signe | Resistance aux compromissions internes |
-| **Niveau 3** | Build reproductible, infrastructure durcie | Resistance aux compromissions de la plateforme |
+| **Niveau 2** | Plateforme de build hébergée, provenance signée | Résistance aux altérations après le build |
+| **Niveau 3** | Builds isolés, clés de signature inaccessibles aux étapes de build | Résistance aux altérations pendant le build |
 
 **Source Track (SLSA 1.2, statut Approved) :** la 1.2 ajoute au Build Track un Source Track (https://slsa.dev/spec/v1.2/source-requirements) avec 4 niveaux : L1 versionné, L2 historique et provenance, L3 contrôles techniques continus, L4 revue à deux personnes ; il s'accompagne de Source Verification Summary Attestations.
 
@@ -671,7 +671,7 @@ Utiliser les hooks Claude Code pour bloquer les patterns dangereux:
 | CVE-2026-88968 | High | v2.1.251 | TOCTOU de l'outil Edit (GHSA-5xjx-9qx6-jcrv) |
 | CVE-2026-103012 | Low | v2.1.260 | Managed settings non appliques avec une cle API stockee (GHSA-gfvf-j8jh-jxxw) |
 
-> **Recommandation:** Toujours utiliser Claude Code v2.1.325+ (plancher securite, voir `.claude/COMPATIBILITY.md`) lorsque des serveurs MCP ou plugins sont utilises avec des hooks.
+> **Recommandation:** Toujours utiliser Claude Code v2.1.353+ (plancher securite, voir `.claude/COMPATIBILITY.md`) lorsque des serveurs MCP ou plugins sont utilises avec des hooks.
 
 ### CLAUDE.md vs Hooks
 
@@ -742,7 +742,7 @@ Utiliser les hooks Claude Code pour bloquer les patterns dangereux:
 - **OWASP Password Storage Cheat Sheet:** [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 - **RFC 9449 DPoP:** [datatracker.ietf.org](https://datatracker.ietf.org/doc/html/rfc9449)
 - **RFC 8725 JWT BCP:** [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc8725)
-- **HTTP Security Headers 2026:** [thibautprobst.fr](https://thibautprobst.fr/en/posts/http-security-headers/)
+- **OWASP Secure Headers:** [owasp.org](https://owasp.org/www-project-secure-headers/)
 - **SLSA 1.2 / CycloneDX:** [slsa.dev](https://slsa.dev/spec/v1.2/), [cyclonedx.org](https://cyclonedx.org/specification/overview/)
 
 ---

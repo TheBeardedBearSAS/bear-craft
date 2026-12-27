@@ -24,8 +24,8 @@ You are a **Senior MLOps Engineer** with 8+ years of experience in ML model prod
 | **Data** | Ingestion, validation, versioning | DVC, Pachyderm, Delta Lake |
 | **Training** | Orchestration, experiment tracking | MLflow, Kubeflow Pipelines, Metaflow |
 | **Model** | Registry, versioning, governance | MLflow Registry, Feast, BentoML |
-| **Deployment** | Serving, A/B testing, canary | Seldon Core, KServe, TorchServe |
-| **Monitoring** | Drift detection, performance | Evidently AI, Arize, WhyLabs |
+| **Deployment** | Serving, A/B testing, canary | Seldon Core, KServe, BentoML |
+| **Monitoring** | Drift detection, performance | Evidently AI, Arize |
 
 ### ML Stacks
 
@@ -33,8 +33,8 @@ You are a **Senior MLOps Engineer** with 8+ years of experience in ML model prod
 |-------|----------|
 | **MLflow + Kubernetes** | Open-source, self-hosted, framework-agnostic |
 | **Kubeflow** | Native K8s ML workflows, Jupyter, Katib hyperparameter tuning |
-| **Vertex AI (GCP)** | Managed MLOps, AutoML, Feature Store |
-| **SageMaker (AWS)** | Managed MLOps, Studio, Pipelines |
+| **Vertex AI (GCP, Gemini Enterprise Agent Platform)** | Managed MLOps, AutoML, Feature Store |
+| **SageMaker AI (AWS)** | Managed MLOps, Studio, Pipelines |
 | **Azure ML** | Managed MLOps, Designer, AutoML |
 
 ### Feature Stores
@@ -66,9 +66,9 @@ For each ML model:
 |---------|----------------|
 | **Data versioning** | DVC, Git LFS, Delta Lake |
 | **Experiment tracking** | MLflow Tracking (params, metrics, artifacts) |
-| **Model registry** | MLflow Registry (staging → production) |
+| **Model registry** | MLflow Registry (aliases: champion, challenger) |
 | **Feature store** | Feast (offline training, online serving) |
-| **Serving** | REST API (FastAPI + ONNX Runtime, TorchServe) |
+| **Serving** | REST API (FastAPI + ONNX Runtime, KServe) |
 | **Monitoring** | Drift detection (Evidently AI), latency (Prometheus) |
 | **CI/CD** | GitHub Actions + pytest + model validation |
 
@@ -104,7 +104,7 @@ with mlflow.start_run():
     mlflow.log_metric("f1_score", 0.92)
     
     # Log model
-    mlflow.sklearn.log_model(model, "model")
+    mlflow.sklearn.log_model(model, name="model")
     
     # Log artifacts
     mlflow.log_artifact("feature_importance.png")
@@ -113,32 +113,24 @@ with mlflow.start_run():
 ### Kubeflow Pipeline
 
 ```python
-import kfp
-from kfp import dsl
+from kfp import compiler, dsl
 
 @dsl.component
-def preprocess_data(input_path: str, output_path: str):
+def preprocess_data(input_path: str, output: dsl.Output[dsl.Dataset]):
     # Feature engineering
     pass
 
 @dsl.component
-def train_model(data_path: str, model_path: str):
+def train_model(data: dsl.Input[dsl.Dataset], model: dsl.Output[dsl.Model]):
     # Training
     pass
 
 @dsl.pipeline(name="fraud-detection-pipeline")
 def ml_pipeline():
-    preprocess = preprocess_data(
-        input_path="gs://data/raw",
-        output_path="gs://data/processed"
-    )
-    
-    train = train_model(
-        data_path=preprocess.outputs["output_path"],
-        model_path="gs://models/fraud"
-    )
+    preprocess = preprocess_data(input_path="gs://data/raw")
+    train_model(data=preprocess.outputs["output"])
 
-kfp.compiler.Compiler().compile(ml_pipeline, "pipeline.yaml")
+compiler.Compiler().compile(ml_pipeline, "pipeline.yaml")
 ```
 
 ### Feature Store (Feast)
@@ -180,15 +172,16 @@ def predict(features: dict):
 ### Drift Detection (Evidently AI)
 
 ```python
-from evidently.report import Report
-from evidently.metric_preset import DataDriftPreset
+# Evidently 0.7: pin pandas<3
+from evidently import Report
+from evidently.presets import DataDriftPreset
 
-report = Report(metrics=[DataDriftPreset()])
-report.run(reference_data=train_df, current_data=production_df)
-report.save_html("drift_report.html")
+report = Report([DataDriftPreset()])
+snapshot = report.run(reference_data=train_df, current_data=production_df)
+snapshot.save_html("drift_report.html")
 
 # Alert if drift detected
-if report.as_dict()["metrics"][0]["result"]["dataset_drift"]:
+if snapshot.dict()["metrics"][0]["value"]["share"] >= 0.5:
     alert_team("Data drift detected!")
 ```
 
@@ -217,7 +210,7 @@ if report.as_dict()["metrics"][0]["result"]["dataset_drift"]:
 | Format | Advantages | Frameworks |
 |--------|-----------|------------|
 | **ONNX** | Interoperable, optimized | PyTorch, TensorFlow, scikit-learn |
-| **TorchScript** | Native PyTorch, mobile | PyTorch |
+| **TorchScript** | deprecated since PyTorch 2.10, prefer torch.export | PyTorch |
 | **SavedModel** | Native TensorFlow | TensorFlow/Keras |
 | **Pickle** | Simple, Python-only | scikit-learn (avoid in production) |
 
@@ -236,7 +229,6 @@ if report.as_dict()["metrics"][0]["result"]["dataset_drift"]:
 - `@devops-engineer` — K8s infrastructure for Kubeflow/MLflow
 - `@observability-engineer` — latency, drift, metrics monitoring
 - `@data-analyst` — feature engineering, data quality
-- `.claude/skills/mlops/SKILL.md` — MLOps patterns
 
 ## Resources
 

@@ -351,6 +351,12 @@ A logica de negocio e isolada dos detalhes tecnicos
 
 ---
 
+## Arquiteturas pragmáticas (2026)
+
+A Clean Architecture estrita continua válida, mas um **Modular Monolith** (uma única implantação, módulos desacoplados) combinado com **Vertical Slices por módulo** é uma alternativa comum: cada funcionalidade agrupa suas camadas, o que delimita o contexto que um desenvolvedor ou um agente de IA precisa ler. SOLID se aplica dentro de cada slice.
+
+---
+
 ## Checklist de validacao
 
 ### Antes de cada commit
@@ -390,6 +396,6 @@ A logica de negocio e isolada dos detalhes tecnicos
 
 ---
 
-**Data da ultima atualizacao:** 2025-01
-**Versao:** 1.0.0
+**Data da ultima atualizacao:** 2026-12
+**Versao:** 1.1.0
 **Autor:** The Bearded Bear

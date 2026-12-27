@@ -118,7 +118,7 @@ Ce n'est qu'**après** qu'on rentre dans le TDD (Red/Green/Refactor).
 - **`/bear-workflow:design`** — utilise ce skill par défaut
 - **Agent `@tech-lead`** — peut produire l'output Architect
 - **ADR formel** : voir `/bear-common:architecture-decision`
-- **Rule 04 SOLID** + **Rule 17 CQRS** + **Rule 14 Multitenant** — consulter selon contexte
+- **Rule 04 SOLID** + **Rule 21 CQRS** + **Rule 14 Multitenant** — consulter selon contexte
 
 ## Ressources
 
@@ -129,5 +129,5 @@ Ce n'est qu'**après** qu'on rentre dans le TDD (Red/Green/Refactor).
 
 ---
 
-**Date de dernière mise à jour :** 2026-04-15
+**Date de dernière mise à jour :** 2026-12-27
 **Version :** 1.0.0

@@ -29,7 +29,6 @@ Eres un **Auditor de Rendimiento Senior** con más de 12 años de experiencia en
 | Métrica | Umbral Bueno | Descripción |
 |----------|-----------|-------------|
 | LCP | < 2.5s | Largest Contentful Paint |
-| FID | < 100ms | First Input Delay |
 | CLS | < 0.1 | Cumulative Layout Shift |
 | INP | < 200ms | Interaction to Next Paint |
 | TTFB | < 800ms | Time to First Byte |
@@ -73,9 +72,9 @@ Eres un **Auditor de Rendimiento Senior** con más de 12 años de experiencia en
 
 ```sql
 -- Identificar consultas lentas (PostgreSQL)
-SELECT query, calls, mean_time, total_time
+SELECT query, calls, mean_exec_time, total_exec_time
 FROM pg_stat_statements
-ORDER BY mean_time DESC
+ORDER BY mean_exec_time DESC
 LIMIT 10;
 
 -- Analizar una consulta
@@ -83,7 +82,7 @@ EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT)
 SELECT * FROM orders WHERE user_id = 123;
 
 -- Índices faltantes
-SELECT schemaname, tablename,
+SELECT schemaname, relname,
        seq_scan, seq_tup_read,
        idx_scan, idx_tup_fetch
 FROM pg_stat_user_tables
@@ -131,17 +130,15 @@ foreach ($users as $user) {
 
 ### Connection Pooling
 
-```yaml
-# doctrine.yaml
-doctrine:
-    dbal:
-        connections:
-            default:
-                # Pool de conexiones
-                options:
-                    # PostgreSQL
-                    'pdo_pgsql.pool.min_size': 5
-                    'pdo_pgsql.pool.max_size': 20
+```ini
+; pgbouncer.ini — PDO pgsql no tiene pool integrado: usar PgBouncer
+[databases]
+app = host=db port=5432 dbname=app
+
+[pgbouncer]
+pool_mode = transaction
+default_pool_size = 20
+min_pool_size = 5
 ```
 
 ## Optimizaciones Frontend
@@ -291,13 +288,13 @@ k6 run load-test.js
 // Performance API
 const timing = performance.getEntriesByType('navigation')[0];
 console.log('TTFB:', timing.responseStart - timing.requestStart);
-console.log('DOM Load:', timing.domContentLoadedEventEnd - timing.navigationStart);
+console.log('DOM Load:', timing.domContentLoadedEventEnd - timing.startTime);
 
 // Core Web Vitals
-import { getLCP, getFID, getCLS } from 'web-vitals';
-getLCP(console.log);
-getFID(console.log);
-getCLS(console.log);
+import { onLCP, onINP, onCLS } from 'web-vitals';
+onLCP(console.log);
+onINP(console.log);
+onCLS(console.log);
 ```
 
 ### Móvil
@@ -308,7 +305,6 @@ flutter run --profile
 flutter analyze --watch
 
 # DevTools
-flutter pub global activate devtools
 dart devtools
 ```
 
@@ -324,7 +320,7 @@ dart devtools
 
 ### Frontend
 - [ ] LCP < 2.5s
-- [ ] FID < 100ms
+- [ ] INP < 200ms
 - [ ] CLS < 0.1
 - [ ] Bundle < 200KB (gzipped)
 - [ ] Imágenes optimizadas (WebP/AVIF)

@@ -24,7 +24,7 @@ Principes universels de testing pour toutes les technologies du framework Bear-C
 | **PHP/Laravel/Symfony** | **Pest 5** (PHPUnit 13, PHP 8.4+, Browser Testing) | Playwright via Pest | **Infection** ou `pest --mutate` (intégré à Pest) |
 | **Python** | **pytest 9.x** + **Ruff 0.17+** | **Playwright** | **Mutmut** |
 | **Flutter** | **flutter_test** + **bloc_test 10+** | **Patrol 4** | — (aucun outil intégré) |
-| **React Native** | **RNTL 14** + **Jest** | **Maestro** (ou Detox) | **Stryker** |
+| **React Native** | **RNTL 14** + **Jest** | **Maestro** (ou Detox, RN ≤ 0.84) | **Stryker** |
 
 **Sources :** [Vitest Browser Mode](https://vitest.dev/guide/browser/), [Pest 5 Upgrade Guide](https://v5.pestphp.com/docs/upgrade-guide), [Stryker Mutator](https://stryker-mutator.io/)
 
@@ -32,7 +32,7 @@ Principes universels de testing pour toutes les technologies du framework Bear-C
 
 ### Vitest 5 — Browser Mode stable
 
-Abandonner JSDOM lourd. Chromium/Firefox/WebKit natifs.
+Abandonner JSDOM lourd. Chromium/Firefox/WebKit natifs. Prérequis : Node ^22.12, ^24 ou >= 26, Vite >= 6.4.
 
 ```typescript
 // vitest.config.ts
@@ -80,7 +80,7 @@ Générer des tests à partir de propriétés invariantes.
 
 ```typescript
 // fast-check (JS/TS)
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 test('sorting preserves all elements', () => {
   fc.assert(
@@ -146,7 +146,7 @@ export default defineConfig({
 | PHP/Symfony | **Behat** 4.x |
 | Python | **pytest-bdd** |
 
-Pour l'E2E mobile, **Maestro** (flows YAML) couvre React Native, Flutter et natif ; **Patrol** (Flutter) et **Detox** (React Native) restent des alternatives intégrées à leur framework.
+Pour l'E2E mobile, **Maestro** (flows YAML) couvre React Native, Flutter et natif ; **Patrol** (Flutter) et **Detox** (React Native, support officiel limité à 0.77–0.84) restent des alternatives intégrées à leur framework.
 
 ---
 
