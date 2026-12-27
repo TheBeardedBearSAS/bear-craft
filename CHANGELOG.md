@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.3.2] - 2026-12-27
+
+> Patch release: translations shipped in the right language, and examples executed for real. No breaking change. Run `bear-craft update` to refresh an installed project.
+
+### Security
+
+- **Ansible**: the documented SSH options accepted an unknown host (`accept-new`). It is now refused.
+- **OpenTofu**: the example policy did not report an unencrypted RDS instance.
+- **Symfony checklists**: PHPStan level 10, `sodium` hasher (Argon2id; `auto` gives bcrypt), password length and blocklist instead of complexity rules.
+
+### Added
+
+- **Mobile examples (iOS)** workflow: builds the Flutter, React Native and Tauri examples taken from the documentation and opens them in a simulator.
+- Tests on the language of every shipped folder, and on the headings and code blocks of every translation.
+
+### Changed
+
+- **Minimum Claude Code version: 2.1.352**, the version of the `stable` channel (2.1.353 stays recommended).
+- The Python and Flutter rules of the French version, more complete, are now in the 5 languages.
+
+### Fixed
+
+- **About 200 files installed in the wrong language**, mostly French inside the English and Portuguese versions and the shared base layer. Missing accents are restored in French, Spanish, German and Portuguese.
+- **Kubernetes**: refused connections during a FrankenPHP rollout, `kubectl debug` in restricted namespaces, Loki and OpenTelemetry ports, `PrometheusRule` ignored for want of a label, incomplete `Rollout`.
+- **Coolify** installation URL and backup filter; **Molecule** role path; **Ansible** vault identity.
+- **React Native** native module (package registration, types, missing import) and Reanimated installation; **Tauri** command never registered.
+- **WordPress** CI without dependencies nor build, **Paperclip** scaffolding commands, **Rust** build command, **Vercel** tests published with `api/`.
+- **`research-assistant`** could not call Context7, and **`uiux-orchestrator`** had no Bash in English.
+
 ## [11.3.1] - 2026-12-27
 
 > Patch release: result of a full freshness audit of the 17 stacks, the infrastructure tools and the shared rules. No breaking change. Run `bear-craft update` to refresh an installed project.

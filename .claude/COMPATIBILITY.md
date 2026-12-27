@@ -1,4 +1,4 @@
-# Claude Code Compatibility — Bear Craft v11.3.1
+# Claude Code Compatibility — Bear Craft v11.3.2
 
 **Minimum Version:** 2.1.352 (elevated from 2.1.97 — see [security advisories 2026](#security-advisories-2026--why-the-minimum-is-21352))
 **Recommended Version:** 2.1.353 (Opus 5.5 / Sonnet 5.5 / Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting`, Fable 5.2, correctifs permissions/OAuth MCP 2.1.321)
