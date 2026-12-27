@@ -55,6 +55,7 @@ ANÁLISIS DE FIREWALLS
 | Todos los servidores tienen firewalls | {sí/no} | {servidores desprotegidos} |
 | SSH restringido a IPs conocidas | {sí/no} | {¿abierto a 0.0.0.0/0?} |
 | Puertos de BD solo privados | {sí/no} | {puertos expuestos} |
+| Firewall de host en la red privada | {sí/no} | {reglas ufw/nftables} |
 | Selectores de etiquetas usados | {sí/no} | {estático vs dinámico} |
 | Denegar por defecto | {sí/no} | {reglas demasiado permisivas} |
 | Reglas IPv6 coinciden con IPv4 | {sí/no} | {reglas faltantes} |
@@ -124,7 +125,7 @@ TLS Y CERTIFICADOS
 | Certificados gestionados | {sí/no} | {auto-renovación} |
 | Redirección HTTP a HTTPS | {sí/no} | {configurado} |
 | Expiración de certificado | {ok/advertencia} | {días restantes} |
-| Tráfico interno cifrado | {sí/no/red-privada} | {método} |
+| Tráfico interno cifrado | {sí/no} | {método} |
 ```
 
 ### Paso 7: Informe Final

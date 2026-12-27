@@ -78,13 +78,16 @@ terraform {
     }
   }
 }
+```
 
-# AWS KMS encryption
+```hcl
+# AWS KMS encryption (em vez de PBKDF2: um único bloco encryption por módulo)
 terraform {
   encryption {
     key_provider "aws_kms" "default" {
       kms_key_id = "arn:aws:kms:eu-west-1:123456789:key/abc-def"
       region     = "eu-west-1"
+      key_spec   = "AES_256"
     }
 
     method "aes_gcm" "default" {
@@ -159,6 +162,7 @@ deny contains msg if {
 # GitHub Actions with OIDC (no long-lived credentials)
 jobs:
   plan:
+    runs-on: ubuntu-latest
     permissions:
       id-token: write
       contents: read
@@ -170,6 +174,7 @@ jobs:
       # Plan role: read-only + state read/write
 
   apply:
+    runs-on: ubuntu-latest
     permissions:
       id-token: write
       contents: read
@@ -192,9 +197,6 @@ trivy config . --format json > trivy-report.json
 
 # Run checkov for compliance
 checkov -d . --framework terraform --output json > checkov-report.json
-
-# Run trivy for IaC scanning
-trivy config . --format json > trivy-report.json
 ```
 
 #### Trilha de Auditoria
@@ -203,11 +205,11 @@ trivy config . --format json > trivy-report.json
 # S3 backend with access logging
 terraform {
   backend "s3" {
-    bucket         = "myorg-tofu-state"
-    key            = "prod/terraform.tfstate"
-    region         = "eu-west-1"
-    use_lockfile   = true  # bloqueio nativo do S3; DynamoDB (dynamodb_table) continua sendo uma opção legada suportada
-    encrypt        = true
+    bucket       = "myorg-tofu-state"
+    key          = "prod/terraform.tfstate"
+    region       = "eu-west-1"
+    use_lockfile = true # bloqueio nativo do S3; DynamoDB (dynamodb_table) continua sendo uma opção legada suportada
+    encrypt      = true
     # Enable access logging on the bucket itself
   }
 }
@@ -215,7 +217,7 @@ terraform {
 # CloudTrail for API audit
 resource "aws_cloudtrail" "infra" {
   name                          = "infra-audit"
-  s3_bucket_name               = aws_s3_bucket.audit.id
+  s3_bucket_name                = aws_s3_bucket.audit.id
   include_global_service_events = true
   is_multi_region_trail         = true
 }

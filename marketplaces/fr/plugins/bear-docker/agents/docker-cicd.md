@@ -271,8 +271,9 @@ build:
     - docker:29-dind
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build --cache-from $CI_REGISTRY_IMAGE:latest -t $IMAGE_TAG .
+    - docker build --build-arg BUILDKIT_INLINE_CACHE=1 --cache-from $CI_REGISTRY_IMAGE:latest -t $IMAGE_TAG -t $CI_REGISTRY_IMAGE:latest .
     - docker push $IMAGE_TAG
+    - '[ "$CI_COMMIT_BRANCH" != "$CI_DEFAULT_BRANCH" ] || docker push $CI_REGISTRY_IMAGE:latest'
 
 scan:
   stage: scan

@@ -109,9 +109,10 @@ FIREWALL DESIGN
 |----------|-----------|----------|------|--------|------------|
 | fw-web | in | TCP | 80,443 | 0.0.0.0/0 | label:role=web |
 | fw-web | in | TCP | 22 | {office-ip}/32 | label:role=web |
-| fw-db | in | TCP | 5432 | 10.0.0.0/8 | label:role=db |
-| fw-db | in | TCP | 22 | 10.0.0.0/8 | label:role=db |
+| fw-db | in | - | - | nenhuma (bloqueia toda a entrada pública) | label:role=db |
 ```
+
+Os Cloud Firewalls não filtram a rede privada. Nos servidores de banco de dados, filtrar com um firewall de host (ufw/nftables): TCP 5432 a partir da sub-rede de aplicação, TCP 22 a partir do bastion. https://docs.hetzner.com/cloud/firewalls/faq/
 
 ### Passo 4: Gerar Comandos hcloud CLI
 

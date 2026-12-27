@@ -151,7 +151,7 @@ RUN build_command
 FROM runtime:version AS runtime
 
 # Crear usuario no-root
-RUN addgroup -g 1000 app && adduser -u 1000 -G app -D app
+RUN addgroup -g 1001 app && adduser -u 1001 -G app -D app
 
 WORKDIR /app
 
@@ -162,7 +162,7 @@ USER app
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
-  CMD wget -q --spider http://localhost:3000/health || exit 1
+  CMD wget -q --spider http://127.0.0.1:3000/health || exit 1
 
 CMD ["./entrypoint"]
 ```
@@ -171,7 +171,7 @@ CMD ["./entrypoint"]
 
 ```bash
 # Build con cache
-docker build --cache-from=registry/image:latest -t image .
+docker build --build-arg BUILDKIT_INLINE_CACHE=1 --cache-from=registry/image:latest -t registry/image:latest .
 
 # Analizar tamaño
 docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"
@@ -181,7 +181,7 @@ docker history image:tag --no-trunc
 
 # Escanear vulnerabilidades
 trivy image image:tag
-docker scout cve image:tag
+docker scout cves image:tag
 
 # Analizar layers interactivamente
 dive image:tag

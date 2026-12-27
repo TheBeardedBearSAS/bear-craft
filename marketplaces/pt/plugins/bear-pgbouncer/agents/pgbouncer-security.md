@@ -216,6 +216,7 @@ listen_port = 6432
 ;; Unix socket para apps locais (mais rapido, mais seguro)
 unix_socket_dir = /var/run/pgbouncer
 unix_socket_mode = 0770
+;; O usuário pgbouncer precisa ser membro deste grupo, ou a inicialização falha (chown)
 unix_socket_group = app
 
 ;; Limites de conexao

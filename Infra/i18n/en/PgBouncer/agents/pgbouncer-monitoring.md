@@ -92,12 +92,6 @@ PGBOUNCER_USER=${3:-pgbouncer_stats}
 
 # Pool utilization
 echo "=== POOL UTILIZATION ==="
-psql -h $PGBOUNCER_HOST -p $PGBOUNCER_PORT -U $PGBOUNCER_USER pgbouncer -t -A -c "
-  SELECT database, user,
-    cl_active, cl_waiting,
-    sv_active, sv_idle, sv_used,
-    maxwait, pool_mode
-  FROM SHOW POOLS;" 2>/dev/null || \
 psql -h $PGBOUNCER_HOST -p $PGBOUNCER_PORT -U $PGBOUNCER_USER pgbouncer -c "SHOW POOLS;"
 
 # Statistics

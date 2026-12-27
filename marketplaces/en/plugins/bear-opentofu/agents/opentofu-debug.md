@@ -51,7 +51,7 @@ tofu state pull > state_backup.json
 
 # Plan analysis
 TF_LOG=DEBUG tofu plan 2> debug.log
-tofu plan -json > plan.json
+tofu plan -out=plan.tfplan && tofu show -json plan.tfplan > plan.json
 ```
 
 ### Phase 2 -- Diagnosis Decision Tree
@@ -159,7 +159,7 @@ tofu refresh
 tofu plan -refresh-only
 
 # Show changes in detail
-tofu plan -json | jq '.resource_changes[]'
+tofu plan -out=plan.tfplan && tofu show -json plan.tfplan | jq '.resource_changes[]'
 ```
 
 ### Phase 4 -- Resolution

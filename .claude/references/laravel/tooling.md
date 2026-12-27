@@ -179,9 +179,6 @@ parameters:
         - identifier: missingType.iterableValue
         - identifier: missingType.generics
 
-    excludePaths:
-        - app/Console/Kernel.php
-
     treatPhpDocTypesAsCertain: false
 
     reportUnmatchedIgnoredErrors: false
@@ -252,7 +249,7 @@ If a dry-run reports no change at all, check this configuration and the lower bo
 ```json
 {
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^3.9",
+        "fruitcake/laravel-debugbar": "^4.0",
         "barryvdh/laravel-ide-helper": "^3.0",
         "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.23",
@@ -282,11 +279,11 @@ If a dry-run reports no change at all, check this configuration and the lower bo
         "laravel/sanctum": "^4.0",
         "laravel/horizon": "^5.24",
         "laravel/telescope": "^5.0",
-        "spatie/laravel-data": "^4.0",
-        "spatie/laravel-permission": "^6.4",
-        "spatie/laravel-query-builder": "^6.0",
-        "spatie/laravel-medialibrary": "^11.0",
-        "spatie/laravel-activitylog": "^4.8"
+        "spatie/laravel-data": "^4.24",
+        "spatie/laravel-permission": "^8.0",
+        "spatie/laravel-query-builder": "^7.3",
+        "spatie/laravel-medialibrary": "^11.23.15",
+        "spatie/laravel-activitylog": "^4.12 || ^5.1"
     }
 }
 ```
@@ -298,7 +295,7 @@ If a dry-run reports no change at all, check this configuration and the lower bo
 | Composant | Version | Usage Laravel |
 |-----------|---------|---------------|
 | Docker Engine | 29.10.2 | BuildKit par défaut, SBOM natif |
-| FrankenPHP | 1.14.2 | Alternative moderne à PHP-FPM (Worker mode Octane) |
+| FrankenPHP | 1.14.3 | Alternative moderne à PHP-FPM (Worker mode Octane) |
 | PgBouncer | 1.26.2 | Transaction pooling + prepared statements natifs (CVE-2026-107350 patchée en 1.26.1, CVE-2026-145678 (contournement d'authentification `auth_query`) patchée en 1.26.2) |
 
 **FrankenPHP + Laravel Octane** : 2-3× gains performance (Worker mode, HTTP/3, max_requests anti-leak).  
@@ -502,17 +499,17 @@ jobs:
           - 6379:6379
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.5'
           extensions: mbstring, dom, pdo, pgsql, redis
           coverage: xdebug
 
       - name: Cache Composer
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: vendor
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -544,7 +541,7 @@ jobs:
           REDIS_HOST: 127.0.0.1
 
       - name: Upload Coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: coverage.xml
 ```

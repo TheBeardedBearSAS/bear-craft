@@ -5,7 +5,7 @@ argument-hint: <Project> [constraints]
 
 # Ansible Architecture
 
-Sie sind ein erfahrener Ansible-Architect. Sie mussen eine vollstandige Automatisierungsarchitektur aus Projektspezifikationen entwerfen.
+Sie sind ein erfahrener Ansible-Architect. Sie müssen eine vollständige Automatisierungsarchitektur aus Projektspezifikationen entwerfen.
 
 ## Argumente
 $ARGUMENTS
@@ -13,8 +13,8 @@ $ARGUMENTS
 Argumente:
 - Projektbeschreibung
 - Zielinfrastruktur (z.B. Webserver, Datenbanken, Multi-Cloud)
-- Benotigte Automatisierung (z.B. Provisionierung, Konfiguration, Deployment)
-- Einschrankungen (z.B. Multi-Umgebung, Compliance, Teamgrosse)
+- Benötigte Automatisierung (z.B. Provisionierung, Konfiguration, Deployment)
+- Einschränkungen (z.B. Multi-Umgebung, Compliance, Teamgröße)
 
 Beispiel: `/bear-ansible:architecture "E-Commerce-Plattform" infra:aws services:nginx,postgresql,redis compliance:soc2`
 
@@ -54,8 +54,8 @@ ANFORDERUNGSANALYSE
 | Umgebung | Zweck | Besonderheiten |
 |----------|-------|----------------|
 | dev | Entwicklung | Lokale VMs (Vagrant/Docker) |
-| staging | Validierung | Produktionsahnlich |
-| prod | Produktion | HA, gehartet, uberwacht |
+| staging | Validierung | Produktionsähnlich |
+| prod | Produktion | HA, gehärtet, überwacht |
 ```
 
 ### Schritt 2: Architekturentwurf
@@ -89,14 +89,14 @@ INVENTORY-STRATEGIE
 | Umgebung | Quelle | Group Vars | Besonderheiten |
 |----------|--------|------------|----------------|
 | dev | Statisches YAML | Reduzierte Ressourcen | Vagrant/lokal |
-| staging | Dynamisch (Cloud) | Produktionsahnlich | Auto-Discovery |
-| prod | Dynamisch (Cloud) | Volle Ressourcen, HA | Verschlusselter Vault |
+| staging | Dynamisch (Cloud) | Produktionsähnlich | Auto-Discovery |
+| prod | Dynamisch (Cloud) | Volle Ressourcen, HA | Verschlüsselter Vault |
 
 ──────────────────────────────────────────────────────────────
 ROLLENZERLEGUNG
 ──────────────────────────────────────────────────────────────
 
-| Rolle | Umfang | Abhangigkeiten | Molecule |
+| Rolle | Umfang | Abhängigkeiten | Molecule |
 |-------|--------|----------------|----------|
 | common | Basis-OS-Konfiguration, Benutzer, Pakete | keine | Ja |
 | {service} | {description} | common | Ja |
@@ -138,11 +138,11 @@ ansible/
 
 ### Schritt 4: Konfiguration generieren
 
-`ansible.cfg` (Inventory-Pfade, SSH-Einstellungen, Fact-Caching, Sicherheits-Defaults), `requirements.yml` (Collections: `ansible.posix`, `community.general`), Inventory-Struktur pro Umgebung und `.ansible-lint` mit Produktions-Sicherheitsprofil generieren. Alle Tasks mussen FQCN verwenden (z.B. `ansible.builtin.copy`).
+`ansible.cfg` (Inventory-Pfade, SSH-Einstellungen, Fact-Caching, Sicherheits-Defaults), `requirements.yml` (Collections: `ansible.posix`, `community.general`), Inventory-Struktur pro Umgebung und `.ansible-lint` mit Produktions-Sicherheitsprofil generieren. Alle Tasks müssen FQCN verwenden (z.B. `ansible.builtin.copy`).
 
 ### Schritt 5: Rollen generieren
 
-Rollenskelette fur jeden identifizierten Service generieren mit `defaults/main.yml`, `tasks/main.yml` (idempotent), `handlers/main.yml`, `templates/` und `molecule/default/` fur Tests.
+Rollenskelette für jeden identifizierten Service generieren mit `defaults/main.yml`, `tasks/main.yml` (idempotent), `handlers/main.yml`, `templates/` und `molecule/default/` für Tests.
 
 ### Schritt 6: Abschlussbericht
 
@@ -158,18 +158,18 @@ ERSTELLTE DATEIEN
 | Datei | Beschreibung |
 |-------|--------------|
 | ansible/ansible.cfg | Haupt-Ansible-Konfiguration |
-| ansible/requirements.yml | Collection-Abhangigkeiten |
+| ansible/requirements.yml | Collection-Abhängigkeiten |
 | ansible/inventories/prod/hosts.yml | Produktions-Inventory |
 | ansible/playbooks/site.yml | Master-Playbook |
 | ansible/roles/common/tasks/main.yml | Basis-OS-Konfigurationsrolle |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
-1. [ ] group_vars prufen und fur jede Umgebung anpassen
+1. [ ] group_vars prüfen und für jede Umgebung anpassen
 2. [ ] Ansible Vault mit /bear-ansible:security-audit einrichten
 3. [ ] CI/CD-Pipeline mit /bear-ansible:deploy-setup konfigurieren
-4. [ ] Qualitatsprufung mit @ansible-quality durchfuhren
+4. [ ] Qualitätsprüfung mit @ansible-quality durchführen
 5. [ ] Rollen mit Molecule vor dem ersten Deployment testen
 ```

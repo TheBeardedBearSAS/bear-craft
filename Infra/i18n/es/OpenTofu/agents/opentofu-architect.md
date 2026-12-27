@@ -140,7 +140,9 @@ Extraer y clarificar:
 
 Producir todas las configuraciones necesarias:
 
-> Notas de compatibilidad de OpenTofu 1.13: WinRM ya no es compatible con los provisioners; la salida de `base64gzip` es equivalente pero ya no idéntica byte a byte; se requiere macOS 13 o superior; 1.13 es la última serie con compilaciones oficiales de 32 bits. Usar 1.13.11: las conexiones `ssh` de los provisioners ahora respetan `bastion_host_key` (GHSA-fcgm-g35j-h6rw, High; corregido en 1.13.11 y 1.12.13). Cambio incompatible: antes se usaba `host_key` para verificar el bastión; si combina `host_key` con un bastión, defina `bastion_host_key`.
+> Notas de compatibilidad de OpenTofu 1.13: WinRM ya no es compatible con los provisioners; la salida de `base64gzip` es equivalente pero ya no idéntica byte a byte; se requiere macOS 13 o superior; 1.13 es la última serie con compilaciones oficiales de 32 bits. Usar 1.13.13: las conexiones `ssh` de los provisioners ahora respetan `bastion_host_key` (GHSA-fcgm-g35j-h6rw, High; corregido en 1.13.11 y 1.12.13). Cambio incompatible: antes se usaba `host_key` para verificar el bastión; si combina `host_key` con un bastión, defina `bastion_host_key`.
+>
+> 1.13.13 y 1.12.15 también corrigen GHSA-3mc8-9hxh-qf8w (moderada): un módulo de terceros podía leer archivos locales arbitrarios durante `tofu init` mediante enlaces simbólicos. Revise los módulos antes de `tofu init` y fíjelos por contenido: `?ref=<SHA del commit>` para Git, `?digest=sha256:...` para OCI (https://github.com/opentofu/opentofu/security/advisories/GHSA-3mc8-9hxh-qf8w).
 
 ```hcl
 # versions.tf
@@ -175,11 +177,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "myorg-tofu-state"
-    key            = "prod/networking/terraform.tfstate"
-    region         = "eu-west-1"
-    use_lockfile   = true  # bloqueo nativo de S3; DynamoDB (dynamodb_table) sigue siendo una opción heredada compatible
-    encrypt        = true
+    bucket       = "myorg-tofu-state"
+    key          = "prod/networking/terraform.tfstate"
+    region       = "eu-west-1"
+    use_lockfile = true # bloqueo nativo de S3; DynamoDB (dynamodb_table) sigue siendo una opción heredada compatible
+    encrypt      = true
   }
 }
 ```

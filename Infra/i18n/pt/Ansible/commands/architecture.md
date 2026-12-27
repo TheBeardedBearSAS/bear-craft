@@ -5,24 +5,24 @@ argument-hint: <Project> [constraints]
 
 # Ansible Architecture
 
-Voce e um arquiteto Ansible senior. Voce deve projetar uma arquitetura completa de automacao a partir das especificacoes do projeto.
+Você é um arquiteto Ansible sênior. Você deve projetar uma arquitetura completa de automação a partir das especificações do projeto.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- Descricao do projeto
+- Descrição do projeto
 - Infraestrutura alvo (ex.: web-servers, databases, multi-cloud)
-- Automacao necessaria (ex.: provisionamento, configuracao, deploy)
-- Restricoes (ex.: multi-env, conformidade, tamanho-da-equipe)
+- Automação necessária (ex.: provisionamento, configuração, deploy)
+- Restrições (ex.: multi-env, conformidade, tamanho-da-equipe)
 
 Exemplo: `/bear-ansible:architecture "Plataforma e-commerce" infra:aws services:nginx,postgresql,redis compliance:soc2`
 
 ## Plan Mode
 
-> **Plan mode e recomendado.** Claude ativa o plan mode para estruturar a abordagem, identificar alvos de infraestrutura e apresentar uma estrategia de automacao antes de gerar playbooks e roles.
+> **Plan mode é recomendado.** Claude ativa o plan mode para estruturar a abordagem, identificar alvos de infraestrutura e apresentar uma estratégia de automação antes de gerar playbooks e roles.
 
-## MISSAO
+## MISSÃO
 
 ### Passo 1: Descoberta
 
@@ -32,37 +32,37 @@ ANSIBLE ARCHITECTURE
 ══════════════════════════════════════════════════════════════
 
 Projeto: {name}
-Descricao: {description}
+Descrição: {description}
 
 ──────────────────────────────────────────────────────────────
-ANALISE DE REQUISITOS
+ANÁLISE DE REQUISITOS
 ──────────────────────────────────────────────────────────────
 
-### Stack Tecnologico
-| Componente | Tecnologia | Versao |
+### Stack Tecnológico
+| Componente | Tecnologia | Versão |
 |-----------|------------|--------|
 | Servidor Web | {tech} | {version} |
 | Banco de Dados | {tech} | {version} |
 | Cache | {tech} | {version} |
 
 ### Hosts Alvo
-| Grupo | SO | Quantidade | Proposito |
+| Grupo | SO | Quantidade | Propósito |
 |-------|----|------------|-----------|
 | {group} | {os} | {count} | {purpose} |
 
 ### Ambientes
-| Env | Proposito | Especificidades |
+| Env | Propósito | Especificidades |
 |-----|-----------|-----------------|
 | dev | Desenvolvimento | VMs locais (Vagrant/Docker) |
-| staging | Validacao | Semelhante a producao |
-| prod | Producao | HA, hardened, monitorado |
+| staging | Validação | Semelhante a produção |
+| prod | Produção | HA, hardened, monitorado |
 ```
 
 ### Passo 2: Design de Arquitetura
 
 ```
 ──────────────────────────────────────────────────────────────
-TOPOLOGIA DE AUTOMACAO
+TOPOLOGIA DE AUTOMAÇÃO
 ──────────────────────────────────────────────────────────────
 
 ┌─────────────────────────────────────────────────────────────┐
@@ -83,22 +83,22 @@ TOPOLOGIA DE AUTOMACAO
 └─────────────────────────────────────────────────────────────┘
 
 ──────────────────────────────────────────────────────────────
-ESTRATEGIA DE INVENTARIO
+ESTRATÉGIA DE INVENTÁRIO
 ──────────────────────────────────────────────────────────────
 
 | Ambiente | Origem | Group Vars | Especificidades |
 |----------|--------|------------|-----------------|
-| dev | YAML Estatico | Recursos reduzidos | Vagrant/local |
-| staging | Dinamico (cloud) | Semelhante a producao | Auto-discovery |
-| prod | Dinamico (cloud) | Recursos completos, HA | Vault criptografado |
+| dev | YAML Estático | Recursos reduzidos | Vagrant/local |
+| staging | Dinâmico (cloud) | Semelhante a produção | Auto-discovery |
+| prod | Dinâmico (cloud) | Recursos completos, HA | Vault criptografado |
 
 ──────────────────────────────────────────────────────────────
-DECOMPOSICAO DE ROLES
+DECOMPOSIÇÃO DE ROLES
 ──────────────────────────────────────────────────────────────
 
-| Role | Escopo | Dependencias | Molecule |
+| Role | Escopo | Dependências | Molecule |
 |------|--------|--------------|----------|
-| common | Configuracao base do SO, usuarios, pacotes | none | Yes |
+| common | Configuração base do SO, usuários, pacotes | none | Yes |
 | {service} | {description} | common | Yes |
 ```
 
@@ -136,15 +136,15 @@ ansible/
     └── requirements.yml
 ```
 
-### Passo 4: Gerar Configuracao
+### Passo 4: Gerar Configuração
 
-Gerar `ansible.cfg` (caminhos de inventario, configuracoes SSH, cache de facts, valores padrao de seguranca), `requirements.yml` (collections: `ansible.posix`, `community.general`), estrutura de inventario por ambiente e `.ansible-lint` com perfil de seguranca para producao. Todas as tasks devem usar FQCN (ex.: `ansible.builtin.copy`).
+Gerar `ansible.cfg` (caminhos de inventário, configurações SSH, cache de facts, valores padrão de segurança), `requirements.yml` (collections: `ansible.posix`, `community.general`), estrutura de inventário por ambiente e `.ansible-lint` com perfil de segurança para produção. Todas as tasks devem usar FQCN (ex.: `ansible.builtin.copy`).
 
 ### Passo 5: Gerar Roles
 
-Gerar esqueletos de roles para cada servico identificado com `defaults/main.yml`, `tasks/main.yml` (idempotente), `handlers/main.yml`, `templates/` e `molecule/default/` para testes.
+Gerar esqueletos de roles para cada serviço identificado com `defaults/main.yml`, `tasks/main.yml` (idempotente), `handlers/main.yml`, `templates/` e `molecule/default/` para testes.
 
-### Passo 6: Relatorio Final
+### Passo 6: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -155,21 +155,21 @@ ARQUITETURA GERADA
 ARQUIVOS CRIADOS
 ──────────────────────────────────────────────────────────────
 
-| Arquivo | Descricao |
+| Arquivo | Descrição |
 |---------|-----------|
-| ansible/ansible.cfg | Configuracao principal do Ansible |
-| ansible/requirements.yml | Dependencias de collections |
-| ansible/inventories/prod/hosts.yml | Inventario de producao |
+| ansible/ansible.cfg | Configuração principal do Ansible |
+| ansible/requirements.yml | Dependências de collections |
+| ansible/inventories/prod/hosts.yml | Inventário de produção |
 | ansible/playbooks/site.yml | Playbook principal |
-| ansible/roles/common/tasks/main.yml | Role de configuracao base do SO |
+| ansible/roles/common/tasks/main.yml | Role de configuração base do SO |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASSOS
+PRÓXIMOS PASSOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Revisar group_vars e ajustar para cada ambiente
 2. [ ] Configurar Ansible Vault com /bear-ansible:security-audit
 3. [ ] Configurar pipeline CI/CD com /bear-ansible:deploy-setup
-4. [ ] Executar verificacao de qualidade com @ansible-quality
+4. [ ] Executar verificação de qualidade com @ansible-quality
 5. [ ] Testar roles com Molecule antes do primeiro deploy
 ```

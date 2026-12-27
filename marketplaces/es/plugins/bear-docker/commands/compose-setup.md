@@ -57,9 +57,6 @@ services:
       context: .
       dockerfile: Dockerfile
       target: development
-    volumes:
-      - .:/app:cached
-      - /app/node_modules
     environment:
       - NODE_ENV=development
       - DATABASE_URL=postgresql://user:password@db:5432/app
@@ -121,6 +118,7 @@ services:
       - "9229:9229"  # Debug
     volumes:
       - .:/app:cached
+      - /app/node_modules
     environment:
       - DEBUG=*
 
@@ -141,6 +139,13 @@ services:
   app:
     build:
       target: production
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "127.0.0.1:3000:3000"  # reverse proxy (TLS) on the host
+    networks:
+      - frontend
+      - backend
     restart: unless-stopped
     deploy:
       resources:
@@ -153,7 +158,7 @@ services:
         max-size: "10m"
         max-file: "3"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -175,9 +180,11 @@ services:
           memory: 128M
 
 networks:
+  frontend:
+    driver: bridge
   backend:
     driver: bridge
-    internal: true
+    internal: true  # db and redis: no outside access
 ```
 
 ### Paso 5: Generar .env.example

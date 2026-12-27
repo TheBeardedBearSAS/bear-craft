@@ -132,7 +132,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "Taux d'erreur élevé sur {{ $labels.instance }}"
+            summary: "Taux d'erreur élevé sur my-app"
             description: "Le taux d'erreur est {{ $value | humanizePercentage }} (>5%)"
 
         - alert: HighLatency
@@ -166,6 +166,10 @@ metadata:
   name: alloy-config
 data:
   config.alloy: |
+    discovery.kubernetes "pods" {
+      role = "pod"
+    }
+
     loki.source.kubernetes "pods" {
       targets    = discovery.kubernetes.pods.targets
       forward_to = [loki.write.default.receiver]

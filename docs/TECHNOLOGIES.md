@@ -41,7 +41,7 @@ Bear Craft classifies its 12 application technology stacks into 3 maturity tiers
 | Laravel | 3 (Community) | 13.x / PHP 8.3+ | 2 | 6 | Basic scaffold | Add 5+ i18n files, customize reviewer agent, create tech-specific skill |
 | Vue.js | 3 (Community) | 3.5+ | 2 | 6 | Basic scaffold | Add 5+ i18n files, customize reviewer agent, create tech-specific skill |
 | Vite | 3 (Community) | 8.4 | 3 | 7 | Basic scaffold — framework-agnostic (vanilla/lib/multi-page) | Add 5+ i18n files, customize reviewer agent, create tech-specific skill |
-| Paperclip | 2 (Supported) | 2026.1214.0 | 29 × 5 langues (en/fr/es/de/pt) | 8 | Full i18n across 5 langs | Expand tests/skills, add audit commands, promote to Tier 1 |
+| Paperclip | 2 (Supported) | 2026.1221.0 | 29 × 5 langues (en/fr/es/de/pt) | 8 | Full i18n across 5 langs | Expand tests/skills, add audit commands, promote to Tier 1 |
 
 ### Upgrade Path
 

@@ -120,12 +120,13 @@ Extraer y clarificar:
    - `max_requests = 500` para prevenir acumulacion de memoria — opción global `frankenphp` (experimental), no permitida dentro de `worker`
    - Benchmark con `wrk` o `k6`, ajustar hacia arriba/abajo
    - Monitorear: memoria RSS por worker, tiempo de respuesta p99
-   - Usar FrankenPHP 1.14.2+: la 1.12.4 es vulnerable (correcciones de seguridad en 1.12.5: phpinfo en la imagen por defecto, fuga de ID de sesión en worker mode, timeout del body; 5 advisories, 2 de ellos high, en 1.13.0)
-   - Piso de seguridad 1.13.5: PHP2Shell (CVE-2026-109618, CVE-2026-109619, RCE sin autenticación) se corrige en la 1.13.2; la 1.13.4 corrige un fallo del modo worker, fugas de entorno y un use-after-free en `putenv()` (Brotli CVE-2026-111497 corregido en las imágenes); la 1.13.5 corrige una falla de `php_server` que ejecutaba como PHP un archivo subido no PHP (High) y otros 16 problemas. Actualizar las imágenes con regularidad o fijar `1.14.1` o posterior. 1.13.2 y 1.13.3 pueden fallar con una sola petición en modo worker (corregido en 1.13.4, no usar estas dos versiones)
+   - Usar FrankenPHP 1.14.3+: la 1.12.4 es vulnerable (correcciones de seguridad en 1.12.5: phpinfo en la imagen por defecto, fuga de ID de sesión en worker mode, timeout del body; 5 advisories, 2 de ellos high, en 1.13.0)
+   - Piso de seguridad 1.13.5: PHP2Shell (CVE-2026-109618, CVE-2026-109619, RCE sin autenticación) se corrige en la 1.13.2; la 1.13.4 corrige un fallo del modo worker, fugas de entorno y un use-after-free en `putenv()` (Brotli CVE-2026-111497 corregido en las imágenes); la 1.13.5 corrige una falla de `php_server` que ejecutaba como PHP un archivo subido no PHP (High) y otros 16 problemas. Actualizar las imágenes con regularidad o fijar `1.14.3` o posterior. 1.13.2 y 1.13.3 pueden fallar con una sola petición en modo worker (corregido en 1.13.4, no usar estas dos versiones)
    - Mínimo de seguridad 1.14.2: corrige 13 vulnerabilidades, entre ellas GHSA-629j-9g2w-m748 (High: un `root` construido a partir de la petición aceptaba segmentos `..`, de modo que PHP podía ejecutar scripts fuera de la raíz documental) y una escalada de privilegios local durante la primera instalación de los paquetes Debian, RPM y Alpine (GHSA-cr2m-rrf9-7hqq); Go 1.27.5. Una petición con `..` en `root` o `?` en una ruta recibe ahora un 400, y `php.ini` ya no se sirve
+   - Piso de seguridad 1.14.3: Mercure 1.1.10 corrige un fallo High que permite a un solo suscriptor bloquear todo el hub (GHSA-rfxm-m5vr-5j49, sin token en un hub `anonymous`), además de 6 advisories de FrankenPHP (3 Medium, 3 Low) ([notas de versión](https://github.com/php/frankenphp/releases/tag/v1.14.3))
    - Mínimo anterior 1.14.1: corrige GHSA-2v8j-j26h-cpx5 (High, use-after-free de `getenv()` con JIT), GHSA-h69m-723r-5w86 (High, byte NUL en un `root` con placeholder) y GHSA-hg2f-3j3f-v3r3 (Medium, `match` de worker que elude reglas `path`); Mercure 1.1.7. `PATH_INFO` queda vacío en las peticiones enviadas a un worker por `match`
    - Modo worker (1.13.5): FrankenPHP solo restablece entre peticiones el estado derivado de la petición; el estado de `strtok()`, `http_get_last_response_headers()`, `error_get_last()` y los errores de libxml persisten de nuevo. Para un estado limpio, llamar a `error_clear_last()`, `libxml_clear_errors()` o `http_clear_last_response_headers()` al final de cada petición
-   - FrankenPHP 1.14.0: las etiquetas Docker sin sufijo PHP, los binarios estáticos y los builds de Windows pasan a PHP 8.6 (mantener `php8.5` en la etiqueta para seguir en 8.5); las imágenes PHP 8.6 ya no incluyen `mbstring` ni PECL (usar `install-php-extensions`); `php_server` acepta un bloque `file_server` (p. ej. assets precomprimidos, `root` excluido)
+   - FrankenPHP 1.14.0: las etiquetas Docker sin sufijo PHP, los binarios estáticos y los builds de Windows pasan a PHP 8.6 (mantener `php8.5` en la etiqueta para seguir en 8.5); las imágenes PHP 8.6 ya no incluyen `mbstring` ni PECL (usar `install-php-extensions`); `install-php-extensions` vuelve a funcionar en ellas desde la 1.14.3; `php_server` acepta un bloque `file_server` (p. ej. assets precomprimidos, `root` excluido)
    - FrankenPHP 1.13+: `num_threads` solo cuenta los threads para las peticiones que ningún worker atiende; los threads de worker se suman, y el arranque falla si `max_threads` < `num_threads` + threads de worker
    - El hot reload en desarrollo pasa por Mercure 1.1.7 (Caddy 2.11.9): `$_SERVER['FRANKENPHP_HOT_RELOAD']` ahora anuncia `/.well-known/mercure?match=<topic>` (no fijar `?topic=` en el código)
 
@@ -265,8 +266,9 @@ php artisan octane:frankenphp --workers=auto --max-requests=500
 				jwt {env.MERCURE_SUBSCRIBER_JWT_KEY} {env.MERCURE_SUBSCRIBER_JWT_ALG}
 			}
 		}
-		anonymous
-		cors_origins *
+		# Orígenes del navegador autorizados a llamar al hub: enumerarlos, nunca *
+		cors_origins https://app.example.com
+		# `anonymous` permite suscribirse sin token a cualquiera: añadirlo solo si las actualizaciones públicas lo exigen
 	}
 
 	php_server
@@ -310,7 +312,7 @@ php artisan octane:frankenphp --workers=auto --max-requests=500
 | Sin max_requests | La memoria crece sin limite con el tiempo | Establecer max_requests 500 |
 | Auto-HTTPS detras de proxy | Doble terminacion TLS, errores de certificado | Establecer auto_https off, SERVER_NAME=:80 |
 | nginx+php-fpm + FrankenPHP | Capas redundantes, sin beneficio de worker | Reemplazar nginx+fpm completamente con FrankenPHP |
-| Ignorar OPcache preload | Arranque de worker mas lento, sin beneficio de JIT | Configurar opcache.preload para worker mode |
+| Ignorar OPcache preload | Arranque de worker mas lento | Configurar opcache.preload para worker mode |
 
 ## Plantilla de Documentacion
 

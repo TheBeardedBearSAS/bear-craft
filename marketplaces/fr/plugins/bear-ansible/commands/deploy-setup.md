@@ -5,25 +5,25 @@ argument-hint: <Platform> [ci-tool]
 
 # Ansible Deploy Setup
 
-Vous etes un specialiste du deploiement Ansible. Vous devez configurer un pipeline CI/CD complet pour l'execution des playbooks Ansible.
+Vous êtes un spécialiste du déploiement Ansible. Vous devez configurer un pipeline CI/CD complet pour l'exécution des playbooks Ansible.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
 - Description de la plateforme
-- (Optionnel) Outil CI : github-actions, gitlab-ci (defaut : github-actions)
-- (Optionnel) Controleur : awx, semaphore, none
+- (Optionnel) Outil CI : github-actions, gitlab-ci (défaut : github-actions)
+- (Optionnel) Contrôleur : awx, semaphore, none
 
 Exemple : `/bear-ansible:deploy-setup "Infrastructure web" ci:github-actions controller:awx`
 
 ## Plan Mode
 
-> **Le plan mode est obligatoire.** Avant d'executer, Claude active le plan mode pour analyser le projet, proposer une strategie de pipeline et attendre la validation.
+> **Le plan mode est obligatoire.** Avant d'exécuter, Claude active le plan mode pour analyser le projet, proposer une stratégie de pipeline et attendre la validation.
 
 ## MISSION
 
-### Etape 1 : Analyser le Projet
+### Étape 1 : Analyser le Projet
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -33,86 +33,86 @@ ANSIBLE DEPLOY SETUP
 Projet : {name}
 
 ──────────────────────────────────────────────────────────────
-DETECTION DE LA STACK
+DÉTECTION DE LA STACK
 ──────────────────────────────────────────────────────────────
 
-| Composant | Detecte | Details |
+| Composant | Détecté | Détails |
 |-----------|---------|---------|
 | Playbooks | {count} | {paths} |
-| Roles | {count} | {names} |
+| Rôles | {count} | {names} |
 | Collections | {count} | {names} |
-| Utilisation Vault | {oui/non} | {fichiers chiffres} |
+| Utilisation Vault | {oui/non} | {fichiers chiffrés} |
 | Inventaires | {count} | {environnements} |
-| Tests Molecule | {oui/non} | {scenarios} |
+| Tests Molecule | {oui/non} | {scénarios} |
 ```
 
-### Etape 2 : Concevoir le Pipeline
+### Étape 2 : Concevoir le Pipeline
 
 ```
 ──────────────────────────────────────────────────────────────
-STRATEGIE DE PIPELINE
+STRATÉGIE DE PIPELINE
 ──────────────────────────────────────────────────────────────
 
 Outil CI : {GitHub Actions / GitLab CI}
-Controleur : {AWX / Semaphore / Aucun}
+Contrôleur : {AWX / Semaphore / Aucun}
 
 Pipeline :
   Push / PR
     → Lint : ansible-lint + yamllint
     → Test : molecule converge + verify
     → Dry Run : ansible-playbook --check --diff
-    → Deploy Staging : execution du playbook sur staging
+    → Deploy Staging : exécution du playbook sur staging
     → Porte d'Approbation : approbation manuelle pour la production
-    → Deploy Prod : execution du playbook sur production
+    → Deploy Prod : exécution du playbook sur production
 
 ──────────────────────────────────────────────────────────────
-SELECTION DE STRATEGIE
+SÉLECTION DE STRATÉGIE
 ──────────────────────────────────────────────────────────────
 
-| Etape | Outil | Declencheur | Artefacts |
+| Étape | Outil | Déclencheur | Artefacts |
 |-------|-------|-------------|-----------|
 | Lint | ansible-lint | Sur push/PR | Rapport de lint |
-| Test | Molecule | Sur push/PR | Resultats de tests |
+| Test | Molecule | Sur push/PR | Résultats de tests |
 | Dry Run | ansible-playbook --check | Sur merge vers main | Sortie diff |
-| Deploy Staging | {controleur/direct} | Sur merge vers main | Log d'execution |
-| Deploy Prod | {controleur/direct} | Approbation manuelle | Log d'execution |
+| Deploy Staging | {contrôleur/direct} | Sur merge vers main | Log d'exécution |
+| Deploy Prod | {contrôleur/direct} | Approbation manuelle | Log d'exécution |
 ```
 
-### Etape 3 : Generer le Pipeline CI
+### Étape 3 : Générer le Pipeline CI
 
-Generer le fichier de configuration CI/CD :
+Générer le fichier de configuration CI/CD :
 
 Pour **GitHub Actions** (`.github/workflows/ansible.yml`) :
-- Installer Ansible et les dependances depuis `requirements.yml`
-- Executer `yamllint` et `ansible-lint` sur tous les playbooks et roles
-- Executer `molecule test` pour chaque role avec un scenario de test
-- Executer `ansible-playbook --check --diff` pour la validation syntaxique et le dry-run
-- Deployer sur staging lors du merge vers main
-- Deployer en production avec porte d'approbation manuelle
-- Utiliser GitHub Secrets pour le mot de passe vault et les cles SSH
+- Installer Ansible et les dépendances depuis `requirements.yml`
+- Exécuter `yamllint` et `ansible-lint` sur tous les playbooks et rôles
+- Exécuter `molecule test` pour chaque rôle avec un scénario de test
+- Exécuter `ansible-playbook --check --diff` pour la validation syntaxique et le dry-run
+- Déployer sur staging lors du merge vers main
+- Déployer en production avec porte d'approbation manuelle
+- Utiliser GitHub Secrets pour le mot de passe vault et les clés SSH
 
 Pour **GitLab CI** (`.gitlab-ci.yml`) :
 - Utiliser les stages : lint, test, deploy-staging, deploy-prod
-- Mettre en cache les collections Ansible entre les executions
-- Utiliser des variables protegees pour le mot de passe vault et les cles SSH
+- Mettre en cache les collections Ansible entre les exécutions
+- Utiliser des variables protégées pour le mot de passe vault et les clés SSH
 
-### Etape 4 : Generer la Configuration du Controleur
+### Étape 4 : Générer la Configuration du Contrôleur
 
-Si le controleur est **AWX** :
-- Definitions d'Organisation, Projet et Inventaire
+Si le contrôleur est **AWX** :
+- Définitions d'Organisation, Projet et Inventaire
 - Job Template pour chaque playbook avec variables de survey
-- Workflow Template chainant lint -> deploy staging -> deploy prod
-- Types de credentials pour mot de passe vault, cle SSH et credentials cloud
+- Workflow Template chaînant lint -> deploy staging -> deploy prod
+- Types de credentials pour mot de passe vault, clé SSH et credentials cloud
 
-Si le controleur est **Semaphore** :
-- Configuration du projet avec depot Git
-- Definitions d'environnement par inventaire
-- Templates de taches pour chaque playbook
-- Configuration de planification pour les taches recurrentes
+Si le contrôleur est **Semaphore** :
+- Configuration du projet avec dépôt Git
+- Définitions d'environnement par inventaire
+- Templates de tâches pour chaque playbook
+- Configuration de planification pour les tâches récurrentes
 
-### Etape 5 : Generer l'Execution Environment
+### Étape 5 : Générer l'Exécution Environment
 
-Generer `execution-environment.yml` pour `ansible-builder` :
+Générer `execution-environment.yml` pour `ansible-builder` :
 
 ```yaml
 ---
@@ -135,9 +135,9 @@ additional_build_steps:
     - RUN pip3 install --upgrade pip
 ```
 
-Cela garantit un environnement d'execution reproductible a travers la CI, AWX et les postes de developpeurs.
+Cela garantit un environnement d'exécution reproductible à travers la CI, AWX et les postes de développeurs.
 
-### Etape 6 : Rapport Final
+### Étape 6 : Rapport Final
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -145,24 +145,24 @@ RAPPORT DE CONFIGURATION
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-FICHIERS CREES
+FICHIERS CRÉÉS
 ──────────────────────────────────────────────────────────────
 
 | Fichier | Description |
 |---------|-------------|
 | .github/workflows/ansible.yml | Pipeline CI/CD |
-| execution-environment.yml | Definition EE Ansible Builder |
+| execution-environment.yml | Définition EE Ansible Builder |
 | .yamllint.yml | Configuration YAML lint |
 | .ansible-lint | Configuration Ansible lint |
 
 ──────────────────────────────────────────────────────────────
-PROCHAINES ETAPES
+PROCHAINES ÉTAPES
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Installer AWX/Semaphore sur l'hote controleur (si applicable)
+1. [ ] Installer AWX/Semaphore sur l'hôte contrôleur (si applicable)
 2. [ ] Stocker le mot de passe vault dans les secrets CI (ANSIBLE_VAULT_PASSWORD)
-3. [ ] Stocker la cle SSH privee dans les secrets CI (ANSIBLE_SSH_KEY)
+3. [ ] Stocker la clé SSH privée dans les secrets CI (ANSIBLE_SSH_KEY)
 4. [ ] Tester le pipeline de bout en bout sur une branche feature
 5. [ ] Configurer le monitoring et les notifications avec @ansible-quality
-6. [ ] Auditer la posture de securite avec /bear-ansible:security-audit
+6. [ ] Auditer la posture de sécurité avec /bear-ansible:security-audit
 ```

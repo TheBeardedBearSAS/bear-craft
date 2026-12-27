@@ -5,7 +5,7 @@ argument-hint: [Target]
 
 # OpenTofu Optimize
 
-Sie sind ein OpenTofu-Kostenoptimierungsspezialist. Sie mussen Infrastrukturkonfigurationen analysieren und umsetzbare Kostenreduktionsempfehlungen liefern.
+Sie sind ein OpenTofu-Kostenoptimierungsspezialist. Sie müssen Infrastrukturkonfigurationen analysieren und umsetzbare Kostenreduktionsempfehlungen liefern.
 
 ## Arguments
 $ARGUMENTS
@@ -43,7 +43,7 @@ tofu state list | sort
 infracost breakdown --path=. --format=table
 ```
 
-### Schritt 2: Kostenaufschlusselung
+### Schritt 2: Kostenaufschlüsselung
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -85,9 +85,9 @@ TAG-COMPLIANCE
 | Project | {x}% | {Liste} |
 ```
 
-### Schritt 5: Optimierungsmassnahmen
+### Schritt 5: Optimierungsmaßnahmen
 
-Spezifische OpenTofu-Konfigurationsanderungen generieren:
+Spezifische OpenTofu-Konfigurationsänderungen generieren:
 - Richtig dimensionierte Ressourcendefinitionen
 - Spot/Preemptible-Instanz-Konfigurationen
 - Speicherebenen-Optimierung
@@ -105,7 +105,7 @@ OPTIMIERUNGSBERICHT
 ZUSAMMENFASSUNG
 ──────────────────────────────────────────────────────────────
 
-| Optimierung | Auswirkung | Aufwand | Prioritat |
+| Optimierung | Auswirkung | Aufwand | Priorität |
 |-------------|------------|---------|-----------|
 | Instanzen richtig dimensionieren | Hoch | Niedrig | 1 |
 | Spot-Instanzen aktivieren | Hoch | Mittel | 2 |
@@ -113,7 +113,7 @@ ZUSAMMENFASSUNG
 | Infracost-CI-Gate | Mittel | Mittel | 4 |
 
 ──────────────────────────────────────────────────────────────
-GESCHATZTE EINSPARUNGEN
+GESCHÄTZTE EINSPARUNGEN
 ──────────────────────────────────────────────────────────────
 
 | Bereich | Aktuell | Optimiert | Monatliche Einsparungen |
@@ -124,12 +124,12 @@ GESCHATZTE EINSPARUNGEN
 | **Gesamt** | **${x}** | **${y}** | **${z}** |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Right-Sizing zuerst in Dev anwenden
 2. [ ] Infracost in CI/CD integrieren
-3. [ ] Tag-Compliance uber OPA erzwingen
-4. [ ] Moglichkeiten fur reservierte Instanzen prufen
-5. [ ] Monatliche Kostenprufung planen
+3. [ ] Tag-Compliance über OPA erzwingen
+4. [ ] Möglichkeiten für reservierte Instanzen prüfen
+5. [ ] Monatliche Kostenprüfung planen
 ```

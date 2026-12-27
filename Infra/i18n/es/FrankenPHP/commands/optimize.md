@@ -49,8 +49,9 @@ Recopilar metricas:
 ```bash
 nproc && free -h
 ps -o pid,rss,vsz -p $(pidof frankenphp)
-frankenphp php-cli -i | grep -E "opcache|memory_limit"
-grep -E "worker|thread" /etc/caddy/Caddyfile
+# `frankenphp php-cli -i` / `-m` requieren PHP 8.6+: usar `php` en las imágenes Docker
+php -i | grep -E "opcache|memory_limit"
+grep -E "worker|thread" /etc/frankenphp/Caddyfile
 ```
 
 ### Paso 2: Benchmark de Linea Base
@@ -98,7 +99,7 @@ OPTIMIZACION DE OPCACHE
 | opcache.max_accelerated_files | {valor} | 20000 | {razon} |
 | opcache.validate_timestamps | {valor} | 0 (prod) | {razon} |
 | opcache.preload | {valor} | /app/config/preload.php | {razon} |
-| opcache.jit | {valor} | 1255 | {razon} |
+| opcache.jit | {valor} | tracing | {razon} |
 | opcache.jit_buffer_size | {valor} | 128M | {razon} |
 ```
 

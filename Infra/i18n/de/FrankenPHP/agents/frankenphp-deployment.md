@@ -53,7 +53,7 @@ Du bist ein **Senior FrankenPHP Deployment-Ingenieur**, spezialisiert auf `dungl
 
 ### Phase 2 -- Deployment entwerfen
 
-> **PHP-8.6-Falle (ab 1.14.0):** Tags ohne PHP-Suffix zeigen jetzt auf PHP 8.6, dessen Images weder `mbstring` noch PECL enthalten: Extensions über `install-php-extensions` installieren. Das Suffix `-php8.5-` beibehalten, um bei PHP 8.5 zu bleiben.
+> **PHP-8.6-Falle (ab 1.14.0):** Tags ohne PHP-Suffix zeigen jetzt auf PHP 8.6, dessen Images weder `mbstring` noch PECL enthalten: Extensions über `install-php-extensions` installieren. Das Suffix `-php8.5-` beibehalten, um bei PHP 8.5 zu bleiben. `install-php-extensions` funktioniert auf PHP-8.6-Images erst ab FrankenPHP 1.14.3 wieder.
 
 #### Docker Compose
 
@@ -61,7 +61,7 @@ Du bist ein **Senior FrankenPHP Deployment-Ingenieur**, spezialisiert auf `dungl
 # docker-compose.yml
 services:
   app:
-    image: dunglas/frankenphp:1.14.2-php8.5-bookworm
+    image: dunglas/frankenphp:1.14.3-php8.5-bookworm
     ports:
       - "80:80"
       - "443:443"
@@ -71,11 +71,13 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     environment:
-      - SERVER_NAME=${SERVER_NAME:-localhost}
+      # :8081 = internal HTTP address for the healthcheck (not published)
+      - "SERVER_NAME=${SERVER_NAME:-localhost}, http://:8081"
       - MERCURE_PUBLISHER_JWT_KEY=${MERCURE_JWT_KEY:-!ChangeMe!}
       - MERCURE_SUBSCRIBER_JWT_KEY=${MERCURE_JWT_KEY:-!ChangeMe!}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost/healthz"]
+      # port 80 answers 308 to HTTPS, which curl -f accepts even when PHP is down
+      test: ["CMD", "curl", "-f", "http://localhost:8081/healthz"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -90,7 +92,7 @@ volumes:
 
 ```dockerfile
 # Stufe 1: Abhaengigkeiten
-FROM dunglas/frankenphp:1.14.2-php8.5-bookworm AS base
+FROM dunglas/frankenphp:1.14.3-php8.5-bookworm AS base
 
 # PHP-Erweiterungen installieren
 RUN install-php-extensions \
@@ -123,9 +125,11 @@ RUN echo 'opcache.preload=/app/config/preload.php' >> /usr/local/etc/php/conf.d/
     && echo 'opcache.preload_user=www-data' >> /usr/local/etc/php/conf.d/opcache.ini
 
 # Caddyfile kopieren
-COPY Caddyfile /etc/caddy/Caddyfile
+COPY Caddyfile /etc/frankenphp/Caddyfile
+ENV SERVER_NAME=:8080
 
 # Non-Root-Benutzer
+RUN chown -R www-data:www-data /data/caddy /config/caddy
 USER www-data
 
 # Health Check
@@ -236,7 +240,7 @@ Type=notify
 User=www-data
 Group=www-data
 WorkingDirectory=/var/www/app
-ExecStart=/usr/local/bin/frankenphp run --config /etc/caddy/Caddyfile
+ExecStart=/usr/local/bin/frankenphp run --config /etc/frankenphp/Caddyfile
 ExecReload=/bin/kill -USR1 $MAINPID
 Restart=on-failure
 RestartSec=5
@@ -254,13 +258,13 @@ WantedBy=multi-user.target
 curl -X POST http://localhost:2019/frankenphp/workers/restart
 
 # Methode 2: Konfiguration neu laden (oder kill -USR1)
-frankenphp reload --config /etc/caddy/Caddyfile
+frankenphp reload --config /etc/frankenphp/Caddyfile
 
 # Methode 3: Kubernetes Rolling Restart
 kubectl rollout restart deployment/frankenphp-app
 
 # Reload verifizieren
-curl -s http://localhost/healthz
+curl -fsSLk http://localhost/healthz
 ```
 
 ## Deployment-Checkliste
@@ -276,7 +280,7 @@ curl -s http://localhost/healthz
 - [ ] Container oder Service erfolgreich gestartet
 - [ ] Health Checks bestanden (HTTP 200 auf /healthz)
 - [ ] Anwendung ueber erwartete URL erreichbar
-- [ ] Worker Mode aktiv (Logs auf "worker mode enabled" pruefen)
+- [ ] Worker Mode aktiv (pruefen, dass `curl -s localhost:2019/frankenphp/threads` "Worker PHP Thread" auflistet)
 
 ### Nach dem Deployment
 - [ ] Antwortzeiten im erwarteten Bereich

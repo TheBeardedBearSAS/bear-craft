@@ -5,23 +5,23 @@ argument-hint: [target]
 
 # Ansible Optimize
 
-Voce e um especialista em otimizacao Ansible. Voce deve analisar a performance dos playbooks e fornecer recomendacoes acionaveis para melhorias de velocidade, qualidade e manutenibilidade.
+Você é um especialista em otimização Ansible. Você deve analisar a performance dos playbooks e fornecer recomendações acionáveis para melhorias de velocidade, qualidade e manutenibilidade.
 
 ## Argumentos
 $ARGUMENTS
 
 Argumentos:
-- (Opcional) Alvo: performance, quality, both (padrao: both)
+- (Opcional) Alvo: performance, quality, both (padrão: both)
 
 Exemplo: `/bear-ansible:optimize target:performance`
 
 ## Plan Mode
 
-> **Plan mode e recomendado.** Claude analisa a estrutura atual dos playbooks e padroes de execucao antes de propor otimizacoes.
+> **Plan mode é recomendado.** Claude analisa a estrutura atual dos playbooks e padrões de execução antes de propor otimizações.
 
-## MISSAO
+## MISSÃO
 
-### Passo 1: Analise de Performance
+### Passo 1: Análise de Performance
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -34,27 +34,27 @@ Alvo: {performance/quality/both}
 PERFIL DE PERFORMANCE ATUAL
 ──────────────────────────────────────────────────────────────
 
-| Configuracao | Atual | Recomendado | Impacto |
+| Configuração | Atual | Recomendado | Impacto |
 |-------------|-------|-------------|---------|
 | forks | {value} | 20-50 | Paralelismo |
 | pipelining | {habilitado/desabilitado} | habilitado | Roundtrips SSH |
 | fact_caching | {none/jsonfile/redis} | jsonfile/redis | Coleta de facts |
-| gather_facts | {yes/no/smart} | smart | Tempo de inicializacao |
-| strategy | {linear/free/host_pinned} | free (quando seguro) | Ordem de execucao |
-| SSH multiplexing | {habilitado/desabilitado} | habilitado | Reutilizacao de conexao |
+| gather_facts | {yes/no/smart} | smart | Tempo de inicialização |
+| strategy | {linear/free/host_pinned} | free (quando seguro) | Ordem de execução |
+| SSH multiplexing | {habilitado/desabilitado} | habilitado | Reutilização de conexão |
 ```
 
-Analisar com `ANSIBLE_CALLBACKS_ENABLED=ansible.posix.timer,ansible.posix.profile_tasks` e medir overhead de conexao com `ansible.builtin.ping`.
+Analisar com `ANSIBLE_CALLBACKS_ENABLED=ansible.posix.timer,ansible.posix.profile_tasks` e medir overhead de conexão com `ansible.builtin.ping`.
 
-### Passo 2: Otimizacao de Conexao
+### Passo 2: Otimização de Conexão
 
 ```
 ──────────────────────────────────────────────────────────────
-AJUSTE DE CONEXAO
+AJUSTE DE CONEXÃO
 ──────────────────────────────────────────────────────────────
 ```
 
-Gerar configuracoes de conexao otimizadas no `ansible.cfg`:
+Gerar configurações de conexão otimizadas no `ansible.cfg`:
 
 ```ini
 [defaults]
@@ -72,95 +72,95 @@ ssh_args = -o ControlMaster=auto -o ControlPersist=60s
 control_path_dir = ~/.ansible/cp
 ```
 
-| Otimizacao | Antes | Depois | Melhoria |
+| Otimização | Antes | Depois | Melhoria |
 |-----------|-------|--------|----------|
-| Pipelining | desabilitado | habilitado | ~2x mais rapido por task |
-| ControlMaster | desabilitado | auto | Reutiliza conexoes SSH |
+| Pipelining | desabilitado | habilitado | ~2x mais rápido por task |
+| ControlMaster | desabilitado | auto | Reutiliza conexões SSH |
 | Cache de facts | none | jsonfile | Pula gather_facts |
 | Forks | 5 | 25 | 5x paralelismo |
 
-### Passo 3: Otimizacao de Playbook
+### Passo 3: Otimização de Playbook
 
 ```
 ──────────────────────────────────────────────────────────────
 AJUSTE DE PLAYBOOK
 ──────────────────────────────────────────────────────────────
 
-| Padrao | Atual | Recomendacao | Impacto |
+| Padrão | Atual | Recomendação | Impacto |
 |--------|-------|--------------|---------|
-| gather_facts | sempre | smart / por play | Reduzir inicializacao |
-| import vs include | {misto} | import para estatico, include para dinamico | Previsibilidade |
+| gather_facts | sempre | smart / por play | Reduzir inicialização |
+| import vs include | {misto} | import para estático, include para dinâmico | Previsibilidade |
 | Batching serial | {value} | serial: "30%" para rolling | Disponibilidade |
-| Tasks assincronas | {count} | Usar para tarefas longas (>30s) | Paralelismo |
-| Estrategia free | {usado/nao usado} | Usar para tasks independentes | Tempo de execucao |
-| Tags | {usadas/nao usadas} | Taguear todas as tasks para execucoes seletivas | Flexibilidade |
+| Tasks assíncronas | {count} | Usar para tarefas longas (>30s) | Paralelismo |
+| Estratégia free | {usado/não usado} | Usar para tasks independentes | Tempo de execução |
+| Tags | {usadas/não usadas} | Taguear todas as tasks para execuções seletivas | Flexibilidade |
 ```
 
-Padroes de otimizacao chave:
+Padrões de otimização chave:
 - **Async** para tasks >30s: `async: 300, poll: 10`
-- **Estrategia free** para hosts independentes: `strategy: free`
+- **Estratégia free** para hosts independentes: `strategy: free`
 - **Facts seletivos**: `gather_subset: [network]` em vez de coleta completa
-- **Chamadas de modulo em lote**: passar lista para `ansible.builtin.apt name:` em vez de loop
+- **Chamadas de módulo em lote**: passar lista para `ansible.builtin.apt name:` em vez de loop
 
-### Passo 4: Analise de Qualidade
+### Passo 4: Análise de Qualidade
 
 ```
 ──────────────────────────────────────────────────────────────
 AUDITORIA DE QUALIDADE
 ──────────────────────────────────────────────────────────────
 
-| Verificacao | Pontuacao | Detalhes |
+| Verificação | Pontuação | Detalhes |
 |-------------|-----------|----------|
-| Conformidade ansible-lint | {x}/100 | {contagem de violacoes} |
+| Conformidade ansible-lint | {x}/100 | {contagem de violações} |
 | Uso de FQCN | {x}% | {tasks sem FQCN} |
-| Idempotencia | {pass/fail} | {tasks nao idempotentes} |
-| Design de roles | {bom/precisa melhorar} | {roles monoliticas} |
-| Nomenclatura de variaveis | {consistente/inconsistente} | {violacoes de convencao} |
+| Idempotência | {pass/fail} | {tasks não idempotentes} |
+| Design de roles | {bom/precisa melhorar} | {roles monolíticas} |
+| Nomenclatura de variáveis | {consistente/inconsistente} | {violações de convenção} |
 | Uso de handlers | {adequado/ausente} | {restart sem handler} |
 | Cobertura de tags | {x}% | {tasks sem tag} |
 | Cobertura Molecule | {x}% | {roles sem teste} |
 ```
 
-Executar `ansible-lint`, verificar tasks shell/command nao idempotentes sem `changed_when`/`creates`/`removes` e validar conformidade FQCN.
+Executar `ansible-lint`, verificar tasks shell/command não idempotentes sem `changed_when`/`creates`/`removes` e validar conformidade FQCN.
 
-### Passo 5: Relatorio Final
+### Passo 5: Relatório Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RELATORIO DE OTIMIZACAO
+RELATÓRIO DE OTIMIZAÇÃO
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 RESUMO
 ──────────────────────────────────────────────────────────────
 
-| Otimizacao | Impacto | Esforco | Prioridade |
+| Otimização | Impacto | Esforço | Prioridade |
 |-----------|---------|---------|------------|
 | Habilitar pipelining | Alto | Baixo | 1 |
 | Habilitar cache de facts | Alto | Baixo | 2 |
-| Aumentar forks | Medio | Baixo | 3 |
-| Otimizar loops | Medio | Medio | 4 |
-| Adicionar async para tasks longas | Medio | Medio | 5 |
-| Corrigir violacoes ansible-lint | Medio | Medio | 6 |
+| Aumentar forks | Médio | Baixo | 3 |
+| Otimizar loops | Médio | Médio | 4 |
+| Adicionar async para tasks longas | Médio | Médio | 5 |
+| Corrigir violações ansible-lint | Médio | Médio | 6 |
 | Adicionar testes Molecule | Alto | Alto | 7 |
 
 ──────────────────────────────────────────────────────────────
 ARQUIVOS GERADOS
 ──────────────────────────────────────────────────────────────
 
-| Arquivo | Descricao |
+| Arquivo | Descrição |
 |---------|-----------|
-| ansible.cfg | Configuracao Ansible otimizada |
-| .ansible-lint | Configuracao de lint atualizada |
-| {playbook} | Playbook refatorado com otimizacoes |
+| ansible.cfg | Configuração Ansible otimizada |
+| .ansible-lint | Configuração de lint atualizada |
+| {playbook} | Playbook refatorado com otimizações |
 
 ──────────────────────────────────────────────────────────────
-PROXIMOS PASSOS
+PRÓXIMOS PASSOS
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Aplicar ajustes do ansible.cfg em todos os ambientes
-2. [ ] Executar testes molecule para validar ausencia de regressoes
+2. [ ] Executar testes molecule para validar ausência de regressões
 3. [ ] Configurar pipeline CI com /bear-ansible:deploy-setup
-4. [ ] Auditar postura de seguranca com /bear-ansible:security-audit
-5. [ ] Monitorar tempos de execucao com profiling de callbacks
+4. [ ] Auditar postura de segurança com /bear-ansible:security-audit
+5. [ ] Monitorar tempos de execução com profiling de callbacks
 ```

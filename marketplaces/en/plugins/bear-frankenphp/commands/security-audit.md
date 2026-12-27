@@ -60,6 +60,7 @@ TLS CONFIGURATION
 | HTTP/3 enabled | {yes/no} | {UDP 443 status} |
 | ECH support | {yes/no} | {v1.6+ feature} |
 | PQC support | {yes/no} | {v1.6+ feature} |
+| HTTP/3 0-RTT | {off/handled} | {425 on `Early-Data: 1`} |
 ```
 
 ### Step 3: Security Headers Audit
@@ -94,6 +95,8 @@ CADDYFILE HARDENING
 | Debug endpoints disabled | {yes/no} | {paths} |
 | Error pages customized | {yes/no} | {no info leak} |
 | Secrets via env vars | {yes/no} | {not hardcoded} |
+| Mercure `anonymous` / `cors_origins` | {yes/no} | {public updates only, no `*`} |
+| Document root not on FAT | {yes/no} | {or `.php.` paths rejected} |
 ```
 
 ### Step 5: Container Audit

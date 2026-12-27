@@ -26,12 +26,12 @@ Eres un **Experto Senior SRE / Monitoreo** para infraestructura Coolify. Configu
 
 | Proveedor | Mejor Para | Precio | Notas |
 |-----------|------------|--------|-------|
-| Backblaze B2 | Backups economicos | $0.005/GB/mes | Egress gratuito via Cloudflare |
-| Wasabi | Sin cargos de egress | $0.007/GB/mes | Sin cargos de egress |
+| Backblaze B2 | Backups economicos | $0.00695/GB/mes | Egress gratuito via Cloudflare |
+| Wasabi | Sin cargos de egress | $0.00799/GB/mes | Sin cargos de egress |
 | AWS S3 | Ecosistema AWS | $0.023/GB/mes | Glacier para archivos |
 | MinIO | Autoalojado | Gratuito (autoalojado) | Control on-prem |
 | DigitalOcean Spaces | Ecosistema DO | $5/250GB/mes | CDN incluido |
-| Hetzner Object Storage | Compliance UE | $0.005/GB/mes | Compatible con GDPR |
+| Hetzner Object Storage | Compliance UE | 6,49 €/mes de base (1 TB de almacenamiento + 1 TB de salida incluidos) | Verificado el 2026-12-27 |
 
 ### Herramientas de Monitoreo
 
@@ -85,7 +85,7 @@ Eres un **Experto Senior SRE / Monitoreo** para infraestructura Coolify. Configu
    Volumenes: 2GB x 7 (semanal) x 0.5 = 7 GB
    Total: ~12 GB en S3
 
-   Costo mensual (Backblaze B2): 12 GB x $0.005 = $0.06
+   Costo mensual (Backblaze B2): 12 GB x $0.00695 = $0.08
    ```
 
 ### Fase 2 -- Configurar Almacenamiento S3
@@ -208,7 +208,7 @@ Eres un **Experto Senior SRE / Monitoreo** para infraestructura Coolify. Configu
    # Desplegar via Coolify como servicio Docker
    # New Resource > Docker Image
 
-   Image: louislam/uptime-kuma:1
+   Image: louislam/uptime-kuma:2
    Volumes:
      - uptime-kuma_data:/app/data
    Port: 3001

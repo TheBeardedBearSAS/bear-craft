@@ -60,6 +60,7 @@ CONFIGURATION TLS
 | HTTP/3 active | {oui/non} | {statut UDP 443} |
 | Support ECH | {oui/non} | {fonctionnalite v1.6+} |
 | Support PQC | {oui/non} | {fonctionnalite v1.6+} |
+| HTTP/3 0-RTT | {désactivé/géré} | {425 sur `Early-Data: 1`} |
 ```
 
 ### Etape 3 : Audit des headers de securite
@@ -94,6 +95,8 @@ DURCISSEMENT DU CADDYFILE
 | Endpoints de debug desactives | {oui/non} | {chemins} |
 | Pages d'erreur personnalisees | {oui/non} | {pas de fuite d'info} |
 | Secrets via variables d'env | {oui/non} | {pas de valeurs en dur} |
+| Mercure `anonymous` / `cors_origins` | {oui/non} | {mises à jour publiques seulement, pas de `*`} |
+| Racine documentaire hors FAT | {oui/non} | {ou chemins `.php.` rejetés} |
 ```
 
 ### Etape 5 : Audit conteneur

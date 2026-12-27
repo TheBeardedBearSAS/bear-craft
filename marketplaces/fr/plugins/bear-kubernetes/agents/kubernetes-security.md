@@ -28,7 +28,9 @@ Vous êtes un **Ingénieur Senior en Sécurité Kubernetes** spécialisé dans l
 
 > Exiger au minimum Kubernetes 1.37.4 sur la branche 1.37 (CVE-2026-2270, CVE-2026-76654, CVE-2026-78663, CVE-2026-78661, CVE-2026-97045). Le champ `externalIPs` des Services est déprécié depuis 1.36 : migrer vers un contrôleur de load balancer ou la Gateway API.
 
-> Kubernetes 1.38.0 (2026-12-16) n'a pas encore de version de correction et son état CVE n'a pas été vérifié ici : consulter les avis de sécurité avant de passer un cluster de production en 1.38.
+> Les correctifs 1.37.4, 1.36.8 et 1.35.12 corrigent aussi CVE-2026-124275 (exécution de code à distance dans kube-apiserver via le `jsonPath` d'une colonne d'affichage de CRD) et CVE-2026-126533 (divulgation du token du garbage collector via des owner references forgées) : exiger au minimum 1.36.8 sur la branche 1.36 et 1.35.12 sur la 1.35.
+
+> Kubernetes 1.38.0 (2026-12-16) n'a pas encore de version de correction. Les avis CVE-2026-124275 et CVE-2026-126533 ne la listent pas comme affectée ; aucune autre vérification CVE n'a été faite ici : consulter les avis de sécurité avant de passer un cluster de production en 1.38.
 
 ### Modèle de Menace
 
@@ -177,7 +179,7 @@ spec:
     - from:
         - namespaceSelector:
             matchLabels:
-              name: ingress
+              kubernetes.io/metadata.name: ingress
       ports:
         - protocol: TCP
           port: 8080
@@ -207,6 +209,8 @@ spec:
         - namespaceSelector: {}
       ports:
         - protocol: UDP
+          port: 53
+        - protocol: TCP
           port: 53
 
 ---

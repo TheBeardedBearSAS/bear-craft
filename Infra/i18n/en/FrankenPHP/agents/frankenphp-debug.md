@@ -51,13 +51,14 @@ journalctl -u frankenphp --since "10 minutes ago"
 docker logs frankenphp-app --tail 100
 
 # Check Caddyfile syntax
-frankenphp validate --config /etc/caddy/Caddyfile
+frankenphp validate --config /etc/frankenphp/Caddyfile
 
 # Check loaded PHP extensions
-frankenphp php-cli -m
+# `frankenphp php-cli -i` / `-m` need PHP 8.6+: use `php` in the Docker images
+php -m
 
 # Check PHP configuration
-frankenphp php-cli -i | grep -E "opcache|memory_limit|max_execution"
+php -i | grep -E "opcache|memory_limit|max_execution"
 
 # Check worker status (if Caddy admin API enabled)
 curl -s http://localhost:2019/config/ | jq .
@@ -125,7 +126,7 @@ Startup issue?
 watch -n 5 'ps -o pid,rss,vsz -p $(pidof frankenphp)'
 
 # Check current max_requests setting
-grep -i max_requests /etc/caddy/Caddyfile
+grep -i max_requests /etc/frankenphp/Caddyfile
 
 # Temporary fix: restart workers gracefully (admin API)
 curl -X POST http://localhost:2019/frankenphp/workers/restart
@@ -138,7 +139,7 @@ curl -X POST http://localhost:2019/frankenphp/workers/restart
 
 ```bash
 # Validate Caddyfile
-frankenphp validate --config /etc/caddy/Caddyfile
+frankenphp validate --config /etc/frankenphp/Caddyfile
 
 # Common error: directive ordering
 # php_server must come AFTER root directive
@@ -147,7 +148,7 @@ frankenphp validate --config /etc/caddy/Caddyfile
 #   php_server
 
 # Adapt and test
-frankenphp adapt --config /etc/caddy/Caddyfile
+frankenphp adapt --config /etc/frankenphp/Caddyfile
 ```
 
 #### Framework Compatibility
@@ -204,8 +205,10 @@ For each issue identified:
         worker /app/public/index.php
     }
 }
+```
 
-# PHP: ensure OPcache is optimized
+```ini
+; PHP: ensure OPcache is optimized
 opcache.enable=1
 opcache.memory_consumption=256
 opcache.max_accelerated_files=20000
@@ -233,7 +236,7 @@ opcache.validate_timestamps=0
 }
 
 # Fix environment:
-SERVER_NAME=:8080
+# SERVER_NAME=:8080
 ```
 
 ### Symfony Runtime Not Found (Symfony < 7.4)
@@ -255,13 +258,13 @@ composer require runtime/frankenphp-symfony
 
 - [ ] FrankenPHP process running (`ps aux | grep frankenphp`)
 - [ ] Caddyfile validates without errors (`frankenphp validate`)
-- [ ] Worker mode active (check logs for "worker mode enabled")
+- [ ] Worker mode active (check that `curl -s localhost:2019/frankenphp/threads` lists "Worker PHP Thread")
 - [ ] Health check endpoint responds (curl /healthz)
 - [ ] Memory usage stable over time (RSS not growing)
 - [ ] No PHP fatal errors in logs
 - [ ] TLS working (if configured) -- check with curl -v
 - [ ] Framework integration active (Symfony Runtime or Laravel Octane)
-- [ ] PHP extensions loaded (`frankenphp php-cli -m`)
+- [ ] PHP extensions loaded (`php -m`)
 - [ ] OPcache enabled and configured
 
 ## Anti-Patterns

@@ -5,174 +5,174 @@ argument-hint: [scope]
 
 # Ansible Security Audit
 
-Vous etes un specialiste de la securite Ansible. Vous devez realiser un audit de securite complet du projet Ansible.
+Vous êtes un spécialiste de la sécurité Ansible. Vous devez réaliser un audit de sécurité complet du projet Ansible.
 
 ## Arguments
 $ARGUMENTS
 
 Arguments :
-- (Optionnel) Perimetre : vault, ssh, become, secrets, lint, full (defaut : full)
+- (Optionnel) Périmètre : vault, ssh, become, secrets, lint, full (défaut : full)
 
 Exemple : `/bear-ansible:security-audit scope:full`
 
 ## Plan Mode
 
-> **Le plan mode est conditionnel.** S'active automatiquement lorsque le perimetre est "full" pour presenter le plan d'audit avant de proceder.
+> **Le plan mode est conditionnel.** S'active automatiquement lorsque le périmètre est "full" pour présenter le plan d'audit avant de procéder.
 
 ## MISSION
 
-### Etape 1 : Definition du Perimetre
+### Étape 1 : Définition du Périmètre
 
 ```
 ══════════════════════════════════════════════════════════════
-AUDIT DE SECURITE ANSIBLE
+AUDIT DE SÉCURITÉ ANSIBLE
 ══════════════════════════════════════════════════════════════
 
-Perimetre : {vault, ssh, become, secrets, lint, full}
+Périmètre : {vault, ssh, become, secrets, lint, full}
 
 ──────────────────────────────────────────────────────────────
-PERIMETRE DE L'AUDIT
+PÉRIMÈTRE DE L'AUDIT
 ──────────────────────────────────────────────────────────────
 
-| Categorie | Incluse | Poids |
+| Catégorie | Incluse | Poids |
 |-----------|---------|-------|
 | Vault | {oui/non} | 25% |
 | SSH | {oui/non} | 20% |
-| Escalade de privileges | {oui/non} | 20% |
+| Escalade de privilèges | {oui/non} | 20% |
 | Gestion des secrets | {oui/non} | 20% |
-| Lint securite | {oui/non} | 15% |
+| Lint sécurité | {oui/non} | 15% |
 ```
 
-### Etape 2 : Audit Vault
+### Étape 2 : Audit Vault
 
 ```
 ──────────────────────────────────────────────────────────────
 ANALYSE VAULT
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |--------------|--------|---------|
-| Fichiers vault chiffres | {oui/non/partiel} | {fichiers trouves} |
-| Strategie vault ID | {unique/multi/aucune} | {vault-ids} |
-| Gestion du mot de passe | {fichier/env/prompt} | {methode} |
+| Fichiers vault chiffrés | {oui/non/partiel} | {fichiers trouvés} |
+| Stratégie vault ID | {unique/multi/aucune} | {vault-ids} |
+| Gestion du mot de passe | {fichier/env/prompt} | {méthode} |
 | Fichier de mot de passe dans .gitignore | {oui/non} | {chemin} |
 | Secrets en clair dans les variables | {nombre} | {fichiers} |
-| Calendrier de rekey ansible-vault | {oui/non} | {frequence} |
+| Calendrier de rekey ansible-vault | {oui/non} | {fréquence} |
 ```
 
-Scanner les secrets non chiffres, verifier le chiffrement vault sur les fichiers attendus et verifier les parametres vault dans ansible.cfg.
+Scanner les secrets non chiffrés, vérifier le chiffrement vault sur les fichiers attendus et vérifier les paramètres vault dans ansible.cfg.
 
-### Etape 3 : Audit SSH
+### Étape 3 : Audit SSH
 
 ```
 ──────────────────────────────────────────────────────────────
-SECURITE SSH
+SÉCURITÉ SSH
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |--------------|--------|---------|
-| Type de cle SSH | {ed25519/rsa/dsa} | {recommandation} |
-| Verification des cles d'hote | {active/desactive} | {parametre ansible.cfg} |
-| ControlMaster | {active/desactive} | {configuration multiplexage} |
-| Pipelining | {active/desactive} | {parametre ansible.cfg} |
-| Agent forwarding SSH | {active/desactive} | {evaluation du risque} |
-| ansible_ssh_common_args | {defini/non defini} | {valeur} |
+| Type de clé SSH | {ed25519/rsa/dsa} | {recommandation} |
+| Vérification des clés d'hôte | {activé/désactivé} | {paramètre ansible.cfg} |
+| ControlMaster | {activé/désactivé} | {configuration multiplexage} |
+| Pipelining | {activé/désactivé} | {paramètre ansible.cfg} |
+| Agent forwarding SSH | {activé/désactivé} | {évaluation du risque} |
+| ansible_ssh_common_args | {défini/non défini} | {valeur} |
 ```
 
-### Etape 4 : Audit Escalade de Privileges
+### Étape 4 : Audit Escalade de Privilèges
 
 ```
 ──────────────────────────────────────────────────────────────
-ESCALADE DE PRIVILEGES
+ESCALADE DE PRIVILÈGES
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |--------------|--------|---------|
-| Pattern d'utilisation become | {play/tache/les deux} | {perimetre} |
-| become_method | {sudo/su/autre} | {methode} |
-| Perimetre become_user | {root/specifique} | {utilisateurs} |
+| Pattern d'utilisation become | {play/tache/les deux} | {périmètre} |
+| become_method | {sudo/su/autre} | {méthode} |
+| Périmètre become_user | {root/spécifique} | {utilisateurs} |
 | Sudoers NOPASSWD | {oui/non} | {niveau de risque} |
-| become au niveau tache | {nombre} | {taches avec become: true} |
-| Principe du moindre privilege | {oui/non} | {taches sur-privilegiees} |
+| become au niveau tache | {nombre} | {tâches avec become: true} |
+| Principe du moindre privilège | {oui/non} | {tâches sur-privilégiées} |
 ```
 
-Scanner le become au niveau du play (perimetre large) et identifier les taches qui pourraient s'executer sans root.
+Scanner le become au niveau du play (périmètre large) et identifier les tâches qui pourraient s'exécuter sans root.
 
-### Etape 5 : Audit Gestion des Secrets
+### Étape 5 : Audit Gestion des Secrets
 
 ```
 ──────────────────────────────────────────────────────────────
 GESTION DES SECRETS
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |--------------|--------|---------|
-| Integration secrets externes | {oui/non} | {outil : HashiCorp Vault, AWS SM} |
-| Utilisation no_log | {adequate/manquante} | {taches exposant des secrets} |
-| Nommage des variables sensibles | {coherent/incoherent} | {convention} |
-| Couverture .gitignore | {complete/partielle} | {patterns manquants} |
-| Stockage secrets CI | {securise/expose} | {methode} |
-| Rotation des secrets | {automatisee/manuelle/aucune} | {politique} |
+| Intégration secrets externes | {oui/non} | {outil : HashiCorp Vault, AWS SM} |
+| Utilisation no_log | {adequate/manquante} | {tâches exposant des secrets} |
+| Nommage des variables sensibles | {cohérent/incohérent} | {convention} |
+| Couverture .gitignore | {complète/partielle} | {patterns manquants} |
+| Stockage secrets CI | {sécurisé/exposé} | {méthode} |
+| Rotation des secrets | {automatisée/manuelle/aucune} | {politique} |
 ```
 
-Trouver les taches susceptibles de fuiter des secrets sans `no_log` et verifier les secrets codes en dur en dehors des fichiers vault. Avec ansible-core 2.22+, les secrets connus sont masqués en `$REDACTED$` dans la sortie et les options `no_log` n'affichent plus `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` : adapter toute vérification reposant sur ce placeholder.
+Trouver les tâches susceptibles de fuiter des secrets sans `no_log` et vérifier les secrets codés en dur en dehors des fichiers vault. Avec ansible-core 2.22+, les secrets connus sont masqués en `$REDACTED$` dans la sortie et les options `no_log` n'affichent plus `VALUE_SPECIFIED_IN_NO_LOG_PARAMETER` : adapter toute vérification reposant sur ce placeholder.
 
-### Etape 6 : Audit Lint Securite
+### Étape 6 : Audit Lint Sécurité
 
 ```
 ──────────────────────────────────────────────────────────────
-LINT SECURITE
+LINT SÉCURITÉ
 ──────────────────────────────────────────────────────────────
 
-| Verification | Statut | Details |
+| Vérification | Statut | Détails |
 |--------------|--------|---------|
-| Profil safety ansible-lint | {active/desactive} | {niveau de profil} |
-| Utilisation FQCN | {complete/partielle} | {% conformite} |
-| Surutilisation shell/command | {nombre} | {taches utilisant shell} |
-| changed_when sur command | {defini/manquant} | {taches manquantes} |
-| Epinglage de paquets | {oui/non} | {paquets non epingles} |
-| Permissions de fichiers | {explicite/defaut} | {taches sans mode} |
+| Profil safety ansible-lint | {activé/désactivé} | {niveau de profil} |
+| Utilisation FQCN | {complète/partielle} | {% conformité} |
+| Surutilisation shell/command | {nombre} | {tâches utilisant shell} |
+| changed_when sur command | {défini/manquant} | {tâches manquantes} |
+| Épinglage de paquets | {oui/non} | {paquets non épinglés} |
+| Permissions de fichiers | {explicite/défaut} | {tâches sans mode} |
 ```
 
-Executer `ansible-lint --profile safety` et verifier les taches shell/command sans `changed_when`.
+Exécuter `ansible-lint --profile safety` et vérifier les tâches shell/command sans `changed_when`.
 
-### Etape 7 : Rapport Final
+### Étape 7 : Rapport Final
 
 ```
 ══════════════════════════════════════════════════════════════
-RAPPORT D'AUDIT DE SECURITE
+RAPPORT D'AUDIT DE SÉCURITÉ
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
 SCORE
 ──────────────────────────────────────────────────────────────
 
-| Categorie | Score | Statut |
+| Catégorie | Score | Statut |
 |-----------|-------|--------|
-| Vault | {x}/100 | {reussi/alerte/echec} |
-| SSH | {x}/100 | {reussi/alerte/echec} |
-| Escalade de privileges | {x}/100 | {reussi/alerte/echec} |
-| Gestion des secrets | {x}/100 | {reussi/alerte/echec} |
-| Lint securite | {x}/100 | {reussi/alerte/echec} |
+| Vault | {x}/100 | {réussi/alerte/échec} |
+| SSH | {x}/100 | {réussi/alerte/échec} |
+| Escalade de privilèges | {x}/100 | {réussi/alerte/échec} |
+| Gestion des secrets | {x}/100 | {réussi/alerte/échec} |
+| Lint sécurité | {x}/100 | {réussi/alerte/échec} |
 | **Global** | **{x}/100** | **{statut}** |
 
 ──────────────────────────────────────────────────────────────
-RESULTATS CRITIQUES
+RÉSULTATS CRITIQUES
 ──────────────────────────────────────────────────────────────
 
-1. [ ] {resultat critique 1}
-2. [ ] {resultat critique 2}
+1. [ ] {résultat critique 1}
+2. [ ] {résultat critique 2}
 
 ──────────────────────────────────────────────────────────────
 RECOMMANDATIONS
 ──────────────────────────────────────────────────────────────
 
-Priorite 1 (Immediat) :
+Priorité 1 (Immédiat) :
 - [ ] {recommandation}
 
-Priorite 2 (Ce sprint) :
+Priorité 2 (Ce sprint) :
 - [ ] {recommandation}
 
-Priorite 3 (Prochain trimestre) :
+Priorité 3 (Prochain trimestre) :
 - [ ] {recommandation}
 ```

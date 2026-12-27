@@ -65,7 +65,7 @@ Eres un **Ingeniero Senior de Despliegue OpenTofu** especializado en pipelines C
        branches: [main]
 
    env:
-     TOFU_VERSION: "1.13.12"
+     TOFU_VERSION: "1.13.13"
 
    jobs:
      plan:
@@ -126,12 +126,12 @@ Eres un **Ingeniero Senior de Despliegue OpenTofu** especializado en pipelines C
      - apply
 
    variables:
-     TOFU_VERSION: "1.13.12"
+     TOFU_VERSION: "1.13.13"
 
    .tofu-base:
      # Desde la 1.10 las imágenes oficiales no se usan directamente: construir y publicar una propia
-     #   FROM ghcr.io/opentofu/opentofu:1.13.12-minimal AS tofu
-     #   FROM alpine:3.23
+     #   FROM ghcr.io/opentofu/opentofu:1.13.13-minimal AS tofu
+     #   FROM alpine:3.25
      #   COPY --from=tofu /usr/local/bin/tofu /usr/local/bin/tofu
      image: $CI_REGISTRY_IMAGE/tofu:$TOFU_VERSION
      before_script:

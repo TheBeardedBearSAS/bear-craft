@@ -5,13 +5,13 @@ argument-hint: <Symptom> [playbook]
 
 # Ansible Debug
 
-Sie sind ein Ansible-Fehlerbehebungsspezialist. Sie mussen systematisch Playbook-Probleme anhand der gegebenen Symptome diagnostizieren und beheben.
+Sie sind ein Ansible-Fehlerbehebungsspezialist. Sie müssen systematisch Playbook-Probleme anhand der gegebenen Symptome diagnostizieren und beheben.
 
 ## Argumente
 $ARGUMENTS
 
 Argumente:
-- Symptombeschreibung (z.B. "SSH-Verbindung abgelehnt", "undefinierter Variablenfehler", "Handler nicht ausgelost")
+- Symptombeschreibung (z.B. "SSH-Verbindung abgelehnt", "undefinierter Variablenfehler", "Handler nicht ausgelöst")
 - (Optional) Playbook-Name
 - (Optional) Zielhost oder -gruppe
 
@@ -39,7 +39,7 @@ UMGEBUNGSSTATUS
 ──────────────────────────────────────────────────────────────
 ```
 
-Diagnosebefehle ausfuhren:
+Diagnosebefehle ausführen:
 ```bash
 # Ansible environment
 ansible --version
@@ -62,15 +62,15 @@ ansible {target} -m ansible.builtin.setup -i {inventory} | head -50
 DIAGNOSE
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
-| SSH-Konnektivitat | {ok/fehlgeschlagen} | {Details} |
-| Inventory-Auflosung | {ok/fehlgeschlagen} | {Details} |
+| SSH-Konnektivität | {ok/fehlgeschlagen} | {Details} |
+| Inventory-Auflösung | {ok/fehlgeschlagen} | {Details} |
 | Variablen-Rangfolge | {ok/Warnung} | {Details} |
-| Modulverfugbarkeit | {ok/fehlgeschlagen} | {Details} |
+| Modulverfügbarkeit | {ok/fehlgeschlagen} | {Details} |
 | Template-Rendering | {ok/fehlgeschlagen} | {Details} |
 | Privilege Escalation | {ok/fehlgeschlagen} | {Details} |
-| Handler-Ausfuhrung | {ok/ubersprungen} | {Details} |
+| Handler-Ausführung | {ok/übersprungen} | {Details} |
 
 ──────────────────────────────────────────────────────────────
 ENTSCHEIDUNGSBAUM
@@ -78,23 +78,23 @@ ENTSCHEIDUNGSBAUM
 
 Symptom: {symptom}
   ├── Verbindungsfehler?
-  │   ├── SSH-Schlussel-Abweichung → ansible_ssh_private_key_file prufen
+  │   ├── SSH-Schlüssel-Abweichung → ansible_ssh_private_key_file prüfen
   │   ├── Host nicht erreichbar → IP/DNS, Sicherheitsgruppen verifizieren
-  │   └── Zugriff verweigert → ansible_user, become-Konfiguration prufen
+  │   └── Zugriff verweigert → ansible_user, become-Konfiguration prüfen
   ├── Variablenfehler?
-  │   ├── Undefinierte Variable → group_vars, host_vars, defaults prufen
-  │   ├── Falscher Wert → Variablen-Rangfolge prufen (22 Ebenen)
-  │   └── Vault-Fehler → Vault-Passwort, verschlusselte Dateien verifizieren
+  │   ├── Undefinierte Variable → group_vars, host_vars, defaults prüfen
+  │   ├── Falscher Wert → Variablen-Rangfolge prüfen (22 Ebenen)
+  │   └── Vault-Fehler → Vault-Passwort, verschlüsselte Dateien verifizieren
   ├── Modulfehler?
-  │   ├── Modul nicht gefunden → FQCN prufen, Collection installiert?
+  │   ├── Modul nicht gefunden → FQCN prüfen, Collection installiert?
   │   ├── Parameterfehler → Moduldokumentation, erforderliche Parameter verifizieren
-  │   └── Idempotenz-Problem → state/changed_when prufen
+  │   └── Idempotenz-Problem → state/changed_when prüfen
   └── Template-Fehler?
       ├── Jinja2-Syntax → Template offline validieren
-      ├── Fehlende Variable → Template-Kontext prufen
-      └── Filter-Fehler → Filterverfugbarkeit verifizieren
+      ├── Fehlende Variable → Template-Kontext prüfen
+      └── Filter-Fehler → Filterverfügbarkeit verifizieren
 
-Grundursache: {Erklarung}
+Grundursache: {Erklärung}
 ```
 
 ### Schritt 3: Behebung
@@ -106,9 +106,9 @@ KORREKTUR
 ```
 
 Bereitstellen:
-1. **Sofortige Korrektur** -- Genaue Dateianderungen, Konfigurationsanpassungen oder Befehle zur sofortigen Problemlosung
-2. **Erklarung** -- Warum dies passiert ist, einschliesslich relevanter Ansible-Interna (Variablen-Rangfolge, Verbindungs-Plugins, Callback-Verhalten)
-3. **Pravention** -- Lint-Regeln, Molecule-Tests oder CI-Prufungen zur Vermeidung eines erneuten Auftretens
+1. **Sofortige Korrektur** -- Genaue Dateiänderungen, Konfigurationsanpassungen oder Befehle zur sofortigen Problemlösung
+2. **Erklärung** -- Warum dies passiert ist, einschließlich relevanter Ansible-Interna (Variablen-Rangfolge, Verbindungs-Plugins, Callback-Verhalten)
+3. **Prävention** -- Lint-Regeln, Molecule-Tests oder CI-Prüfungen zur Vermeidung eines erneuten Auftretens
 
 ### Schritt 4: Verifizierung
 
@@ -142,11 +142,11 @@ ZUSAMMENFASSUNG
 | Status | Behoben / Handlungsbedarf |
 
 ──────────────────────────────────────────────────────────────
-PRAVENTION
+PRÄVENTION
 ──────────────────────────────────────────────────────────────
 
-- [ ] ansible-lint-Regel hinzufugen um {Muster} zu erkennen
-- [ ] Molecule-Szenario hinzufugen um {Bedingung} zu testen
-- [ ] CI-Pipeline aktualisieren um {Prufung} zu validieren
-- [ ] Korrektur im Runbook fur @ansible-debug Referenz dokumentieren
+- [ ] ansible-lint-Regel hinzufügen um {Muster} zu erkennen
+- [ ] Molecule-Szenario hinzufügen um {Bedingung} zu testen
+- [ ] CI-Pipeline aktualisieren um {Prüfung} zu validieren
+- [ ] Korrektur im Runbook für @ansible-debug Referenz dokumentieren
 ```

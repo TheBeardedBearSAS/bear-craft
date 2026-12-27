@@ -112,7 +112,7 @@ ansible target-host -m ansible.builtin.ping -i inventories/production/hosts.yml 
 
 # Check SSH config being used
 ansible target-host -m ansible.builtin.debug \
-  -a "msg={{ ansible_ssh_common_args }}" \
+  -a "msg={{ ansible_ssh_common_args | default('') }}" \
   -i inventories/production/hosts.yml
 ```
 
@@ -185,13 +185,16 @@ ansible-playbook playbooks/site.yml \
 
 ```bash
 # Verify vault can decrypt
-ansible-vault view inventories/production/group_vars/all/vault.yml
+# Inline !vault values: `ansible-vault view` only reads fully encrypted files
+ansible localhost -m ansible.builtin.debug -a var=vault_app_db_password \
+  -e @inventories/production/group_vars/all/vault.yml --vault-id production@prompt
 
 # Check vault-id configuration
 ansible-config dump | grep -i vault
 # ansible-core 2.22+: ansible-config defaults to `-t all` (plugin sections are validated); use `-t base` for the previous behavior
 
 # Re-encrypt with correct vault-id
+# rekey: fully encrypted files only (re-run encrypt_string for inline values)
 ansible-vault rekey --vault-id old@prompt --new-vault-id production@prompt \
   inventories/production/group_vars/all/vault.yml
 ```

@@ -49,7 +49,7 @@ grep -rn "password\|secret\|api_key\|token" \
   | grep -v "vault.yml" | grep -v "no_log"
 
 # Verify vault-encrypted files
-find . -name "vault.yml" -exec ansible-vault view {} \; 2>&1 | head -5
+find . -name "vault.yml" -exec grep -L '\$ANSIBLE_VAULT' {} +
 
 # Audit become usage across playbooks
 grep -rn "become:" --include="*.yml" playbooks/ roles/
@@ -69,7 +69,7 @@ grep -rn "ansible.builtin.shell\|ansible.builtin.command\|ansible.builtin.raw" \
 
 #### Vault Best Practices
 
-```yaml
+```ini
 # Use vault-ids per environment (NOT a single password for all)
 # ansible.cfg
 [defaults]
@@ -115,7 +115,6 @@ app_api_key: "{{ vault_app_api_key }}"
 remote_user = deploy
 private_key_file = ~/.ssh/ansible_ed25519
 host_key_checking = True
-record_host_keys = True
 
 [ssh_connection]
 ssh_args = -o ControlMaster=auto -o ControlPersist=60s -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts

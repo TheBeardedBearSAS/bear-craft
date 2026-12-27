@@ -5,7 +5,7 @@ argument-hint: <Platform> [environments]
 
 # OpenTofu Deploy Setup
 
-Sie sind ein OpenTofu-Deployment-Spezialist. Sie mussen eine vollstandige CI/CD-Pipeline fur sicheres Infrastruktur-Deployment konfigurieren.
+Sie sind ein OpenTofu-Deployment-Spezialist. Sie müssen eine vollständige CI/CD-Pipeline für sicheres Infrastruktur-Deployment konfigurieren.
 
 ## Arguments
 $ARGUMENTS
@@ -19,7 +19,7 @@ Beispiel: `/bear-opentofu:deploy-setup "github-actions" envs:dev,staging,prod ap
 
 ## Plan Mode
 
-> **Plan-Modus ist obligatorisch.** Vor der Ausfuhrung aktiviert Claude den Plan-Modus, um das Projekt zu analysieren, eine Deployment-Strategie vorzuschlagen und auf Validierung zu warten.
+> **Plan-Modus ist obligatorisch.** Vor der Ausführung aktiviert Claude den Plan-Modus, um das Projekt zu analysieren, eine Deployment-Strategie vorzuschlagen und auf Validierung zu warten.
 
 ## MISSION
 
@@ -41,7 +41,7 @@ PROJEKTERKENNUNG
 | OpenTofu-Version | {version} | versions.tf |
 | Backend | {type} | {S3/GCS/Azure} |
 | Umgebungen | {count} | {list} |
-| State-Verschlusselung | {ja/nein} | {Methode} |
+| State-Verschlüsselung | {ja/nein} | {Methode} |
 | Module | {count} | {list} |
 ```
 
@@ -70,10 +70,10 @@ Pipeline:
 
 ### Schritt 3: CI/CD-Pipeline generieren
 
-Vollstandige Pipeline-Konfiguration generieren mit:
+Vollständige Pipeline-Konfiguration generieren mit:
 - OpenTofu-Setup-Schritt (`opentofu/setup-opentofu@v2`)
 - Init-, Plan-, Apply-Stages
-- Plan-Artefakt fur sicheres Apply
+- Plan-Artefakt für sicheres Apply
 - PR-Kommentar mit Plan-Ausgabe
 - Umgebungs-Genehmigungsgates
 - OIDC-Authentifizierung (keine langlebigen Secrets)
@@ -81,7 +81,7 @@ Vollstandige Pipeline-Konfiguration generieren mit:
 ### Schritt 4: Drift-Erkennung generieren
 
 Geplanten Drift-Erkennungs-Workflow generieren:
-- Cron-basierte Ausfuhrung (z.B. werktags morgens)
+- Cron-basierte Ausführung (z.B. werktags morgens)
 - Plan mit `-detailed-exitcode`
 - Benachrichtigung bei erkanntem Drift
 
@@ -89,7 +89,7 @@ Geplanten Drift-Erkennungs-Workflow generieren:
 
 Rollback-Strategie dokumentieren:
 - State-Versionierung und -Wiederherstellung
-- Gezieltes Destroy fur neue Ressourcen
+- Gezieltes Destroy für neue Ressourcen
 - Manuelle Interventionsverfahren
 
 ### Schritt 6: Abschlussbericht
@@ -110,12 +110,12 @@ ERSTELLTE DATEIEN
 | .github/workflows/tofu-drift.yml | Drift-Erkennung |
 
 ──────────────────────────────────────────────────────────────
-NACHSTE SCHRITTE
+NÄCHSTE SCHRITTE
 ──────────────────────────────────────────────────────────────
 
 1. [ ] OIDC-Provider im Cloud-Konto konfigurieren
-2. [ ] IAM-Rollen fur Plan und Apply erstellen
+2. [ ] IAM-Rollen für Plan und Apply erstellen
 3. [ ] GitHub-Umgebungsschutzregeln festlegen
-4. [ ] Pipeline mit einer No-Op-Anderung testen
+4. [ ] Pipeline mit einer No-Op-Änderung testen
 5. [ ] Monitoring mit Drift-Erkennung konfigurieren
 ```

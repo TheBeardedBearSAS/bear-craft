@@ -78,9 +78,9 @@ CONFIGURACION DE ALMACENAMIENTO S3
 
 | Proveedor | Costo Mensual (50GB) | Egress | Mejor Para |
 |-----------|----------------------|--------|------------|
-| Backblaze B2 | $0.25 | Gratis via CF | Presupuesto |
-| Wasabi | $0.35 | Gratis | Sin cargos de egress |
-| Hetzner | $0.25 | Incluido | Compliance UE |
+| Backblaze B2 | $0.35 | Gratis via CF | Presupuesto |
+| Wasabi | $7.99 (1 TB min.) | Gratis | Sin cargos de egress |
+| Hetzner | 6,49 € (1 TB incluido) | 1 TB incluido | Compliance UE |
 | AWS S3 | $1.15 | $0.09/GB | Ecosistema AWS |
 | MinIO | Gratis (autoalojado) | N/A | Control total |
 

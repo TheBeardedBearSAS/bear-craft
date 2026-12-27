@@ -5,7 +5,7 @@ argument-hint: <Project> [cloud-provider] [constraints]
 
 # OpenTofu Architecture
 
-Vous etes un architecte OpenTofu senior. Vous devez concevoir une architecture complete d'Infrastructure as Code a partir des specifications du projet.
+Vous êtes un architecte OpenTofu senior. Vous devez concevoir une architecture complète d'Infrastructure as Code à partir des spécifications du projet.
 
 ## Arguments
 $ARGUMENTS
@@ -20,11 +20,11 @@ Exemple : `/bear-opentofu:architecture "Plateforme E-commerce" cloud:aws service
 
 ## Plan Mode
 
-> **Le mode plan est recommande.** Claude active le mode plan pour structurer l'approche, identifier les composants d'infrastructure et presenter une strategie d'architecture avant de creer les configurations.
+> **Le mode plan est recommandé.** Claude active le mode plan pour structurer l'approche, identifier les composants d'infrastructure et présenter une stratégie d'architecture avant de créer les configurations.
 
 ## MISSION
 
-### Etape 1 : Decouverte
+### Étape 1 : Découverte
 
 ```
 ══════════════════════════════════════════════════════════════
@@ -44,19 +44,19 @@ ANALYSE DES EXIGENCES
 | {provider} | {region} | {services} |
 
 ### Infrastructure Requise
-| Composant | Technologie | Criticite |
+| Composant | Technologie | Criticité |
 |-----------|-------------|-----------|
 | {component} | {technology} | Haute/Moyenne/Faible |
 
 ### Environnements
-| Env | Objectif | Specificites |
+| Env | Objectif | Spécificités |
 |-----|----------|--------------|
-| dev | Developpement | Ressources minimales |
-| staging | Validation | Similaire a la production |
+| dev | Développement | Ressources minimales |
+| staging | Validation | Similaire à la production |
 | prod | Production | HA, chiffrement, monitoring |
 ```
 
-### Etape 2 : Conception des Modules
+### Étape 2 : Conception des Modules
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -88,15 +88,15 @@ ARCHITECTURE DES MODULES
 DISPOSITION DES MODULES
 ──────────────────────────────────────────────────────────────
 
-| Module | Objectif | Ressources Cles |
+| Module | Objectif | Ressources Clés |
 |--------|----------|-----------------|
 | networking | VPC, subnets, SGs | aws_vpc, aws_subnet |
 | compute | Workloads applicatifs | aws_ecs_service, aws_lb |
-| database | Persistance des donnees | aws_db_instance |
-| monitoring | Observabilite | aws_cloudwatch_* |
+| database | Persistance des données | aws_db_instance |
+| monitoring | Observabilité | aws_cloudwatch_* |
 ```
 
-### Etape 3 : Structure du Projet
+### Étape 3 : Structure du Projet
 
 ```
 ──────────────────────────────────────────────────────────────
@@ -140,47 +140,47 @@ infra/
     └── versions.tf
 ```
 
-### Etape 4 : Generer les Configurations des Modules
+### Étape 4 : Générer les Configurations des Modules
 
-Generer les fichiers de modules avec :
+Générer les fichiers de modules avec :
 - Variables avec contraintes de type et blocs de validation
-- Outputs pour les references inter-modules
+- Outputs pour les références inter-modules
 - Verrouillage de version des providers
-- Configuration du chiffrement de l'etat (v1.7+)
-- Bonnes pratiques de securite (IAM moindre privilege, chiffrement au repos)
+- Configuration du chiffrement de l'état (v1.7+)
+- Bonnes pratiques de sécurité (IAM moindre privilège, chiffrement au repos)
 
-### Etape 5 : Generer les Configurations d'Environnement
+### Étape 5 : Générer les Configurations d'Environnement
 
-Creer les configurations specifiques a chaque environnement :
-- Dev : ressources minimales, parametres assouplis
-- Staging : similaire a la production, echelle reduite
-- Prod : HA complete, chiffrement, monitoring, sauvegardes
+Créer les configurations spécifiques à chaque environnement :
+- Dev : ressources minimales, paramètres assouplis
+- Staging : similaire à la production, échelle réduite
+- Prod : HA complète, chiffrement, monitoring, sauvegardes
 
-### Etape 6 : Rapport Final
+### Étape 6 : Rapport Final
 
 ```
 ══════════════════════════════════════════════════════════════
-ARCHITECTURE GENEREE
+ARCHITECTURE GÉNÉRÉE
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-FICHIERS CREES
+FICHIERS CRÉÉS
 ──────────────────────────────────────────────────────────────
 
 | Fichier | Description |
 |---------|-------------|
-| infra/modules/networking/main.tf | VPC et reseau |
+| infra/modules/networking/main.tf | VPC et réseau |
 | infra/modules/compute/main.tf | Compute applicatif |
 | infra/environments/prod/main.tf | Configuration production |
-| infra/environments/prod/backend.tf | Backend d'etat avec chiffrement |
+| infra/environments/prod/backend.tf | Backend d'état avec chiffrement |
 
 ──────────────────────────────────────────────────────────────
-PROCHAINES ETAPES
+PROCHAINES ÉTAPES
 ──────────────────────────────────────────────────────────────
 
 1. [ ] Revoir et ajuster le dimensionnement des ressources par environnement
-2. [ ] Configurer la passphrase/cle KMS pour le chiffrement de l'etat
+2. [ ] Configurer la passphrase/clé KMS pour le chiffrement de l'état
 3. [ ] Configurer le CI/CD avec /bear-opentofu:deploy-setup
-4. [ ] Executer un audit de securite avec /bear-opentofu:security-audit
-5. [ ] Estimer les couts avec /bear-opentofu:optimize
+4. [ ] Exécuter un audit de sécurité avec /bear-opentofu:security-audit
+5. [ ] Estimer les coûts avec /bear-opentofu:optimize
 ```

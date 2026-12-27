@@ -102,6 +102,21 @@ describe('agent content validation', () => {
     }
   });
 
+  it('each agent file holds a single agent (no pasted copy of itself)', () => {
+    const roots = ['.claude/agents', ...['en', 'fr', 'es', 'de', 'pt'].map((lang) => `Dev/i18n/${lang}/Common/agents`)];
+    const duplicated = roots.flatMap((root) =>
+      fs
+        .readdirSync(path.join(PROJECT_ROOT, root))
+        .filter((f) => f.endsWith('.md'))
+        .filter((f) => {
+          const content = fs.readFileSync(path.join(PROJECT_ROOT, root, f), 'utf8');
+          return content.split('\n').filter((line) => line === `name: ${f.replace(/\.md$/, '')}`).length > 1;
+        })
+        .map((f) => `${root}/${f}`)
+    );
+    expect(duplicated).toEqual([]);
+  });
+
   it('no duplicate agent names', () => {
     const names = agents.map((a) => a.frontmatter.name).filter(Boolean);
     const uniqueNames = new Set(names);

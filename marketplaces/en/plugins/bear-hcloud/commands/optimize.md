@@ -60,7 +60,7 @@ SERVER RIGHT-SIZING
 
 Check server metrics and identify:
 - **Oversized servers** (CPU < 20%): downsize or switch to shared (CX)
-- **ARM candidates** (compatible workloads): switch to CAX for 30-50% savings
+- **ARM candidates** (compatible workloads): switch to CAX (cheaper than CPX/CCX, not than CX)
 - **Undersized servers** (CPU > 80%): upgrade or scale horizontally
 
 ### Step 3: ARM Migration Assessment
@@ -86,8 +86,8 @@ UNUSED RESOURCES
 
 | Resource | Name | Status | Cost | Action |
 |----------|------|--------|------|--------|
-| Server | {name} | Stopped | {cost}€/mo | Snapshot + delete |
-| Volume | {name} | Unattached | {cost}€/mo | Archive or delete |
+| Server | {name} | Stopped | {cost}€/mo | Snapshot + delete (Volumes excluded) |
+| Volume | {name} | Unattached | {cost}€/mo | Copy data, then delete (no Volume snapshots) |
 | Floating IP | {ip} | Unassigned | {cost}€/mo | Delete |
 | Snapshot | {name} | > 30 days | {cost}€ | Delete |
 ```

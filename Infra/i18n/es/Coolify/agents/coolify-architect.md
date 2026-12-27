@@ -199,7 +199,7 @@ coolify-project/
 
 ### Seguridad
 - [ ] Acceso SSH solo con clave (sin autenticacion por contrasena)
-- [ ] Firewall configurado (UFW: solo 22, 80, 443)
+- [ ] Firewall del proveedor: 22, 80, 443 (más 8000, 6001, 6002 mientras el dashboard no tenga dominio); los puertos publicados por Docker eluden UFW
 - [ ] Dashboard Coolify detras de autenticacion
 - [ ] Servicios de base de datos no expuestos publicamente
 - [ ] Secrets almacenados en variables de entorno de Coolify

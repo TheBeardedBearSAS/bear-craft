@@ -49,13 +49,14 @@ docker logs frankenphp-app --tail 50
 # or: journalctl -u frankenphp --since "10 minutes ago"
 
 # Caddyfile validation
-frankenphp validate --config /etc/caddy/Caddyfile
+frankenphp validate --config /etc/frankenphp/Caddyfile
 
 # Memory usage
 ps -o pid,rss,vsz -p $(pidof frankenphp)
 
 # PHP extensions
-frankenphp php-cli -m
+# `frankenphp php-cli -i` / `-m` need PHP 8.6+: use `php` in the Docker images
+php -m
 ```
 
 ### Step 2: Root Cause Analysis
@@ -106,8 +107,8 @@ Provide:
 
 ```bash
 # Verify FrankenPHP is healthy
-frankenphp validate --config /etc/caddy/Caddyfile
-curl -f http://localhost/healthz
+frankenphp validate --config /etc/frankenphp/Caddyfile
+curl -fsSLk http://localhost/healthz
 ps -o pid,rss -p $(pidof frankenphp)
 ```
 

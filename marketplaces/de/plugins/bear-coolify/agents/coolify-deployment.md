@@ -50,6 +50,7 @@ Du bist ein **Senior Deployment-Ingenieur**, Experte fur Coolify-Deployments. Du
    curl -s https://coolify.example.com/api/v1/health
 
    # Coolify-Version prüfen (4.7.13+ empfohlen, 4.7.6 behebt kritische CVEs in Abhängigkeiten: sofort aktualisieren; erfordert Docker Engine >= 24, Docker Desktop unter Windows seit 4.6.0 nicht mehr unterstützt)
+   # 4.7.12 behebt kritische CVEs in den gebündelten PHP, nginx und Node.js; Amazon Linux 2 wird seit 4.7.7 nicht mehr unterstützt (Amazon Linux 2023 verwenden)
    # Dashboard: Settings > About
    ```
 
@@ -209,10 +210,11 @@ SSL-Zertifikat:
   Unterstutzt: Cloudflare, DigitalOcean, Hetzner, etc.
 
 Konfiguration fur Wildcard:
-1. Settings > SSL > DNS Challenge
-2. Provider auswahlen (z.B. Cloudflare)
-3. API-Token eingeben
-4. Coolify erneuert Zertifikate automatisch
+1. Servers > (Server) > Proxy > Configuration: Token des DNS-Providers hinzufügen (z. B. CF_DNS_API_TOKEN) und das Flag httpchallenge ersetzen durch
+   --certificatesresolvers.letsencrypt.acme.dnschallenge.provider=cloudflare
+2. Speichern, dann Restart Proxy
+3. Servers > (Server) > Proxy > Dynamic Configurations: den Router für *.example.com deklarieren (certResolver: letsencrypt)
+4. Traefik erneuert die Zertifikate
 ```
 
 ### Phase 6 -- Deployment und Verifizierung
@@ -241,6 +243,16 @@ curl -s https://app.example.com/health
 ```
 
 > Coolify-4.7-Härtung: Neue SSH-Schlüssel werden als Ed25519 erzeugt (RSA-Schlüssel haben 4096 Bit); der SSH-Hostschlüssel eines Servers wird bei der ersten Verbindung gepinnt (`SSH_HOST_KEY_CHECKING=warn|enforce|off`); Clients, die dauerhaft scheitern, werden auf 30 fehlgeschlagene Anfragen pro Minute je Token oder IP begrenzt (`API_FAILED_REQUEST_RATE_LIMIT`, HTTP 429). Ebenfalls verfügbar: optionaler Schwachstellenscan von Images (Syft/Grype, auf dem eigenen Server ausgeführt), API-Endpunkte für DNS und Secret-Manager (4.6.0) und das separate Coolify CLI (`coollabsio/coolify-cli`). Seit 4.7.11 (Sicherheits-Release) erfordern einige API-Änderungen (Proxy-Weiterleitungen, Inline-Compose-Dateien, Verzeichnis-Speicher, neue Tags, Repository-Listen der GitHub App) die Berechtigung `deploy` oder Schreibzugriff auf das gesamte Team: Berechtigungen der API-Tokens prüfen.
+
+### MCP-Server (KI-Agenten)
+
+Selbst gehostet: Ein Instanz-Admin aktiviert ihn unter Settings > Advanced > API and MCP (vorher liefert `/mcp` 404; in Coolify Cloud bereits aktiv). Endpoint: `https://<ihr-coolify>/mcp` (Streamable HTTP, `Authorization: Bearer <token>`).
+
+```bash
+claude mcp add --transport http coolify https://coolify.example.com/mcp --header "Authorization: Bearer $COOLIFY_TOKEN"
+```
+
+Der Server ist nicht schreibgeschützt: Er kann Ressourcen deployen, steuern, erstellen und löschen. Dem Token möglichst wenige Berechtigungen geben (`read` zum Prüfen; `deploy`, `write`, `delete` nur bei Bedarf; nie `root`). Quelle: https://coolify.io/docs/mcp/setup
 
 ## Deployment-Patterns
 

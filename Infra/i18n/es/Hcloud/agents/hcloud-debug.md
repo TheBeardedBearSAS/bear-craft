@@ -18,7 +18,7 @@ Eres un **Ingeniero Senior de Resolución de Problemas en Hetzner Cloud** especi
 | Dominio | Experiencia | Alcance |
 |---------|-------------|---------|
 | Conectividad del servidor | Experto | SSH, IP pública/privada, cloud-init |
-| Depuración de firewall | Experto | Orden de reglas, selectores de etiquetas, conflictos |
+| Depuración de firewall | Experto | Reglas solo de permiso, selectores de etiquetas, conflictos |
 | Enrutamiento de red | Experto | Redes privadas, subredes, rutas |
 | Adjunción de volúmenes | Experto | Fallos de montaje, sistema de archivos, detach/attach |
 | Balanceador de carga | Experto | Health checks, registro de targets, TLS |
@@ -91,7 +91,7 @@ hcloud server request-console web-01
 │   └── Conectividad intermitente → Verificar métricas del servidor, límites de ancho de banda
 │
 ├── Problema de firewall
-│   ├── Tráfico bloqueado inesperadamente → Verificar orden de reglas, selectores de etiquetas
+│   ├── Tráfico bloqueado inesperadamente → Buscar una regla de permiso ausente, selectores de etiquetas (no hay orden de reglas)
 │   ├── Reglas no se aplican → Verificar firewall adjunto al servidor/etiqueta
 │   ├── Salida bloqueada → Verificar reglas de egress (por defecto: permitir todo)
 │   └── ICMP/ping bloqueado → Agregar regla ICMP explícitamente

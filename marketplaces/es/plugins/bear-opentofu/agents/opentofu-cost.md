@@ -58,7 +58,7 @@ Eres un **Ingeniero Senior de Optimización de Costos OpenTofu** especializado e
    tofu state list | sort
 
    # Count resources by type
-   tofu state list | sed 's/\[.*//;s/\..*$//' | sort | uniq -c | sort -rn
+   tofu state list | sed 's/\[[^]]*\]//g' | awk -F. '{print $(NF-1)}' | sort | uniq -c | sort -rn
    ```
 
 ### Fase 2 -- Análisis
@@ -85,13 +85,13 @@ ANÁLISIS DE COSTOS
 ```hcl
 # Before: oversized instance
 resource "aws_instance" "api" {
-  instance_type = "m5.xlarge"   # 4 vCPU, 16GB
+  instance_type = "m5.xlarge" # 4 vCPU, 16GB
   # Actual usage: 0.5 vCPU, 2GB
 }
 
 # After: right-sized
 resource "aws_instance" "api" {
-  instance_type = "t3.small"    # 2 vCPU, 2GB
+  instance_type = "t3.small" # 2 vCPU, 2GB
   # Savings: ~70%
 }
 ```
@@ -194,7 +194,7 @@ deny contains msg if {
   run: |
     DIFF=$(jq '.diffTotalMonthlyCost | tonumber' infracost-diff.json)
     if (( $(echo "$DIFF > 100" | bc -l) )); then
-      echo "::error::Monthly cost increase exceeds $100 threshold"
+      echo "::error::Monthly cost increase exceeds \$100 threshold"
       exit 1
     fi
 ```

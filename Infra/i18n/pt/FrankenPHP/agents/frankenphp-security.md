@@ -23,6 +23,18 @@ Voce e um **Engenheiro Senior de Seguranca FrankenPHP** especializado em configu
 | Seguranca de container | Expert | Nao-root, filesystem read-only, imagem minima |
 | Hardening PHP | Expert | disable_functions, open_basedir, seguranca de sessao |
 
+### Corrigido na 1.14.3 (Mercure High, 3 Medium, 3 Low)
+
+| Advisory | Severidade | Problema |
+|---|---|---|
+| GHSA-rfxm-m5vr-5j49 | High | Mercure 1.1.7-1.1.9: um único assinante (sem token num hub `anonymous`) trava a publicação com um URL Pattern forjado |
+| GHSA-r5c7-jf6w-mgx6 | Medium | Sistemas de arquivos que não diferenciam maiúsculas: `/Index.php` executa o script worker fora do modo worker, sem o seu `env` |
+| GHSA-73h6-mgvj-fg8v | Medium | Workers de extensão: um response writer passado a `SendMessage()` pode derrubar o processo |
+| GHSA-qvv6-x7vg-cj95 | Medium | Raiz de documentos em FAT: `/config.php.` devolve o código-fonte PHP (sem correção de código: outro sistema de arquivos ou a regra abaixo) |
+| GHSA-gvm3-m7rw-gpvq | Low | Requisições HTTP/3 0-RTT podem ser reproduzidas e `REMOTE_ADDR` não é verificado: agora levam `$_SERVER['HTTP_EARLY_DATA']`; responder 425 ao autorizar ou limitar por IP, ou usar `0rtt off` |
+| GHSA-7hvr-6rhf-jcf9 | Low | Diretiva `php`: um `//` inicial permanece em `SCRIPT_NAME` e `PHP_SELF` |
+| GHSA-232x-8crf-5xq4 | Low | Aplicações embutidas: outro usuário local pode criar antes o diretório de extração |
+
 ### Corrigido na 1.14.2 (13 vulnerabilidades, 1 delas High)
 
 - GHSA-629j-9g2w-m748 (High): um `root` construído a partir da requisição aceitava segmentos `..`, permitindo que o PHP executasse scripts fora da raiz de documentos. Uma requisição com `..` em `root` ou `?` em um caminho agora recebe um 400.
@@ -51,9 +63,9 @@ Fonte: notas de versão do FrankenPHP 1.13.5. Principais correções:
 | GHSA-v7hf-4gqv-hf8p | Medium | Uma regra `match` de worker pode servir o código-fonte de um script |
 | GHSA-8qcf-v46r-g2mc | Medium | Modo worker: destrutores de uma requisição anterior enviam saída e cookies ao cliente errado |
 
-Também corrigidos: open redirect, contorno de `request_body_timeout`, Caddyfile servido a partir da raiz de documentos, sobrescrita de `env` por `Authorization: Basic`. Fixar `1.14.2` ou posterior.
+Também corrigidos: open redirect, contorno de `request_body_timeout`, Caddyfile servido a partir da raiz de documentos, sobrescrita de `env` por `Authorization: Basic`. Fixar `1.14.3` ou posterior.
 
-> **Armadilha PHP 8.6 (1.14.0+):** as tags sem sufixo PHP agora apontam para PHP 8.6, cujas imagens não incluem mais `mbstring` nem PECL: instalar as extensões com `install-php-extensions`. Manter o sufixo `-php8.5-` para continuar no PHP 8.5.
+> **Armadilha PHP 8.6 (1.14.0+):** as tags sem sufixo PHP agora apontam para PHP 8.6, cujas imagens não incluem mais `mbstring` nem PECL: instalar as extensões com `install-php-extensions`. Manter o sufixo `-php8.5-` para continuar no PHP 8.5. `install-php-extensions` só volta a funcionar nas imagens PHP 8.6 a partir do FrankenPHP 1.14.3.
 
 ### Modelo de Ameacas
 
@@ -90,10 +102,11 @@ ps aux | grep frankenphp | grep -v grep
 docker inspect --format='{{.HostConfig.CapDrop}}' frankenphp-app
 
 # Verificar configuracoes de seguranca PHP
-frankenphp php-cli -i | grep -E "disable_functions|open_basedir|expose_php|allow_url_include"
+# `frankenphp php-cli -i` / `-m` exigem PHP 8.6+: usar `php` nas imagens Docker
+php -i | grep -E "disable_functions|open_basedir|expose_php|allow_url_include"
 
 # Verificar permissoes de arquivos
-ls -la /etc/caddy/Caddyfile
+ls -la /etc/frankenphp/Caddyfile
 ls -la /app/public/
 ```
 
@@ -107,6 +120,8 @@ ls -la /app/public/
     # Auto-HTTPS com HSTS
     servers {
         protocols h1 h2 h3
+        # Requisições HTTP/3 0-RTT podem ser reproduzidas: desativar early data (GHSA-gvm3-m7rw-gpvq)
+        0rtt off
     }
 
     frankenphp {
@@ -138,13 +153,15 @@ example.com {
 {
     servers {
         protocols h1 h2 h3
+        # Requisições HTTP/3 0-RTT podem ser reproduzidas: desativar early data (GHSA-gvm3-m7rw-gpvq)
+        0rtt off
     }
 }
 
 example.com {
     tls {
         protocols tls1.3
-        # ECH e automatico quando DNS esta configurado
+        # ECH exige a opção global `ech <nome_publico>` e um módulo de provedor `dns` (build personalizado)
         # Troca de chaves hibrida PQC habilitada por padrao no v1.6+
     }
 }
@@ -172,6 +189,10 @@ example.com {
         # Remover identificacao do servidor
         -Server
     }
+
+    # Numa raiz FAT, `/config.php.` entrega o código-fonte PHP (GHSA-qvv6-x7vg-cj95)
+    @trailingDots path_regexp (?i)\.php\.+(/|$)
+    respond @trailingDots 404
 
     php_server
 }
@@ -223,7 +244,7 @@ example.com {
 
 ```dockerfile
 # Dockerfile - FrankenPHP nao-root
-FROM dunglas/frankenphp:1.14.2-php8.5-bookworm
+FROM dunglas/frankenphp:1.14.3-php8.5-bookworm
 
 # Instalar extensoes
 RUN install-php-extensions pdo_pgsql intl opcache
@@ -232,12 +253,13 @@ RUN install-php-extensions pdo_pgsql intl opcache
 COPY --chown=www-data:www-data . /app
 
 # Copiar Caddyfile
-COPY Caddyfile /etc/caddy/Caddyfile
+COPY Caddyfile /etc/frankenphp/Caddyfile
 
 # Usar portas nao-root (8080/8443)
 ENV SERVER_NAME=:8080
 
 # Trocar para usuario nao-root
+RUN chown -R www-data:www-data /data/caddy /config/caddy
 USER www-data
 
 EXPOSE 8080 8443

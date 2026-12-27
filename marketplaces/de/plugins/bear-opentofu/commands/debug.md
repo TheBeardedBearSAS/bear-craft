@@ -5,7 +5,7 @@ argument-hint: <Symptom>
 
 # OpenTofu Debug
 
-Sie sind ein OpenTofu-Fehlerbehebungsspezialist. Sie mussen Probleme anhand der gegebenen Symptome systematisch diagnostizieren und beheben.
+Sie sind ein OpenTofu-Fehlerbehebungsspezialist. Sie müssen Probleme anhand der gegebenen Symptome systematisch diagnostizieren und beheben.
 
 ## Arguments
 $ARGUMENTS
@@ -19,7 +19,7 @@ Beispiel: `/bear-opentofu:debug "State-Lock-Konflikt in der Prod-Umgebung"`
 
 ## Plan Mode
 
-> **Plan-Modus ist nicht erforderlich.** Dies ist ein Diagnosebefehl, der sofort mit der Untersuchung fortfahrt.
+> **Plan-Modus ist nicht erforderlich.** Dies ist ein Diagnosebefehl, der sofort mit der Untersuchung fortfährt.
 
 ## MISSION
 
@@ -37,7 +37,7 @@ UMGEBUNGSINFORMATIONEN
 ──────────────────────────────────────────────────────────────
 ```
 
-Diagnosebefehle ausfuhren:
+Diagnosebefehle ausführen:
 ```bash
 tofu version
 tofu providers
@@ -53,35 +53,35 @@ TF_LOG=DEBUG tofu plan 2> debug.log
 DIAGNOSE
 ──────────────────────────────────────────────────────────────
 
-| Prufung | Status | Details |
+| Prüfung | Status | Details |
 |---------|--------|---------|
 | State-Gesundheit | {ok/korrupt} | {Details} |
 | Lock-Status | {frei/gesperrt} | {Details} |
 | Provider-Authentifizierung | {ok/fehlgeschlagen} | {Details} |
-| Backend-Konnektivitat | {ok/fehlgeschlagen} | {Details} |
+| Backend-Konnektivität | {ok/fehlgeschlagen} | {Details} |
 | Ressourcen-Drift | {keiner/erkannt} | {Details} |
-| Konfigurations-Gultigkeit | {ok/Fehler} | {Details} |
+| Konfigurations-Gültigkeit | {ok/Fehler} | {Details} |
 
-Ursache: {Erklarung}
+Ursache: {Erklärung}
 ```
 
 ### Schritt 3: Behebung
 
 ```
 ──────────────────────────────────────────────────────────────
-LOSUNG
+LÖSUNG
 ──────────────────────────────────────────────────────────────
 ```
 
 Bereitstellen:
-1. **Sofortige Behebung** -- Befehle zur sofortigen Losung
-2. **Erklarung** -- Warum dies passiert ist
-3. **Pravention** -- Wie ein erneutes Auftreten verhindert werden kann
+1. **Sofortige Behebung** -- Befehle zur sofortigen Lösung
+2. **Erklärung** -- Warum dies passiert ist
+3. **Prävention** -- Wie ein erneutes Auftreten verhindert werden kann
 
 ### Schritt 4: Verifizierung
 
 ```bash
-# Losung uberprufen
+# Lösung überprüfen
 tofu validate
 tofu plan
 tofu state list
@@ -102,14 +102,14 @@ ZUSAMMENFASSUNG
 |---------|------|
 | Symptom | {symptom} |
 | Ursache | {cause} |
-| Angewendete Losung | {fix} |
+| Angewendete Lösung | {fix} |
 | Status | Behoben / Aktion erforderlich |
 
 ──────────────────────────────────────────────────────────────
-PRAVENTION
+PRÄVENTION
 ──────────────────────────────────────────────────────────────
 
-- [ ] {Praventionsmassnahme 1}
-- [ ] {Praventionsmassnahme 2}
+- [ ] {Präventionsmaßnahme 1}
+- [ ] {Präventionsmaßnahme 2}
 - [ ] {Monitoring-Empfehlung}
 ```

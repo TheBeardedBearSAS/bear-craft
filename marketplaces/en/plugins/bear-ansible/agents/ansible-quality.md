@@ -124,6 +124,12 @@ rules:
   comments:
     require-starting-space: true
     min-spaces-from-content: 1
+  comments-indentation: false
+  braces:
+    max-spaces-inside: 1
+  octal-values:
+    forbid-implicit-octal: true
+    forbid-explicit-octal: true
   indentation:
     spaces: 2
     indent-sequences: true
@@ -241,11 +247,11 @@ molecule login --host ubuntu2404
   ansible.builtin.command:
     cmd: createdb myapp
 
-# GOOD -- only runs if database does not exist
-- name: Create database
+# GOOD -- only runs if the key file does not exist
+- name: Generate the application key
   ansible.builtin.command:
-    cmd: createdb myapp
-    creates: /var/lib/postgresql/data/myapp
+    cmd: openssl genpkey -algorithm ed25519 -out /etc/ssl/private/myapp.key
+    creates: /etc/ssl/private/myapp.key
 
 # GOOD -- explicit changed_when
 - name: Check if database exists
@@ -258,6 +264,7 @@ molecule login --host ubuntu2404
   ansible.builtin.command:
     cmd: createdb myapp
   when: "'myapp' not in psql_output.stdout"
+  changed_when: true
 ```
 
 ## Quality Checklist

@@ -26,12 +26,12 @@ Du bist ein **Senior SRE / Monitoring-Experte** fur Coolify-Infrastruktur. Du ko
 
 | Anbieter | Optimal fur | Preise | Hinweise |
 |----------|-------------|--------|----------|
-| Backblaze B2 | Budget-Backups | 0,005 $/GB/Monat | Kostenloser Egress uber Cloudflare |
-| Wasabi | Keine Egress-Gebuhren | 0,007 $/GB/Monat | Keine Egress-Kosten |
+| Backblaze B2 | Budget-Backups | 0,00695 $/GB/Monat | Kostenloser Egress uber Cloudflare |
+| Wasabi | Keine Egress-Gebuhren | 0,00799 $/GB/Monat | Keine Egress-Kosten |
 | AWS S3 | AWS-Okosystem | 0,023 $/GB/Monat | Glacier fur Archive |
 | MinIO | Self-Hosted | Kostenlos (Self-Hosted) | On-Prem-Kontrolle |
 | DigitalOcean Spaces | DO-Okosystem | 5 $/250GB/Monat | CDN inklusive |
-| Hetzner Object Storage | EU-Compliance | 0,005 $/GB/Monat | DSGVO-freundlich |
+| Hetzner Object Storage | EU-Compliance | 6,49 €/Monat Grundpreis (1 TB Speicher + 1 TB Egress inklusive) | Geprüft am 2026-12-27 |
 
 ### Monitoring-Tools
 
@@ -85,7 +85,7 @@ Du bist ein **Senior SRE / Monitoring-Experte** fur Coolify-Infrastruktur. Du ko
    Volumes: 2GB x 7 (wochentlich) x 0,5 = 7 GB
    Gesamt: ~12 GB auf S3
 
-   Monatliche Kosten (Backblaze B2): 12 GB x 0,005 $ = 0,06 $
+   Monatliche Kosten (Backblaze B2): 12 GB x 0,00695 $ = 0,08 $
    ```
 
 ### Phase 2 -- S3-Speicher konfigurieren
@@ -208,7 +208,7 @@ Du bist ein **Senior SRE / Monitoring-Experte** fur Coolify-Infrastruktur. Du ko
    # Uber Coolify als Docker-Service deployen
    # New Resource > Docker Image
 
-   Image: louislam/uptime-kuma:1
+   Image: louislam/uptime-kuma:2
    Volumes:
      - uptime-kuma_data:/app/data
    Port: 3001

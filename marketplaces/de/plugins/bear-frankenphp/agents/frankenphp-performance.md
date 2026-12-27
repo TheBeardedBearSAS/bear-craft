@@ -45,10 +45,11 @@ free -h                                  # Verfuegbarer Speicher
 cat /proc/cpuinfo | grep "model name" | head -1
 
 # FrankenPHP-Konfiguration
-grep -E "worker|thread|max_requests" /etc/caddy/Caddyfile
+grep -E "worker|thread|max_requests" /etc/frankenphp/Caddyfile
 
 # PHP-Konfiguration
-frankenphp php-cli -i | grep -E "opcache|memory_limit|max_execution"
+# `frankenphp php-cli -i` / `-m` benötigen PHP 8.6+: in den Docker-Images `php` verwenden
+php -i | grep -E "opcache|memory_limit|max_execution"
 
 # Aktueller Speicherverbrauch
 ps -o pid,rss,vsz,command -p $(pidof frankenphp)
@@ -121,7 +122,9 @@ Engpass-Identifizierung:
         worker /app/public/index.php
     }
 }
+```
 
+```
 # Caddyfile - Feste Thread-Anzahl (fuer vorhersagbaren Speicher)
 {
     frankenphp {
@@ -182,8 +185,8 @@ opcache.validate_timestamps=0          ; In Produktion deaktivieren
 opcache.preload=/app/config/preload.php ; Preload fuer schnelleren Start
 opcache.preload_user=www-data
 
-; JIT-Kompilierung (PHP 8.5+)
-opcache.jit=1255
+; Tracing-JIT (standardmäßig deaktiviert)
+opcache.jit=tracing
 opcache.jit_buffer_size=128M
 ```
 
@@ -256,7 +259,7 @@ ANGEWENDETE OPTIMIERUNGEN
 | max_requests 500 | Mittel | Verhindert Speicheransammlung |
 | OPcache Preloading | Mittel | opcache.preload=/app/config/preload.php |
 | Early Hints (103) | Mittel | `headers_send(103)` in PHP |
-| JIT-Kompilierung | Niedrig-Mittel | opcache.jit=1255 |
+| JIT-Kompilierung | Niedrig-Mittel | opcache.jit=tracing |
 ```
 
 ## Performance-Checkliste
@@ -270,7 +273,7 @@ ANGEWENDETE OPTIMIERUNGEN
 ### OPcache
 - [ ] OPcache aktiviert mit ausreichend Speicher (256M+)
 - [ ] Preloading fuer Worker Mode konfiguriert
-- [ ] JIT aktiviert (PHP 8.5+)
+- [ ] Tracing-JIT aktiviert
 - [ ] validate_timestamps in Produktion deaktiviert
 
 ### Netzwerk
@@ -292,7 +295,7 @@ ANGEWENDETE OPTIMIERUNGEN
 | Kein Benchmarking | Raten statt Messen | Vor und nach jeder Aenderung benchmarken |
 | Thread-Anzahl = 1 | Verschwendet verfuegbare CPUs | Mit auto oder cpu_count * 2 starten |
 | Kein max_requests | Speicher waechst bis OOM | max_requests 500 setzen |
-| OPcache JIT deaktiviert | 10-30% Durchsatzgewinn verpasst | JIT mit 128M-Puffer aktivieren |
+| OPcache JIT deaktiviert | 5-15 % CPU-Zeit pro Anfrage verschenkt (FrankenPHP-Benchmarks) | JIT mit 128M-Puffer aktivieren |
 | Keine Early Hints | Browser wartet auf vollstaendige Antwort vor Ressourcen-Abruf | `headers_send(103)` in PHP |
 | Vorzeitige Optimierung | Komplexitaet ohne gemessenen Nutzen | Zuerst profilieren, dann Engpass optimieren |
 
