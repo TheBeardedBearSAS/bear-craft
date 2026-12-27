@@ -12,7 +12,7 @@ Requirements depend on the install method:
 
 **NPX (recommended) — only 2 requirements:**
 - **Node.js 22+** (Node 26 recommended — Active LTS; Node 24 and 22 are in Maintenance)
-- **Claude Code** v2.1.352+ (2.1.353 recommended)
+- **Claude Code** v2.1.352+ (2.1.358 recommended)
 
 **Makefile / shell scripts — additional requirements:**
 - **yq v4+** (Mike Farah's version, not the Python yq) — for YAML processing
@@ -423,7 +423,7 @@ Use for interactive work (code review, debugging). For batch operations (team-sp
 
 **RTK** = `/bear-common:setup-rtk` (55-65% de réduction). Voir `docs/RTK-ANALYSIS.md`.
 
-**Avec Opus 5.5** (recommandé pour les phases de planification et review), multiplier par ~2 le coût par token par rapport à Sonnet 5.5. Utiliser `/model opusplan` pour le tiering dynamique Opus (planning) / Sonnet (exécution).
+**Avec Opus 5.6** (recommandé pour les phases de planification et review), multiplier par ~2 le coût par token par rapport à Sonnet 5.6. Utiliser `/model opusplan` pour le tiering dynamique Opus (planning) / Sonnet (exécution).
 
 **Usage mensuel typique pour une équipe de 3 développeurs :** 5-10 sprints Standard + 2 audits = ~200 000–400 000 tokens = **~$1.4–2.7/mois avec RTK + Sonnet 5.5 comme modèle de base**.
 
@@ -432,7 +432,7 @@ Use for interactive work (code review, debugging). For batch operations (team-sp
 | Modèle | ID canonique | Prix in/out (par M tokens) | Router vers (type de tâche) |
 |--------|--------------|----------------------------|------------------------------|
 | **Haiku 5.5** | `claude-haiku-5-5` | $0.10 / $0.50 (≤ 100K tokens de prompt ; $0.50 / $2.50 au-delà) | `/effort low` — lookups, classification, reviewers, sous-agents simples |
-| **Sonnet 5.5** | `claude-sonnet-5-5` | $2 / $10 | `/effort medium` — implémentation standard, tâches agentiques, exécution sprint, modèle sous-agent par défaut |
+| **Sonnet 5.6** | `claude-sonnet-5-6` | $2 / $10 | `/effort medium` — implémentation standard, tâches agentiques, exécution sprint, modèle sous-agent par défaut |
 | **Opus 5.5** | `claude-opus-5-5` | $4 / $20 | `/effort high`/`xhigh` — architecture, ADR, migrations, raisonnement complexe |
 | **Fable 5.2** | `claude-fable-5-2` | $8 / $40 | Agents créatifs/narratifs |
 | _Legacy_ (toujours disponibles) | `claude-sonnet-5`, `claude-opus-4-8`, `claude-haiku-4-5-20251001`, `claude-fable-5-1`, `claude-fable-5` | $2/$10, $5/$25, $1/$5, $10/$50, $10/$50 | À migrer vers la génération 5.5 |

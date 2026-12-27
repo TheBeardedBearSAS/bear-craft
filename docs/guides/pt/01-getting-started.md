@@ -54,7 +54,7 @@ Todo o conteúdo está disponível em 5 idiomas:
 
 | Versão | Status |
 |--------|--------|
-| **2.1.353** | Recomendada (suporte completo a recursos) |
+| **2.1.358** | Recomendada (suporte completo a recursos) |
 | **2.1.352+** | Mínima suportada (CVE-2026-86063 / CVE-2026-103435 corrigido) |
 
 ### Opcionais (Recomendados)

@@ -1,8 +1,8 @@
 # Claude Code Compatibility — Bear Craft v11.3.2
 
 **Minimum Version:** 2.1.352 (elevated from 2.1.97 — see [security advisories 2026](#security-advisories-2026--why-the-minimum-is-21352))
-**Recommended Version:** 2.1.353 (Opus 5.5 / Sonnet 5.5 / Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting`, Fable 5.2, correctifs permissions/OAuth MCP 2.1.321)
-**Tested up to:** 2.1.353 (December 2026)
+**Recommended Version:** 2.1.358 (Opus 5.6 / Sonnet 5.6 / Haiku 5.5, MCP 2026-07-28, hooks `onFailure: "block"`, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting`, Fable 5.2, correctifs permissions/OAuth MCP 2.1.321)
+**Tested up to:** 2.1.358 (December 2026)
 **Last Updated:** 2026-12-21
 
 ---
@@ -28,7 +28,7 @@
 | Requirement | Version | Notes |
 |-------------|---------|-------|
 | **Minimum** | 2.1.352 | Security baseline — CVE-2026-86063 (2.1.179), CVE-2026-103435 (2.1.129), CVE-2026-55607 (2.1.163), CVE-2026-103012 (2.1.260) patched + correctifs permissions Bash / OAuth MCP (2.1.321) + contournements deny/ask/allow Bash et sandbox (2.1.323, 2.1.325) |
-| **Recommended** | 2.1.353 | Génération 5.5 (Opus/Sonnet/Haiku), Fable 5.2, MCP 2026-07-28, hooks `onFailure: "block"`, `effort` sur l'outil Agent, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, correctifs permissions 2.1.309, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting` |
+| **Recommended** | 2.1.358 | Génération 5.5 (Opus/Sonnet/Haiku), Fable 5.2, MCP 2026-07-28, hooks `onFailure: "block"`, `effort` sur l'outil Agent, `CLAUDE_CODE_SUBAGENT_EFFORT`, `permissions.blockWritesOutsideWorkingDirectories`, correctifs permissions 2.1.309, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `permissions.denyInsteadOfPrompting` |
 | **Hooks `onFailure: "block"`** | 2.1.295+ | Un hook command/HTTP qui ne démarre pas, timeout ou sort avec un code inattendu bloque l'action |
 | **MCP protocole 2026-07-28** | 2.1.292+ | Négocié par défaut pour les serveurs stdio locaux ; retour arrière `MCP_PROTOCOL_NEGOTIATION=legacy` |
 | **`claude mcp login` / `logout`** | 2.1.185+ | Authenticate/clear an MCP server's credentials from the shell instead of `/mcp` |
@@ -45,8 +45,10 @@
 | **Opus 4.8** | 2.1.154+ | *Legacy* (toujours disponible) — remplacé par Opus 5.5 |
 | **Sonnet 5** | 2.1.197+ | *Legacy* (toujours disponible) — `claude-sonnet-5`, $2/$10 devenu tarif standard (la hausse à $3/$15 prévue au 2026-09-01 n'a pas eu lieu) |
 | **Fable 5.2** | 2.1.321+ | `claude-fable-5-2` — $8/$40 par M tokens, effort `high` par défaut, réflexion toujours active (adaptive seul). Fable 5.1 et Fable 5 restent disponibles (*legacy*) |
-| **Opus 5.5** | 2.1.280+ | `claude-opus-5-5` — flagship courant, $4/$20, effort `medium` par défaut |
-| **Sonnet 5.5** | 2.1.284+ | `claude-sonnet-5-5` — Sonnet courant, $2/$10, effort `high` par défaut |
+| **Opus 5.6** | 2.1.354+ | `claude-opus-5-6` — flagship courant, $4/$20 |
+| **Sonnet 5.6** | 2.1.354+ | `claude-sonnet-5-6` — Sonnet courant, $2/$10 |
+| **Opus 5.5** | 2.1.280+ | *Legacy* (toujours disponible) — `claude-opus-5-5`, $4/$20, remplacé par Opus 5.6 |
+| **Sonnet 5.5** | 2.1.284+ | *Legacy* (toujours disponible) — `claude-sonnet-5-5`, $2/$10, remplacé par Sonnet 5.6 |
 | **Haiku 5.5** | 2.1.293+ | `claude-haiku-5-5` — Haiku par défaut, $0.10/$0.50 (≤ 100K tokens de prompt), effort `medium` par défaut |
 | **Mythos 5 / 5.1** | Disponibilité limitée | Réservé aux organisations vérifiées (Cyber Vérification Program) — ne pas recommander par défaut |
 | **Forked subagents** | 2.1.117 | `CLAUDE_CODE_FORK_SUBAGENT=1` |
@@ -277,7 +279,7 @@ Détail des features disponibles dans la fenêtre 2.1.105–2.1.117 pour les uti
 | Variable / Feature | Description | Usage Bear Craft |
 |---------|-------------|-------------------|
 | `CLAUDE_CODE_FORK_SUBAGENT=1` | Active les sous-agents avec contextes isolés (forked) | Recommandé via `/bear-common:setup-rtk` |
-| `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` | Bascule les sous-agents vers Sonnet 5.5 (cost saving) | Recommandé via `/bear-common:setup-rtk` |
+| `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` | Bascule les sous-agents vers Sonnet 5.6 (cost saving) | Recommandé via `/bear-common:setup-rtk` |
 | `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` | Désactive la mémoire automatique inter-sessions | Utile si `/memory` est géré manuellement |
 | `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` | Charge CLAUDE.md depuis `--add-dir` | Monorepos |
 | `MAX_THINKING_TOKENS=8000` | Budget fixe de réflexion, ignoré sur les modèles à raisonnement adaptatif | Modèles sans raisonnement adaptatif ; sinon régler l'effort |
@@ -499,7 +501,7 @@ Avant de mettre à jour, vérifiez chaque point :
 
 #### Sécurité (critique)
 
-- [ ] Mettre à jour Claude Code vers 2.1.353 (minimum 2.1.352) : `npm install -g @anthropic-ai/claude-code@latest`
+- [ ] Mettre à jour Claude Code vers 2.1.358 (minimum 2.1.352) : `npm install -g @anthropic-ai/claude-code@latest`
 - [ ] Vérifier la version : `claude --version` → doit afficher `2.1.352` ou supérieur
 - [ ] Équipes : imposer le plancher via managed settings `"requiredMinimumVersion": "2.1.352"`
 - [ ] Hooks : `timeout` est en **secondes** (défaut 600 pour `command`) — corriger toute valeur écrite en millisecondes (ex. `5000` = 83 min)

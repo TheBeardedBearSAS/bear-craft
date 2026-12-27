@@ -24,8 +24,8 @@ vi.mock('../../cli/lib/plugin-install.js', async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...actual,
-    ensureClaude: vi.fn(() => '2.1.353'),
-    installPlugins: vi.fn(() => ({ ids: ['bear-common@bear-craft'], claudeVersion: '2.1.353' })),
+    ensureClaude: vi.fn(() => '2.1.358'),
+    installPlugins: vi.fn(() => ({ ids: ['bear-common@bear-craft'], claudeVersion: '2.1.358' })),
   };
 });
 vi.mock('../../cli/lib/migrate-legacy.js', () => ({ migrateLegacyInstall: vi.fn() }));
@@ -137,7 +137,7 @@ describe('.bmad framework files (update refreshes, doctor warns)', () => {
 
   describe('doctor', () => {
     const run = () =>
-      runDoctor(target, { execFn: () => '2.1.353', claudeJsonPath: join(target, 'absent.json'), cliRoot });
+      runDoctor(target, { execFn: () => '2.1.358', claudeJsonPath: join(target, 'absent.json'), cliRoot });
 
     it('warns when .bmad/lib/*.sh differs from the shipped copy, with the fix', () => {
       run();
