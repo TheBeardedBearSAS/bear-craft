@@ -74,7 +74,7 @@ Claude Code soporta 24 eventos de hook (8 añadidos en versiones recientes de Cl
 | **PreToolUse** | Antes de ejecutar la herramienta | Bloquear comandos peligrosos, reescribir con RTK |
 | **PostToolUse** | Después de ejecutar la herramienta | Filtrar salida verbosa, resumir resultados |
 | **PreCompact** | Antes de la compactación del contexto | Guardar contexto crítico; el código de salida 2 bloquea la compactación (v2.1.105+) |
-| **PostCompact** | Después de la compactación del contexto | Re-inyectar contexto esencial |
+| **PostCompact** | Después de la compactación del contexto | Efectos secundarios como un registro (la salida no llega al modelo) |
 | **SessionStart** | Al iniciar la sesión | Cargar elementos esenciales del contexto, configurar el entorno |
 | **StopFailure** | En parada inesperada | Guardar estado, alertar sobre fallos |
 | **Notification** | En eventos de notificación | Alertas personalizadas |

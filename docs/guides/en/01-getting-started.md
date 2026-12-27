@@ -153,7 +153,7 @@ You should see:
 .claude/
 ├── CLAUDE.md           # Main configuration
 ├── .claudeignore       # Ignore patterns for context reduction
-├── settings.json       # Optimized defaults with PostCompact hook
+├── settings.json       # Optimized defaults with SessionStart hook
 ├── settings.local.json # Local permissions (wildcard patterns)
 ├── references/         # Technical references (since v8.7.1 — replaces rules/)
 │   ├── base/           # Universal principles (SOLID, KISS, git, testing…)
@@ -302,7 +302,7 @@ Bear-Craft now includes optimized defaults out of the box:
 
 **Installed automatically:**
 - ✓ `.claudeignore` to reduce context noise
-- ✓ `settings.json` with PostCompact hook for context reinjection
+- ✓ `settings.json` with SessionStart hook for context reinjection
 - ✓ `settings.local.json` with wildcard permissions
 - ✓ `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` enforced for cost savings
 - ✓ RTK `--ultra-compact` automatically patched during install

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Settings template**: the model settings now use the aliases `opus`, `sonnet` and `haiku` instead of fixed model IDs. Each machine runs the version its Claude Code resolves, so the model can change without a Bear Craft update.
+- **Models**: Opus 5.6 and Sonnet 5.6 are the current models. They need Claude Code 2.1.354 or later. Recommended version: 2.1.358. The minimum stays 2.1.352.
+
+### Fixed
+
+- **Hooks documentation**: the output of `PostCompact` never reaches the model. The guides now point to `SessionStart` (matcher `compact`) to restore context.
+
 ## [11.3.2] - 2026-12-27
 
 > Patch release: translations shipped in the right language, and examples executed for real. No breaking change. Run `bear-craft update` to refresh an installed project.

@@ -15,7 +15,7 @@ replace — that stack.
 [Top Skills/Plugins Claude Code 2026 (camilleroux.com)](https://www.camilleroux.com/top-skills-plugins-claude-code-2026-v3/)
 roundup.
 
-> **Maintenance cadence:** This document is reviewed quarterly (March, June, September, December). Star counts, license statuses, and activity signals reflect the last evaluation date above. Low-activity tools (token-savior ~1.2k, claude-token-optimizer ~0.5k) are re-evaluated each quarter and may be demoted to ⚪ Skip if abandoned. claude-token-efficient has had no push since 2026-06-16 (checked 2026-11-10). It stays ✅ Integrate: it is a static `CLAUDE.md` of prompt rules, not code with dependencies, so inactivity does not make it stale. It would be demoted if the repository were archived or its rules contradicted current Anthropic guidance.
+> **Maintenance cadence:** This document is reviewed quarterly (March, June, September, December). Star counts, license statuses, and activity signals reflect the last evaluation date above. Low-activity tools (token-savior ~1.2k, claude-token-optimizer ~0.5k) are re-evaluated each quarter and may be demoted to ⚪ Skip if abandoned. claude-token-efficient had one push between 2026-06-17 and 2026-12-27, a benchmark document on 2026-12-21. It stays ✅ Integrate: it is a static `CLAUDE.md` of prompt rules, not code with dependencies, so inactivity does not make it stale. It would be demoted if the repository were archived or its rules contradicted current Anthropic guidance.
 
 ---
 
@@ -28,8 +28,8 @@ roundup.
 | [claude-token-efficient](https://github.com/drona23/claude-token-efficient) | ~6.2k | MIT | CLAUDE.md drop-in | ✅ **Integrate** | Prompt rules cutting Claude verbosity: ~63% fewer words on a 5-prompt sample, but only ~2–11% fewer output tokens in the project's own reproducible benchmark; −17.4% cost on one external benchmark. Zero code. |
 | [claude-hud](https://github.com/jarrodwatts/claude-hud) | ~29.4k | MIT | Status line / monitor | ✅ **Integrate** | Real-time context, agent and todo monitor. Graduated from "Also worth watching" (2026-10-13). Complements `rtk gain`. |
 | [token-savior](https://github.com/mibayy/token-savior) | ~1.2k | MIT | MCP + hooks | 🔶 **Reference** | Symbol-index + Bash output compaction. Headline −80% comes from a non-public harness ("reported, unverified"); the 2026-10-07 re-measure gives −45% cost / −59% new tokens but +40% wall time. Downgraded from ✅ on 2026-11-17 until a reproducible gain is published. RTK alternative without a Rust binary. |
-| [context-mode](https://github.com/mksglu/context-mode) | ~43.4k | **ELv2** (GitHub: `NOASSERTION`, text re-read 2026-10-13) | MCP + hooks | 🔶 **Reference** | Sandboxes tool outputs (median 99.4% of output bytes saved on its 2026-11-01 bench), SQLite session continuity. License blocks commercial redistribution. |
-| [token-optimizer](https://github.com/alexgreensh/token-optimizer) (alexgreensh) | ~2.5k | **PolyForm NC** | Plugin | 🔶 **Reference** | Real-time dashboard + quality scoring. Noncommercial license. |
+| [context-mode](https://github.com/mksglu/context-mode) | ~44.8k | **ELv2** (GitHub: `NOASSERTION`, text re-read 2026-10-13) | MCP + hooks | 🔶 **Reference** | Sandboxes tool outputs (median 99.4% of output bytes saved on its 2026-11-01 bench), SQLite session continuity. License blocks commercial redistribution. |
+| [token-optimizer](https://github.com/alexgreensh/token-optimizer) (alexgreensh) | ~3.4k | **PolyForm NC** | Plugin | 🔶 **Reference** | Real-time dashboard + quality scoring. Noncommercial license. |
 | [claude-context](https://github.com/zilliztech/claude-context) (zilliztech) | ~12.6k | MIT | MCP + VSCode ext | 🔶 **Reference** | Hybrid semantic search (BM25 + vectors) over the whole codebase. Requires a Milvus/Zilliz vector DB. |
 | [claude-token-optimizer](https://github.com/nadimtuhin/claude-token-optimizer) (nadimtuhin) | ~0.5k | MIT | CLI | ⚪ **Skip** | Essential/supplemental doc split — already native to Bear Craft (`.claude/rules/`, on-demand skills). |
 | [token-optimizer-mcp](https://github.com/ooples/token-optimizer-mcp) (ooples) | ~0.5k | MIT | MCP | ⚪ **Skip** | 95%+ claims unverified; active again (push 2026-10-13) — re-evaluate at next review. |
@@ -148,13 +148,13 @@ a release tag.
 
 ## Multi-model routing pattern (oh-my-claudecode style)
 
-Bear Craft runs exclusively on Claude (Opus 5.5 / Sonnet 5.5 / Haiku 5.5) via the Dynamic Workflows tiering built into Claude Code (2.1.154+, `ultracode` trigger). This covers intra-provider cost optimisation.
+Bear Craft runs exclusively on Claude (Opus 5.6 / Sonnet 5.6 / Haiku 5.5) via the Dynamic Workflows tiering built into Claude Code (2.1.154+, `ultracode` trigger). This covers intra-provider cost optimisation.
 
 A complementary **cross-provider routing** pattern has emerged with tools like **oh-my-claudecode** (MIT, ~40k ★, [repo](https://github.com/Yeachan-Heo/oh-my-claudecode)): route sub-agents to Gemini CLI (free tier), OpenAI Codex, or other providers based on task type and cost. The pattern is:
 
 ```
-Complex planning   → Claude Opus 5.5  (highest reasoning)
-Standard coding    → Claude Sonnet 5.5 (best value on Claude)
+Complex planning   → Claude Opus 5.6  (highest reasoning)
+Standard coding    → Claude Sonnet 5.6 (best value on Claude)
 Simple ops, search → Gemini CLI / free tier  (zero cost)
 ```
 
@@ -176,7 +176,7 @@ La mémoire inter-sessions — conserver les décisions d'architecture, les ADR,
 conventions entre deux conversations Claude Code — est couverte à trois niveaux : natif, hooks, et
 tiers. Aucun des trois n'est mutuellement exclusif.
 
-### Natif : `/memory` + hooks PreCompact / PostCompact
+### Natif : `/memory` + hooks PreCompact / SessionStart
 
 Claude Code v2.1.59+ expose la commande **`/memory`** : les apprentissages saisis sont persistés dans
 un fichier `MEMORY.md` rattaché au profil de projet et rechargés à chaque session. C'est le point
@@ -201,11 +201,11 @@ Le fichier `context-essentials.md` devient le canal canonique de persistance : i
 re-injecté automatiquement, et peut être édité manuellement ou par `/memory` (les deux coexistent).
 
 > **Compatibilité :** `/memory` ≥ v2.1.59 · PreCompact exit-code-2 ≥ v2.1.105.
-> Vérifier avec `claude --version` avant d'activer PostCompact.
+> Vérifier avec `claude --version` avant d'activer ces hooks.
 
 ### Tiers : claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** (Apache-2.0, ~104k ★, vérifié le 2026-10-28) est un
+**[claude-mem](https://github.com/thedotmack/claude-mem)** (Apache-2.0, ~124k ★, vérifié le 2026-12-27) est un
 serveur MCP open-source qui expose une interface mémoire inter-sessions via un stockage local structuré.
 Il propose des opérations `memory_add` / `memory_search` / `memory_list` utilisables depuis les
 instructions d'un agent ou d'une commande.
@@ -232,7 +232,7 @@ instructions d'un agent ou d'une commande.
 > **Sécurité avant activation :** auditer le code source, pinner une version exacte (jamais `latest`),
 > accorder uniquement les permissions nécessaires — voir [`.claude/rules/11-security.md`](../.claude/rules/11-security.md).
 
-### Ruflo (~59k ★, mémoire vectorielle)
+### Ruflo (~85k ★, mémoire vectorielle)
 
 **Ruflo** ([repo](https://github.com/ruvnet/ruflo), MIT) opte pour une **indexation
 vectorielle** : chaque session est indexée, et les sessions suivantes récupèrent par similarité
@@ -248,7 +248,7 @@ Voir aussi `DIFF-04` dans [`docs/ROADMAP.md`](ROADMAP.md).
 | Besoin | Approche recommandée |
 |--------|---------------------|
 | Conserver conventions / ADR entre sessions | `/memory` natif + `context-essentials.md` |
-| Survivre aux compactions automatiques | Hooks `PreCompact` + `PostCompact` (templates intégrés) |
+| Survivre aux compactions automatiques | Hooks `PreCompact` + `SessionStart` (templates intégrés) |
 | Mémoire _explicite_ depuis un agent | claude-mem (MCP, Apache-2.0, à pinner) |
 | Historique long > 100 sessions, recherche sémantique | Ruflo (vectorDB, évaluer licence) |
 
@@ -264,7 +264,7 @@ Evaluated at 2026-10-13 — not yet integrated but flagged for the next assessme
 | **claude-context-optimizer**, **capy**, **cxpak**, **llm-router**, **Codeburn**, **context-tax** | New in the awesome-claude-code catalogue (2026-10) — licenses not yet verified | To triage at the 2027-01 review |
 | **claude-subconscious** | Experimental — cross-session memory via MCP | Alternative to `claude-mem` above |
 | **tech-debt-skill** | Stable — tech-debt audit skill | Candidate for `/bear-qa:*` namespace |
-| **[claude-code-security-review](https://github.com/anthropics/claude-code-security-review)** (Anthropic) | Official GitHub Action, MIT, ~6.6k ★ (checked 2026-10-28; last push 2026-02-11) — Claude reviews pull-request diffs for vulnerabilities | CI counterpart of native `/security-review` (diff only); `/bear-team:security` keeps the full-repository audit |
+| **[claude-code-security-review](https://github.com/anthropics/claude-code-security-review)** (Anthropic) | Official GitHub Action, MIT, ~7.5k ★ (checked 2026-12-27; last push 2026-12-22) — Claude reviews pull-request diffs for vulnerabilities | CI counterpart of native `/security-review` (diff only); `/bear-team:security` keeps the full-repository audit |
 | **[claude-code-tools](https://github.com/pchalasani/claude-code-tools)** (pchalasani) | MIT, ~2k ★, active (push 2026-10-28) — session continuity: avoid compaction, recover context, Claude Code ↔ Codex CLI handoff | Overlaps Ralph continuation and the PreCompact/PostCompact hooks — compare before adopting |
 | **[localpr](https://github.com/gilles-g/localpr)** (gilles-g) | MIT, 6 ★, new (2026-10) — GitHub-style local review page for uncommitted changes, batched line comments sent back to Claude | Below the >1k ★ graduation bar; review-loop idea worth tracking |
 
@@ -283,4 +283,4 @@ apply [`.claude/rules/11-security.md`](../.claude/rules/11-security.md):
 - See [`docs/MCP.md#security`](MCP.md#security) for the full MCP hardening checklist.
 
 > **Non-affiliation.** Bear Craft is not affiliated with any of the projects listed here. Stars,
-> licenses, and activity reflect the 2026-10-13 evaluation (star counts refreshed 2026-12-21 for caveman, code-review-graph, claude-hud and context-mode) and may have changed since.
+> licenses, and activity reflect the 2026-10-13 evaluation (star counts refreshed 2026-12-21 for caveman, code-review-graph and claude-hud, and 2026-12-27 for context-mode, token-optimizer, claude-mem, Ruflo and claude-code-security-review) and may have changed since.

@@ -194,6 +194,6 @@ See `.claude/rules/12-context-management.md` for detailed guidance.
 | **`/memory`** | Persistent session learnings across conversations (v2.1.59+) |
 | **Pointers over copies** | Reference files instead of copying code; `@path` imports still load at launch — plain paths or `paths:` rules load on demand |
 | **Token optimization** | Use `/bear-common:setup-rtk` for 55-65% token savings |
-| **Sub-agent model** | Set `CLAUDE_CODE_SUBAGENT_MODEL=claude-sonnet-5-5` for cost savings |
+| **Sub-agent model** | Set `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` for cost savings |
 
 See `Dev/i18n/base/Common/hooks/templates/examples/` for ready-to-use hook templates.

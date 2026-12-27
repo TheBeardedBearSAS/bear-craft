@@ -137,8 +137,8 @@ Each parallel agent incurs overhead from:
 
 | Model | Input ($/M tokens) | Output ($/M tokens) | Best For |
 |-------|--------------------|--------------------|----------|
-| Opus 5.5 | $4.00 | $20.00 | Team leader, complex reasoning |
-| Sonnet 5.5 | $2.00 | $10.00 | Worker agents, balanced cost/quality |
+| Opus 5.6 | $4.00 | $20.00 | Team leader, complex reasoning |
+| Sonnet 5.6 | $2.00 | $10.00 | Worker agents, balanced cost/quality |
 | Haiku 5.5 | $0.10 | $0.50 | Cost-optimized workers, simple checks (≤ 100K-token prompts; $0.50/$2.50 above) |
 
 > Prices as of 2026-10-13 — see [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing).

@@ -61,7 +61,7 @@ When using Bear Craft:
 
 ### Known CVE Fixes (Claude Code)
 
-Claude Code v2.1.325+ (bear-craft security minimum) includes critical security fixes:
+Claude Code v2.1.352+ (bear-craft security minimum) includes critical security fixes:
 
 | CVE | Severity | Fixed In | Description |
 |-----|----------|----------|-------------|

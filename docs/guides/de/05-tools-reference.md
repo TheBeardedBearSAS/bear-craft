@@ -74,7 +74,7 @@ Claude Code unterstützt 24 Hook-Ereignisse (8 davon wurden in neueren Claude Co
 | **PreToolUse** | Vor der Werkzeugausführung | Gefährliche Befehle blockieren, mit RTK umschreiben |
 | **PostToolUse** | Nach der Werkzeugausführung | Ausführliche Ausgabe filtern, Ergebnisse zusammenfassen |
 | **PreCompact** | Vor der Kontextkomprimierung | Kritischen Kontext speichern; Exit-Code 2 blockiert Komprimierung (v2.1.105+) |
-| **PostCompact** | Nach der Kontextkomprimierung | Wesentlichen Kontext erneut einschleusen |
+| **PostCompact** | Nach der Kontextkomprimierung | Nebeneffekte wie Protokollierung (Ausgabe erreicht das Modell nicht) |
 | **SessionStart** | Beim Sitzungsstart | Wesentliche Kontextdaten laden, Umgebung einrichten |
 | **StopFailure** | Bei unerwartetem Stopp | Zustand speichern, bei Fehlern warnen |
 | **Notification** | Bei Benachrichtigungsereignissen | Benutzerdefinierte Benachrichtigungen |

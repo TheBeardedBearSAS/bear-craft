@@ -153,7 +153,7 @@ Sie sollten Folgendes sehen:
 .claude/
 ├── CLAUDE.md           # Hauptkonfiguration
 ├── .claudeignore       # Ignoriermuster zur Kontextreduzierung
-├── settings.json       # Optimierte Standardwerte mit PostCompact-Hook
+├── settings.json       # Optimierte Standardwerte mit SessionStart-Hook
 ├── settings.local.json # Lokale Berechtigungen (Wildcard-Muster)
 ├── rules/              # 21 Regeldateien
 ├── agents/             # KI-Agenten mit Aufwands-/Gedächtnisoptimierung
@@ -309,7 +309,7 @@ Bear-Craft enthält jetzt standardmäßig optimierte Voreinstellungen:
 
 **Automatisch installiert:**
 - ✓ `.claudeignore` zur Reduzierung des Kontextrauschens
-- ✓ `settings.json` mit PostCompact-Hook für Kontext-Reinjektion
+- ✓ `settings.json` mit SessionStart-Hook für Kontext-Reinjektion
 - ✓ `settings.local.json` mit Wildcard-Berechtigungen
 - ✓ `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` für Kosteneinsparungen erzwungen
 - ✓ RTK `--ultra-compact` wird automatisch bei der Installation gepatcht

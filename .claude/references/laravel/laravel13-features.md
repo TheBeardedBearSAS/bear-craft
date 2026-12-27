@@ -100,7 +100,7 @@ use Laravel\Ai\Enums\Lab;
 $response = (new SalesCoach)->prompt(
     'Analyze this sales transcript...',
     provider: Lab::Anthropic,
-    model: 'claude-sonnet-5-5',
+    model: 'claude-sonnet-5-6',
     timeout: 120,
 );
 

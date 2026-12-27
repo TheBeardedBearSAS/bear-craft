@@ -153,7 +153,7 @@ Você deverá ver:
 .claude/
 ├── CLAUDE.md           # Configuração principal
 ├── .claudeignore       # Padrões de exclusão para redução de contexto
-├── settings.json       # Padrões otimizados com hook PostCompact
+├── settings.json       # Padrões otimizados com hook SessionStart
 ├── settings.local.json # Permissões locais (padrões com wildcard)
 ├── rules/              # 21 arquivos de regras
 ├── agents/             # Agentes de IA com otimização de esforço/memória
@@ -309,7 +309,7 @@ O Bear-Craft agora inclui padrões otimizados prontos para uso:
 
 **Instalado automaticamente:**
 - ✓ `.claudeignore` para reduzir ruído de contexto
-- ✓ `settings.json` com hook PostCompact para reinjeção de contexto
+- ✓ `settings.json` com hook SessionStart para reinjeção de contexto
 - ✓ `settings.local.json` com permissões wildcard
 - ✓ `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` aplicado para economia de custos
 - ✓ `--ultra-compact` do RTK aplicado automaticamente durante a instalação

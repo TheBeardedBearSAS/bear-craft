@@ -188,7 +188,7 @@ Installing Bear-Craft rules...
   ✓ settings.json configured with optimized defaults
   ✓ settings.local.json created with wildcard permissions
   ✓ .claudeignore installed
-  ✓ PostCompact hook configured for context reinjection
+  ✓ SessionStart hook configured for context reinjection
 
 Installation complete! Run 'claude' in your project directory to start.
 ```
@@ -441,7 +441,7 @@ Bear-Craft now installs optimized defaults automatically during installation:
 
 **Installed by default:**
 - ✓ `.claudeignore` file to reduce context noise
-- ✓ `settings.json` with PostCompact hook for context reinjection
+- ✓ `settings.json` with SessionStart hook for context reinjection
 - ✓ `settings.local.json` with wildcard permissions for common tools
 - ✓ `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` enforced in settings.json env block
 - ✓ RTK `--ultra-compact` mode automatically patched (if RTK is installed)
