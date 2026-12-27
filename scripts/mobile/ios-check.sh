@@ -147,7 +147,7 @@ app = ARGV.fetch(0)
 project = Xcodeproj::Project.open("ios/#{app}.xcodeproj")
 target = project.targets.find { |t| t.name == app } or abort "target #{app} not found"
 group = project.main_group.find_subpath(app, false) or abort "group #{app} not found"
-Dir.glob("ios/#{app}/Biometrics.{swift,m,mm}").each do |source|
+Dir.glob("ios/#{app}/Biometrics*.{swift,m}").each do |source|
   file = group.new_file(File.basename(source))
   file.set_path("#{app}/#{File.basename(source)}")
   file.source_tree = 'SOURCE_ROOT'

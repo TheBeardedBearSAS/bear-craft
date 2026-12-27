@@ -29,4 +29,10 @@ describe('extractBlocks', () => {
     expect(tauri.get('src-tauri/src/commands/notes.rs')).toContain('fn export_all');
     expect(tauri.get('src-tauri/src/lib.rs')).toContain('commands::notes::export_all');
   });
+
+  it.each(['en', 'fr', 'es', 'de', 'pt'])('registers the Swift module from a compiled file, not from a header (%s)', (lang) => {
+    const files = extractBlocks(read(`Dev/i18n/${lang}/ReactNative/commands/native-module.md`));
+    const registering = [...files].filter(([, code]) => code.includes('RCT_EXTERN_MODULE(')).map(([path]) => path);
+    expect(registering).toEqual(['ios/{AppName}/{ModuleName}Bridge.m']);
+  });
 });

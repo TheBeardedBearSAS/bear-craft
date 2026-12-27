@@ -41,6 +41,7 @@ android/
 ios/
 └── {AppName}/
     ├── {ModuleName}.swift             # Swift Modul
+    ├── {ModuleName}Bridge.m           # Registriert das Modul und seine Methoden
     └── {ModuleName}-Bridging-Header.h # Header für Obj-C Bridge
 ```
 
@@ -484,6 +485,12 @@ class {ModuleName}: RCTEventEmitter {
 // ios/{AppName}/{ModuleName}-Bridging-Header.h
 #import <React/RCTBridgeModule.h>
 #import <React/RCTEventEmitter.h>
+```
+
+```objc
+// ios/{AppName}/{ModuleName}Bridge.m
+#import <React/RCTBridgeModule.h>
+#import <React/RCTEventEmitter.h>
 
 // Methoden für Objective-C exposieren
 @interface RCT_EXTERN_MODULE({ModuleName}, RCTEventEmitter)
@@ -589,6 +596,7 @@ Android (Kotlin):
 
 iOS (Swift):
 - ios/{AppName}/{ModuleName}.swift
+- ios/{AppName}/{ModuleName}Bridge.m
 - ios/{AppName}/{ModuleName}-Bridging-Header.h
 
 📝 Exposierte API:
