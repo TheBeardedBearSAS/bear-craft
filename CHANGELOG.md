@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Permission templates**: `bash`, `python3`, `node`, `xargs` and `curl` are no longer pre-approved in `settings.local.json`. Each can run or fetch arbitrary code, which bypassed the deny list. Claude Code now asks before these commands. An existing `settings.local.json` is never overwritten: remove these entries by hand to get the same protection.
+- **Force push**: `--force` and `-f` are now denied anywhere in a `git push` command, not only right after `push`.
+
 ## [11.3.2] - 2026-12-27
 
 > Patch release: translations shipped in the right language, and examples executed for real. No breaking change. Run `bear-craft update` to refresh an installed project.
