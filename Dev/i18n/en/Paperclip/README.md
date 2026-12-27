@@ -15,7 +15,7 @@ This directory contains the Bear-Craft rules, commands, skills, and templates fo
 | React | 19+ (web UI) |
 | Vitest | 5.0+ (upstream; scaffolded plugins pin ^3.0.5) |
 | PostgreSQL | 15+ (or embedded for dev) |
-| Paperclip | 2026.1214.0+ |
+| Paperclip | 2026.1221.0+ |
 
 ## What's in here
 
@@ -38,10 +38,10 @@ Paperclip/
 | `/bear-paperclip:check all` | Full audit (Architecture + Quality + Tests + Security + Adapter protocol), score /100 |
 | `/bear-paperclip:check architecture` | Two-layer split + module boundaries + activity log coverage |
 | `/bear-paperclip:check code-quality` | TypeScript strictness, lint, complexity, logging hygiene |
-| `/bear-paperclip:check testing` | Coverage, adapter contract tests, cross-tenant isolation |
-| `/bear-paperclip:check security` | Tenancy, secrets, approvals, budgets, signed adapter channel |
+| `/bear-paperclip:check testing` | Coverage, adapter tests, cross-tenant isolation |
+| `/bear-paperclip:check security` | Tenancy, secrets, approvals, budgets, emergency stop |
 | `/bear-paperclip:generate-adapter` | Scaffold an adapter (local / process / http) |
-| `/bear-paperclip:generate-agent-config` | Generate an `agent.yaml` with budget + approvals |
+| `/bear-paperclip:generate-agent-config` | Draft an agent-hire JSON payload (monthly budget in cents) |
 | `/bear-paperclip:setup-company` | Bootstrap a new Paperclip company end-to-end |
 
 ## Install
@@ -68,7 +68,7 @@ make install-paperclip TARGET=/path/to/my/paperclip-project RULES_LANG=en
 - Budgets are hard limits. Silent overruns are never acceptable.
 - Approvals block adapter execution until the control plane returns a decision.
 - Every DB mutation emits an activity event. Activity log is append-only.
-- `companyId` always derives from the authenticated session.
+- `companyId` comes from the URL path and is authorized server-side (`assertCompanyAccess`), never trusted from the body.
 - Plugins declare minimal capabilities; host rejects out-of-scope calls with `CapabilityDeniedError`.
 - Public endpoints run behind TLS 1.3; operator auth via Better Auth with a rotated `BETTER_AUTH_SECRET`.
 

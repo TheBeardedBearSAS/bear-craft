@@ -14,6 +14,10 @@ $ARGUMENTS
 - `component-name`: Name of the component (e.g., "user-card", "data-table")
 - `feature` (optional): Feature folder (e.g., "users", "dashboard")
 
+## Naming
+
+Follow the project's existing convention. The templates below use the `.component` suffix; in a project without suffixes (Angular CLI default) write `{name}.ts`, `{name}.html`, `{name}.scss`, `{name}.spec.ts` and the class `{PascalName}`. Consistency wins: do not mix.
+
 ## What This Command Generates
 
 1. **Component file** (`{name}.component.ts`)
@@ -37,18 +41,11 @@ src/app/features/{feature}/components/{name}/
 
 ```typescript
 // {name}.component.ts
-import {
-  Component,
-  input,
-  output,
-  computed,
-  signal
-} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+// Add input, output, signal, computed to this import as you use them
 
 @Component({
   selector: 'app-{name}',
-  imports: [CommonModule],
   templateUrl: './{name}.component.html',
   styleUrl: './{name}.component.scss'
 })
@@ -123,17 +120,8 @@ describe('{PascalName}Component', () => {
     });
   });
 
-  describe('inputs', () => {
-    // Add input tests here
-  });
-
-  describe('outputs', () => {
-    // Add output tests here
-  });
-
-  describe('interactions', () => {
-    // Add interaction tests here
-  });
+  // Add describe blocks for inputs, outputs and interactions with their tests
+  // (an empty describe block makes Vitest fail)
 });
 ```
 

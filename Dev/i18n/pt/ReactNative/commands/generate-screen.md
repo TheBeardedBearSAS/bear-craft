@@ -77,7 +77,7 @@ export interface {ScreenName}ScreenState {
 ```typescript
 // src/screens/{ScreenName}/hooks/use{ScreenName}.ts
 import { useState, useEffect, useCallback } from 'react';
-import { useRoute } from '@react-navigation/native';
+import { useRoute, type RouteProp } from '@react-navigation/native';
 
 import { {screenName}Service } from '@/services/{screenName}Service';
 import type { {ScreenName}Data, {ScreenName}ScreenParams } from '../{ScreenName}Screen.types';
@@ -90,7 +90,8 @@ interface Use{ScreenName}Return {
 }
 
 export function use{ScreenName}(): Use{ScreenName}Return {
-  const route = useRoute<{ params: {ScreenName}ScreenParams }>();
+  const route =
+    useRoute<RouteProp<{ {ScreenName}: {ScreenName}ScreenParams }, '{ScreenName}'>>();
   const { id } = route.params;
 
   const [data, setData] = useState<{ScreenName}Data | null>(null);
@@ -504,7 +505,7 @@ export function {ScreenName}ListScreen() {
         onEndReached={hasMore ? loadMore : undefined}
         onEndReachedThreshold={0.5}
         ListEmptyComponent={<EmptyState message="Nenhum item" />}
-        ListFooterComponent={hasMore ? <ActivityIndicator /> : null}
+        ListFooterComponent={hasMore ? <ActivityIndicator /> : undefined}
       />
     </SafeAreaView>
   );

@@ -20,7 +20,7 @@ Untersuchen Sie die Verzeichnisstruktur und identifizieren Sie:
 - [ ] Organisation der Module nach Geschäftsdomäne
 - [ ] Package-Struktur konsistent mit Architekturregeln
 
-**Referenz**: `rules/02-architecture.md` Abschnitte "Clean Architecture" und "Hexagonal Architecture"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md` Abschnitte "Clean Architecture" und "Hexagonal Architecture"
 
 ### Schritt 2: Abhängigkeiten zwischen Layern überprüfen
 
@@ -41,7 +41,7 @@ Analysieren Sie Imports und Abhängigkeiten:
 - [ ] Verwendung von Dependency Injection
 - [ ] Keine enge Kopplung mit externen Frameworks
 
-**Referenz**: `rules/02-architecture.md` Abschnitt "Ports and Adapters"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md` Abschnitt "Ports and Adapters"
 
 ### Schritt 4: Entities und Value Objects
 
@@ -52,7 +52,7 @@ Prüfen Sie Domain-Modellierung:
 - [ ] Domain Events falls zutreffend
 - [ ] Keine Infrastructure-Logik in Entities
 
-**Referenz**: `rules/02-architecture.md` Abschnitt "Domain Layer"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md` Abschnitt "Domain Layer"
 
 ### Schritt 5: Services und Use Cases
 
@@ -63,7 +63,7 @@ Analysieren Sie die Organisation der Anwendungslogik:
 - [ ] Keine Geschäftslogik in Controllern/Handlern
 - [ ] Transaktionen auf Application-Ebene verwaltet
 
-**Referenz**: `rules/02-architecture.md` Abschnitt "Application Layer"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md` Abschnitt "Application Layer"
 
 ### Schritt 6: SOLID-Prinzipien
 

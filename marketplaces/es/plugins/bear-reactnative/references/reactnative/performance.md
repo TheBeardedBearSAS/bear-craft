@@ -676,7 +676,7 @@ import { Profiler } from 'react';
 
 const onRenderCallback = (
   id: string,
-  phase: 'mount' | 'update',
+  phase: 'mount' | 'update' | 'nested-update',
   actualDuration: number
 ) => {
   console.log(`${id} (${phase}): ${actualDuration}ms`);

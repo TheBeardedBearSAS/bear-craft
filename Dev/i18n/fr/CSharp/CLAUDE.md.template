@@ -34,7 +34,7 @@ src/
 - **Infrastructure**: EF Core, services externes
 - **WebAPI**: Minimal API ou Controllers
 
-Voir `rules/02-architecture.md` pour les patterns.
+Voir `.claude/references/csharp/architecture.md` pour les patterns.
 
 ### Regles critiques
 
@@ -87,12 +87,12 @@ dotnet ef database update                # Appliquer migrations
 | Contexte | Fichier |
 |----------|---------|
 | Workflow | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/csharp/architecture.md` |
+| Standards | `.claude/references/csharp/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Securite | `rules/11-security.md` |
-| Aspire | `rules/12-aspire-cloud-native.md` |
+| Aspire | `.claude/references/csharp/aspire.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Specificites du projet

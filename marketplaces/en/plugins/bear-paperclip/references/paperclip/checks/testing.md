@@ -2,7 +2,7 @@
 
 ## MISSION
 
-Verify test coverage, adapter contract tests, integration-test shape, and test hygiene.
+Verify test coverage, adapter tests, integration-test shape, and test hygiene.
 
 ## Procedure
 
@@ -10,15 +10,15 @@ Verify test coverage, adapter contract tests, integration-test shape, and test h
 
 - [ ] Vitest configured at workspace root
 - [ ] Coverage thresholds ≥ 80 (lines, functions, statements), ≥ 75 (branches)
-- [ ] `pnpm test --coverage` completes and respects the thresholds
+- [ ] `pnpm exec vitest run --coverage` completes and respects the thresholds
 
 ### 2. Coverage by area
 
 Run coverage, then report per area:
-- `server/src/modules/agents/` : target ≥ 90%
-- `server/src/modules/approvals/` : target ≥ 90%
-- `server/src/modules/costs/` : target ≥ 90%
-- `adapters/**` : target ≥ 85%
+- `server/src/services/agent*` : target ≥ 90%
+- `server/src/services/approvals*` : target ≥ 90%
+- `server/src/services/{costs,budgets}*` : target ≥ 90%
+- `packages/adapters/**` : target ≥ 85%
 - Other server modules: ≥ 80%
 - `ui/` : ≥ 70%
 

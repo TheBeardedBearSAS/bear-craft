@@ -19,7 +19,7 @@ A minimal, safe plugin skeleton: header, direct-access guard, Composer autoload,
  * Plugin URI:        https://example.com/acme-reports
  * Description:       Reports and dashboards for Acme.
  * Version:           1.0.0
- * Requires at least: 6.6
+ * Requires at least: 6.8
  * Requires PHP:      7.4
  * Requires Plugins:  {{REQUIRED_PLUGIN_SLUG}}
  * Author:            Acme
@@ -114,7 +114,7 @@ final class Plugin {
 }
 ```
 
-If the plugin supports WordPress below 6.8, fall back to `register_block_type( ACME_REPORTS_DIR . 'build/<block>' )`. Since WordPress 4.6, translations of plugins hosted on WordPress.org load automatically; call `load_plugin_textdomain()` on `init` only for translations bundled outside WordPress.org.
+`Admin\Settings_Page` and `Cli\Reports_Command` are your own classes: remove those lines until they exist. `wp_register_block_types_from_metadata_collection()` needs WordPress 6.8; to support older versions, lower `Requires at least` and fall back to `register_block_type( ACME_REPORTS_DIR . 'build/<block>' )`. Since WordPress 4.6, translations of plugins hosted on WordPress.org load automatically; call `load_plugin_textdomain()` on `init` only for translations bundled outside WordPress.org.
 
 ## Lifecycle (src/Lifecycle.php)
 

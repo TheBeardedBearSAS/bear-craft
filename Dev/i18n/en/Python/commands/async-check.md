@@ -55,9 +55,30 @@ async def fetch_data(url: str) -> dict:
 # Check for:
 - [ ] async with for context managers
 - [ ] await for async operations
-- [ ] asyncio.gather() for concurrent tasks
+- [ ] asyncio.TaskGroup for concurrent tasks (gather() when partial failures are expected)
 - [ ] Proper error handling with try/except
 ```
+
+#### asyncio: TaskGroup and deprecations
+
+Prefer `asyncio.TaskGroup` (3.11+) over `asyncio.gather()` when one failure must cancel the other tasks; errors arrive as an `ExceptionGroup`. Python 3.15 adds `TaskGroup.cancel()` to end a group early.
+
+```python
+import asyncio
+
+
+async def fetch(i: int) -> int:
+    await asyncio.sleep(0)
+    return i
+
+
+async def fetch_all(ids: list[int]) -> list[int]:
+    async with asyncio.TaskGroup() as tg:
+        tasks = [tg.create_task(fetch(i)) for i in ids]
+    return [task.result() for task in tasks]
+```
+
+Deprecated since 3.14, removal in 3.16: `asyncio.iscoroutinefunction()` (use `inspect.iscoroutinefunction()`) and the event loop policy system, including `get_event_loop_policy()` / `set_event_loop_policy()` (use `asyncio.run(main(), loop_factory=...)` or `asyncio.Runner`). Since 3.14, `asyncio.get_event_loop()` raises `RuntimeError` when there is no current loop. Source: https://docs.python.org/3.15/deprecations/pending-removal-in-3.16.html
 
 ### Step 4: Generate Report
 
@@ -83,6 +104,6 @@ ISSUES DETECTED:
 
 RECOMMENDATIONS:
 - Replace blocking calls with async alternatives
-- Use asyncio.gather() for concurrent operations
+- Use asyncio.TaskGroup for concurrent operations
 - Add proper timeout handling
 ```

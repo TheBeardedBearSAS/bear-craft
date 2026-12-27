@@ -118,7 +118,7 @@
   php artisan make:policy {Model}Policy --model={Model}
   ```
   - All actions covered
-  - Registered in AuthServiceProvider
+  - Auto-discovered, or registered with `Gate::policy()` in `AppServiceProvider::boot()`
 
 - [ ] **Define Routes**
   - RESTful naming

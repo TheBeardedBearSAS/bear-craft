@@ -34,14 +34,14 @@ app/
 - **Responses**: Immer via API Resources
 - **Authorization**: Via Policies
 
-Siehe `rules/02-architecture.md` fuer Muster.
+Siehe `.claude/references/laravel/architecture.md` fuer Muster.
 
 ### Kritische Regeln
 | Regel | Beschreibung |
 |-------|--------------|
 | PHP | 8.3+ mit strict types |
 | Style | Laravel Pint (PSR-12) |
-| Analysis | PHPStan Level 8 |
+| Analysis | PHPStan Level 10 |
 | Tests | 80% Coverage (Pest) |
 
 ## Wie (Befehle & Workflows)
@@ -72,8 +72,8 @@ php artisan test --coverage    # Mit Coverage
 | Kontext | Datei |
 |---------|-------|
 | Vor Aenderungen | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture.md` |
-| Code Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/laravel/architecture.md` |
+| Code Standards | `.claude/references/laravel/coding-standards.md` |
 | Testing | `rules/07-testing.md` |
 | Sicherheit | `rules/11-security.md` |
 

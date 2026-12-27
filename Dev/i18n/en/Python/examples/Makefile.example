@@ -151,17 +151,16 @@ lint-fix: ## Automatically fix linting issues
 	$(DOCKER_EXEC) ruff check --fix src/ tests/
 	@echo "$(GREEN)Fixes applied!$(NC)"
 
-format: ## Format code with black and isort
-	@echo "$(BLUE)Formatting with black...$(NC)"
-	$(DOCKER_EXEC) black src/ tests/
-	@echo "$(BLUE)Organizing imports with isort...$(NC)"
-	$(DOCKER_EXEC) isort src/ tests/
+format: ## Format code with Ruff
+	@echo "$(BLUE)ruff format...$(NC)"
+	$(DOCKER_EXEC) ruff format src/ tests/
+	$(DOCKER_EXEC) ruff check --fix --select I src/ tests/
 	@echo "$(GREEN)Formatting complete!$(NC)"
 
 format-check: ## Check formatting without modifying
 	@echo "$(BLUE)Checking formatting...$(NC)"
-	$(DOCKER_EXEC) black --check src/ tests/
-	$(DOCKER_EXEC) isort --check-only src/ tests/
+	$(DOCKER_EXEC) ruff format --check src/ tests/
+	$(DOCKER_EXEC) ruff check --select I src/ tests/
 
 type-check: ## Type checking with mypy
 	@echo "$(BLUE)Type checking with mypy...$(NC)"

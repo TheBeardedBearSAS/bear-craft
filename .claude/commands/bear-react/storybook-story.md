@@ -30,7 +30,7 @@ Lire le composant pour identifier :
 
 ```typescript
 // src/components/{Component}/{Component}.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { {Component} } from './{Component}';
 
@@ -257,6 +257,8 @@ export const IconOnly: Story = {
 ### Étape 6 : Stories Complexes
 
 ```typescript
+import { expect, userEvent, within } from 'storybook/test';
+
 // Matrice de toutes les variantes
 export const VariantsMatrix: Story = {
   render: () => (
@@ -337,9 +339,9 @@ export const WithThemeProvider: Story = {
   },
 };
 
-// Decorator global dans preview.ts
-// .storybook/preview.ts
-import type { Preview } from '@storybook/react';
+// Decorator global dans preview.tsx
+// .storybook/preview.tsx
+import type { Preview } from '@storybook/react-vite';
 import { ThemeProvider } from '../src/contexts/ThemeContext';
 
 const preview: Preview = {
@@ -355,7 +357,18 @@ const preview: Preview = {
 
 ### Étape 8 : Documentation Détaillée
 
-```typescript
+```tsx
+import {
+  Controls,
+  Description,
+  Heading,
+  Markdown,
+  Primary,
+  Stories,
+  Subtitle,
+  Title,
+} from '@storybook/addon-docs/blocks';
+
 export const Documentation: Story = {
   parameters: {
     docs: {
@@ -481,7 +494,7 @@ export default config;
 
 ```typescript
 // .storybook/preview.ts
-import type { Preview } from '@storybook/react';
+import type { Preview } from '@storybook/react-vite';
 import '../src/styles/globals.css';
 
 const preview: Preview = {
@@ -495,15 +508,14 @@ const preview: Preview = {
       expanded: true,
     },
     backgrounds: {
-      default: 'light',
-      values: [
-        { name: 'light', value: '#ffffff' },
-        { name: 'dark', value: '#1a1a1a' },
-        { name: 'gray', value: '#f5f5f5' },
-      ],
+      options: {
+        light: { name: 'light', value: '#ffffff' },
+        dark: { name: 'dark', value: '#1a1a1a' },
+        gray: { name: 'gray', value: '#f5f5f5' }
+      }
     },
     viewport: {
-      viewports: {
+      options: {
         mobile: { name: 'Mobile', styles: { width: '375px', height: '667px' } },
         tablet: { name: 'Tablet', styles: { width: '768px', height: '1024px' } },
         desktop: { name: 'Desktop', styles: { width: '1280px', height: '800px' } },
@@ -514,14 +526,13 @@ const preview: Preview = {
     theme: {
       name: 'Theme',
       description: 'Global theme',
-      defaultValue: 'light',
       toolbar: {
         icon: 'circlehollow',
         items: ['light', 'dark'],
-        showName: true,
       },
     },
   },
+  initialGlobals: { theme: 'light', backgrounds: { value: 'light' } }
 };
 
 export default preview;

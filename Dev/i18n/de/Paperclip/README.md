@@ -15,7 +15,7 @@ Dieses Verzeichnis enthält die Bear-Craft-Regeln, -Befehle, -Skills und -Templa
 | React | 19+ (web UI) |
 | Vitest | 5.0+ (Upstream; generierte Plugins pinnen ^3.0.5) |
 | PostgreSQL | 15+ (oder embedded für dev) |
-| Paperclip | 2026.1214.0+ |
+| Paperclip | 2026.1221.0+ |
 
 ## Inhalt
 
@@ -38,10 +38,10 @@ Paperclip/
 | `/bear-paperclip:check all` | Vollständiges Audit (Architektur + Qualität + Tests + Sicherheit + Adapter-Protokoll), Score /100 |
 | `/bear-paperclip:check architecture` | Two-Layer-Trennung + Modulgrenzen + Activity-Log-Abdeckung |
 | `/bear-paperclip:check code-quality` | TypeScript-Strenge, Lint, Komplexität, Logging-Hygiene |
-| `/bear-paperclip:check testing` | Coverage, Adapter-Vertragstests, mandantenübergreifende Isolation |
-| `/bear-paperclip:check security` | Tenancy, Secrets, Approvals, Budgets, signierter Adapter-Channel |
+| `/bear-paperclip:check testing` | Abdeckung, Adapter-Tests, mandantenübergreifende Isolation |
+| `/bear-paperclip:check security` | Mandantentrennung, Secrets, Genehmigungen, Budgets, Not-Stopp |
 | `/bear-paperclip:generate-adapter` | Generiert einen Adapter (local / process / http) |
-| `/bear-paperclip:generate-agent-config` | Generiert eine `agent.yaml` mit Budget + Approvals |
+| `/bear-paperclip:generate-agent-config` | Entwirft ein JSON-Payload zum Einstellen eines Agents (Monatsbudget in Cent) |
 | `/bear-paperclip:setup-company` | Bootstrapped eine neue Paperclip-Company End-to-End |
 
 ## Installation
@@ -68,7 +68,7 @@ make install-paperclip TARGET=/path/to/my/paperclip-project RULES_LANG=en
 - Budgets sind harte Grenzen. Stille Überschreitungen sind niemals akzeptabel.
 - Approvals blockieren die Adapter-Ausführung, bis die Control-Plane eine Entscheidung zurückgibt.
 - Jede DB-Mutation emittiert ein Activity-Event. Das Activity-Log ist append-only.
-- `companyId` leitet sich immer aus der authentifizierten Session ab.
+- `companyId` kommt aus dem URL-Pfad und wird serverseitig autorisiert (`assertCompanyAccess`), nie aus dem Body übernommen.
 - Plugins deklarieren minimale Capabilities; der Host lehnt Out-of-Scope-Aufrufe mit `CapabilityDeniedError` ab.
 - Öffentliche Endpoints laufen hinter TLS 1.3; Operator-Auth via Better Auth mit rotiertem `BETTER_AUTH_SECRET`.
 

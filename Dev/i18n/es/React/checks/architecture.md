@@ -214,7 +214,7 @@ npx madge --circular --extensions ts,tsx src/
 
 # 3. Verificar imports
 echo "\n📦 Verificando imports:"
-npx eslint src/ --ext .ts,.tsx --rule 'import/no-cycle: error'
+npx eslint src/ --rule 'import-x/no-cycle: error'
 
 # 4. Verificar organización de componentes
 echo "\n🧩 Verificando organización de componentes:"
@@ -306,13 +306,17 @@ module.exports = {
 ### 3. ESLint Import Rules
 
 ```javascript
-// .eslintrc.cjs
-module.exports = {
+// eslint.config.mjs
+import { defineConfig } from 'eslint/config';
+import importX from 'eslint-plugin-import-x';
+
+export default defineConfig({
+  plugins: { 'import-x': importX },
   rules: {
-    'import/no-cycle': 'error',
-    'import/no-self-import': 'error',
-    'import/no-relative-parent-imports': 'warn',
-    'import/order': ['error', {
+    'import-x/no-cycle': 'error',
+    'import-x/no-self-import': 'error',
+    'import-x/no-relative-parent-imports': 'warn',
+    'import-x/order': ['error', {
       'groups': [
         'builtin',
         'external',
@@ -330,7 +334,7 @@ module.exports = {
       ]
     }]
   }
-};
+});
 ```
 
 ## Problemas Comunes

@@ -152,7 +152,7 @@ import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
 
 export default defineConfig({
-  plugins: [dts({ bundleTypes: true })],
+  plugins: [dts({ bundleTypes: true, outDirs: ['dist', { dir: 'dist', moduleFormat: 'cjs' }] })],
   build: {
     lib: {
       entry: 'src/index.ts',

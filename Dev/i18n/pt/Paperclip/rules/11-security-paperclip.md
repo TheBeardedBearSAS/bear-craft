@@ -9,7 +9,7 @@
 | Ativo | Ameacas primarias |
 |---|---|
 | Company secrets (API keys, credenciais externas) | Exfiltracao atraves de logs, erros, ou vazamentos de plugin |
-| Token budgets | Overrun silencioso, bypass da aplicacao de plataforma |
+| Orçamentos (gasto em centavos, tentativas de run) | Estouro silencioso, contorno da aplicação pela plataforma |
 | Approval gates | Bypass (agente executa antes da aprovacao resolver) |
 | Activity log | Adulteracao, eventos forjados |
 | Tenancy (isolamento por empresa) | Leituras cross-company na mesma instancia |
@@ -22,20 +22,20 @@
 
 | # | Foco |
 |---|---|
-| 1 — Broken Access Control | Todo endpoint escopado por `companyId` derivado da sessao. Capacidades adapter / plugin forcadas host-side (`CapabilityDeniedError`). |
-| 2 — Cryptographic Failures | Secrets criptografados em repouso com criptografia autenticada. TLS 1.3 para qualquer endpoint publico. Senhas — se usadas — via estrategia de hashing Better Auth (classe argon2id). |
-| 3 — Injection | Queries parametrizadas apenas. Validacao Zod nos limites (config, RPC, HTTP). Sem construcao raw SQL string. |
-| 4 — Insecure Design | Orcamentos forcados em dispatch, nao client-side. Aprovacoes sao gates sincronos. |
-| 5 — Security Misconfiguration | Sem credenciais admin default. CSP + HSTS na UI. |
-| 6 — Software Supply Chain | Gate `pnpm audit`, `packageManager` fixo (`pnpm@9.15.x`), `pnpm-lock.yaml` commitado, `pnpm.patchedDependencies` documentado. |
-| 7 — Mishandling Exceptions | Erros de dominio logados como atividade. Stack traces nunca cruzam limite API em prod. |
+| A01 — Broken Access Control | Todo endpoint verifica o chamador contra o `companyId` (`assertCompanyAccess`). Capacidades de adapter / plugin aplicadas no host (`CapabilityDeniedError`). |
+| A04 — Cryptographic Failures | Secrets criptografados em repouso com criptografia autenticada. TLS 1.3 para qualquer endpoint publico. Senhas — se usadas — via estrategia de hashing Better Auth (scrypt por padrão). |
+| A05 — Injection | Queries parametrizadas apenas. Validacao Zod nos limites (config, RPC, HTTP). Sem construcao raw SQL string. |
+| A06 — Insecure Design | Orcamentos forcados em dispatch, nao client-side. Aprovacoes sao gates sincronos. |
+| A02 — Security Misconfiguration | Sem credenciais admin default. CSP + HSTS na UI. |
+| A03 — Software Supply Chain | Gate `pnpm audit`, `packageManager` fixo (`pnpm@9.15.x`), `pnpm-lock.yaml` commitado, `pnpm.patchedDependencies` documentado. |
+| A10 — Mishandling Exceptions | Erros de dominio logados como atividade. Stack traces nunca cruzam limite API em prod. |
 
 ---
 
 ## Autenticacao — Better Auth
 
 - Autenticacao user-facing e tratada por [Better Auth](https://better-auth.com). Configure um `BETTER_AUTH_SECRET` forte (pelo menos 32 bytes de entropia) por ambiente. **Nunca** reutilize secrets entre ambientes.
-- Sessoes: cookies HTTP-only, `Secure`, `SameSite=Strict` em producao. Expiracao idle + absoluta por defaults Better Auth — aperte se necessario.
+- Sessões: cookies HTTP-only geridos pelo Better Auth, cujo padrão é `SameSite=Lax`. Manter cookies `Secure` (HTTPS) em qualquer implantação não local.
 - Bootstrap CEO: `paperclipai auth bootstrap-ceo` (modo `authenticated`) exibe uma URL de convite temporária para o primeiro administrador. Trate a URL como um segredo.
 - DNS rebinding ([GHSA-x8hx-rhr2-9rf7](https://github.com/paperclipai/paperclip/security/advisories/GHSA-x8hx-rhr2-9rf7), crítico, versões `< 0.3.1`): `local_trusted` não exige login do navegador. Mantenha a exposição `private` (a verificação do cabeçalho Host se aplica nela), adicione nomes de host apenas com `paperclipai allowed-hostname <host>`, nunca publique uma instância assim.
 
@@ -123,9 +123,9 @@ Ajuste fontes script/style CSP se a UI requer CDNs especificos; caso contrario m
 
 ## Resposta a Incidentes
 
-- **Kill switch por empresa** — pause todos agentes para essa empresa (surfaced em CLI + UI).
+- **Emergency STOP por company** (2026.1221.0+) — configurações da company ou `POST /api/companies/{companyId}/emergency-stop` (usuário board, não viewer): bloqueia novos inícios e retries, cancela runs na fila e em execução; `.../emergency-resume` o suspende. A CLI não tem comando para isso.
 - **Plugin disable** — `paperclipai plugin disable <id>` para um plugin com mau comportamento sem desinstala-lo.
-- **Audit export** — exportacao por empresa de atividade + aprovacoes + custos para revisao pos-incidente.
+- **Exportação de auditoria** — `GET /api/companies/{companyId}/audit/agent-actions.csv` para a revisão pós-incidente.
 
 ---
 
@@ -140,9 +140,9 @@ Ajuste fontes script/style CSP se a UI requer CDNs especificos; caso contrario m
 - [ ] Headers CSP + HSTS + COOP + CORP enviados na UI
 - [ ] `pnpm audit` `high` limpo
 - [ ] Activity log append-only, forcado DB onde possivel
-- [ ] Kill switch + plugin disable testados
+- [ ] Emergency STOP + desativação de plugin testados
 
-## Notas de atualização: mudanças incompatíveis (2026.916.0 a 2026.1214.0)
+## Notas de atualização: mudanças incompatíveis (2026.916.0 a 2026.1221.0)
 
 Verificado nas notas de versão oficiais do GitHub (paperclipai/paperclip).
 
@@ -156,6 +156,7 @@ Verificado nas notas de versão oficiais do GitHub (paperclipai/paperclip).
 - **2026.1202.0**: **segurança**: as conexões de assistente (MCP) estão sempre ativas: `enablePublicMcp` é removido (um valor `false` armazenado é ignorado) e qualquer instância autenticada com URL pública válida serve `/mcp/paperclip` (descoberta, OAuth, ferramentas); uma conexão só existe após o consentimento OAuth de uma pessoa para uma empresa e pode ser revogada, mas não há chave geral da instância: restringir `/mcp/paperclip` no reverse proxy se ele deve permanecer fechado; no modo `local_trusted`, os processos de agente não têm mais acesso board implícito (uma requisição vinda da árvore de processos de um run de agente é tratada como não autenticada e deve usar as credenciais próprias do run; Windows, plataformas sem inspeção de processos e Linux quando `/proc/net/tcp` não pode ser lido mantêm o comportamento anterior com um aviso); o servidor se recusa a iniciar agentes ACPX quando uma variável `ACPX_AUTH_*` está definida no host (removê-las do ambiente do servidor); os agentes não podem mais criar webhooks de rotina com `signingMode: "none"` (403; usar `bearer` ou `hmac_sha256`); os agentes não recebem mais o valor dos tokens do gateway de ferramentas (`pendingReveal: true`; a pessoa responsável o revela uma vez por `POST /api/tool-gateway/gateway-tokens/:tokenId/reveal`); mudanças de orçamento via `PATCH /api/agents/:id`, rollback de configuração, criação de agente ou contratação imediata são exclusivas do board; os agentes só alcançam ferramentas de plugin por meio de uma conexão instalada (migração `0491`; caso contrário `deny_connection_not_installed`); os agentes nativos não recebem mais `PAPERCLIP_NATIVE_MCP_NAME` / `_URL` / `_TOKEN`; os agentes Claude iniciados via ACPX perdem `CronCreate`, `CronDelete`, `CronList` e `ScheduleWakeup` (usar as rotinas e monitores do Paperclip). **Comportamento**: uma tarefa nativa com pull request como entregável permanece aberta até que o merge da PR seja verificado no GitHub; o armazenamento de workspace de um projeto é fixado na criação (`409 project_storage_locked`) e `Project.environmentId` é removido do contrato da API (definir o ambiente no agente); as execuções em sandbox remoto (Daytona, CreateOS, boxd) usam por padrão um sandbox aquecido durante a janela de inatividade (5 minutos por padrão).
 - **2026.1207.0**: **incompatível**: os clientes OAuth comuns do deployment (`PAPERCLIP_TOOL_OAUTH_CLIENT_ID`/`_SECRET` e os `PAPERCLIP_TOOL_OAUTH_<PROVIDER>_CLIENT_ID`/`_SECRET` por provedor) agora só se aplicam a apps da galeria, e o segredo só é enviado ao endpoint de token fixado do app ou a um endpoint de token no mesmo host das suas URLs fixas; um servidor MCP personalizado colado deixa de receber o cliente do deployment e falha com `oauth_instance_client_endpoint_mismatch` (adicionar um cliente OAuth nessa conexão). **Segurança**: fora do modo `local_trusted`, a política de identidade `strict_agent_keys` por padrão rejeita perfis `--as <name>` com `403 agent_key_required` (usar a chave própria do agente); agentes recebem `403` ao definir `scope: "board"`, exceto nas passagens de chat para board; links clicados no chat, em artefatos, em apps MCP e na UI de plugins só abrem para URLs http(s) ou de mesma origem; os corpos das requisições de chamada de ferramenta são ocultados nos logs de falha; aprovar uma revisão de ferramenta em um chat de agente fica limitado ao dono do chat e aos resolvedores habituais; as instalações de conexão por agente são aplicadas em todos os transportes; nomes de variáveis de ambiente e aliases de segredo com formato de token são rejeitados, e um segredo usado por uma conexão para autenticar não pode ser excluído nem desativado (`409 secret_used_by_connection`). **Configurações removidas**: `enableAwsConnector` e `enableGitHubReviewBots` foram removidas e ficam sempre ativas (um `false` armazenado é ignorado; os bots de revisão não dependem mais de `enableChatConnectors`); nova `enableAntigravitySwarm` (desativada por padrão). **Comportamento**: o login Google próprio do Paperclip ("Connect with Paperclip") só é oferecido no Paperclip Cloud e retorna `422 google_sign_in_cloud_only` nos demais casos (instâncias auto-hospedadas usam o seu próprio cliente OAuth do Google); listas e contagens de tarefas por padrão excluem tarefas de escopo `channel`; o Google Antigravity passa a ser um harness comum (CLI `agy` 1.5.19, pelo Paperclip Runner). **Migrações** `0500` a `0513` na atualização, nenhuma remove tabela: `0500` atribui um dono a cada área de responsabilidade e marca como privadas para essa pessoa as tarefas vindas de um painel de responsabilidades ou de uma conversa de automação; `0511` adiciona um `scope` a cada tarefa; as migrações de índice são criadas com `CONCURRENTLY` (`0508` e `0511` podem demorar em históricos grandes).
 - **2026.1214.0**: sem mudanças incompatíveis. **Segurança**: valores de credenciais em campos de configuração de conector achatados e em caminhos `headers.*` são ocultados nos logs de falha HTTP; as rotas do gateway de ferramentas não retornam mais o texto bruto de erros internos; importações zip de empresa verificam somas CRC-32; comentários e documentos escritos por agentes do Paperclip Runner levam a confiança da sua origem em todos os caminhos de escrita, de modo que a quarentena de baixa confiança também cobre as respostas de execução. **Migrações** `0514` a `0520` na atualização, nenhuma remove tabela ou coluna: `0515` adiciona `user_recent_tasks` (Recentes no servidor, importados de cada navegador no primeiro carregamento); as migrações de índice `0516`, `0517`, `0519` e `0520` são criadas com `CONCURRENTLY`. Nova variável opcional `PAPERCLIP_ONBOARDING_MODELS`.
+- **2026.1221.0**: nenhuma mudança de configuração ou de API exige ação. **Proteções**: as políticas de orçamento podem limitar tentativas de run (métrica `attempted_runs`, janelas `rolling_24h` / `rolling_72h` / `rolling_7d`) além do gasto (`billed_cents`); **Emergency STOP** por company; política de cobrança de IA “somente assinatura” opcional (o padrão continua permitindo pagamento). **Segurança**: cabeçalhos de credenciais e query strings de URL são ocultados em logs e telemetria; tokens OAuth de conexão ficam fora dos bindings de segredos dos agentes. O recurso experimental Cases e `enableCases` foram removidos; o conector Slack foi dividido em Slack e Slackbot. **Migrações** `0521`–`0532` na atualização, nenhuma remove tabela ou coluna.
 
 ---
 

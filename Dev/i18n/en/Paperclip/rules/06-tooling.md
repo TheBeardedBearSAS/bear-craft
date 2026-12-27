@@ -153,7 +153,7 @@ export default tseslint.config(
 | Target | Tool |
 |---|---|
 | server | `tsc` (emit) or `tsup` (bundle for deploy) |
-| web | Vite 5+ |
+| web | Vite 8 |
 | shared | `tsc` emit (types + compiled JS) |
 
 No webpack, no raw ESBuild configs in userland — Vite covers the UI; `tsc`/`tsup` cover the server.
@@ -167,7 +167,7 @@ Use `simple-git-hooks` or `husky` to enforce:
 ```
 pre-commit:  pnpm lint-staged
 commit-msg:  npx --no-install commitlint --edit "$1"
-pre-push:    pnpm typecheck && pnpm test --changed
+pre-push:    pnpm typecheck && pnpm exec vitest run --changed
 ```
 
 ---
@@ -183,11 +183,16 @@ jobs:
       matrix:
         node: [24.x]
     steps:
-      - uses: pnpm/action-setup@v3
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm test --coverage
+      - run: pnpm exec vitest run --coverage   # needs @vitest/coverage-v8
       - run: pnpm build
 ```
 

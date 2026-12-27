@@ -28,7 +28,7 @@ lib/
 
 Regle de dependance: `PRESENTATION -> DOMAIN <- DATA`
 
-Voir `rules/02-architecture.md` pour les patterns.
+Voir `.claude/references/flutter/architecture.md` pour les patterns.
 
 ### Regles critiques
 
@@ -77,13 +77,13 @@ make build-ios         # iOS
 | Contexte | Fichier |
 |----------|---------|
 | Workflow | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/flutter/architecture.md` |
+| Standards | `.claude/references/flutter/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| State | `rules/13-state-management.md` |
+| State | `.claude/references/flutter/state-management.md` |
 | Securite | `rules/11-security.md` |
-| Performance | `rules/12-performance.md` |
+| Performance | `.claude/references/flutter/performance.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Specificites du projet

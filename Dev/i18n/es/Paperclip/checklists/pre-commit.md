@@ -13,14 +13,14 @@
 
 ### Tests
 
-- [ ] `pnpm test --changed` pasa
+- [ ] `pnpm exec vitest run --changed` pasa
 - [ ] Nueva funcionalidad → nuevo(s) test(s) agregado(s)
 - [ ] Bug fix → test de regresión agregado
-- [ ] Cambio de adaptador → `contract.test.ts` todavía verde
+- [ ] Cambio de adaptador → sus tests siguen en verde
 
 ### Gobernanza y Seguridad
 
-- [ ] Sin decisión de gobernanza agregada a ningún adaptador (`adapters/**`)
+- [ ] Sin decisión de gobernanza agregada a ningún adaptador (`packages/adapters/**`)
 - [ ] Cada nueva mutación DB emite un evento de actividad
 - [ ] Sin `companyId` viniendo del body/query del cliente
 - [ ] Sin valor de secreto hard-coded
@@ -53,7 +53,7 @@
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged",
     "commit-msg": "npx --no-install commitlint --edit \"$1\"",
-    "pre-push": "pnpm typecheck && pnpm test --changed"
+    "pre-push": "pnpm typecheck && pnpm exec vitest run --changed"
   },
   "lint-staged": {
     "*.{ts,tsx}": ["eslint --fix", "prettier --write", "vitest related --run"],
@@ -68,7 +68,7 @@
 pnpm lint
 pnpm lint --fix
 pnpm typecheck
-pnpm test --changed
+pnpm exec vitest run --changed
 pnpm format
 pnpm audit --audit-level=high
 ```
@@ -78,18 +78,18 @@ pnpm audit --audit-level=high
 ### "Test requiere una DB real" en CI
 Usar testcontainers o levantar Postgres en el workflow — nunca mockear la DB en tests de integración.
 
-### "Test de contrato de adaptador falla"
-No bajar las expectativas de la suite. Corregir el adaptador. La suite ES el contrato.
+### «Falla un test de adaptador»
+No rebajes las expectativas del test. Corrige el adaptador.
 
 ### "Entrada de log de actividad faltante"
-Agregar `this.activity.emit({ event: '<domain>.<action>', ... })` en el servicio después de la mutación exitosa.
+Agregar `logActivity(db, { action: '<domain>.<action>', ... })` en el servicio después de la mutación exitosa.
 
 ## Antes de Push
 
 - [ ] Todos los commits siguen Conventional Commits
 - [ ] Branch rebaseada en `main`
 - [ ] CI estará verde (lint + typecheck + test + build)
-- [ ] Tests de contrato de adaptador pasan localmente para cualquier adaptador tocado
+- [ ] Los tests pasan en local para cada adaptador modificado
 
 ## Notas
 

@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace App\Commercial\Domain\Client\Event;
 
+use App\Commercial\Domain\Client\ClientId;
+use App\Commercial\Domain\Client\Email;
 use App\Shared\Domain\DomainEvent;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -117,6 +119,33 @@ final class CreateClientHandler
     }
 }
 ```
+
+## Publicación fiable (Outbox)
+
+Despachar después de `save()` pierde el evento si el proceso se detiene entre ambos. Con Symfony 8.2, la opción `outbox` de un transporte de Messenger guarda los mensajes en la transacción en curso; consumir `async.outbox` los reenvía al transporte de destino. Guarda el agregado y despacha dentro de la misma transacción. Antes de 8.2: un transporte Doctrine en la misma conexión cumple ese papel.
+
+```yaml
+# config/packages/messenger.yaml
+framework:
+    messenger:
+        transports:
+            async:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                outbox: 'doctrine://default?auto_setup=0'
+```
+
+```php
+// El agregado y los mensajes se escriben en la misma transacción
+$this->entityManager->wrapInTransaction(function () use ($client): void {
+    $this->entityManager->persist($client);
+
+    foreach ($client->releaseEvents() as $event) {
+        $this->eventBus->dispatch($event);
+    }
+});
+```
+
+Crea la tabla de antemano (`messenger:setup-transports`) y desactiva `auto_setup`. Los handlers deben ser idempotentes (un mensaje puede entregarse más de una vez).
 
 ## Checklist Domain Events
 

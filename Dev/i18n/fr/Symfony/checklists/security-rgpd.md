@@ -1,7 +1,7 @@
 # Checklist: Sécurité & RGPD
 
 > **Audit de sécurité et conformité RGPD** - À vérifier avant chaque release
-> Référence: `.claude/rules/07-security-rgpd.md`
+> Référence: `.claude/references/symfony/security.md`
 
 ## Contexte Atoll Tourisme
 

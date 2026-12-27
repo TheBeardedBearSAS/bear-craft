@@ -93,7 +93,7 @@ class _ProductListPageState extends State<ProductListPage> {
 ```dart
 // Caching
 dependencies:
-  cached_network_image: ^3.3.0
+  cached_network_image: ^4.1.2
 
 CachedNetworkImage(
   imageUrl: url,

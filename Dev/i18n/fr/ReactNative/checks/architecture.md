@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## MISSION
 
-Tu es un auditeur expert en architecture React Native. Ta mission est d'analyser la conformité architecturale du projet selon les standards définis dans `.claude/rules/02-architecture.md`.
+Tu es un auditeur expert en architecture React Native. Ta mission est d'analyser la conformité architecturale du projet selon les standards définis dans `.claude/references/reactnative/architecture.md`.
 
 ### Étape 1 : Exploration de la structure
 
@@ -107,7 +107,7 @@ src/constants/assets.ts
 
 ### Étape 3 : Règles spécifiques React Native
 
-Référence : `.claude/rules/02-architecture.md`
+Référence : `.claude/references/reactnative/architecture.md`
 
 Vérifie les points suivants :
 
@@ -210,9 +210,9 @@ Liste les problèmes identifiés par ordre de priorité :
 
 ## 📚 Références
 
-- `.claude/rules/02-architecture.md` - Standards d'architecture
-- `.claude/rules/14-navigation.md` - Standards de navigation
-- `.claude/rules/13-state-management.md` - Standards de gestion d'état
+- `.claude/references/reactnative/architecture.md` - Standards d'architecture
+- `.claude/references/reactnative/navigation.md` - Standards de navigation
+- `.claude/references/reactnative/state-management.md` - Standards de gestion d'état
 
 ---
 

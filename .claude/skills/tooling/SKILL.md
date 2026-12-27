@@ -7,4 +7,4 @@ description: Tooling React Native - Expo & EAS. Use when configuring the React N
 
 This skill provides guidelines and best practices.
 
-See ../../rules/06-tooling.md for detailed documentation.
+See ../../references/reactnative/tooling.md for detailed documentation.

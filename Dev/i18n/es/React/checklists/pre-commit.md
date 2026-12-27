@@ -194,15 +194,11 @@ Update
 ### Instalar Husky
 ```bash
 npm install -D husky lint-staged
-npx husky install
-npm pkg set scripts.prepare="husky install"
+npx husky init
 ```
 
 ### .husky/pre-commit
 ```bash
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-
 npx lint-staged
 ```
 

@@ -15,7 +15,7 @@ Este directorio contiene las reglas, comandos, skills y plantillas de Bear-Craft
 | React | 19+ (web UI) |
 | Vitest | 5.0+ (original; los plugins generados fijan ^3.0.5) |
 | PostgreSQL | 15+ (o embebido para dev) |
-| Paperclip | 2026.1214.0+ |
+| Paperclip | 2026.1221.0+ |
 
 ## Qué hay aquí
 
@@ -38,10 +38,10 @@ Paperclip/
 | `/bear-paperclip:check all` | Auditoría completa (Arquitectura + Calidad + Tests + Seguridad + Protocolo de Adapter), puntuación /100 |
 | `/bear-paperclip:check architecture` | División de dos capas + límites de módulos + cobertura de log de actividad |
 | `/bear-paperclip:check code-quality` | Estrictez TypeScript, lint, complejidad, higiene de logging |
-| `/bear-paperclip:check testing` | Cobertura, tests de contrato de adapter, aislamiento entre tenants |
-| `/bear-paperclip:check security` | Tenancy, secrets, aprobaciones, presupuestos, canal de adapter firmado |
+| `/bear-paperclip:check testing` | Cobertura, tests de los adaptadores, aislamiento multi-tenant |
+| `/bear-paperclip:check security` | Tenancy, secretos, aprobaciones, presupuestos, parada de emergencia |
 | `/bear-paperclip:generate-adapter` | Generar scaffold de adapter (local / process / http) |
-| `/bear-paperclip:generate-agent-config` | Generar un `agent.yaml` con presupuesto + aprobaciones |
+| `/bear-paperclip:generate-agent-config` | Redacta un payload JSON de contratación de agente (presupuesto mensual en céntimos) |
 | `/bear-paperclip:setup-company` | Inicializar una nueva empresa Paperclip de extremo a extremo |
 
 ## Instalación
@@ -68,7 +68,7 @@ make install-paperclip TARGET=/path/to/my/paperclip-project RULES_LANG=en
 - Los presupuestos son límites estrictos. Las superaciones silenciosas nunca son aceptables.
 - Las aprobaciones bloquean la ejecución del adapter hasta que el plano de control devuelve una decisión.
 - Cada mutación de DB emite un evento de actividad. El log de actividad es append-only.
-- `companyId` siempre deriva de la sesión autenticada.
+- `companyId` viene de la ruta URL y se autoriza en el servidor (`assertCompanyAccess`), nunca se toma del cuerpo.
 - Los plugins declaran capacidades mínimas; el host rechaza llamadas fuera de alcance con `CapabilityDeniedError`.
 - Los endpoints públicos corren detrás de TLS 1.3; autenticación de operador vía Better Auth con `BETTER_AUTH_SECRET` rotado.
 

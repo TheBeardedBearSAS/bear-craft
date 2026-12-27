@@ -12,22 +12,22 @@ Expo Router est le système de navigation recommandé pour Expo, basé sur le ro
 
 ### Installation
 
-\`\`\`bash
+```bash
 npx create-expo-app my-app --template blank-typescript
 cd my-app
 npx expo install expo-router react-native-safe-area-context react-native-screens expo-linking expo-constants expo-status-bar
-\`\`\`
+```
 
 ### Configuration
 
-\`\`\`json
+```json
 // package.json
 {
   "main": "expo-router/entry"
 }
-\`\`\`
+```
 
-\`\`\`json
+```json
 // app.json
 {
   "expo": {
@@ -35,7 +35,7 @@ npx expo install expo-router react-native-safe-area-context react-native-screens
     "plugins": ["expo-router"]
   }
 }
-\`\`\`
+```
 
 ---
 
@@ -43,7 +43,7 @@ npx expo install expo-router react-native-safe-area-context react-native-screens
 
 ### Basic Structure
 
-\`\`\`
+```
 app/
 ├── _layout.tsx              # Root layout
 ├── index.tsx                # Home screen (/)
@@ -51,11 +51,11 @@ app/
 ├── profile.tsx              # Profile screen (/profile)
 └── article/
     └── [id].tsx            # Dynamic route (/article/123)
-\`\`\`
+```
 
 ### Root Layout
 
-\`\`\`typescript
+```typescript
 // app/_layout.tsx
 import { Stack } from 'expo-router';
 import { QueryProvider } from '@/providers/QueryProvider';
@@ -82,7 +82,7 @@ export default function RootLayout() {
     </QueryProvider>
   );
 }
-\`\`\`
+```
 
 ---
 
@@ -90,7 +90,7 @@ export default function RootLayout() {
 
 ### Tab Navigation
 
-\`\`\`
+```
 app/
 ├── _layout.tsx
 └── (tabs)/
@@ -98,9 +98,9 @@ app/
     ├── index.tsx            # Home tab
     ├── explore.tsx          # Explore tab
     └── profile.tsx          # Profile tab
-\`\`\`
+```
 
-\`\`\`typescript
+```typescript
 // app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -118,7 +118,7 @@ export default function TabsLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
+            <Ionicons name="home" size={size} color={color as string} />
           ),
         }}
       />
@@ -127,7 +127,7 @@ export default function TabsLayout() {
         options={{
           title: 'Explore',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="compass" size={size} color={color} />
+            <Ionicons name="compass" size={size} color={color as string} />
           ),
         }}
       />
@@ -136,18 +136,18 @@ export default function TabsLayout() {
         options={{
           title: 'Profile',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
+            <Ionicons name="person" size={size} color={color as string} />
           ),
         }}
       />
     </Tabs>
   );
 }
-\`\`\`
+```
 
 ### Auth Group
 
-\`\`\`
+```
 app/
 ├── _layout.tsx
 ├── (tabs)/
@@ -155,9 +155,9 @@ app/
     ├── _layout.tsx          # Auth layout
     ├── login.tsx            # /login
     └── register.tsx         # /register
-\`\`\`
+```
 
-\`\`\`typescript
+```typescript
 // app/(auth)/_layout.tsx
 import { Stack } from 'expo-router';
 
@@ -180,7 +180,7 @@ export default function AuthLayout() {
     </Stack>
   );
 }
-\`\`\`
+```
 
 ---
 
@@ -188,7 +188,7 @@ export default function AuthLayout() {
 
 ### Single Parameter
 
-\`\`\`typescript
+```typescript
 // app/article/[id].tsx
 import { useLocalSearchParams } from 'expo-router';
 
@@ -206,11 +206,11 @@ export default function ArticleScreen() {
 
 // Navigate: router.push('/article/123')
 // URL: /article/123
-\`\`\`
+```
 
 ### Multiple Parameters
 
-\`\`\`typescript
+```typescript
 // app/user/[userId]/post/[postId].tsx
 import { useLocalSearchParams } from 'expo-router';
 
@@ -225,11 +225,11 @@ export default function PostScreen() {
 
 // Navigate: router.push('/user/42/post/100')
 // URL: /user/42/post/100
-\`\`\`
+```
 
 ### Catch-all Routes
 
-\`\`\`typescript
+```typescript
 // app/blog/[...slug].tsx
 import { useLocalSearchParams } from 'expo-router';
 
@@ -244,7 +244,7 @@ export default function BlogScreen() {
 
 // Navigate: router.push('/blog/2024/01/my-article')
 // URL: /blog/2024/01/my-article
-\`\`\`
+```
 
 ---
 
@@ -252,7 +252,7 @@ export default function BlogScreen() {
 
 ### Programmatic Navigation
 
-\`\`\`typescript
+```typescript
 import { router } from 'expo-router';
 
 // Push (add to stack)
@@ -279,11 +279,11 @@ router.push({
 
 // Query params
 router.push('/search?q=react&category=tech');
-\`\`\`
+```
 
 ### useRouter Hook
 
-\`\`\`typescript
+```typescript
 import { useRouter } from 'expo-router';
 
 const MyComponent = () => {
@@ -295,11 +295,11 @@ const MyComponent = () => {
 
   return <Button onPress={handleNavigate}>Profile</Button>;
 };
-\`\`\`
+```
 
 ### useNavigation Hook
 
-\`\`\`typescript
+```typescript
 import { useNavigation } from 'expo-router';
 
 const MyComponent = () => {
@@ -314,7 +314,7 @@ const MyComponent = () => {
 
   return <View />;
 };
-\`\`\`
+```
 
 ---
 
@@ -322,7 +322,7 @@ const MyComponent = () => {
 
 ### Configuration
 
-\`\`\`json
+```json
 // app.json
 {
   "expo": {
@@ -349,11 +349,11 @@ const MyComponent = () => {
     }
   }
 }
-\`\`\`
+```
 
 ### Handling Deep Links
 
-\`\`\`typescript
+```typescript
 // app/article/[id].tsx
 import { useLocalSearchParams, useGlobalSearchParams } from 'expo-router';
 
@@ -367,13 +367,13 @@ export default function ArticleScreen() {
 
   return <Text>Article {params.id}</Text>;
 }
-\`\`\`
+```
 
 ---
 
 ## Modal Screens
 
-\`\`\`typescript
+```typescript
 // app/_layout.tsx
 <Stack>
   <Stack.Screen name="index" />
@@ -400,13 +400,13 @@ export default function ModalScreen() {
 
 // Open modal
 router.push('/modal');
-\`\`\`
+```
 
 ---
 
 ## Protected Routes
 
-\`\`\`typescript
+```typescript
 // app/_layout.tsx
 import { Redirect, Stack } from 'expo-router';
 import { useAuthStore } from '@/stores/auth.store';
@@ -437,13 +437,13 @@ export default function ProfileScreen() {
 
   return <View>{/* Profile content */}</View>;
 }
-\`\`\`
+```
 
 ---
 
 ## Type-safe Navigation
 
-\`\`\`typescript
+```typescript
 // types/navigation.types.ts
 export type RootStackParamList = {
   '(tabs)': undefined;
@@ -455,16 +455,15 @@ export type RootStackParamList = {
 
 // Usage
 import { router } from 'expo-router';
-import type { RootStackParamList } from '@/types/navigation.types';
 
 // Type-safe navigation
 const navigateToArticle = (id: string) => {
   router.push({
-    pathname: '/article/[id]' as keyof RootStackParamList,
+    pathname: '/article/[id]',
     params: { id },
   });
 };
-\`\`\`
+```
 
 ---
 
@@ -472,7 +471,7 @@ const navigateToArticle = (id: string) => {
 
 ### 1. Bottom Tabs with Stack
 
-\`\`\`
+```
 app/
 ├── _layout.tsx
 └── (tabs)/
@@ -485,11 +484,11 @@ app/
         ├── _layout.tsx
         ├── index.tsx        # Profile
         └── settings.tsx     # Settings
-\`\`\`
+```
 
 ### 2. Drawer Navigation
 
-\`\`\`typescript
+```typescript
 // Use expo-router with react-navigation drawer
 import { Drawer } from 'expo-router/drawer';
 
@@ -501,11 +500,11 @@ export default function DrawerLayout() {
     </Drawer>
   );
 }
-\`\`\`
+```
 
 ### 3. Onboarding Flow
 
-\`\`\`
+```
 app/
 ├── _layout.tsx
 └── (onboarding)/
@@ -513,13 +512,13 @@ app/
     ├── step1.tsx
     ├── step2.tsx
     └── step3.tsx
-\`\`\`
+```
 
 ---
 
 ## Screen Options
 
-\`\`\`typescript
+```typescript
 // Per-screen options
 export default function ArticleScreen() {
   return <View />;
@@ -547,7 +546,7 @@ const ArticleScreen = () => {
 
   return <View />;
 };
-\`\`\`
+```
 
 ---
 
@@ -555,7 +554,7 @@ const ArticleScreen = () => {
 
 ### 1. Organize by Feature
 
-\`\`\`
+```
 app/
 ├── (tabs)/
 │   ├── home/
@@ -567,22 +566,22 @@ app/
 │   └── profile/
 │       ├── index.tsx
 │       └── settings.tsx
-\`\`\`
+```
 
 ### 2. Use Route Groups
 
-\`\`\`
+```
 app/
 ├── (public)/        # Public routes
 ├── (protected)/     # Protected routes
 └── (modal)/         # Modal screens
-\`\`\`
+```
 
 ### 3. Type All Params
 
-\`\`\`typescript
+```typescript
 const { id } = useLocalSearchParams<{ id: string }>();
-\`\`\`
+```
 
 ---
 
@@ -673,7 +672,7 @@ export function HomeScreen({ navigation }: Props) {
 ```typescript
 // navigation/TabNavigator.tsx
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 export type TabParamList = {
   Home: undefined;
@@ -688,12 +687,12 @@ export function TabNavigator() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         tabBarIcon: ({ color, size }) => {
-          const icons: Record<string, string> = {
+          const icons: Record<string, React.ComponentProps<typeof Ionicons>['name']> = {
             Home: 'home',
             Search: 'search',
             Profile: 'person',
           };
-          return <Ionicons name={icons[route.name]} size={size} color={color} />;
+          return <Ionicons name={icons[route.name]} size={size} color={color as string} />;
         },
         tabBarActiveTintColor: '#007AFF',
         tabBarInactiveTintColor: 'gray',

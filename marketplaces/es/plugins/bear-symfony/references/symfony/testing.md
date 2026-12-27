@@ -81,14 +81,13 @@ El desarrollo **TDD (Test-Driven Development)** es **OBLIGATORIO** para todo el 
 
 namespace App\Tests\Unit\Domain\Reservation\ValueObject;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Domain\Reservation\ValueObject\Money;
 use PHPUnit\Framework\TestCase;
 
 final class MoneyTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_creates_money_from_euros(): void
     {
         // Given (RED - La clase aún no existe)
@@ -102,9 +101,7 @@ final class MoneyTest extends TestCase
         self::assertEquals(100.50, $money->getAmountEuros());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_adds_two_money_amounts(): void
     {
         // Given
@@ -118,9 +115,7 @@ final class MoneyTest extends TestCase
         self::assertEquals(150.00, $result->getAmountEuros());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_throws_exception_for_negative_amount(): void
     {
         // Expect
@@ -459,6 +454,7 @@ make test-coverage
 
 namespace App\Tests\Unit\Domain\Reservation\Entity;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Domain\Reservation\Entity\Reservation;
 use App\Domain\Reservation\Entity\Participant;
 use App\Domain\Reservation\ValueObject\ReservationId;
@@ -469,9 +465,7 @@ use PHPUnit\Framework\TestCase;
 
 final class ReservationTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_creates_a_reservation(): void
     {
         // Given
@@ -489,9 +483,7 @@ final class ReservationTest extends TestCase
         self::assertEquals(ReservationStatus::EN_ATTENTE, $reservation->getStatut());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_adds_a_participant(): void
     {
         // Given
@@ -506,9 +498,7 @@ final class ReservationTest extends TestCase
         self::assertContains($participant, $reservation->getParticipants());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_cannot_add_more_than_10_participants(): void
     {
         // Given
@@ -526,9 +516,7 @@ final class ReservationTest extends TestCase
         $reservation->addParticipant($this->createParticipant('Participant 11', 25));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_confirms_a_reservation(): void
     {
         // Given
@@ -542,9 +530,7 @@ final class ReservationTest extends TestCase
         self::assertEquals(ReservationStatus::CONFIRMEE, $reservation->getStatut());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_cannot_confirm_without_participants(): void
     {
         // Given
@@ -558,9 +544,7 @@ final class ReservationTest extends TestCase
         $reservation->confirmer();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_cannot_confirm_a_cancelled_reservation(): void
     {
         // Given
@@ -576,9 +560,7 @@ final class ReservationTest extends TestCase
         $reservation->confirmer();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_cancels_a_reservation(): void
     {
         // Given
@@ -592,9 +574,7 @@ final class ReservationTest extends TestCase
         self::assertEquals(ReservationStatus::ANNULEE, $reservation->getStatut());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_records_domain_events(): void
     {
         // Given
@@ -649,6 +629,7 @@ final class ReservationTest extends TestCase
 
 namespace App\Tests\Integration\Infrastructure\Persistence\Doctrine\Repository;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Domain\Reservation\Entity\Reservation;
 use App\Domain\Reservation\ValueObject\ReservationId;
 use App\Infrastructure\Persistence\Doctrine\Repository\DoctrineReservationRepository;
@@ -665,9 +646,7 @@ final class DoctrineReservationRepositoryTest extends KernelTestCase
         $this->repository = self::getContainer()->get(DoctrineReservationRepository::class);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_saves_and_finds_a_reservation(): void
     {
         // Given
@@ -687,9 +666,7 @@ final class DoctrineReservationRepositoryTest extends KernelTestCase
         self::assertEquals($reservation->getClientEmail(), $found->getClientEmail());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_throws_exception_when_reservation_not_found(): void
     {
         // Given
@@ -702,9 +679,7 @@ final class DoctrineReservationRepositoryTest extends KernelTestCase
         $this->repository->findById($nonExistentId);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_deletes_a_reservation(): void
     {
         // Given
@@ -748,6 +723,7 @@ final class DoctrineReservationRepositoryTest extends KernelTestCase
 
 namespace App\Tests\Functional\Application\Reservation\UseCase;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Application\Reservation\UseCase\CreateReservation\CreateReservationCommand;
 use App\Application\Reservation\UseCase\CreateReservation\CreateReservationUseCase;
 use App\Domain\Reservation\Repository\ReservationRepositoryInterface;
@@ -766,9 +742,7 @@ final class CreateReservationUseCaseTest extends KernelTestCase
         $this->repository = self::getContainer()->get(ReservationRepositoryInterface::class);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_creates_a_reservation(): void
     {
         // Given
@@ -791,9 +765,7 @@ final class CreateReservationUseCaseTest extends KernelTestCase
         self::assertTrue($reservation->getMontantTotal()->isPositive());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_sends_confirmation_email(): void
     {
         // Given

@@ -208,8 +208,7 @@ Projekt klassifizieren: nur-statisch / nur-Functions / ISR-aktiviert / Cron-akti
 ### Entscheidungsbaum: Laufzeitwahl
 
 ```
-Deklariert irgendeine Function export const config = { runtime: 'edge' } (oder
-"runtime": "edge" im functions-Block der vercel.json)?
+Deklariert irgendeine Function export const config = { runtime: 'edge' }?
   JA --> Wurde diese Function neu hinzugefügt oder kürzlich geändert (nicht rein
           legacy, unangetasteter Code)?
           JA --> SCHWERWIEGEND: die Edge Runtime wird von Vercel nicht empfohlen — Migration
@@ -268,21 +267,8 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
 ```
 
 **Legacy Edge Runtime unmarkiert belassen:**
-```json
-// VERBOTEN — legacy Edge Runtime im functions-Block der vercel.json, kein Migrations-Marker
-{
-  "functions": {
-    "api/legacy.ts": { "runtime": "edge" }
-  }
-}
+Edge wird ausschließlich im Code deklariert: `functions.runtime` in `vercel.json` erwartet ein Runtime-Paket mit Version, und `vercel build` weist `"edge"` zurück.
 
-// KORREKT — explizit als Legacy tickettiert, nicht als Muster für neuen Code präsentiert
-{
-  "functions": {
-    "api/legacy.ts": { "runtime": "edge" }
-  }
-}
-```
 ```typescript
 // api/legacy.ts
 // TODO(JIRA-1234): weg von der Edge Runtime migrieren — von Vercel nicht empfohlen, siehe Fluid Compute

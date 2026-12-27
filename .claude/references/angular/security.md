@@ -26,7 +26,9 @@ export class SafeComponent {
 }
 ```
 
-> **Plancher de sécurité : `@angular/*` >= 22.3.3** (21.2.27, 20.3.36 pour les lignes maintenues). La 22.3.3 met à jour domino dans `@angular/platform-server` contre l'injection de propriétés CSS en SSR (aucun avis publié). La 22.3.2 corrige une XSS par double compilation AngularJS dans `downgradeComponent()` de `@angular/upgrade` ([GHSA-xv7p-c2jx-4fj7](https://github.com/angular/angular/security/advisories/GHSA-xv7p-c2jx-4fj7)). En SSR, déclarer `security.allowedHosts` dans `angular.json` (ou `allowedHosts` dans `AngularAppEngine` / `AngularNodeAppEngine`, ou la variable `NG_ALLOWED_HOSTS`) pour valider l'en-tête Host ; les motifs acceptent les jokers et, depuis la 22.3.3, les ports. La 22.2.1 avait déjà durci le sanitizer d'URL (`data:`, `vbscript:`) et `resolveUrl` (`platform-server`, chemins `//host`).
+> **Security floor: Angular framework packages (`@angular/core`, `@angular/platform-server`…) >= 22.3.4** (21.2.28 on v21 LTS). 22.3.4 / 21.2.28 fix a high-severity SSR XSS in `@angular/platform-server` ([GHSA-c5gg-3qwv-2g5v](https://github.com/angular/angular/security/advisories/GHSA-c5gg-3qwv-2g5v)); [GHSA-8w5q-8rmj-hq8m](https://github.com/angular/angular/security/advisories/GHSA-8w5q-8rmj-hq8m) is fixed in 22.3.2 / 21.2.28. Angular 20 and older are end of support and will not be patched: upgrade. 22.3.2 also fixes an XSS via AngularJS double compilation in `@angular/upgrade`'s `downgradeComponent()` ([GHSA-xv7p-c2jx-4fj7](https://github.com/angular/angular/security/advisories/GHSA-xv7p-c2jx-4fj7)). For SSR, declare `security.allowedHosts` in `angular.json` (or `allowedHosts` in `AngularAppEngine` / `AngularNodeAppEngine`, or the `NG_ALLOWED_HOSTS` environment variable) so that Host header values are validated; patterns accept wildcards and, since 22.3.3, ports. 22.2.1 had already hardened the URL sanitizer (`data:`, `vbscript:`) and `resolveUrl` (`platform-server`, `//host` paths).
+
+> **SSR with zone.js:** require `zone.js` >= 0.16.4 ([CVE-2026-155331](https://github.com/angular/angular/security/advisories/GHSA-2frp-8q8f-mmw7), medium: concurrent requests can share `AsyncLocalStorage` context). Zoneless apps are not affected.
 
 ### Security Contexts
 
@@ -104,97 +106,162 @@ Ensure your backend:
 2. Validates the token on state-changing requests (POST, PUT, DELETE)
 
 ```typescript
-// Example Express.js middleware
-app.use(csrf({ cookie: true }));
+// Example Express.js middleware (csurf is archived: use csrf-csrf)
+import cookieParser from 'cookie-parser';
+import type { NextFunction, Request, Response } from 'express';
+import session from 'express-session';
+import { doubleCsrf } from 'csrf-csrf';
 
+app.set('trust proxy', 1); // TLS terminated by the reverse proxy
+app.use(express.json());
+app.use(session({
+  name: '__Host-session',
+  secret: process.env['SESSION_SECRET']!,
+  resave: false,
+  saveUninitialized: true,
+  rolling: true,
+  cookie: { httpOnly: true, secure: true, sameSite: 'strict', path: '/', maxAge: 30 * 60 * 1000 }
+}));
+app.use(cookieParser());
+
+const { doubleCsrfProtection, generateCsrfToken, invalidCsrfTokenError } = doubleCsrf({
+  getSecret: () => process.env['CSRF_SECRET']!,
+  getSessionIdentifier: req => req.session.id,
+  getCsrfTokenFromRequest: req => req.headers['x-xsrf-token'] as string
+});
+
+// Readable cookie that Angular copies into the X-XSRF-TOKEN header
 app.use((req, res, next) => {
-  res.cookie('XSRF-TOKEN', req.csrfToken());
+  if (req.method === 'GET') {
+    res.cookie('XSRF-TOKEN', generateCsrfToken(req, res), { sameSite: 'strict', secure: true });
+  }
   next();
+});
+app.use(doubleCsrfProtection);
+```
+
+```typescript
+// Login, session and logout (register after the CSRF middleware)
+app.post('/api/auth/login', async (req, res, next) => {
+  const user = await verifyCredentials(req.body.email, req.body.password); // verify the password with Argon2id
+  if (!user) return void res.sendStatus(401);
+  // new session id: prevents session fixation
+  req.session.regenerate(error => {
+    if (error) return next(error);
+    req.session.user = user;
+    // the CSRF token is bound to the session id
+    res.cookie('XSRF-TOKEN', generateCsrfToken(req, res, { overwrite: true }), { sameSite: 'strict', secure: true });
+    res.json(user);
+  });
+});
+
+app.get('/api/auth/me', (req, res) => {
+  if (!req.session.user) return void res.sendStatus(401);
+  res.json(req.session.user);
+});
+
+app.post('/api/auth/logout', (req, res, next) => {
+  req.session.destroy(error => {
+    if (error) return next(error);
+    res.clearCookie('__Host-session', { path: '/', secure: true }).sendStatus(204);
+  });
+});
+
+// Expired session: the token no longer matches, answer 401 so the SPA goes to the login page
+app.use((error: unknown, req: Request, res: Response, next: NextFunction) => {
+  if (error === invalidCsrfTokenError && !req.session.user && req.path !== '/api/auth/login') {
+    return void res.sendStatus(401);
+  }
+  next(error);
 });
 ```
 
 ## Authentication Security
 
-### JWT Token Handling
+### Session Authentication (HttpOnly cookie)
+
+Never put tokens in `localStorage` or `sessionStorage`: any XSS can read them. The server keeps the session in an `HttpOnly; Secure; SameSite=Strict` cookie that JavaScript cannot access; the browser sends it on same-origin requests (serve the API behind the same origin, e.g. a reverse proxy) and `HttpClient` adds the XSRF header.
 
 ```typescript
 // auth.service.ts
+import { HttpClient } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { catchError, finalize, of, switchMap, tap } from 'rxjs';
+
+export interface User {
+  id: string;
+  name: string;
+  role: string;
+}
+
+// The server sets the cookie; the client only keeps the user profile, in memory
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly TOKEN_KEY = 'auth_token';
-  private readonly REFRESH_KEY = 'refresh_token';
+  private readonly http = inject(HttpClient);
+  private readonly user = signal<User | null>(null);
+  readonly currentUser = this.user.asReadonly();
+  readonly isAuthenticated = computed(() => this.user() !== null);
 
-  // ✅ Store tokens securely
-  storeTokens(accessToken: string, refreshToken: string): void {
-    // Use sessionStorage for access token (cleared on tab close)
-    sessionStorage.setItem(this.TOKEN_KEY, accessToken);
-
-    // Use httpOnly cookie for refresh token (set by server)
-    // Never store refresh token in localStorage/sessionStorage
+  // GET first: it (re)issues the XSRF cookie for the current session (after logout or expiry)
+  login(email: string, password: string) {
+    return this.loadSession().pipe(
+      switchMap(() => this.http.post<User>('/api/auth/login', { email, password })),
+      tap(user => this.user.set(user))
+    );
   }
 
-  getToken(): string | null {
-    return sessionStorage.getItem(this.TOKEN_KEY);
+  // Restores the state after a page reload (see app.config.ts)
+  loadSession() {
+    return this.http.get<User>('/api/auth/me').pipe(
+      tap(user => this.user.set(user)),
+      catchError(() => {
+        this.clearSession();
+        return of(null);
+      })
+    );
   }
 
-  // ✅ Clear tokens on logout
-  logout(): void {
-    sessionStorage.removeItem(this.TOKEN_KEY);
-    // Server should invalidate refresh token
+  logout() {
+    return this.http.post<void>('/api/auth/logout', {}).pipe(finalize(() => this.clearSession()));
   }
 
-  // ✅ Token expiration check
-  isTokenExpired(token: string): boolean {
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return payload.exp * 1000 < Date.now();
-    } catch {
-      return true;
-    }
+  clearSession(): void {
+    this.user.set(null);
   }
 }
 ```
 
-### Auth Interceptor with Token Refresh
+```typescript
+// app.config.ts, in providers
+provideHttpClient(withInterceptors([authInterceptor])),
+provideAppInitializer(() => inject(AuthService).loadSession())
+```
+
+If an OIDC flow forces the SPA to send a bearer token, keep the access token in memory only (a private signal, lost on reload), keep the refresh token in an `HttpOnly` cookie, and send the header only to your API origin. A Backend-For-Frontend that holds the tokens is preferable.
+
+### Auth Interceptor (expired session)
 
 ```typescript
 // auth.interceptor.ts
-import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { catchError, switchMap, throwError } from 'rxjs';
+import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
 
+import { AuthService } from './auth.service';
+
+// No Authorization header: the session cookie authenticates the request.
+// For a cross-origin API, clone the request with { withCredentials: true }
+// (CORS credentials required, and Angular adds no XSRF header cross-origin).
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
-  const token = authService.getToken();
-
-  // Skip auth endpoints
-  if (req.url.includes('/auth/')) {
-    return next(req);
-  }
-
-  // Add token if available
-  if (token && !authService.isTokenExpired(token)) {
-    req = req.clone({
-      setHeaders: { Authorization: `Bearer ${token}` }
-    });
-  }
+  const router = inject(Router);
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (error.status === 401) {
-        // Try to refresh token
-        return authService.refreshToken().pipe(
-          switchMap(newToken => {
-            const newReq = req.clone({
-              setHeaders: { Authorization: `Bearer ${newToken}` }
-            });
-            return next(newReq);
-          }),
-          catchError(() => {
-            authService.logout();
-            return throwError(() => error);
-          })
-        );
+      if (error.status === 401 && !req.url.includes('/auth/')) {
+        authService.clearSession();
+        void router.navigate(['/auth/login']);
       }
       return throwError(() => error);
     })
@@ -264,28 +331,28 @@ export const routes: Routes = [
 
 ### Recommended CSP Headers
 
-```
-Content-Security-Policy:
-  default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval';
-  style-src 'self' 'unsafe-inline';
-  img-src 'self' data: https:;
-  font-src 'self';
-  connect-src 'self' https://api.example.com;
-  frame-ancestors 'none';
-  base-uri 'self';
-  form-action 'self';
+Use a per-request nonce, without `'unsafe-inline'` or `'unsafe-eval'`. Set the same value in the header and on the root element (`<app-root ngCspNonce="CSP_NONCE">` in `src/index.html`); the CLI then adds it to the tags it generates.
+
+```nginx
+sub_filter_once off;
+sub_filter CSP_NONCE $request_id;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'nonce-$request_id'; style-src 'self' 'nonce-$request_id'; img-src 'self' data: https:; connect-src 'self' https://api.example.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" always;
 ```
 
-### Angular-specific CSP
+Do not cache `index.html` on a CDN with this approach: the nonce must be unique per request. When the nonce is only known at runtime, provide it with the `CSP_NONCE` injection token.
 
-Angular requires `'unsafe-inline'` for styles and may need `'unsafe-eval'` for JIT compilation:
+### autoCsp (static hosting)
 
-```typescript
-// For production with AOT compilation
-"script-src 'self';"
-"style-src 'self' 'unsafe-inline';"  // Required for Angular styles
+Without a server that can generate nonces, let the CLI emit a hash-based `script-src` in a `<meta>` tag:
+
+```json
+// angular.json, build options
+"security": { "autoCsp": true }
 ```
+
+`autoCsp` covers scripts only (not `style-src`), and a `<meta>` policy ignores `frame-ancestors`: send that one as a header, and do not add a second `script-src` header, which would block the generated loader.
+
+Source: https://angular.dev/best-practices/security
 
 ## Trusted Types (Angular 16+)
 
@@ -314,7 +381,9 @@ Content-Security-Policy:
 ```nginx
 # nginx.conf
 # X-XSS-Protection est déprécié — s'appuyer sur CSP Level 3 ci-dessous
-add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests;" always;
+sub_filter_once off;
+sub_filter CSP_NONCE $request_id;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'nonce-$request_id'; style-src 'self' 'nonce-$request_id'; frame-ancestors 'none'; upgrade-insecure-requests;" always;
 add_header X-Content-Type-Options "nosniff" always;
 add_header X-Frame-Options "DENY" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
@@ -438,7 +507,7 @@ npm ci  # Instead of npm install in CI
 
 - [ ] Angular sanitization not bypassed for user content
 - [ ] CSRF protection enabled
-- [ ] Auth tokens stored securely (not in localStorage)
+- [ ] No token in localStorage/sessionStorage (HttpOnly, Secure, SameSite=Strict cookie)
 - [ ] JWT token expiration checked
 - [ ] Route guards implemented
 - [ ] Role-based access control
@@ -499,7 +568,7 @@ describe('Security Tests', () => {
 
 ## Resources
 
-- [Angular Security Guide](https://angular.io/guide/security)
+- [Angular Security Guide](https://angular.dev/best-practices/security)
 - [OWASP Top 10](https://owasp.org/Top10/)
 - [OWASP Angular Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Angular_Security_Cheat_Sheet.html)
 - [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)

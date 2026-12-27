@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace App\Commercial\Domain\Client\Event;
 
+use App\Commercial\Domain\Client\ClientId;
+use App\Commercial\Domain\Client\Email;
 use App\Shared\Domain\DomainEvent;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -117,6 +119,33 @@ final class CreateClientHandler
     }
 }
 ```
+
+## Reliable publishing (Outbox)
+
+Dispatching after `save()` loses the event if the process stops in between. With Symfony 8.2, the `outbox` option of a Messenger transport stores messages in the current transaction; consuming `async.outbox` forwards them to the target transport. Save the aggregate and dispatch inside one transaction. Before 8.2: a Doctrine transport on the same connection plays this role.
+
+```yaml
+# config/packages/messenger.yaml
+framework:
+    messenger:
+        transports:
+            async:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                outbox: 'doctrine://default?auto_setup=0'
+```
+
+```php
+// Aggregate and messages are written in the same transaction
+$this->entityManager->wrapInTransaction(function () use ($client): void {
+    $this->entityManager->persist($client);
+
+    foreach ($client->releaseEvents() as $event) {
+        $this->eventBus->dispatch($event);
+    }
+});
+```
+
+Create the table beforehand (`messenger:setup-transports`) and disable `auto_setup`. Handlers must be idempotent (a message can be delivered more than once).
 
 ## Checklist Domain Events
 

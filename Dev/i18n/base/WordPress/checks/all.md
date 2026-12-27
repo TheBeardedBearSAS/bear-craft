@@ -110,7 +110,7 @@ If the project depends on WooCommerce (plugin header `Requires Plugins: woocomme
 **Version health** (reported in the executive summary, not scored):
 - WordPress 7.2 is the reference line; flag a `Tested up to` that lags the current release, and a `Requires at least` far below the APIs actually used.
 - PHP: 7.4 is the WordPress minimum, 8.3+ is recommended; flag a plugin that raises its floor without updating `Requires PHP` and `composer.json`.
-- Tooling references: `@wordpress/scripts` 37, `@wordpress/env` 12, WPCS 3.4, `szepeviktor/phpstan-wordpress` 2.0, `yoast/phpunit-polyfills` 4.0, Playwright 1.65; flag major versions behind.
+- Tooling references: `@wordpress/scripts` 38, `@wordpress/env` 12, WPCS 3.4, `szepeviktor/phpstan-wordpress` 2.0, `yoast/phpunit-polyfills` 4.0, Playwright 1.66; flag major versions behind.
 - Report the release readiness: Plugin Check result, `readme.txt` consistency, translation readiness.
 
 ## OUTPUT FORMAT

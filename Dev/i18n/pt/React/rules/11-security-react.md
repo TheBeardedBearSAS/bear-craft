@@ -353,37 +353,28 @@ import { z } from 'zod';
 // Schemas de validacao seguros
 export const emailSchema = z
   .string()
-  .email('Formato de email invalido')
-  .max(255, 'Email muito longo')
+  .trim()
   .toLowerCase()
-  .trim();
+  .pipe(z.email('Formato de email invalido').max(255, 'Email muito longo'));
+
+// NIST SP 800-63B-4: mínimo de 15 caracteres se a senha for o único fator (8 com MFA),
+// sem regras de composição; rejeitar senhas comuns ou comprometidas
+const blockedPasswords = new Set(['passwordpassword', '123456789012345']);
 
 export const passwordSchema = z
   .string()
-  .min(8, 'Senha deve ter pelo menos 8 caracteres')
+  .min(15, 'Senha deve ter pelo menos 15 caracteres')
   .max(128, 'Senha muito longa')
-  .regex(/[A-Z]/, 'Deve conter pelo menos uma letra maiuscula')
-  .regex(/[a-z]/, 'Deve conter pelo menos uma letra minuscula')
-  .regex(/[0-9]/, 'Deve conter pelo menos um numero')
-  .regex(/[^A-Za-z0-9]/, 'Deve conter pelo menos um caractere especial');
+  .refine((value) => !blockedPasswords.has(value.toLowerCase()), 'Senha muito comum');
 
 export const usernameSchema = z
   .string()
+  .trim()
   .min(3, 'Nome de usuario deve ter pelo menos 3 caracteres')
   .max(20, 'Nome de usuario muito longo')
-  .regex(/^[a-zA-Z0-9_]+$/, 'Nome de usuario pode conter apenas letras, numeros e underscores')
-  .trim();
+  .regex(/^[a-zA-Z0-9_]+$/, 'Nome de usuario pode conter apenas letras, numeros e underscores');
 
-export const urlSchema = z
-  .string()
-  .url('URL invalida')
-  .refine(
-    (url) => {
-      // Permitir apenas http e https
-      return url.startsWith('https://') || url.startsWith('http://');
-    },
-    { message: 'URL deve usar protocolo HTTP ou HTTPS' }
-  );
+export const urlSchema = z.url({ protocol: /^https?$/, error: 'URL invalida' });
 
 // Schema de formulario de registro
 export const registerSchema = z
@@ -589,6 +580,7 @@ Fonte: [React advisory](https://react.dev/blog/2025/12/03/critical-security-vuln
 // ❌ RUIM - NUNCA comitar segredos
 const API_KEY = '<YOUR_API_KEY>'; // PERIGO!
 
+// Variáveis VITE_* são incluídas no código do cliente: apenas valores públicos, nunca segredos
 // ✅ BOM - Usar variaveis de ambiente
 const API_KEY = import.meta.env.VITE_API_KEY;
 

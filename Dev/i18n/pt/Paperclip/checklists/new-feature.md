@@ -12,39 +12,39 @@ Uma feature em Paperclip tipicamente toca um ou mais **modulos** (`server/src/mo
 
 ## 1. Schema (se aplicavel)
 
-- [ ] Arquivo migracao sob `server/src/db/migrations/` (forward + down)
+- [ ] Migration gerada em `packages/db/src/migrations/` (`pnpm db:generate`)
 - [ ] Novas colunas nullable OU backfilled na mesma migracao
 - [ ] Indexes em qualquer coluna usada em clausulas WHERE
 - [ ] Tabela activity log intocada (e append-only)
 - [ ] `pnpm db:migrate` sucesso localmente
 
-## 2. Tipos (`shared/types`)
+## 2. Tipos (`packages/shared/src/types`)
 
-- [ ] Novos tipos dominio adicionados em `shared/types/<domain>.ts`
-- [ ] Sem codigo runtime em `shared/types/`
+- [ ] Novos tipos dominio adicionados em `packages/shared/src/types/<domain>.ts`
+- [ ] Sem codigo runtime em `packages/shared/src/types/`
 - [ ] Unions discriminadas usadas para tipos variantes
 - [ ] Path re-export atualizado se necessario
 
-## 3. Servico (`server/src/modules/<domain>/service.ts`)
+## 3. Servico (`server/src/services/<domain>.ts`)
 
 - [ ] Logica negocio vive aqui
-- [ ] Retorna resultados tipados ou lanca `DomainError`
+- [ ] Retorna resultados tipados ou lanca `HttpError`
 - [ ] Emite um evento atividade em cada mutacao
 - [ ] Forca gates budget / aprovacao onde relevante
-- [ ] Tenancy: deriva `companyId` da sessao, filtra adequadamente
+- [ ] Tenancy: verificar `companyId` com `assertCompanyAccess`, filtrar adequadamente
 - [ ] Testes unitarios com repositorio mockado
 
-## 4. Repositorio (`server/src/modules/<domain>/repository.ts`)
+## 4. Repositorio (`server/src/modules/<domain>/adapters/`)
 
 - [ ] Queries parametrizadas apenas
 - [ ] Sem logica negocio
 - [ ] Testes integracao contra Postgres real
 
-## 5. Rotas (`server/src/modules/<domain>/routes.ts`)
+## 5. Rotas (`server/src/routes/<domain>.ts`)
 
 - [ ] Uma rota por operacao
 - [ ] Input validado via zod (ou equivalente)
-- [ ] Respostas tipadas; erros mapeados para codigos `DomainError`
+- [ ] Respostas tipadas; erros lançados com os helpers de `server/src/errors.ts`
 - [ ] Sem acesso DB direto
 - [ ] Spec OpenAPI atualizada
 
@@ -76,9 +76,9 @@ Uma feature em Paperclip tipicamente toca um ou mais **modulos** (`server/src/mo
 - [ ] Unit: logica service + paths erro
 - [ ] Integration: rotas modulo + DB com Postgres real
 - [ ] Isolamento cross-tenant: usuario A de empresa X nao pode tocar dados empresa Y
-- [ ] Aplicacao budget: tentativa over-limit retorna `BUDGET_EXCEEDED`
+- [ ] Aplicação do orçamento: no hard stop, novo trabalho é recusado com HTTP 409 e o escopo é pausado
 - [ ] Gating aprovacao: acao bloqueia ate aprovada ou timeout
-- [ ] Contrato adapter: re-execute a suite compartilhada
+- [ ] Testes de adaptador: executar de novo os de cada adaptador alterado
 - [ ] Thresholds cobertura ainda verdes (≥ 80 global, ≥ 90 para agents/approvals/costs)
 
 ## 9. Documentacao
@@ -86,17 +86,17 @@ Uma feature em Paperclip tipicamente toca um ou mais **modulos** (`server/src/mo
 - [ ] Entrada CHANGELOG sob `## Unreleased`
 - [ ] Spec OpenAPI commitada
 - [ ] README adapter atualizado se as acoes suportadas mudaram
-- [ ] Runbook atualizado se a feature impacta incident response (kill switch, revocacao, export)
+- [ ] Runbook atualizado se a feature impacta incident response (Emergency STOP, revocacao, export)
 
 ## 10. Revisao
 
 - [ ] Self-review: `git diff main...HEAD`
 - [ ] Execute `/bear-paperclip:check all` localmente
 - [ ] Descricao PR: o que, por que, plano migracao, plano rollback
-- [ ] Testes contrato adapter verdes para cada adapter tocado
+- [ ] Testes verdes para cada adaptador alterado
 
 ## 11. Rollout
 
 - [ ] Plano deploy: migrar forward, deploy codigo, verificar saude
-- [ ] Kill switch ainda funcional apos deploy
+- [ ] Emergency STOP continua funcionando após o deploy
 - [ ] Activity log captura visivelmente os eventos da nova feature

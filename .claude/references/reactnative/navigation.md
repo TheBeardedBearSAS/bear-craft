@@ -118,7 +118,7 @@ export default function TabsLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
+            <Ionicons name="home" size={size} color={color as string} />
           ),
         }}
       />
@@ -127,7 +127,7 @@ export default function TabsLayout() {
         options={{
           title: 'Explore',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="compass" size={size} color={color} />
+            <Ionicons name="compass" size={size} color={color as string} />
           ),
         }}
       />
@@ -136,7 +136,7 @@ export default function TabsLayout() {
         options={{
           title: 'Profile',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
+            <Ionicons name="person" size={size} color={color as string} />
           ),
         }}
       />
@@ -455,12 +455,11 @@ export type RootStackParamList = {
 
 // Usage
 import { router } from 'expo-router';
-import type { RootStackParamList } from '@/types/navigation.types';
 
 // Type-safe navigation
 const navigateToArticle = (id: string) => {
   router.push({
-    pathname: '/article/[id]' as keyof RootStackParamList,
+    pathname: '/article/[id]',
     params: { id },
   });
 };
@@ -702,7 +701,7 @@ export function HomeScreen({ navigation }: Props) {
 ```typescript
 // navigation/TabNavigator.tsx
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 export type TabParamList = {
   Home: undefined;
@@ -717,12 +716,12 @@ export function TabNavigator() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         tabBarIcon: ({ color, size }) => {
-          const icons: Record<string, string> = {
+          const icons: Record<string, React.ComponentProps<typeof Ionicons>['name']> = {
             Home: 'home',
             Search: 'search',
             Profile: 'person',
           };
-          return <Ionicons name={icons[route.name]} size={size} color={color} />;
+          return <Ionicons name={icons[route.name]} size={size} color={color as string} />;
         },
         tabBarActiveTintColor: '#007AFF',
         tabBarInactiveTintColor: 'gray',

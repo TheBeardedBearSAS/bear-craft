@@ -15,7 +15,7 @@ The main file carries the header and bootstraps; nothing else. See `templates/pl
 /**
  * Plugin Name:       Acme Reports
  * Version:           1.0.0
- * Requires at least: 6.6
+ * Requires at least: 6.8
  * Requires PHP:      7.4
  * Requires Plugins:  some-dependency
  * Text Domain:       acme-reports

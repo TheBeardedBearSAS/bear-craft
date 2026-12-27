@@ -1,6 +1,6 @@
 # Template: Dynamic Block with Interactivity API
 
-A block folder with `block.json` (apiVersion 3), an editor script, a server-rendered `render.php` and an optional Interactivity API view module. Blocks are registered all at once from a build manifest (recommended since WordPress 6.8). Targets the WordPress 7.2 line with `@wordpress/scripts` 37.3.0.
+A block folder with `block.json` (apiVersion 3), an editor script, a server-rendered `render.php` and an optional Interactivity API view module. Blocks are registered all at once from a build manifest (recommended since WordPress 6.8). Targets the WordPress 7.2 line with `@wordpress/scripts` 38.0.1.
 
 ## Conventions
 
@@ -17,7 +17,7 @@ A block folder with `block.json` (apiVersion 3), an editor script, a server-rend
 src/report/
 ├── block.json
 ├── index.js        # registerBlockType + edit/save
-├── edit.js
+├── edit.jsx
 ├── render.php
 ├── view.js         # Interactivity API store (script module)
 ├── style.scss      # Front end and editor
@@ -55,7 +55,7 @@ src/report/
 }
 ```
 
-## Edit Component (edit.js)
+## Edit Component (edit.jsx)
 
 ```js
 import { __ } from '@wordpress/i18n';
@@ -73,17 +73,26 @@ export default function Edit( { attributes, setAttributes } ) {
 						type="number"
 						label={ __( 'Report ID', 'acme-reports' ) }
 						value={ reportId }
-						onChange={ ( value ) => setAttributes( { reportId: parseInt( value, 10 ) || 0 } ) }
+						onChange={ ( value ) =>
+							setAttributes( {
+								reportId: parseInt( value, 10 ) || 0,
+							} )
+						}
 					/>
 					<ToggleControl
 						label={ __( 'Show details', 'acme-reports' ) }
 						checked={ showDetails }
-						onChange={ ( value ) => setAttributes( { showDetails: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { showDetails: value } )
+						}
 					/>
 				</PanelBody>
 			</InspectorControls>
 			<p { ...useBlockProps() }>
-				{ __( 'Report preview (rendered on the server).', 'acme-reports' ) }
+				{ __(
+					'Report preview (rendered on the server).',
+					'acme-reports'
+				) }
 			</p>
 		</>
 	);
@@ -95,6 +104,8 @@ export default function Edit( { attributes, setAttributes } ) {
 import { registerBlockType } from '@wordpress/blocks';
 import metadata from './block.json';
 import Edit from './edit';
+import './style.scss';
+import './editor.scss';
 
 registerBlockType( metadata.name, {
 	edit: Edit,
@@ -127,15 +138,11 @@ if ( ! $report || 'acme_report' !== $report->post_type || ! current_user_can( 'r
 	return;
 }
 
-wp_interactivity_state(
-	'acme/report',
-	array( 'isOpen' => ! empty( $attributes['showDetails'] ) )
-);
 ?>
 <div
 	<?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>
 	data-wp-interactive="acme/report"
-	data-wp-context='{ "toggled": false }'
+	<?php echo wp_interactivity_data_wp_context( array( 'toggled' => ! empty( $attributes['showDetails'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>
 >
 	<h3><?php echo esc_html( get_the_title( $report ) ); ?></h3>
 	<button
@@ -207,21 +214,42 @@ const v1 = {
 registerBlockType( metadata.name, { edit: Edit, save, deprecated: [ v1 ] } );
 ```
 
-Keep the old markup as a Jest fixture so validation keeps passing.
+Keep the old markup as a test fixture so validation keeps passing.
 
-## Test (Jest)
+## Test (Vitest)
+
+`src/report/test/edit.test.jsx` (the file that renders JSX, like `edit.jsx`, needs the `.jsx` extension):
 
 ```js
+// @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
+import { expect, test } from 'vitest';
 import Edit from '../edit';
 
 test( 'edit renders the preview text', () => {
-	render( <Edit attributes={ { reportId: 1, showDetails: false } } setAttributes={ () => {} } /> );
+	render(
+		<Edit
+			attributes={ { reportId: 1, showDetails: false } }
+			setAttributes={ () => {} }
+		/>
+	);
 	expect( screen.getByText( /report preview/i ) ).toBeTruthy();
 } );
 ```
 
-Run with `npx wp-scripts test-unit-js`. Cover the front-end rendering in an integration test (`do_blocks( '<!-- wp:acme/report {"reportId":1} /-->' )`) and one Playwright journey.
+`vitest.config.mjs` (without it, Node rejects the JSON imports of the WordPress packages):
+
+```js
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig( {
+	test: {
+		server: { deps: { inline: [ /@wordpress\// ] } },
+	},
+} );
+```
+
+Install `vitest@^5`, `vite@^8`, `jsdom`, `@testing-library/react`, `@testing-library/dom` and the `@wordpress/*` packages the block imports as `devDependencies`, then run `npx wp-scripts test-unit-js`. Cover the front-end rendering in an integration test (`do_blocks( '<!-- wp:acme/report {"reportId":1} /-->' )`) and one Playwright journey.
 
 ## Checklist
 
@@ -232,4 +260,4 @@ Run with `npx wp-scripts test-unit-js`. Cover the front-end rendering in an inte
 - [ ] Registered via `wp_register_block_types_from_metadata_collection()` and a generated manifest
 - [ ] Deprecations and fixtures present when markup changed
 - [ ] Strings translatable; accessible markup (button, `aria-expanded`)
-- [ ] Tests: Jest for edit/save, PHPUnit for `render.php`, Playwright for the journey
+- [ ] Tests: Vitest for edit/save, PHPUnit for `render.php`, Playwright for the journey

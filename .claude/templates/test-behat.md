@@ -1,7 +1,7 @@
 # Template: Test BDD Behat (Behavior-Driven Development)
 
 > **Pattern BDD** - Tests fonctionnels en langage naturel (Gherkin)
-> Référence: `.claude/rules/04-testing-tdd.md`
+> Référence: `.claude/references/symfony/testing.md`
 
 ## Qu'est-ce qu'un test Behat ?
 

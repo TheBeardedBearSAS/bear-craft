@@ -4,13 +4,12 @@
 
 ### 1. Standalone Components (Angular 14+)
 
-Angular now defaults to **standalone components**, eliminating the need for NgModules in most cases.
+Angular defaults to **standalone components** (since Angular 19: do not write `standalone: true`), eliminating the need for NgModules in most cases.
 
 ```typescript
 // ✅ Modern - Standalone Component
 @Component({
   selector: 'app-user-profile',
-  standalone: true,
   imports: [CommonModule, RouterModule, UserAvatarComponent],
   template: `...`
 })
@@ -33,7 +32,6 @@ import { signal, computed, effect } from '@angular/core';
 
 @Component({
   selector: 'app-counter',
-  standalone: true,
   template: `
     <p>Count: {{ count() }}</p>
     <p>Double: {{ doubleCount() }}</p>
@@ -184,7 +182,6 @@ Handle logic, services, and state management:
 // features/users/components/user-list/user-list.container.ts
 @Component({
   selector: 'app-user-list-container',
-  standalone: true,
   imports: [UserListComponent, AsyncPipe],
   template: `
     <app-user-list
@@ -219,14 +216,13 @@ Pure display components, receive data via inputs:
 // features/users/components/user-list/user-list.component.ts
 @Component({
   selector: 'app-user-list',
-  standalone: true,
   imports: [CommonModule, UserCardComponent],
   template: `
-    @if (loading) {
+    @if (loading()) {
       <app-skeleton />
     } @else {
       <div class="user-grid">
-        @for (user of users; track user.id) {
+        @for (user of users(); track user.id) {
           <app-user-card
             [user]="user"
             (click)="userSelected.emit(user.id)"
@@ -238,11 +234,11 @@ Pure display components, receive data via inputs:
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UserListComponent {
-  @Input({ required: true }) users!: User[];
-  @Input() loading = false;
+  readonly users = input.required<User[]>();
+  readonly loading = input(false);
 
-  @Output() userSelected = new EventEmitter<string>();
-  @Output() pageChange = new EventEmitter<number>();
+  readonly userSelected = output<string>();
+  readonly pageChange = output<number>();
 }
 ```
 
@@ -411,11 +407,13 @@ export const routes: Routes = [
 
 ### 1. Change Detection Strategy
 
-Always use OnPush for performance:
+Since Angular 22.0.0, components without `changeDetection` are `OnPush`: omit it. Use `ChangeDetectionStrategy.Eager` only to keep the previous behaviour (`ng update` adds it to existing components; remove it progressively).
 
 ```typescript
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-my-component',
+  template: `...`
+  // changeDetection omitted: OnPush by default
 })
 export class MyComponent {}
 ```
@@ -460,6 +458,130 @@ Use new control flow syntax (Angular 17+):
   <app-item *ngFor="let item of items; trackBy: trackById" [data]="item"></app-item>
 </ng-container>
 ```
+
+## Angular 22 Features
+
+`@Service`, `injectAsync()` and Angular Aria: see the coding standards. Signal Forms basics: see the tooling guide.
+
+### Zoneless change detection (default since v21)
+
+Nothing to configure in v22; `provideZonelessChangeDetection()` is only needed in v20. Check that no `provideZoneChangeDetection()` or `zone.js` polyfill re-enables Zone.js, and keep local state in signals. Source: https://angular.dev/guide/zoneless
+
+### Resources: `httpResource()`
+
+```typescript
+import { httpResource } from '@angular/common/http';
+import { Component } from '@angular/core';
+
+interface User {
+  id: string;
+  name: string;
+}
+
+@Component({
+  selector: 'app-user-list',
+  template: `
+    @if (users.isLoading()) {
+      <p>Loading…</p>
+    } @else if (users.error()) {
+      <p>Loading failed</p>
+    } @else if (users.hasValue()) {
+      @for (user of users.value(); track user.id) {
+        <p>{{ user.name }}</p>
+      }
+    }
+  `
+})
+export class UserListComponent {
+  // The URL is a function: the request runs again when the signals it reads change
+  readonly users = httpResource<User[]>(() => '/api/users');
+}
+```
+
+Reading `value()` of a resource in error state throws: guard it with `hasValue()`.
+
+### Signal Forms submission
+
+The `formRoot` directive sets `novalidate`, prevents native navigation and runs the `submission` action.
+
+```typescript
+import { Component, signal } from '@angular/core';
+import { FormField, FormRoot, form, required } from '@angular/forms/signals';
+
+@Component({
+  selector: 'app-login',
+  imports: [FormField, FormRoot],
+  template: `
+    <form [formRoot]="loginForm">
+      <input type="email" [formField]="loginForm.email" />
+      <button type="submit">Log in</button>
+    </form>
+  `
+})
+export class LoginComponent {
+  readonly model = signal({ email: '' });
+
+  readonly loginForm = form(this.model, path => required(path.email), {
+    submission: {
+      action: async () => {
+        // send this.model()
+      }
+    }
+  });
+}
+```
+
+Source: https://angular.dev/guide/forms/signals/form-submission
+
+### `afterNextRender()` and `PendingTasks`
+
+```typescript
+import { Component, PendingTasks, afterNextRender, inject } from '@angular/core';
+
+@Component({ selector: 'app-report', template: '' })
+export class ReportComponent {
+  private readonly pendingTasks = inject(PendingTasks);
+
+  constructor() {
+    // Browser only: does not run during SSR
+    afterNextRender(() => console.log(document.body.clientWidth));
+  }
+
+  load(): void {
+    // Keeps the app unstable (SSR waits) until the promise settles
+    this.pendingTasks.run(async () => {
+      await fetch('/api/report');
+    });
+  }
+}
+```
+
+### Breaking changes in 22.0.0
+
+| Area | Change | Action |
+|------|--------|--------|
+| core | Undefined `changeDetection` means `OnPush` | `ChangeDetectionStrategy.Eager` to keep the old behaviour (`ng update` migration) |
+| core | `ComponentFactoryResolver`, `ComponentFactory`, `createNgModuleRef`, `ChangeDetectorRef.checkNoChanges` removed | Pass the component class to `createComponent`; `createNgModule`; `fixture.detectChanges()` in tests |
+| core | TypeScript < 6.0 unsupported | Upgrade to 6.x |
+| router | `paramsInheritanceStrategy` defaults to `'always'` | Set `'emptyOnly'` to restore |
+| router | `provideRoutes()` removed | `provideRouter()` or the `ROUTES` multi token |
+| router | `currentSnapshot` required in `CanMatchFn` / `CanMatch.canMatch` | Add the third argument |
+| forms | `min` / `max` no longer accept strings | Bind numbers or `null` |
+| http | `FetchBackend` is the default | `provideHttpClient(withXhr())` to keep upload progress; `withFetch` and `reportProgress` deprecated |
+| platform-browser | Hammer.js removed; unused host styles removed | Own gesture handling; check DOM relying on those styles |
+| compiler | `nullishCoalescingNotNullable` / `optionalChainNotNullable` diagnostics fire on existing projects; `data-*` attributes no longer bind; duplicate input/output bindings and `in` in templates throw | Disable the diagnostics temporarily if needed |
+| compiler-cli | Elements matching several selectors throw at compile time | Disambiguate selectors |
+| upgrade | `getAngularLib` / `setAngularLib` removed | `getAngularJSGlobal` / `setAngularJSGlobal` |
+
+Source: https://github.com/angular/angular/blob/main/CHANGELOG.md (22.0.0)
+
+### 22.2 to 22.3
+
+- 22.2: programmatic `ErrorBoundary` APIs and `@boundary` blocks, `containsTree` public, `throw new RedirectCommand(...)` triggers a redirect, router resources exposed, permanent hidden fields in Signal Forms, `strictUnclaimedEventNames` compiler option.
+- 22.3: `@for` no longer suppresses non-iterable values.
+- Deprecated: JSONP (22.1), `ServerXhr`.
+
+Check each API's stability label on angular.dev before relying on it.
 
 ## Conclusion
 

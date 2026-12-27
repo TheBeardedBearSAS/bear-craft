@@ -231,7 +231,7 @@ Vollständige mobile Sicherheit:
 - **API Security**: Token-Management, Interceptors, Certificate Pinning
 - **Input Validation**: Zod-Schemas, Sanitization
 - **Biometric Authentication**: Setup, Implementierung
-- **Code Obfuscation**: react-native-obfuscating-transformer
+- **Code Obfuscation**: R8 (Android)
 - **Environment Variables**: .env, EAS Secrets
 - **Network Security**: HTTPS, Timeout
 - **Screen Security**: Screenshot-Verhinderung

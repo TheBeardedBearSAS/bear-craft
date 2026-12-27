@@ -57,8 +57,6 @@ const userName = getUser('1').name; // Potential null error
 // ✅ Good - Small, focused component
 @Component({
   selector: 'app-user-avatar',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <img [src]="avatarUrl()" [alt]="user().name" class="avatar" />
   `

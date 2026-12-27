@@ -7,4 +7,4 @@ description: "Regla 03: Estándares de Codificación. Use when reviewing code st
 
 This skill provides guidelines and best practices.
 
-See ../../rules/03-coding-standards.md for detailed documentation.
+See ../../references/python/coding-standards.md for detailed documentation.

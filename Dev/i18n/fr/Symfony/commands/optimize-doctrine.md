@@ -199,6 +199,12 @@ doctrine:
                 type: pool
                 pool: cache.doctrine.orm.second_level
 
+framework:
+    cache:
+        pools:
+            cache.doctrine.orm.second_level:
+                adapter: cache.app
+
 // Entity avec cache
 #[ORM\Cache(usage: 'READ_ONLY')]
 class Country

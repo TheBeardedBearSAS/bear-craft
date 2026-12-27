@@ -33,7 +33,7 @@ src/
 - **Application**: Casos de uso separados en Commands/Queries
 - **Infrastructure**: Implementaciones tecnicas
 
-Ver `rules/02-architecture.md` para patrones detallados.
+Ver `.claude/references/php/architecture.md` para patrones detallados.
 
 ### Reglas criticas
 
@@ -72,8 +72,8 @@ composer quality                     # Todas las verificaciones
 | Contexto | Archivo |
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture.md` |
-| Estandares codigo | `rules/03-coding-standards.md` |
+| Arquitectura | `.claude/references/php/architecture.md` |
+| Estandares codigo | `.claude/references/php/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { mount, flushPromises, type VueWrapper } from '@vue/test-utils'
+import { mount, type VueWrapper } from '@vue/test-utils'
 import { setActivePinia, createPinia } from 'pinia'
 import ComponentName from './ComponentName.vue'
 
@@ -83,18 +83,6 @@ describe('ComponentName', () => {
 
       expect(wrapper.find('[data-testid="slot-content"]').exists()).toBe(true)
     })
-
-    it('renders named slots', () => {
-      wrapper = mountComponent({}, {
-        slots: {
-          header: '<h2>Header</h2>',
-          footer: '<button>Action</button>',
-        },
-      })
-
-      expect(wrapper.find('h2').text()).toBe('Header')
-      expect(wrapper.find('button').text()).toBe('Action')
-    })
   })
 
   // ============================================================================
@@ -118,15 +106,6 @@ describe('ComponentName', () => {
 
       expect(wrapper.emitted('click')).toBeFalsy()
     })
-
-    it('emits update:modelValue with correct payload', async () => {
-      wrapper = mountComponent()
-
-      await wrapper.find('input').setValue('new value')
-
-      expect(wrapper.emitted('update:modelValue')).toBeTruthy()
-      expect(wrapper.emitted('update:modelValue')![0]).toEqual(['new value'])
-    })
   })
 
   // ============================================================================
@@ -137,8 +116,8 @@ describe('ComponentName', () => {
     it('computes isDisabled correctly', () => {
       wrapper = mountComponent({ disabled: false, loading: true })
 
-      // Access component instance
-      expect(wrapper.vm.isDisabled).toBe(true)
+      // Assert on the rendered output, not on wrapper.vm
+      expect(wrapper.classes()).toContain('component--disabled')
     })
 
     it('applies correct CSS classes', () => {
@@ -146,36 +125,6 @@ describe('ComponentName', () => {
 
       expect(wrapper.classes()).toContain('component--disabled')
       expect(wrapper.classes()).not.toContain('component--loading')
-    })
-  })
-
-  // ============================================================================
-  // ASYNC TESTS
-  // ============================================================================
-
-  describe('Async Operations', () => {
-    it('handles async data loading', async () => {
-      const mockFetch = vi.fn().mockResolvedValue({ data: 'test' })
-      vi.stubGlobal('fetch', mockFetch)
-
-      wrapper = mountComponent()
-
-      // Trigger async operation
-      await wrapper.vm.fetchData()
-      await flushPromises()
-
-      expect(mockFetch).toHaveBeenCalled()
-      expect(wrapper.vm.data).toBe('test')
-    })
-
-    it('handles async errors', async () => {
-      const mockFetch = vi.fn().mockRejectedValue(new Error('Network error'))
-      vi.stubGlobal('fetch', mockFetch)
-
-      wrapper = mountComponent()
-
-      await expect(wrapper.vm.fetchData()).rejects.toThrow('Network error')
-      expect(wrapper.vm.error).toBe('Network error')
     })
   })
 

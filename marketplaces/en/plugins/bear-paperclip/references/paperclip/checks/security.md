@@ -8,7 +8,7 @@ Review tenancy isolation, secrets handling, approval gates, budget enforcement, 
 
 ### 1. Tenant isolation
 
-- [ ] No endpoint receives `companyId` from the client body / query string — it always derives from the authenticated session
+- [ ] `companyId` comes from the URL path or the authenticated actor and is checked with `assertCompanyAccess`, never trusted from the body
 - [ ] Every repository query filters by `companyId`
 - [ ] A cross-tenant isolation integration test exists per module
 - [ ] Audit log captures rejected cross-tenant attempts
@@ -31,9 +31,9 @@ Grep for suspicious patterns: `req.body.companyId`, `req.query.companyId`, `WHER
 
 ### 4. Budgets (hard limits)
 
-- [ ] A test exists that verifies `BUDGET_EXCEEDED` is returned when an agent exceeds its budget
+- [ ] A test verifies that at the hard stop the scope is paused (`pauseReason: "budget"`) and new work is refused with HTTP 409
 - [ ] Unpriced usage (models without a price) is reviewed: since 2026.1023.0 the `unpricedUsagePolicy` budget-policy setting defaults to `block`, so budgets hold instead of silently continuing; never switch it to `allow` without an explicit budget decision
-- [ ] No code path increments consumption past `budgetTokens` silently
+- [ ] No code path spends past `budgetMonthlyCents` (metric `billed_cents`) or past an `attempted_runs` cap silently
 - [ ] Budget changes emit activity events
 
 ### 5. Plugin sandbox & adapter boundaries
@@ -57,8 +57,8 @@ Verify shipped headers:
 
 ### 7. Authentication
 
-- [ ] Passwords hashed with Argon2id (128 MiB RAM, t=3, p=1)
-- [ ] Session cookies `HttpOnly`, `Secure`, `SameSite=Strict`
+- [ ] Password hashing left to Better Auth (scrypt by default) or a stronger Argon2id override
+- [ ] Session cookies `HttpOnly`, `Secure`, `SameSite=Lax`/`Strict`
 - [ ] JWT (if used) — EdDSA / Ed25519, 15-minute expiry, DPoP on sensitive endpoints
 
 ### 8. Supply chain
@@ -66,13 +66,13 @@ Verify shipped headers:
 - [ ] `pnpm audit --audit-level=high` clean
 - [ ] `packageManager` pinned in `package.json`
 - [ ] `pnpm.onlyBuiltDependencies` allowlist present
-- [ ] Adapter SDK releases signed with Sigstore (verify with `cosign`)
+- [ ] Published packages and images carry verifiable provenance (npm provenance, `cosign` signatures)
 
 ### 9. Incident response
 
-- [ ] Company-wide kill switch tested
-- [ ] Adapter revocation invalidates signatures immediately
-- [ ] Per-company audit export available (JSON + signed manifest)
+- [ ] Company Emergency STOP and resume tested
+- [ ] Agent API keys can be revoked and revocation is tested
+- [ ] Per-company audit export available (`/api/companies/{companyId}/audit/agent-actions.csv`)
 
 ## Output
 

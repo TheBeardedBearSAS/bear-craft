@@ -20,7 +20,7 @@ Examine directory structure and identify:
 - [ ] Organization of modules by business domain
 - [ ] Package structure consistent with architecture rules
 
-**Reference**: `rules/02-architecture.md` sections "Clean Architecture" and "Hexagonal Architecture"
+**Reference**: `.claude/references/python/architecture.md` sections "Clean Architecture" and "Hexagonal Architecture"
 
 ### Step 2: Verify Dependencies Between Layers
 
@@ -41,7 +41,7 @@ Verify ports and adapters implementation:
 - [ ] Use of dependency injection
 - [ ] No strong coupling with external frameworks
 
-**Reference**: `rules/02-architecture.md` section "Ports and Adapters"
+**Reference**: `.claude/references/python/architecture.md` section "Ports and Adapters"
 
 ### Step 4: Entities and Value Objects
 
@@ -52,7 +52,7 @@ Check domain modeling:
 - [ ] Domain Events if applicable
 - [ ] No infrastructure logic in entities
 
-**Reference**: `rules/02-architecture.md` section "Domain Layer"
+**Reference**: `.claude/references/python/architecture.md` section "Domain Layer"
 
 ### Step 5: Services and Use Cases
 
@@ -63,7 +63,7 @@ Analyze application logic organization:
 - [ ] No business logic in controllers/handlers
 - [ ] Transactions managed at Application level
 
-**Reference**: `rules/02-architecture.md` section "Application Layer"
+**Reference**: `.claude/references/python/architecture.md` section "Application Layer"
 
 ### Step 6: SOLID Principles
 

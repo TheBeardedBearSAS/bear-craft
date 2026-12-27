@@ -1,6 +1,6 @@
 # Testing — Paperclip
 
-> Objetivo de cobertura: **80%+**. Tests de contrato de adapter: **100% obligatorio**.
+> Objetivo de cobertura: **80 %+**. Cada adaptador trae sus propios tests (upstream no tiene una suite de contrato compartida).
 > Framework: **Vitest** (ver `vitest.config.ts` en el repo de Paperclip).
 
 ## Pirámide
@@ -33,7 +33,7 @@ export default defineConfig({
         branches: 75,
         statements: 80,
       },
-      include: ['server/src/**', 'adapters/**', 'shared/**'],
+      include: ['server/src/**', 'packages/adapters/**', 'packages/shared/**'],
       exclude: ['**/*.test.ts', '**/*.d.ts', '**/__mocks__/**'],
     },
     include: ['**/*.{test,spec}.{ts,tsx}'],
@@ -56,14 +56,14 @@ import { ApprovalService } from './approval-service';
 describe('ApprovalService.approve', () => {
   it('rejects approval when agent is over budget', async () => {
     const repo = {
-      findAgent: vi.fn().mockResolvedValue({ id: 'a1', budgetRemaining: 0 }),
+      findAgent: vi.fn().mockResolvedValue({ id: 'a1', budgetRemainingCents: 0 }),
       recordDecision: vi.fn(),
     };
     const activity = { emit: vi.fn() };
     const service = new ApprovalService(repo, activity);
 
     await expect(service.approve('req-1', 'a1')).rejects.toMatchObject({
-      code: 'BUDGET_EXCEEDED',
+      status: 409, // conflict: budget hard stop reached
     });
 
     expect(repo.recordDecision).not.toHaveBeenCalled();
@@ -90,14 +90,15 @@ describe('agents module (integration)', () => {
   const ctx = setupTestDb();
 
   it('hiring an agent emits an activity event and reserves budget', async () => {
-    const res = await ctx.api.post('/api/agents').json({
+    const res = await ctx.api.post(`/api/companies/${ctx.companyId}/agents`).json({
       name: 'coder-1',
       role: 'engineer',
-      budgetTokens: 50_000,
+      adapterType: 'claude_local',
+      budgetMonthlyCents: 5_000,
     });
     expect(res.status).toBe(201);
 
-    const activity = await ctx.db.query('SELECT * FROM activity_log WHERE event = $1', ['agent.hired']);
+    const activity = await ctx.db.query('SELECT * FROM activity_log WHERE action = $1', ['agent.created']);
     expect(activity.rows).toHaveLength(1);
   });
 });
@@ -146,7 +147,7 @@ Usar Vitest + React Testing Library para componentes; Playwright para flujos E2E
 
 ## Datos de Test
 
-- Factories sobre fixtures: `makeAgent({ budgetTokens: 100 })` en lugar de archivos JSON.
+- Factories sobre fixtures: `makeAgent({ budgetMonthlyCents: 100 })` en lugar de archivos JSON.
 - IDs determinísticos (`crypto.randomUUID` en producción, seeded en tests).
 - Sin sleeps. Inyectar el reloj. Usar `vi.useFakeTimers()` para tests de intervalo de heartbeat.
 
@@ -166,9 +167,9 @@ Usar Vitest + React Testing Library para componentes; Playwright para flujos E2E
 
 ```bash
 pnpm test                    # Todo
-pnpm test --coverage         # Con cobertura
-pnpm test --project=server   # Alcance de workspace
-pnpm test adapters           # Filtro de path
+pnpm exec vitest run --coverage                        # needs @vitest/coverage-v8
+pnpm exec vitest run --project @paperclipai/server     # Workspace scope
+pnpm exec vitest run packages/adapters                 # Path filter
 pnpm test:e2e                # Playwright
 ```
 
@@ -188,7 +189,7 @@ Sin fix sin test de regresión.
 ## Checklist
 
 - [ ] Vitest configurado, cobertura ≥ 80%
-- [ ] Tests de contrato de adapter pasan para cada adapter
+- [ ] Cada adaptador modificado tiene tests en verde
 - [ ] Tests de integración impactan una DB real
 - [ ] Factories usados en lugar de fixtures
 - [ ] Sin sleeps, sin `.only` / `.skip` en main

@@ -19,7 +19,7 @@ Les tests garantissent la qualité et la stabilité de l'application React Nativ
 
 ### Preset par défaut : `@react-native/jest-preset`
 
-Depuis React Native 0.73, le preset Jest officiel est livré dans le package dédié `@react-native/jest-preset` (extrait de `react-native`). Il devient **obligatoire** en 0.85. Il prend en charge la New Architecture et Hermes nativement.
+Depuis React Native 0.85, le preset Jest officiel est livré dans le package dédié `@react-native/jest-preset` (extrait de `react-native`). Il prend en charge la New Architecture et Hermes nativement.
 
 ```bash
 # Installation (React Native 0.85+)
@@ -50,6 +50,8 @@ module.exports = {
 
 > **Projets Expo (managed workflow) :** utiliser `jest-expo` à la place de `@react-native/jest-preset`. `jest-expo` gère les transforms Expo et reste le preset recommandé pour Expo SDK 52+.
 >
+> L'installer avec `@react-native/jest-preset` (peer dependency de `jest-expo`) : `npx expo install jest-expo jest @react-native/jest-preset -- --save-dev`.
+>
 > ```javascript
 > // jest.config.js — Expo managed workflow
 > module.exports = {
@@ -69,22 +71,34 @@ module.exports = {
 
 // Mock expo modules
 jest.mock('expo-font');
-jest.mock('expo-asset');
-
-// Mock react-native modules
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 ```
 
 **Mocks réseau — MSW (Mock Service Worker) :**
 
 ```bash
-npm install --save-dev msw
+npm install --save-dev msw@^2
 ```
+
+> Avec `jest-expo`, rester sur MSW 2 : MSW 3 n'a pas fonctionné avec ce preset lors de notre essai (`msw@3.0.13`, décembre 2026), et il supprime l'entrée `msw/native` (sur appareil, utiliser `@msw/react-native`). MSW publie des modules ESM que Jest doit transformer :
+>
+> ```javascript
+> // jest.config.js
+> const preset = require('jest-expo/jest-preset');
+>
+> module.exports = {
+>   preset: 'jest-expo',
+>   transform: { '\\.mjs$': preset.transform['\\.[jt]sx?$'] },
+>   moduleFileExtensions: ['js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'json', 'node'],
+>   transformIgnorePatterns: [
+>     '/node_modules/(?!(\\.pnpm|msw|@mswjs|@open-draft|rettime|until-async|headers-polyfill|outvariant|strict-event-emitter|react-native|@react-native|expo|@expo))',
+>   ],
+> };
+> ```
 
 MSW intercepte les requêtes HTTP au niveau de l'environnement de test sans modifier le code de production. Préférer MSW à `jest.mock(axios)` pour des tests plus réalistes.
 
 ```typescript
-// jest.setup.js — activer MSW
+// jest.setup.js — activer MSW (serveur créé avec `setupServer` de 'msw/node')
 import { server } from './__mocks__/server';
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());

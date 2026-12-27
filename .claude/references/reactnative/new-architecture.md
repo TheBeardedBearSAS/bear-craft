@@ -1,6 +1,6 @@
 # React Native 0.88 — New Architecture (JSI, TurboModules, Fabric)
 
-> **Version courante :** RN 0.88 (Expo SDK 58 : RN 0.88). React Native 0.85+ active la **New Architecture par défaut** pour les nouveaux projets (`npx create-expo-app`) et les projets existants via opt-in. Cette page couvre ce qui change au quotidien et les points de vigilance.
+> **Version courante :** RN 0.88 (Expo SDK 58 : RN 0.88). La New Architecture est activée par défaut depuis RN 0.76 et c'est la seule disponible depuis RN 0.82. Cette page couvre ce qui change au quotidien et les points de vigilance.
 
 ## Vue d'ensemble
 
@@ -18,7 +18,7 @@ La New Architecture remplace trois couches historiques :
 - Codegen TypeScript/Flow → bindings natifs : finis les `any` côté natif.
 - Rendu concurrent compatible React 19 (Suspense, transitions).
 
-## Activation (0.85+)
+## Activation
 
 | Project type | Activation |
 |--------------|-----------|
@@ -65,7 +65,7 @@ Mêmes spec TypeScript, type `components` :
 // src/specs/NativeMap.ts
 import type {ViewProps} from 'react-native';
 import type {HostComponent} from 'react-native';
-import codegenNativeComponent from 'react-native/Libraries/Utilities/codegenNativeComponent';
+import {codegenNativeComponent} from 'react-native';
 
 interface NativeProps extends ViewProps {
   zoom?: number;
@@ -116,8 +116,12 @@ Tout TurboModule peut exposer des fonctions synchrones — mais ces appels bloqu
 ```bash
 # Activer source maps Hermes pour Sentry/Bugsnag
 npx react-native bundle --sourcemap-output ./build/index.android.map --bundle-output ./build/index.android.bundle
-npx hermesc --emit-binary -out=./build/index.android.hbc ./build/index.android.bundle
-npx react-native-hermes-sourcemap-tool --output ./build/index.android.map.hbc.map
+# hermesc est fourni par le paquet hermes-compiler (osx-bin, linux64-bin, win64-bin)
+node_modules/hermes-compiler/hermesc/osx-bin/hermesc -emit-binary -O -output-source-map \
+  -out=./build/index.android.hbc ./build/index.android.bundle
+# Composer la source map Metro et celle d'Hermes
+node node_modules/react-native/scripts/compose-source-maps.js \
+  ./build/index.android.map ./build/index.android.hbc.map -o ./build/index.android.composed.map
 ```
 
 ### 5. Console warnings au boot
@@ -144,7 +148,7 @@ Si un de ces logs est rouge, votre Pod install / Gradle build n'a pas activé la
 
 ## Shared Animation Backend (Reanimated 4 `^4.0.0`)
 
-React Native 0.85 + Reanimated 4 (`^4.0.0`) introduit un backend d'animation partagé entre JS et le thread natif, sans passer par le Bridge asynchrone.
+React Native 0.85 introduit un backend d'animation partagé (Shared Animation Backend), activé par défaut depuis RN 0.89.
 
 ### Setup & Migration 3.x → 4.x
 
@@ -153,7 +157,7 @@ React Native 0.85 + Reanimated 4 (`^4.0.0`) introduit un backend d'animation par
 Reanimated 4 extrait le moteur Worklet dans un package séparé. Pour les projets **bare RN**, les deux packages sont nécessaires :
 
 ```bash
-# Aligner les versions : Reanimated 4.7.x -> worklets 0.13.x, 4.8.x -> 0.14.x
+# Aligner les versions : Reanimated 4.7.x -> worklets 0.13.x (Expo SDK 58), 4.8.x -> 0.14.x, 4.9.x -> 0.15.x (4.8+ : RN 0.87-0.89)
 npm install react-native-reanimated react-native-worklets
 cd ios && pod install
 ```
@@ -246,17 +250,17 @@ style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}
 
 ### (b) Preset Jest déplacé vers `@react-native/jest-preset`
 
-Le preset Jest historique `react-native/jest-preset` a été extrait dans le package dédié `@react-native/jest-preset` (depuis RN 0.73, rendu obligatoire en 0.85) :
+Le preset Jest historique `react-native/jest-preset` a été extrait dans le package dédié `@react-native/jest-preset` (depuis RN 0.85) :
 
 ```bash
 npm install --save-dev @react-native/jest-preset
 ```
 
 ```javascript
-// jest.config.js — avant (< 0.73)
+// jest.config.js — avant (< 0.85)
 // preset: 'react-native'   ← déprécié
 
-// jest.config.js — depuis 0.73/0.85
+// jest.config.js — depuis 0.85
 module.exports = {
   preset: '@react-native/jest-preset',
 };
@@ -264,7 +268,7 @@ module.exports = {
 
 ### (c) Hermes V1 par défaut
 
-React Native 0.85 active **Hermes V1** comme moteur JS par défaut sur Android et iOS. Hermes V1 apporte :
+React Native 0.84 active **Hermes V1** comme moteur JS par défaut sur Android et iOS. Hermes V1 apporte :
 - Parsing et compilation plus rapides (bytecode pré-compilé à chaque build)
 - Démarrage réduit (~50 % vs JavaScriptCore)
 - GC amélioré pour la mémoire
@@ -275,7 +279,7 @@ React Native 0.85 active **Hermes V1** comme moteur JS par défaut sur Android e
 
 ## Ressources
 
-- [React Native 0.85 release notes](https://github.com/facebook/react-native/releases)
+- [React Native 0.85](https://reactnative.dev/blog/2026/04/07/react-native-0.85)
 - [New Architecture overview](https://reactnative.dev/docs/the-new-architecture/landing-page)
 - [Codegen](https://reactnative.dev/docs/the-new-architecture/codegen-cli)
 - [Migration guide for libraries](https://github.com/reactwg/react-native-new-architecture)

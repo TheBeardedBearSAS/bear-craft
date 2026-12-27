@@ -13,14 +13,14 @@
 
 ### Tests
 
-- [ ] `pnpm test --changed` passe
+- [ ] `pnpm exec vitest run --changed` passe
 - [ ] Nouvelle fonctionnalité → nouveau(x) test(s) ajouté(s)
 - [ ] Correction de bug → test de régression ajouté
-- [ ] Changement d'adaptateur → `contract.test.ts` toujours vert
+- [ ] Changement d'adaptateur → ses tests restent verts
 
 ### Gouvernance & Sécurité
 
-- [ ] Aucune décision de gouvernance ajoutée à un adaptateur (`adapters/**`)
+- [ ] Aucune décision de gouvernance ajoutée à un adaptateur (`packages/adapters/**`)
 - [ ] Chaque nouvelle mutation DB émet un événement d'activité
 - [ ] Aucun `companyId` venant du corps/query du client
 - [ ] Aucune valeur de secret codée en dur
@@ -53,7 +53,7 @@
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged",
     "commit-msg": "npx --no-install commitlint --edit \"$1\"",
-    "pre-push": "pnpm typecheck && pnpm test --changed"
+    "pre-push": "pnpm typecheck && pnpm exec vitest run --changed"
   },
   "lint-staged": {
     "*.{ts,tsx}": ["eslint --fix", "prettier --write", "vitest related --run"],
@@ -68,7 +68,7 @@
 pnpm lint
 pnpm lint --fix
 pnpm typecheck
-pnpm test --changed
+pnpm exec vitest run --changed
 pnpm format
 pnpm audit --audit-level=high
 ```
@@ -78,18 +78,18 @@ pnpm audit --audit-level=high
 ### "Test nécessite une vraie DB" en CI
 Utiliser testcontainers ou démarrer Postgres dans le workflow — ne jamais mocker la DB dans les tests d'intégration.
 
-### "Test de contrat d'adaptateur échoue"
-Ne pas baisser les attentes de la suite. Corriger l'adaptateur. La suite EST le contrat.
+### « Un test d'adaptateur échoue »
+N'abaissez pas les attentes du test. Corrigez l'adaptateur.
 
 ### "Entrée de journal d'activité manquante"
-Ajouter `this.activity.emit({ event: '<domaine>.<action>', ... })` dans le service après la mutation réussie.
+Ajouter `logActivity(db, { action: '<domaine>.<action>', ... })` dans le service après la mutation réussie.
 
 ## Avant le push
 
 - [ ] Tous les commits suivent Conventional Commits
 - [ ] Branche rebasée sur `main`
 - [ ] CI sera vert (lint + typecheck + test + build)
-- [ ] Les tests de contrat d'adaptateur passent localement pour tout adaptateur touché
+- [ ] Les tests passent en local pour chaque adaptateur modifié
 
 ## Notes
 

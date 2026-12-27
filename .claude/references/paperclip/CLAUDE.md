@@ -1,4 +1,4 @@
-# Paperclip 2026.1214.0 — Quick Reference
+# Paperclip 2026.1221.0 — Quick Reference
 
 > **Paperclip** is a self-hosted AI agent orchestration platform (MIT). You **run** it — you do not build a control plane or write adapter integrations. The server, dashboard, CLI, and built-in adapters are all part of the Paperclip product.
 > Docs: https://docs.paperclip.ing/ | Repo: https://github.com/paperclipai/paperclip
@@ -7,7 +7,7 @@
 
 | Composant | Version | Notes |
 |-----------|---------|-------|
-| Paperclip | 2026.1214.0+ | Self-hosted orchestration platform (MIT) |
+| Paperclip | 2026.1221.0+ | Self-hosted orchestration platform (MIT) |
 | Node.js | 24.11+ LTS | Required by Paperclip server and CLI (`paperclipai` `engines`: `>=24.11.0`) |
 | TypeScript | 7.0+ | Strict mode — upstream monorepo; scaffolded plugins pin ^5.7.3 |
 | Vitest | 5.0+ | Upstream monorepo; scaffolded plugins pin ^3.0.5 |
@@ -82,7 +82,7 @@ paperclipai approval list -C <companyId>
 paperclipai activity list -C <companyId>
 ```
 
-Hiring an agent is done via the dashboard (**Agents → Hire**) or `POST /companies/:companyId/agents`. See `/bear-paperclip:generate-agent-config` for a guided payload builder.
+Hiring an agent is done via the dashboard (**Agents → Hire**) or `POST /api/companies/:companyId/agents`. See `/bear-paperclip:generate-agent-config` for a guided payload builder.
 
 ## Governance model (server-enforced)
 
@@ -90,10 +90,10 @@ Paperclip enforces governance as server-side invariants — they cannot be bypas
 
 | Invariant | Enforcement |
 |---|---|
-| Budget limits | Hard token cap on the server; agents are halted when exceeded |
+| Budget limits | Spend (`billed_cents`) and attempted-run (`attempted_runs`) caps; at the hard stop the scope is paused and new work is refused (HTTP 409) |
 | Approval gates | Human-in-the-loop; execution blocked until approved |
 | Activity log | Append-only; emitted for every mutation by the server |
-| Tenant isolation | `companyId` extracted from the authenticated session, never from the client payload |
+| Tenant isolation | `companyId` from the URL path, authorized server-side (`assertCompanyAccess`), never trusted from the body |
 | Adapter sandboxing | Adapters select the AI runtime; they cannot modify governance state |
 
 **DNS rebinding** ([GHSA-x8hx-rhr2-9rf7](https://github.com/paperclipai/paperclip/security/advisories/GHSA-x8hx-rhr2-9rf7), critique, versions `< 0.3.1`) : `local_trusted` ne demande aucune connexion au navigateur. Garder l'exposition `private` (la vérification de l'en-tête Host s'y applique), n'ajouter des noms d'hôte qu'avec `paperclipai allowed-hostname <host>`, ne jamais publier une telle instance.
@@ -131,7 +131,7 @@ runWorker(plugin, import.meta.url);
 - [ ] Instance onboardée (`paperclipai onboard --yes` ou Docker)
 - [ ] Company créée (`paperclipai company list`)
 - [ ] `adapterType` vérifié contre les adapters enregistrés sur l'instance
-- [ ] Budget défini (entier positif en tokens) si enforcement souhaité
+- [ ] Budget défini (`budgetMonthlyCents`, entier positif en cents) si enforcement souhaité
 - [ ] `workMode` choisi parmi les valeurs listées dans `agentConfigurationDoc` de l'adapter
 - [ ] Activity log consulté après chaque mutation (`paperclipai activity list -C <companyId>`)
 - [ ] Plugins audités avant installation (licence, version pinée)
@@ -145,7 +145,7 @@ runWorker(plugin, import.meta.url);
 - `Dev/i18n/en/Paperclip/commands/generate-agent-config.md` — Builder de payload hire
 - https://docs.paperclip.ing/ — Documentation officielle
 
-## Notes de mise à jour : changements cassants (2026.916.0 à 2026.1214.0)
+## Notes de mise à jour : changements cassants (2026.916.0 à 2026.1221.0)
 
 Vérifié sur les notes de version GitHub officielles (paperclipai/paperclip).
 
@@ -159,4 +159,5 @@ Vérifié sur les notes de version GitHub officielles (paperclipai/paperclip).
 - **2026.1202.0** : **sécurité** : les connexions d'assistant (MCP) sont toujours actives : `enablePublicMcp` est retiré (une valeur `false` stockée est ignorée) et toute instance authentifiée disposant d'une URL publique valide sert `/mcp/paperclip` (découverte, OAuth, outils) ; une connexion n'existe qu'après le consentement OAuth d'une personne pour une entreprise et peut être révoquée, mais il n'existe aucun interrupteur à l'échelle de l'instance : restreindre `/mcp/paperclip` au niveau du reverse proxy s'il doit rester fermé ; en mode `local_trusted`, les processus d'agent n'ont plus d'accès board implicite (une requête issue de l'arbre de processus d'un run d'agent est traitée comme non authentifiée et doit utiliser les identifiants propres du run ; Windows, les plateformes sans inspection de processus et Linux lorsque `/proc/net/tcp` est illisible conservent l'ancien comportement avec un avertissement) ; le serveur refuse de démarrer les agents ACPX si une variable `ACPX_AUTH_*` est définie sur l'hôte (les retirer de l'environnement du serveur) ; les agents ne peuvent plus créer de webhooks de routine avec `signingMode: "none"` (403 ; utiliser `bearer` ou `hmac_sha256`) ; les agents ne reçoivent plus la valeur des tokens de passerelle d'outils (`pendingReveal: true` ; la personne responsable la révèle une fois via `POST /api/tool-gateway/gateway-tokens/:tokenId/reveal`) ; les changements de budget via `PATCH /api/agents/:id`, le rollback de configuration, la création d'agent ou l'embauche immédiate sont réservés au board ; les agents n'atteignent les outils de plugin que par une connexion installée (migration `0491` ; sinon `deny_connection_not_installed`) ; les agents natifs ne reçoivent plus `PAPERCLIP_NATIVE_MCP_NAME` / `_URL` / `_TOKEN` ; les agents Claude lancés via ACPX perdent `CronCreate`, `CronDelete`, `CronList` et `ScheduleWakeup` (utiliser les routines et moniteurs Paperclip). **Comportement** : une tâche native livrant une pull request reste ouverte jusqu'à ce que la fusion de la PR soit vérifiée sur GitHub ; le stockage de workspace d'un projet est fixé à sa création (`409 project_storage_locked`) et `Project.environmentId` est retiré du contrat d'API (définir l'environnement sur l'agent) ; les runs en sandbox distant (Daytona, CreateOS, boxd) utilisent par défaut un sandbox chaud pendant la fenêtre d'inactivité (5 minutes par défaut).
 - **2026.1207.0** : **rupture** : les clients OAuth communs au déploiement (`PAPERCLIP_TOOL_OAUTH_CLIENT_ID`/`_SECRET` et les `PAPERCLIP_TOOL_OAUTH_<PROVIDER>_CLIENT_ID`/`_SECRET` par fournisseur) ne s'appliquent plus qu'aux apps de la galerie, et le secret n'est envoyé qu'au endpoint de jeton épinglé de l'app ou à un endpoint de jeton du même hôte que ses URL fixes ; un serveur MCP personnalisé collé ne reçoit plus le client du déploiement et échoue avec `oauth_instance_client_endpoint_mismatch` (ajouter un client OAuth sur cette connexion). **Sécurité** : hors mode `local_trusted`, la politique d'identité `strict_agent_keys` par défaut rejette les profils `--as <name>` avec `403 agent_key_required` (utiliser la clé propre de l'agent) ; les agents reçoivent `403` s'ils définissent `scope: "board"`, sauf dans les passations chat vers board ; les liens cliqués depuis le chat, les artefacts, les apps MCP et l'UI de plugin ne s'ouvrent que pour des URL http(s) ou de même origine ; les corps de requêtes d'appel d'outil sont masqués dans les journaux d'échec ; l'approbation d'une revue d'outil dans un chat d'agent est limitée au propriétaire du chat et aux résolveurs habituels ; les installations de connexion par agent sont appliquées sur tous les transports ; les noms de variables d'environnement et alias de secrets qui ressemblent à des jetons sont rejetés, et un secret servant à la connexion ne peut être ni supprimé ni désactivé (`409 secret_used_by_connection`). **Réglages retirés** : `enableAwsConnector` et `enableGitHubReviewBots` sont retirés et toujours actifs (un `false` stocké est ignoré ; les bots de revue ne dépendent plus de `enableChatConnectors`) ; nouveau `enableAntigravitySwarm` (désactivé par défaut). **Comportement** : la connexion Google propre à Paperclip (« Connect with Paperclip ») n'est proposée que sur Paperclip Cloud et renvoie `422 google_sign_in_cloud_only` ailleurs (les instances auto-hébergées utilisent leur propre client OAuth Google) ; les listes et décomptes de tâches par défaut excluent les tâches de portée `channel` ; Google Antigravity devient un harness ordinaire (CLI `agy` 1.5.19, via le Paperclip Runner). **Migrations** `0500` à `0513` à la mise à jour, aucune ne supprime de table : `0500` attribue un propriétaire à chaque domaine de responsabilité et rend privées pour la personne les tâches issues d'un tableau de responsabilités ou d'une conversation d'automatisation ; `0511` ajoute un `scope` à chaque tâche ; les migrations d'index sont construites en `CONCURRENTLY` (`0508` et `0511` peuvent être longues sur de gros historiques).
 - **2026.1214.0** : aucune rupture. **Sécurité** : les valeurs d'identifiants des champs de configuration de connecteur aplatis et des chemins `headers.*` sont masquées dans les journaux d'échec HTTP ; les routes de la passerelle d'outils ne renvoient plus le texte brut des erreurs internes ; les imports zip d'entreprise vérifient les sommes CRC-32 ; les commentaires et documents écrits par les agents Paperclip Runner portent la confiance de leur source sur tous les chemins d'écriture, si bien que la quarantaine de faible confiance couvre aussi les réponses de run. **Migrations** `0514` à `0520` à la mise à jour, aucune ne supprime de table ni de colonne : `0515` ajoute `user_recent_tasks` (Récents côté serveur, importés depuis chaque navigateur au premier chargement) ; les migrations d'index `0516`, `0517`, `0519` et `0520` sont construites en `CONCURRENTLY`. Nouvelle variable facultative `PAPERCLIP_ONBOARDING_MODELS`.
+- **2026.1221.0** : aucun changement de configuration ou d'API n'exige d'action. **Garde-fous** : les politiques de budget peuvent plafonner les tentatives de run (`attempted_runs`, fenêtres `rolling_24h` / `rolling_72h` / `rolling_7d`) en plus de la dépense (`billed_cents`) ; **Emergency STOP** par company (`POST /api/companies/{companyId}/emergency-stop` et `.../emergency-resume`) ; politique de facturation IA « abonnement uniquement » facultative. **Sécurité** : en-têtes d'identification et query strings masqués dans les journaux ; jetons OAuth de connexion exclus des bindings de secrets des agents. Cases et `enableCases` supprimés ; connecteur Slack scindé en Slack et Slackbot. **Migrations** `0521` à `0532`, aucune ne supprime de table ni de colonne.
 

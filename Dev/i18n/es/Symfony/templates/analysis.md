@@ -1,6 +1,6 @@
 # Análisis pre-implementación
 
-> **Obligatorio antes de cualquier implementación** - Referencia: `.claude/rules/03-coding-standards.md`
+> **Obligatorio antes de cualquier implementación** - Referencia: `.claude/references/symfony/coding-standards.md`
 
 ## Objetivo
 
@@ -113,7 +113,7 @@ ab -n 1000 -c 10 https://atoll.local/api/endpoint
 
 **¿Trata datos personales?** ☐ SÍ ☑ NO
 
-Referencia: `.claude/rules/07-security-rgpd.md`
+Referencia: `.claude/references/symfony/security.md`
 
 Si SÍ:
 - [ ] Datos recopilados: [nombre, apellido, email, teléfono, etc.]
@@ -151,7 +151,7 @@ class Participant
 
 ## Enfoque TDD
 
-Referencia: `.claude/rules/01-architecture-ddd.md` y `.claude/rules/04-testing-tdd.md`
+Referencia: `.claude/references/symfony/architecture.md` y `.claude/references/symfony/testing.md`
 
 ### 1. Tests a escribir ANTES de la implementación
 
@@ -161,7 +161,7 @@ Referencia: `.claude/rules/01-architecture-ddd.md` y `.claude/rules/04-testing-t
 // tests/Unit/Service/ReservationServiceTest.php
 class ReservationServiceTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_creates_reservation_with_valid_data(): void
     {
         // ARRANGE
@@ -175,7 +175,7 @@ class ReservationServiceTest extends TestCase
         $this->assertInstanceOf(Reservation::class, $reservation);
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_sejour_full(): void
     {
         // ARRANGE
@@ -192,7 +192,7 @@ class ReservationServiceTest extends TestCase
 // tests/Integration/Controller/ReservationControllerTest.php
 class ReservationControllerTest extends WebTestCase
 {
-    /** @test */
+    #[Test]
     public function it_submits_reservation_form_successfully(): void
     {
         // ARRANGE
@@ -253,7 +253,7 @@ make test
 
 ### 3. Cobertura esperada
 
-**Objetivo:** 80% mínimo (referencia: `.claude/rules/04-testing-tdd.md`)
+**Objetivo:** 80% mínimo (referencia: `.claude/references/symfony/testing.md`)
 
 ```bash
 make test-coverage
@@ -302,7 +302,7 @@ CREATE TABLE option_reservation (
 
 ### Tests TDD
 ```php
-/** @test */
+#[Test]
 public function it_calculates_total_with_options(): void
 {
     // ARRANGE

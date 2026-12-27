@@ -72,6 +72,21 @@ export default defineConfig({
 - Reserve `define` for version strings, feature flags, and other values safe to be public and immutable until the next build
 - Any value that must be rotatable, per-user, or confidential belongs behind an API call at runtime, never in `define`
 
+## Dev Server — accès aux fichiers (`server.fs`)
+
+`server.fs.strict` (défaut `true`) limite les fichiers servis par le dev server à la racine du workspace et à `server.fs.allow`. Depuis Vite 8.4, `'extended'` vérifie aussi chaque module avant les hooks `load` des plugins : un plugin ne peut donc pas servir un fichier hors de cette liste. Ne jamais mettre `false`.
+
+```typescript
+// vite.config.ts
+export default defineConfig({
+  server: {
+    fs: { strict: 'extended' },
+  },
+})
+```
+
+Source : [server.fs.strict](https://vite.dev/config/server-options#server-fs-strict)
+
 ## Content Security Policy — Multi-Page Apps
 
 Each HTML entry registered in top-level `input` produces an independent page; CSP coverage must be verified **per entry**, not just for the main `index.html`.

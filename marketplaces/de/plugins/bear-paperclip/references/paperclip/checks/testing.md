@@ -2,7 +2,7 @@
 
 ## MISSION
 
-Testabdeckung, Adapter-Contract-Tests, Integration-Test-Form und Test-Hygiene überprüfen.
+Testabdeckung, Adapter-Tests, Aufbau der Integrationstests und Testhygiene prüfen.
 
 ## Vorgehen
 
@@ -10,15 +10,15 @@ Testabdeckung, Adapter-Contract-Tests, Integration-Test-Form und Test-Hygiene ü
 
 - [ ] Vitest am Workspace-Root konfiguriert
 - [ ] Coverage-Thresholds ≥ 80 (Zeilen, Funktionen, Statements), ≥ 75 (Branches)
-- [ ] `pnpm test --coverage` läuft durch und respektiert die Thresholds
+- [ ] `pnpm exec vitest run --coverage` läuft durch und respektiert die Thresholds
 
 ### 2. Coverage pro Bereich
 
 Coverage ausführen, dann pro Bereich reporten:
-- `server/src/modules/agents/` : Ziel ≥ 90%
-- `server/src/modules/approvals/` : Ziel ≥ 90%
-- `server/src/modules/costs/` : Ziel ≥ 90%
-- `adapters/**` : Ziel ≥ 85%
+- `server/src/services/agent*` : Ziel ≥ 90%
+- `server/src/services/approvals*` : Ziel ≥ 90%
+- `server/src/services/{costs,budgets}*` : Ziel ≥ 90%
+- `packages/adapters/**` : Ziel ≥ 85%
 - Andere Server-Module: ≥ 80%
 - `ui/` : ≥ 70%
 

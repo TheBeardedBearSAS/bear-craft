@@ -701,9 +701,9 @@ $result = array_filter(
 
 // ✅ PHP 8.5 — lecture de gauche à droite
 $result = $input
-    |> explode(',', ...)
-    |> array_map(strtolower(...), ...)
-    |> array_filter(fn(string $s) => strlen($s) > 2);
+    |> (fn(string $s) => explode(',', $s))
+    |> (fn(array $p) => array_map(strtolower(...), $p))
+    |> (fn(array $p) => array_filter($p, fn(string $s) => strlen($s) > 2));
 ```
 
 #### `clone` avec surcharge de propriétés (wither pattern)
@@ -733,10 +733,16 @@ readonly class Money
         public int $amount,
         public string $currency,
     ) {}
+
+    // readonly : modifiable par clone() uniquement depuis la classe
+    public function withAmount(int $amount): self
+    {
+        return clone($this, ['amount' => $amount]);
+    }
 }
 
 $price = new Money(1000, 'EUR');
-$discounted = clone($price, ['amount' => 800]);
+$discounted = $price->withAmount(800);
 // $discounted->amount === 800, $discounted->currency === 'EUR'
 ```
 
@@ -803,9 +809,20 @@ $updated = $uri->withHost('other.com')->withPath('/new');
 
 // WHATWG (résolution relative, normalisation)
 $url = Url::parse('https://example.com/base/');
-$resolved = $url->withHref('../page');
+$resolved = $url->resolve('../page');
 // Lève une exception sur input invalide
 ```
+
+---
+
+### PHP 8.6 — Ajouts et dépréciations
+
+- Application partielle de fonction : les placeholders `?` renvoient une `Closure`, p. ex. `$trimSlashes = trim(?, '/');`.
+- Les propriétés `readonly` peuvent déclarer une valeur par défaut ; le constructeur ne peut alors plus les affecter.
+- `clamp($value, $min, $max)`, `\Time\Duration`, l'enum `SortDirection` ; `#[\Override]` sur les constantes de classe et les cas d'enum.
+- Dépréciés : `return` dans un bloc `finally`, `spl_object_hash()`, `is_double()` / `is_long()` / `is_integer()` / `doubleval()`, le 3e argument de `define()`.
+
+Source : https://www.php.net/releases/8.6/en.php
 
 ---
 

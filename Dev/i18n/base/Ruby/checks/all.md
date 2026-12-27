@@ -108,7 +108,7 @@ Execute security check: `/bear-ruby:check security` or follow `.claude/reference
 
 **Version health** (reported in the executive summary, not scored):
 - Ruby 4.0.x is current; Ruby 3.x is accepted but flag a migration plan.
-- Rails 8.1 is supported until 2027-10-10. Rails 8.0 reaches end of life on 2026-11-07: flag it as a high-priority upgrade.
+- Rails 8.1 is supported until 2027-10-10. Rails 8.0 reached end of life on 2026-11-07: flag it as a high-priority upgrade.
 
 ## OUTPUT FORMAT
 

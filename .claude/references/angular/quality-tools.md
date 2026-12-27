@@ -55,21 +55,42 @@ Enable all strict options in `tsconfig.json`:
 ### Installation
 
 ```bash
-ng add @angular-eslint/schematics
-npm install -D eslint-plugin-rxjs eslint-plugin-import
+ng add angular-eslint
+npm install -D @ngrx/eslint-plugin eslint-plugin-rxjs-x eslint-plugin-import-x
 ```
+
+`eslint-plugin-rxjs` only supports ESLint 8 and `eslint-plugin-ngrx` is deprecated: use `eslint-plugin-rxjs-x` and `@ngrx/eslint-plugin`.
 
 ### Recommended Rules
 
 ```javascript
-// eslint.config.js
-export default [
+// eslint.config.js (ESLint 10)
+// @ts-check
+const eslint = require('@eslint/js');
+const { defineConfig } = require('eslint/config');
+const tseslint = require('typescript-eslint');
+const angular = require('angular-eslint');
+const ngrx = require('@ngrx/eslint-plugin'); // only if the project uses NgRx
+const rxjsX = require('eslint-plugin-rxjs-x').default;
+const importX = require('eslint-plugin-import-x');
+
+module.exports = defineConfig([
   {
     files: ['**/*.ts'],
+    languageOptions: { parserOptions: { projectService: true } },
+    extends: [
+      eslint.configs.recommended,
+      tseslint.configs.recommended,
+      angular.configs.tsRecommended, // prefer-on-push, prefer-standalone, prefer-inject...
+      ngrx.configs.signals,
+      rxjsX.configs.recommended
+    ],
+    plugins: { 'import-x': importX },
+    processor: angular.processInlineTemplates,
     rules: {
-      // TypeScript
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/prefer-readonly': 'error',
       '@typescript-eslint/explicit-function-return-type': ['warn', {
         allowExpressions: true,
         allowTypedFunctionExpressions: true
@@ -77,25 +98,8 @@ export default [
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/await-thenable': 'error',
       '@typescript-eslint/no-misused-promises': 'error',
-      '@typescript-eslint/prefer-readonly': 'error',
-      '@typescript-eslint/consistent-type-imports': ['error', {
-        prefer: 'type-imports'
-      }],
-
-      // Angular
-      '@angular-eslint/prefer-on-push-component-change-detection': 'warn',
-      '@angular-eslint/prefer-standalone': 'error',
-      '@angular-eslint/use-lifecycle-interface': 'error',
-      '@angular-eslint/no-empty-lifecycle-method': 'error',
-      '@angular-eslint/component-class-suffix': 'error',
-      '@angular-eslint/directive-class-suffix': 'error',
-      '@angular-eslint/no-input-rename': 'error',
-      '@angular-eslint/no-output-rename': 'error',
-      '@angular-eslint/no-output-on-prefix': 'error',
-      '@angular-eslint/no-conflicting-lifecycle': 'error',
-
-      // Import order
-      'import/order': ['error', {
+      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+      'import-x/order': ['error', {
         groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'type'],
         'newlines-between': 'always',
         alphabetize: { order: 'asc' }
@@ -104,23 +108,16 @@ export default [
   },
   {
     files: ['**/*.html'],
+    extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {
-      '@angular-eslint/template/prefer-control-flow': 'error',
-      '@angular-eslint/template/use-track-by-function': 'warn',
-      '@angular-eslint/template/no-negated-async': 'error',
       '@angular-eslint/template/button-has-type': 'error',
+      '@angular-eslint/template/prefer-control-flow': 'error',
       '@angular-eslint/template/no-any': 'error',
       '@angular-eslint/template/no-duplicate-attributes': 'error',
-      '@angular-eslint/template/no-interpolation-in-attributes': 'error',
-      '@angular-eslint/template/alt-text': 'error',
-      '@angular-eslint/template/elements-content': 'error',
-      '@angular-eslint/template/label-has-associated-control': 'error',
-      '@angular-eslint/template/valid-aria': 'error',
-      '@angular-eslint/template/click-events-have-key-events': 'warn',
-      '@angular-eslint/template/mouse-events-have-key-events': 'warn'
+      '@angular-eslint/template/no-interpolation-in-attributes': 'error'
     }
   }
-];
+]);
 ```
 
 ## Prettier Configuration
@@ -179,7 +176,7 @@ npm install -D stylelint stylelint-config-standard-scss stylelint-order
 
 ### Configuration
 
-**vitest.config.ts** (for Vitest)
+**vitest.config.ts** (AnalogJS setup; with `@angular/build:unit-test`, use `coverageThresholds` in `angular.json`) (for Vitest)
 ```typescript
 export default defineConfig({
   test: {
@@ -211,28 +208,19 @@ export default defineConfig({
 ```yaml
 # .github/workflows/ci.yml
 - name: Upload coverage to Codecov
-  uses: codecov/codecov-action@v4
+  uses: codecov/codecov-action@v7
   with:
-    file: ./coverage/lcov.info
+    files: ./coverage/lcov.info
     fail_ci_if_error: true
 ```
 
 ## Bundle Analysis
 
-### Webpack Bundle Analyzer
+### esbuild Bundle Analyzer
 
 ```bash
-npm install -D webpack-bundle-analyzer
-```
-
-```json
-// package.json
-{
-  "scripts": {
-    "build:stats": "ng build --stats-json",
-    "analyze": "webpack-bundle-analyzer dist/my-app/stats.json"
-  }
-}
+ng build --stats-json
+# Upload dist/my-app/browser-stats.json to https://esbuild.github.io/analyze/
 ```
 
 ### Source Map Explorer
@@ -245,7 +233,7 @@ npm install -D source-map-explorer
 {
   "scripts": {
     "build:sourcemap": "ng build --source-map",
-    "explore": "source-map-explorer dist/my-app/main.*.js"
+    "explore": "source-map-explorer 'dist/my-app/browser/main-*.js' --no-border-checks"
   }
 }
 ```
@@ -290,9 +278,6 @@ npx husky init
 
 **.husky/pre-commit**
 ```bash
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-
 npx lint-staged
 ```
 
@@ -331,9 +316,6 @@ export default {
 
 **.husky/commit-msg**
 ```bash
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-
 npx --no -- commitlint --edit "$1"
 ```
 
@@ -355,10 +337,10 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -382,18 +364,18 @@ jobs:
         run: npm run build:prod
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
-          file: ./coverage/lcov.info
+          files: ./coverage/lcov.info
 
   e2e:
     runs-on: ubuntu-latest
     needs: quality
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -415,7 +397,7 @@ jobs:
 ```json
 {
   "scripts": {
-    "security": "npm audit --production",
+    "security": "npm audit --omit=dev --audit-level=moderate",
     "security:fix": "npm audit fix"
   }
 }
@@ -459,9 +441,9 @@ sonar.javascript.lcov.reportPaths=coverage/lcov.info
     "build:prod": "ng build --configuration=production",
     "build:stats": "ng build --stats-json",
 
-    "test": "vitest",
-    "test:ci": "vitest run --coverage",
-    "test:watch": "vitest watch",
+    "test": "ng test",
+    "test:ci": "ng test --no-watch --coverage",
+    "test:watch": "ng test --watch",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
 
@@ -475,10 +457,9 @@ sonar.javascript.lcov.reportPaths=coverage/lcov.info
 
     "type-check": "tsc --noEmit",
 
-    "analyze": "webpack-bundle-analyzer dist/my-app/stats.json",
-    "explore": "source-map-explorer dist/my-app/main.*.js",
+    "explore": "source-map-explorer 'dist/my-app/browser/main-*.js' --no-border-checks",
 
-    "security": "npm audit --production",
+    "security": "npm audit --omit=dev --audit-level=moderate",
 
     "quality": "npm run lint && npm run lint:styles && npm run type-check && npm run test:ci",
     "prepare": "husky"

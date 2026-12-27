@@ -86,6 +86,7 @@ final class Reports_Controller {
 		return current_user_can( 'read' );
 	}
 
+	/** @return true|WP_Error */
 	public function can_create() {
 		if ( ! current_user_can( 'publish_posts' ) ) {
 			return new WP_Error(

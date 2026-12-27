@@ -155,137 +155,84 @@ const renderState = (state: AsyncState) => {
 
 ## ESLint Configuration
 
-> **⚠️ ESLint v10 (2026) :** Le format `.eslintrc.cjs` est **supprimé**. Utiliser `eslint.config.mjs` (flat config). Voir la section outillage pour l'exemple de migration.
+> **⚠️ ESLint v10 (2026) :** `.eslintrc.*` et `.eslintignore` sont **supprimés** : utiliser `eslint.config.mjs` (flat config).
 >
-> `eslint-plugin-react`, `eslint-plugin-jsx-a11y` et `eslint-plugin-import` ne déclarent pas ESLint 10 dans leurs peer dependencies (décembre 2026) : avec ces plugins, rester sur ESLint 9 en flat config.
+> `eslint-plugin-react`, `eslint-plugin-jsx-a11y` et `eslint-plugin-import` ne déclarent pas ESLint 10 dans leurs peer dependencies (décembre 2026) : utiliser `@eslint-react/eslint-plugin`, `eslint-plugin-jsx-a11y-x` et `eslint-plugin-import-x`. `typescript-eslint` exige TypeScript < 6.1 : il échoue avec TypeScript 7, garder `typescript@~6.0`.
 
 ### Installation
 
 ```bash
-npm install -D eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin
-npm install -D eslint-plugin-react eslint-plugin-react-hooks
-npm install -D eslint-plugin-jsx-a11y eslint-plugin-import
-npm install -D eslint-config-prettier
+npm install -D eslint @eslint/js typescript@~6.0 typescript-eslint
+npm install -D @eslint-react/eslint-plugin eslint-plugin-react-hooks eslint-plugin-react-refresh
+npm install -D eslint-plugin-jsx-a11y-x eslint-plugin-import-x eslint-import-resolver-typescript
+npm install -D eslint-config-prettier @tanstack/eslint-plugin-query
 ```
 
-### Configuration .eslintrc.cjs (ESLint v9 et antérieur)
+### eslint.config.mjs — Configuration Flat Config
 
 ```javascript
-module.exports = {
-  root: true,
-  env: {
-    browser: true,
-    es2020: true,
-    node: true
-  },
-  extends: [
-    'eslint:recommended',
-    'plugin:@typescript-eslint/recommended',
-    'plugin:@typescript-eslint/recommended-requiring-type-checking',
-    'plugin:react/recommended',
-    'plugin:react/jsx-runtime',
-    'plugin:react-hooks/recommended',
-    'plugin:jsx-a11y/recommended',
-    'plugin:import/recommended',
-    'plugin:import/typescript',
-    'prettier'
-  ],
-  parser: '@typescript-eslint/parser',
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json'],
-    ecmaFeatures: {
-      jsx: true
-    }
-  },
-  plugins: ['react', 'react-hooks', '@typescript-eslint', 'jsx-a11y', 'import'],
-  settings: {
-    react: {
-      version: 'detect'
+// eslint.config.mjs (flat config, ESLint 10)
+import js from '@eslint/js';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+import eslintReact from '@eslint-react/eslint-plugin';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
+import importX from 'eslint-plugin-import-x';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
+import tanstackQuery from '@tanstack/eslint-plugin-query';
+import prettier from 'eslint-config-prettier';
+
+export default defineConfig(
+  globalIgnores(['dist', 'node_modules', 'coverage']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommendedTypeChecked,
+      eslintReact.configs['recommended-type-checked'],
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+      jsxA11y.configs.recommended,
+      importX.flatConfigs.recommended,
+      importX.flatConfigs.typescript,
+      tanstackQuery.configs['flat/recommended'],
+      prettier // Toujours en dernier
+    ],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname
+      }
     },
-    'import/resolver': {
-      typescript: {
-        alwaysTryTypes: true,
-        project: './tsconfig.json'
-      }
+    settings: {
+      'import-x/resolver-next': [createTypeScriptImportResolver({ project: './tsconfig.json' })]
+    },
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-non-null-assertion': 'error',
+      '@typescript-eslint/prefer-nullish-coalescing': 'error',
+      '@typescript-eslint/prefer-optional-chain': 'error',
+      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/await-thenable': 'error',
+      'import-x/no-duplicates': 'error',
+      'import-x/no-cycle': 'error',
+      'import-x/newline-after-import': 'error',
+      'import-x/no-default-export': 'warn',
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      'prefer-const': 'error',
+      eqeqeq: ['error', 'always']
     }
   },
-  rules: {
-    // TypeScript
-    '@typescript-eslint/no-unused-vars': [
-      'error',
-      {
-        argsIgnorePattern: '^_',
-        varsIgnorePattern: '^_'
-      }
-    ],
-    '@typescript-eslint/no-explicit-any': 'error',
-    '@typescript-eslint/explicit-function-return-type': [
-      'warn',
-      {
-        allowExpressions: true,
-        allowTypedFunctionExpressions: true
-      }
-    ],
-    '@typescript-eslint/no-non-null-assertion': 'error',
-    '@typescript-eslint/prefer-nullish-coalescing': 'error',
-    '@typescript-eslint/prefer-optional-chain': 'error',
-    '@typescript-eslint/consistent-type-imports': [
-      'error',
-      {
-        prefer: 'type-imports'
-      }
-    ],
-
-    // React
-    'react/prop-types': 'off',
-    'react/react-in-jsx-scope': 'off',
-    'react/jsx-no-target-blank': 'error',
-    'react/jsx-curly-brace-presence': [
-      'error',
-      {
-        props: 'never',
-        children: 'never'
-      }
-    ],
-    'react/self-closing-comp': 'error',
-    'react/jsx-boolean-value': ['error', 'never'],
-    'react/jsx-fragments': ['error', 'syntax'],
-
-    // React Hooks
-    'react-hooks/rules-of-hooks': 'error',
-    'react-hooks/exhaustive-deps': 'warn',
-
-    // Import
-    'import/order': [
-      'error',
-      {
-        groups: [
-          'builtin',
-          'external',
-          'internal',
-          'parent',
-          'sibling',
-          'index',
-          'type'
-        ],
-        'newlines-between': 'always',
-        alphabetize: {
-          order: 'asc',
-          caseInsensitive: true
-        }
-      }
-    ],
-    'import/no-duplicates': 'error',
-    'import/no-unresolved': 'error',
-
-    // General
-    'no-console': ['warn', { allow: ['warn', 'error'] }],
-    'prefer-const': 'error',
-    'no-var': 'error'
+  {
+    // Autoriser les exports par défaut pour les pages et les fichiers de configuration
+    files: ['**/pages/**/*', '**/app/**/*', '**/*.config.*'],
+    rules: { 'import-x/no-default-export': 'off' }
   }
-};
+);
 ```
 
 ## Prettier Configuration
@@ -973,8 +920,8 @@ import './styles.css';
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "lint:fix": "eslint . --ext ts,tsx --fix",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint . --fix",
     "format": "prettier --write \"src/**/*.{ts,tsx,json,css,md}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,json,css,md}\"",
     "type-check": "tsc --noEmit",

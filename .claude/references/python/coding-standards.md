@@ -37,7 +37,7 @@ class BaseRepository:
 ### Code Formatting
 
 - **Indentation**: 4 spaces (no tabs)
-- **Line length**: Maximum 88 characters (Black standard)
+- **Line length**: Maximum 88 characters (ruff format)
 - **Blank lines**:
   - 2 blank lines before top-level classes and functions
   - 1 blank line between methods in a class
@@ -647,6 +647,27 @@ de type hints sans recourir à `from __future__ import annotations`.
 > - **PEP 686** : UTF-8 par défaut pour `open()` sans `encoding` ; **PEP 798** : `*` / `**` dans les compréhensions.
 > - **PEP 799 — package `profiling`** : `profiling.tracing` (ex-`cProfile`, qui reste un alias) et `profiling.sampling` (profileur statistique Tachyon) ; le module `profile` est déprécié (retrait en 3.17).
 > - **`re.prefixmatch()`** : nom explicite de `re.match()` (désormais *soft deprecated*).
+
+### asyncio : TaskGroup et dépréciations
+
+Préférer `asyncio.TaskGroup` (3.11+) à `asyncio.gather()` quand l'échec d'une tâche doit annuler les autres ; les erreurs arrivent dans un `ExceptionGroup`. Python 3.15 ajoute `TaskGroup.cancel()` pour arrêter un groupe avant son terme.
+
+```python
+import asyncio
+
+
+async def fetch(i: int) -> int:
+    await asyncio.sleep(0)
+    return i
+
+
+async def fetch_all(ids: list[int]) -> list[int]:
+    async with asyncio.TaskGroup() as tg:
+        tasks = [tg.create_task(fetch(i)) for i in ids]
+    return [task.result() for task in tasks]
+```
+
+Dépréciés depuis 3.14, suppression en 3.16 : `asyncio.iscoroutinefunction()` (utiliser `inspect.iscoroutinefunction()`) et le système de politiques de boucle, dont `get_event_loop_policy()` / `set_event_loop_policy()` (utiliser `asyncio.run(main(), loop_factory=...)` ou `asyncio.Runner`). Depuis 3.14, `asyncio.get_event_loop()` lève `RuntimeError` sans boucle courante. Source : https://docs.python.org/3.15/deprecations/pending-removal-in-3.16.html
 >
 > Source : docs.python.org/3.15/whatsnew/3.15.html
 

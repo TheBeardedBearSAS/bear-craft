@@ -205,8 +205,8 @@ Avant de soumettre une ADR en PR, vérifiez :
 ### Documentation Interne
 
 - **Configuration projet** : [`.claude/CLAUDE.md`](../CLAUDE.md)
-- **Règles architecture** : [`.claude/rules/02-architecture-clean-ddd.md`](../rules/02-architecture-clean-ddd.md)
-- **Règles sécurité RGPD** : [`.claude/rules/11-security-rgpd.md`](../rules/11-security-rgpd.md)
+- **Règles architecture** : [`.claude/references/symfony/architecture.md`](../references/symfony/architecture.md)
+- **Règles sécurité RGPD** : [`.claude/references/symfony/security.md`](../references/symfony/security.md)
 - **Templates développement** : [`.claude/templates/`](../templates/)
 - **Checklists qualité** : [`.claude/checklists/`](../checklists/)
 

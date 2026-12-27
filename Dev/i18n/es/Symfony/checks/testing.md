@@ -19,7 +19,7 @@ Eres un experto en pruebas de software encargado de auditar la estrategia de tes
 3. Verificar la configuración de PHPUnit (phpunit.xml.dist)
 4. Verificar la presencia del directorio tests/
 
-**Referencia a las reglas**: `.claude/rules/symfony-testing.md`
+**Referencia a las reglas**: `.claude/references/symfony/testing.md`
 
 ### Paso 2: Estructura de las Pruebas
 
@@ -51,10 +51,10 @@ Ejecutar las pruebas unitarias:
 
 ```bash
 # Ejecutar solo las pruebas unitarias
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit tests/Unit --testdox
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Unit --testdox
 
 # Contar las pruebas unitarias
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit tests/Unit --list-tests | wc -l
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Unit --list-tests | wc -l
 ```
 
 #### Pruebas Unitarias del Dominio (7 puntos)
@@ -81,7 +81,7 @@ Ejecutar las pruebas de integración:
 
 ```bash
 # Ejecutar las pruebas de integración
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit tests/Integration --testdox
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Integration --testdox
 ```
 
 #### Pruebas de Integración de Infraestructura (5 puntos)
@@ -108,7 +108,7 @@ Ejecutar las pruebas funcionales:
 
 ```bash
 # Ejecutar las pruebas funcionales
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit tests/Functional --testdox
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Functional --testdox
 
 # Verificar si Behat está instalado
 docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/behat && echo "✅ Behat encontrado" || echo "⚠️ Behat ausente"
@@ -138,10 +138,10 @@ Generar el informe de cobertura:
 
 ```bash
 # Generar la cobertura de código (requiere xdebug o pcov)
-docker run --rm -v $(pwd):/app php:8.5-cli php -d memory_limit=-1 /app/vendor/bin/phpunit --coverage-text --coverage-html=/app/var/coverage
+docker compose exec -e XDEBUG_MODE=coverage php php -d memory_limit=-1 vendor/bin/phpunit --coverage-text --coverage-html=var/coverage
 
 # Mostrar el resumen de cobertura
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit --coverage-text | grep "Lines:"
+docker compose exec -e XDEBUG_MODE=coverage php vendor/bin/phpunit --coverage-text | grep "Lines:"
 ```
 
 #### Cobertura de Código (5 puntos)
@@ -191,7 +191,7 @@ Ejecutar las pruebas de mutación:
 docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/infection && echo "✅ Infection encontrado" || echo "❌ Infection ausente"
 
 # Ejecutar Infection
-docker run --rm -v $(pwd):/app infection/infection --min-msi=70 --min-covered-msi=80 --threads=4
+docker compose exec -e XDEBUG_MODE=coverage php vendor/bin/infection --min-msi=70 --min-covered-msi=80 --threads=4
 ```
 
 #### Pruebas de Mutación (5 puntos)
@@ -411,28 +411,28 @@ CI/CD:
 
 ```bash
 # Ejecutar todas las pruebas
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit
 
 # Solo pruebas unitarias
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit tests/Unit
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Unit
 
 # Pruebas con cobertura
-docker run --rm -v $(pwd):/app php:8.5-cli php -d xdebug.mode=coverage /app/vendor/bin/phpunit --coverage-text
+docker compose exec -e XDEBUG_MODE=coverage php vendor/bin/phpunit --coverage-text
 
 # Infection (mutation testing)
-docker run --rm -v $(pwd):/app infection/infection --threads=4 --min-msi=70
+docker compose exec -e XDEBUG_MODE=coverage php vendor/bin/infection --threads=4 --min-msi=70
 
 # Behat (pruebas BDD)
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/behat
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/behat
 
 # Listar todas las pruebas
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit --list-tests
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit --list-tests
 
 # Ejecutar una prueba específica
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit tests/Unit/Domain/Entity/UserTest.php
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit tests/Unit/Domain/Entity/UserTest.php
 
 # Pruebas con salida detallada
-docker run --rm -v $(pwd):/app php:8.5-cli /app/vendor/bin/phpunit --testdox
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpunit --testdox
 ```
 
 ## IMPORTANTE

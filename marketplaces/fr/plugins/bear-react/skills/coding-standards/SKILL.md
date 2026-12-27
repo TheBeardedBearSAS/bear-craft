@@ -7,4 +7,4 @@ description: Standards de Codage React TypeScript. Use when reviewing code style
 
 This skill provides guidelines and best practices.
 
-See ../../rules/03-coding-standards.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/react/coding-standards.md for detailed documentation.

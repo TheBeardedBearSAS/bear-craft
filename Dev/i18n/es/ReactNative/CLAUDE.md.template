@@ -31,7 +31,7 @@ src/
 - **Domain**: types/, utils/
 - **Data**: services/
 
-Ver `rules/02-architecture.md` para patrones detallados.
+Ver `.claude/references/reactnative/architecture.md` para patrones detallados.
 
 ### Reglas criticas
 
@@ -90,14 +90,14 @@ eas update --branch production --message "Bug fixes"
 | Contexto | Archivo |
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture.md` |
-| Estandares codigo | `rules/03-coding-standards.md` |
+| Arquitectura | `.claude/references/reactnative/architecture.md` |
+| Estandares codigo | `.claude/references/reactnative/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |
-| Performance | `rules/12-performance.md` |
-| State Management | `rules/13-state-management.md` |
-| Navigation | `rules/14-navigation.md` |
+| Performance | `.claude/references/reactnative/performance.md` |
+| State Management | `.claude/references/reactnative/state-management.md` |
+| Navigation | `.claude/references/reactnative/navigation.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades del proyecto

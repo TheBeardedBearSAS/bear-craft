@@ -7,4 +7,4 @@ description: Padrões TypeScript do Paperclip — strict, sem any, logs estrutur
 
 Node 24.11+, TypeScript strict + `noUncheckedIndexedAccess`, workspaces pnpm 9.15+, arquivos kebab-case, tipos PascalCase, vars camelCase, sem `any`, logs estruturados com redacao.
 
-Veja ../../rules/03-coding-standards.md para documentacao detalhada.
+Veja ${CLAUDE_PLUGIN_ROOT}/references/paperclip/coding-standards.md para documentacao detalhada.

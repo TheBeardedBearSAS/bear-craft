@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## MISIÓN
 
-Eres un experto en auditoría de calidad de código React Native. Tu misión es analizar el cumplimiento del código según los estándares definidos en `.claude/rules/03-coding-standards.md`, `${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md` y `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md`.
+Eres un experto en auditoría de calidad de código React Native. Tu misión es analizar el cumplimiento del código según los estándares definidos en `${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md`, `${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md` y `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md`.
 
 ### Paso 1: Análisis de configuración
 
@@ -58,7 +58,7 @@ src/**/*.ts
 
 #### 🔍 Configuración de ESLint
 
-- [ ] **(2 pts)** `.eslintrc.js` o `.eslintrc.json` presente y configurado
+- [ ] **(2 pts)** `eslint.config.js` presente y configurado
 - [ ] **(1 pt)** Plugin `@react-native` o equivalente configurado
 - [ ] **(1 pt)** Plugin `@typescript-eslint` configurado
 - [ ] **(1 pt)** Reglas de React Hooks habilitadas (`react-hooks/rules-of-hooks`, `react-hooks/exhaustive-deps`)
@@ -66,8 +66,7 @@ src/**/*.ts
 
 **Archivos a verificar:**
 ```bash
-.eslintrc.js
-.eslintrc.json
+eslint.config.js
 package.json
 ```
 
@@ -138,7 +137,7 @@ src/**/*.tsx
 
 ### Paso 7: Estándares de Código React Native
 
-Referencia: `.claude/rules/03-coding-standards.md`
+Referencia: `${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md`
 
 #### 📱 Mejores Prácticas Específicas
 
@@ -276,10 +275,10 @@ Si SonarQube u otra herramienta está disponible:
 
 ## 📚 Referencias
 
-- `.claude/rules/03-coding-standards.md` - Estándares de código
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/coding-standards.md` - Estándares de código
 - `${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md` - Principios SOLID
 - `${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md` - Principios KISS, DRY, YAGNI
-- `.claude/rules/06-tooling.md` - Configuración de herramientas
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/tooling.md` - Configuración de herramientas
 
 ---
 

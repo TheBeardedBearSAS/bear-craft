@@ -6,7 +6,7 @@ Security is an **absolute priority**. This document covers general security prin
 
 **References:**
 - [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
-- CWE/SANS Top 25
+- CWE Top 25
 
 ---
 

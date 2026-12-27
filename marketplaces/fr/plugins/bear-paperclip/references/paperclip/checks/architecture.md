@@ -17,14 +17,13 @@ Valider l'architecture à deux couches (plan de contrôle + adaptateurs) et les 
 
 ### 2. Modules du plan de contrôle
 
-Sous `server/src/modules/` attendre un dossier par domaine (agents, approvals, costs, companies, goals, activity, secrets). Pour chaque module :
+Les routes HTTP sont dans `server/src/routes/`, les services dans `server/src/services/`. Les modules fonctionnels de `server/src/modules/<name>/` ont trois couches (`adapters → application → domain`, voir son README). Pour chaque module :
 
-- [ ] `routes.ts` — HTTP uniquement, appelle les services, pas d'accès DB
-- [ ] `service.ts` — logique métier, émet des événements d'activité
-- [ ] `repository.ts` — requêtes paramétrées, pas de règles métier
-- [ ] `types.ts` — ré-exporté via `shared/`
-- [ ] `*.test.ts` colocalisé
-- [ ] Aucun import traversant les éléments internes d'un autre module (uniquement via son API de service)
+- [ ] `domain/` — règles pures : ni `drizzle-orm`, `@paperclipai/db`, services, routes, ni I/O Node
+- [ ] `application/` — cas d'usage et ports : ni client SQL, adaptateur concret ni helper d'erreur HTTP
+- [ ] `adapters/` — implémentations des ports (Postgres, transactions, processus)
+- [ ] Le code extérieur n'importe que l'`index.ts` du module
+- [ ] `pnpm check:module-boundaries` passe
 
 Signaler : toute route qui lit la DB directement, tout service qui construit des chaînes SQL, tout import inter-modules contournant la couche service.
 
@@ -45,7 +44,7 @@ Signaler : toute route qui lit la DB directement, tout service qui construit des
 
 ### 4. Types partagés
 
-- [ ] `shared/types/` contient uniquement des déclarations de types `.ts`
+- [ ] `packages/shared/src/types/` contient uniquement des déclarations de types `.ts`
 - [ ] Aucun code runtime (pas de fonctions, pas de classes)
 - [ ] Aucun import de framework (React, Express, etc.)
 
@@ -56,11 +55,11 @@ Signaler : toute route qui lit la DB directement, tout service qui construit des
 
 ### 6. Couverture du journal d'activité
 
-Grep pour chaque mutation DB (`INSERT`, `UPDATE`, `DELETE` hors migrations/seeds). Chacune doit être adjacente à une émission d'événement d'activité. Rapporter les mutations sans `activity.emit(...)` correspondant.
+Grep pour chaque mutation DB (`INSERT`, `UPDATE`, `DELETE` hors migrations/seeds). Chacune doit être adjacente à une émission d'événement d'activité. Rapporter les mutations sans `logActivity(...)` correspondant.
 
 ### 7. Spécification OpenAPI
 
-- [ ] `server/src/api/openapi.yaml` (ou généré) est commité
+- [ ] `server/src/routes/openapi.ts` décrit les routes (servi sur `GET /api/openapi.json`)
 - [ ] Chaque route a une opération correspondante
 - [ ] Client API synchronisé avec les routes serveur (types partagés via `@paperclipai/shared`)
 

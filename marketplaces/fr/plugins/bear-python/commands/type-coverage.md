@@ -27,7 +27,7 @@ Exemple : `/bear-python:type-coverage app/` ou `/bear-python:type-coverage app/a
 ```toml
 # pyproject.toml
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
@@ -53,7 +53,6 @@ exclude = [
 # Plugins
 plugins = [
     "pydantic.mypy",
-    "sqlalchemy.ext.mypy.plugin",
 ]
 
 # Configuration par module
@@ -69,6 +68,9 @@ ignore_errors = true
 ### Étape 2 : Lancer l'Analyse
 
 ```bash
+# Les rapports --txt-report / --html-report demandent lxml
+pip install "mypy[reports]"
+
 # Mypy standard
 mypy app/
 
@@ -228,6 +230,15 @@ def find_python_files(directory: Path) -> Generator[Path, None, None]:
         yield path
 
 
+def print_report(all_stats: list[ModuleStats], min_coverage: float) -> None:
+    """Affiche la couverture par module et les fonctions incomplètes."""
+    for stats in sorted(all_stats, key=lambda s: s.coverage_percent):
+        print(f"{stats.path}: {stats.coverage_percent:.1f}% (seuil {min_coverage:.0f}%)")
+        for func in stats.functions:
+            if not func.fully_typed:
+                print(f"  {func.line}: {func.name} ({func.coverage_percent:.0f}%)")
+
+
 def main(target_path: str, min_coverage: float = 80.0) -> int:
     """Point d'entrée principal."""
     target = Path(target_path)
@@ -264,38 +275,18 @@ if __name__ == '__main__':
 ```python
 # Bonnes pratiques de typage
 
-from typing import (
-    Any,
-    Callable,
-    Generic,
-    Literal,
-    Optional,  # Déprécié en 3.10+, utiliser X | None
-    Protocol,
-    Self,
-    TypeAlias,
-    TypeVar,
-    Union,  # Déprécié en 3.10+, utiliser X | Y
-    cast,
-    overload,
-)
-from collections.abc import (
-    Awaitable,
-    Callable,
-    Coroutine,
-    Generator,
-    Iterable,
-    Iterator,
-    Mapping,
-    Sequence,
-)
+from collections.abc import Awaitable, Callable
+from typing import Any, Literal, Protocol, Self, overload
 
-# Type aliases
-UserId: TypeAlias = str
-JSON: TypeAlias = dict[str, Any]
+# Type aliases (PEP 695). Optional[X] et Union[X, Y] s'écrivent X | None et X | Y
+type UserId = str
+type JSON = dict[str, Any]
 
-# Generics
-T = TypeVar('T')
-T_co = TypeVar('T_co', covariant=True)
+
+# Generics (PEP 695, sans TypeVar ; variance inférée)
+def first[T](items: list[T]) -> T | None:
+    return items[0] if items else None
+
 
 # Fonctions
 def process_items(items: list[str]) -> dict[str, int]:
@@ -303,7 +294,7 @@ def process_items(items: list[str]) -> dict[str, int]:
 
 # Méthodes async
 async def fetch_data(url: str) -> dict[str, Any]:
-    ...
+    return {"url": url}
 
 # Callable
 Handler = Callable[[str, int], bool]
@@ -315,7 +306,7 @@ def get_item(id: int) -> Item: ...
 @overload
 def get_item(id: str) -> Item | None: ...
 def get_item(id: int | str) -> Item | None:
-    ...
+    return None
 
 # Protocol pour duck typing
 class Closeable(Protocol):
@@ -490,23 +481,23 @@ jobs:
   mypy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.14'
 
       - name: Install dependencies
         run: |
-          pip install mypy
+          pip install "mypy[reports]"
           pip install -r requirements.txt
 
       - name: Run mypy
-        run: mypy app/ --strict
+        run: mypy app/ --strict --html-report type-coverage-html/
 
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: type-coverage
           path: type-coverage-html/

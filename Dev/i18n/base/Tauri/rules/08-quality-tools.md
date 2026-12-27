@@ -42,6 +42,12 @@ Notes:
 - Run clippy with `--all-targets` so tests and benches are linted
 - If a platform integration genuinely needs `unsafe`, downgrade `forbid` to `deny` for that crate only and document each block with `// SAFETY:`
 
+```toml
+# src-tauri/clippy.toml
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+```
+
 ### cargo-deny
 
 ```toml
@@ -50,7 +56,11 @@ Notes:
 ignore = []                  # each ignore needs a documented reason and an expiry
 
 [licenses]
-allow = ["MIT", "Apache-2.0", "BSD-3-Clause", "ISC", "Unicode-3.0"]
+allow = [
+    "MIT", "Apache-2.0", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib",
+    "MPL-2.0", "Apache-2.0 WITH LLVM-exception", "CDLA-Permissive-2.0",  # pulled by Tauri and its plugins
+]
+private = { ignore = true }  # your crate, marked `publish = false`, needs no license field
 
 [bans]
 multiple-versions = "warn"
@@ -98,7 +108,7 @@ jobs:
   rust:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with: { components: 'clippy, rustfmt' }
       # install the Linux WebView/GTK build packages required by Tauri here
@@ -110,8 +120,8 @@ jobs:
   frontend:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: lts/*, cache: npm }
       - run: npm ci
       - run: npx tsc --noEmit

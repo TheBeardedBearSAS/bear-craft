@@ -7,4 +7,4 @@ description: Créer un plugin ou un adaptateur Paperclip. À utiliser pour ajout
 
 Deux surfaces : **adaptateurs** (runtimes IA, `packages/adapters/<name>/`, exports `type/label/models/agentConfigurationDoc`) et **plugins** (fonctionnalités, `@paperclipai/plugin-sdk`, `definePlugin({setup(ctx)})`). Ni les adaptateurs ni les plugins ne détiennent d'état de gouvernance — le serveur applique les budgets, les approbations et la tenance.
 
-Voir ../../rules/12-adapter-protocol.md pour le contrat complet et les exemples.
+Voir ${CLAUDE_PLUGIN_ROOT}/references/paperclip/adapter-protocol.md pour le contrat complet et les exemples.

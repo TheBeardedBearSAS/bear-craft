@@ -30,7 +30,7 @@ src/app/
 - **Signal I/O**: `input()`, `output()`, `model()` statt `@Input`/`@Output`/`EventEmitter`; kein `standalone: true` (Standard)
 - **Modern Control Flow**: @if, @for, @switch
 
-Siehe `rules/02-architecture.md` fuer Muster.
+Siehe `.claude/references/angular/architecture.md` fuer Muster.
 
 ### Kritische Regeln
 | Regel | Beschreibung |
@@ -68,10 +68,9 @@ npm run type-check   # TypeScript Pruefung
 | Kontext | Datei |
 |---------|-------|
 | Vor Aenderungen | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture.md` |
-| Code Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/angular/architecture.md` |
+| Code Standards | `.claude/references/angular/coding-standards.md` |
 | Testing | `rules/07-testing.md` |
-| State Management | `rules/13-state-management.md` |
 
 {{STYLING_INSTRUCTIONS}}
 {{STATE_MANAGEMENT_INSTRUCTIONS}}

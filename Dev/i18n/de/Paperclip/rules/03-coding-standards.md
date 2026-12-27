@@ -47,7 +47,7 @@ Strict-Modus ist **obligatorisch**. `tsconfig.base.json`:
 | Typen / Interfaces | PascalCase | `AgentConfig`, `HeartbeatPayload` |
 | React-Komponenten | PascalCase (Datei + Symbol) | `OrgChart.tsx` exportiert `OrgChart` |
 | Funktionen / Variablen | camelCase | `reportCost`, `isApproved` |
-| Konstanten | UPPER_SNAKE_CASE | `DEFAULT_BUDGET_TOKENS`, `HEARTBEAT_INTERVAL_MS` |
+| Konstanten | UPPER_SNAKE_CASE | `DEFAULT_BUDGET_CENTS`, `HEARTBEAT_INTERVAL_MS` |
 | Umgebungsvariablen | UPPER_SNAKE_CASE, mit Präfix | `PAPERCLIP_DATABASE_URL`, `PAPERCLIP_SECRET_KEY` |
 | DB-Tabellen | snake_case Plural | `activity_log`, `agent_registrations` |
 | Domain-Events | `Vergangenheitsform` | `AgentHired`, `BudgetExceeded` |
@@ -82,14 +82,15 @@ Strict-Modus ist **obligatorisch**. `tsconfig.base.json`:
 
 Zwei akzeptierte Stile — einen pro Modul wählen und konsistent bleiben:
 
-1. **Geworfener `DomainError`** — bevorzugt für Server-Services.
+1. **Geworfener `HttpError`** — das verwenden die Server-Services von Paperclip (`server/src/errors.ts`).
    ```ts
-   export class BudgetExceededError extends DomainError {
-     readonly code = 'BUDGET_EXCEEDED';
-     constructor(public readonly agentId: string, public readonly limit: number) {
-       super(`Agent ${agentId} exceeded budget (${limit} tokens)`);
-     }
-   }
+   import { conflict } from '../errors.js';
+
+   // A budget hard stop surfaces as HTTP 409, not as a dedicated error code
+   throw conflict(budgetBlock.reason, {
+     scopeType: budgetBlock.scopeType,
+     scopeId: budgetBlock.scopeId,
+   });
    ```
 
 2. **`Result<T, E>`-Typ** — bevorzugt für Adapter-Code und Edge-Pfade, wo Werfen über Prozessgrenzen geht.
@@ -115,7 +116,7 @@ Zwei akzeptierte Stile — einen pro Modul wählen und konsistent bleiben:
 ## Async
 
 - Nur `async`/`await`. Keine rohen `.then()`-Ketten.
-- Alle async Boundaries, die fehlschlagen können, geben typisierte Errors zurück oder werfen `DomainError`.
+- Alle async Boundaries, die fehlschlagen können, geben typisierte Errors zurück oder werfen `HttpError`.
 - Keine unbehandelten Promises — immer `await`, `.catch` oder `void` (mit Kommentar, falls absichtlich).
 - Timeouts sind explizit (`AbortController`); keine unbegrenzten Waits.
 

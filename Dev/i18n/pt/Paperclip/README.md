@@ -15,7 +15,7 @@ Este diretório contém as regras, comandos, skills e templates do Bear-Craft pa
 | React | 19+ (web UI) |
 | Vitest | 5.0+ (upstream; plugins gerados fixam ^3.0.5) |
 | PostgreSQL | 15+ (or embedded for dev) |
-| Paperclip | 2026.1214.0+ |
+| Paperclip | 2026.1221.0+ |
 
 ## O que há aqui
 
@@ -38,10 +38,10 @@ Paperclip/
 | `/bear-paperclip:check all` | Auditoria completa (Arquitetura + Qualidade + Testes + Segurança + Protocolo de adaptador), pontuação /100 |
 | `/bear-paperclip:check architecture` | Divisão de duas camadas + limites de módulos + cobertura de log de atividades |
 | `/bear-paperclip:check code-quality` | Rigor TypeScript, lint, complexidade, higiene de logging |
-| `/bear-paperclip:check testing` | Cobertura, testes de contrato de adaptador, isolamento entre tenants |
-| `/bear-paperclip:check security` | Tenancy, segredos, aprovações, orçamentos, canal de adaptador assinado |
+| `/bear-paperclip:check testing` | Cobertura, testes dos adaptadores, isolamento multi-tenant |
+| `/bear-paperclip:check security` | Tenancy, segredos, aprovações, orçamentos, parada de emergência |
 | `/bear-paperclip:generate-adapter` | Criar scaffold de um adaptador (local / process / http) |
-| `/bear-paperclip:generate-agent-config` | Gerar um `agent.yaml` com orçamento + aprovações |
+| `/bear-paperclip:generate-agent-config` | Redige um payload JSON de contratação de agente (orçamento mensal em centavos) |
 | `/bear-paperclip:setup-company` | Inicializar uma nova empresa Paperclip de ponta a ponta |
 
 ## Instalação
@@ -68,7 +68,7 @@ make install-paperclip TARGET=/path/to/my/paperclip-project RULES_LANG=en
 - Orçamentos são limites rígidos. Ultrapassagens silenciosas nunca são aceitáveis.
 - Aprovações bloqueiam a execução do adaptador até que o plano de controle retorne uma decisão.
 - Toda mutação do DB emite um evento de atividade. O log de atividades é somente para anexar (append-only).
-- `companyId` sempre deriva da sessão autenticada.
+- `companyId` vem do caminho da URL e é autorizado no servidor (`assertCompanyAccess`), nunca é aceito do corpo.
 - Plugins declaram capacidades mínimas; o host rejeita chamadas fora do escopo com `CapabilityDeniedError`.
 - Endpoints públicos rodam atrás de TLS 1.3; autenticação de operador via Better Auth com `BETTER_AUTH_SECRET` rotacionado.
 

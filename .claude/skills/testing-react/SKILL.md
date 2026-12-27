@@ -44,6 +44,6 @@ Privilégier un vrai navigateur (Vitest Browser Mode, Playwright) plutôt que JS
 | Hook | Vitest, `renderHook` si nécessaire |
 | RSC | `await` du composant puis rendu des éléments retournés ; E2E si composants async imbriqués |
 | E2E | Playwright, flows complets avec `expect().toHaveURL()` |
-| Mutation | `npx stryker run`, seuil break >= 50, high >= 80 |
+| Mutation | `npx stryker run`, seuil break >= 80 |
 
 > Détails complets, exemples de code, configs et checklists : voir [REFERENCE.md](./REFERENCE.md)

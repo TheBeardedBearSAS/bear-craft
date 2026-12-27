@@ -1,6 +1,6 @@
 # Laravel 13 — Framework Reference
 
-**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.46.0 au 2026-12-15)
+**Version :** Laravel 13.x (série 13 lancée le 17 mars 2026 — dernière version vérifiée : 13.49.0 au 2026-12-27)
 **PHP :** 8.3+ (8.5 recommandé)
 **Plancher de sécurité :** `laravel/framework` >= 13.46.0 (12.x : >= 12.77.0), dont CVE-2026-142610 — détail dans `security.md`
 **Sources :** https://laravel.com/docs/13.x/releases
@@ -62,7 +62,7 @@
 | **Pest** | 5.x (PHP 8.4+) | Tests + Mutation Testing |
 | **PHPStan** | 2.0 Level 10 | Analyse statique stricte |
 | **Pint** | 1.x | Formatage PSR-12 / Laravel |
-| **Sanctum** | 4.x | API Token Authentication + Passkey |
+| **Sanctum** | 4.x | API Token Authentication |
 | **PostgreSQL** | 16+ | Base de données avec pgvector |
 | **Redis** | 7+ | Cache et Queue |
 

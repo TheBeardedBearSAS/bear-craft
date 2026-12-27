@@ -1,13 +1,11 @@
 import {
   Component,
-  ChangeDetectionStrategy,
   input,
   output,
   computed,
   signal,
   inject
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 /**
  * {{ComponentName}} component
@@ -25,11 +23,8 @@ import { CommonModule } from '@angular/common';
  */
 @Component({
   selector: 'app-{{component-name}}',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './{{component-name}}.component.html',
-  styleUrl: './{{component-name}}.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrl: './{{component-name}}.component.scss'
 })
 export class {{ComponentName}}Component {
   // ============================================

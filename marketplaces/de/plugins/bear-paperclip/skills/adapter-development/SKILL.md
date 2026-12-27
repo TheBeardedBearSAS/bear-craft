@@ -7,4 +7,4 @@ description: Paperclip-Extension erstellen (Plugin-SDK oder Built-in-Adapter). B
 
 Zwei Oberflächen: **Adapter** (AI-Runtimes, `packages/adapters/<name>/`, exportieren `type/label/models/agentConfigurationDoc`) und **Plugins** (Features, `@paperclipai/plugin-sdk`, `definePlugin({setup(ctx)})`). Adapter und Plugins halten niemals Governance-Zustand — der Server setzt Budgets, Approvals und Tenancy durch.
 
-Siehe ../../rules/12-adapter-protocol.md für den vollständigen Vertrag und Beispiele.
+Siehe ${CLAUDE_PLUGIN_ROOT}/references/paperclip/adapter-protocol.md für den vollständigen Vertrag und Beispiele.

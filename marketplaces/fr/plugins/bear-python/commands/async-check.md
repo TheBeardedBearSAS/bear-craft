@@ -177,6 +177,27 @@ async def handler():
 
 ### Étape 3 : Patterns Recommandés
 
+#### asyncio : TaskGroup et dépréciations
+
+Préférer `asyncio.TaskGroup` (3.11+) à `asyncio.gather()` quand l'échec d'une tâche doit annuler les autres ; les erreurs arrivent dans un `ExceptionGroup`. Python 3.15 ajoute `TaskGroup.cancel()` pour arrêter un groupe avant son terme.
+
+```python
+import asyncio
+
+
+async def fetch(i: int) -> int:
+    await asyncio.sleep(0)
+    return i
+
+
+async def fetch_all(ids: list[int]) -> list[int]:
+    async with asyncio.TaskGroup() as tg:
+        tasks = [tg.create_task(fetch(i)) for i in ids]
+    return [task.result() for task in tasks]
+```
+
+Dépréciés depuis 3.14, suppression en 3.16 : `asyncio.iscoroutinefunction()` (utiliser `inspect.iscoroutinefunction()`) et le système de politiques de boucle, dont `get_event_loop_policy()` / `set_event_loop_policy()` (utiliser `asyncio.run(main(), loop_factory=...)` ou `asyncio.Runner`). Depuis 3.14, `asyncio.get_event_loop()` lève `RuntimeError` sans boucle courante. Source : https://docs.python.org/3.15/deprecations/pending-removal-in-3.16.html
+
 #### Context Manager Async
 
 ```python
@@ -234,7 +255,7 @@ async def fetch_with_timeout(url: str, timeout: float = 30.0) -> dict:
             async with httpx.AsyncClient() as client:
                 response = await client.get(url)
                 return response.json()
-    except asyncio.TimeoutError:
+    except TimeoutError:
         logger.error(f"Timeout fetching {url}")
         raise
 ```
@@ -346,7 +367,7 @@ class AsyncAnalyzer(ast.NodeVisitor):
                         line=node.lineno,
                         severity="warning",
                         code="ASYNC003",
-                        message="Sequential await in loop - consider asyncio.gather()",
+                        message="Sequential await in loop - consider asyncio.TaskGroup or gather()",
                     ))
                     break
 

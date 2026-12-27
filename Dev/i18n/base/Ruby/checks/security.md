@@ -43,7 +43,7 @@ docker compose exec app grep -nE "^\s*gem .*(git:|github:)" Gemfile
 
 Checklist:
 - [ ] `bundler-audit` reports no known advisories (or each is documented with a mitigation)
-- [ ] Rails and Ruby are on supported releases: Rails 8.1 is supported until 2027-10-10; Rails 8.0 reaches end of life on 2026-11-07; Ruby 4.0.x is current
+- [ ] Rails and Ruby are on supported releases: Rails 8.1 is supported until 2027-10-10; Rails 8.0 reached end of life on 2026-11-07; Ruby 4.0.x is current
 - [ ] Dependabot or Renovate configured for `bundler`, `github-actions`, and `docker`
 - [ ] `Gemfile.lock` committed; gems pinned through the lockfile
 - [ ] No gems from Git branches without a pinned `ref`

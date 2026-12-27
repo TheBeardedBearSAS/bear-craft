@@ -12,39 +12,39 @@ A feature in Paperclip typically touches one or more **modules** (`server/src/mo
 
 ## 1. Schema (if applicable)
 
-- [ ] Migration file under `server/src/db/migrations/` (forward + down)
+- [ ] Migration generated under `packages/db/src/migrations/` (`pnpm db:generate`)
 - [ ] New columns nullable OR backfilled in the same migration
 - [ ] Indexes on any column used in WHERE clauses
 - [ ] Activity log table untouched (it's append-only)
 - [ ] `pnpm db:migrate` succeeds locally
 
-## 2. Types (`shared/types`)
+## 2. Types (`packages/shared/src/types`)
 
-- [ ] New domain types added in `shared/types/<domain>.ts`
-- [ ] No runtime code in `shared/types/`
+- [ ] New domain types added in `packages/shared/src/types/<domain>.ts`
+- [ ] No runtime code in `packages/shared/src/types/`
 - [ ] Discriminated unions used for variant types
 - [ ] Re-export path updated if necessary
 
-## 3. Service (`server/src/modules/<domain>/service.ts`)
+## 3. Service (`server/src/services/<domain>.ts`)
 
 - [ ] Business logic lives here
-- [ ] Returns typed results or throws `DomainError`
+- [ ] Returns typed results or throws `HttpError`
 - [ ] Emits an activity event on every mutation
 - [ ] Enforces budget / approval gates where relevant
-- [ ] Tenancy: derives `companyId` from session, filters accordingly
+- [ ] Tenancy: check `companyId` with `assertCompanyAccess`, filter accordingly
 - [ ] Unit tests with mocked repository
 
-## 4. Repository (`server/src/modules/<domain>/repository.ts`)
+## 4. Repository (`server/src/modules/<domain>/adapters/`)
 
 - [ ] Parameterized queries only
 - [ ] No business logic
 - [ ] Integration tests against a real Postgres
 
-## 5. Routes (`server/src/modules/<domain>/routes.ts`)
+## 5. Routes (`server/src/routes/<domain>.ts`)
 
 - [ ] One route per operation
 - [ ] Input validated via zod (or equivalent)
-- [ ] Responses typed; errors mapped to `DomainError` codes
+- [ ] Responses typed; errors raised with the helpers of `server/src/errors.ts`
 - [ ] No direct DB access
 - [ ] OpenAPI spec updated
 
@@ -76,9 +76,9 @@ A feature in Paperclip typically touches one or more **modules** (`server/src/mo
 - [ ] Unit: service logic + error paths
 - [ ] Integration: module routes + DB with real Postgres
 - [ ] Cross-tenant isolation: user A of company X cannot touch company Y data
-- [ ] Budget enforcement: over-limit attempt returns `BUDGET_EXCEEDED`
+- [ ] Budget enforcement: at the hard stop, new work is refused with HTTP 409 and the scope is paused
 - [ ] Approval gating: action blocks until approved or times out
-- [ ] Adapter contract: re-run the shared suite
+- [ ] Adapter tests: re-run those of every touched adapter
 - [ ] Coverage thresholds still green (≥ 80 global, ≥ 90 for agents/approvals/costs)
 
 ## 9. Documentation
@@ -86,17 +86,17 @@ A feature in Paperclip typically touches one or more **modules** (`server/src/mo
 - [ ] CHANGELOG entry under `## Unreleased`
 - [ ] OpenAPI spec committed
 - [ ] Adapter README updated if the supported actions changed
-- [ ] Runbook updated if the feature impacts incident response (kill switch, revocation, export)
+- [ ] Runbook updated if the feature impacts incident response (Emergency STOP, revocation, export)
 
 ## 10. Review
 
 - [ ] Self-review: `git diff main...HEAD`
 - [ ] Run `/bear-paperclip:check all` locally
 - [ ] PR description: what, why, migration plan, rollback plan
-- [ ] Adapter contract tests green for every touched adapter
+- [ ] Tests green for every touched adapter
 
 ## 11. Rollout
 
 - [ ] Deploy plan: migrate forward, deploy code, verify health
-- [ ] Kill switch still functional after deploy
+- [ ] Emergency STOP still functional after deploy
 - [ ] Activity log visibly captures the new feature's events

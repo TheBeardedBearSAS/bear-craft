@@ -48,17 +48,19 @@ npm run test:e2e
 
 ### Metas de Cobertura
 
-```json
+```typescript
 // vitest.config.ts
 export default defineConfig({
   test: {
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],
-      lines: 80,
-      functions: 80,
-      branches: 75,
-      statements: 80,
+      thresholds: {
+        lines: 80,
+        functions: 80,
+        branches: 75,
+        statements: 80
+      },
       exclude: [
         'node_modules/',
         'src/test/',
@@ -441,8 +443,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
 
       - name: Instalar dependências
         run: npm ci
@@ -451,7 +453,7 @@ jobs:
         run: npm run test:coverage
 
       - name: Enviar cobertura
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
 ```
 
 ## Checklist de Testes

@@ -91,6 +91,20 @@ export default defineConfig({
 
 CVE-2026-140097 (critical, [GHSA-p4f5-76q4-ffq7](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7)): remote code execution through the dev server when it is exposed to the network (`--host` or `server.host`). Require Vite >= 8.3.7 / 8.2.5 / 8.1.7 / 7.3.8 / 6.4.6 (8.4.x not affected); never expose the dev server to an untrusted network.
 
+### A01:2025 - Broken Access Control — Dev Server File Access
+
+`server.fs.strict` (default `true`) limits what the dev server serves to the workspace root and `server.fs.allow`. Since Vite 8.4, `'extended'` also checks every module before plugin `load` hooks run, so a plugin cannot serve a file outside that list. Never set it to `false`.
+
+```typescript
+export default defineConfig({
+  server: {
+    fs: { strict: 'extended' },
+  },
+})
+```
+
+Source: [server.fs.strict](https://vite.dev/config/server-options#server-fs-strict)
+
 ### A05:2025 - Injection — Worker Message Contracts
 
 A Web Worker (Shape 4) receiving untrusted `postMessage` payloads (e.g. data forwarded from a third-party iframe, or attacker-influenced input) must validate the message shape before acting on it — `onmessage` has no built-in origin check when the worker is same-document, but if a worker is ever exposed to `postMessage` from other windows/origins, validate `event.origin` before trusting `event.data`.

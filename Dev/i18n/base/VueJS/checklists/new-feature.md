@@ -118,7 +118,7 @@
 
 - [ ] **Lint passes** - `pnpm lint`
 - [ ] **Types pass** - `pnpm type-check`
-- [ ] **Tests pass** - `pnpm test:unit --run`
+- [ ] **Tests pass** - `pnpm test:unit`
 - [ ] **Build works** - `pnpm build`
 - [ ] **Manual testing** in browser
 

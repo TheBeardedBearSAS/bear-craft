@@ -169,6 +169,8 @@ composer outdated --direct
 ```
 
 > **Plancher de sécurité :** `laravel/framework` >= 13.46.0 (12.x : >= 12.77.0). 13.44.1 / 12.74.0 corrigent CVE-2026-142610 (haute, DoS par la validation numérique) ; 13.45.0 / 12.75.0 corrigent les avis sur la règle `distinct` (GHSA-jrc9-gpx2-4p3r, GHSA-c7rh-m4h3-jw44, GHSA-w89r-9vfr-qfrm) ; 13.45.0 corrige aussi l'usurpation d'IP avec des proxys de confiance en joker (GHSA-hr84-34m6-4g4j) ; 13.46.0 / 12.76.0 corrigent quatre avis publiés le 2026-12-09 : `X-Forwarded-Prefix` non validé venant de proxys de confiance (injection d'URL dans les URL générées et les liens de réinitialisation de mot de passe : GHSA-584h-q53v-xhgf, GHSA-mgcq-m6gm-6rf9), attributs de balises Vite non échappés (injection HTML : GHSA-ghf7-h74p-xxrm) et épuisement mémoire dans les messages de validation avec clés génériques (GHSA-95r9-r7qm-3h5q) ; l'injection d'opérateur dans la forme à deux arguments de `whereRelation()`, `wherePivot()` et `whereNot()` (GHSA-4829-mfp9-g3rr) est corrigée en 13.46.0 / 12.77.0, d'où le plancher 12.x. Source : https://github.com/laravel/framework/security/advisories
+>
+> Vérifier aussi les paquets de l'écosystème : `laravel/fortify` >= 1.45.0, `laravel/mcp` >= 1.2.1, `laravel/boost` >= 2.5.5, `livewire/livewire` >= 4.4.9 (3.x : >= 3.8.12), `laravel/ai` >= 1.3.0, `spatie/laravel-medialibrary` >= 11.23.15 (lecture de fichiers arbitraires, GHSA-3f3j-v7xc-j26j).
 
 ```json
 // composer.json - Pin versions and use version constraints
@@ -492,8 +494,9 @@ class AuthController extends Controller
 }
 
 // Activity logging with Spatie
-use Spatie\Activitylog\Traits\LogsActivity;
-use Spatie\Activitylog\LogOptions;
+// activitylog 5 (PHP 8.4+). v4 : Traits\LogsActivity, LogOptions, dontSubmitEmptyLogs()
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Order extends Model
 {
@@ -504,7 +507,7 @@ class Order extends Model
         return LogOptions::defaults()
             ->logOnly(['status', 'total_amount'])
             ->logOnlyDirty()
-            ->dontSubmitEmptyLogs();
+            ->dontLogEmptyChanges();
     }
 }
 ```
@@ -513,41 +516,33 @@ class Order extends Model
 
 ```php
 <?php
-// app/Exceptions/Handler.php — ne jamais exposer les stack traces en production
-namespace App\Exceptions;
-
-use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Illuminate\Http\JsonResponse;
+// bootstrap/app.php — ne jamais exposer les stack traces en production (APP_DEBUG=false)
+// Depuis Laravel 11, app/Exceptions/Handler.php n'est plus utilisé
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
-use Throwable;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
-class Handler extends ExceptionHandler
-{
-    public function register(): void
-    {
-        $this->renderable(function (Throwable $e, Request $request): ?JsonResponse {
-            if ($request->expectsJson()) {
-                // Logger l'erreur complète côté serveur
-                Log::error('Unhandled exception', [
-                    'exception' => $e->getMessage(),
-                    'file' => $e->getFile(),
-                    'line' => $e->getLine(),
-                    'user_id' => auth()->id(),
-                    'url' => $request->fullUrl(),
-                ]);
-
-                // Retourner une réponse générique au client
-                return response()->json(
-                    ['message' => 'An unexpected error occurred.'],
-                    500
-                );
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(web: __DIR__.'/../routes/web.php', api: __DIR__.'/../routes/api.php')
+    ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->render(function (Throwable $e, Request $request) {
+            // 401, 403, 404, 422... gardent leur rendu par défaut
+            if (! $request->expectsJson()
+                || $e instanceof HttpExceptionInterface
+                || $e instanceof AuthenticationException
+                || $e instanceof HttpResponseException
+                || $e instanceof ValidationException) {
+                return null;
             }
 
-            return null; // Laisser le handler par défaut gérer les vues
+            // L'exception complète est déjà journalisée côté serveur par Laravel
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
         });
-    }
-}
+    })->create();
 ```
 
 ```env

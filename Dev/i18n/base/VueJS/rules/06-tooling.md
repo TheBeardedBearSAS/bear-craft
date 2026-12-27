@@ -1,5 +1,16 @@
 # Vue.js Tooling
 
+## Major Migrations
+
+### Vue Router 4 → 5
+
+No breaking change without file-based routing: upgrade without code changes (only the IIFE build no longer bundles `@vue/devtools-api`). Users of `unplugin-vue-router` must change their imports: it was merged into `vue-router` (`vue-router/vite` plugin, see File-Based Routing below), and the experimental data loaders move to `vue-router/experimental`. Source: https://router.vuejs.org/guide/migration/v4-to-v5.html
+
+### Vite 5 → 8
+
+- Vite 6 adds the Environment API (client, SSR, edge in one config): optional.
+- Vite 8 bundles with Rolldown and transforms with Oxc: `build.rollupOptions` is deprecated, use `build.rolldownOptions`; the object form of `manualChunks` is removed. Source: https://vite.dev/guide/migration
+
 ## Build Tool: Vite
 
 ### Configuration
@@ -12,12 +23,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
   plugins: [
-    vue({
-      script: {
-        defineModel: true,
-        propsDestructure: true,
-      },
-    }),
+    vue(), // defineModel and props destructure are stable since 3.4 / 3.5: no flag needed
   ],
   resolve: {
     alias: {
@@ -76,41 +82,24 @@ const isProd = import.meta.env.PROD
 
 ### Configuration
 
-```javascript
-// eslint.config.js (Flat config - ESLint v9+/v10; .eslintrc.* removed in v10)
-import js from '@eslint/js'
-import vue from 'eslint-plugin-vue'
-import typescript from '@typescript-eslint/eslint-plugin'
-import typescriptParser from '@typescript-eslint/parser'
-import vueParser from 'vue-eslint-parser'
+```bash
+pnpm add -D eslint @eslint/js eslint-plugin-vue @vue/eslint-config-typescript typescript@~6.0
+```
 
-export default [
+```javascript
+// eslint.config.js (Flat config - ESLint 10)
+import js from '@eslint/js'
+import pluginVue from 'eslint-plugin-vue'
+import { withVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
+import { globalIgnores } from 'eslint/config'
+
+export default withVueTs(
+  globalIgnores(['dist/**', 'coverage/**', '**/*.d.ts']),
   js.configs.recommended,
-  ...vue.configs['flat/recommended'],
+  pluginVue.configs['flat/recommended'],
+  vueTsConfigs.recommended,
   {
-    files: ['**/*.vue'],
-    languageOptions: {
-      parser: vueParser,
-      parserOptions: {
-        parser: typescriptParser,
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-      },
-    },
-  },
-  {
-    files: ['**/*.ts', '**/*.tsx'],
-    languageOptions: {
-      parser: typescriptParser,
-    },
-    plugins: {
-      '@typescript-eslint': typescript,
-    },
-    rules: {
-      ...typescript.configs.recommended.rules,
-    },
-  },
-  {
+    files: ['**/*.{ts,tsx,vue}'],
     rules: {
       // Vue specific
       'vue/multi-word-component-names': 'error',
@@ -123,6 +112,7 @@ export default [
       }],
       'vue/define-emits-declaration': ['error', 'type-based'],
       'vue/define-props-declaration': ['error', 'type-based'],
+      'vue/no-deprecated-model-definition': 'error', // forbids the Vue 2 `model` option
 
       // TypeScript
       '@typescript-eslint/explicit-function-return-type': 'off',
@@ -135,11 +125,10 @@ export default [
       'no-debugger': 'warn',
     },
   },
-  {
-    ignores: ['dist/**', 'node_modules/**', '*.d.ts'],
-  },
-]
+)
 ```
+
+> ESLint 9 reached end of life on 6 August 2026: use ESLint 10 (flat config only). `withVueTs` exists since `@vue/eslint-config-typescript` 14.9. `typescript-eslint` requires TypeScript < 6.1: stay on TypeScript 6 even though TypeScript 7 is released.
 
 ### Package.json Scripts
 
@@ -262,11 +251,13 @@ pnpm-lock.yaml
 ### Configuration
 
 ```yaml
-# .npmrc
-shamefully-hoist=true
-strict-peer-dependencies=false
-auto-install-peers=true
+# pnpm-workspace.yaml
+shamefullyHoist: true
+strictPeerDependencies: false
+autoInstallPeers: true
 ```
+
+> Since pnpm 11, these settings are ignored in `.npmrc` (reserved for auth and registry): put them in `pnpm-workspace.yaml`. Source: https://pnpm.io/settings
 
 ### Common Commands
 
@@ -348,14 +339,22 @@ const router = createRouter({ history: createWebHistory(), routes });
     "@vue/devtools-api": "^8.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.65.0",
     "@types/node": "^22.12.0",
     "@vitejs/plugin-vue": "^6.0.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
     "eslint": "^10.0.0",
     "eslint-plugin-vue": "^10.0.0",
+    "husky": "^9.0.0",
+    "jsdom": "^31.0.0",
+    "lint-staged": "^17.0.0",
+    "npm-run-all2": "^9.0.0",
     "prettier": "^3.0.0",
     "typescript": "~6.0.0",
-    "vite": "^8.0.0",
+    "vite": "^8.3.7",
     "vitest": "^5.1.0",
     "vue-tsc": "^3.4.0"
   }

@@ -31,7 +31,7 @@ src/
 - **Application**: Orchestration des use cases
 - **Infrastructure**: Adaptateurs techniques
 
-Voir `rules/02-architecture-clean-ddd.md` pour les patterns.
+Voir `.claude/references/symfony/architecture.md` pour les patterns.
 
 ### Regles critiques
 
@@ -80,14 +80,14 @@ make db-reset          # Reset complet
 | Contexte | Fichier |
 |----------|---------|
 | Workflow | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture-clean-ddd.md` |
-| Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/symfony/architecture.md` |
+| Standards | `.claude/references/symfony/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | KISS/DRY | `rules/05-kiss-dry-yagni.md` |
-| Docker | `rules/06-docker-hadolint.md` |
-| Tests | `rules/07-testing-tdd-bdd.md` |
+| Docker | `.claude/references/symfony/docker.md` |
+| Tests | `.claude/references/symfony/testing.md` |
 | Git | `rules/09-git-workflow.md` |
-| Securite | `rules/11-security-rgpd.md` |
+| Securite | `.claude/references/symfony/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Specificites du projet

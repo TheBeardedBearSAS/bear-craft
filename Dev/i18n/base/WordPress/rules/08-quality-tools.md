@@ -7,11 +7,11 @@
 | Tool | Version | Purpose | Gate |
 |------|---------|---------|------|
 | PHPCS + WordPress Coding Standards | WPCS 3.4.1 | Style, security and i18n sniffs | Zero errors |
-| PHPCompatibilityWP | current stable (verify on Packagist) | PHP version compatibility (`testVersion`) | Zero errors |
-| PHPStan + `szepeviktor/phpstan-wordpress` | 2.0.4 | Static analysis with WordPress awareness | Level 6 minimum, target 8+ |
-| `php-stubs/wordpress-stubs` | 7.1.2 | WordPress symbols for analysis | Required by PHPStan setup |
-| `@wordpress/eslint-plugin` via `wp-scripts lint-js` | 29.0.0 | JS and block editor lint | Zero warnings |
-| Stylelint via `wp-scripts lint-style` | bundled with `@wordpress/scripts` 37.3.0 | CSS / SCSS lint | Zero errors |
+| PHPCompatibilityWP | 2.1.8 | PHP version compatibility (`testVersion`) | Zero errors |
+| PHPStan + `szepeviktor/phpstan-wordpress` | 2.0.5 | Static analysis with WordPress awareness | Level 6 minimum, target 8+ |
+| `php-stubs/wordpress-stubs` | 7.2.0 | WordPress symbols for analysis | Required by PHPStan setup |
+| `@wordpress/eslint-plugin` via `wp-scripts lint-js` | 30.0.1 | JS and block editor lint | Zero warnings |
+| Stylelint via `wp-scripts lint-style` | bundled with `@wordpress/scripts` 38.0.1 | CSS / SCSS lint | Zero errors |
 | Plugin Check (PCP) | WordPress.org plugin | Guidelines, security, i18n, performance checks | No errors before release |
 | `composer audit`, `npm audit` | n/a | Dependency vulnerabilities | No moderate or higher |
 
@@ -29,8 +29,11 @@
   <arg value="ps"/>
   <arg name="colors"/>
 
-  <rule ref="WordPress"/>
-  <config name="minimum_wp_version" value="6.6"/>
+  <rule ref="WordPress">
+    <!-- PSR-4 file names (see 03-coding-standards). -->
+    <exclude name="WordPress.Files.FileName"/>
+  </rule>
+  <config name="minimum_wp_version" value="6.8"/>
   <config name="testVersion" value="7.4-"/>
 
   <rule ref="WordPress.WP.I18n">
@@ -64,12 +67,15 @@ parameters:
         - my-plugin.php
     excludePaths:
         - vendor
-        - node_modules
-        - build
+        - node_modules (?)
+        - build (?)
     scanDirectories:
         - ../woocommerce   # only when extending WooCommerce
+    bootstrapFiles:
+        - phpstan-bootstrap.php   # define() the plugin constants used in src/
 ```
 
+- With WP-CLI commands, add `php-stubs/wp-cli-stubs` to `require-dev` and its `wp-cli-stubs.php` to `scanFiles`
 - The extension loads `php-stubs/wordpress-stubs` and adds dynamic return types for `get_option()`, `apply_filters()`, `WP_Error` handling and more
 - Raise the level progressively; use a baseline (`phpstan analyse --generate-baseline`) that only shrinks
 - Narrow `mixed` values from options and meta before use; do not silence with `@phpstan-ignore` wholesale
@@ -88,13 +94,16 @@ docker compose exec app npx wp-scripts format --check   # Prettier via @wordpres
 docker compose exec app npx tsc --noEmit                # when TypeScript is used
 ```
 
-`wp-scripts lint-js` uses the `@wordpress/eslint-plugin` recommended rules. `@wordpress/scripts` 37.3.0 ships ESLint 10, which does not support `.eslintrc.*` files: keep a minimal flat config.
+`wp-scripts lint-js` uses the `@wordpress/eslint-plugin` recommended rules. `@wordpress/scripts` 38.0.1 ships ESLint 10, which does not support `.eslintrc.*` files. Without a config file, `wp-scripts` applies its own flat config; to customize it, add `@wordpress/eslint-plugin` to `devDependencies` and keep the ignores (`format --check` relies on the `wp-prettier` that `@wordpress/scripts` installs).
 
 ```js
 // eslint.config.mjs
 import wordpress from '@wordpress/eslint-plugin';
 
-export default [ ...wordpress.configs.recommended ];
+export default [
+	{ ignores: [ '**/build/**', '**/vendor/**' ] },
+	...wordpress.configs.recommended,
+];
 ```
 
 ## Plugin Check (PCP)
@@ -131,7 +140,7 @@ jobs:
       matrix:
         php: ['7.4', '8.3']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with: { php-version: '${{ matrix.php }}', tools: composer }
       - run: composer install --no-progress
@@ -141,8 +150,8 @@ jobs:
   js-and-e2e:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npx wp-scripts lint-js && npx wp-scripts test-unit-js
@@ -165,4 +174,4 @@ Use Lefthook or Husky to run `phpcs` and `wp-scripts lint-js` on staged files an
 - https://wordpress.org/plugins/plugin-check/
 - https://developer.wordpress.org/block-editor/reference-guides/packages/packages-scripts/
 - https://developer.wordpress.org/block-editor/reference-guides/packages/packages-eslint-plugin/
-- https://packagist.org/ (versions verified 2026-12-07)
+- https://packagist.org/ (versions verified 2026-12-27)

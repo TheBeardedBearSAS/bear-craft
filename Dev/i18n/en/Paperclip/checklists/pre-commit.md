@@ -13,14 +13,14 @@
 
 ### Tests
 
-- [ ] `pnpm test --changed` passes
+- [ ] `pnpm exec vitest run --changed` passes
 - [ ] New feature → new test(s) added
 - [ ] Bug fix → regression test added
-- [ ] Adapter change → `contract.test.ts` still green
+- [ ] Adapter change → that adapter's tests still green
 
 ### Governance & Security
 
-- [ ] No governance decision added to any adapter (`adapters/**`)
+- [ ] No governance decision added to any adapter (`packages/adapters/**`)
 - [ ] Every new DB mutation emits an activity event
 - [ ] No `companyId` coming from client body/query
 - [ ] No secret value hard-coded
@@ -53,7 +53,7 @@
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged",
     "commit-msg": "npx --no-install commitlint --edit \"$1\"",
-    "pre-push": "pnpm typecheck && pnpm test --changed"
+    "pre-push": "pnpm typecheck && pnpm exec vitest run --changed"
   },
   "lint-staged": {
     "*.{ts,tsx}": ["eslint --fix", "prettier --write", "vitest related --run"],
@@ -68,7 +68,7 @@
 pnpm lint
 pnpm lint --fix
 pnpm typecheck
-pnpm test --changed
+pnpm exec vitest run --changed
 pnpm format
 pnpm audit --audit-level=high
 ```
@@ -78,18 +78,18 @@ pnpm audit --audit-level=high
 ### "Test requires a real DB" in CI
 Use testcontainers or spin up Postgres in the workflow — never mock the DB in integration tests.
 
-### "Adapter contract test fails"
-Don't lower the suite's expectations. Fix the adapter. The suite IS the contract.
+### "Adapter test fails"
+Don't lower the test's expectations. Fix the adapter.
 
 ### "Activity log entry missing"
-Add `this.activity.emit({ event: '<domain>.<action>', ... })` in the service after the successful mutation.
+Add `logActivity(db, { action: '<domain>.<action>', ... })` in the service after the successful mutation.
 
 ## Before Push
 
 - [ ] All commits follow Conventional Commits
 - [ ] Branch rebased on `main`
 - [ ] CI will be green (lint + typecheck + test + build)
-- [ ] Adapter contract tests pass locally for any touched adapter
+- [ ] Tests pass locally for any touched adapter
 
 ## Notes
 

@@ -35,14 +35,14 @@ I do not produce generic TypeScript feedback. I look for what breaks the governa
 ### Critical (blocker)
 
 - Governance decision (budget check, approval check, permission check) inside `adapters/**` — blocker.
-- DB mutation without an adjacent `activity.emit(...)` call — blocker.
-- Route file (`routes.ts`) performing DB access directly — blocker.
+- DB mutation without an adjacent `logActivity(...)` call — blocker.
+- Route file (`server/src/routes/`) bypassing tenancy checks (`assertCompanyAccess`) — blocker.
 - Cross-module import bypassing the service API — blocker.
 
 ### Major
 
-- Module folder missing any of `routes.ts` / `service.ts` / `repository.ts`.
-- `shared/types/` containing runtime code (functions, classes).
+- Feature module breaking the `adapters → application → domain` layering (`pnpm check:module-boundaries`).
+- `packages/shared/src/types/` containing runtime code (functions, classes).
 - Web UI making governance decisions locally (hiding buttons based on budget math done client-side instead of a server flag).
 
 ### Minor
@@ -110,13 +110,13 @@ I do not produce generic TypeScript feedback. I look for what breaks the governa
 
 - Endpoint reading `companyId` from the client payload.
 - Secret value logged.
-- Adapter channel not signed or TLS < 1.3 in prod config.
+- TLS < 1.3 in prod config.
 - Budget increment that can cross the limit silently.
 
 ### Major
 
 - Missing CSP / HSTS / COOP / CORP headers.
-- Passwords stored with a weaker hash than Argon2id.
+- Passwords stored with a hash weaker than scrypt / Argon2id.
 - `pnpm audit --audit-level=high` not wired into CI.
 
 ### Minor
@@ -128,7 +128,7 @@ I do not produce generic TypeScript feedback. I look for what breaks the governa
 ### Critical
 
 - Coverage threshold absent or lowered below 80% globally.
-- Adapter lacks `contract.test.ts`.
+- Adapter has no tests.
 - Bug-fix commit without a new / modified test.
 
 ### Major

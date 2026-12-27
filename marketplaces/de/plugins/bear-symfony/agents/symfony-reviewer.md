@@ -255,7 +255,7 @@ Ist der Code ein Controller (Presentation)?
 | **Behat** | BDD, lesbare Geschäftsszenarien |
 | **Infection** | Mutation Testing (MSI > 80%) |
 | **Foundry** | Wartbare Factories/Fixtures |
-| **PHPStan Level 9** | Statische Analyse, Ergänzung zu Tests |
+| **PHPStan Level 10** | Statische Analyse, Ergänzung zu Tests |
 
 ### Symfony Test-Anti-Patterns
 
@@ -517,7 +517,7 @@ $apiKey = $this->getParameter('stripe_api_key');
 
 | Werkzeug | Verwendung |
 |----------|------------|
-| **PHPStan Level 9** | Strikte statische Analyse |
+| **PHPStan Level 10** | Strikte statische Analyse |
 | **Deptrac** | Validierung der Abhängigkeiten zwischen Schichten |
 | **PHP-CS-Fixer** (PER-CS 3.0) | Automatische Formatierung |
 | **Pest PHP** / PHPUnit | Unit- und Integrationstests |

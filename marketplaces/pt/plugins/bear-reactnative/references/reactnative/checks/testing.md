@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## MISSÃO
 
-Você é um especialista em auditoria de testes React Native. Sua missão é analisar a estratégia de testes e a cobertura de acordo com os padrões definidos em `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md` e `.claude/rules/08-quality-tools.md`.
+Você é um especialista em auditoria de testes React Native. Sua missão é analisar a estratégia de testes e a cobertura de acordo com os padrões definidos em `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md` e `${CLAUDE_PLUGIN_ROOT}/references/reactnative/quality-tools.md`.
 
 ### Etapa 1: Análise da configuração de testes
 
@@ -77,7 +77,7 @@ Analisar de 5 a 10 arquivos de teste:
 
 - [ ] **(1 pt)** Uso de `@testing-library/react-native` (render, fireEvent, waitFor)
 - [ ] **(1 pt)** Testes de componentes isolados com props mockados
-- [ ] **(1 pt)** Testes de hooks customizados com `@testing-library/react-hooks`
+- [ ] **(1 pt)** Testes de hooks customizados com `renderHook` (`@testing-library/react-native`)
 - [ ] **(1 pt)** Mocks apropriados para módulos nativos (AsyncStorage, etc.)
 - [ ] **(1 pt)** Testes de casos extremos e de erro
 
@@ -306,7 +306,7 @@ describe('[Componente]', () => {
 ## 📚 Referências
 
 - `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md` - Padrões de testes
-- `.claude/rules/08-quality-tools.md` - Ferramentas de qualidade
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/quality-tools.md` - Ferramentas de qualidade
 - [React Native Testing Library](https://callstack.github.io/react-native-testing-library/)
 - [Detox Documentation](https://wix.github.io/Detox/)
 

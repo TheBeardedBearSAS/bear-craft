@@ -33,7 +33,7 @@ app/
 - **Respuestas**: Siempre via API Resources
 - **Logica de negocio**: En Domain layer o Actions
 
-Ver `rules/02-architecture.md` para patrones detallados.
+Ver `.claude/references/laravel/architecture.md` para patrones detallados.
 
 ### Reglas criticas
 
@@ -41,7 +41,7 @@ Ver `rules/02-architecture.md` para patrones detallados.
 |-------|-------------|
 | Analisis primero | OBLIGATORIO antes de cualquier codigo |
 | PHP strict | 8.3+ con strict types |
-| PHPStan nivel 8 | 0 errores |
+| PHPStan nivel 10 | 0 errores |
 | Cobertura | Minimo 80% |
 
 ## Como (Comandos y Flujos de trabajo)
@@ -73,8 +73,8 @@ php artisan test --coverage  # Con cobertura
 | Contexto | Archivo |
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture.md` |
-| Estandares codigo | `rules/03-coding-standards.md` |
+| Arquitectura | `.claude/references/laravel/architecture.md` |
+| Estandares codigo | `.claude/references/laravel/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

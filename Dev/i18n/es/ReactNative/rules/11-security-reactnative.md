@@ -68,7 +68,7 @@ export const secureMMKV = createMMKV({
 });
 
 // Usage
-secureMMKV.set('accessToken', token);
+secureMMKV.set('accessToken', accessToken);
 const token = secureMMKV.getString('accessToken');
 ```
 
@@ -164,7 +164,7 @@ export const tokenService = new TokenService();
 ```typescript
 // services/api/interceptors.ts
 import { tokenService } from '@/services/auth/token.service';
-import type { AxiosInstance, AxiosError } from 'axios';
+import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { router } from 'expo-router';
 
 export const setupInterceptors = (instance: AxiosInstance) => {
@@ -192,7 +192,9 @@ export const setupInterceptors = (instance: AxiosInstance) => {
   instance.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
-      const originalRequest = error.config;
+      const originalRequest = error.config as
+        | (InternalAxiosRequestConfig & { _retry?: boolean })
+        | undefined;
 
       // Token expired, try to refresh
       if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
@@ -291,7 +293,7 @@ const validateLogin = (data: unknown) => {
   } catch (error) {
     if (error instanceof z.ZodError) {
       // Handle validation errors
-      console.error(error.errors);
+      console.error(error.issues);
     }
     throw error;
   }
@@ -429,29 +431,12 @@ const LoginScreen = () => {
 
 ## Ofuscación de Código
 
-### 1. react-native-obfuscating-transformer
+`react-native-obfuscating-transformer` (1.0.0, 2022) ya no se mantiene y rompe el bundle de un proyecto actual (`Cannot find module 'babylon'`): no lo añadas. R8 está activado por defecto en las builds release de Android desde Expo SDK 58. La ofuscación no es una barrera de seguridad: todo lo que se distribuye en la app puede leerse.
 
-```bash
-npm install --save-dev react-native-obfuscating-transformer
-```
-
-### 2. metro.config.js
-
-```javascript
-const obfuscatingTransformer = require('react-native-obfuscating-transformer');
-
-module.exports = {
-  transformer: {
-    babelTransformerPath: obfuscatingTransformer,
-  },
-};
-```
-
-### 3. Qué Ofuscar
+### Qué Ofuscar
 
 ```typescript
 // ✅ Obfuscate
-// - API keys (but prefer env variables)
 // - Business logic
 // - Algorithms
 // - Sensitive constants
@@ -479,17 +464,15 @@ EXPO_PUBLIC_ENVIRONMENT=development
 ### 2. EAS Secrets
 
 ```bash
-# Set secret
-eas secret:create --name API_KEY --value "your-secret-key" --type string
+# Todo lo que está en `extra` o `EXPO_PUBLIC_*` se distribuye con la app y es legible: guarda los secretos de API en tu servidor
+eas env:set production --name SENTRY_AUTH_TOKEN --value "..." --visibility secret
+eas env:list production
 
-# List secrets
-eas secret:list
-
-# Use in app.config.ts
+# app.config.ts
 export default {
   expo: {
     extra: {
-      apiKey: process.env.API_KEY,
+      apiUrl: process.env.API_URL, // public
     },
   },
 };
@@ -503,7 +486,6 @@ import Constants from 'expo-constants';
 
 export const ENV = {
   API_URL: Constants.expoConfig?.extra?.apiUrl || 'https://api.example.com',
-  API_KEY: Constants.expoConfig?.extra?.apiKey,
   ENVIRONMENT: Constants.expoConfig?.extra?.environment || 'production',
 };
 
@@ -657,7 +639,7 @@ const handleDeepLink = (url: string) => {
 - [ ] Sin secretos hardcodeados en el código
 
 ### Pre-Producción
-- [ ] Ofuscación de código habilitada
+- [ ] R8 activado en las builds release de Android
 - [ ] Certificate pinning (si es necesario)
 - [ ] Prevención de capturas de pantalla (si es necesario)
 - [ ] EAS Secrets configurados
@@ -705,6 +687,10 @@ fetch('http://api.example.com/data'); // HTTP!
 fetch('https://api.example.com/data'); // HTTPS
 // + Certificate pinning for extra security
 ```
+
+### 4. CVE-2025-11953: React Native CLI (crítica)
+
+`@react-native-community/cli` y `cli-server-api` arrancan un servidor de desarrollo Metro que escucha en las interfaces externas y permite inyectar comandos del sistema sin autenticación (CVSS 9.8). Actualiza a 20.0.0+ (o 19.1.2 / 18.0.1 en las líneas antiguas); compruébalo con `npm ls @react-native-community/cli-server-api`. [GHSA-399j-vxmf-hjvr](https://github.com/advisories/GHSA-399j-vxmf-hjvr)
 
 ---
 

@@ -23,7 +23,7 @@ Bewertete Kriterien:
 - Two-Layer-Trennung (Control-Plane vs. Adapter) — 6 Pkt.
 - Modulgrenzen unter `server/src/modules/` — 5 Pkt.
 - Keine Governance-Logik in Adaptern — 6 Pkt.
-- `shared/types`-Form (reine Typen, keine Runtime) — 3 Pkt.
+- `packages/shared/src/types`-Form (reine Typen, keine Runtime) — 3 Pkt.
 - Activity-Log bei jeder Mutation emittiert — 3 Pkt.
 - OpenAPI-Spec deckt jede Route ab — 2 Pkt.
 
@@ -45,7 +45,7 @@ Bewertete Kriterien:
 
 Bewertete Kriterien:
 - Coverage ≥ 80% (Zeilen, Funktionen, Statements) — 6 Pkt.
-- Adapter-Contract-Tests laufen für jeden ausgelieferten Adapter durch — 6 Pkt.
+- Die Tests jedes ausgelieferten Adapters sind grün — 6 pts
 - Integrationstests treffen echtes PostgreSQL — 4 Pkt.
 - Kein `.only` / `.skip` in main — 2 Pkt.
 - Factories statt Fixtures verwendet — 2 Pkt.
@@ -55,7 +55,7 @@ Bewertete Kriterien:
 `/bear-paperclip:check security` aufrufen.
 
 Bewertete Kriterien:
-- Alle Endpoints mandanten-scoped nach `companyId` aus Session — 4 Pkt.
+- Alle Endpoints per `companyId` mit `assertCompanyAccess` mandantenbeschränkt — 4 Pkt.
 - Secrets verschlüsselt at rest, in Logs redacted — 4 Pkt.
 - Approval-Gates nur serverseitig, append-only Events — 3 Pkt.
 - Budgets = harte Grenzen (in Tests erzwungen) — 3 Pkt.

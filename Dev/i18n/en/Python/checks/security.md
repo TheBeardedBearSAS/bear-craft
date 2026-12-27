@@ -24,7 +24,7 @@ Scan code with Bandit to detect vulnerabilities:
 
 **Command**: Run `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install bandit && bandit -r /app -f json"`
 
-**Reference**: `rules/06-tooling.md` section "Security Analysis"
+**Reference**: `.claude/references/python/tooling.md` section "Security Analysis"
 
 ### Step 2: Secret Detection
 
@@ -44,7 +44,7 @@ Search for secrets and credentials in code:
 - `secret\s*=\s*["'][^"']+["']`
 - `token\s*=\s*["'][^"']+["']`
 
-**Reference**: `rules/03-coding-standards.md` section "Security Best Practices"
+**Reference**: `.claude/references/python/coding-standards.md` section "Security Best Practices"
 
 ### Step 3: User Input Validation
 
@@ -56,7 +56,7 @@ Verify data validation and sanitization:
 - [ ] Type and format validation
 - [ ] Limits on input size
 
-**Reference**: `rules/03-coding-standards.md` section "Input Validation"
+**Reference**: `.claude/references/python/coding-standards.md` section "Input Validation"
 
 ### Step 4: Dependencies and Vulnerabilities
 
@@ -69,7 +69,7 @@ Analyze dependencies for known vulnerabilities:
 
 **Command**: Run `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install pip-audit && pip-audit --requirement /app/requirements.txt"`
 
-**Reference**: `rules/06-tooling.md` section "Dependency Management"
+**Reference**: `.claude/references/python/tooling.md` section "Dependency Management"
 
 ### Step 5: Error and Log Management
 
@@ -81,7 +81,7 @@ Check secure error handling:
 - [ ] Proper exception handling
 - [ ] Logging of security events
 
-**Reference**: `rules/03-coding-standards.md` section "Error Handling"
+**Reference**: `.claude/references/python/coding-standards.md` section "Error Handling"
 
 ### Step 6: Authentication and Authorization
 
@@ -93,7 +93,7 @@ Verify authentication security:
 - [ ] Rate limiting on sensitive endpoints
 - [ ] Permission validation (RBAC/ABAC)
 
-**Reference**: `rules/02-architecture.md` section "Security Layer"
+**Reference**: `.claude/references/python/architecture.md` section "Security Layer"
 
 ### Step 7: Configuration and Environment
 
@@ -105,7 +105,7 @@ Analyze security configuration:
 - [ ] Documented .env.example
 - [ ] DEBUG=False in production
 
-**Reference**: `rules/06-tooling.md` section "Environment Configuration"
+**Reference**: `.claude/references/python/tooling.md` section "Environment Configuration"
 
 ### Step 8: Injection and XSS
 
@@ -117,7 +117,7 @@ Verify protection against injections:
 - [ ] Content-Security-Policy if web application
 - [ ] HTML input sanitization
 
-**Reference**: `rules/03-coding-standards.md` section "Security Best Practices"
+**Reference**: `.claude/references/python/coding-standards.md` section "Security Best Practices"
 
 ### Step 9: Calculate Score
 

@@ -29,7 +29,7 @@ src/app/
 - **Features**: Modules metier autonomes
 - **Layout**: Structure de l'application
 
-Voir `rules/02-architecture.md` pour les patterns.
+Voir `.claude/references/angular/architecture.md` pour les patterns.
 
 ### Regles critiques
 
@@ -76,11 +76,10 @@ ng generate service features/{{feature}}/services/{{name}}
 | Contexte | Fichier |
 |----------|---------|
 | Workflow | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/angular/architecture.md` |
+| Standards | `.claude/references/angular/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| State | `rules/13-state-management.md` |
 | Securite | `rules/11-security.md` |
 
 {{STYLING_INSTRUCTIONS}}

@@ -58,6 +58,7 @@ todo = "deny"
 await_holding_lock = "deny"
 # Pedantic lints that are noisy for web services
 module_name_repetitions = "allow"
+must_use_candidate = "allow"
 missing_errors_doc = "allow"
 
 # each crate
@@ -110,12 +111,14 @@ ignore = []                          # each entry: { id, reason, expiry = "P30D"
 
 [licenses]
 version = 2
-allow = ["MIT", "Apache-2.0", "BSD-3-Clause", "ISC", "Unicode-3.0"]
+allow = ["MIT", "Apache-2.0", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "CDLA-Permissive-2.0"]
 confidence-threshold = 0.9
+private = { ignore = true }          # your own `publish = false` crates need no license field
 
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
+allow-wildcard-paths = true            # path dependencies between crates marked `publish = false`
 deny = [{ crate = "openssl-sys", reason = "use rustls" }]
 
 [sources]
@@ -199,12 +202,14 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 3 * * *'
 
 jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker compose run --rm app cargo fmt --all --check
       - run: docker compose run --rm app cargo clippy --workspace --all-targets --all-features -- -D warnings
       - run: docker compose run --rm app cargo sqlx prepare --check --workspace
@@ -212,7 +217,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker compose up -d db
       - run: docker compose run --rm app cargo nextest run --workspace --profile ci
       - run: docker compose run --rm app cargo test --workspace --doc
@@ -221,7 +226,7 @@ jobs:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker compose run --rm app cargo audit
       - run: docker compose run --rm app cargo mutants --package domain --package application
 ```
@@ -238,7 +243,7 @@ jobs:
 - Clippy: https://rust-lang.github.io/rust-clippy/master/
 - cargo-deny book: https://embarkstudios.github.io/cargo-deny/ (0.22.3)
 - RustSec advisory database: https://rustsec.org/
-- cargo-nextest 0.9.152, cargo-llvm-cov 0.9.4, cargo-mutants 27.1.0, cargo-audit 0.22.2, cargo-vet 0.10.3, cargo-machete 0.9.2, cargo-udeps 0.1.61 (crates.io)
+- cargo-nextest 0.9.154, cargo-llvm-cov 0.9.4, cargo-mutants 27.1.0, cargo-audit 0.23.0, cargo-vet 0.10.5, cargo-machete 0.10.1, cargo-udeps 0.1.61 (crates.io)
 
 ## Checklist
 

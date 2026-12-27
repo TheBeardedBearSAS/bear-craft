@@ -6,7 +6,7 @@ $ARGUMENTS
 
 ## Missão
 
-Você é um especialista em auditoria de arquitetura React Native. Sua missão é analisar a conformidade arquitetural do projeto segundo os padrões definidos em `.claude/rules/02-architecture.md`.
+Você é um especialista em auditoria de arquitetura React Native. Sua missão é analisar a conformidade arquitetural do projeto segundo os padrões definidos em `.claude/references/reactnative/architecture.md`.
 
 ### Etapa 1: Explorar a estrutura
 

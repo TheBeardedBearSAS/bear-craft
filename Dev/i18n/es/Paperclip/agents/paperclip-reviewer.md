@@ -35,14 +35,14 @@ No produzco retroalimentación genérica de TypeScript. Busco lo que rompe el co
 ### Crítico (blocker)
 
 - Decisión de gobernanza (verificación de presupuesto, verificación de aprobación, verificación de permiso) dentro de `adapters/**` — blocker.
-- Mutación DB sin llamada adyacente `activity.emit(...)` — blocker.
-- Archivo de ruta (`routes.ts`) realizando acceso DB directamente — blocker.
+- Mutación DB sin llamada adyacente `logActivity(...)` — blocker.
+- Archivo de rutas (`server/src/routes/`) que elude los controles de tenancy (`assertCompanyAccess`) — bloqueante.
 - Import cross-module evadiendo la API de servicio — blocker.
 
 ### Mayor
 
-- Carpeta de módulo faltando cualquiera de `routes.ts` / `service.ts` / `repository.ts`.
-- `shared/types/` conteniendo código de runtime (funciones, clases).
+- Módulo funcional que rompe las capas `adapters → application → domain` (`pnpm check:module-boundaries`).
+- `packages/shared/src/types/` conteniendo código de runtime (funciones, clases).
 - Web UI tomando decisiones de gobernanza localmente (ocultar botones basado en matemática de presupuesto hecha del lado del cliente en lugar de un flag del servidor).
 
 ### Menor
@@ -110,13 +110,13 @@ No produzco retroalimentación genérica de TypeScript. Busco lo que rompe el co
 
 - Endpoint leyendo `companyId` desde el payload del cliente.
 - Valor de secreto registrado.
-- Canal de adaptador no firmado o TLS < 1.3 en config de prod.
+- TLS < 1.3 en la configuración de prod.
 - Incremento de presupuesto que puede cruzar el límite silenciosamente.
 
 ### Mayor
 
 - Faltando headers CSP / HSTS / COOP / CORP.
-- Contraseñas almacenadas con un hash más débil que Argon2id.
+- Contraseñas almacenadas con un hash más débil que scrypt / Argon2id.
 - `pnpm audit --audit-level=high` no cableado en CI.
 
 ### Menor
@@ -128,7 +128,7 @@ No produzco retroalimentación genérica de TypeScript. Busco lo que rompe el co
 ### Crítico
 
 - Umbral de cobertura ausente o bajado por debajo de 80% globalmente.
-- Adaptador carece de `contract.test.ts`.
+- Adaptador sin ningún test.
 - Commit de bug-fix sin test nuevo / modificado.
 
 ### Mayor

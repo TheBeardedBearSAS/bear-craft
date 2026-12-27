@@ -33,7 +33,7 @@ class BaseRepository:
 ### Code Formatting
 
 - **Indentation**: 4 spaces (no tabs)
-- **Line length**: Maximum 88 characters (Black standard)
+- **Line length**: Maximum 88 characters (ruff format)
 - **Blank lines**:
   - 2 blank lines before top-level classes and functions
   - 1 blank line between methods in a class
@@ -185,11 +185,8 @@ def cleanup_resource(resource: Closeable) -> None:
 ### Generics
 
 ```python
-from typing import TypeVar, Generic
-
-T = TypeVar('T')
-
-class Repository(Generic[T]):
+# PEP 695 (Python 3.12+)
+class Repository[T]:
     """Generic repository."""
 
     def find_by_id(self, entity_id: str) -> T | None:
@@ -212,6 +209,27 @@ Python 3.15 (stable since October 9, 2026) adds, among others:
 - **PEP 686 / PEP 798**: UTF-8 by default for `open()` without `encoding`; `*` / `**` unpacking in comprehensions.
 - **PEP 799** (`profiling`): `profiling.tracing` (ex-`cProfile`, kept as an alias) and `profiling.sampling` (Tachyon sampling profiler); the `profile` module is deprecated (removal in 3.17).
 - **`re.prefixmatch()`**: explicit name for `re.match()`, now soft deprecated.
+
+### asyncio: TaskGroup and deprecations
+
+Prefer `asyncio.TaskGroup` (3.11+) over `asyncio.gather()` when one failure must cancel the other tasks; errors arrive as an `ExceptionGroup`. Python 3.15 adds `TaskGroup.cancel()` to end a group early.
+
+```python
+import asyncio
+
+
+async def fetch(i: int) -> int:
+    await asyncio.sleep(0)
+    return i
+
+
+async def fetch_all(ids: list[int]) -> list[int]:
+    async with asyncio.TaskGroup() as tg:
+        tasks = [tg.create_task(fetch(i)) for i in ids]
+    return [task.result() for task in tasks]
+```
+
+Deprecated since 3.14, removal in 3.16: `asyncio.iscoroutinefunction()` (use `inspect.iscoroutinefunction()`) and the event loop policy system, including `get_event_loop_policy()` / `set_event_loop_policy()` (use `asyncio.run(main(), loop_factory=...)` or `asyncio.Runner`). Since 3.14, `asyncio.get_event_loop()` raises `RuntimeError` when there is no current loop. Source: https://docs.python.org/3.15/deprecations/pending-removal-in-3.16.html
 
 Source: docs.python.org/3.15/whatsnew/3.15.html
 
@@ -547,18 +565,15 @@ class TestUser:
 ### pyproject.toml
 
 ```toml
-[tool.black]
+[tool.ruff]
 line-length = 88
-target-version = ['py312']
-include = '\.pyi?$'
+target-version = "py314"
 
-[tool.isort]
-profile = "black"
-line_length = 88
-multi_line_output = 3
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 strict = true
 warn_return_any = true
 disallow_untyped_defs = true
@@ -580,6 +595,6 @@ Before committing:
 - [ ] No hardcoded secrets
 - [ ] Exceptions are specific and well-handled
 - [ ] Imports are organized
-- [ ] `black` and `isort` applied
-- [ ] `ruff` passes without errors
+- [ ] `ruff format` applied
+- [ ] `ruff check` passes without errors
 - [ ] `mypy` passes in strict mode

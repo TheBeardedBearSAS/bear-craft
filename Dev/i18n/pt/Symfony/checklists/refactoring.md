@@ -1,7 +1,7 @@
 # Checklist: Refactoring sécurisé
 
 > **Améliorer le code sans casser** - Refactoring avec filet de sécurité
-> Reference: `.claude/rules/03-coding-standards.md`, `.claude/rules/04-testing-tdd.md`
+> Reference: `.claude/references/symfony/coding-standards.md`, `.claude/references/symfony/testing.md`
 
 ## Qu'est-ce qu'un refactoring ?
 

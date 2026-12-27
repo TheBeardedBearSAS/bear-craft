@@ -65,7 +65,7 @@ cp -r /path/to/Flutter/checklists .claude/
 Platzhalter in `.claude/CLAUDE.md` ersetzen:
 
 - `{{PROJECT_NAME}}` : Projektname
-- `{{TECH_STACK}}` : Tech-Stack (z.B.: Flutter 3.16 + Firebase + Stripe)
+- `{{TECH_STACK}}` : Tech-Stack (z.B.: Flutter 3.50 + Firebase + Stripe)
 - `{{STATE_MANAGEMENT_PATTERN}}` : BLoC / Riverpod / Provider
 - `{{STATE_MANAGEMENT_DEPENDENCIES}}` : Abhängigkeiten für State Management
 - `{{LEAD_DEVELOPER}}` : Name des Lead-Entwicklers
@@ -145,8 +145,10 @@ Ein `Makefile` im Projektstammverzeichnis erstellen:
 .PHONY: help setup run test clean analyze format
 
 # Docker Flutter
-FLUTTER := docker run --rm -v $(PWD):/app -w /app ghcr.io/cirruslabs/flutter:stable flutter
-DART := docker run --rm -v $(PWD):/app -w /app ghcr.io/cirruslabs/flutter:stable dart
+# flutter-dev:3.50.4 = Dockerfile.flutter (rules/06-tooling.md)
+DOCKER_RUN := docker run --rm --user $(shell id -u):$(shell id -g) -v $(PWD):/app -v flutter-pub-cache:/var/pub-cache flutter-dev:3.50.4
+FLUTTER := $(DOCKER_RUN) flutter
+DART := $(DOCKER_RUN) dart
 
 help: ## Hilfe anzeigen
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
@@ -170,7 +172,7 @@ format: ## Code formatieren
 	$(DART) format lib/ test/
 
 generate: ## Code generieren
-	$(FLUTTER) pub run build_runner build --delete-conflicting-outputs
+	$(DART) run build_runner build --delete-conflicting-outputs
 
 clean: ## Bereinigen
 	$(FLUTTER) clean

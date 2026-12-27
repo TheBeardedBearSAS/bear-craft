@@ -581,6 +581,58 @@ final readonly class UserController
 }
 ```
 
+## Domain Events
+
+The Domain publishes facts; the Application layer reacts, through a port rather than an Infrastructure class.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Event;
+
+use App\Domain\ValueObject\UserId;
+
+// Domain: an immutable past fact
+final readonly class UserCreatedEvent implements DomainEvent
+{
+    public function __construct(
+        public UserId $userId,
+        public \DateTimeImmutable $occurredAt = new \DateTimeImmutable(),
+    ) {}
+}
+```
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Application\EventListener;
+
+use App\Application\Port\WelcomeMailerInterface;
+use App\Domain\Event\UserCreatedEvent;
+use App\Domain\Repository\UserRepositoryInterface;
+
+final readonly class SendWelcomeEmailOnUserCreated
+{
+    public function __construct(
+        private WelcomeMailerInterface $mailer,
+        private UserRepositoryInterface $users,
+    ) {}
+
+    public function __invoke(UserCreatedEvent $event): void
+    {
+        $user = $this->users->find($event->userId);
+
+        if ($user !== null) {
+            $this->mailer->send($user->getEmail());
+        }
+    }
+}
+```
+
 ## Modern PHP Project Structure
 
 ### Standard PHP Package Structure

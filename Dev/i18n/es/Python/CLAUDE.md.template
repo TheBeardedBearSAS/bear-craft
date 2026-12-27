@@ -30,7 +30,7 @@
 - **Application**: Casos de uso que orquestan
 - **Infrastructure**: Implementaciones tecnicas
 
-Ver `rules/02-architecture.md` para patrones detallados.
+Ver `.claude/references/python/architecture.md` para patrones detallados.
 
 ### Reglas criticas
 
@@ -54,7 +54,7 @@ make shell     # Shell en container
 ### Pipeline de calidad
 ```bash
 make lint          # Linting con ruff
-make format        # Formateo con black + isort
+make format        # Formateo con ruff format
 make type-check    # Verificacion tipos con mypy
 make security-check# Analisis seguridad con bandit
 make quality       # Todas las verificaciones
@@ -71,8 +71,8 @@ make quality       # Todas las verificaciones
 | Contexto | Archivo |
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture.md` |
-| Estandares codigo | `rules/03-coding-standards.md` |
+| Arquitectura | `.claude/references/python/architecture.md` |
+| Estandares codigo | `.claude/references/python/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

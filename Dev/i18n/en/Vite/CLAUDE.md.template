@@ -35,13 +35,13 @@ project-root/
 - **Multi-page**: top-level `input` naming each HTML entry explicitly
 - **Workers/WASM**: `new Worker(new URL(...), { type: 'module' })`, `?init`/`?url` suffixes
 
-See `rules/02-architecture.md` for complete patterns.
+See `.claude/references/vite/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
 |------|--------|
 | index.html never in public/ | Ensures module graph, HMR, and asset hashing |
-| TypeScript strict + moduleResolution: "bundler" | Type safety aligned with Vite/esbuild resolution |
+| TypeScript strict + moduleResolution: "bundler" | Type safety aligned with Vite (Oxc/Rolldown) resolution |
 | Externalize peer deps in library mode | Avoids duplicated runtime for consumers |
 | 80%+ coverage | Quality assurance |
 | Vite >= 8.3.7 / 8.2.5 / 8.1.7 / 7.3.8 / 6.4.6 (8.4.x not affected) | CVE-2026-140097: RCE on a network-exposed dev server (`--host`) |
@@ -73,10 +73,10 @@ pnpm lint && pnpm type-check && pnpm test
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| TypeScript | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/vite/architecture.md` |
+| TypeScript | `.claude/references/vite/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Build Configuration | `rules/06-build-configuration.md` |
+| Build Configuration | `.claude/references/vite/tooling.md` |
 | Testing | `rules/07-testing.md` |
 
 <!-- PROJECT-SPECIFIC-START -->

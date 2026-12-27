@@ -5,8 +5,8 @@
 Ce document présente une **implémentation complète** de l'Aggregate `Reservation` avec son entité enfant `Participant` pour le projet Atoll Tourisme.
 
 > **Références:**
-> - `.claude/rules/13-ddd-patterns.md` - Patterns DDD
-> - `.claude/rules/02-architecture-clean-ddd.md` - Architecture
+> - `.claude/references/symfony/ddd-patterns.md` - Patterns DDD
+> - `.claude/references/symfony/architecture.md` - Architecture
 > - `.claude/examples/value-object-examples.md` - Value Objects utilisés
 
 ---

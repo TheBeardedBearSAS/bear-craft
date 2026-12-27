@@ -10,11 +10,11 @@
 | Android (compileSdk/targetSdk) | 36 (minSdk 24, Java 17) |
 | iOS / macOS | 15.0+ / 12.0+ |
 | Xcode | 27 supporté (UIScene obligatoire) |
-| Patch sécurité | Flutter ≥ 3.50.2 ([CHANGELOG](https://github.com/flutter/flutter/blob/stable/CHANGELOG.md)) ; blocage CA eMudhra depuis 3.47.8 (GHSA-frr6-h895-5pxp) |
+| Patch sécurité | Flutter ≥ 3.50.4 (validation Host/Origin des outils de debug, [CHANGELOG](https://github.com/flutter/flutter/blob/stable/CHANGELOG.md)) ; Dart 3.14.5 (pub, shelf_static, DevTools) pas encore embarqué ; blocage CA eMudhra depuis 3.47.8 (GHSA-frr6-h895-5pxp) |
 
 **Sources :** [What's new in Flutter](https://docs.flutter.dev/release/whats-new), [Flutter 3.50 Blog](https://blog.flutter.dev/whats-new-in-flutter-3-50), [Dart 3.14 Blog](https://dart.dev/blog/announcing-dart-3-14)
 
-**Material / Cupertino (3.50) :** `package:flutter/material.dart` et `cupertino.dart` sont dépréciés au profit des packages `material_ui` / `cupertino_ui` (`material_ui` 1.14.0, `cupertino_ui` 1.1.8 sur pub.dev). Migration : `dart fix --apply --code=migrate_design_widgets` ; pont temporaire `MaterialUiCompatibilityBridge`. Les exemples de ces références importent `material_ui` (`flutter pub add material_ui`), sauf `mcp-integration.md` (`flutter_markdown_plus` 1.0.12 repose encore sur le Material du SDK). Détails : `tooling.md`. Source : https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
+**Material / Cupertino (3.50) :** `package:flutter/material.dart` et `cupertino.dart` sont dépréciés au profit des packages `material_ui` / `cupertino_ui` (`material_ui` 1.14.0, `cupertino_ui` 1.1.8 sur pub.dev). Migration : `dart fix --apply --code=migrate_design_widgets` ; pont temporaire `MaterialUiCompatibilityBridge`. Les exemples de ces références importent `material_ui` (`flutter pub add material_ui`), sauf `mcp-integration.md` (`flutter_markdown_plus` 1.1.0 repose encore sur le Material du SDK). Détails : `tooling.md`. Source : https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
 
 ## Architecture Clean
 

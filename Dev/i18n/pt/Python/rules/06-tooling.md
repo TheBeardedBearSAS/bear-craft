@@ -74,6 +74,7 @@ Configuração em `pyproject.toml`:
 line-length = 88
 target-version = "py314"
 
+[tool.ruff.lint]
 select = [
     "E",  # erros pycodestyle
     "F",  # pyflakes
@@ -88,41 +89,24 @@ select = [
 
 ignore = ["E501"]  # linha muito longa
 
-[tool.ruff.per-file-ignores]
+[tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
 "tests/*" = ["S101"]  # assert permitido em testes
 ```
 
-### Black (Formatador de Código)
+### Formatação com ruff format
+
+O Ruff ordena os imports (regra `I`); `ruff format` substitui o Black.
 
 ```bash
-# Instalar
-pip install black
-
-# Formatar código
-black src/ tests/
+# Formatar o código
+ruff format src/ tests/
 
 # Verificar sem modificar
-black --check src/
-
-# Configuração
-black --line-length 88 src/
-```
-
-### isort (Ordenador de Imports)
-
-```bash
-# Instalar
-pip install isort
+ruff format --check src/ tests/
 
 # Ordenar imports
-isort src/ tests/
-
-# Verificar apenas
-isort --check src/
-
-# Configuração com Black
-isort --profile black src/
+ruff check --select I --fix src/ tests/
 ```
 
 ## Verificação de Tipos
@@ -245,20 +229,17 @@ repos:
       - id: check-added-large-files
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix]
-
-  - repo: https://github.com/psf/black
-    rev: 26.12.0
-    hooks:
-      - id: black
+      - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
+        files: ^src/
         additional_dependencies: [types-requests, pydantic]
 ```
 
@@ -299,12 +280,12 @@ lint-fix:
 	ruff check --fix src/ tests/
 
 format:
-	black src/ tests/
-	isort src/ tests/
+	ruff format src/ tests/
+	ruff check --fix --select I src/ tests/
 
 format-check:
-	black --check src/ tests/
-	isort --check src/ tests/
+	ruff format --check src/ tests/
+	ruff check --select I src/ tests/
 
 type-check:
 	mypy src/
@@ -345,7 +326,7 @@ clean:
 
 - [ ] Gerenciador de pacotes configurado (uv ou poetry)
 - [ ] Ruff configurado e integrado
-- [ ] Black configurado
+- [ ] ruff format configurado
 - [ ] MyPy em modo strict
 - [ ] Pytest com cobertura
 - [ ] Hooks de pre-commit instalados

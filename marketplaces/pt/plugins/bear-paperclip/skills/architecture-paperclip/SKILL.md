@@ -7,4 +7,4 @@ description: Arquitetura em duas camadas do Paperclip (control plane + adapters)
 
 Sistema duas camadas: control plane (server + web + DB) mantem todo estado governanca; adapters executam trabalho e reportam. Adapters nunca decidem orcamentos ou aprovacoes.
 
-Veja ../../rules/02-architecture-paperclip.md para documentacao detalhada.
+Veja ${CLAUDE_PLUGIN_ROOT}/references/paperclip/architecture.md para documentacao detalhada.

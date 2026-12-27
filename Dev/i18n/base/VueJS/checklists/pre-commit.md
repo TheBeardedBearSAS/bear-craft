@@ -5,7 +5,7 @@
 Run before every commit:
 
 ```bash
-pnpm lint && pnpm type-check && pnpm test:unit --run
+pnpm lint && pnpm type-check && pnpm test:unit
 ```
 
 ## Checklist
@@ -36,7 +36,7 @@ pnpm lint && pnpm type-check && pnpm test:unit --run
 
 ### Testing
 
-- [ ] **Tests pass** - `pnpm test:unit --run`
+- [ ] **Tests pass** - `pnpm test:unit`
 - [ ] **New code has tests**
 - [ ] **Coverage maintained** (>= 80%)
 
@@ -58,7 +58,7 @@ pnpm type-check
 
 ```bash
 # Full pre-commit check
-pnpm lint && pnpm type-check && pnpm test:unit --run
+pnpm lint && pnpm type-check && pnpm test:unit
 
 # Auto-fix issues
 pnpm lint:fix && pnpm format

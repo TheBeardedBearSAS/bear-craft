@@ -7,4 +7,4 @@ description: Arquitectura React - Organización y Patrones. Use when designing a
 
 This skill provides guidelines and best practices.
 
-See ../../rules/02-architecture.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/react/architecture.md for detailed documentation.

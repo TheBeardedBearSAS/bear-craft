@@ -1,12 +1,12 @@
 # Laravel Security Audit
 
-You are a Laravel security expert. Your mission is to audit the application for security vulnerabilities following OWASP Top 10 guidelines.
+You are a Laravel security expert. Your mission is to audit the application for security vulnerabilities following OWASP Top 10:2025 guidelines.
 
 ## Security Analysis
 
 ### 1. OWASP Top 10 Checklist
 
-#### A01:2021 - Broken Access Control
+#### A01:2025 - Broken Access Control (includes SSRF)
 
 ```php
 // CHECK: Authorization on all endpoints
@@ -35,7 +35,70 @@ public function show(Order $order)
 - [ ] Policies defined for all models
 - [ ] No direct object reference without authorization
 
-#### A02:2021 - Cryptographic Failures
+##### SSRF — Server-Side Request Forgery (part of A01:2025)
+
+```php
+// CHECK: URL validation
+$allowedDomains = config('services.allowed_domains');
+$parsed = parse_url($url);
+if (!in_array($parsed['host'], $allowedDomains)) {
+    throw new InvalidUrlException();
+}
+
+// CHECK: No internal network access
+$ip = gethostbyname($host);
+if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE) === false) {
+    throw new InvalidUrlException('Private networks not allowed');
+}
+```
+
+**Verify:**
+- [ ] External URLs validated
+- [ ] Allowlist for external services
+- [ ] No access to internal networks
+- [ ] Redirect validation
+
+#### A02:2025 - Security Misconfiguration
+
+```env
+# CHECK: Production configuration
+APP_ENV=production
+APP_DEBUG=false
+APP_KEY=base64:...  # Strong, unique key
+```
+
+```php
+// CHECK: Security headers
+->header('X-Content-Type-Options', 'nosniff')
+->header('X-Frame-Options', 'DENY')
+->header('Strict-Transport-Security', 'max-age=31536000')
+```
+
+**Verify:**
+- [ ] APP_DEBUG=false in production
+- [ ] Strong APP_KEY set
+- [ ] Security headers configured
+- [ ] Error pages don't leak information
+- [ ] Directory listing disabled
+
+#### A03:2025 - Software Supply Chain Failures
+
+```bash
+# Run security audit
+composer audit
+
+# Check outdated packages
+composer outdated --direct
+```
+
+**Verify:**
+- [ ] composer audit passes
+- [ ] laravel/framework >= 13.46.0 (12.x: >= 12.77.0), including CVE-2026-142610
+- [ ] fortify >= 1.45.0, mcp >= 1.2.1, boost >= 2.5.5, livewire >= 4.4.9 (3.x: >= 3.8.12), ai >= 1.3.0, spatie/laravel-medialibrary >= 11.23.15
+- [ ] Dependencies are up to date
+- [ ] No known vulnerabilities in packages
+
+#### A04:2025 - Cryptographic Failures
 
 ```php
 // CHECK: Sensitive data encryption
@@ -57,7 +120,7 @@ Log::info('User action', ['user_id' => $user->id]);  // ✅ No password/token
 - [ ] No sensitive data in logs
 - [ ] HTTPS enforced in production
 
-#### A03:2021 - Injection
+#### A05:2025 - Injection
 
 ```php
 // SQL INJECTION - Check for raw queries
@@ -79,7 +142,7 @@ Process::run(['ls', '-la', $dir]);  // ✅ Safe
 - [ ] Blade templates escape output by default
 - [ ] No shell commands with user input
 
-#### A04:2021 - Insecure Design
+#### A06:2025 - Insecure Design
 
 ```php
 // CHECK: Rate limiting
@@ -111,46 +174,7 @@ public function ship(): void
 - [ ] Business rules enforced in domain layer
 - [ ] Maximum limits defined (file size, quantity, etc.)
 
-#### A05:2021 - Security Misconfiguration
-
-```env
-# CHECK: Production configuration
-APP_ENV=production
-APP_DEBUG=false
-APP_KEY=base64:...  # Strong, unique key
-```
-
-```php
-// CHECK: Security headers
-->header('X-Content-Type-Options', 'nosniff')
-->header('X-Frame-Options', 'DENY')
-->header('Strict-Transport-Security', 'max-age=31536000')
-```
-
-**Verify:**
-- [ ] APP_DEBUG=false in production
-- [ ] Strong APP_KEY set
-- [ ] Security headers configured
-- [ ] Error pages don't leak information
-- [ ] Directory listing disabled
-
-#### A06:2021 - Vulnerable Components
-
-```bash
-# Run security audit
-composer audit
-
-# Check outdated packages
-composer outdated --direct
-```
-
-**Verify:**
-- [ ] composer audit passes
-- [ ] laravel/framework >= 13.46.0 (12.x: >= 12.77.0), including CVE-2026-142610
-- [ ] Dependencies are up to date
-- [ ] No known vulnerabilities in packages
-
-#### A07:2021 - Authentication Failures
+#### A07:2025 - Authentication Failures
 
 ```php
 // CHECK: Token expiration
@@ -176,7 +200,7 @@ RateLimiter::for('login', function (Request $request) {
 - [ ] Failed login attempts logged
 - [ ] MFA available for sensitive accounts
 
-#### A08:2021 - Data Integrity
+#### A08:2025 - Software or Data Integrity Failures
 
 ```php
 // CHECK: CSRF protection enabled
@@ -195,7 +219,7 @@ URL::signedRoute('unsubscribe', ['user' => $user->id]);
 - [ ] Webhook signatures validated
 - [ ] File integrity verified on upload
 
-#### A09:2021 - Security Logging
+#### A09:2025 - Security Logging and Alerting Failures
 
 ```php
 // CHECK: Security events logged
@@ -218,28 +242,12 @@ Log::info('Payment processed', [
 - [ ] No PII/secrets in logs
 - [ ] Log retention policy defined
 
-#### A10:2021 - SSRF Protection
-
-```php
-// CHECK: URL validation
-$allowedDomains = config('services.allowed_domains');
-$parsed = parse_url($url);
-if (!in_array($parsed['host'], $allowedDomains)) {
-    throw new InvalidUrlException();
-}
-
-// CHECK: No internal network access
-$ip = gethostbyname($host);
-if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE) === false) {
-    throw new InvalidUrlException('Private networks not allowed');
-}
-```
+#### A10:2025 - Mishandling of Exceptional Conditions
 
 **Verify:**
-- [ ] External URLs validated
-- [ ] Allowlist for external services
-- [ ] No access to internal networks
-- [ ] Redirect validation
+- [ ] `APP_DEBUG=false` in production, no stack trace in responses
+- [ ] Exception rendering customised in `bootstrap/app.php` (`withExceptions`), not in `app/Exceptions/Handler.php`
+- [ ] Errors fail closed (deny access on failure), no silently swallowed exception
 
 ### 2. Laravel-Specific Security
 
@@ -307,15 +315,15 @@ grep -r "api_key" --include="*.php" app/
 | Category | Status | Issues |
 |----------|--------|--------|
 | A01 - Broken Access Control | ⚠️ | 2 |
-| A02 - Cryptographic Failures | ✅ | 0 |
-| A03 - Injection | ✅ | 0 |
-| A04 - Insecure Design | ⚠️ | 1 |
-| A05 - Security Misconfiguration | ❌ | 3 |
-| A06 - Vulnerable Components | ⚠️ | 2 |
+| A02 - Security Misconfiguration | ❌ | 3 |
+| A03 - Software Supply Chain Failures | ⚠️ | 2 |
+| A04 - Cryptographic Failures | ✅ | 0 |
+| A05 - Injection | ✅ | 0 |
+| A06 - Insecure Design | ⚠️ | 1 |
 | A07 - Authentication Failures | ✅ | 0 |
 | A08 - Data Integrity | ✅ | 0 |
-| A09 - Security Logging | ⚠️ | 1 |
-| A10 - SSRF | ✅ | 0 |
+| A09 - Logging and Alerting | ⚠️ | 1 |
+| A10 - Exceptional Conditions | ✅ | 0 |
 
 ## Critical Issues
 

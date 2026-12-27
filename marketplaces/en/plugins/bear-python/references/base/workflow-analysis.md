@@ -215,7 +215,7 @@ Before any modification:
 
 ## Associated Templates
 
-- `${CLAUDE_PLUGIN_ROOT}/templates/analysis.md` - Detailed analysis template
+- `analysis.md` - Detailed analysis template (Symfony stack only)
 - `${CLAUDE_PLUGIN_ROOT}/checklists/new-feature.md` - New feature checklist
 - `.claude/checklists/refactoring.md` - Refactoring checklist
 

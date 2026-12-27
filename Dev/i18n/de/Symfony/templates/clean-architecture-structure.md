@@ -5,8 +5,8 @@
 Ce document présente la structure **complète** des répertoires pour une migration vers Clean Architecture + DDD du projet Atoll Tourisme.
 
 > **Références:**
-> - `.claude/rules/02-architecture-clean-ddd.md` - Architecture globale
-> - `.claude/rules/13-ddd-patterns.md` - Patterns DDD détaillés
+> - `.claude/references/symfony/architecture.md` - Architecture globale
+> - `.claude/references/symfony/ddd-patterns.md` - Patterns DDD détaillés
 > - `.claude/examples/aggregate-examples.md` - Exemples d'Aggregates
 > - `.claude/examples/value-object-examples.md` - Exemples de Value Objects
 

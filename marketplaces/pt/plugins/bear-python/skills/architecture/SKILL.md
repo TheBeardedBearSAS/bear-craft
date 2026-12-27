@@ -7,4 +7,4 @@ description: Arquitetura Python - Clean Architecture e Hexagonal. Use when desig
 
 This skill provides guidelines and best practices.
 
-See ../../rules/02-architecture.md for detailed documentation.
+See ${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md for detailed documentation.

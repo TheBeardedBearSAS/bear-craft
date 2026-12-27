@@ -222,7 +222,7 @@ Générer un rapport exécutif structuré :
    🔧 Action : Migrer vers feature-based structure
    ⏱️  Effort : 1 semaine
    💥 Impact : Maintenabilité long terme
-   📚 Référence : rules/02-architecture.md
+   📚 Référence : ${CLAUDE_PLUGIN_ROOT}/references/react/architecture.md
 
 ═══════════════════════════════════════════════════
 📈 PLAN D'ACTION DÉTAILLÉ
@@ -310,13 +310,13 @@ Générer un rapport exécutif structuré :
 
 📖 Règles du projet :
    • ${CLAUDE_PLUGIN_ROOT}/references/base/workflow-analysis.md - Workflow de développement
-   • rules/02-architecture.md - Architecture React
-   • rules/03-coding-standards.md - Standards de code
+   • ${CLAUDE_PLUGIN_ROOT}/references/react/architecture.md - Architecture React
+   • ${CLAUDE_PLUGIN_ROOT}/references/react/coding-standards.md - Standards de code
    • ${CLAUDE_PLUGIN_ROOT}/references/base/solid-principles.md - Principes SOLID
    • ${CLAUDE_PLUGIN_ROOT}/references/base/kiss-dry-yagni.md - Simplicité et DRY
-   • rules/06-tooling.md - Outils et configuration
+   • ${CLAUDE_PLUGIN_ROOT}/references/react/tooling.md - Outils et configuration
    • ${CLAUDE_PLUGIN_ROOT}/references/base/testing.md - Stratégie de testing
-   • rules/08-quality-tools.md - Outils de qualité
+   • ${CLAUDE_PLUGIN_ROOT}/references/react/quality-tools.md - Outils de qualité
    • ${CLAUDE_PLUGIN_ROOT}/references/base/git-workflow.md - Git et CI/CD
    • ${CLAUDE_PLUGIN_ROOT}/references/base/documentation.md - Documentation
    • ${CLAUDE_PLUGIN_ROOT}/references/base/security.md - Sécurité

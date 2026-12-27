@@ -117,7 +117,7 @@ export const useCreateArticle = () => {
       queryClient.setQueryData(['article', newArticle.id], newArticle);
 
       // Navigate to new article
-      router.push(\`/article/\${newArticle.id}\`);
+      router.push(`/article/${newArticle.id}`);
     },
     onError: (error) => {
       console.error('Failed to create article:', error);
@@ -357,7 +357,7 @@ const CartScreen = () => {
   return (
     <View>
       <Text>Items: {itemCount}</Text>
-      <Text>Total: \${total}</Text>
+      <Text>Total: ${total}</Text>
     </View>
   );
 };

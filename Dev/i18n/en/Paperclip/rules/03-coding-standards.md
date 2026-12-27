@@ -47,7 +47,7 @@ Strict mode is **mandatory**. `tsconfig.base.json`:
 | Types / Interfaces | PascalCase | `AgentConfig`, `HeartbeatPayload` |
 | React components | PascalCase (file + symbol) | `OrgChart.tsx` exports `OrgChart` |
 | Functions / variables | camelCase | `reportCost`, `isApproved` |
-| Constants | UPPER_SNAKE_CASE | `DEFAULT_BUDGET_TOKENS`, `HEARTBEAT_INTERVAL_MS` |
+| Constants | UPPER_SNAKE_CASE | `DEFAULT_BUDGET_CENTS`, `HEARTBEAT_INTERVAL_MS` |
 | Env vars | UPPER_SNAKE_CASE, prefixed | `PAPERCLIP_DATABASE_URL`, `PAPERCLIP_SECRET_KEY` |
 | DB tables | snake_case plural | `activity_log`, `agent_registrations` |
 | Domain events | `PastTense` | `AgentHired`, `BudgetExceeded` |
@@ -82,14 +82,15 @@ Strict mode is **mandatory**. `tsconfig.base.json`:
 
 Two accepted styles — pick one per module and stay consistent:
 
-1. **Thrown `DomainError`** — preferred for server services.
+1. **Thrown `HttpError`** — what Paperclip server services use (`server/src/errors.ts`).
    ```ts
-   export class BudgetExceededError extends DomainError {
-     readonly code = 'BUDGET_EXCEEDED';
-     constructor(public readonly agentId: string, public readonly limit: number) {
-       super(`Agent ${agentId} exceeded budget (${limit} tokens)`);
-     }
-   }
+   import { conflict } from '../errors.js';
+
+   // A budget hard stop surfaces as HTTP 409, not as a dedicated error code
+   throw conflict(budgetBlock.reason, {
+     scopeType: budgetBlock.scopeType,
+     scopeId: budgetBlock.scopeId,
+   });
    ```
 
 2. **`Result<T, E>` type** — preferred for adapter code and edge paths where throwing crosses process boundaries.
@@ -115,7 +116,7 @@ Two accepted styles — pick one per module and stay consistent:
 ## Async
 
 - `async`/`await` only. No raw `.then()` chains.
-- All async boundaries that can fail return typed errors or throw `DomainError`.
+- All async boundaries that can fail return typed errors or throw `HttpError`.
 - No unhandled promises — always `await`, `.catch`, or `void` (with a comment if intentional).
 - Timeouts are explicit (`AbortController`); no indefinite waits.
 

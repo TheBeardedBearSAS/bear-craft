@@ -17,14 +17,13 @@ Validar a arquitetura de duas camadas (plano de controle + adaptadores) e limite
 
 ### 2. Módulos do plano de controle
 
-Sob `server/src/modules/` espere uma pasta por domínio (agents, approvals, costs, companies, goals, activity, secrets). Para cada módulo:
+As rotas HTTP ficam em `server/src/routes/` e os serviços em `server/src/services/`. Os módulos funcionais em `server/src/modules/<name>/` usam três camadas (`adapters → application → domain`, ver o README). Para cada módulo:
 
-- [ ] `routes.ts` — Apenas HTTP, chama serviços, sem acesso ao DB
-- [ ] `service.ts` — lógica de negócio, emite eventos de atividade
-- [ ] `repository.ts` — queries parametrizadas, sem regras de negócio
-- [ ] `types.ts` — re-exportado via `shared/`
-- [ ] `*.test.ts` colocados
-- [ ] Sem imports cruzando para internos de outro módulo (apenas via sua API de serviço)
+- [ ] `domain/` — regras puras: sem `drizzle-orm`, `@paperclipai/db`, serviços, rotas ou I/O do Node
+- [ ] `application/` — casos de uso e portas: sem cliente SQL, adaptador concreto ou helper de erro HTTP
+- [ ] `adapters/` — implementações das portas (Postgres, transações, processos)
+- [ ] Código externo importa apenas o `index.ts` do módulo
+- [ ] `pnpm check:module-boundaries` passa
 
 Marcar: qualquer rota que leia o DB diretamente, qualquer serviço que construa strings SQL, qualquer import cross-module contornando a camada de serviço.
 
@@ -45,7 +44,7 @@ Marcar: qualquer rota que leia o DB diretamente, qualquer serviço que construa 
 
 ### 4. Tipos compartilhados
 
-- [ ] `shared/types/` contém apenas declarações de tipo `.ts`
+- [ ] `packages/shared/src/types/` contém apenas declarações de tipo `.ts`
 - [ ] Sem código de runtime (sem funções, sem classes)
 - [ ] Sem imports de frameworks (React, Express, etc.)
 
@@ -56,11 +55,11 @@ Marcar: qualquer rota que leia o DB diretamente, qualquer serviço que construa 
 
 ### 6. Cobertura de log de atividades
 
-Grep para cada mutação de DB (`INSERT`, `UPDATE`, `DELETE` não em migrations/seeds). Cada uma deve estar adjacente a uma emissão de evento de atividade. Relate mutações sem um `activity.emit(...)` correspondente.
+Grep para cada mutação de DB (`INSERT`, `UPDATE`, `DELETE` não em migrations/seeds). Cada uma deve estar adjacente a uma emissão de evento de atividade. Relate mutações sem um `logActivity(...)` correspondente.
 
 ### 7. Spec OpenAPI
 
-- [ ] `server/src/api/openapi.yaml` (ou gerado) está commitado
+- [ ] `server/src/routes/openapi.ts` descreve as rotas (servido em `GET /api/openapi.json`)
 - [ ] Toda rota tem uma operação correspondente
 - [ ] Cliente API sincronizado com as rotas do servidor (tipos compartilhados via `@paperclipai/shared`)
 

@@ -25,7 +25,7 @@ Grep e relate:
 - [ ] `pnpm lint` sai com 0, zero avisos (se o seu projeto o definir)
 - [ ] `pnpm format --check` relata nenhum diff
 - [ ] Config ESLint usa `strict-type-checked`
-- [ ] As regras ESLint não-negociáveis de `rules/08-quality-tools.md` estão habilitadas
+- [ ] As regras ESLint não-negociáveis de `.claude/references/paperclip/quality-tools.md` estão habilitadas
 
 ### 4. Nomenclatura
 
@@ -54,8 +54,8 @@ Execute `eslint-plugin-sonarjs` (ou equivalente). Marque qualquer função com c
 
 ### 8. Modelagem de erros
 
-- [ ] Serviços de servidor lançam subclasses `DomainError`, não `Error` simples
-- [ ] Todo erro de domínio tem um campo `code` estável
+- [ ] Os serviços do servidor lançam os helpers de `HttpError` (`server/src/errors.ts`), não `Error` simples
+- [ ] Todo erro de domínio tem um campo `status` estável
 - [ ] Sem `throw` de strings ou literais
 
 ## Saída

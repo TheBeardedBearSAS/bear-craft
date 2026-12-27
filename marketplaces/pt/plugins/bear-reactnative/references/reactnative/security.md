@@ -68,7 +68,7 @@ export const secureMMKV = createMMKV({
 });
 
 // Uso
-secureMMKV.set('accessToken', token);
+secureMMKV.set('accessToken', accessToken);
 const token = secureMMKV.getString('accessToken');
 ```
 
@@ -164,7 +164,7 @@ export const tokenService = new TokenService();
 ```typescript
 // services/api/interceptors.ts
 import { tokenService } from '@/services/auth/token.service';
-import type { AxiosInstance, AxiosError } from 'axios';
+import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { router } from 'expo-router';
 
 export const setupInterceptors = (instance: AxiosInstance) => {
@@ -192,7 +192,9 @@ export const setupInterceptors = (instance: AxiosInstance) => {
   instance.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
-      const originalRequest = error.config;
+      const originalRequest = error.config as
+        | (InternalAxiosRequestConfig & { _retry?: boolean })
+        | undefined;
 
       // Token expirado, tentar renovar
       if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
@@ -291,7 +293,7 @@ const validateLogin = (data: unknown) => {
   } catch (error) {
     if (error instanceof z.ZodError) {
       // Lidar com erros de validação
-      console.error(error.errors);
+      console.error(error.issues);
     }
     throw error;
   }
@@ -429,25 +431,9 @@ const LoginScreen = () => {
 
 ## Ofuscação de Código
 
-### 1. react-native-obfuscating-transformer
+O `react-native-obfuscating-transformer` (1.0.0, 2022) não é mais mantido e quebra o bundle de um projeto atual (`Cannot find module 'babylon'`): não o adicione. O R8 vem ativado por padrão nas builds release de Android desde o Expo SDK 58. Ofuscação não é uma barreira de segurança: tudo o que vai no app pode ser lido.
 
-```bash
-npm install --save-dev react-native-obfuscating-transformer
-```
-
-### 2. metro.config.js
-
-```javascript
-const obfuscatingTransformer = require('react-native-obfuscating-transformer');
-
-module.exports = {
-  transformer: {
-    babelTransformerPath: obfuscatingTransformer,
-  },
-};
-```
-
-### 3. O Que Ofuscar
+### O Que Ofuscar
 
 ```typescript
 // ✅ Ofuscar
@@ -479,17 +465,15 @@ EXPO_PUBLIC_ENVIRONMENT=development
 ### 2. EAS Secrets
 
 ```bash
-# Definir segredo
-eas secret:create --name API_KEY --value "your-secret-key" --type string
+# Tudo o que está em `extra` ou `EXPO_PUBLIC_*` vai dentro do app e pode ser lido: mantenha os segredos de API no seu servidor
+eas env:set production --name SENTRY_AUTH_TOKEN --value "..." --visibility secret
+eas env:list production
 
-# Listar segredos
-eas secret:list
-
-# Usar em app.config.ts
+# app.config.ts
 export default {
   expo: {
     extra: {
-      apiKey: process.env.API_KEY,
+      apiUrl: process.env.API_URL, // public
     },
   },
 };
@@ -503,7 +487,6 @@ import Constants from 'expo-constants';
 
 export const ENV = {
   API_URL: Constants.expoConfig?.extra?.apiUrl || 'https://api.example.com',
-  API_KEY: Constants.expoConfig?.extra?.apiKey,
   ENVIRONMENT: Constants.expoConfig?.extra?.environment || 'production',
 };
 
@@ -657,7 +640,7 @@ const handleDeepLink = (url: string) => {
 - [ ] Sem segredos fixos no código
 
 ### Pré-Produção
-- [ ] Ofuscação de código habilitada
+- [ ] R8 ativado nas builds release de Android
 - [ ] Certificate pinning (se necessário)
 - [ ] Prevenção de screenshots (se necessário)
 - [ ] EAS Secrets configurado
@@ -705,6 +688,10 @@ fetch('http://api.example.com/data'); // HTTP!
 fetch('https://api.example.com/data'); // HTTPS
 // + Certificate pinning para segurança extra
 ```
+
+### 4. CVE-2025-11953: React Native CLI (crítica)
+
+`@react-native-community/cli` e `cli-server-api` iniciam um servidor de desenvolvimento Metro que escuta em interfaces externas e permite injeção de comandos do sistema sem autenticação (CVSS 9.8). Atualize para 20.0.0+ (ou 19.1.2 / 18.0.1 nas linhas antigas); verifique com `npm ls @react-native-community/cli-server-api`. [GHSA-399j-vxmf-hjvr](https://github.com/advisories/GHSA-399j-vxmf-hjvr)
 
 ---
 

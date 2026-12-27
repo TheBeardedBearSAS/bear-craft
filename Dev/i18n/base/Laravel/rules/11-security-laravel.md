@@ -2,7 +2,7 @@
 
 ## OWASP Top 10 Protection
 
-### A01:2021 - Broken Access Control
+### A01:2025 - Broken Access Control (includes SSRF)
 
 ```php
 <?php
@@ -59,7 +59,129 @@ Route::middleware(['auth', 'can:access-admin-panel'])
     });
 ```
 
-### A02:2021 - Cryptographic Failures
+#### SSRF — Server-Side Request Forgery (part of A01:2025)
+
+```php
+<?php
+// Validate and restrict URLs
+class WebhookRequest extends FormRequest
+{
+    public function rules(): array
+    {
+        return [
+            'url' => [
+                'required',
+                'url',
+                function ($attribute, $value, $fail) {
+                    $parsed = parse_url($value);
+
+                    // Block internal networks
+                    $blockedHosts = ['localhost', '127.0.0.1', '0.0.0.0'];
+                    if (in_array($parsed['host'] ?? '', $blockedHosts)) {
+                        $fail('Internal URLs are not allowed.');
+                    }
+
+                    // Only allow HTTPS
+                    if (($parsed['scheme'] ?? '') !== 'https') {
+                        $fail('Only HTTPS URLs are allowed.');
+                    }
+
+                    // Check for private IP ranges
+                    $ip = gethostbyname($parsed['host'] ?? '');
+                    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+                        $fail('URLs pointing to private networks are not allowed.');
+                    }
+                },
+            ],
+        ];
+    }
+}
+
+// Use allowlist for external services
+$allowedDomains = config('services.allowed_webhook_domains');
+
+if (!in_array(parse_url($url, PHP_URL_HOST), $allowedDomains)) {
+    throw new InvalidArgumentException('Domain not allowed');
+}
+```
+
+### A02:2025 - Security Misconfiguration
+
+```php
+<?php
+// .env configuration for production
+// APP_ENV=production
+// APP_DEBUG=false
+// APP_KEY=base64:your-secure-key-here
+
+// config/app.php
+return [
+    'debug' => env('APP_DEBUG', false),
+    'env' => env('APP_ENV', 'production'),
+];
+
+// Disable unnecessary features in production
+// config/debugbar.php
+return [
+    'enabled' => env('DEBUGBAR_ENABLED', false),
+];
+
+// Secure headers middleware
+class SecureHeaders
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $response = $next($request);
+
+        // X-XSS-Protection est déprécié — s'appuyer sur CSP Level 3
+        return $response
+            ->header('X-Content-Type-Options', 'nosniff')
+            ->header('X-Frame-Options', 'DENY')
+            ->header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests")
+            ->header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload')
+            ->header('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->header('Permissions-Policy', 'geolocation=(), microphone=(), camera=()')
+            ->header('Cross-Origin-Opener-Policy', 'same-origin')
+            ->header('Cross-Origin-Embedder-Policy', 'require-corp')
+            ->header('Cross-Origin-Resource-Policy', 'same-origin');
+    }
+}
+
+// Register in bootstrap/app.php
+->withMiddleware(function (Middleware $middleware) {
+    $middleware->append(SecureHeaders::class);
+})
+```
+
+### A03:2025 - Software Supply Chain Failures
+
+```bash
+# Regular security audits
+composer audit
+
+# Update dependencies regularly
+composer update --with-all-dependencies
+
+# Check for security advisories
+composer outdated --direct
+```
+
+> **Security floor:** `laravel/framework` >= 13.46.0 (12.x: >= 12.77.0). 13.44.1 / 12.74.0 fix CVE-2026-142610 (high, numeric validation DoS); 13.45.0 / 12.75.0 fix the `distinct` rule advisories (GHSA-jrc9-gpx2-4p3r, GHSA-c7rh-m4h3-jw44, GHSA-w89r-9vfr-qfrm); 13.45.0 also fixes IP spoofing with wildcard trusted proxies (GHSA-hr84-34m6-4g4j); 13.46.0 / 12.76.0 fix four advisories published 2026-12-09: unvalidated `X-Forwarded-Prefix` from trusted proxies (URL injection in generated URLs and password-reset links: GHSA-584h-q53v-xhgf, GHSA-mgcq-m6gm-6rf9), unescaped Vite tag attributes (HTML injection: GHSA-ghf7-h74p-xxrm) and memory exhaustion in validation messages with wildcard keys (GHSA-95r9-r7qm-3h5q), and operator injection in the two-argument form of `whereRelation()`, `wherePivot()` and `whereNot()` (GHSA-4829-mfp9-g3rr) is fixed in 13.46.0 / 12.77.0, hence the 12.x floor. Source: https://github.com/laravel/framework/security/advisories
+>
+> Also check the ecosystem packages: `laravel/fortify` >= 1.45.0, `laravel/mcp` >= 1.2.1, `laravel/boost` >= 2.5.5, `livewire/livewire` >= 4.4.9 (3.x: >= 3.8.12), `laravel/ai` >= 1.3.0, `spatie/laravel-medialibrary` >= 11.23.15 (arbitrary file read, GHSA-3f3j-v7xc-j26j).
+
+```json
+// composer.json - Pin versions and use version constraints
+{
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^13.46",
+        "laravel/sanctum": "^4.0"
+    }
+}
+```
+
+### A04:2025 - Cryptographic Failures
 
 ```php
 <?php
@@ -95,7 +217,7 @@ if (Hash::check($plainPassword, $hashedPassword)) {
 // GOOD: Use a payment processor that handles card data
 ```
 
-### A03:2021 - Injection
+### A05:2025 - Injection
 
 ```php
 <?php
@@ -126,7 +248,7 @@ $process->run();
 // shell_exec("ls -la $directory");
 ```
 
-### A04:2021 - Insecure Design
+### A06:2025 - Insecure Design
 
 ```php
 <?php
@@ -178,81 +300,7 @@ public function placeOrder(Order $order): void
 }
 ```
 
-### A05:2021 - Security Misconfiguration
-
-```php
-<?php
-// .env configuration for production
-// APP_ENV=production
-// APP_DEBUG=false
-// APP_KEY=base64:your-secure-key-here
-
-// config/app.php
-return [
-    'debug' => env('APP_DEBUG', false),
-    'env' => env('APP_ENV', 'production'),
-];
-
-// Disable unnecessary features in production
-// config/debugbar.php
-return [
-    'enabled' => env('DEBUGBAR_ENABLED', false),
-];
-
-// Secure headers middleware
-class SecureHeaders
-{
-    public function handle(Request $request, Closure $next): Response
-    {
-        $response = $next($request);
-
-        // X-XSS-Protection est déprécié — s'appuyer sur CSP Level 3
-        return $response
-            ->header('X-Content-Type-Options', 'nosniff')
-            ->header('X-Frame-Options', 'DENY')
-            ->header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests")
-            ->header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload')
-            ->header('Referrer-Policy', 'strict-origin-when-cross-origin')
-            ->header('Permissions-Policy', 'geolocation=(), microphone=(), camera=()')
-            ->header('Cross-Origin-Opener-Policy', 'same-origin')
-            ->header('Cross-Origin-Embedder-Policy', 'require-corp')
-            ->header('Cross-Origin-Resource-Policy', 'same-origin');
-    }
-}
-
-// Register in bootstrap/app.php
-->withMiddleware(function (Middleware $middleware) {
-    $middleware->append(SecureHeaders::class);
-})
-```
-
-### A06:2021 - Vulnerable Components
-
-```bash
-# Regular security audits
-composer audit
-
-# Update dependencies regularly
-composer update --with-all-dependencies
-
-# Check for security advisories
-composer outdated --direct
-```
-
-> **Security floor:** `laravel/framework` >= 13.46.0 (12.x: >= 12.77.0). 13.44.1 / 12.74.0 fix CVE-2026-142610 (high, numeric validation DoS); 13.45.0 / 12.75.0 fix the `distinct` rule advisories (GHSA-jrc9-gpx2-4p3r, GHSA-c7rh-m4h3-jw44, GHSA-w89r-9vfr-qfrm); 13.45.0 also fixes IP spoofing with wildcard trusted proxies (GHSA-hr84-34m6-4g4j); 13.46.0 / 12.76.0 fix four advisories published 2026-12-09: unvalidated `X-Forwarded-Prefix` from trusted proxies (URL injection in generated URLs and password-reset links: GHSA-584h-q53v-xhgf, GHSA-mgcq-m6gm-6rf9), unescaped Vite tag attributes (HTML injection: GHSA-ghf7-h74p-xxrm) and memory exhaustion in validation messages with wildcard keys (GHSA-95r9-r7qm-3h5q), and operator injection in the two-argument form of `whereRelation()`, `wherePivot()` and `whereNot()` (GHSA-4829-mfp9-g3rr) is fixed in 13.46.0 / 12.77.0, hence the 12.x floor. Source: https://github.com/laravel/framework/security/advisories
-
-```json
-// composer.json - Pin versions and use version constraints
-{
-    "require": {
-        "php": "^8.3",
-        "laravel/framework": "^13.46",
-        "laravel/sanctum": "^4.0"
-    }
-}
-```
-
-### A07:2021 - Authentication Failures
+### A07:2025 - Authentication Failures
 
 ```php
 <?php
@@ -300,7 +348,7 @@ use Laravel\Fortify\Features;
 ],
 ```
 
-### A08:2021 - Software and Data Integrity
+### A08:2025 - Software or Data Integrity Failures
 
 ```php
 <?php
@@ -337,7 +385,7 @@ public function download(Request $request, string $file)
         crossorigin="anonymous"></script>
 ```
 
-### A09:2021 - Security Logging and Monitoring
+### A09:2025 - Security Logging and Alerting Failures
 
 ```php
 <?php
@@ -379,8 +427,9 @@ class AuthController extends Controller
 }
 
 // Activity logging with Spatie
-use Spatie\Activitylog\Traits\LogsActivity;
-use Spatie\Activitylog\LogOptions;
+// activitylog 5 (PHP 8.4+). v4: Traits\LogsActivity, LogOptions, dontSubmitEmptyLogs()
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Order extends Model
 {
@@ -391,55 +440,42 @@ class Order extends Model
         return LogOptions::defaults()
             ->logOnly(['status', 'total_amount'])
             ->logOnlyDirty()
-            ->dontSubmitEmptyLogs();
+            ->dontLogEmptyChanges();
     }
 }
 ```
 
-### A10:2021 - Server-Side Request Forgery (SSRF)
+### A10:2025 - Mishandling of Exceptional Conditions
 
 ```php
 <?php
-// Validate and restrict URLs
-class WebhookRequest extends FormRequest
-{
-    public function rules(): array
-    {
-        return [
-            'url' => [
-                'required',
-                'url',
-                function ($attribute, $value, $fail) {
-                    $parsed = parse_url($value);
+// bootstrap/app.php — never expose stack traces in production (APP_DEBUG=false)
+// Since Laravel 11, app/Exceptions/Handler.php is no longer used
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
-                    // Block internal networks
-                    $blockedHosts = ['localhost', '127.0.0.1', '0.0.0.0'];
-                    if (in_array($parsed['host'] ?? '', $blockedHosts)) {
-                        $fail('Internal URLs are not allowed.');
-                    }
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(web: __DIR__.'/../routes/web.php', api: __DIR__.'/../routes/api.php')
+    ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->render(function (Throwable $e, Request $request) {
+            // 401, 403, 404, 422... keep their default rendering
+            if (! $request->expectsJson()
+                || $e instanceof HttpExceptionInterface
+                || $e instanceof AuthenticationException
+                || $e instanceof HttpResponseException
+                || $e instanceof ValidationException) {
+                return null;
+            }
 
-                    // Only allow HTTPS
-                    if (($parsed['scheme'] ?? '') !== 'https') {
-                        $fail('Only HTTPS URLs are allowed.');
-                    }
-
-                    // Check for private IP ranges
-                    $ip = gethostbyname($parsed['host'] ?? '');
-                    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
-                        $fail('URLs pointing to private networks are not allowed.');
-                    }
-                },
-            ],
-        ];
-    }
-}
-
-// Use allowlist for external services
-$allowedDomains = config('services.allowed_webhook_domains');
-
-if (!in_array(parse_url($url, PHP_URL_HOST), $allowedDomains)) {
-    throw new InvalidArgumentException('Domain not allowed');
-}
+            // Laravel already logs the full exception server side
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+        });
+    })->create();
 ```
 
 ## Authentication Best Practices

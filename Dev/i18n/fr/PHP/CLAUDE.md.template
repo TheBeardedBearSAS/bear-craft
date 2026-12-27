@@ -35,7 +35,7 @@ src/
 - **Infrastructure**: Implementations techniques
 - **Presentation**: Adaptateur HTTP
 
-Voir `rules/02-architecture.md` pour les patterns.
+Voir `.claude/references/php/architecture.md` pour les patterns.
 
 ### Regles critiques
 
@@ -81,8 +81,8 @@ composer quality                    # Full check
 | Contexte | Fichier |
 |----------|---------|
 | Workflow | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/php/architecture.md` |
+| Standards | `.claude/references/php/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Securite | `rules/11-security.md` |

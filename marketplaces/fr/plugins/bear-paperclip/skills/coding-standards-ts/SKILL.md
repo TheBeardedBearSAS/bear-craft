@@ -7,4 +7,4 @@ description: Standards TypeScript Paperclip (strict, no any). À utiliser pour �
 
 Node 24.11+, TypeScript strict + `noUncheckedIndexedAccess`, workspaces pnpm 9.15+, fichiers en kebab-case, types en PascalCase, variables en camelCase, pas d'`any`, logs structurés avec redaction.
 
-Voir ../../rules/03-coding-standards.md pour la documentation détaillée.
+Voir ${CLAUDE_PLUGIN_ROOT}/references/paperclip/coding-standards.md pour la documentation détaillée.

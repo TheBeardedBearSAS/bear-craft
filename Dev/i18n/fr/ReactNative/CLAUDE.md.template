@@ -34,7 +34,7 @@ src/
 - **Domain (Business)**: types/, utils/
 - **Data (Services)**: services/
 
-Voir `rules/02-architecture.md` pour les patterns.
+Voir `.claude/references/reactnative/architecture.md` pour les patterns.
 
 ### Regles critiques
 
@@ -92,14 +92,14 @@ eas update --branch production                   # OTA Update
 | Contexte | Fichier |
 |----------|---------|
 | Workflow | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/reactnative/architecture.md` |
+| Standards | `.claude/references/reactnative/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| State | `rules/13-state-management.md` |
-| Navigation | `rules/14-navigation.md` |
+| State | `.claude/references/reactnative/state-management.md` |
+| Navigation | `.claude/references/reactnative/navigation.md` |
 | Securite | `rules/11-security.md` |
-| Performance | `rules/12-performance.md` |
+| Performance | `.claude/references/reactnative/performance.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Specificites du projet

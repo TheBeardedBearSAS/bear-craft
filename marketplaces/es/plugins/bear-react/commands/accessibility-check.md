@@ -33,7 +33,7 @@ npm run dev
 
 ```bash
 # Verificar reglas de accesibilidad
-npx eslint . --ext .tsx,.ts --config .eslintrc.cjs --plugin jsx-a11y
+npx eslint .
 ```
 
 ### 3. Lighthouse Accessibility Audit
@@ -300,7 +300,7 @@ echo "🔍 Iniciando auditoría de accesibilidad..."
 
 # 1. Verificar ESLint jsx-a11y
 echo "\n📋 Verificando reglas ESLint..."
-npx eslint . --ext .tsx,.ts
+npx eslint .
 
 # 2. Ejecutar tests de accesibilidad
 echo "\n🧪 Ejecutando tests..."

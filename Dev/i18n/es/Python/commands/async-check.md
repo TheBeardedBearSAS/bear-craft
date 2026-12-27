@@ -55,9 +55,30 @@ async def fetch_data(url: str) -> dict:
 # Verificar:
 - [ ] async with para gestores de contexto
 - [ ] await para operaciones async
-- [ ] asyncio.gather() para tareas concurrentes
+- [ ] asyncio.TaskGroup para tareas concurrentes (gather() si se esperan fallos parciales)
 - [ ] Manejo apropiado de errores con try/except
 ```
+
+#### asyncio: TaskGroup y obsolescencias
+
+Preferir `asyncio.TaskGroup` (3.11+) a `asyncio.gather()` cuando el fallo de una tarea deba cancelar las demás; los errores llegan en un `ExceptionGroup`. Python 3.15 añade `TaskGroup.cancel()` para terminar un grupo antes de tiempo.
+
+```python
+import asyncio
+
+
+async def fetch(i: int) -> int:
+    await asyncio.sleep(0)
+    return i
+
+
+async def fetch_all(ids: list[int]) -> list[int]:
+    async with asyncio.TaskGroup() as tg:
+        tasks = [tg.create_task(fetch(i)) for i in ids]
+    return [task.result() for task in tasks]
+```
+
+Obsoletos desde 3.14, eliminación en 3.16: `asyncio.iscoroutinefunction()` (usar `inspect.iscoroutinefunction()`) y el sistema de políticas del bucle de eventos, incluidas `get_event_loop_policy()` / `set_event_loop_policy()` (usar `asyncio.run(main(), loop_factory=...)` o `asyncio.Runner`). Desde 3.14, `asyncio.get_event_loop()` lanza `RuntimeError` si no hay bucle actual. Fuente: https://docs.python.org/3.15/deprecations/pending-removal-in-3.16.html
 
 ### Paso 4: Generar Reporte
 
@@ -83,6 +104,6 @@ PROBLEMAS DETECTADOS:
 
 RECOMENDACIONES:
 - Reemplazar llamadas bloqueantes con alternativas async
-- Usar asyncio.gather() para operaciones concurrentes
+- Usar asyncio.TaskGroup para operaciones concurrentes
 - Agregar manejo apropiado de timeout
 ```

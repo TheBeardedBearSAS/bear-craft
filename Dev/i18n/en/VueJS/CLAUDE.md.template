@@ -27,7 +27,7 @@ src/
 - **Components**: Multi-word, PascalCase
 - **Composables**: `use` prefix for reusable logic
 
-See `rules/02-architecture.md` for complete patterns.
+See `.claude/references/vuejs/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
@@ -64,10 +64,9 @@ pnpm lint && pnpm type-check && pnpm test
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| TypeScript | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/vuejs/architecture.md` |
+| TypeScript | `.claude/references/vuejs/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| State Management | `rules/06-state-management.md` |
 | Testing | `rules/07-testing.md` |
 
 <!-- PROJECT-SPECIFIC-START -->

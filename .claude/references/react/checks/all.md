@@ -218,7 +218,7 @@ Générer un rapport exécutif structuré :
    🔧 Action : Migrer vers feature-based structure
    ⏱️  Effort : 1 semaine
    💥 Impact : Maintenabilité long terme
-   📚 Référence : rules/02-architecture.md
+   📚 Référence : .claude/references/react/architecture.md
 
 ═══════════════════════════════════════════════════
 📈 PLAN D'ACTION DÉTAILLÉ
@@ -306,13 +306,13 @@ Générer un rapport exécutif structuré :
 
 📖 Règles du projet :
    • rules/01-workflow-analysis.md - Workflow de développement
-   • rules/02-architecture.md - Architecture React
-   • rules/03-coding-standards.md - Standards de code
+   • .claude/references/react/architecture.md - Architecture React
+   • .claude/references/react/coding-standards.md - Standards de code
    • rules/04-solid-principles.md - Principes SOLID
    • rules/05-kiss-dry-yagni.md - Simplicité et DRY
-   • rules/06-tooling.md - Outils et configuration
+   • .claude/references/react/tooling.md - Outils et configuration
    • rules/07-testing.md - Stratégie de testing
-   • rules/08-quality-tools.md - Outils de qualité
+   • .claude/references/react/quality-tools.md - Outils de qualité
    • rules/09-git-workflow.md - Git et CI/CD
    • rules/10-documentation.md - Documentation
    • rules/11-security.md - Sécurité

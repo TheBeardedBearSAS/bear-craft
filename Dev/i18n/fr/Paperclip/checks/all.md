@@ -23,7 +23,7 @@ Critères évalués :
 - Séparation à deux couches (plan de contrôle vs adaptateurs) — 6 pts
 - Frontières de modules sous `server/src/modules/` — 5 pts
 - Pas de logique de gouvernance dans les adaptateurs — 6 pts
-- Forme de `shared/types` (types purs, pas de runtime) — 3 pts
+- Forme de `packages/shared/src/types` (types purs, pas de runtime) — 3 pts
 - Journal d'activité émis à chaque mutation — 3 pts
 - La spec OpenAPI couvre chaque route — 2 pts
 
@@ -45,7 +45,7 @@ Invoquer `/bear-paperclip:check testing`.
 
 Critères évalués :
 - Couverture ≥ 80% (lignes, fonctions, instructions) — 6 pts
-- Les tests de contrat d'adaptateur passent pour chaque adaptateur fourni — 6 pts
+- Les tests passent pour chaque adaptateur livré — 6 pts
 - Les tests d'intégration touchent un vrai PostgreSQL — 4 pts
 - Pas de `.only` / `.skip` dans main — 2 pts
 - Factories utilisées plutôt que fixtures — 2 pts
@@ -55,7 +55,7 @@ Critères évalués :
 Invoquer `/bear-paperclip:check security`.
 
 Critères évalués :
-- Tous les endpoints scopés par tenant via `companyId` de la session — 4 pts
+- Tous les endpoints scopés par `companyId` avec `assertCompanyAccess` — 4 pts
 - Secrets chiffrés au repos, masqués dans les logs — 4 pts
 - Barrières d'approbation côté serveur uniquement, événements append-only — 3 pts
 - Budgets = limites strictes (appliquées dans les tests) — 3 pts

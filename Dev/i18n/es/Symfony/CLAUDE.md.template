@@ -31,7 +31,7 @@ src/
 - **Application**: Casos de uso que orquestan el dominio
 - **Infrastructure**: Implementaciones tecnicas
 
-Ver `rules/02-architecture-clean-ddd.md` para patrones detallados.
+Ver `.claude/references/symfony/architecture.md` para patrones detallados.
 
 ### Reglas criticas
 
@@ -72,14 +72,14 @@ make hadolint          # Lint Dockerfiles
 | Contexto | Archivo |
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture-clean-ddd.md` |
-| Estandares codigo | `rules/03-coding-standards.md` |
+| Arquitectura | `.claude/references/symfony/architecture.md` |
+| Estandares codigo | `.claude/references/symfony/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | KISS/DRY/YAGNI | `rules/05-kiss-dry-yagni.md` |
-| Docker | `rules/06-docker-hadolint.md` |
-| Tests | `rules/07-testing-tdd-bdd.md` |
+| Docker | `.claude/references/symfony/docker.md` |
+| Tests | `.claude/references/symfony/testing.md` |
 | Git | `rules/09-git-workflow.md` |
-| Seguridad | `rules/11-security-rgpd.md` |
+| Seguridad | `.claude/references/symfony/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades del proyecto

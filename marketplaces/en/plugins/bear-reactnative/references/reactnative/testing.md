@@ -19,7 +19,7 @@ Les tests garantissent la qualité et la stabilité de l'application React Nativ
 
 ### Default preset: `@react-native/jest-preset`
 
-Since React Native 0.73, the official Jest preset ships in the dedicated `@react-native/jest-preset` package (extracted from `react-native`). It becomes **mandatory** in 0.85 and natively supports the New Architecture and Hermes.
+Since React Native 0.85, the official Jest preset ships in the dedicated `@react-native/jest-preset` package (extracted from `react-native`). It natively supports the New Architecture and Hermes.
 
 ```bash
 # Install (React Native 0.85+)
@@ -50,6 +50,8 @@ module.exports = {
 
 > **Expo managed workflow projects:** use `jest-expo` instead of `@react-native/jest-preset`. `jest-expo` handles Expo transforms and remains the recommended preset for Expo SDK 52+.
 >
+> Install it together with `@react-native/jest-preset` (a `jest-expo` peer dependency): `npx expo install jest-expo jest @react-native/jest-preset -- --save-dev`.
+>
 > ```javascript
 > // jest.config.js — Expo managed workflow
 > module.exports = {
@@ -69,10 +71,6 @@ module.exports = {
 
 // Mock expo modules
 jest.mock('expo-font');
-jest.mock('expo-asset');
-
-// Mock react-native modules
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 ```
 
 ---

@@ -29,7 +29,7 @@ src/
 - **Application** layer: Use case orchestration
 - **Infrastructure** layer: Framework/database specifics
 
-See `rules/02-architecture.md` for complete patterns.
+See `.claude/references/php/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
@@ -68,11 +68,11 @@ vendor/bin/phpunit --coverage-html cov  # Tests + coverage
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| PHP Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/php/architecture.md` |
+| PHP Standards | `.claude/references/php/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testing | `rules/07-testing.md` |
-| Quality | `rules/08-quality-tools.md` |
+| Quality | `.claude/references/php/quality-tools.md` |
 | Security | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->

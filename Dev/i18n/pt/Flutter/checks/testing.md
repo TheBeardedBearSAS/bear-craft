@@ -17,7 +17,7 @@ Você é um especialista Flutter responsável por auditar a estratégia e a cobe
 - [ ] Localizar a pasta `/test/` e sua estrutura
 - [ ] Verificar as dependências de teste em `pubspec.yaml` (flutter_test, mockito, bloc_test)
 - [ ] Referenciar as regras de `.claude/references/base/testing.md`
-- [ ] Referenciar as ferramentas de `/rules/08-quality-tools.md`
+- [ ] Referenciar as ferramentas de `/.claude/references/flutter/quality-tools.md`
 - [ ] Verificar a configuração de cobertura
 
 ### Etapa 2 : Verificações de Testes (25 pontos)
@@ -60,7 +60,7 @@ Você é um especialista Flutter responsável por auditar a estratégia e a cobe
 #### 2.4 Mocks e fixtures (4 pontos)
 - [ ] **Mocks limpos** gerados com mockito/mocktail (0-2 pts)
   - Arquivos `*.mocks.dart` atualizados
-  - Comando : `flutter pub run build_runner build`
+  - Comando : `dart run build_runner build`
 - [ ] **Fixtures/test data** organizados (0-2 pts)
   - Pasta `/test/fixtures/` com JSON, dados de teste
   - Reutilizáveis entre testes

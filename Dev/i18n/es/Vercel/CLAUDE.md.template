@@ -32,7 +32,7 @@ project-root/
 - **Cron Jobs**: Functions programadas en `api/cron/**` declaradas en el bloque `crons` de `vercel.json`, protegidas por un secreto compartido
 - **Storage**: Blob nativo; Postgres/KV vía Marketplace (Neon/Upstash) — nunca los paquetes deprecados `@vercel/kv`/`@vercel/postgres`
 
-Ver `rules/02-architecture.md` para patrones completos.
+Ver `.claude/references/vercel/architecture.md` para patrones completos.
 
 ### Reglas Críticas
 | Regla | Motivo |

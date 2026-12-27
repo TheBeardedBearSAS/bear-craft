@@ -16,7 +16,7 @@ Du bist ein Flutter-Experte, der beauftragt ist, die Codequalität gemäß Effec
 
 - [ ] Alle Dart-Dateien des Projekts identifizieren
 - [ ] Datei `analysis_options.yaml` analysieren
-- [ ] Regeln aus `/rules/03-coding-standards.md` referenzieren
+- [ ] Regeln aus `/.claude/references/flutter/coding-standards.md` referenzieren
 - [ ] Prinzipien aus `.claude/references/base/kiss-dry-yagni.md` referenzieren
 - [ ] Linter-Konfiguration prüfen
 

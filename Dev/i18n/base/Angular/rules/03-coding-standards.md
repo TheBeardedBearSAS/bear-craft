@@ -48,72 +48,66 @@
 ### Installation
 
 ```bash
-ng add @angular-eslint/schematics
-npm install -D eslint-plugin-rxjs eslint-plugin-ngrx
+ng add angular-eslint
+npm install -D @ngrx/eslint-plugin eslint-plugin-rxjs-x
 ```
+
+`eslint-plugin-rxjs` only supports ESLint 8 and `eslint-plugin-ngrx` is deprecated: use `eslint-plugin-rxjs-x` and `@ngrx/eslint-plugin`.
 
 ### eslint.config.js (Flat Config)
 
 ```javascript
-import angular from '@angular-eslint/eslint-plugin';
-import angularTemplate from '@angular-eslint/eslint-plugin-template';
-import typescript from '@typescript-eslint/eslint-plugin';
-import parser from '@typescript-eslint/parser';
-import templateParser from '@angular-eslint/template-parser';
+// eslint.config.js (ESLint 10)
+// @ts-check
+const eslint = require('@eslint/js');
+const { defineConfig } = require('eslint/config');
+const tseslint = require('typescript-eslint');
+const angular = require('angular-eslint');
+const ngrx = require('@ngrx/eslint-plugin'); // only if the project uses NgRx
+const rxjsX = require('eslint-plugin-rxjs-x').default;
 
-export default [
+module.exports = defineConfig([
   {
     files: ['**/*.ts'],
-    languageOptions: {
-      parser,
-      parserOptions: {
-        project: './tsconfig.json'
-      }
-    },
-    plugins: {
-      '@typescript-eslint': typescript,
-      '@angular-eslint': angular
-    },
+    languageOptions: { parserOptions: { projectService: true } },
+    extends: [
+      eslint.configs.recommended,
+      tseslint.configs.recommended,
+      angular.configs.tsRecommended, // prefer-on-push, prefer-standalone, prefer-inject...
+      ngrx.configs.signals,
+      rxjsX.configs.recommended
+    ],
+    processor: angular.processInlineTemplates,
     rules: {
-      // TypeScript
       '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/explicit-function-return-type': 'warn',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      '@typescript-eslint/prefer-readonly': 'error',
-
-      // Angular
-      '@angular-eslint/component-class-suffix': 'error',
-      '@angular-eslint/directive-class-suffix': 'error',
-      '@angular-eslint/no-input-rename': 'error',
-      '@angular-eslint/no-output-rename': 'error',
-      '@angular-eslint/use-lifecycle-interface': 'error',
-      '@angular-eslint/prefer-on-push-component-change-detection': 'error',
-      '@angular-eslint/prefer-standalone': 'error'
+      '@typescript-eslint/prefer-readonly': 'error'
     }
   },
   {
     files: ['**/*.html'],
-    languageOptions: {
-      parser: templateParser
-    },
-    plugins: {
-      '@angular-eslint/template': angularTemplate
-    },
+    extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {
       '@angular-eslint/template/button-has-type': 'error',
-      '@angular-eslint/template/no-negated-async': 'error',
-      '@angular-eslint/template/use-track-by-function': 'error',
       '@angular-eslint/template/prefer-control-flow': 'error'
     }
   }
-];
+]);
 ```
 
 ## Naming Conventions
 
 ### 1. Files
 
+The [style guide](https://angular.dev/style-guide) does not ask for type suffixes, and since Angular 20 the CLI generates `user-profile.ts` (class `UserProfile`). Both conventions are valid and the project's consistency wins: keep suffixes where the project already uses them (`ng g component x --type=component`, `ng g service x --type=service`), and do not mix.
+
 ```
+✅ Without suffix (CLI default, new projects)
+- user-profile.ts / .html / .scss / .spec.ts
+- user-store.ts, auth-guard.ts, auth-interceptor.ts, date-format-pipe.ts
+
+With suffixes (existing convention):
+
 ✅ Components: kebab-case with suffix
 - user-profile.component.ts
 - user-profile.component.html
@@ -153,6 +147,7 @@ export default [
 ### 2. Classes and Decorators
 
 ```typescript
+// The class suffixes below apply to projects using suffixes; otherwise: UserProfile, UserService...
 // ✅ Components: PascalCase + Component suffix
 @Component({ selector: 'app-user-profile' })
 export class UserProfileComponent {}
@@ -168,11 +163,11 @@ export const authGuard: CanActivateFn = () => {};
 export const authInterceptor: HttpInterceptorFn = (req, next) => {};
 
 // ✅ Pipes: PascalCase + Pipe suffix
-@Pipe({ name: 'dateFormat', standalone: true })
+@Pipe({ name: 'dateFormat' })
 export class DateFormatPipe implements PipeTransform {}
 
 // ✅ Directives: PascalCase + Directive suffix
-@Directive({ selector: '[appHighlight]', standalone: true })
+@Directive({ selector: '[appHighlight]' })
 export class HighlightDirective {}
 ```
 
@@ -229,7 +224,7 @@ onFormSubmit(event: SubmitEvent) {}
 
 ```typescript
 // user-profile.component.ts
-import { Component, ChangeDetectionStrategy, Input, Output, EventEmitter, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, inject, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
@@ -240,7 +235,6 @@ import type { User } from '@core/models/user.model';
 
 @Component({
   selector: 'app-user-profile',
-  standalone: true,
   imports: [CommonModule, RouterModule, ButtonComponent],
   templateUrl: './user-profile.component.html',
   styleUrl: './user-profile.component.scss',
@@ -250,19 +244,19 @@ export class UserProfileComponent {
   // 1. Dependency injection
   private readonly userService = inject(UserService);
 
-  // 2. Inputs (signals preferred)
-  @Input({ required: true }) user!: User;
-  @Input() showActions = true;
+  // 2. Inputs (signal inputs)
+  readonly user = input.required<User>();
+  readonly showActions = input(true);
 
   // 3. Outputs
-  @Output() userUpdated = new EventEmitter<User>();
+  readonly userUpdated = output<User>();
 
   // 4. Internal state (signals)
   protected readonly isEditing = signal(false);
 
   // 5. Computed values
   protected readonly fullName = computed(() =>
-    `${this.user.firstName} ${this.user.lastName}`
+    `${this.user().firstName} ${this.user().lastName}`
   );
 
   // 6. Lifecycle hooks
@@ -276,7 +270,7 @@ export class UserProfileComponent {
   }
 
   onSave(): void {
-    this.userService.updateUser(this.user).subscribe({
+    this.userService.updateUser(this.user()).subscribe({
       next: (updated) => {
         this.userUpdated.emit(updated);
         this.isEditing.set(false);
@@ -293,7 +287,6 @@ import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-user-card',
-  standalone: true,
   template: `
     <div class="card">
       <h3>{{ user().name }}</h3>
@@ -505,32 +498,25 @@ export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
 
 ```typescript
 // auth.interceptor.ts
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 
 import { AuthService } from '@core/services/auth.service';
-import { Router } from '@angular/router';
 
+// No Authorization header: the session cookie authenticates the request.
+// For a cross-origin API, clone the request with { withCredentials: true }
+// (CORS credentials required, and Angular adds no XSRF header cross-origin).
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  const token = authService.getToken();
-
-  if (token) {
-    req = req.clone({
-      setHeaders: {
-        Authorization: `Bearer ${token}`
-      }
-    });
-  }
-
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (error.status === 401) {
-        authService.logout();
-        router.navigate(['/auth/login']);
+      if (error.status === 401 && !req.url.includes('/auth/')) {
+        authService.clearSession();
+        void router.navigate(['/auth/login']);
       }
       return throwError(() => error);
     })
@@ -683,6 +669,10 @@ export class AccessibleListComponent {
   options = ['Option 1', 'Option 2'];
 }
 ```
+
+### Added in 22.3.0
+
+`HttpClient.query()` (HTTP QUERY method), `focusReset` in `NavigationBehaviorOptions`, a `scroll` input on `RouterLink`, a scroll margin for `@defer` viewport triggers, `++` / `--` in template expressions, `RouterTestingHarness.navigate()`. Check each API's stability label on angular.dev before relying on it. Source: https://github.com/angular/angular/releases/tag/v22.3.0
 
 ## Conclusion
 

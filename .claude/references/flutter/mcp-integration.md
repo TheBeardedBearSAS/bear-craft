@@ -2,7 +2,7 @@
 
 ## Overview
 
-Le **Model Context Protocol (MCP)** est un standard ouvert pour l'intégration d'assistants AI dans les applications. Flutter 3.50+ offre un support natif pour créer des applications qui interagissent avec des AI assistants comme Claude.
+Le **Model Context Protocol (MCP)** est un standard ouvert pour l'intégration d'assistants AI dans les applications. Flutter n'embarque pas de client MCP : l'application utilise un paquet tiers. MCP donne accès à des outils et des données ; l'appel au modèle (LLM) reste à la charge de l'application ou de son backend.
 
 **Cas d'usage:**
 - Assistants conversationnels intégrés
@@ -20,17 +20,22 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # Client MCP communautaire (makemind.dev) ; paquet Dart : dart_mcp (labs.dart.dev, expérimental)
-  mcp_client: ^1.0.0
+  # Client MCP communautaire (makemind.dev) ; alternative Dart : dart_mcp (labs.dart.dev, expérimental)
+  mcp_client: ^3.0.3
 
-  # Transport WebSocket
-  web_socket_channel: ^2.4.0
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  flutter_secure_storage: ^11.2.0
 
-  # Streaming pour réponses longues
-  async: ^2.11.0
+  # Annulation
+  async: ^2.13.0
 
   # Parsing Markdown
-  flutter_markdown_plus: ^1.0.12  # flutter_markdown est abandonné
+  flutter_markdown_plus: ^1.1.0  # flutter_markdown est abandonné
+
+dev_dependencies:
+  build_runner: ^2.16.2
+  riverpod_generator: ^4.0.10
 ```
 
 ## Architecture MCP
@@ -47,79 +52,67 @@ dependencies:
 │  │  └───────────┘  └───────────┘  └───────────────┘   │   │
 │  └─────────────────────────────────────────────────────┘   │
 │                           │                                 │
-│                    Transport (WebSocket/HTTP)               │
+│                  Transport (stdio/Streamable HTTP)          │
 │                           │                                 │
 └───────────────────────────┼─────────────────────────────────┘
                             │
                    ┌────────┴────────┐
                    │   MCP Server    │
-                   │  (Claude, etc.) │
+                   │ (outils, data)  │
                    └─────────────────┘
 ```
 
 ## Configuration Client
 
-### MCP Client Setup
+### Connexion
+
+`mcp_client` 3.x n'a pas de transport WebSocket : utiliser Streamable HTTP (mobile, desktop, web) ou stdio (desktop).
 
 ```dart
+// lib/features/ai/mcp_connection.dart
 import 'package:mcp_client/mcp_client.dart';
-import 'package:web_socket_channel/web_socket_channel.dart';
 
-class McpClientService {
-  late final McpClient _client;
-  final String _serverUrl;
-
-  McpClientService({required String serverUrl}) : _serverUrl = serverUrl;
-
-  Future<void> initialize() async {
-    // Créer le transport WebSocket
-    final channel = WebSocketChannel.connect(Uri.parse(_serverUrl));
-
-    // Initialiser le client MCP
-    _client = McpClient(
-      transport: WebSocketTransport(channel),
-      clientInfo: ClientInfo(
-        name: 'MyFlutterApp',
-        version: '1.0.0',
-      ),
-    );
-
-    // Négociation des capacités
-    await _client.initialize();
-
-    // Lister les capacités du serveur
-    final capabilities = await _client.getServerCapabilities();
-    print('Server supports: $capabilities');
-  }
-
-  Future<void> close() async {
-    await _client.close();
-  }
+Future<Client> connectMcp(String url, {String? token}) async {
+  final result = await McpClient.createAndConnect(
+    config: const McpClientConfig(name: 'MyFlutterApp', version: '1.0.0'),
+    transportConfig: TransportConfig.streamableHttp(
+      baseUrl: url,
+      headers: {if (token != null) 'Authorization': 'Bearer $token'},
+    ),
+  );
+  return result.get(); // lève l'exception en cas d'échec
 }
 ```
 
-### Configuration avec Provider/Riverpod
+### Configuration avec Riverpod
 
 ```dart
+// lib/features/ai/mcp_providers.dart
+import 'package:mcp_client/mcp_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'chat_service.dart';
+import 'mcp_connection.dart';
 
 part 'mcp_providers.g.dart';
 
-@riverpod
-class McpClientNotifier extends _$McpClientNotifier {
-  @override
-  Future<McpClient> build() async {
-    final client = McpClientService(
-      serverUrl: 'wss://mcp.example.com/v1',
-    );
-    await client.initialize();
-
-    // Cleanup on dispose
-    ref.onDispose(() => client.close());
-
-    return client._client;
-  }
+// keepAlive : lus par ref.read, sans abonné ; en auto-dispose, la connexion serait coupée en route.
+@Riverpod(keepAlive: true)
+Future<Client> mcpClient(Ref ref) async {
+  final client = await connectMcp('https://mcp.example.com/mcp');
+  ref.onDispose(client.disconnect);
+  return client;
 }
+
+/// À surcharger dans ProviderScope avec l'implémentation de votre backend.
+@Riverpod(keepAlive: true)
+LlmGateway llmGateway(Ref ref) => throw UnimplementedError();
+
+@Riverpod(keepAlive: true)
+Future<ChatService> chatService(Ref ref) async => ChatService(
+      await ref.watch(mcpClientProvider.future),
+      ref.watch(llmGatewayProvider),
+    );
 ```
 
 ## Conversation avec l'AI
@@ -127,48 +120,33 @@ class McpClientNotifier extends _$McpClientNotifier {
 ### Message Streaming
 
 ```dart
-import 'dart:async';
+// lib/features/ai/chat_service.dart
 import 'package:mcp_client/mcp_client.dart';
 
+enum ChatRole { user, assistant }
+
+class ChatMessage {
+  final ChatRole role;
+  final String content;
+
+  const ChatMessage({required this.role, required this.content});
+}
+
+/// L'appel au modèle ne fait pas partie de MCP (backend, SDK du fournisseur).
+abstract interface class LlmGateway {
+  Stream<String> complete(List<ChatMessage> history, {required List<Tool> tools});
+}
+
 class ChatService {
-  final McpClient _client;
+  final Client _mcp;
+  final LlmGateway _llm;
 
-  ChatService(this._client);
+  ChatService(this._mcp, this._llm);
 
-  /// Envoie un message et stream la réponse.
-  Stream<String> sendMessage(String userMessage) async* {
-    final request = CreateMessageRequest(
-      messages: [
-        Message(role: Role.user, content: userMessage),
-      ],
-      maxTokens: 1024,
-    );
-
-    // Stream la réponse token par token
-    await for (final chunk in _client.createMessageStream(request)) {
-      if (chunk.content != null) {
-        yield chunk.content!;
-      }
-    }
-  }
-
-  /// Conversation avec contexte.
-  Stream<String> chat(List<Message> history, String newMessage) async* {
-    final messages = [
-      ...history,
-      Message(role: Role.user, content: newMessage),
-    ];
-
-    final request = CreateMessageRequest(
-      messages: messages,
-      maxTokens: 2048,
-    );
-
-    await for (final chunk in _client.createMessageStream(request)) {
-      if (chunk.content != null) {
-        yield chunk.content!;
-      }
-    }
+  /// Envoie l'historique au modèle avec les outils du serveur MCP.
+  Stream<String> chat(List<ChatMessage> history) async* {
+    final tools = await _mcp.listTools();
+    yield* _llm.complete(history, tools: tools);
   }
 }
 ```
@@ -179,6 +157,9 @@ class ChatService {
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'chat_service.dart';
+import 'mcp_providers.dart';
 
 class ChatPage extends ConsumerStatefulWidget {
   const ChatPage({super.key});
@@ -301,9 +282,9 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     });
 
     try {
-      final chatService = ref.read(chatServiceProvider);
+      final chatService = await ref.read(chatServiceProvider.future);
 
-      await for (final chunk in chatService.sendMessage(text)) {
+      await for (final chunk in chatService.chat(_messages)) {
         setState(() {
           _currentResponse += chunk;
         });
@@ -314,130 +295,53 @@ class _ChatPageState extends ConsumerState<ChatPage> {
         _currentResponse = '';
       });
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Erreur: $e')),
       );
     } finally {
-      setState(() => _isLoading = false);
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 }
-
-class ChatMessage {
-  final Role role;
-  final String content;
-
-  const ChatMessage({required this.role, required this.content});
-}
-
-enum Role { user, assistant }
 ```
 
 ## Outils MCP
 
-### Définir des Outils Personnalisés
+Les outils sont définis et exécutés par le **serveur** MCP ; le client les liste et les appelle.
+
+### Appeler un Outil
 
 ```dart
 import 'package:mcp_client/mcp_client.dart';
 
-class WeatherTool implements McpTool {
-  @override
-  String get name => 'get_weather';
-
-  @override
-  String get description => 'Get current weather for a location';
-
-  @override
-  Map<String, dynamic> get inputSchema => {
-    'type': 'object',
-    'properties': {
-      'location': {
-        'type': 'string',
-        'description': 'City name or coordinates',
-      },
-    },
-    'required': ['location'],
-  };
-
-  @override
-  Future<ToolResult> execute(Map<String, dynamic> arguments) async {
-    final location = arguments['location'] as String;
-
-    // Appeler une API météo
-    final weather = await _fetchWeather(location);
-
-    return ToolResult(
-      content: 'Weather in $location: ${weather.temperature}°C, ${weather.condition}',
-    );
-  }
-}
-```
-
-### Enregistrer les Outils
-
-```dart
-class McpClientWithTools {
-  final McpClient _client;
-  final List<McpTool> _tools;
-
-  McpClientWithTools(this._client, this._tools);
-
-  Future<void> registerTools() async {
-    for (final tool in _tools) {
-      await _client.registerTool(tool);
-    }
-  }
-
-  Future<void> handleToolCall(ToolCall call) async {
-    final tool = _tools.firstWhere((t) => t.name == call.name);
-    final result = await tool.execute(call.arguments);
-    await _client.submitToolResult(call.id, result);
-  }
+Future<String> getWeather(Client client, String location) async {
+  final result = await client.callTool('get_weather', {'location': location});
+  final text = result.content.whereType<TextContent>().map((c) => c.text).join('\n');
+  if (result.isError == true) throw McpError(text);
+  return text;
 }
 ```
 
 ## Ressources MCP
 
-### Exposer des Ressources
-
-```dart
-import 'package:mcp_client/mcp_client.dart';
-
-class DocumentResource implements McpResource {
-  @override
-  String get uri => 'document://current';
-
-  @override
-  String get name => 'Current Document';
-
-  @override
-  String get mimeType => 'text/plain';
-
-  @override
-  Future<String> read() async {
-    // Retourner le contenu du document actuel
-    return _documentController.currentDocument.content;
-  }
-}
-
-// Enregistrer la ressource
-await client.registerResource(DocumentResource());
-```
-
 ### Lire des Ressources du Serveur
 
 ```dart
-Future<void> fetchServerResources() async {
+import 'package:flutter/foundation.dart';
+import 'package:mcp_client/mcp_client.dart';
+
+Future<void> fetchServerResources(Client client) async {
   // Lister les ressources disponibles
-  final resources = await _client.listResources();
+  final resources = await client.listResources();
 
   for (final resource in resources) {
-    print('Resource: ${resource.name} (${resource.uri})');
+    debugPrint('Resource: ${resource.name} (${resource.uri})');
   }
 
   // Lire une ressource spécifique
-  final content = await _client.readResource('config://app-settings');
-  print('Content: $content');
+  final result = await client.readResource('config://app-settings');
+  debugPrint('Content: ${result.contents.first.text}');
 }
 ```
 
@@ -446,26 +350,32 @@ Future<void> fetchServerResources() async {
 ### Error Handling Robuste
 
 ```dart
-class SafeChatService {
-  final McpClient _client;
+import 'dart:async';
 
-  Stream<ChatEvent> sendMessageSafely(String message) async* {
+import 'package:mcp_client/mcp_client.dart';
+
+import 'chat_service.dart';
+
+class SafeChatService {
+  final ChatService _chat;
+
+  SafeChatService(this._chat);
+
+  Stream<ChatEvent> sendMessageSafely(List<ChatMessage> history) async* {
     try {
       yield ChatEvent.loading();
 
-      await for (final chunk in _sendMessage(message)) {
+      await for (final chunk in _chat.chat(history)) {
         yield ChatEvent.chunk(chunk);
       }
 
       yield ChatEvent.complete();
-    } on McpConnectionException catch (e) {
-      yield ChatEvent.error('Connexion perdue: ${e.message}');
-    } on McpTimeoutException catch (e) {
-      yield ChatEvent.error('Timeout: veuillez réessayer');
-    } on McpRateLimitException catch (e) {
-      yield ChatEvent.error('Limite atteinte. Réessayez dans ${e.retryAfter}s');
+    } on TimeoutException {
+      yield ChatEvent.error('Timeout : veuillez réessayer');
+    } on McpError catch (e) {
+      yield ChatEvent.error('Erreur MCP : ${e.message}');
     } catch (e) {
-      yield ChatEvent.error('Erreur inattendue: $e');
+      yield ChatEvent.error('Erreur inattendue : $e');
     }
   }
 }
@@ -497,12 +407,12 @@ class ErrorEvent extends ChatEvent {
 
 ```dart
 // ✅ BON - Streaming progressif
-await for (final chunk in client.createMessageStream(request)) {
+await for (final chunk in llm.complete(history, tools: tools)) {
   updateUI(chunk);
 }
 
 // ❌ MAUVAIS - Attendre la réponse complète
-final response = await client.createMessage(request);
+final response = await llm.complete(history, tools: tools).join();
 updateUI(response);
 ```
 
@@ -522,18 +432,25 @@ messages.add(newMessage);  // Sans limite
 ### 3. Annulation de Requêtes
 
 ```dart
-class CancelableChatService {
-  CancelableOperation<String>? _currentOperation;
+import 'package:async/async.dart';
+import 'package:mcp_client/mcp_client.dart';
 
-  Future<String> sendMessage(String message) async {
-    // Annuler la requête précédente
+class CancelableToolService {
+  final Client _client;
+  CancelableOperation<CallToolResult>? _currentOperation;
+
+  CancelableToolService(this._client);
+
+  Future<CallToolResult?> call(String name, Map<String, dynamic> arguments) async {
+    // Ignorer le résultat de la requête précédente
     await _currentOperation?.cancel();
 
-    _currentOperation = CancelableOperation.fromFuture(
-      _client.createMessage(request),
+    final operation = CancelableOperation.fromFuture(
+      _client.callTool(name, arguments),
     );
+    _currentOperation = operation;
 
-    return _currentOperation!.value;
+    return operation.valueOrCancellation();
   }
 
   void cancel() {
@@ -546,22 +463,7 @@ class CancelableChatService {
 
 ### Authentification
 
-```dart
-class SecureMcpClient {
-  Future<McpClient> connect(String apiKey) async {
-    final transport = WebSocketTransport(
-      WebSocketChannel.connect(
-        Uri.parse(_serverUrl),
-        headers: {
-          'Authorization': 'Bearer $apiKey',
-        },
-      ),
-    );
-
-    return McpClient(transport: transport);
-  }
-}
-```
+Passer le jeton à `connectMcp` (en-tête `Authorization`), ou utiliser `oauth:` (`McpOAuth`) du transport Streamable HTTP. Ne jamais embarquer de clé d'API d'un fournisseur LLM dans l'application : passer par un backend.
 
 ### Stockage Sécurisé des Clés
 
@@ -585,9 +487,9 @@ class ApiKeyStorage {
 
 - [MCP Specification](https://modelcontextprotocol.io/specification)
 - [Anthropic MCP Docs](https://code.claude.com/docs/en/mcp)
-- [Flutter WebSocket](https://pub.dev/packages/web_socket_channel)
+- [mcp_client](https://pub.dev/packages/mcp_client)
 
 ---
 
-**Date de dernière mise à jour:** 2026-01-29
-**Version:** 1.0.0
+**Date de dernière mise à jour:** 2026-12-27
+**Version:** 2.0.0

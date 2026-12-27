@@ -394,7 +394,7 @@ bundletool build-apks --bundle=app-release.aab --output=app.apks
 
 [ ] App testée sur device physique iOS
 [ ] App testée sur device physique Android
-[ ] Tests sur anciennes versions OS (iOS 13, Android 7)
+[ ] Tests sur anciennes versions OS (iOS 15.1, Android 7)
 [ ] Tests sur différentes tailles d'écran
 [ ] Tests mode sombre
 [ ] Tests hors-ligne
@@ -434,7 +434,7 @@ bundletool build-apks --bundle=app-release.aab --output=app.apks
 🤖 SPÉCIFIQUE ANDROID
 ──────────────────────────────────────────────────────────────
 
-[ ] Target API level récent (34+)
+[ ] Target API level récent (36+)
 [ ] Play Store policies respectées
 [ ] Data safety form rempli
 [ ] Content rating questionnaire

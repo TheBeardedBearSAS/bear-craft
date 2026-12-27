@@ -31,7 +31,7 @@ src-tauri/
 - Gardez les commandes fines et déplacez la logique dans des modules Rust simples, testables sans fenêtre
 - Code UI : voir les stacks React / Vue / Svelte / Vite ; Rust général : voir le stack `rust`
 
-Voir `rules/02-architecture-tauri.md` pour les patterns complets.
+Voir `.claude/references/tauri/architecture.md` pour les patterns complets.
 
 ### Règles critiques
 | Règle | Raison |
@@ -81,13 +81,13 @@ docker compose exec app npx vitest run               # Tests frontend (mockIPC)
 | Sujet | Fichier de règles |
 |-------|-------------------|
 | Analyse | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture-tauri.md` |
-| Standards de code | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/tauri/architecture.md` |
+| Standards de code | `.claude/references/tauri/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Outillage | `rules/06-tooling.md` |
-| Tests | `rules/07-testing-tauri.md` |
-| Qualité | `rules/08-quality-tools.md` |
-| Sécurité | `rules/11-security-tauri.md` |
+| Outillage | `.claude/references/tauri/tooling.md` |
+| Tests | `.claude/references/tauri/testing.md` |
+| Qualité | `.claude/references/tauri/quality-tools.md` |
+| Sécurité | `.claude/references/tauri/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Spécificités du projet

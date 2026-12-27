@@ -127,7 +127,7 @@
 - **Hotfix**: `hotfix/{ticket}-{description}`
 
 ### Pull Request Requirements
-- [ ] PHPUnit, Jest and E2E tests pass
+- [ ] PHPUnit, Vitest and E2E tests pass
 - [ ] `phpcs`, `phpstan` and `wp-scripts lint-js` pass
 - [ ] Plugin Check reports no errors
 - [ ] Capability, nonce and escaping reviewed for every new handler or template
@@ -150,7 +150,7 @@ npx wp-env run cli wp plugin list         # Run WP-CLI in the environment
 ### Testing
 ```bash
 npx wp-env run tests-cli --env-cwd=wp-content/plugins/{{PLUGIN_SLUG}} vendor/bin/phpunit
-npx wp-scripts test-unit-js               # Jest unit tests
+npx wp-scripts test-unit-js               # Vitest unit tests
 npx playwright test                       # E2E with @wordpress/e2e-test-utils-playwright
 ```
 

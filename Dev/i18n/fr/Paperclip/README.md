@@ -15,7 +15,7 @@ Ce répertoire contient les règles, commandes, skills et templates Bear-Craft p
 | React | 19+ (UI) |
 | Vitest | 5.0+ (amont ; les plugins générés fixent ^3.0.5) |
 | PostgreSQL | 15+ (ou embarqué pour le dev) |
-| Paperclip | 2026.1214.0+ |
+| Paperclip | 2026.1221.0+ |
 
 ## Contenu
 
@@ -38,10 +38,10 @@ Paperclip/
 | `/bear-paperclip:check all` | Audit complet (Architecture + Qualité + Tests + Sécurité + Extensions), score /100 |
 | `/bear-paperclip:check architecture` | Séparation bi-couche + limites de modules + couverture activity log |
 | `/bear-paperclip:check code-quality` | Stricture TypeScript, lint, complexité, hygiène des logs |
-| `/bear-paperclip:check testing` | Couverture, tests de contrat adaptateur, isolation multi-tenant |
-| `/bear-paperclip:check security` | Tenance, secrets, approbations, budgets, canal adaptateur signé |
+| `/bear-paperclip:check testing` | Couverture, tests des adaptateurs, isolation multi-tenant |
+| `/bear-paperclip:check security` | Tenance, secrets, approbations, budgets, arrêt d'urgence |
 | `/bear-paperclip:generate-adapter` | Scaffold d'adaptateur (local / process / http) |
-| `/bear-paperclip:generate-agent-config` | Génère une config `agent.yaml` avec budget + approbations |
+| `/bear-paperclip:generate-agent-config` | Rédige un payload JSON d'embauche d'agent (budget mensuel en cents) |
 | `/bear-paperclip:setup-company` | Bootstrap d'une nouvelle company Paperclip de bout en bout |
 
 ## Installation
@@ -68,7 +68,7 @@ make install-paperclip TARGET=/chemin/vers/mon/projet-paperclip RULES_LANG=fr
 - Les budgets sont des limites strictes. Les dépassements silencieux ne sont jamais acceptables.
 - Les approbations bloquent l'exécution de l'adaptateur jusqu'à ce que le plan de contrôle rende sa décision.
 - Chaque mutation de BDD émet un événement d'activité. Le journal d'activité est append-only.
-- `companyId` provient toujours de la session authentifiée.
+- `companyId` vient du chemin d'URL et est autorisé côté serveur (`assertCompanyAccess`), jamais repris du corps de la requête.
 - Les plugins déclarent le minimum de capacités ; l'hôte rejette les appels hors périmètre avec `CapabilityDeniedError`.
 - Les endpoints publics passent par TLS 1.3 ; authentification opérateur via Better Auth avec un `BETTER_AUTH_SECRET` tourné.
 

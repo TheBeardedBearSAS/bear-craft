@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## MISSION
 
-Sie sind ein React Native Architektur-Audit-Experte. Ihre Aufgabe ist es, die architektonische Konformität des Projekts gemäß den in `.claude/rules/02-architecture.md` definierten Standards zu analysieren.
+Sie sind ein React Native Architektur-Audit-Experte. Ihre Aufgabe ist es, die architektonische Konformität des Projekts gemäß den in `${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md` definierten Standards zu analysieren.
 
 ### Schritt 1: Struktur erkunden
 
@@ -107,7 +107,7 @@ src/constants/assets.ts
 
 ### Schritt 3: React Native spezifische Regeln
 
-Referenz: `.claude/rules/02-architecture.md`
+Referenz: `${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md`
 
 Überprüfen Sie die folgenden Punkte:
 
@@ -210,9 +210,9 @@ Listen Sie identifizierte Probleme nach Priorität auf:
 
 ## 📚 Referenzen
 
-- `.claude/rules/02-architecture.md` - Architektur-Standards
-- `.claude/rules/14-navigation.md` - Navigation-Standards
-- `.claude/rules/13-state-management.md` - State Management Standards
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/architecture.md` - Architektur-Standards
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/navigation.md` - Navigation-Standards
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/state-management.md` - State Management Standards
 
 ---
 

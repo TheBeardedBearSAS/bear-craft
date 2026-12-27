@@ -18,7 +18,7 @@ Tu es un architecte logiciel expert Symfony chargé d'auditer l'architecture d'u
 2. Analysis la structure des dossiers dans `src/`
 3. Vérifie la présence de la structure attendue
 
-**Référence aux règles** : `.claude/rules/symfony-architecture.md`
+**Référence aux règles** : `.claude/references/symfony/architecture.md`
 
 ### Step 2 : Verification Clean Architecture
 

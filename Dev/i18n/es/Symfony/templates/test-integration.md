@@ -1,7 +1,7 @@
 # Plantilla: Test de Integración (PHPUnit)
 
 > **Patrón TDD** - Tests de integración para validar la interacción entre componentes
-> Referencia: `.claude/rules/04-testing-tdd.md`
+> Referencia: `.claude/references/symfony/testing.md`
 
 ## ¿Qué es un test de integración?
 
@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\[Namespace];
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use App\Entity\[Entity];
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -35,9 +37,8 @@ use Symfony\Component\HttpFoundation\Response;
  * - [Interacción componente 1 + componente 2]
  * - [Persistencia en base de datos]
  * - [Workflow completo]
- *
- * @group integration
  */
+#[Group('integration')]
 class [Feature]IntegrationTest extends WebTestCase
 {
     private ?EntityManagerInterface $entityManager;
@@ -78,9 +79,7 @@ class [Feature]IntegrationTest extends WebTestCase
         parent::tearDown();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_[comportamiento]_with_real_database(): void
     {
         // ========================================
@@ -119,6 +118,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Controller;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use App\Entity\Reservation;
 use App\Entity\Sejour;
 use App\Entity\Participant;
@@ -129,10 +130,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Tests de integración: ReservationController
- *
- * @group integration
- * @group controller
  */
+#[Group('integration')]
+#[Group('controller')]
 class ReservationControllerTest extends WebTestCase
 {
     private EntityManagerInterface $entityManager;
@@ -153,7 +153,7 @@ class ReservationControllerTest extends WebTestCase
         parent::tearDown();
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_reservation_via_form_submission(): void
     {
         // ARRANGE
@@ -196,7 +196,7 @@ class ReservationControllerTest extends WebTestCase
         $this->assertEquals('Dupont', $reservation->getParticipants()[0]->getNom());
     }
 
-    /** @test */
+    #[Test]
     public function it_sends_confirmation_emails_after_reservation(): void
     {
         // ARRANGE
@@ -227,7 +227,7 @@ class ReservationControllerTest extends WebTestCase
         $this->assertEmailAddressContains($adminEmail, 'to', 'admin@atoll-tourisme.com');
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_error_when_sejour_full(): void
     {
         // ARRANGE
@@ -255,7 +255,7 @@ class ReservationControllerTest extends WebTestCase
         $this->assertEquals('Séjour complet', $response['error']);
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_form_data(): void
     {
         // ARRANGE
@@ -281,7 +281,7 @@ class ReservationControllerTest extends WebTestCase
         $this->assertSelectorTextContains('.form-error', 'Nom obligatoire');
     }
 
-    /** @test */
+    #[Test]
     public function it_calculates_total_price_correctly(): void
     {
         // ARRANGE
@@ -315,7 +315,7 @@ class ReservationControllerTest extends WebTestCase
         $this->assertEquals(2000.00, $reservation->getMontantTotal()->toEuros());
     }
 
-    /** @test */
+    #[Test]
     public function it_applies_single_supplement_for_one_participant(): void
     {
         // ARRANGE
@@ -375,6 +375,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Repository;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use App\Entity\Reservation;
 use App\Entity\Sejour;
 use App\Repository\ReservationRepository;
@@ -383,10 +385,9 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
  * Tests de integración: ReservationRepository
- *
- * @group integration
- * @group repository
  */
+#[Group('integration')]
+#[Group('repository')]
 class ReservationRepositoryTest extends KernelTestCase
 {
     private EntityManagerInterface $entityManager;
@@ -411,7 +412,7 @@ class ReservationRepositoryTest extends KernelTestCase
         parent::tearDown();
     }
 
-    /** @test */
+    #[Test]
     public function it_saves_and_retrieves_reservation(): void
     {
         // ARRANGE
@@ -430,7 +431,7 @@ class ReservationRepositoryTest extends KernelTestCase
         $this->assertEquals('client@example.com', $retrieved->getEmailContact());
     }
 
-    /** @test */
+    #[Test]
     public function it_finds_reservations_by_sejour(): void
     {
         // ARRANGE
@@ -453,7 +454,7 @@ class ReservationRepositoryTest extends KernelTestCase
         $this->assertEquals($sejour1->getId(), $reservations[0]->getSejour()->getId());
     }
 
-    /** @test */
+    #[Test]
     public function it_finds_confirmed_reservations(): void
     {
         // ARRANGE
@@ -477,7 +478,7 @@ class ReservationRepositoryTest extends KernelTestCase
         $this->assertTrue($confirmedReservations[0]->isConfirmee());
     }
 
-    /** @test */
+    #[Test]
     public function it_counts_participants_for_sejour(): void
     {
         // ARRANGE
@@ -500,7 +501,7 @@ class ReservationRepositoryTest extends KernelTestCase
         $this->assertEquals(3, $count); // 2 + 1
     }
 
-    /** @test */
+    #[Test]
     public function it_deletes_reservation_with_cascade(): void
     {
         // ARRANGE
@@ -568,6 +569,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Service;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use App\Application\Service\ReservationService;
 use App\Entity\Sejour;
 use Doctrine\ORM\EntityManagerInterface;
@@ -575,9 +578,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
  * Tests de integración: ReservationService (con BD real)
- *
- * @group integration
  */
+#[Group('integration')]
 class ReservationServiceIntegrationTest extends KernelTestCase
 {
     private ReservationService $service;
@@ -602,7 +604,7 @@ class ReservationServiceIntegrationTest extends KernelTestCase
         parent::tearDown();
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_reservation_with_real_persistence(): void
     {
         // ARRANGE

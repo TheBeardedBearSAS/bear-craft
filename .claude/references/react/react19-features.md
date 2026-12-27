@@ -30,7 +30,7 @@ npm install -D eslint-plugin-react-hooks@latest  # inclut les règles du Compile
 > ⚠️ **Rupture depuis `@vitejs/plugin-react` v6 / Vite 8 :** la config `babel.plugins` dans `react({ babel: ... })` ne fonctionne plus pour le React Compiler. Il faut utiliser `@rolldown/plugin-babel` avec `reactCompilerPreset` (recommandé) ou `babel-plugin-react-compiler` directement.
 
 ```bash
-npm install -D @rolldown/plugin-babel
+npm install -D @rolldown/plugin-babel babel-plugin-react-compiler
 ```
 
 ```typescript
@@ -815,7 +815,7 @@ Aucun breaking change annoncé. Source : [React 19.3](https://react.dev/blog/202
 | **Zustand** | 5.1.0 | State management |
 | **TanStack Query** | 5.108.6 | Server state (cache, revalidation) |
 | **React Router** | 8.5.3 | Routing |
-| **Zod** | 4.6.7 | Schema validation (v4 — breaking: import `z` from `zod/v4`) |
+| **Zod** | 4.6.7 | Schema validation (v4 : `import { z } from 'zod'`) |
 | **Vitest** | 5.1+ | Tests (Browser Mode) |
 | **Playwright** | 1.65.2 | Tests E2E |
 
@@ -825,23 +825,25 @@ Aucun breaking change annoncé. Source : [React 19.3](https://react.dev/blog/202
 
 ### Migration Zod v3 → v4
 
-Zod 4 (4.x) introduit des changements de rupture. `import { z } from 'zod'` donne désormais **Zod 4** (c'est la racine du paquet depuis 4.x). `import { z } from 'zod/v4'` est un alias de compatibilité ascendante qui fonctionne également. Le code encore sur Zod 3 doit migrer vers `import { z } from 'zod/v3'` explicitement.
+Zod 4 (4.x) introduit des changements de rupture. `import { z } from 'zod'` donne désormais **Zod 4** (c'est la racine du paquet depuis 4.x). Le sous-chemin `zod/v4` reste exporté et fonctionne également. Le code encore sur Zod 3 doit migrer vers `import { z } from 'zod/v3'` explicitement.
 
 ```typescript
 // Zod v4 — import par défaut (recommandé)
 import { z } from 'zod'; // ✅ Donne Zod 4 depuis la racine du paquet
 
-// Alias de compatibilité ascendante — aussi valide en v4
+// Sous-chemin explicite — aussi valide
 import { z } from 'zod/v4';
 
 // Rester sur Zod 3 — import explicite requis
 import { z } from 'zod/v3';
 
 // Changements breaking Zod v4 :
-// - z.string().email() → z.email() (top-level)
-// - z.union() plus performant via z.discriminatedUnion()
-// - z.infer<> remplacé par z.output<> pour les types de sortie transformés
-// - Erreurs i18n : z.setErrorMap() remplacé par z.config({ error: customErrorMap })
+// - z.string().email() déprécié → z.email() (top-level ; idem z.url(), z.uuid())
+// - paramètre `message` déprécié, `invalid_type_error` / `required_error` supprimés → `error`
+// - z.record() exige deux arguments : z.record(z.string(), schema)
+// - z.ZodError : `.errors` supprimé → `.issues`
+// - Erreurs globales : z.setErrorMap() déprécié → z.config({ customError })
+// z.infer<> (type de sortie) et z.input<> restent inchangés
 ```
 
 **Source :** [Zod v4 Migration](https://zod.dev/v4/changelog)

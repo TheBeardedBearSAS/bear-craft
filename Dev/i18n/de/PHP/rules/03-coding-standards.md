@@ -329,6 +329,15 @@ class User
 
 Quelle: https://www.php.net/manual/en/migration85.php
 
+### PHP 8.6 — Neuerungen und Veraltetes
+
+- Partielle Funktionsanwendung: `?`-Platzhalter liefern eine `Closure`, z. B. `$trimSlashes = trim(?, '/');`.
+- `readonly`-Eigenschaften dürfen einen Standardwert deklarieren; der Konstruktor kann sie dann nicht mehr zuweisen.
+- `clamp($value, $min, $max)`, `\Time\Duration`, das Enum `SortDirection`; `#[\Override]` auf Klassenkonstanten und Enum-Fällen.
+- Veraltet: `return` in `finally`, `spl_object_hash()`, `is_double()` / `is_long()` / `is_integer()` / `doubleval()`, das 3. Argument von `define()`.
+
+Quelle: https://www.php.net/releases/8.6/en.php
+
 ### Strict Types
 
 ```php

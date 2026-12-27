@@ -47,7 +47,7 @@ npm run generate:story features/users/components/UserCard
 
 ```typescript
 // Button.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button';
 
 const meta: Meta<typeof Button> = {
@@ -144,7 +144,7 @@ export const Loading: Story = {
 
 ```typescript
 // Input.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Input } from './Input';
 
 const meta: Meta<typeof Input> = {
@@ -204,7 +204,7 @@ export const Disabled: Story = {
 
 ```typescript
 // UserCard.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { UserCard } from './UserCard';
 
@@ -262,7 +262,7 @@ export const Loading: Story = {
 
 ```typescript
 // Card.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card } from './Card';
 
 const meta: Meta<typeof Card> = {
@@ -315,7 +315,7 @@ export const Complete: Story = {
 
 ```typescript
 // UserList.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { http, HttpResponse } from 'msw';
 import { UserList } from './UserList';
 
@@ -377,7 +377,7 @@ export const Error: Story = {
 
 ```typescript
 // .storybook/preview.ts
-import type { Preview } from '@storybook/react';
+import type { Preview } from '@storybook/react-vite';
 import '../src/index.css';
 
 const preview: Preview = {
@@ -390,13 +390,13 @@ const preview: Preview = {
       },
     },
     backgrounds: {
-      default: 'light',
-      values: [
-        { name: 'light', value: '#ffffff' },
-        { name: 'dark', value: '#1a1a1a' },
-      ],
+      options: {
+        light: { name: 'light', value: '#ffffff' },
+        dark: { name: 'dark', value: '#1a1a1a' }
+      }
     },
   },
+  initialGlobals: { backgrounds: { value: 'light' } }
 };
 
 export default preview;
@@ -404,9 +404,11 @@ export default preview;
 
 ### Decorators
 
-```typescript
+```tsx
+import type { Decorator } from '@storybook/react-vite';
+
 // Decorator global
-export const decorators = [
+export const decorators: Decorator[] = [
   (Story) => (
     <div style={{ padding: '3rem' }}>
       <Story />
@@ -503,7 +505,7 @@ const meta: Meta<typeof Component> = {
 ### Documentação MDX
 
 ```mdx
-<!-- Button.stories.mdx -->
+<!-- Button.mdx -->
 import { Canvas, Meta, Story } from '@storybook/addon-docs/blocks';
 import * as ButtonStories from './Button.stories';
 
@@ -611,6 +613,8 @@ npm install -D @storybook/addon-docs
 npm install -D @storybook/addon-a11y
 npm install -D msw-storybook-addon
 ```
+
+> `msw-storybook-addon` 3.x exige `msw` ^2 (peer dependency, dezembro de 2026): com este addon, manter o MSW 2 no projeto.
 
 ## Recursos
 

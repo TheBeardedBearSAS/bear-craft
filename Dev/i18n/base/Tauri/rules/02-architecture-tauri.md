@@ -56,6 +56,7 @@ mod error;
 mod state;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
+#[expect(clippy::expect_used, reason = "process boundary")]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_http::init())
@@ -138,7 +139,7 @@ pub struct Settings { pub theme: String }
 
 #[tauri::command]
 pub fn set_theme(state: State<'_, Mutex<Settings>>, theme: String) {
-    state.lock().unwrap().theme = theme;
+    state.lock().unwrap_or_else(std::sync::PoisonError::into_inner).theme = theme;
 }
 ```
 

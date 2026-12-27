@@ -21,7 +21,7 @@ Depuis Vitest 4 (Vitest 5 actuel), le **Browser Mode** est stable et recommandé
 ### Installation
 
 ```bash
-npm install -D @vitest/browser-playwright playwright
+npm install -D vitest @vitest/browser-playwright playwright @vitest/coverage-v8 jsdom @vue/test-utils @pinia/testing
 npx playwright install chromium
 ```
 
@@ -62,6 +62,8 @@ export default defineConfig({
           include: ['src/**/*.{test,spec}.ts'],
           exclude: ['src/**/*.component.{test,spec}.ts'],
           environment: 'jsdom',
+          // msw/node ne s'importe pas dans un navigateur : projet Node uniquement
+          setupFiles: ['./src/test/setup.msw.ts'],
         },
       },
     ],
@@ -107,11 +109,28 @@ describe('UserCard (browser)', () => {
 })
 ```
 
+Alternative sans `@vue/test-utils` : `vitest-browser-vue` 3 (`npm install -D vitest-browser-vue`), dont les assertions attendent le DOM.
+
+```typescript
+// components/UserBadge.component.test.ts
+import { it, expect } from 'vitest'
+import { render } from 'vitest-browser-vue'
+import UserCard from './UserCard.vue'
+
+it('renders the user name', async () => {
+  const screen = await render(UserCard, {
+    props: { user: { id: '1', name: 'Jane', email: 'jane@example.com' } },
+  })
+
+  await expect.element(screen.getByText('Jane')).toBeVisible()
+})
+```
+
 > **Migration jsdom → Browser Mode :** remplacer `environment: 'jsdom'` par la config browser ci-dessus. Les tests `@vue/test-utils` (mount/shallowMount) fonctionnent sans modification. Supprimer `jsdom` des dépendances si tous les tests composants migrent en Browser Mode.
 
 ## Vitest Configuration (jsdom simple — projets sans Browser Mode)
 
-> Utiliser cette config uniquement si le projet ne nécessite pas Browser Mode (ex : lib de composables, pas de tests de composants). Pour les apps Vue standard, préférer la config workspace ci-dessus.
+> Utiliser cette config uniquement si le projet ne nécessite pas Browser Mode (ex : lib de composables, pas de tests de composants). Pour les apps Vue standard, préférer la config `projects` ci-dessus.
 
 ```typescript
 // vitest.config.ts
@@ -124,7 +143,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
+    setupFiles: ['./src/test/setup.ts', './src/test/setup.msw.ts'],
     include: ['src/**/*.{test,spec}.{js,ts}'],
     coverage: {
       provider: 'v8',
@@ -568,6 +587,8 @@ vi.mock('@/composables/useAuth', () => ({
 
 ### Mocking API with MSW
 
+> **MSW 3** (3.0, septembre 2026) : ESM uniquement, Node ≥ 22, TypeScript ≥ 5.9 ; l'option `onUnhandledRequest` devient `onUnhandledFrame`. Source : https://github.com/mswjs/msw/releases/tag/v3.0.0
+
 ```typescript
 // src/test/mocks/handlers.ts
 import { http, HttpResponse } from 'msw'
@@ -580,7 +601,7 @@ export const handlers = [
     ])
   }),
 
-  http.post('/api/users', async ({ request }) => {
+  http.post<never, { name: string }>('/api/users', async ({ request }) => {
     const body = await request.json()
     return HttpResponse.json({ id: '3', ...body }, { status: 201 })
   }),
@@ -588,13 +609,13 @@ export const handlers = [
 ```
 
 ```typescript
-// src/test/setup.ts
+// src/test/setup.msw.ts (chargé par le projet Node, pas par le navigateur)
 import { setupServer } from 'msw/node'
 import { handlers } from './mocks/handlers'
 
 export const server = setupServer(...handlers)
 
-beforeAll(() => server.listen())
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => server.resetHandlers())
 afterAll(() => server.close())
 ```

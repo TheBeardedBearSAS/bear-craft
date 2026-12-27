@@ -56,8 +56,8 @@ composer require --dev phpstan/phpstan-deprecation-rules
 ### Psalm Configuration
 
 ```xml
-<!-- psalm.xml -->
 <?xml version="1.0"?>
+<!-- psalm.xml -->
 <psalm
     errorLevel="1"
     resolveFromConfigFile="true"
@@ -273,6 +273,19 @@ final class ArchitectureTest
 }
 ```
 
+```neon
+# phpstan.neon
+# PHPat runs no rule until the test class is registered here (composer require --dev phpat/phpat)
+includes:
+    - vendor/phpat/phpat/extension.neon
+
+services:
+    -
+        class: App\Tests\Architecture\ArchitectureTest
+        tags:
+            - phpat.test
+```
+
 ### Deptrac (Layer Dependencies)
 
 ```yaml
@@ -284,23 +297,23 @@ deptrac:
   layers:
     - name: Domain
       collectors:
-        - type: className
-          regex: ^App\\Domain\\.*
+        - type: classLike
+          value: ^App\\Domain\\.*
 
     - name: Application
       collectors:
-        - type: className
-          regex: ^App\\Application\\.*
+        - type: classLike
+          value: ^App\\Application\\.*
 
     - name: Infrastructure
       collectors:
-        - type: className
-          regex: ^App\\Infrastructure\\.*
+        - type: classLike
+          value: ^App\\Infrastructure\\.*
 
     - name: Presentation
       collectors:
-        - type: className
-          regex: ^App\\Presentation\\.*
+        - type: classLike
+          value: ^App\\Presentation\\.*
 
   ruleset:
     Domain: []  # Domain depends on nothing
@@ -371,8 +384,8 @@ vendor/bin/phpinsights --fix
 ### PHPMD (Mess Detector)
 
 ```xml
-<!-- phpmd.xml -->
 <?xml version="1.0"?>
+<!-- phpmd.xml -->
 <ruleset name="Project Rules"
          xmlns="http://pmd.sf.net/ruleset/1.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -411,7 +424,8 @@ vendor/bin/phpinsights --fix
 
 ```bash
 # Run PHPMD
-vendor/bin/phpmd src text phpmd.xml
+# On PHP 8.6, PHPMD 3.0.0 crashes in parallel mode: add --threads 1
+vendor/bin/phpmd analyze src --format text --ruleset phpmd.xml
 ```
 
 ## CI/CD Integration
@@ -429,7 +443,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -462,7 +476,7 @@ jobs:
           fi
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: coverage.xml
 ```
@@ -481,6 +495,14 @@ variables:
 cache:
   paths:
     - .composer-cache/
+
+default:
+  before_script:
+    - apt-get update && apt-get install -y git unzip
+    # https://getcomposer.org/doc/faqs/how-to-install-composer-programmatically.md
+    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    - php -r "if (hash_file('sha384', 'composer-setup.php') !== trim(file_get_contents('https://composer.github.io/installer.sig'))) { exit(1); }"
+    - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
 
 code-style:
   stage: quality
@@ -502,6 +524,7 @@ tests:
   image: php:8.5-cli
   script:
     - composer install --prefer-dist --no-progress
+    - pecl install pcov && docker-php-ext-enable pcov
     - vendor/bin/phpunit --coverage-text
   coverage: '/^\s*Lines:\s*\d+.\d+\%/'
 ```

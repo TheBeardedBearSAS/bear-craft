@@ -20,7 +20,9 @@ declare(strict_types=1);
 
 namespace App\Commercial\Domain\Client;
 
+use App\Commercial\Domain\Client\Event\ClientCreated;
 use App\Shared\Domain\AggregateRoot;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 

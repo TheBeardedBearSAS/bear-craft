@@ -577,13 +577,12 @@ doctrine:
 
 namespace App\Tests\Performance;
 
+use PHPUnit\Framework\Attributes\Test;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class ReservationPerformanceTest extends KernelTestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_does_not_generate_n_plus_1_queries_when_listing_reservations(): void
     {
         // Given: 10 Reservierungen mit Teilnehmern
@@ -593,7 +592,7 @@ final class ReservationPerformanceTest extends KernelTestCase
         $this->enableQueryLogger();
 
         // When: Reservierungen auflisten
-        $repository = $this->getContainer()->get(ReservationRepositoryInterface::class);
+        $repository = static::getContainer()->get(ReservationRepositoryInterface::class);
         $reservations = $repository->findAll();
 
         foreach ($reservations as $reservation) {
@@ -621,15 +620,7 @@ final class ReservationPerformanceTest extends KernelTestCase
 
 ### Doctrine Lazy Loading Konfiguration
 
-```yaml
-# config/packages/doctrine.yaml
-
-doctrine:
-    orm:
-        # ✅ Lazy Loading standardmäßig (Proxies)
-        auto_generate_proxy_classes: true
-        proxy_dir: '%kernel.cache_dir%/doctrine/orm/Proxies'
-```
+Mit DoctrineBundle 3 basiert Lazy Loading auf den nativen Lazy Objects von PHP 8.4: Es ist nichts zu konfigurieren (`auto_generate_proxy_classes` und `proxy_dir` wurden entfernt).
 
 ### Lazy Loading Verwendung
 
@@ -652,7 +643,7 @@ class Reservation
     private Client $client;
 
     // ✅ Extra Lazy für Collections (COUNT ohne alle zu laden)
-    #[ORM\OneToMany(targetEntity: Participant::class, fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Participant::class, mappedBy: 'reservation', fetch: 'EXTRA_LAZY')]
     private Collection $participants;
 
     public function getParticipantCount(): int

@@ -25,7 +25,7 @@ All commands run in Docker (`docker compose exec app ...`); suites that need Wor
 ### Tests
 
 - [ ] PHPUnit passes (`npx wp-env run tests-cli --env-cwd=wp-content/plugins/<slug> vendor/bin/phpunit`)
-- [ ] Jest passes (`npx wp-scripts test-unit-js`)
+- [ ] JavaScript unit tests pass (`npx wp-scripts test-unit-js`, Vitest)
 - [ ] New behavior has tests written first (Red, Green, Refactor)
 - [ ] New handlers and routes have denied-path tests (logged out, wrong role, bad nonce, invalid input)
 - [ ] Bug fixes include a regression test that failed before the fix

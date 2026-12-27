@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## MISSION
 
-You are a React Native testing audit expert. Your mission is to analyze the test strategy and coverage according to the standards defined in `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md` and `.claude/rules/08-quality-tools.md`.
+You are a React Native testing audit expert. Your mission is to analyze the test strategy and coverage according to the standards defined in `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md` and `${CLAUDE_PLUGIN_ROOT}/references/reactnative/quality-tools.md`.
 
 ### Step 1: Test configuration analysis
 
@@ -77,7 +77,7 @@ Analyze 5-10 test files:
 
 - [ ] **(1 pt)** Use of `@testing-library/react-native` (render, fireEvent, waitFor)
 - [ ] **(1 pt)** Isolated component tests with mocked props
-- [ ] **(1 pt)** Custom hooks tests with `@testing-library/react-hooks`
+- [ ] **(1 pt)** Custom hooks tests with `renderHook` (`@testing-library/react-native`)
 - [ ] **(1 pt)** Appropriate mocks for native modules (AsyncStorage, etc.)
 - [ ] **(1 pt)** Edge cases and error tests
 
@@ -306,7 +306,7 @@ describe('[Component]', () => {
 ## 📚 References
 
 - `${CLAUDE_PLUGIN_ROOT}/references/base/testing.md` - Testing standards
-- `.claude/rules/08-quality-tools.md` - Quality tools
+- `${CLAUDE_PLUGIN_ROOT}/references/reactnative/quality-tools.md` - Quality tools
 - [React Native Testing Library](https://callstack.github.io/react-native-testing-library/)
 - [Detox Documentation](https://wix.github.io/Detox/)
 

@@ -18,6 +18,10 @@ $ARGUMENTS
 
 > **Plan mode is mandatory.** Before executing, Claude activates plan mode to analyze impacted code, propose an implementation plan, and wait for your validation before making any changes.
 
+## Naming
+
+Follow the project's existing convention. The templates below use the `.component` suffix; in a project without suffixes (Angular CLI default) write `{name}.ts`, `{name}.html`, `{name}.scss`, `{name}.spec.ts` and the class `{PascalName}`. Consistency wins: do not mix.
+
 ## What This Command Generates
 
 1. **Component file** (`{name}.component.ts`)
@@ -41,23 +45,13 @@ src/app/features/{feature}/components/{name}/
 
 ```typescript
 // {name}.component.ts
-import {
-  Component,
-  ChangeDetectionStrategy,
-  input,
-  output,
-  computed,
-  signal
-} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+// Add input, output, signal, computed to this import as you use them
 
 @Component({
   selector: 'app-{name}',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './{name}.component.html',
-  styleUrl: './{name}.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrl: './{name}.component.scss'
 })
 export class {PascalName}Component {
   // Inputs
@@ -130,17 +124,8 @@ describe('{PascalName}Component', () => {
     });
   });
 
-  describe('inputs', () => {
-    // Add input tests here
-  });
-
-  describe('outputs', () => {
-    // Add output tests here
-  });
-
-  describe('interactions', () => {
-    // Add interaction tests here
-  });
+  // Add describe blocks for inputs, outputs and interactions with their tests
+  // (an empty describe block makes Vitest fail)
 });
 ```
 
@@ -171,8 +156,6 @@ export { {PascalName}Component } from './{name}.component';
 ```typescript
 @Component({
   selector: 'app-user-card',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="user-card">
       <img [src]="user().avatar" [alt]="user().name" />
@@ -192,7 +175,6 @@ export class UserCardComponent {
 ```typescript
 @Component({
   selector: 'app-user-list-container',
-  standalone: true,
   imports: [UserListComponent],
   template: `
     <app-user-list
@@ -216,8 +198,8 @@ export class UserListContainerComponent {
 
 ## Best Practices
 
-1. **Always use standalone**: `standalone: true`
-2. **Always use OnPush**: `changeDetection: ChangeDetectionStrategy.OnPush`
+1. **Standalone is the default** (since Angular 19): do not write `standalone: true`
+2. **OnPush is the default since Angular 22.0.0**: omit `changeDetection` (use `ChangeDetectionStrategy.Eager` only to opt out, with justification)
 3. **Prefer signal inputs**: `input()` and `input.required()`
 4. **Use computed for derived state**: `computed(() => ...)`
 5. **Small, focused components**: Single responsibility

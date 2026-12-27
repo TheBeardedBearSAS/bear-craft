@@ -232,7 +232,7 @@ describe('ComponentName', () => {
 
 ```typescript
 // ComponentName.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ComponentName } from './ComponentName';
 
 const meta = {

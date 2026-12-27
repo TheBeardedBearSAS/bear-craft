@@ -7,7 +7,7 @@
 No framework plugin (`eslint-plugin-vue`, `eslint-plugin-react`, etc.) is needed here — the config is a plain TypeScript flat config.
 
 ```javascript
-// eslint.config.js (Flat config — ESLint v9+/v10; .eslintrc.* removed in v10)
+// eslint.config.js (Flat config — ESLint 10; .eslintrc.* removed)
 import js from '@eslint/js'
 import typescript from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
@@ -28,6 +28,7 @@ export default [
     },
     rules: {
       ...typescript.configs.recommended.rules,
+      'no-undef': 'off', // TypeScript already checks this; browser globals would be flagged
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
@@ -48,6 +49,7 @@ export default [
       parser: typescriptParser,
       parserOptions: { project: './tsconfig.node.json' },
     },
+    rules: { 'no-undef': 'off' },
   },
   {
     ignores: ['dist/**', 'node_modules/**', '*.d.ts'],
@@ -85,7 +87,8 @@ Split `tsconfig.json` into an app/lib config and a Node-tooling config, and refe
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
   "include": ["src/**/*.ts"]
 }
@@ -99,6 +102,7 @@ Split `tsconfig.json` into an app/lib config and a Node-tooling config, and refe
     "module": "ESNext",
     "moduleResolution": "bundler",
     "types": ["node"],
+    "skipLibCheck": true,
     "noEmit": true
   },
   "include": ["vite.config.ts", "vite-plugins/**/*.ts"]
@@ -138,10 +142,10 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'

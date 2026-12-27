@@ -24,7 +24,7 @@ Code mit Bandit scannen, um Schwachstellen zu erkennen:
 
 **Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install bandit && bandit -r /app -f json"`
 
-**Referenz**: `rules/06-tooling.md` Abschnitt "Security Analysis"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md` Abschnitt "Security Analysis"
 
 ### Schritt 2: Geheimnis-Erkennung
 
@@ -44,7 +44,7 @@ Nach Geheimnissen und Anmeldedaten im Code suchen:
 - `secret\s*=\s*["'][^"']+["']`
 - `token\s*=\s*["'][^"']+["']`
 
-**Referenz**: `rules/03-coding-standards.md` Abschnitt "Security Best Practices"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` Abschnitt "Security Best Practices"
 
 ### Schritt 3: Benutzereingabe-Validierung
 
@@ -56,7 +56,7 @@ Datenvalidierung und -bereinigung überprüfen:
 - [ ] Typ- und Formatvalidierung
 - [ ] Grenzen für Eingabegrößen
 
-**Referenz**: `rules/03-coding-standards.md` Abschnitt "Input Validation"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` Abschnitt "Input Validation"
 
 ### Schritt 4: Abhängigkeiten und Schwachstellen
 
@@ -69,7 +69,7 @@ Abhängigkeiten auf bekannte Schwachstellen analysieren:
 
 **Befehl**: `docker run --rm -v $(pwd):/app python:3.15 sh -c "pip install pip-audit && pip-audit --requirement /app/requirements.txt"`
 
-**Referenz**: `rules/06-tooling.md` Abschnitt "Dependency Management"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md` Abschnitt "Dependency Management"
 
 ### Schritt 5: Fehler- und Log-Verwaltung
 
@@ -81,7 +81,7 @@ Sichere Fehlerbehandlung prüfen:
 - [ ] Ordentliche Ausnahmebehandlung
 - [ ] Protokollierung von Sicherheitsereignissen
 
-**Referenz**: `rules/03-coding-standards.md` Abschnitt "Error Handling"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` Abschnitt "Error Handling"
 
 ### Schritt 6: Authentifizierung und Autorisierung
 
@@ -93,7 +93,7 @@ Authentifizierungssicherheit überprüfen:
 - [ ] Rate-Limiting auf sensiblen Endpunkten
 - [ ] Berechtigungsvalidierung (RBAC/ABAC)
 
-**Referenz**: `rules/02-architecture.md` Abschnitt "Security Layer"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/architecture.md` Abschnitt "Security Layer"
 
 ### Schritt 7: Konfiguration und Umgebung
 
@@ -105,7 +105,7 @@ Sicherheitskonfiguration analysieren:
 - [ ] Dokumentiertes .env.example
 - [ ] DEBUG=False in der Produktion
 
-**Referenz**: `rules/06-tooling.md` Abschnitt "Environment Configuration"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/tooling.md` Abschnitt "Environment Configuration"
 
 ### Schritt 8: Injektion und XSS
 
@@ -117,7 +117,7 @@ Schutz gegen Injektionen überprüfen:
 - [ ] Content-Security-Policy bei Webanwendungen
 - [ ] HTML-Eingabe-Bereinigung
 
-**Referenz**: `rules/03-coding-standards.md` Abschnitt "Security Best Practices"
+**Referenz**: `${CLAUDE_PLUGIN_ROOT}/references/python/coding-standards.md` Abschnitt "Security Best Practices"
 
 ### Schritt 9: Bewertung berechnen
 

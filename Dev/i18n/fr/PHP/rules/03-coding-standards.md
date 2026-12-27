@@ -329,6 +329,15 @@ class User
 
 Source : https://www.php.net/manual/en/migration85.php
 
+### PHP 8.6 — Ajouts et dépréciations
+
+- Application partielle de fonction : les placeholders `?` renvoient une `Closure`, p. ex. `$trimSlashes = trim(?, '/');`.
+- Les propriétés `readonly` peuvent déclarer une valeur par défaut ; le constructeur ne peut alors plus les affecter.
+- `clamp($value, $min, $max)`, `\Time\Duration`, l'enum `SortDirection` ; `#[\Override]` sur les constantes de classe et les cas d'enum.
+- Dépréciés : `return` dans un bloc `finally`, `spl_object_hash()`, `is_double()` / `is_long()` / `is_integer()` / `doubleval()`, le 3e argument de `define()`.
+
+Source : https://www.php.net/releases/8.6/en.php
+
 ### Types Stricts
 
 ```php
@@ -579,6 +588,62 @@ try {
 } catch (\Exception $e) {
     $this->logger->critical($e->getMessage(), ['exception' => $e]);
     throw $e;
+}
+```
+
+## Organisation du code
+
+### Structure des fichiers
+
+```php
+<?php
+// Une classe par fichier
+// Le nom du fichier correspond à la classe : UserService.php
+
+declare(strict_types=1);
+
+namespace App\Application\Service;
+
+// Imports ordonnés :
+// 1. Classes natives de PHP
+use DateTimeImmutable;
+use InvalidArgumentException;
+
+// 2. Paquets tiers
+use Psr\Log\LoggerInterface;
+use Doctrine\ORM\EntityManagerInterface;
+
+// 3. Classes de l'application (ordre alphabétique)
+use App\Domain\Entity\User;
+use App\Domain\Repository\UserRepositoryInterface;
+use App\Domain\ValueObject\Email;
+
+final class UserService
+{
+    // Implémentation de la classe
+}
+```
+
+### Classes final par défaut
+
+```php
+<?php
+// ✅ final par défaut — composition plutôt qu'héritage
+final class UserService
+{
+    // Ne peut pas être étendue
+}
+
+// ✅ abstract quand l'extension est voulue
+abstract class AbstractRepository
+{
+    // Destinée à être étendue
+}
+
+// ✅ Interfaces pour les contrats
+interface UserRepositoryInterface
+{
+    public function find(string $id): ?User;
 }
 ```
 

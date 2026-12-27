@@ -5,7 +5,7 @@
 ## Was (Stack & Struktur)
 
 **Stack**: Node.js 24.11+ LTS, TypeScript 5.x (strict), React 19+, Vitest 5.0+, pnpm 9.15+, PostgreSQL 15+
-**Paperclip**: 2026.1214.0+ (MIT) — https://docs.paperclip.ing/
+**Paperclip**: 2026.1221.0+ (MIT) — https://docs.paperclip.ing/
 
 **Paperclip ist ein Two-Layer-System**: Eine Control-Plane (Server + Web + DB), die den gesamten Governance-Zustand verwaltet, und Adapter, die Arbeit ausführen und zurückmelden. Adapter entscheiden niemals über Budgets oder Approvals.
 
@@ -31,9 +31,9 @@ paperclip/
 | Budgets sind harte Grenzen | Keine stillen Überschreitungen |
 | Approvals blockieren die Ausführung | Human-in-the-Loop ist real |
 | Jede Mutation emittiert ein Activity-Event | Append-only Audit-Trail |
-| `companyId` aus Session, niemals vom Client | Mandantenisolation |
+| `companyId` serverseitig autorisiert, nie aus dem Body | Mandantentrennung |
 
-Siehe `rules/02-architecture-paperclip.md` und `rules/12-adapter-protocol.md`.
+Siehe `.claude/references/paperclip/architecture.md` und `.claude/references/paperclip/adapter-protocol.md`.
 
 ## Wie (Befehle & Workflows)
 
@@ -43,7 +43,7 @@ Siehe `rules/02-architecture-paperclip.md` und `rules/12-adapter-protocol.md`.
 pnpm install
 pnpm dev                # Server + Web im Watch-Modus
 pnpm test               # Vitest
-pnpm test --coverage
+pnpm exec vitest run --coverage   # needs @vitest/coverage-v8
 pnpm lint               # falls Ihr Projekt es definiert
 pnpm typecheck
 pnpm build
@@ -70,8 +70,8 @@ paperclipai approval list -C <companyId>
 ### Workflow
 
 1. **Analysieren** — Betroffene Module identifizieren, Governance-Auswirkungen (`rules/01-workflow-analysis.md`)
-2. **TDD** — Red → Green → Refactor (`rules/07-testing-paperclip.md`)
-3. **Adapter-Änderungen** → Shared Contract Suite ausführen (`rules/12-adapter-protocol.md`)
+2. **TDD** — Red → Green → Refactor (`.claude/references/paperclip/testing.md`)
+3. **Adapter-Änderungen** → die eigenen Tests dieses Adapters ausführen (`.claude/references/paperclip/adapter-protocol.md`)
 4. **Governance-Check** — Activity-Log, Budget, Approvals verdrahtet
 5. **Compliance** — `/bear-paperclip:check all` vor PR ausführen
 6. **Commit** — Conventional Commits
@@ -81,13 +81,13 @@ paperclipai approval list -C <companyId>
 | Thema | Regeldatei |
 |---|---|
 | Analyse | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture-paperclip.md` |
-| Coding-Standards | `rules/03-coding-standards.md` |
-| Tooling | `rules/06-tooling.md` |
-| Testing | `rules/07-testing-paperclip.md` |
-| Quality-Tools | `rules/08-quality-tools.md` |
-| Sicherheit | `rules/11-security-paperclip.md` |
-| Adapter-Protokoll | `rules/12-adapter-protocol.md` |
+| Architektur | `.claude/references/paperclip/architecture.md` |
+| Coding-Standards | `.claude/references/paperclip/coding-standards.md` |
+| Tooling | `.claude/references/paperclip/tooling.md` |
+| Testing | `.claude/references/paperclip/testing.md` |
+| Quality-Tools | `.claude/references/paperclip/quality-tools.md` |
+| Sicherheit | `.claude/references/paperclip/security.md` |
+| Adapter-Protokoll | `.claude/references/paperclip/adapter-protocol.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Projektspezifika

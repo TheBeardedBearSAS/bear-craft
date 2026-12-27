@@ -1,7 +1,7 @@
 # Paperclip Architecture — Principles and Organization
 
 > Source of truth: https://docs.paperclip.ing/ and the repo at https://github.com/paperclipai/paperclip.
-> Last verified version: v2026.1202.0 (MIT licence, per the repository's GitHub licence metadata). The monorepo layout below was observed on earlier releases: confirm it against the repo.
+> Last verified version: v2026.1221.0 (MIT licence, per the repository's GitHub licence metadata).
 
 ## Monorepo Shape (observed in repo)
 
@@ -30,8 +30,13 @@ paperclip/
 │   ├── adapters/                    # Built-in adapters
 │   │   ├── claude-local/            # @paperclipai/adapter-claude-local
 │   │   ├── codex-local/
+│   │   ├── cursor-cloud/
 │   │   ├── cursor-local/
 │   │   ├── gemini-local/
+│   │   ├── grok-local/
+│   │   ├── hermes/
+│   │   ├── hermes-gateway/
+│   │   ├── kimi-local/
 │   │   ├── opencode-local/
 │   │   ├── openclaw-gateway/
 │   │   └── pi-local/
@@ -65,8 +70,8 @@ Root `package.json` / `pnpm-workspace.yaml` defines the workspaces. Every packag
 
 ## Core Domains (server routes observed)
 
-- **Companies** (`/companies/...`) — tenant boundary
-- **Agents** (`/agents`, `/companies/:companyId/agents`, `/agent-hires`) — registered workers
+- **Companies** (`/api/companies/...`) — tenant boundary
+- **Agents** (`/api/agents`, `/api/companies/:companyId/agents`, `/api/companies/:companyId/agent-hires`) — registered workers
 - **Approvals** (`/approvals/...`) — human-in-the-loop gates
 - **Activity** — append-only audit
 - **Issues / Projects / Goals** — product-level constructs. Issues are the unit of work dispatched to agents; the `workMode` field on an agent hire payload controls how the agent processes them (execution mode — consult the instance docs for supported values).

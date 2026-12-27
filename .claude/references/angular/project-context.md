@@ -28,8 +28,9 @@
 
 ### File Naming
 
-- Components: `kebab-case.component.ts`
-- Services: `kebab-case.service.ts`
+- Components: `kebab-case.ts` / `kebab-case.component.ts`
+- Services: `kebab-case.ts` / `kebab-case.service.ts`
+- Suffixes: `.component` / `.service` are optional (CLI default: none); keep the project's existing convention (same for guards, pipes and interceptors: CLI default `-guard`, `-pipe`, `-interceptor`)
 - Guards: `kebab-case.guard.ts`
 - Pipes: `kebab-case.pipe.ts`
 - Models: `kebab-case.model.ts`
@@ -41,8 +42,7 @@
   selector: 'app-{{component-name}}',
   imports: [...],
   templateUrl: './{{component-name}}.component.html',
-  styleUrl: './{{component-name}}.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrl: './{{component-name}}.component.scss'
 })
 ```
 

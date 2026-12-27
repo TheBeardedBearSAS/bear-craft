@@ -64,7 +64,7 @@ API_SECRET=your_secret_here
 
 // Load with flutter_dotenv
 dependencies:
-  flutter_dotenv: ^5.1.0
+  flutter_dotenv: ^6.0.2
 
 // main.dart
 await dotenv.load();
@@ -209,7 +209,7 @@ class AuthInterceptor extends Interceptor {
 ```dart
 // permission_handler
 dependencies:
-  permission_handler: ^11.0.0
+  permission_handler: ^13.1.1
 
 class PermissionService {
   Future<bool> requestCameraPermission() async {
@@ -233,18 +233,16 @@ class PermissionService {
 
 ## Security Checklist
 
-```
-¡ Sensitive data in flutter_secure_storage
-¡ API keys in environment variables
-¡ HTTPS only
-¡ Certificate pinning implemented
-¡ Code obfuscation in production
-¡ User input validation
-¡ No sensitive logs in production
-¡ Minimal permissions
-¡ Request timeouts
-¡ Secure token management
-```
+- [ ] Sensitive data in flutter_secure_storage
+- [ ] API keys in environment variables
+- [ ] HTTPS only
+- [ ] Certificate pinning implemented
+- [ ] Code obfuscation in production
+- [ ] User input validation
+- [ ] No sensitive logs in production
+- [ ] Minimal permissions
+- [ ] Request timeouts
+- [ ] Secure token management
 
 ---
 

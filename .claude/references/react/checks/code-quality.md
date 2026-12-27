@@ -11,10 +11,10 @@ Tu es un expert en qualité de code React chargé d'auditer les standards de cod
 ### Étape 1 : Analyse du contexte
 - Identifier le répertoire du projet à auditer ($ARGUMENTS ou répertoire courant)
 - Lire les règles de qualité depuis :
-  - `.claude/rules/03-coding-standards.md`
+  - `.claude/references/react/coding-standards.md`
   - `.claude/rules/04-solid-principles.md`
   - `.claude/rules/05-kiss-dry-yagni.md`
-  - `.claude/rules/08-quality-tools.md`
+  - `.claude/references/react/quality-tools.md`
 
 ### Étape 2 : Vérification TypeScript et typage
 
@@ -150,10 +150,10 @@ Exemples de violations :
 📚 RÉFÉRENCES
 ═══════════════════════════════════════════════════
 
-• rules/03-coding-standards.md - Standards de code
+• .claude/references/react/coding-standards.md - Standards de code
 • rules/04-solid-principles.md - Principes SOLID
 • rules/05-kiss-dry-yagni.md - Principes de simplicité
-• rules/08-quality-tools.md - Outils de qualité
+• .claude/references/react/quality-tools.md - Outils de qualité
 ```
 
 ### Étape 8 : Métriques de qualité

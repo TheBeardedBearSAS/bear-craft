@@ -676,7 +676,7 @@ import { Profiler } from 'react';
 
 const onRenderCallback = (
   id: string,
-  phase: 'mount' | 'update',
+  phase: 'mount' | 'update' | 'nested-update',
   actualDuration: number
 ) => {
   console.log(`${id} (${phase}): ${actualDuration}ms`);
@@ -719,7 +719,7 @@ if (__DEV__ && Platform.OS !== 'web') {
 
 ### Animations
 - [ ] useNativeDriver: true
-- [ ] Reanimated pour animations complexes
+- [ ] Reanimated für komplexe Animationen
 - [ ] LayoutAnimation pour layout changes
 
 ### Code

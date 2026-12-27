@@ -37,6 +37,8 @@ $ARGUMENTS
 # Non-interactive, recommended for scripted use
 npm create vite@latest {{project-name}} -- --template {{template:-vanilla-ts}}
 cd {{project-name}}
+# TypeScript 6: typescript-eslint requires <6.1.0, vite-plugin-dts needs the JS API that TypeScript 7 does not ship
+npm pkg set devDependencies.typescript='~6.0.3'
 npm install
 ```
 
@@ -56,9 +58,11 @@ Replace the generated app shell with a library layout (see `02-architecture-vite
 npm install -D vite-plugin-dts @microsoft/api-extractor
 ```
 
+- Set `build.copyPublicDir: false`, otherwise the template's `public/` assets ship in `dist/`
 - Move app entry logic out; create `src/index.ts` as the single public entry
 - Rewrite `vite.config.ts` using `templates/vite.config.template.ts` (library section) + `templates/library-entry.template.ts`
-- Add `"main"`, `"module"`, `"types"`, `"exports"`, `"files": ["dist"]`, `"sideEffects": false` to `package.json`
+- Add `"main"`, `"module"`, `"types"`, `"exports"`, `"files": ["dist"]`, `"sideEffects": false` to `package.json`; in `exports`, nest `types` first under each of `import` (`.d.ts`) and `require` (`.d.cts`, emitted by the `outDirs` option of the template)
+- Check the published types: `npm run build && npx publint && npx @arethetypeswrong/cli --pack .`
 - Declare any host dependency as a peer dependency, and externalize it in `build.rolldownOptions.external`
 
 ### Shape: `multi-page`
@@ -76,10 +80,10 @@ npm install -D vite-plugin-dts @microsoft/api-extractor
 ## Step 3: Tooling Setup
 
 ```bash
-npm install -D typescript eslint @eslint/js @typescript-eslint/eslint-plugin @typescript-eslint/parser vitest @vitest/coverage-v8
+npm install -D eslint @eslint/js @typescript-eslint/eslint-plugin @typescript-eslint/parser @types/node vitest @vitest/coverage-v8
 ```
 
-- Split `tsconfig.json` into `tsconfig.app.json` + `tsconfig.node.json` with project references (see `08-quality-tools.md`)
+- Split `tsconfig.json` into `tsconfig.app.json` + `tsconfig.node.json` with project references (see `08-quality-tools.md`), keeping the template's `compilerOptions` in `tsconfig.app.json` (`lit-ts`: `experimentalDecorators` and `useDefineForClassFields: false` included), and set the `build` script to `tsc -b && vite build` (plain `tsc` checks nothing on a solution file)
 - Add `eslint.config.js` (flat config, no framework plugin — see `08-quality-tools.md`)
 - Add the `test` block to `vite.config.ts` (see `07-testing-vite.md`)
 
@@ -89,11 +93,13 @@ npm install -D typescript eslint @eslint/js @typescript-eslint/eslint-plugin @ty
 {{project-name}}/
 ├── index.html
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── icons.svg
 ├── src/
+│   ├── assets/
+│   ├── counter.ts        # vanilla-ts (lit-ts: my-element.ts, index.css)
 │   ├── main.ts
-│   ├── style.css
-│   └── vite-env.d.ts
+│   └── style.css
 ├── eslint.config.js
 ├── tsconfig.json
 ├── tsconfig.app.json

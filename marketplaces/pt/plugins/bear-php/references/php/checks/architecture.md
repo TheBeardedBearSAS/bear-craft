@@ -463,6 +463,19 @@ final class ArchitectureTest
 }
 ```
 
+```neon
+# phpstan.neon
+# PHPat runs no rule until the test class is registered here (composer require --dev phpat/phpat)
+includes:
+    - vendor/phpat/phpat/extension.neon
+
+services:
+    -
+        class: App\Tests\Architecture\ArchitectureTest
+        tags:
+            - phpat.test
+```
+
 ### Using Deptrac
 
 ```yaml
@@ -474,23 +487,23 @@ deptrac:
   layers:
     - name: Domain
       collectors:
-        - type: className
-          regex: ^App\\Domain\\.*
+        - type: classLike
+          value: ^App\\Domain\\.*
 
     - name: Application
       collectors:
-        - type: className
-          regex: ^App\\Application\\.*
+        - type: classLike
+          value: ^App\\Application\\.*
 
     - name: Infrastructure
       collectors:
-        - type: className
-          regex: ^App\\Infrastructure\\.*
+        - type: classLike
+          value: ^App\\Infrastructure\\.*
 
     - name: Presentation
       collectors:
-        - type: className
-          regex: ^App\\Presentation\\.*
+        - type: classLike
+          value: ^App\\Presentation\\.*
 
   ruleset:
     Domain: []

@@ -31,7 +31,7 @@ src/app/
 - **Signal I/O**: `input()`, `output()`, `model()` en lugar de `@Input`/`@Output`/`EventEmitter`; sin `standalone: true` (por defecto)
 - **Modern Control Flow**: @if, @for, @switch (no *ngIf, *ngFor)
 
-Ver `rules/02-architecture.md` para patrones detallados.
+Ver `.claude/references/angular/architecture.md` para patrones detallados.
 
 ### Reglas criticas
 
@@ -70,11 +70,10 @@ ng e2e                       # Tests E2E
 | Contexto | Archivo |
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture.md` |
-| Estandares codigo | `rules/03-coding-standards.md` |
+| Arquitectura | `.claude/references/angular/architecture.md` |
+| Estandares codigo | `.claude/references/angular/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| State Management | `rules/13-state-management.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades del proyecto

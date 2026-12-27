@@ -27,10 +27,6 @@ parameters:
         - identifier: missingType.iterableValue
         - identifier: missingType.generics
 
-    excludePaths:
-        - app/Console/Kernel.php
-        - app/Http/Kernel.php
-
     treatPhpDocTypesAsCertain: false
     reportUnmatchedIgnoredErrors: false
 
@@ -286,17 +282,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.5'
           extensions: mbstring, dom, pdo, pgsql, redis, xdebug
           coverage: xdebug
 
       - name: Cache Composer
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: vendor
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -319,7 +315,7 @@ jobs:
           DB_DATABASE: ':memory:'
 
       - name: Upload Coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: coverage.xml
           fail_ci_if_error: false
@@ -328,7 +324,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Security Check
         run: composer audit

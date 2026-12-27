@@ -6,26 +6,17 @@ Le **ObjectMapper Component** de Symfony 8.0+ fournit un mapping type-safe entre
 
 **Avantages:**
 - Type-safe avec attributs PHP
-- Plus rapide que le Serializer pour le mapping simple
+- Plus léger que le Serializer pour un mapping objet à objet
 - Support des Value Objects
 - Intégration native avec Symfony
 
 ## Installation
 
 ```bash
-composer require symfony/object-mapper
+composer require symfony/object-mapper symfony/property-access
 ```
 
-## Configuration de Base
-
-### services.yaml
-
-```yaml
-services:
-    Symfony\Component\ObjectMapper\ObjectMapper:
-        arguments:
-            $mappers: !tagged_iterator object_mapper.mapper
-```
+Aucune configuration : FrameworkBundle enregistre le service, à injecter via `ObjectMapperInterface`. `property-access` est requis pour lire une propriété privée exposée par un getter.
 
 ## Mapping Simple
 
@@ -38,19 +29,38 @@ declare(strict_types=1);
 
 namespace App\Domain\Entity;
 
+use App\Domain\ValueObject\CustomerId;
+use App\Domain\ValueObject\Money;
+use App\Domain\ValueObject\OrderId;
+use App\Domain\ValueObject\OrderStatus;
+
 final class Order
 {
+    /** @var list<OrderItem> */
+    private array $items = [];
+
     public function __construct(
         private readonly OrderId $id,
         private readonly CustomerId $customerId,
         private readonly Money $total,
-        private readonly OrderStatus $status,
-        private readonly \DateTimeImmutable $createdAt,
+        private readonly OrderStatus $status = OrderStatus::Draft,
+        private readonly \DateTimeImmutable $createdAt = new \DateTimeImmutable(),
     ) {}
 
-    // Getters...
+    public function addItem(OrderItem $item): void { $this->items[] = $item; }
+
+    public function getId(): OrderId { return $this->id; }
+    public function getCustomerId(): CustomerId { return $this->customerId; }
+    public function getTotal(): Money { return $this->total; }
+    public function getStatus(): OrderStatus { return $this->status; }
+    public function getCreatedAt(): \DateTimeImmutable { return $this->createdAt; }
+
+    /** @return list<OrderItem> */
+    public function getItems(): array { return $this->items; }
 }
 ```
+
+L'option `transform` accepte une fonction, une méthode statique, ou la classe d'un service qui implémente `TransformCallableInterface` :
 
 ```php
 <?php
@@ -59,28 +69,25 @@ declare(strict_types=1);
 
 namespace App\Application\Dto;
 
+use App\Application\Mapper\Transformer\DateTransformer;
+use App\Application\Mapper\Transformer\StatusTransformer;
+use App\Domain\Entity\Order;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 #[Map(source: Order::class)]
 final readonly class OrderDto
 {
     public function __construct(
-        #[Map(source: 'id', transformer: 'tostring')]
+        #[Map(transform: 'strval')]
         public string $id,
 
-        #[Map(source: 'customerId', transformer: 'tostring')]
+        #[Map(transform: 'strval')]
         public string $customerId,
 
-        #[Map(source: 'total.amount')]
-        public float $totalAmount,
-
-        #[Map(source: 'total.currency.code')]
-        public string $currency,
-
-        #[Map(source: 'status.value')]
+        #[Map(transform: StatusTransformer::class)]
         public string $status,
 
-        #[Map(source: 'createdAt', transformer: 'dateformat')]
+        #[Map(transform: DateTransformer::class)]
         public string $createdAt,
     ) {}
 }
@@ -96,96 +103,96 @@ declare(strict_types=1);
 namespace App\Application\Query;
 
 use App\Application\Dto\OrderDto;
-use App\Domain\Entity\Order;
-use Symfony\Component\ObjectMapper\ObjectMapper;
+use App\Domain\Repository\OrderRepositoryInterface;
+use App\Domain\ValueObject\OrderId;
+use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 
 final readonly class GetOrderQueryHandler
 {
     public function __construct(
-        private ObjectMapper $mapper,
+        private ObjectMapperInterface $mapper,
         private OrderRepositoryInterface $repository,
     ) {}
 
-    public function handle(GetOrderQuery $query): ?OrderDto
+    public function __invoke(GetOrderQuery $query): ?OrderDto
     {
-        $order = $this->repository->findById(
-            OrderId::fromString($query->orderId)
-        );
+        $order = $this->repository->findById(OrderId::fromString($query->orderId));
 
-        if ($order === null) {
-            return null;
-        }
-
-        return $this->mapper->map($order, OrderDto::class);
+        return $order === null ? null : $this->mapper->map($order, OrderDto::class);
     }
 }
 ```
 
 ## Transformers Personnalisés
 
-### Créer un Transformer
+Un service qui implémente `TransformCallableInterface` est autoconfiguré : aucun tag à déclarer.
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Mapper\Transformer;
+namespace App\Application\Mapper\Transformer;
 
-use Symfony\Component\ObjectMapper\Transformer\TransformerInterface;
+use App\Domain\ValueObject\Money;
+use Symfony\Component\ObjectMapper\TransformCallableInterface;
 
-final class MoneyTransformer implements TransformerInterface
+/** @implements TransformCallableInterface<object, object> */
+final class MoneyTransformer implements TransformCallableInterface
 {
-    public function transform(mixed $value, array $options = []): string
+    public function __invoke(mixed $value, object $source, ?object $target): string
     {
         if (!$value instanceof Money) {
             throw new \InvalidArgumentException('Expected Money instance');
         }
 
-        $format = $options['format'] ?? '%.2f %s';
-
-        return sprintf(
-            $format,
-            $value->getAmount(),
-            $value->getCurrency()->getCode()
-        );
-    }
-
-    public static function getName(): string
-    {
-        return 'money';
+        return sprintf('%.2f %s', $value->amount / 100, $value->currency);
     }
 }
 ```
-
-### Enregistrer le Transformer
-
-```yaml
-# services.yaml
-services:
-    App\Infrastructure\Mapper\Transformer\MoneyTransformer:
-        tags:
-            - { name: 'object_mapper.transformer', alias: 'money' }
-```
-
-### Utilisation
 
 ```php
 <?php
 
-#[Map(source: Order::class)]
-final readonly class OrderSummaryDto
+declare(strict_types=1);
+
+namespace App\Application\Mapper\Transformer;
+
+use App\Domain\ValueObject\OrderStatus;
+use Symfony\Component\ObjectMapper\TransformCallableInterface;
+
+/** @implements TransformCallableInterface<object, object> */
+final class StatusTransformer implements TransformCallableInterface
 {
-    public function __construct(
-        #[Map(source: 'total', transformer: 'money', options: ['format' => '%s %s'])]
-        public string $formattedTotal,
-    ) {}
+    public function __invoke(mixed $value, object $source, ?object $target): string
+    {
+        assert($value instanceof OrderStatus);
+
+        return $value->value;
+    }
 }
 ```
 
-## Mapping Collections
+```php
+<?php
 
-### Liste d'Entités vers DTOs
+declare(strict_types=1);
+
+namespace App\Application\Mapper\Transformer;
+
+use Symfony\Component\ObjectMapper\TransformCallableInterface;
+
+/** @implements TransformCallableInterface<object, object> */
+final class DateTransformer implements TransformCallableInterface
+{
+    public function __invoke(mixed $value, object $source, ?object $target): string
+    {
+        assert($value instanceof \DateTimeInterface);
+
+        return $value->format(\DateTimeInterface::ATOM);
+    }
+}
+```
 
 ```php
 <?php
@@ -194,23 +201,47 @@ declare(strict_types=1);
 
 namespace App\Application\Dto;
 
+use App\Application\Mapper\Transformer\MoneyTransformer;
+use App\Domain\Entity\Order;
 use Symfony\Component\ObjectMapper\Attribute\Map;
-use Symfony\Component\ObjectMapper\Attribute\MapCollection;
+
+#[Map(source: Order::class)]
+final readonly class OrderSummaryDto
+{
+    public function __construct(
+        #[Map(source: 'total', transform: MoneyTransformer::class)]
+        public string $formattedTotal,
+    ) {}
+}
+```
+
+## Mapping Collections
+
+`Transform\MapCollection` mappe chaque élément d'un itérable vers `targetClass` :
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Application\Dto;
+
+use App\Domain\Entity\Order;
+use Symfony\Component\ObjectMapper\Attribute\Map;
+use Symfony\Component\ObjectMapper\Transform\MapCollection;
 
 #[Map(source: Order::class)]
 final readonly class OrderWithItemsDto
 {
     public function __construct(
-        #[Map(source: 'id', transformer: 'tostring')]
+        #[Map(transform: 'strval')]
         public string $id,
 
-        #[MapCollection(
-            source: 'items',
-            targetClass: OrderItemDto::class
-        )]
+        /** @var list<OrderItemDto> */
+        #[Map(transform: new MapCollection(targetClass: OrderItemDto::class))]
         public array $items,
 
-        #[Map(source: 'items', transformer: 'count')]
+        #[Map(source: 'items', transform: 'count')]
         public int $itemCount,
     ) {}
 }
@@ -223,24 +254,19 @@ declare(strict_types=1);
 
 namespace App\Application\Dto;
 
+use App\Domain\Entity\OrderItem;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 #[Map(source: OrderItem::class)]
 final readonly class OrderItemDto
 {
     public function __construct(
-        #[Map(source: 'productId', transformer: 'tostring')]
+        #[Map(transform: 'strval')]
         public string $productId,
 
         public string $productName,
 
         public int $quantity,
-
-        #[Map(source: 'unitPrice.amount')]
-        public float $unitPrice,
-
-        #[Map(source: 'lineTotal.amount')]
-        public float $lineTotal,
     ) {}
 }
 ```
@@ -249,6 +275,8 @@ final readonly class OrderItemDto
 
 ### DTO vers Entity (Create)
 
+Quand l'entité se construit par une fabrique, un `transform` au niveau de la classe fournit l'instance cible :
+
 ```php
 <?php
 
@@ -256,15 +284,18 @@ declare(strict_types=1);
 
 namespace App\Application\Command;
 
+use App\Application\Mapper\CreateOrderTransformer;
+use App\Domain\Entity\Order;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
+#[Map(target: Order::class, transform: CreateOrderTransformer::class)]
 final readonly class CreateOrderCommand
 {
     public function __construct(
         public string $customerId,
 
         /** @var list<CreateOrderItemCommand> */
-        public array $items,
+        public array $items = [],
     ) {}
 }
 ```
@@ -274,146 +305,58 @@ final readonly class CreateOrderCommand
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Mapper;
+namespace App\Application\Mapper;
 
 use App\Application\Command\CreateOrderCommand;
 use App\Domain\Entity\Order;
 use App\Domain\ValueObject\CustomerId;
+use App\Domain\ValueObject\Money;
 use App\Domain\ValueObject\OrderId;
-use Symfony\Component\ObjectMapper\Mapper\MapperInterface;
+use Symfony\Component\ObjectMapper\TransformCallableInterface;
 
-final class CreateOrderCommandToOrderMapper implements MapperInterface
+/** @implements TransformCallableInterface<CreateOrderCommand, Order> */
+final class CreateOrderTransformer implements TransformCallableInterface
 {
-    public function supports(object $source, string $targetClass): bool
-    {
-        return $source instanceof CreateOrderCommand
-            && $targetClass === Order::class;
-    }
-
-    public function map(object $source, string $targetClass): Order
+    public function __invoke(mixed $value, object $source, ?object $target): Order
     {
         assert($source instanceof CreateOrderCommand);
 
-        return Order::create(
+        return new Order(
             OrderId::generate(),
             CustomerId::fromString($source->customerId),
+            new Money(0, 'EUR'),
         );
-    }
-
-    public static function getPriority(): int
-    {
-        return 0;
     }
 }
 ```
 
-## Intégration Use Cases
+> `items` n'est volontairement pas mappé : le handler ajoute chaque ligne via `Order::addItem()`. L'entité est simplifiée ici ; dans un agrégat réel, `addItem()` recalcule aussi le total.
 
-### Pattern Complet
+## Mapping Conditionnel
+
+`if: false` écarte une propriété du mapping (elle garde sa valeur par défaut) ; `if` accepte aussi un callable ou la classe d'un service `ConditionCallableInterface`.
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-namespace App\Application\UseCase\Order;
+namespace App\Application\Dto;
 
-use App\Application\Command\CreateOrderCommand;
-use App\Application\Dto\OrderDto;
 use App\Domain\Entity\Order;
-use App\Domain\Repository\OrderRepositoryInterface;
-use Symfony\Component\ObjectMapper\ObjectMapper;
-
-final readonly class CreateOrderUseCase
-{
-    public function __construct(
-        private ObjectMapper $mapper,
-        private OrderRepositoryInterface $repository,
-    ) {}
-
-    public function execute(CreateOrderCommand $command): OrderDto
-    {
-        // 1. Command -> Entity (via mapper personnalisé)
-        $order = $this->mapper->map($command, Order::class);
-
-        // 2. Ajouter les items
-        foreach ($command->items as $itemCommand) {
-            $order->addItem(
-                ProductId::fromString($itemCommand->productId),
-                $itemCommand->quantity,
-                Money::fromFloat($itemCommand->unitPrice, 'EUR'),
-            );
-        }
-
-        // 3. Persister
-        $this->repository->save($order);
-
-        // 4. Entity -> DTO (via attributs)
-        return $this->mapper->map($order, OrderDto::class);
-    }
-}
-```
-
-## Mapping Conditionnel
-
-### Ignorer des Champs
-
-```php
-<?php
+use Symfony\Component\ObjectMapper\Attribute\Map;
 
 #[Map(source: Order::class)]
 final readonly class PublicOrderDto
 {
     public function __construct(
-        #[Map(source: 'id', transformer: 'tostring')]
+        #[Map(transform: 'strval')]
         public string $id,
 
-        public string $status,
-
-        // Ignorer les champs sensibles
-        #[Map(ignore: true)]
-        public ?string $internalNotes = null,
+        // Champ sensible : jamais mappé
+        #[Map(if: false)]
+        public ?string $customerId = null,
     ) {}
-}
-```
-
-### Mapping Conditionnel
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Infrastructure\Mapper;
-
-use App\Domain\Entity\Order;
-use App\Application\Dto\OrderDto;
-use App\Application\Dto\DetailedOrderDto;
-use Symfony\Component\ObjectMapper\Mapper\MapperInterface;
-
-final class OrderToDetailedDtoMapper implements MapperInterface
-{
-    public function supports(object $source, string $targetClass): bool
-    {
-        return $source instanceof Order
-            && $targetClass === DetailedOrderDto::class;
-    }
-
-    public function map(object $source, string $targetClass): DetailedOrderDto
-    {
-        assert($source instanceof Order);
-
-        // Mapping conditionnel selon l'état
-        return new DetailedOrderDto(
-            id: (string) $source->getId(),
-            status: $source->getStatus()->value,
-            canCancel: $source->canBeCancelled(),
-            canModify: $source->canBeModified(),
-            shippingInfo: $source->isShipped()
-                ? $this->mapShippingInfo($source)
-                : null,
-        );
-    }
 }
 ```
 
@@ -428,13 +371,16 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Order;
 
-use Symfony\Component\ObjectMapper\ObjectMapper;
+use App\Application\Dto\OrderDto;
+use App\Domain\Entity\Order;
+use Symfony\Component\ObjectMapper\ObjectMapperInterface;
+use Symfony\Component\Validator\Exception\ValidationFailedException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final readonly class ValidatingOrderMapper
 {
     public function __construct(
-        private ObjectMapper $mapper,
+        private ObjectMapperInterface $mapper,
         private ValidatorInterface $validator,
     ) {}
 
@@ -445,32 +391,12 @@ final readonly class ValidatingOrderMapper
         $violations = $this->validator->validate($dto);
 
         if (count($violations) > 0) {
-            throw new ValidationException($violations);
+            throw new ValidationFailedException($dto, $violations);
         }
 
         return $dto;
     }
 }
-```
-
-## Performance
-
-### Comparaison avec Serializer
-
-| Opération | Serializer | ObjectMapper |
-|-----------|------------|--------------|
-| Entity → DTO simple | 0.5 ms | 0.1 ms |
-| Entity → DTO complexe | 2 ms | 0.5 ms |
-| Batch 1000 items | 500 ms | 100 ms |
-
-### Cache
-
-```yaml
-# config/packages/object_mapper.yaml
-framework:
-    object_mapper:
-        cache: true
-        cache_dir: '%kernel.cache_dir%/object_mapper'
 ```
 
 ## Best Practices
@@ -494,14 +420,13 @@ class OrderDto {
 
 ```php
 // ✅ BON - Transformers réutilisables
-#[Map(source: 'createdAt', transformer: 'dateformat')]
+#[Map(transform: DateTransformer::class)]
 public string $createdAt;
 
-#[Map(source: 'total', transformer: 'money')]
+#[Map(transform: MoneyTransformer::class)]
 public string $total;
 
 // ❌ MAUVAIS - Logique inline
-#[Map(source: 'createdAt')]
 public string $createdAt; // Format géré ailleurs
 ```
 
@@ -521,5 +446,5 @@ class UpdateOrderCommand { } // Écriture (DTO → Entity)
 
 ---
 
-**Date de dernière mise à jour:** 2026-01-29
-**Version:** 1.0.0
+**Date de dernière mise à jour:** 2026-12-27
+**Version:** 1.1.0

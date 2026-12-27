@@ -35,14 +35,14 @@ Eu nao produzo feedback TypeScript generico. Procuro o que quebra o contrato de 
 ### Critico (blocker)
 
 - Decisao governanca (verificacao budget, verificacao aprovacao, verificacao permissao) dentro `adapters/**` — blocker.
-- Mutacao DB sem chamada `activity.emit(...)` adjacente — blocker.
-- Arquivo rota (`routes.ts`) realizando acesso DB diretamente — blocker.
+- Mutacao DB sem chamada `logActivity(...)` adjacente — blocker.
+- Arquivo de rotas (`server/src/routes/`) que contorna as verificações de tenancy (`assertCompanyAccess`) — bloqueante.
 - Import cross-module bypassando a API service — blocker.
 
 ### Major
 
-- Pasta modulo faltando qualquer de `routes.ts` / `service.ts` / `repository.ts`.
-- `shared/types/` contendo codigo runtime (funcoes, classes).
+- Módulo funcional que quebra as camadas `adapters → application → domain` (`pnpm check:module-boundaries`).
+- `packages/shared/src/types/` contendo codigo runtime (funcoes, classes).
 - Web UI fazendo decisoes governanca localmente (esconder botoes baseado em matematica budget feita client-side ao inves de uma flag server).
 
 ### Minor
@@ -110,13 +110,13 @@ Eu nao produzo feedback TypeScript generico. Procuro o que quebra o contrato de 
 
 - Endpoint lendo `companyId` do payload cliente.
 - Valor secret logado.
-- Canal adapter nao assinado ou TLS < 1.3 em config prod.
+- TLS < 1.3 na configuração de prod.
 - Incremento budget que pode cruzar o limite silenciosamente.
 
 ### Major
 
 - Faltando headers CSP / HSTS / COOP / CORP.
-- Senhas armazenadas com hash mais fraco que Argon2id.
+- Senhas armazenadas com um hash mais fraco que scrypt / Argon2id.
 - `pnpm audit --audit-level=high` nao conectado em CI.
 
 ### Minor
@@ -128,7 +128,7 @@ Eu nao produzo feedback TypeScript generico. Procuro o que quebra o contrato de 
 ### Critico
 
 - Threshold cobertura ausente ou abaixado abaixo de 80% globalmente.
-- Adapter falta `contract.test.ts`.
+- Adaptador sem nenhum teste.
 - Commit correcao bug sem teste novo / modificado.
 
 ### Major

@@ -17,7 +17,7 @@ my-plugin/
 ├── includes/ (src/)    # Namespaced PHP classes (hooks, REST, services)
 ├── src/blocks/<name>/  # block.json (apiVersion 3), edit.js, render.php
 ├── languages/          # .pot / translations (text domain = plugin slug)
-└── tests/              # PHPUnit (WP_UnitTestCase), Jest, Playwright e2e
+└── tests/              # PHPUnit (WP_UnitTestCase), Vitest, Playwright e2e
 ```
 Block themes follow the same spirit: `theme.json`, `templates/`, `parts/`, `patterns/`.
 
@@ -31,7 +31,7 @@ Block themes follow the same spirit: `theme.json`, `templates/`, `parts/`, `patt
 - Keep logic in plain classes testable without a full request; thin hook callbacks
 - General PHP: see the `php` stack
 
-See `rules/02-architecture-wordpress.md` for complete patterns.
+See `.claude/references/wordpress/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
@@ -63,7 +63,7 @@ docker compose exec app npx @wordpress/create-block my-block  # Scaffold a block
 docker compose exec app composer exec phpcs          # WPCS
 docker compose exec app composer exec phpstan analyse  # PHPStan + phpstan-wordpress
 docker compose exec app npx wp-env run tests-cli --env-cwd=wp-content/plugins/my-plugin composer exec phpunit
-docker compose exec app npx wp-scripts test-unit-js  # Jest
+docker compose exec app npx wp-scripts test-unit-js  # Vitest
 docker compose exec app npx wp-scripts lint-js       # ESLint (@wordpress/eslint-plugin)
 docker compose exec app npx playwright test          # E2E
 ```
@@ -82,13 +82,13 @@ docker compose exec app npx playwright test          # E2E
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture-wordpress.md` |
-| Coding Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/wordpress/architecture.md` |
+| Coding Standards | `.claude/references/wordpress/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Tooling | `rules/06-tooling.md` |
-| Testing | `rules/07-testing-wordpress.md` |
-| Quality | `rules/08-quality-tools.md` |
-| Security | `rules/11-security-wordpress.md` |
+| Tooling | `.claude/references/wordpress/tooling.md` |
+| Testing | `.claude/references/wordpress/testing.md` |
+| Quality | `.claude/references/wordpress/quality-tools.md` |
+| Security | `.claude/references/wordpress/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Project Specifics

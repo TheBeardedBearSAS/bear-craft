@@ -2,7 +2,7 @@
 
 ## OWASP Top 10 Protection
 
-### A03:2021 - Injection (XSS Prevention)
+### A05:2025 - Injection (XSS Prevention)
 
 #### Vue's Built-in Protection
 
@@ -74,7 +74,7 @@ export function sanitizeUrl(url: string): string {
 </template>
 ```
 
-### A02:2021 - Cryptographic Failures
+### A04:2025 - Cryptographic Failures
 
 #### Secure Storage
 
@@ -111,20 +111,19 @@ const apiUrl = import.meta.env.VITE_API_URL // OK for public API URL
 const apiKey = import.meta.env.VITE_API_KEY // DON'T DO THIS
 ```
 
-### A05:2021 - Security Misconfiguration
+### A02:2025 - Security Misconfiguration
 
 #### Content Security Policy (CSP)
 
 ```html
-<!-- index.html -->
+<!-- index.html — frame-ancestors is ignored in a <meta> tag: send it as an HTTP header -->
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
-  script-src 'self' 'unsafe-inline' https://cdn.example.com;
+  script-src 'self' https://cdn.example.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   img-src 'self' data: https:;
   font-src 'self' https://fonts.gstatic.com;
   connect-src 'self' https://api.example.com;
-  frame-ancestors 'none';
   base-uri 'self';
   form-action 'self';
 ">
@@ -134,10 +133,11 @@ const apiKey = import.meta.env.VITE_API_KEY // DON'T DO THIS
 
 ```typescript
 // vite.config.ts — X-XSS-Protection est déprécié ; s'appuyer sur CSP Level 3
+// Dev server only: Vite injects <style> tags, hence 'unsafe-inline' in style-src
 export default defineConfig({
   server: {
     headers: {
-      'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+      'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; upgrade-insecure-requests",
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -149,7 +149,7 @@ export default defineConfig({
 })
 ```
 
-### A07:2021 - Cross-Site Request Forgery (CSRF)
+### A01:2025 - Broken Access Control: Cross-Site Request Forgery (CSRF)
 
 #### CSRF Token Handling
 
@@ -322,18 +322,23 @@ const routes = [
 import { z } from 'zod'
 
 export const loginSchema = z.object({
-  email: z
-    .string()
-    .min(1, 'Email is required')
-    .email('Invalid email format'),
-  password: z
-    .string()
-    .min(8, 'Password must be at least 8 characters')
-    .regex(/[A-Z]/, 'Password must contain uppercase letter')
-    .regex(/[0-9]/, 'Password must contain number'),
+  email: z.email('Invalid email format'), // Zod 4: z.string().email() is deprecated
+  password: z.string().min(1, 'Password is required'), // no length rule at login
 })
 
+// NIST SP 800-63B-4 §3.1.1: at least 15 characters when the password is the only
+// factor (8 with MFA), accept at least 64, no composition rules, check a blocklist
+// of compromised passwords. The server must enforce the same checks.
+const blocklist = new Set(['passwordpassword', '123456789012345'])
+
+const newPasswordSchema = z
+  .string()
+  .min(15, 'Password must be at least 15 characters')
+  .max(128, 'Password must be at most 128 characters')
+  .refine((value) => !blocklist.has(value.toLowerCase()), 'Password is too common')
+
 export const registerSchema = loginSchema.extend({
+  password: newPasswordSchema,
   confirmPassword: z.string(),
   acceptTerms: z.literal(true, {
     error: () => 'You must accept the terms', // Zod 4
@@ -415,6 +420,15 @@ export function useFormValidation<T extends Record<string, any>>(
 ```
 
 ## Dependency Security
+
+Minimum versions (advisories checked on 2026-12-27; no advisory published for `vue-router` or `pinia`):
+
+| Package | Minimum | Advisory |
+|---------|---------|----------|
+| `vue` | 3.5.46 (3.6 line: rc.15) | SSR denial of service, [GHSA-4vq7-jqv7-j374](https://github.com/vuejs/core/security/advisories/GHSA-4vq7-jqv7-j374) |
+| `@vue/server-renderer` | 3.5.42 (3.6 line: rc.6) | SSR XSS, [GHSA-g2v6-rqmx-r4w6](https://github.com/advisories/GHSA-g2v6-rqmx-r4w6) |
+| `vite` | 8.3.7 | RCE on a network-exposed dev server, [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) |
+| `storybook` | 10.6.2 | Code injection in the preview, [GHSA-f2ph-cmg5-wxc8](https://github.com/advisories/GHSA-f2ph-cmg5-wxc8) |
 
 ### Audit Commands
 

@@ -32,7 +32,7 @@ spec/ ou test/        # RSpec ou Minitest (tests système avec Capybara)
 - **Service / Form / Query objects** : extraits seulement quand les modèles ou contrôleurs grossissent
 - Pas de découpage hexagonal obligatoire : suivre les conventions, extraire face à une vraie douleur
 
-Voir `rules/02-architecture-ruby.md` pour les patterns complets.
+Voir `.claude/references/ruby/architecture.md` pour les patterns complets.
 
 ### Règles critiques
 | Règle | Raison |
@@ -74,13 +74,13 @@ docker compose exec app bin/ci                      # CI locale complète (Rails
 | Sujet | Fichier de règles |
 |-------|-------------------|
 | Analyse | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture-ruby.md` |
-| Standards Ruby | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/ruby/architecture.md` |
+| Standards Ruby | `.claude/references/ruby/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Outillage | `rules/06-tooling.md` |
-| Tests | `rules/07-testing-ruby.md` |
-| Qualité | `rules/08-quality-tools.md` |
-| Sécurité | `rules/11-security-ruby.md` |
+| Outillage | `.claude/references/ruby/tooling.md` |
+| Tests | `.claude/references/ruby/testing.md` |
+| Qualité | `.claude/references/ruby/quality-tools.md` |
+| Sécurité | `.claude/references/ruby/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Spécificités du projet

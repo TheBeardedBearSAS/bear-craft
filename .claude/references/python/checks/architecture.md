@@ -16,7 +16,7 @@ Examiner la structure des répertoires et identifier :
 - [ ] Organisation des modules par domaine métier
 - [ ] Structure des packages cohérente avec les règles d'architecture
 
-**Référence** : `rules/02-architecture.md` sections "Clean Architecture" et "Hexagonal Architecture"
+**Référence** : `.claude/references/python/architecture.md` sections "Clean Architecture" et "Hexagonal Architecture"
 
 ### Étape 2 : Vérification des dépendances entre couches
 
@@ -37,7 +37,7 @@ Vérifier l'implémentation des ports et adapters :
 - [ ] Utilisation d'injection de dépendances
 - [ ] Absence de couplage fort avec frameworks externes
 
-**Référence** : `rules/02-architecture.md` section "Ports and Adapters"
+**Référence** : `.claude/references/python/architecture.md` section "Ports and Adapters"
 
 ### Étape 4 : Entités et Value Objects
 
@@ -48,7 +48,7 @@ Contrôler la modélisation du domaine :
 - [ ] Domain Events si applicable
 - [ ] Absence de logique d'infrastructure dans les entités
 
-**Référence** : `rules/02-architecture.md` section "Domain Layer"
+**Référence** : `.claude/references/python/architecture.md` section "Domain Layer"
 
 ### Étape 5 : Services et Use Cases
 
@@ -59,7 +59,7 @@ Analyser l'organisation de la logique applicative :
 - [ ] Pas de logique métier dans les contrôleurs/handlers
 - [ ] Transactions gérées au niveau Application
 
-**Référence** : `rules/02-architecture.md` section "Application Layer"
+**Référence** : `.claude/references/python/architecture.md` section "Application Layer"
 
 ### Étape 6 : SOLID Principles
 

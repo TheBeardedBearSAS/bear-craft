@@ -18,7 +18,7 @@ Du bist ein erfahrener Software-Architekt, der die Architektur eines Symfony-Pro
 2. Ordnerstruktur in `src/` analysieren
 3. Vorhandensein der erwarteten Struktur prüfen
 
-**Regelreferenz**: `.claude/rules/symfony-architecture.md`
+**Regelreferenz**: `${CLAUDE_PLUGIN_ROOT}/references/symfony/architecture.md`
 
 ### Schritt 2: Clean Architecture überprüfen
 

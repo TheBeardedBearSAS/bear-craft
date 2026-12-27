@@ -13,7 +13,7 @@ cd my-app
 npm install
 
 # Vite 8 — install @rolldown/plugin-babel for React Compiler support
-npm install -D @rolldown/plugin-babel
+npm install -D @rolldown/plugin-babel babel-plugin-react-compiler
 ```
 
 > ⚠️ **Vite 8 / `@vitejs/plugin-react` v6+ breaking change :** la config `babel.plugins` dans `react({ babel: ... })` ne fonctionne plus pour le React Compiler. Utiliser `@rolldown/plugin-babel` avec `reactCompilerPreset` (voir ci-dessous). Pour Vite 7 et antérieur, l'ancienne approche `babel.plugins` reste valide. **Source :** `react19-features.md`
@@ -37,12 +37,12 @@ export default defineConfig({
   // Path aliases
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@/components': path.resolve(__dirname, './src/components'),
-      '@/features': path.resolve(__dirname, './src/features'),
-      '@/hooks': path.resolve(__dirname, './src/hooks'),
-      '@/utils': path.resolve(__dirname, './src/utils'),
-      '@/types': path.resolve(__dirname, './src/types')
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@/components': path.resolve(import.meta.dirname, './src/components'),
+      '@/features': path.resolve(import.meta.dirname, './src/features'),
+      '@/hooks': path.resolve(import.meta.dirname, './src/hooks'),
+      '@/utils': path.resolve(import.meta.dirname, './src/utils'),
+      '@/types': path.resolve(import.meta.dirname, './src/types')
     }
   },
 
@@ -63,13 +63,14 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          // Separate vendor chunks
-          'react-vendor': ['react', 'react-dom', 'react-router'],
-          'query-vendor': ['@tanstack/react-query'],
-          'form-vendor': ['react-hook-form', 'zod']
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/, priority: 3 },
+            { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 2 },
+            { name: 'form-vendor', test: /node_modules[\\/](react-hook-form|zod)[\\/]/, priority: 1 }
+          ]
         }
       }
     },
@@ -83,8 +84,8 @@ export default defineConfig({
   },
 
   // CSS configuration
+  dev: { sourcemap: { css: true } },
   css: {
-    devSourcemap: true,
     modules: {
       localsConvention: 'camelCase'
     }
@@ -103,8 +104,8 @@ VITE_FEATURE_NEW_DASHBOARD=true
 VITE_API_BASE_URL=https://api.production.com
 VITE_FEATURE_NEW_DASHBOARD=false
 
-# .env.local (gitignored - secrets)
-VITE_API_KEY=secret-key-here
+# .env.local (gitignored; VITE_* values are still public in the bundle)
+VITE_API_KEY=public-key-here
 ```
 
 #### Environment Variables Usage
@@ -767,7 +768,7 @@ import * as utils from '@/utils';
 
     "analyze": "vite-bundle-visualizer",
 
-    "prepare": "husky install",
+    "prepare": "husky",
     "pre-commit": "lint-staged"
   }
 }

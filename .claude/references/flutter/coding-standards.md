@@ -377,15 +377,14 @@ class Hummingbird {
 Dart 3.12 introduit l'**Agentic Hot Reload** via le Dart & Flutter MCP Server : les agents IA (Claude Code, Cursor, Copilot) peuvent déclencher un hot reload automatique lors de modifications de code, sans copie manuelle d'URI.
 
 ```bash
-# Activer le Dart & Flutter MCP Server
-dart pub global activate dart_mcp_server
+# Dart & Flutter MCP Server : inclus dans le SDK Dart (aucun paquet à installer)
+claude mcp add dart -- dart mcp-server
 
-# Configurer dans Claude Code / Cursor :
-# Le MCP Server expose les outils hot_reload, get_diagnostics, etc.
+# Le MCP Server expose les outils hot_reload, analyze_files, get_runtime_errors, etc.
 # L'agent déclenche automatiquement le hot reload après chaque édition.
 ```
 
-**Source :** [Dart 3.12 Blog](https://dart.dev/blog/announcing-dart-3-12)
+**Sources :** [Dart and Flutter MCP server](https://docs.flutter.dev/ai/mcp-server), [Dart 3.12 Blog](https://dart.dev/blog/announcing-dart-3-12)
 
 ---
 

@@ -26,7 +26,7 @@ lib/
 - Domain sin dependencias externas
 - Inversion de dependencias via interfaces
 
-Ver `rules/02-architecture.md` para patrones detallados.
+Ver `.claude/references/flutter/architecture.md` para patrones detallados.
 
 ### Reglas criticas
 
@@ -65,13 +65,13 @@ make quality    # Todas las verificaciones
 | Contexto | Archivo |
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
-| Arquitectura | `rules/02-architecture.md` |
-| Estandares codigo | `rules/03-coding-standards.md` |
+| Arquitectura | `.claude/references/flutter/architecture.md` |
+| Estandares codigo | `.claude/references/flutter/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |
-| Performance | `rules/12-performance.md` |
-| State Management | `rules/13-state-management.md` |
+| Performance | `.claude/references/flutter/performance.md` |
+| State Management | `.claude/references/flutter/state-management.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades del proyecto

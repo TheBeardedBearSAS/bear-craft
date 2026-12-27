@@ -372,6 +372,54 @@ Leitlinien:
 - Queues und wiederkehrende Aufgaben in `config/queue.yml` und `config/recurring.yml` konfigurieren
 - Rails 8.1 ergänzt Job Continuations für lang laufende, fortsetzbare Jobs; sie für Batch-Arbeit statt eines einzigen riesigen Jobs nutzen
 
+### Weitere Neuerungen in Rails 8.1
+
+Ein fortsetzbarer Job wiederholt nach einem Neustart nur die unvollendeten Schritte:
+
+```ruby
+class ImportCatalogJob < ApplicationJob
+  include ActiveJob::Continuable
+
+  def perform(import_id)
+    import = Import.find(import_id)
+
+    step :process do |step|
+      import.records.find_each(start: step.cursor) do |record|
+        record.process
+        step.advance! from: record.id
+      end
+    end
+
+    step :finalize do
+      import.update!(finished_at: Time.current)
+    end
+  end
+end
+```
+
+Ebenfalls neu: veraltete Assoziationen (die Nutzung wird gemeldet, standardmäßig `:warn`), Markdown-Antworten und `bin/rails credentials:fetch`, um ein Secret an Deployment-Werkzeuge zu übergeben.
+
+```ruby
+class Author < ApplicationRecord
+  has_many :posts, deprecated: true
+end
+
+class PagesController < ApplicationController
+  def show
+    @page = Page.find(params.expect(:id))
+
+    respond_to do |format|
+      format.html
+      format.md { render markdown: @page } # calls @page.to_markdown
+    end
+  end
+end
+```
+
+```bash
+docker compose exec app bin/rails credentials:fetch kamal.registry_password
+```
+
 ---
 
 ## Hotwire (Turbo und Stimulus)

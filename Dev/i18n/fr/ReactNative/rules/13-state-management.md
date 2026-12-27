@@ -15,13 +15,13 @@ Stratégie multi-niveau pour gérer l'état dans React Native:
 
 ### Installation
 
-\`\`\`bash
+```bash
 npm install @tanstack/react-query
-\`\`\`
+```
 
 ### Setup
 
-\`\`\`typescript
+```typescript
 // providers/QueryProvider.tsx
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactNode } from 'react';
@@ -52,11 +52,11 @@ export default function RootLayout() {
     </QueryProvider>
   );
 }
-\`\`\`
+```
 
 ### Queries (GET)
 
-\`\`\`typescript
+```typescript
 // hooks/useArticles.ts
 import { useQuery } from '@tanstack/react-query';
 import { articlesService } from '@/services/articles.service';
@@ -94,11 +94,11 @@ const ArticlesScreen = () => {
     />
   );
 };
-\`\`\`
+```
 
 ### Mutations (POST/PUT/DELETE)
 
-\`\`\`typescript
+```typescript
 // hooks/useCreateArticle.ts
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { articlesService } from '@/services/articles.service';
@@ -117,7 +117,7 @@ export const useCreateArticle = () => {
       queryClient.setQueryData(['article', newArticle.id], newArticle);
 
       // Navigate to new article
-      router.push(\`/article/\${newArticle.id}\`);
+      router.push(`/article/${newArticle.id}`);
     },
     onError: (error) => {
       console.error('Failed to create article:', error);
@@ -141,11 +141,11 @@ const CreateArticleScreen = () => {
     />
   );
 };
-\`\`\`
+```
 
 ### Optimistic Updates
 
-\`\`\`typescript
+```typescript
 // hooks/useToggleFavorite.ts
 export const useToggleFavorite = () => {
   const queryClient = useQueryClient();
@@ -183,11 +183,11 @@ export const useToggleFavorite = () => {
     },
   });
 };
-\`\`\`
+```
 
 ### Infinite Queries (Pagination)
 
-\`\`\`typescript
+```typescript
 // hooks/useInfiniteArticles.ts
 export const useInfiniteArticles = () => {
   return useInfiniteQuery({
@@ -228,7 +228,7 @@ const ArticlesListScreen = () => {
     />
   );
 };
-\`\`\`
+```
 
 ---
 
@@ -236,13 +236,13 @@ const ArticlesListScreen = () => {
 
 ### Installation
 
-\`\`\`bash
+```bash
 npm install zustand
-\`\`\`
+```
 
 ### Basic Store
 
-\`\`\`typescript
+```typescript
 // stores/theme.store.ts
 import { create } from 'zustand';
 
@@ -267,11 +267,11 @@ const SettingsScreen = () => {
     <Switch value={isDark} onValueChange={toggleTheme} />
   );
 };
-\`\`\`
+```
 
 ### Persistent Store (MMKV)
 
-\`\`\`typescript
+```typescript
 // stores/auth.store.ts
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
@@ -314,11 +314,11 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 );
-\`\`\`
+```
 
 ### Computed Values (Selectors)
 
-\`\`\`typescript
+```typescript
 // stores/cart.store.ts
 interface CartState {
   items: CartItem[];
@@ -357,15 +357,35 @@ const CartScreen = () => {
   return (
     <View>
       <Text>Items: {itemCount}</Text>
-      <Text>Total: \${total}</Text>
+      <Text>Total: ${total}</Text>
     </View>
   );
 };
-\`\`\`
+```
+
+### useShallow — Multi-champs sans re-render inutile
+
+Quand un sélecteur retourne un **objet ou un tableau**, une nouvelle référence est créée à chaque appel — ce qui déclenche un re-render même si les valeurs n'ont pas changé. Utiliser `useShallow` de `zustand/shallow` pour une égalité shallow.
+
+```typescript
+import { useShallow } from 'zustand/shallow';
+
+// ❌ Mauvais : retourne un nouvel objet à chaque render → re-render systématique
+const { nuts, honey } = useBearStore((state) => ({ nuts: state.nuts, honey: state.honey }));
+
+// ✅ Bon option 1 : useShallow — égalité shallow sur l'objet retourné
+const { nuts, honey } = useBearStore(
+  useShallow((state) => ({ nuts: state.nuts, honey: state.honey }))
+);
+
+// ✅ Bon option 2 : sélecteurs primitifs individuels (sans useShallow)
+const nuts = useBearStore((state) => state.nuts);
+const honey = useBearStore((state) => state.honey);
+```
 
 ### Slices Pattern
 
-\`\`\`typescript
+```typescript
 // stores/app.store.ts
 import { create } from 'zustand';
 
@@ -402,7 +422,7 @@ export const useAppStore = create<AppState>((set) => ({
   ...createUserSlice(set),
   ...createSettingsSlice(set),
 }));
-\`\`\`
+```
 
 ---
 
@@ -410,13 +430,13 @@ export const useAppStore = create<AppState>((set) => ({
 
 ### Installation
 
-\`\`\`bash
+```bash
 npm install react-native-mmkv react-native-nitro-modules
-\`\`\`
+```
 
 ### Basic Usage
 
-\`\`\`typescript
+```typescript
 // services/storage/mmkv.storage.ts
 import { createMMKV } from 'react-native-mmkv';
 
@@ -449,11 +469,11 @@ const exists = storage.contains('username');
 
 // Get all keys
 const keys = storage.getAllKeys();
-\`\`\`
+```
 
 ### Encrypted Storage
 
-\`\`\`typescript
+```typescript
 import { createMMKV } from 'react-native-mmkv';
 
 export const secureStorage = createMMKV({
@@ -463,13 +483,13 @@ export const secureStorage = createMMKV({
 
 // Use like regular MMKV
 secureStorage.set('token', accessToken);
-\`\`\`
+```
 
 ---
 
 ## State Management Decision Tree
 
-\`\`\`
+```
 Data from server? 
   → YES → React Query
 
@@ -485,7 +505,7 @@ Local component state?
 
 Form state?
   → YES → React Hook Form
-\`\`\`
+```
 
 ---
 
@@ -493,7 +513,7 @@ Form state?
 
 ### 1. Don't Mix Concerns
 
-\`\`\`typescript
+```typescript
 // ❌ MAUVAIS: Server data in Zustand
 const useArticlesStore = create((set) => ({
   articles: [],
@@ -510,11 +530,11 @@ export const useArticles = () => {
     queryFn: () => api.getArticles(),
   });
 };
-\`\`\`
+```
 
 ### 2. Use Selectors
 
-\`\`\`typescript
+```typescript
 // ❌ MAUVAIS: Subscribe to entire store
 const Component = () => {
   const store = useCartStore(); // Re-renders on ANY store change
@@ -526,11 +546,11 @@ const Component = () => {
   const itemCount = useCartStore((state) => state.items.length);
   return <Text>{itemCount}</Text>;
 };
-\`\`\`
+```
 
 ### 3. Normalize Server Data
 
-\`\`\`typescript
+```typescript
 // ❌ MAUVAIS: Duplicate data
 const articles = [
   { id: 1, title: 'A', author: { id: 1, name: 'John' } },
@@ -551,13 +571,13 @@ const authors = {
     '1': { id: 1, name: 'John' },
   },
 };
-\`\`\`
+```
 
 ---
 
 ## Offline Support
 
-\`\`\`typescript
+```typescript
 // hooks/useOfflineQuery.ts
 import { useQuery } from '@tanstack/react-query';
 import { useNetInfo } from '@react-native-community/netinfo';
@@ -588,7 +608,7 @@ export const useOfflineQuery = <T,>(
     },
   });
 };
-\`\`\`
+```
 
 ---
 

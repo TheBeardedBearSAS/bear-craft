@@ -69,7 +69,7 @@ dependencies:
 
   # Network
   dio: ^5.4.0
-  retrofit: ^4.0.3
+  retrofit: ^4.10.0
 
   # Dependency Injection
   get_it: ^9.3.0
@@ -88,11 +88,11 @@ dev_dependencies:
     sdk: flutter
 
   # Code Generation
-  build_runner: ^2.17.1
+  build_runner: ^2.16.2  # injectable_generator 3.x exige build 4 (build_runner < 2.17.1)
   freezed: ^4.0.3
   json_serializable: ^6.15.2
-  injectable_generator: ^3.1.3
-  retrofit_generator: ^8.0.4
+  injectable_generator: ^3.1.4
+  retrofit_generator: ^10.3.4
 
   # Linting
   flutter_lints: ^6.0.0
@@ -207,8 +207,8 @@ mkdir -p lib/features/ma_feature/{data,domain,presentation}/{datasources,models,
 # Générer le code (freezed, json_serializable, etc.)
 make generate
 
-# Ou avec Docker
-docker run --rm -v $(pwd):/app -w /app ghcr.io/cirruslabs/flutter:stable flutter pub run build_runner build --delete-conflicting-outputs
+# Ou avec Docker (image flutter-dev : Dockerfile.flutter des règles d'outillage)
+docker run --rm --user $(id -u):$(id -g) -v $(pwd):/app -v flutter-pub-cache:/var/pub-cache flutter-dev:3.50.4 dart run build_runner build --delete-conflicting-outputs
 ```
 
 ### 3. Tests

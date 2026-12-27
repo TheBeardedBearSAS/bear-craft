@@ -214,7 +214,7 @@ config.active_record.action_on_strict_loading_violation = :log
 ### strong_migrations
 
 ```ruby
-# Gemfile (development, test)
+# Gemfile: outside any group (the initializer and production migrations need it)
 gem "strong_migrations"
 ```
 
@@ -317,7 +317,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with: { bundler-cache: true }
       - run: bin/rubocop -f github
@@ -325,7 +325,7 @@ jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with: { bundler-cache: true }
       - run: bin/brakeman --no-pager --exit-on-warn --exit-on-error
@@ -346,7 +346,7 @@ jobs:
       RAILS_ENV: test
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with: { bundler-cache: true }
       - run: bin/rails db:test:prepare test test:system

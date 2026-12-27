@@ -180,8 +180,8 @@ Before submitting an ADR in PR, verify:
 ### Internal Documentation
 
 - **Project configuration**: [`.claude/CLAUDE.md`](../CLAUDE.md)
-- **Architecture rules**: [`.claude/rules/02-architecture-clean-ddd.md`](../rules/02-architecture-clean-ddd.md)
-- **GDPR security rules**: [`.claude/rules/11-security-rgpd.md`](../rules/11-security-rgpd.md)
+- **Architecture rules**: [`.claude/references/symfony/architecture.md`](../references/symfony/architecture.md)
+- **GDPR security rules**: [`.claude/references/symfony/security.md`](../references/symfony/security.md)
 - **Development templates**: [`.claude/templates/`](../templates/)
 - **Quality checklists**: [`.claude/checklists/`](../checklists/)
 

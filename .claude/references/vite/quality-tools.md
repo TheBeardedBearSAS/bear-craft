@@ -122,9 +122,9 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -135,9 +135,9 @@ jobs:
   type-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -147,16 +147,16 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
       - run: npm run test:coverage
       - name: Upload coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: ./coverage/lcov.info
           fail_ci_if_error: true
@@ -165,16 +165,16 @@ jobs:
     runs-on: ubuntu-latest
     needs: [lint, type-check, test]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
       - run: npm run build
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
@@ -266,7 +266,7 @@ export default defineConfig({
 ### `arethetypeswrong` (validates `exports` map correctness)
 
 ```bash
-npx arethetypeswrong --pack .
+npx @arethetypeswrong/cli --pack .
 ```
 
 Catches mismatches between `package.json` `exports`, generated `.d.ts` files, and actual runtime module resolution — critical after any `vite-plugin-dts` config change.
@@ -315,7 +315,7 @@ npm update
 - [ ] Code coverage >= 80%
 - [ ] Bundle size within `chunkSizeWarningLimit`
 - [ ] No security vulnerabilities (`npm audit`)
-- [ ] (Library) `arethetypeswrong --pack .` passes
+- [ ] (Library) `attw --pack .` (`@arethetypeswrong/cli`) passes
 - [ ] PR reviewed and approved
 
 ### Pre-release (library shapes)

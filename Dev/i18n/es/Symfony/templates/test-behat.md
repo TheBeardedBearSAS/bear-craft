@@ -1,7 +1,7 @@
 # Plantilla: Test BDD Behat (Behavior-Driven Development)
 
 > **Patrón BDD** - Tests funcionales en lenguaje natural (Gherkin)
-> Referencia: `.claude/rules/04-testing-tdd.md`
+> Referencia: `.claude/references/symfony/testing.md`
 
 ## ¿Qué es un test Behat?
 

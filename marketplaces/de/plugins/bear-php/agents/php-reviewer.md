@@ -176,8 +176,8 @@ $result = array_map('strtoupper', array_filter($items, fn($i) => $i !== ''));
 
 // GUT: Pipe Operator PHP 8.5
 $result = $items
-    |> array_filter($$, fn($i) => $i !== '')
-    |> array_map('strtoupper', $$);
+    |> (fn(array $x) => array_filter($x, fn($i) => $i !== ''))
+    |> (fn(array $x) => array_map('strtoupper', $x));
 ```
 
 ```php
@@ -185,7 +185,7 @@ $result = $items
 $newOrder = clone $order;
 $newOrder->status = OrderStatus::CONFIRMED;
 
-// GUT: clone with (PHP 8.5)
+// GUT: clone with (PHP 8.5) — readonly-Eigenschaften: innerhalb der Klasse aufrufen
 $newOrder = clone($order, ['status' => OrderStatus::CONFIRMED]);
 ```
 
@@ -209,6 +209,14 @@ $last = end($items);
 // GUT: Dedizierte PHP 8.5-Funktionen
 $first = array_first($items);
 $last = array_last($items);
+```
+
+```php
+// GUT (PHP 8.6): partielle Anwendung statt einzeiliger Closure
+$trimSlashes = trim(?, '/');
+
+// GUT (PHP 8.6): clamp() statt max(min())
+$page = clamp($page, 1, $maxPage);
 ```
 
 ### PER-CS 3.0-Konventionen

@@ -45,12 +45,14 @@ export default defineConfig({
     })
   ],
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router'],
-          'ui-vendor': ['@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu'],
-          'query-vendor': ['@tanstack/react-query']
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/, priority: 3 },
+            { name: 'ui-vendor', test: /node_modules[\\/]@radix-ui[\\/]/, priority: 2 },
+            { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 1 }
+          ]
         }
       }
     }
@@ -216,30 +218,17 @@ import { formatDate, parseDate } from './utils';
 // vite.config.ts
 export default defineConfig({
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          // Vendor chunks
-          if (id.includes('node_modules')) {
-            if (id.includes('react')) {
-              return 'react-vendor';
-            }
-            if (id.includes('@tanstack')) {
-              return 'query-vendor';
-            }
-            if (id.includes('zod')) {
-              return 'validation-vendor';
-            }
-            return 'vendor';
-          }
-
-          // Feature chunks
-          if (id.includes('/features/auth/')) {
-            return 'auth-feature';
-          }
-          if (id.includes('/features/dashboard/')) {
-            return 'dashboard-feature';
-          }
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 6 },
+            { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 5 },
+            { name: 'validation-vendor', test: /node_modules[\\/]zod[\\/]/, priority: 4 },
+            { name: 'auth-feature', test: /[\\/]features[\\/]auth[\\/]/, priority: 3 },
+            { name: 'dashboard-feature', test: /[\\/]features[\\/]dashboard[\\/]/, priority: 2 },
+            { name: 'vendor', test: /node_modules/, priority: 1 }
+          ]
         }
       }
     }
@@ -296,8 +285,8 @@ jobs:
   check-size:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
       - run: npm ci
       - run: npm run build
 

@@ -184,7 +184,7 @@ foreach ($items as $item) {
 }
 $this->em->flush(); // UN seul flush
 
-// MAJEUR : hydratation complete inutile
+// MAJEUR : hydratation complète inutile
 $names = $repository->createQueryBuilder('u')
     ->getQuery()
     ->getResult(); // HYDRATE_OBJECT pour juste recuperer des noms
@@ -214,7 +214,7 @@ class OrderRepository {
 
 | Critere | Points |
 |---------|--------|
-| Zero N+1 : fetch joins, hydratation optimisee | 8 |
+| Zéro N+1 : fetch joins, hydratation optimisée | 8 |
 | Mapping correct : Attributes PHP 8, relations bien definies | 5 |
 | Migrations reversibles, versionnnees proprement | 4 |
 | Index sur colonnes frequemment requetees | 4 |
@@ -412,7 +412,7 @@ $apiKey = $this->getParameter('stripe_api_key');
 2. Verifier les fetch joins dans les repositories
 3. Examiner les migrations (reversibilite, index)
 4. Verifier les flush en boucle
-5. Evaluer l'hydratation (OBJECT vs ARRAY vs SCALAR)
+5. Évaluer l'hydratation (OBJECT vs ARRAY vs SCALAR)
 
 ### Phase 4 : Tests (10 min)
 
@@ -428,7 +428,7 @@ $apiKey = $this->getParameter('stripe_api_key');
 2. Verifier les Voters sur les routes sensibles
 3. Examiner la validation des inputs
 4. Verifier l'externalisation des secrets
-5. Evaluer la conformite RGPD
+5. Évaluer la conformite RGPD
 
 ---
 

@@ -1,7 +1,7 @@
 # Template: Aggregate Root (DDD)
 
 > **Pattern DDD** - Racine d'un agrégat garantissant la cohérence métier
-> Reference: `.claude/rules/01-architecture-ddd.md`
+> Reference: `.claude/references/symfony/architecture.md`
 
 ## Qu'est-ce qu'un Aggregate Root ?
 
@@ -699,6 +699,7 @@ class Participant
 
 namespace App\Tests\Unit\Domain\Entity;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Domain\Entity\Reservation;
 use App\Domain\Entity\Participant;
 use App\Domain\Entity\Sejour;
@@ -721,7 +722,7 @@ class ReservationTest extends TestCase
         $this->sejour->setPrixTtc(Money::fromEuros(1299.99));
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_reservation_with_domain_event(): void
     {
         // ACT
@@ -737,7 +738,7 @@ class ReservationTest extends TestCase
         $this->assertInstanceOf(ReservationCreated::class, $events[0]);
     }
 
-    /** @test */
+    #[Test]
     public function it_adds_participant_and_recalculates_total(): void
     {
         // ARRANGE
@@ -758,7 +759,7 @@ class ReservationTest extends TestCase
         $this->assertInstanceOf(ParticipantAdded::class, $events[1]); // events[0] = ReservationCreated
     }
 
-    /** @test */
+    #[Test]
     public function it_confirms_reservation_and_reserves_places(): void
     {
         // ARRANGE
@@ -779,7 +780,7 @@ class ReservationTest extends TestCase
         $this->assertInstanceOf(ReservationConfirmed::class, $lastEvent);
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_confirming_without_participants(): void
     {
         // ARRANGE
@@ -793,7 +794,7 @@ class ReservationTest extends TestCase
         $reservation->confirm();
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_modifying_confirmed_reservation(): void
     {
         // ARRANGE
@@ -809,7 +810,7 @@ class ReservationTest extends TestCase
         $reservation->addParticipant(new Participant());
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_sejour_full(): void
     {
         // ARRANGE
@@ -826,7 +827,7 @@ class ReservationTest extends TestCase
         $reservation->addParticipant(new Participant());
     }
 
-    /** @test */
+    #[Test]
     public function it_cancels_reservation_and_releases_places(): void
     {
         // ARRANGE

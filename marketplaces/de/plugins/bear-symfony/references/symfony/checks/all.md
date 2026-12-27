@@ -46,7 +46,7 @@ Code-Qualitätsprüfung durchführen:
 
 **Bewertete Kriterien**:
 - PSR-12-Konformität (5 Pkt.)
-- PHPStan Level 9 (5 Pkt.)
+- PHPStan Level 10 (5 Pkt.)
 - Strikte Type Hints und declare(strict_types=1) (4 Pkt.)
 - KISS/DRY/YAGNI-Prinzipien (4 Pkt.)
 - Dokumentation und PHPDoc (4 Pkt.)

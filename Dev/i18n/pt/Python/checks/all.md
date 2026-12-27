@@ -225,11 +225,11 @@ MÊS 2-3 (Médio prazo):
 
 REFERÊNCIAS:
 
-Arquitetura       : rules/02-architecture.md
-Padrões Código    : rules/03-coding-standards.md
+Arquitetura       : .claude/references/python/architecture.md
+Padrões Código    : .claude/references/python/coding-standards.md
 SOLID             : .claude/references/base/solid-principles.md
 KISS/DRY/YAGNI    : .claude/references/base/kiss-dry-yagni.md
-Ferramentas       : rules/06-tooling.md
+Ferramentas       : .claude/references/python/tooling.md
 Testes            : .claude/references/base/testing.md
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

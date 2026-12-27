@@ -408,7 +408,8 @@ vendor/bin/psalm
 vendor/bin/php-cs-fixer fix --dry-run --diff
 
 # Complexity metrics
-vendor/bin/phpmd src text phpmd.xml
+# On PHP 8.6, PHPMD 3.0.0 crashes in parallel mode: add --threads 1
+vendor/bin/phpmd analyze src --format text --ruleset phpmd.xml
 
 # Full quality check
 composer quality
@@ -421,7 +422,7 @@ composer quality
 quality:
   runs-on: ubuntu-latest
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup PHP
       uses: shivammathur/setup-php@v2

@@ -33,12 +33,11 @@ Generate a complete Vue.js component following project standards:
 ```vue
 <!-- ComponentName.vue -->
 <script setup lang="ts">
-import { ref, computed } from 'vue'
 import type { ComponentNameProps } from './ComponentName.types'
 
 // Props
 const props = withDefaults(defineProps<ComponentNameProps>(), {
-  // default values
+  disabled: false,
 })
 
 // Emits
@@ -47,22 +46,17 @@ const emit = defineEmits<{
   'submit': []
 }>()
 
-// State
-const isLoading = ref(false)
-
-// Computed
-const computedValue = computed(() => {
-  // ...
-})
-
 // Methods
 function handleAction() {
-  emit('update', 'value')
+  emit('update', props.primaryProp)
 }
 </script>
 
 <template>
   <div class="component-name" data-testid="component-name">
+    <button type="button" :disabled="props.disabled" @click="handleAction">
+      {{ props.primaryProp }}
+    </button>
     <slot />
   </div>
 </template>
@@ -78,13 +72,13 @@ function handleAction() {
 
 ```typescript
 // ComponentName.test.ts
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ComponentName from './ComponentName.vue'
 
 describe('ComponentName', () => {
   const defaultProps = {
-    // default test props
+    primaryProp: 'Label',
   }
 
   it('renders correctly', () => {
@@ -152,7 +146,7 @@ export interface ComponentNameEmits {
 
 ```typescript
 // ComponentName.stories.ts
-import type { Meta, StoryObj } from '@storybook/vue3'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import ComponentName from './ComponentName.vue'
 
 const meta: Meta<typeof ComponentName> = {

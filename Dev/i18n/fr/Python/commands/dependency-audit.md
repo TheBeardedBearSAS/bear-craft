@@ -75,15 +75,16 @@ def run_pip_audit() -> list[Vulnerability]:
     vulnerabilities = []
     if result.stdout:
         data = json.loads(result.stdout)
-        for vuln in data.get("vulnerabilities", []):
-            vulnerabilities.append(Vulnerability(
-                package=vuln["name"],
-                version=vuln["version"],
-                vulnerability_id=vuln["id"],
-                severity=vuln.get("severity", "UNKNOWN"),
-                description=vuln["description"],
-                fixed_in=vuln.get("fix_versions", [None])[0],
-            ))
+        for dep in data.get("dependencies", []):
+            for vuln in dep.get("vulns", []):
+                vulnerabilities.append(Vulnerability(
+                    package=dep["name"],
+                    version=dep["version"],
+                    vulnerability_id=vuln["id"],
+                    severity="UNKNOWN",  # pip-audit ne fournit pas la sévérité
+                    description=vuln.get("description", ""),
+                    fixed_in=next(iter(vuln.get("fix_versions", [])), None),
+                ))
 
     return vulnerabilities
 ```
@@ -363,12 +364,12 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.14'
 
       - name: Install dependencies
         run: |

@@ -16,7 +16,7 @@ Perform a complete accessibility (a11y) audit of the React application.
    - Check color contrasts
 
 2. **Tools Used**
-   - eslint-plugin-jsx-a11y
+   - eslint-plugin-jsx-a11y-x
    - axe-core
    - Lighthouse
    - React DevTools
@@ -112,24 +112,26 @@ pnpm a11y:check
 
 ## Configuration
 
-### ESLint (eslint-plugin-jsx-a11y)
+### ESLint (eslint-plugin-jsx-a11y-x)
 
-```json
-// .eslintrc.json
-{
-  "extends": [
-    "plugin:jsx-a11y/recommended"
-  ],
-  "rules": {
-    "jsx-a11y/alt-text": "error",
-    "jsx-a11y/anchor-is-valid": "error",
-    "jsx-a11y/aria-props": "error",
-    "jsx-a11y/aria-role": "error",
-    "jsx-a11y/click-events-have-key-events": "error",
-    "jsx-a11y/label-has-associated-control": "error",
-    "jsx-a11y/no-noninteractive-element-interactions": "error"
+```javascript
+// eslint.config.mjs
+import { defineConfig } from 'eslint/config';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
+
+export default defineConfig({
+  files: ['**/*.{jsx,tsx}'],
+  extends: [jsxA11y.configs.recommended],
+  rules: {
+    'jsx-a11y-x/alt-text': 'error',
+    'jsx-a11y-x/anchor-is-valid': 'error',
+    'jsx-a11y-x/aria-props': 'error',
+    'jsx-a11y-x/aria-role': 'error',
+    'jsx-a11y-x/click-events-have-key-events': 'error',
+    'jsx-a11y-x/label-has-associated-control': 'error',
+    'jsx-a11y-x/no-noninteractive-element-interactions': 'error'
   }
-}
+});
 ```
 
 ### Automated Testing with axe-core

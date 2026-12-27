@@ -25,7 +25,7 @@ Greppen und reporten:
 - [ ] `pnpm lint` Exit-Code 0, null Warnungen (falls Ihr Projekt es definiert)
 - [ ] `pnpm format --check` meldet kein Diff
 - [ ] ESLint-Config verwendet `strict-type-checked`
-- [ ] Die nicht verhandelbaren ESLint-Regeln aus `rules/08-quality-tools.md` sind aktiviert
+- [ ] Die nicht verhandelbaren ESLint-Regeln aus `${CLAUDE_PLUGIN_ROOT}/references/paperclip/quality-tools.md` sind aktiviert
 
 ### 4. Namenskonventionen
 
@@ -54,8 +54,8 @@ Greppen und reporten:
 
 ### 8. Error-Modellierung
 
-- [ ] Server-Services werfen `DomainError`-Subklassen, nicht plain `Error`
-- [ ] Jeder Domain-Error hat ein stabiles `code`-Feld
+- [ ] Server-Services werfen die `HttpError`-Helfer (`server/src/errors.ts`), keine nackten `Error`
+- [ ] Jeder Domain-Error hat ein stabiles `status`-Feld
 - [ ] Kein `throw` von Strings oder Literalen
 
 ## Ausgabe

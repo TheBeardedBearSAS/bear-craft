@@ -20,7 +20,7 @@ Examinar estrutura de diretórios e identificar:
 - [ ] Organização de módulos por domínio de negócio
 - [ ] Estrutura de pacotes consistente com regras de arquitetura
 
-**Referência**: `rules/02-architecture.md` seções "Clean Architecture" e "Hexagonal Architecture"
+**Referência**: `.claude/references/python/architecture.md` seções "Clean Architecture" e "Hexagonal Architecture"
 
 ### Passo 2: Verificar Dependências Entre Camadas
 
@@ -41,7 +41,7 @@ Verificar implementação de portas e adaptadores:
 - [ ] Uso de injeção de dependência
 - [ ] Sem acoplamento forte com frameworks externos
 
-**Referência**: `rules/02-architecture.md` seção "Ports and Adapters"
+**Referência**: `.claude/references/python/architecture.md` seção "Ports and Adapters"
 
 ### Passo 4: Entidades e Value Objects
 
@@ -52,7 +52,7 @@ Verificar modelagem do domínio:
 - [ ] Domain Events se aplicável
 - [ ] Sem lógica de infraestrutura em entidades
 
-**Referência**: `rules/02-architecture.md` seção "Domain Layer"
+**Referência**: `.claude/references/python/architecture.md` seção "Domain Layer"
 
 ### Passo 5: Serviços e Casos de Uso
 
@@ -63,7 +63,7 @@ Analisar organização da lógica de aplicação:
 - [ ] Sem lógica de negócio em controllers/handlers
 - [ ] Transações gerenciadas no nível de Application
 
-**Referência**: `rules/02-architecture.md` seção "Application Layer"
+**Referência**: `.claude/references/python/architecture.md` seção "Application Layer"
 
 ### Passo 6: Princípios SOLID
 

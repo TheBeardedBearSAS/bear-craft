@@ -1,7 +1,7 @@
 # Checkliste: Vor jedem Commit
 
 > **Pflicht vor git commit** - Code-Qualität sicherstellen
-> Referenz: `.claude/rules/04-testing-tdd.md`, `.claude/rules/03-coding-standards.md`
+> Referenz: `.claude/references/symfony/testing.md`, `.claude/references/symfony/coding-standards.md`
 
 ## Schnellbefehl
 
@@ -82,7 +82,7 @@ private array $participants;
 **Bei Fehler:**
 - 🔧 Fehlende Typen hinzufügen
 - 🔧 Typ-Inkonsistenzen korrigieren
-- 📖 Referenz: `.claude/rules/03-coding-standards.md`
+- 📖 Referenz: `.claude/references/symfony/coding-standards.md`
 
 ---
 
@@ -147,7 +147,7 @@ RUN apt-get update && apt-get install -y curl \
 
 **Bei Fehler:**
 - 🔧 Dockerfile korrigieren
-- 📖 Referenz: `.claude/rules/03-coding-standards.md` (Docker-Abschnitt)
+- 📖 Referenz: `.claude/references/symfony/coding-standards.md` (Docker-Abschnitt)
 
 ---
 
@@ -180,7 +180,7 @@ open build/coverage/index.html
 **Maßnahmen:**
 - 🔧 Fehlende Unit-Tests hinzufügen
 - 🔧 Integrationstests hinzufügen falls nötig
-- 📖 Referenz: `.claude/rules/04-testing-tdd.md`
+- 📖 Referenz: `.claude/references/symfony/testing.md`
 
 ---
 
@@ -282,7 +282,7 @@ bei Beträgen zu vermeiden.
 
 **Wenn Dokumentation fehlt:**
 - 🔧 Notwendige Dokumentation hinzufügen
-- 📖 Referenz: `.claude/rules/03-coding-standards.md`
+- 📖 Referenz: `.claude/references/symfony/coding-standards.md`
 
 ---
 
@@ -310,7 +310,7 @@ git diff --cached --name-only | grep '.env$'
 - ❌ NICHT committen
 - 🔧 Secrets entfernen
 - 🔧 Umgebungsvariablen verwenden
-- 📖 Referenz: `.claude/rules/07-security-rgpd.md`
+- 📖 Referenz: `.claude/references/symfony/security.md`
 
 ---
 

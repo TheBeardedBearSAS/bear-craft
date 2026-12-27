@@ -25,7 +25,7 @@ Grep and report:
 - [ ] `pnpm lint` exits 0, zero warnings (if your project defines it)
 - [ ] `pnpm format --check` reports no diff
 - [ ] ESLint config uses `strict-type-checked`
-- [ ] The non-negotiable ESLint rules from `rules/08-quality-tools.md` are enabled
+- [ ] The non-negotiable ESLint rules from `${CLAUDE_PLUGIN_ROOT}/references/paperclip/quality-tools.md` are enabled
 
 ### 4. Naming
 
@@ -54,8 +54,8 @@ Run `eslint-plugin-sonarjs` (or equivalent). Flag any function with cognitive co
 
 ### 8. Error modeling
 
-- [ ] Server services throw `DomainError` subclasses, not plain `Error`
-- [ ] Every domain error has a stable `code` field
+- [ ] Server services throw `HttpError` helpers (`server/src/errors.ts`), not plain `Error`
+- [ ] Every domain error has a stable `status` field
 - [ ] No `throw` of strings or literals
 
 ## Output

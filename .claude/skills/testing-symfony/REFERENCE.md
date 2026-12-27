@@ -129,7 +129,7 @@ arch('no debug helpers')
 # infection.json5
 {
   "source": { "directories": ["src"] },
-  "logs": { "badge": { "branch": "main" } },
+  "logs": { "stryker": { "badge": "main" } },
   "mutators": { "@default": true },
   "minMsi": 80,
   "minCoveredMsi": 85

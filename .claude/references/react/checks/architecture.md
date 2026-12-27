@@ -10,7 +10,7 @@ Tu es un expert en architecture React chargé d'auditer la conformité architect
 
 ### Étape 1 : Analyse du contexte
 - Identifier le répertoire du projet à auditer ($ARGUMENTS ou répertoire courant)
-- Lire les règles architecturales depuis `.claude/rules/02-architecture.md`
+- Lire les règles architecturales depuis `.claude/references/react/architecture.md`
 - Comprendre la structure attendue (Feature-based, Atomic Design)
 
 ### Étape 2 : Vérification de la structure du projet
@@ -112,8 +112,8 @@ Générer un rapport structuré :
 📚 RÉFÉRENCES
 ═══════════════════════════════════════════════════
 
-• rules/02-architecture.md - Standards architecturaux
-• rules/03-coding-standards.md - Conventions de code
+• .claude/references/react/architecture.md - Standards architecturaux
+• .claude/references/react/coding-standards.md - Conventions de code
 ```
 
 ### Étape 6 : Recommandations détaillées

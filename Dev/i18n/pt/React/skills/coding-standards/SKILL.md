@@ -7,4 +7,4 @@ description: Padrões de Codificação React TypeScript. Use when reviewing code
 
 This skill provides guidelines and best practices.
 
-See ../../rules/03-coding-standards.md for detailed documentation.
+See ../../references/react/coding-standards.md for detailed documentation.

@@ -1,6 +1,6 @@
-# Vue.js 3.6 — Vapor Mode (beta)
+# Vue.js 3.6 — Vapor Mode (RC)
 
-> **Status :** **Vue 3.6.0-rc.19** (11 décembre 2026) — Vapor Mode est **feature-complete** depuis 3.6.0-rc.1 (phase RC) mais reste marqué **unstable** pour la production. Stable 3.6.0 pas encore publiée. Production-grade Vue 3 reste sur 3.5+ Virtual DOM. **Breaking (rc.2) :** les listeners DOM Vapor sont attachés directement aux éléments par défaut (option `compilerOptions.eventDelegation` supprimée ; ajouter `.delegate` sur un listener pour conserver la délégation). Suivre la progression : [github.com/vuejs/core/releases](https://github.com/vuejs/core/releases).
+> **Status :** **Vue 3.6.0-rc.21** (25 décembre 2026) — Vapor Mode est **feature-complete** depuis 3.6.0-rc.1 (phase RC) mais reste marqué **unstable** pour la production. Stable 3.6.0 pas encore publiée. Production-grade Vue 3 reste sur 3.5+ Virtual DOM. **Breaking (rc.2) :** les listeners DOM Vapor sont attachés directement aux éléments par défaut (option `compilerOptions.eventDelegation` supprimée ; ajouter `.delegate` sur un listener pour conserver la délégation). **Breaking (rc.21) :** `createVaporApp()` / `createVaporSSRApp()` reçoivent les props racine en valeurs simples, comme `createApp()` (une fonction n'est plus appelée comme getter) ; `@vue/compiler-vapor` et `@vue/runtime-vapor` se mettent à jour ensemble, et les bibliothèques publiant des composants Vapor précompilés doivent les recompiler. Suivre la progression : [github.com/vuejs/core/releases](https://github.com/vuejs/core/releases).
 
 ## Pourquoi Vapor Mode ?
 
@@ -63,15 +63,15 @@ const items = ref<Item[]>([]);
 const total = computed(() => items.value.reduce((n, i) => n + i.qty, 0));
 ```
 
-## Limitations historiques (beta) — à revérifier sur votre version de RC (3.6.0-rc.19)
+## Limitations historiques (beta) — à revérifier sur votre version de RC (3.6.0-rc.21)
 
 > Source officielle : la note de version 3.6.0-beta.1 (github.com/vuejs/core/releases/tag/v3.6.0-beta.1) déclare Vapor « feature-complete » avec parité avec les fonctionnalités stables du mode Virtual DOM (hors exceptions ci-dessous), mais « toujours considéré comme instable » ; notamment, `Suspense` n'est pas supporté en mode Vapor seul (utilisable via un `Suspense` VDOM). Aucune annonce officielle de stabilité n'existe pour Transition, KeepAlive ou SSR : seuls les correctifs du CHANGELOG de la branche `minor` l'attestent. Le CHANGELOG des RC 12-14 montre que `<Transition>`, `<TransitionGroup>`, `<KeepAlive>`, l'hydratation SSR Vapor et des hooks devtools reçoivent des correctifs et ajouts (source : github.com/vuejs/core, branche `minor`, CHANGELOG.md). Les limitations ci-dessous, issues de la beta, ne sont donc plus garanties : les tester avant d'écarter ou d'adopter Vapor.
 
 - **Non supportés (beta.1)** : l'Options API et `app.config.globalProperties` ; `getCurrentInstance()` retourne `null` dans un composant Vapor.
-- **Transitions** (`<Transition>`, `<TransitionGroup>`) : support Vapor en cours de stabilisation (correctifs jusqu'à rc.19) ; si le comportement diverge, utiliser CSS pur ou GSAP.
-- **`<KeepAlive>`** : support Vapor en cours de stabilisation (correctifs jusqu'à rc.19) ; tester la désactivation/réactivation avant usage.
+- **Transitions** (`<Transition>`, `<TransitionGroup>`) : support Vapor en cours de stabilisation (correctifs jusqu'à rc.21) ; si le comportement diverge, utiliser CSS pur ou GSAP.
+- **`<KeepAlive>`** : support Vapor en cours de stabilisation (correctifs jusqu'à rc.21) ; tester la désactivation/réactivation avant usage.
 - **DevTools** : support partiel à l'origine ; des hooks devtools pour composants Vapor sont ajoutés en rc.14.
-- **SSR** : l'hydratation Vapor est en cours de correction (rc.11-19) ; statut stable non confirmé par une source officielle. L'ancienne mention « SSR prévu en 3.7 » n'est pas vérifiée.
+- **SSR** : l'hydratation Vapor est en cours de correction (rc.11-21) ; statut stable non confirmé par une source officielle. L'ancienne mention « SSR prévu en 3.7 » n'est pas vérifiée.
 - **Bibliothèques tierces** : Pinia 3+ (4 actuel) et Vue Router 5 supportent Vapor. **Pinia 2 et Vue Router 4 ne supportent pas Vapor** → migration préalable obligatoire.
 
 ## Quand utiliser Vapor

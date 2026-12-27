@@ -372,6 +372,54 @@ Directrices:
 - Configura las colas y las tareas recurrentes en `config/queue.yml` y `config/recurring.yml`
 - Rails 8.1 añade continuaciones de jobs para jobs largos y reanudables; úsalas en el trabajo por lotes en lugar de un único job gigantesco
 
+### Otras novedades de Rails 8.1
+
+Un job reanudable solo repite los pasos inacabados tras un reinicio:
+
+```ruby
+class ImportCatalogJob < ApplicationJob
+  include ActiveJob::Continuable
+
+  def perform(import_id)
+    import = Import.find(import_id)
+
+    step :process do |step|
+      import.records.find_each(start: step.cursor) do |record|
+        record.process
+        step.advance! from: record.id
+      end
+    end
+
+    step :finalize do
+      import.update!(finished_at: Time.current)
+    end
+  end
+end
+```
+
+También son nuevas las asociaciones obsoletas (su uso se notifica, `:warn` por defecto), las respuestas Markdown y `bin/rails credentials:fetch` para entregar un secreto a las herramientas de despliegue.
+
+```ruby
+class Author < ApplicationRecord
+  has_many :posts, deprecated: true
+end
+
+class PagesController < ApplicationController
+  def show
+    @page = Page.find(params.expect(:id))
+
+    respond_to do |format|
+      format.html
+      format.md { render markdown: @page } # calls @page.to_markdown
+    end
+  end
+end
+```
+
+```bash
+docker compose exec app bin/rails credentials:fetch kamal.registry_password
+```
+
 ---
 
 ## Hotwire (Turbo y Stimulus)

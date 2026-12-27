@@ -48,13 +48,9 @@
 ### Konfigurationsbeispiel
 
 ```json
+// .husky/pre-commit : npx lint-staged
 // package.json
 {
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
-  },
   "lint-staged": {
     "*.{ts,tsx}": [
       "eslint --fix",

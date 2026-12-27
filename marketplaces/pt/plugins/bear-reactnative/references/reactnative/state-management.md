@@ -117,7 +117,7 @@ export const useCreateArticle = () => {
       queryClient.setQueryData(['article', newArticle.id], newArticle);
 
       // Navegar para novo artigo
-      router.push(\`/article/\${newArticle.id}\`);
+      router.push(`/article/${newArticle.id}`);
     },
     onError: (error) => {
       console.error('Falha ao criar artigo:', error);
@@ -361,6 +361,26 @@ const CartScreen = () => {
     </View>
   );
 };
+```
+
+### useShallow — Vários campos sem re-renders desnecessários
+
+Quando um seletor retorna um **objeto ou array**, uma nova referência é criada a cada chamada, o que provoca um re-render mesmo que os valores não tenham mudado. Use `useShallow` de `zustand/shallow` para uma comparação superficial.
+
+```typescript
+import { useShallow } from 'zustand/shallow';
+
+// ❌ Ruim: retorna um novo objeto a cada render → re-render sistemático
+const { nuts, honey } = useBearStore((state) => ({ nuts: state.nuts, honey: state.honey }));
+
+// ✅ Bom, opção 1: useShallow — comparação superficial do objeto retornado
+const { nuts, honey } = useBearStore(
+  useShallow((state) => ({ nuts: state.nuts, honey: state.honey }))
+);
+
+// ✅ Bom, opção 2: seletores primitivos individuais (sem useShallow)
+const nuts = useBearStore((state) => state.nuts);
+const honey = useBearStore((state) => state.honey);
 ```
 
 ---

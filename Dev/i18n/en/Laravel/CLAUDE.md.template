@@ -27,7 +27,7 @@ app/
 - **Responses**: Always via API Resources
 - **Business Logic**: In Domain layer or Actions
 
-See `rules/02-architecture.md` for complete patterns.
+See `.claude/references/laravel/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
@@ -70,8 +70,8 @@ php artisan make:migration       # Create migration
 | Topic | Rule File |
 |-------|-----------|
 | Analysis | `rules/01-workflow-analysis.md` |
-| Architecture | `rules/02-architecture.md` |
-| PHP Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/laravel/architecture.md` |
+| PHP Standards | `.claude/references/laravel/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testing | `rules/07-testing.md` |
 | Security | `rules/11-security.md` |

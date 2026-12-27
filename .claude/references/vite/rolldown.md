@@ -123,7 +123,7 @@ Le bundling des entrées `?worker` et `?init` (WASM) traverse le même pipeline 
 - [ ] Renommer `build.rollupOptions` en `build.rolldownOptions` (`rollupOptions` est déprécié : si les deux clés sont présentes, `rolldownOptions` est prioritaire) ; idem pour `worker.rollupOptions` et `optimizeDeps.esbuildOptions`
 - [ ] Vérifier que chaque plugin Rollup tiers custom fonctionne sans avertissement (`vite-plugin-inspect` pour visualiser les transforms)
 - [ ] Mesurer le temps de build avant/après (`time npm run build`) — un gain nul ou négatif signale une régression à investiguer
-- [ ] Confirmer que `vite-plugin-dts` produit toujours un `.d.ts` correct (`arethetypeswrong --pack .`)
+- [ ] Confirmer que `vite-plugin-dts` produit toujours un `.d.ts` correct (`npx @arethetypeswrong/cli --pack .`)
 - [ ] Toute incompatibilité de plugin avec Rolldown est avérée et documentée
 
 ## Ressources

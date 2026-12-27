@@ -1,7 +1,7 @@
 # Checkliste: Sicheres Refactoring
 
 > **Code verbessern ohne zu brechen** - Refactoring mit Sicherheitsnetz
-> Referenz: `.claude/rules/03-coding-standards.md`, `.claude/rules/04-testing-tdd.md`
+> Referenz: `.claude/references/symfony/coding-standards.md`, `.claude/references/symfony/testing.md`
 
 ## Was ist Refactoring?
 

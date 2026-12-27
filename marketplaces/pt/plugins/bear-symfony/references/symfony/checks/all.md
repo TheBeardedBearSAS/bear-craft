@@ -46,7 +46,7 @@ Executar a verificação de qualidade de código:
 
 **Critérios Avaliados**:
 - Conformidade com PSR-12 (5 pts)
-- PHPStan nível 9 (5 pts)
+- PHPStan nível 10 (5 pts)
 - Type hints estritos e declare(strict_types=1) (4 pts)
 - Princípios KISS/DRY/YAGNI (4 pts)
 - Documentação e PHPDoc (4 pts)

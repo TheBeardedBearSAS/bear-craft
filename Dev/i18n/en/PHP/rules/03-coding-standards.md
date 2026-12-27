@@ -329,6 +329,15 @@ class User
 
 Source: https://www.php.net/manual/en/migration85.php
 
+### PHP 8.6 — Additions and deprecations
+
+- Partial function application: `?` placeholders return a `Closure`, e.g. `$trimSlashes = trim(?, '/');`.
+- `readonly` properties may declare a default value; the constructor can then no longer assign them.
+- `clamp($value, $min, $max)`, `\Time\Duration`, the `SortDirection` enum; `#[\Override]` on class constants and enum cases.
+- Deprecated: `return` inside `finally`, `spl_object_hash()`, `is_double()` / `is_long()` / `is_integer()` / `doubleval()`, the 3rd argument of `define()`.
+
+Source: https://www.php.net/releases/8.6/en.php
+
 ### Strict Types
 
 ```php

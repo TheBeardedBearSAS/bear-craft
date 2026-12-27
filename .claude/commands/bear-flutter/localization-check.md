@@ -24,7 +24,7 @@ Exemple : `/bear-flutter:localization-check all`
 dependencies:
   flutter_localizations:
     sdk: flutter
-  intl: ^0.19.0
+  intl: ^0.20.3
 
 flutter:
   generate: true
@@ -191,7 +191,7 @@ Fichiers avec textes potentiellement non traduits :
 ```dart
 // lib/core/extensions/l10n_extension.dart
 import 'package:flutter/widgets.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:my_app/l10n/app_localizations.dart';
 
 extension L10nExtension on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this)!;
@@ -235,11 +235,9 @@ Text(context.l10n.welcomeMessage)
 # Générer les fichiers de localisation
 flutter gen-l10n
 
-# Vérifier la syntaxe ARB
-dart run intl_utils:check
-
-# Extraire les nouvelles clés (si utilisant intl_utils)
-dart run intl_utils:extract
+# gen-l10n signale aussi les erreurs de syntaxe ARB
+# Lister les traductions manquantes : ajouter dans l10n.yaml
+#   untranslated-messages-file: untranslated.json
 
 ──────────────────────────────────────────────────────────────
 🎯 ACTIONS PRIORITAIRES

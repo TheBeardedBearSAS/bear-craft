@@ -476,6 +476,11 @@ final class Reservation
         return $this->montantTotal;
     }
 
+    public function setMontantTotal(Money $montant): void
+    {
+        $this->montantTotal = $montant;
+    }
+
     public function getStatut(): ReservationStatus
     {
         return $this->statut;

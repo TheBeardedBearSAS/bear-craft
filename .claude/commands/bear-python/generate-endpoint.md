@@ -42,10 +42,11 @@ app/
 
 ```python
 # app/models/{resource}.py
-from datetime import datetime, timezone
-from sqlalchemy import Column, String, DateTime, Boolean, Text
-from sqlalchemy.dialects.postgresql import UUID
 import uuid
+from datetime import UTC, datetime
+
+from sqlalchemy import Boolean, Column, DateTime, String, Text
+from sqlalchemy.dialects.postgresql import UUID
 
 from app.db.base_class import Base
 
@@ -57,8 +58,8 @@ class {Resource}(Base):
     name = Column(String(255), nullable=False, index=True)
     description = Column(Text, nullable=True)
     is_active = Column(Boolean, default=True)
-    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
-    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
+    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC))
 
     def __repr__(self) -> str:
         return f"<{Resource}(id={self.id}, name={self.name})>"
@@ -70,7 +71,8 @@ class {Resource}(Base):
 # app/schemas/{resource}.py
 from datetime import datetime
 from uuid import UUID
-from pydantic import BaseModel, Field, ConfigDict
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class {Resource}Base(BaseModel):
@@ -119,8 +121,7 @@ class {Resource}List(BaseModel):
 
 ```python
 # app/crud/{resource}.py
-from uuid import UUID
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.crud.base import CRUDBase
@@ -146,7 +147,7 @@ class CRUD{Resource}(CRUDBase[{Resource}, {Resource}Create, {Resource}Update]):
         """Récupère uniquement les actifs."""
         result = await db.execute(
             select({Resource})
-            .where({Resource}.is_active == True)
+            .where({Resource}.is_active.is_(True))
             .offset(skip)
             .limit(limit)
         )
@@ -188,30 +189,35 @@ class CRUD{Resource}(CRUDBase[{Resource}, {Resource}Create, {Resource}Update]):
 
 ```python
 # app/api/v1/endpoints/{resource}.py
+from typing import Annotated
 from uuid import UUID
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import get_db, get_current_user
+from app.api.deps import get_current_user, get_db
 from app.crud.{resource} import {resource} as crud_{resource}
 from app.models.user import User
 from app.schemas.{resource} import (
     {Resource}Create,
-    {Resource}Update,
-    {Resource}Response,
     {Resource}List,
+    {Resource}Response,
+    {Resource}Update,
 )
 
 router = APIRouter()
 
+DbSession = Annotated[AsyncSession, Depends(get_db)]
+CurrentUser = Annotated[User, Depends(get_current_user)]
+
 
 @router.get("/", response_model={Resource}List, summary="Liste les {resource}s")
 async def list_{resource}s(
-    db: AsyncSession = Depends(get_db),
-    page: int = Query(1, ge=1, description="Numéro de page"),
-    size: int = Query(20, ge=1, le=100, description="Taille de page"),
-    is_active: bool | None = Query(None, description="Filtrer par statut"),
-    current_user: User = Depends(get_current_user),
+    db: DbSession,
+    current_user: CurrentUser,
+    page: Annotated[int, Query(ge=1, description="Numéro de page")] = 1,
+    size: Annotated[int, Query(ge=1, le=100, description="Taille de page")] = 20,
+    is_active: Annotated[bool | None, Query(description="Filtrer par statut")] = None,
 ) -> {Resource}List:
     """
     Récupère la liste paginée des {resource}s.
@@ -226,7 +232,7 @@ async def list_{resource}s(
     pages = (total + size - 1) // size
 
     return {Resource}List(
-        items=items,
+        items=[{Resource}Response.model_validate(item) for item in items],
         total=total,
         page=page,
         size=size,
@@ -241,10 +247,9 @@ async def list_{resource}s(
     summary="Crée un {resource}",
 )
 async def create_{resource}(
-    *,
-    db: AsyncSession = Depends(get_db),
+    db: DbSession,
     {resource}_in: {Resource}Create,
-    current_user: User = Depends(get_current_user),
+    current_user: CurrentUser,
 ) -> {Resource}Response:
     """
     Crée un nouveau {resource}.
@@ -258,14 +263,14 @@ async def create_{resource}(
         )
 
     {resource} = await crud_{resource}.create(db, obj_in={resource}_in)
-    return {resource}
+    return {Resource}Response.model_validate({resource})
 
 
 @router.get("/{id}", response_model={Resource}Response, summary="Récupère un {resource}")
 async def get_{resource}(
     id: UUID,
-    db: AsyncSession = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    db: DbSession,
+    current_user: CurrentUser,
 ) -> {Resource}Response:
     """
     Récupère un {resource} par son ID.
@@ -276,16 +281,15 @@ async def get_{resource}(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="{Resource} non trouvé",
         )
-    return {resource}
+    return {Resource}Response.model_validate({resource})
 
 
 @router.patch("/{id}", response_model={Resource}Response, summary="Met à jour un {resource}")
 async def update_{resource}(
     id: UUID,
-    *,
-    db: AsyncSession = Depends(get_db),
+    db: DbSession,
     {resource}_in: {Resource}Update,
-    current_user: User = Depends(get_current_user),
+    current_user: CurrentUser,
 ) -> {Resource}Response:
     """
     Met à jour un {resource} existant.
@@ -307,14 +311,14 @@ async def update_{resource}(
             )
 
     {resource} = await crud_{resource}.update(db, db_obj={resource}, obj_in={resource}_in)
-    return {resource}
+    return {Resource}Response.model_validate({resource})
 
 
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT, summary="Supprime un {resource}")
 async def delete_{resource}(
     id: UUID,
-    db: AsyncSession = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    db: DbSession,
+    current_user: CurrentUser,
 ) -> None:
     """
     Supprime un {resource}.
@@ -337,7 +341,6 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.main import app
 from app.tests.utils.{resource} import create_random_{resource}
 
 

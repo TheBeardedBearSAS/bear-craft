@@ -38,7 +38,7 @@ Ce document définit le contexte et les paramètres spécifiques du projet **{{P
 }
 ```
 
-> **Default:** `EXPO_SDK_VERSION = 58` (Expo SDK 58+ ships RN 0.88, New Architecture on by default).
+> **Default:** `EXPO_SDK_VERSION = 58` (Expo SDK 58 ships RN 0.88, New Architecture on by default).
 
 ### Supported Platforms
 ```json

@@ -1,26 +1,52 @@
-# Bonnes Pratiques de Sécurité PHP
+# Bonnes pratiques de sécurité PHP
 
-## Protection OWASP Top 10
+## Protection OWASP Top 10:2025
 
-### A01: Contrôle d'Accès Défaillant
+### A01 : Contrôle d'accès défaillant
 
 ```php
 <?php
-// ✅ BON: Utiliser le pattern Voter pour la vérification des permissions
-final readonly class OrderVoter extends Voter
+
+declare(strict_types=1);
+
+// ✅ Implémenter des contrôles d'autorisation corrects
+final class OrderController
+{
+    public function __construct(
+        private readonly AuthorizationCheckerInterface $authChecker,
+        private readonly OrderRepositoryInterface $orderRepository,
+    ) {}
+
+    public function show(string $orderId): Response
+    {
+        $order = $this->orderRepository->find(OrderId::fromString($orderId));
+
+        if ($order === null) {
+            throw new NotFoundHttpException('Commande introuvable');
+        }
+
+        // ✅ Vérifier la propriété ou la permission
+        if (!$this->authChecker->isGranted('VIEW', $order)) {
+            throw new AccessDeniedHttpException('Accès refusé');
+        }
+
+        return new JsonResponse($order);
+    }
+}
+
+// ✅ Voter pour une autorisation fine
+final class OrderVoter extends Voter
 {
     protected function supports(string $attribute, mixed $subject): bool
     {
         return $subject instanceof Order
-            && in_array($attribute, ['view', 'edit', 'delete'], true);
+            && in_array($attribute, ['VIEW', 'EDIT', 'DELETE'], true);
     }
 
-    protected function voteOnAttribute(
-        string $attribute,
-        mixed $subject,
-        TokenInterface $token
-    ): bool {
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool
+    {
         $user = $token->getUser();
+
         if (!$user instanceof User) {
             return false;
         }
@@ -29,51 +55,207 @@ final readonly class OrderVoter extends Voter
         $order = $subject;
 
         return match ($attribute) {
-            'view' => $this->canView($order, $user),
-            'edit' => $this->canEdit($order, $user),
-            'delete' => $this->canDelete($order, $user),
+            'VIEW' => $this->canView($order, $user),
+            'EDIT' => $this->canEdit($order, $user),
+            'DELETE' => $this->canDelete($order, $user),
             default => false,
         };
     }
 
     private function canView(Order $order, User $user): bool
     {
-        // Le propriétaire ou l'admin peuvent voir
-        return $order->getUserId()->equals($user->getId())
-            || $user->hasRole('ROLE_ADMIN');
+        // Le propriétaire peut voir
+        if ($order->getCustomerId()->equals($user->getId())) {
+            return true;
+        }
+
+        // L'administrateur peut tout voir
+        return $user->hasRole('ROLE_ADMIN');
     }
-
-    private function canEdit(Order $order, User $user): bool
-    {
-        // Seul le propriétaire peut modifier les commandes en brouillon
-        return $order->getUserId()->equals($user->getId())
-            && $order->getStatus() === OrderStatus::DRAFT;
-    }
-}
-
-// Utilisation dans le contrôleur
-#[Route('/orders/{id}', methods: ['GET'])]
-public function show(Order $order): JsonResponse
-{
-    $this->denyAccessUnlessGranted('view', $order);
-
-    return new JsonResponse($order);
 }
 ```
 
-### A02: Défaillances Cryptographiques
+#### Falsification de requête côté serveur (SSRF)
 
 ```php
 <?php
-// ✅ BON: Utiliser password_hash avec PASSWORD_ARGON2ID
-final class PasswordHasher
+
+declare(strict_types=1);
+
+// ✅ Client HTTP protégé contre les SSRF
+final class SafeHttpClient
+{
+    private const ALLOWED_SCHEMES = ['https'];
+
+    private const BLOCKED_HOSTS = [
+        '127.0.0.1',
+        'localhost',
+        '0.0.0.0',
+        '169.254.169.254', // métadonnées AWS
+        '::1',
+    ];
+
+    public function __construct(
+        private readonly HttpClientInterface $httpClient,
+        private readonly array $allowedHosts = [],
+    ) {}
+
+    public function request(string $method, string $url, array $options = []): ResponseInterface
+    {
+        $parsedUrl = parse_url($url);
+
+        if ($parsedUrl === false) {
+            throw new InvalidArgumentException('URL invalide');
+        }
+
+        // Valider le schéma
+        $scheme = $parsedUrl['scheme'] ?? '';
+        if (!in_array($scheme, self::ALLOWED_SCHEMES, true)) {
+            throw new SecurityException('Seules les URL HTTPS sont autorisées');
+        }
+
+        // Valider l'hôte
+        $host = $parsedUrl['host'] ?? '';
+
+        if (in_array($host, self::BLOCKED_HOSTS, true)) {
+            throw new SecurityException('Accès aux hôtes internes interdit');
+        }
+
+        // Vérifier s'il s'agit d'une IP privée
+        $ip = gethostbyname($host);
+        if ($this->isPrivateIp($ip)) {
+            throw new SecurityException('Accès aux IP privées interdit');
+        }
+
+        // Vérifier la liste blanche si elle est configurée
+        if (!empty($this->allowedHosts) && !in_array($host, $this->allowedHosts, true)) {
+            throw new SecurityException('Hôte absent de la liste autorisée');
+        }
+
+        return $this->httpClient->request($method, $url, $options);
+    }
+
+    private function isPrivateIp(string $ip): bool
+    {
+        return filter_var(
+            $ip,
+            FILTER_VALIDATE_IP,
+            FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE,
+        ) === false;
+    }
+}
+```
+
+### A02 : Mauvaise configuration de sécurité
+
+```php
+<?php
+
+// Réglages de sécurité php.ini (production)
+
+// ✅ Désactiver les fonctions dangereuses
+// disable_functions = exec,passthru,shell_exec,system,proc_open,popen
+
+// ✅ Gestion des erreurs
+// display_errors = Off
+// display_startup_errors = Off
+// log_errors = On
+// error_log = /var/log/php/error.log
+
+// ✅ Sécurité des sessions
+// PHP 8.6 : use_strict_mode et cookie_httponly valent 1 par défaut, cookie_samesite vaut Lax ; garder ces réglages explicites
+// session.cookie_httponly = 1
+// session.cookie_secure = 1
+// session.cookie_samesite = Strict
+// session.use_strict_mode = 1
+// session.use_only_cookies = 1
+
+// ✅ Envoi de fichiers
+// file_uploads = On
+// upload_max_filesize = 2M
+// max_file_uploads = 5
+
+// ✅ Exposer moins d'informations
+// expose_php = Off
+// allow_url_fopen = Off
+// allow_url_include = Off
+```
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// ✅ Middleware des en-têtes de sécurité
+final class SecurityHeadersMiddleware
+{
+    public function process(
+        ServerRequestInterface $request,
+        RequestHandlerInterface $handler,
+    ): ResponseInterface {
+        $response = $handler->handle($request);
+
+        // X-XSS-Protection est déprécié — s'appuyer sur CSP Level 3
+        return $response
+            ->withHeader('X-Content-Type-Options', 'nosniff')
+            ->withHeader('X-Frame-Options', 'DENY')
+            ->withHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->withHeader('Permissions-Policy', 'geolocation=(), camera=()')
+            ->withHeader(
+                'Content-Security-Policy',
+                "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; upgrade-insecure-requests"
+            )
+            ->withHeader('Cross-Origin-Opener-Policy', 'same-origin')
+            ->withHeader('Cross-Origin-Embedder-Policy', 'require-corp')
+            ->withHeader(
+                'Strict-Transport-Security',
+                'max-age=31536000; includeSubDomains'
+            );
+    }
+}
+```
+
+### A03 : Défaillances de la chaîne d'approvisionnement logicielle
+
+```bash
+# Rechercher les vulnérabilités connues
+composer audit
+
+# Mettre à jour les dépendances
+composer update
+
+# Lister les paquets obsolètes
+composer outdated
+```
+
+```yaml
+# .github/dependabot.yml
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+```
+
+### A04 : Défaillances cryptographiques
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// ✅ Hachage des mots de passe avec Argon2id — obligatoire pour les nouveaux projets (règle 11)
+final class Argon2PasswordHasher
 {
     public function hash(string $password): string
     {
+        // 128 Mio de RAM (minimum de la règle 11), t=4 dépasse le plancher t≥3, 1 thread
         return password_hash($password, PASSWORD_ARGON2ID, [
-            'memory_cost' => 65536,    // 64 Mo
-            'time_cost' => 4,          // 4 itérations
-            'threads' => 3,            // 3 threads parallèles
+            'memory_cost' => 131072, // 128 Mio en Kio — minimum de la règle 11
+            'time_cost'   => 4,      // ≥3 requis ; 4 recommandé en haute sécurité
+            'threads'     => 1,
         ]);
     }
 
@@ -84,347 +266,353 @@ final class PasswordHasher
 
     public function needsRehash(string $hash): bool
     {
-        return password_needs_rehash($hash, PASSWORD_ARGON2ID);
+        return password_needs_rehash($hash, PASSWORD_ARGON2ID, [
+            'memory_cost' => 131072,
+            'time_cost'   => 4,
+            'threads'     => 1,
+        ]);
     }
 }
 
-// ✅ BON: Chiffrement des données sensibles
+// ❌ Legacy — bcrypt (PASSWORD_DEFAULT) — NE PAS utiliser dans du nouveau code (règle 11 : JAMAIS bcrypt)
+// À conserver uniquement pour migrer les hashes bcrypt existants vers Argon2id via needsRehash().
+final class LegacyBcryptHasher
+{
+    public function verify(string $password, string $hash): bool
+    {
+        return password_verify($password, $hash);
+    }
+
+    public function needsRehash(string $hash): bool
+    {
+        // Migrer vers Argon2id à la prochaine connexion réussie
+        return password_needs_rehash($hash, PASSWORD_DEFAULT, ['cost' => 12]);
+    }
+}
+
+// ✅ Chiffrement des données
 final class Encryptor
 {
     private const CIPHER = 'aes-256-gcm';
 
     public function __construct(
-        #[\SensitiveParameter]
-        private readonly string $key,
-    ) {}
+        private readonly string $secretKey,
+    ) {
+        if (strlen($secretKey) !== 32) {
+            throw new InvalidArgumentException('La clé doit faire 32 octets');
+        }
+    }
 
-    public function encrypt(string $plaintext): string
+    public function encrypt(string $data): string
     {
-        $iv = random_bytes(12);  // Recommandé 96 bits pour GCM
+        $iv = random_bytes(openssl_cipher_iv_length(self::CIPHER));
         $tag = '';
 
-        $ciphertext = openssl_encrypt(
-            $plaintext,
+        $encrypted = openssl_encrypt(
+            $data,
             self::CIPHER,
-            $this->key,
+            $this->secretKey,
             OPENSSL_RAW_DATA,
             $iv,
             $tag,
-            '',
-            16  // Longueur du tag
         );
 
-        // Format: IV + Tag + Ciphertext
-        return base64_encode($iv . $tag . $ciphertext);
+        // Concaténer IV + tag + données chiffrées
+        return base64_encode($iv . $tag . $encrypted);
     }
 
-    public function decrypt(string $encoded): string
+    public function decrypt(string $encryptedData): string
     {
-        $data = base64_decode($encoded, true);
-        if ($data === false) {
-            throw new DecryptionException('Données encodées invalides');
-        }
+        $data = base64_decode($encryptedData, true);
 
-        $iv = substr($data, 0, 12);
-        $tag = substr($data, 12, 16);
-        $ciphertext = substr($data, 28);
+        $ivLength = openssl_cipher_iv_length(self::CIPHER);
+        $tagLength = 16;
 
-        $plaintext = openssl_decrypt(
-            $ciphertext,
+        $iv = substr($data, 0, $ivLength);
+        $tag = substr($data, $ivLength, $tagLength);
+        $encrypted = substr($data, $ivLength + $tagLength);
+
+        $decrypted = openssl_decrypt(
+            $encrypted,
             self::CIPHER,
-            $this->key,
+            $this->secretKey,
             OPENSSL_RAW_DATA,
             $iv,
-            $tag
+            $tag,
         );
 
-        if ($plaintext === false) {
-            throw new DecryptionException('Échec du déchiffrement');
+        if ($decrypted === false) {
+            throw new RuntimeException('Échec du déchiffrement');
         }
 
-        return $plaintext;
+        return $decrypted;
     }
 }
-
-// ❌ MAUVAIS: Ne jamais utiliser des algorithmes faibles
-$hash = md5($password);           // MAUVAIS
-$hash = sha1($password);          // MAUVAIS
-$hash = hash('sha256', $password); // MAUVAIS pour les mots de passe
 ```
 
-### A03: Injection
+### A05 : Injection
 
 ```php
 <?php
-// ✅ BON: Utiliser des requêtes paramétrées (Doctrine)
-final class DoctrineUserRepository implements UserRepositoryInterface
+
+declare(strict_types=1);
+
+// ✅ Prévention des injections SQL — requêtes préparées
+final class UserRepository
 {
-    public function findByEmail(Email $email): ?User
+    public function __construct(
+        private readonly PDO $pdo,
+    ) {}
+
+    // ✅ BON : requête paramétrée
+    public function findByEmail(string $email): ?array
     {
-        return $this->entityManager
-            ->createQueryBuilder()
-            ->select('u')
-            ->from(User::class, 'u')
-            ->where('u.email = :email')
-            ->setParameter('email', $email->getValue())
-            ->getQuery()
-            ->getOneOrNullResult();
+        $stmt = $this->pdo->prepare(
+            'SELECT * FROM users WHERE email = :email'
+        );
+        $stmt->execute(['email' => $email]);
+
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ?: null;
     }
 
-    // Requête native avec paramètres
-    public function searchUsers(string $term, int $limit): array
+    // ❌ MAUVAIS : ne jamais faire cela !
+    public function findByEmailUnsafe(string $email): ?array
     {
-        $conn = $this->entityManager->getConnection();
+        // VULNÉRABLE À L'INJECTION SQL
+        $sql = "SELECT * FROM users WHERE email = '{$email}'";
+        // ...
+    }
 
-        $sql = 'SELECT * FROM users WHERE name LIKE :term LIMIT :limit';
+    // ✅ Requêtes dynamiques avec liste blanche
+    public function findWithSorting(string $column, string $direction): array
+    {
+        // Liste blanche des colonnes autorisées
+        $allowedColumns = ['name', 'email', 'created_at'];
+        $allowedDirections = ['ASC', 'DESC'];
 
-        return $conn->executeQuery($sql, [
-            'term' => '%' . $term . '%',
-            'limit' => $limit,
-        ], [
-            'term' => \PDO::PARAM_STR,
-            'limit' => \PDO::PARAM_INT,
-        ])->fetchAllAssociative();
+        if (!in_array($column, $allowedColumns, true)) {
+            throw new InvalidArgumentException('Colonne invalide');
+        }
+
+        if (!in_array(strtoupper($direction), $allowedDirections, true)) {
+            $direction = 'ASC';
+        }
+
+        // Les noms de colonnes ne sont pas paramétrables, mais ils ont été validés
+        $stmt = $this->pdo->prepare(
+            "SELECT * FROM users ORDER BY {$column} {$direction}"
+        );
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
 
-// ❌ MAUVAIS: Ne JAMAIS concaténer des requêtes SQL
-$sql = "SELECT * FROM users WHERE email = '$email'"; // INJECTION SQL!
-
-// ✅ BON: Échapper les sorties pour prévenir XSS
-final class HtmlSanitizer
+// ✅ Prévention des injections de commandes
+final class ReportGenerator
 {
-    public function escape(string $content): string
+    public function generate(string $reportName): string
     {
-        return htmlspecialchars($content, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // Liste blanche des noms de rapports autorisés
+        $allowedReports = ['sales', 'inventory', 'users'];
+
+        if (!in_array($reportName, $allowedReports, true)) {
+            throw new InvalidArgumentException('Nom de rapport invalide');
+        }
+
+        // ✅ Utiliser escapeshellarg pour toute saisie utilisateur
+        $escapedName = escapeshellarg($reportName);
+
+        $output = [];
+        $returnCode = 0;
+
+        exec("./bin/generate-report {$escapedName}", $output, $returnCode);
+
+        if ($returnCode !== 0) {
+            throw new RuntimeException('Échec de la génération du rapport');
+        }
+
+        return implode("\n", $output);
     }
 }
-
-// Dans les templates Twig (échappement automatique)
-// {{ user.name }} - Automatiquement échappé
-// {{ user.bio|raw }} - NON échappé, utiliser avec précaution
 ```
 
-### A04: Conception Non Sécurisée
+### A06 : Conception non sécurisée
 
 ```php
 <?php
-// ✅ BON: Implémenter le rate limiting
+
+declare(strict_types=1);
+
+// ✅ Implémentation d'un rate limiter
 final class RateLimiter
 {
     public function __construct(
         private readonly CacheInterface $cache,
+        private readonly int $maxAttempts = 5,
+        private readonly int $decaySeconds = 60,
     ) {}
 
-    public function isAllowed(string $key, int $maxAttempts, int $decaySeconds): bool
+    public function attempt(string $key): bool
     {
         $cacheKey = 'rate_limit:' . $key;
-        $attempts = (int) $this->cache->get($cacheKey, fn() => 0);
+        $attempts = $this->cache->get($cacheKey, 0);
 
-        if ($attempts >= $maxAttempts) {
+        if ($attempts >= $this->maxAttempts) {
             return false;
         }
 
-        $this->cache->set($cacheKey, $attempts + 1, $decaySeconds);
+        $this->cache->set($cacheKey, $attempts + 1, $this->decaySeconds);
 
         return true;
     }
 
-    public function tooManyAttempts(string $key, int $maxAttempts): bool
+    public function tooManyAttempts(string $key): bool
     {
-        $cacheKey = 'rate_limit:' . $key;
-        return (int) $this->cache->get($cacheKey, fn() => 0) >= $maxAttempts;
-    }
-}
-
-// Utilisation dans le contrôleur de connexion
-#[Route('/login', methods: ['POST'])]
-public function login(Request $request): JsonResponse
-{
-    $ip = $request->getClientIp();
-    $key = 'login:' . $ip;
-
-    if (!$this->rateLimiter->isAllowed($key, maxAttempts: 5, decaySeconds: 300)) {
-        throw new TooManyRequestsHttpException(300, 'Trop de tentatives de connexion');
+        return $this->cache->get('rate_limit:' . $key, 0) >= $this->maxAttempts;
     }
 
-    // Procéder à la connexion...
-}
-```
-
-### A05: Mauvaise Configuration de Sécurité
-
-```php
-<?php
-// ✅ BON: Définir les headers de sécurité
-final class SecurityHeadersMiddleware
-{
-    public function __invoke(Request $request, callable $next): Response
+    public function remainingAttempts(string $key): int
     {
-        /** @var Response $response */
-        $response = $next($request);
+        $attempts = $this->cache->get('rate_limit:' . $key, 0);
 
-        // Prévenir le sniffing MIME
-        $response->headers->set('X-Content-Type-Options', 'nosniff');
+        return max(0, $this->maxAttempts - $attempts);
+    }
 
-        // Prévenir le clickjacking
-        $response->headers->set('X-Frame-Options', 'DENY');
-
-        // X-XSS-Protection est déprécié — peut introduire des vulnérabilités ; s'appuyer sur CSP Level 3
-        // $response->headers->set('X-XSS-Protection', '1; mode=block'); // NE PAS utiliser
-
-        // Content Security Policy
-        $response->headers->set(
-            'Content-Security-Policy',
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'"
-        );
-
-        // Referrer Policy
-        $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-
-        // Permissions Policy
-        $response->headers->set(
-            'Permissions-Policy',
-            'geolocation=(), microphone=(), camera=()'
-        );
-
-        return $response;
+    public function clear(string $key): void
+    {
+        $this->cache->delete('rate_limit:' . $key);
     }
 }
 
-// Configuration .env (ne jamais exposer en production)
-// APP_ENV=prod
-// APP_DEBUG=false
-
-// php.ini hardening
-// expose_php = Off
-// display_errors = Off
-// log_errors = On
-// allow_url_fopen = Off
-// allow_url_include = Off
-```
-
-### A06: Composants Vulnérables et Obsolètes
-
-```bash
-# Vérifier les vulnérabilités des dépendances
-composer audit
-
-# Mettre à jour les dépendances
-composer update
-
-# Vérifier les packages obsolètes
-composer outdated
-```
-
-```yaml
-# .github/workflows/security.yml
-name: Security Audit
-
-on:
-  schedule:
-    - cron: '0 0 * * *'  # Quotidien
-  push:
-    branches: [main]
-
-jobs:
-  security:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Audit de sécurité
-        run: composer audit --format=json
-
-      - name: Vérifier les mises à jour
-        run: composer outdated --direct
-```
-
-### A07: Défaillances d'Identification et d'Authentification
-
-```php
-<?php
-// ✅ BON: Utiliser des tokens JWT sécurisés
-final class JwtTokenGenerator
+// ✅ Utilisation dans le contrôleur de connexion
+final class LoginController
 {
     public function __construct(
-        #[\SensitiveParameter]
-        private readonly string $secretKey,
-        private readonly string $algorithm = 'HS256',
+        private readonly RateLimiter $rateLimiter,
+        private readonly AuthenticationService $authService,
     ) {}
 
-    public function generate(User $user): string
+    public function login(Request $request): Response
     {
-        $payload = [
-            'sub' => $user->getId()->getValue(),
-            'email' => $user->getEmail()->getValue(),
-            'roles' => $user->getRoles(),
-            'iat' => time(),
-            'exp' => time() + 3600,  // 1 heure
-            'jti' => bin2hex(random_bytes(16)),  // ID unique de token
-        ];
+        $key = 'login:' . $request->getClientIp();
 
-        return JWT::encode($payload, $this->secretKey, $this->algorithm);
-    }
+        if ($this->rateLimiter->tooManyAttempts($key)) {
+            return new JsonResponse([
+                'error' => 'Trop de tentatives de connexion. Réessayez plus tard.',
+            ], 429);
+        }
 
-    public function validate(string $token): array
-    {
+        if (!$this->rateLimiter->attempt($key)) {
+            return new JsonResponse(['error' => 'Limite de requêtes dépassée'], 429);
+        }
+
         try {
-            return (array) JWT::decode(
-                $token,
-                new Key($this->secretKey, $this->algorithm)
+            $token = $this->authService->authenticate(
+                $request->get('email'),
+                $request->get('password'),
             );
-        } catch (\Exception $e) {
-            throw new InvalidTokenException('Token invalide ou expiré');
+
+            // Réinitialiser le compteur après une connexion réussie
+            $this->rateLimiter->clear($key);
+
+            return new JsonResponse(['token' => $token]);
+        } catch (AuthenticationException $e) {
+            return new JsonResponse(['error' => 'Identifiants invalides'], 401);
         }
     }
 }
+```
 
-// ✅ BON: Stockage sécurisé des sessions
-// php.ini ou configuration Symfony
-// PHP 8.6 : use_strict_mode et cookie_httponly valent 1 par défaut, cookie_samesite vaut Lax ; garder ces réglages explicites
-// session.cookie_httponly = 1
-// session.cookie_secure = 1
-// session.cookie_samesite = Strict
-// session.use_strict_mode = 1
-// session.sid_length = 48
-// session.sid_bits_per_character = 6
+### A07 : Défaillances d'authentification
 
-// ✅ BON: Implémenter MFA
-final class TwoFactorAuthenticator
+```php
+<?php
+
+declare(strict_types=1);
+
+// ✅ Gestion sécurisée des sessions
+final class SessionManager
 {
-    private readonly TOTP $totp;
+    public function __construct(
+        private readonly int $lifetime = 1800, // 30 minutes
+    ) {}
 
-    public function __construct()
+    public function start(): void
     {
-        $this->totp = TOTP::createFromSecret(
-            random_bytes(20),
-            'MonApp',
-            6,
-            'sha1',
-            30
-        );
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            return;
+        }
+
+        // PHP 8.6 : use_strict_mode et cookie_httponly valent 1 par défaut, cookie_samesite vaut Lax ; garder ces réglages explicites
+        ini_set('session.cookie_httponly', '1');
+        ini_set('session.cookie_secure', '1');
+        ini_set('session.cookie_samesite', 'Strict');
+        ini_set('session.use_strict_mode', '1');
+        ini_set('session.gc_maxlifetime', (string) $this->lifetime);
+
+        session_start();
     }
 
-    public function generateSecret(): string
+    public function regenerate(): void
     {
-        return $this->totp->getSecret();
+        session_regenerate_id(true);
     }
 
-    public function verify(string $code, string $secret): bool
+    public function destroy(): void
     {
-        $totp = TOTP::createFromSecret($secret);
-        return $totp->verify($code, null, 1);  // Fenêtre de 1 période
+        $_SESSION = [];
+
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(
+                session_name(),
+                '',
+                time() - 42000,
+                $params['path'],
+                $params['domain'],
+                $params['secure'],
+                $params['httponly'],
+            );
+        }
+
+        session_destroy();
+    }
+}
+
+// ✅ Protection CSRF
+final class CsrfTokenManager
+{
+    public function generateToken(): string
+    {
+        $token = bin2hex(random_bytes(32));
+        $_SESSION['csrf_token'] = $token;
+
+        return $token;
+    }
+
+    public function validateToken(string $token): bool
+    {
+        if (!isset($_SESSION['csrf_token'])) {
+            return false;
+        }
+
+        return hash_equals($_SESSION['csrf_token'], $token);
     }
 }
 ```
 
-### A08: Défaillances d'Intégrité des Logiciels et des Données
+### A08 : Défaillances d'intégrité des logiciels ou des données
 
 ```php
 <?php
-// ✅ BON: Valider les téléchargements de fichiers
-final class FileUploadValidator
+
+declare(strict_types=1);
+
+// ✅ Validation des fichiers envoyés
+final class FileUploader
 {
     private const ALLOWED_MIME_TYPES = [
         'image/jpeg',
@@ -433,211 +621,204 @@ final class FileUploadValidator
         'application/pdf',
     ];
 
-    private const MAX_FILE_SIZE = 5 * 1024 * 1024;  // 5MB
+    private const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'pdf'];
 
-    public function validate(UploadedFile $file): void
+    private const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+
+    public function __construct(
+        private readonly string $uploadDir,
+    ) {}
+
+    public function upload(UploadedFileInterface $file): string
     {
-        // Vérifier la taille
-        if ($file->getSize() > self::MAX_FILE_SIZE) {
-            throw new InvalidFileException('Fichier trop volumineux');
+        // Valider la taille
+        if ($file->getSize() > self::MAX_SIZE) {
+            throw new InvalidArgumentException('Fichier trop volumineux');
         }
 
-        // Vérifier le type MIME (ne pas se fier à l'extension)
-        $mimeType = $file->getMimeType();
+        // Valider le type MIME (à partir du contenu, pas de l'en-tête)
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $tempPath = $file->getStream()->getMetadata('uri');
+        $mimeType = $finfo->file($tempPath);
+
         if (!in_array($mimeType, self::ALLOWED_MIME_TYPES, true)) {
-            throw new InvalidFileException('Type de fichier non autorisé');
+            throw new InvalidArgumentException('Type de fichier invalide');
         }
 
-        // Vérifier le contenu réel du fichier
-        $finfo = new \finfo(FILEINFO_MIME_TYPE);
-        $detectedType = $finfo->file($file->getPathname());
+        // Valider l'extension
+        $originalName = $file->getClientFilename();
+        $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
 
-        if ($detectedType !== $mimeType) {
-            throw new InvalidFileException('Le contenu du fichier ne correspond pas au type déclaré');
+        if (!in_array($extension, self::ALLOWED_EXTENSIONS, true)) {
+            throw new InvalidArgumentException('Extension de fichier invalide');
         }
 
-        // Pour les images, vérifier qu'elles sont bien des images valides
-        if (str_starts_with($mimeType, 'image/')) {
-            $imageInfo = @getimagesize($file->getPathname());
-            if ($imageInfo === false) {
-                throw new InvalidFileException('Fichier image invalide');
-            }
-        }
-    }
+        // Générer un nom de fichier sûr
+        $newFilename = bin2hex(random_bytes(16)) . '.' . $extension;
+        $targetPath = $this->uploadDir . '/' . $newFilename;
 
-    public function generateSafeFilename(UploadedFile $file): string
-    {
-        $extension = $file->guessExtension();
-        return bin2hex(random_bytes(16)) . '.' . $extension;
+        // Déplacer le fichier
+        $file->moveTo($targetPath);
+
+        return $newFilename;
     }
 }
-
-// ✅ BON: Protection CSRF
-// Symfony l'inclut automatiquement dans les formulaires
-// Pour les APIs, utiliser un header personnalisé ou double submit cookie
 ```
 
-### A09: Défaillances de Journalisation et de Surveillance
+### A09 : Défaillances de journalisation et d'alerte de sécurité
 
 ```php
 <?php
-// ✅ BON: Logger les événements de sécurité
+
+declare(strict_types=1);
+
+// ✅ Journal des événements de sécurité
 final class SecurityLogger
 {
     public function __construct(
         private readonly LoggerInterface $logger,
     ) {}
 
-    public function logAuthenticationSuccess(User $user, string $ip): void
-    {
-        $this->logger->info('Authentification réussie', [
-            'user_id' => $user->getId()->getValue(),
-            'email' => $user->getEmail()->getValue(),
-            'ip' => $ip,
-            'timestamp' => (new \DateTimeImmutable())->format('c'),
-        ]);
-    }
+    public function logLoginAttempt(
+        string $email,
+        bool $success,
+        string $ipAddress,
+    ): void {
+        $level = $success ? LogLevel::INFO : LogLevel::WARNING;
 
-    public function logAuthenticationFailure(string $email, string $ip, string $reason): void
-    {
-        $this->logger->warning('Authentification échouée', [
+        $this->logger->log($level, 'Login attempt', [
             'email' => $email,
-            'ip' => $ip,
-            'reason' => $reason,
-            'timestamp' => (new \DateTimeImmutable())->format('c'),
+            'success' => $success,
+            'ip_address' => $ipAddress,
+            'timestamp' => (new DateTimeImmutable())->format(DATE_ATOM),
+            'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? 'unknown',
         ]);
     }
 
-    public function logSuspiciousActivity(string $description, array $context): void
-    {
-        $this->logger->error('Activité suspecte détectée', [
-            'description' => $description,
-            'context' => $context,
-            'timestamp' => (new \DateTimeImmutable())->format('c'),
-        ]);
-    }
-
-    public function logAccessDenied(User $user, string $resource, string $action): void
-    {
-        $this->logger->warning('Accès refusé', [
-            'user_id' => $user->getId()->getValue(),
+    public function logAccessDenied(
+        string $userId,
+        string $resource,
+        string $action,
+    ): void {
+        $this->logger->warning('Access denied', [
+            'user_id' => $userId,
             'resource' => $resource,
             'action' => $action,
-            'timestamp' => (new \DateTimeImmutable())->format('c'),
+            'timestamp' => (new DateTimeImmutable())->format(DATE_ATOM),
         ]);
     }
-}
 
-// ❌ MAUVAIS: Ne jamais logger d'informations sensibles
-$this->logger->info('Connexion utilisateur', [
-    'password' => $password,    // NE JAMAIS FAIRE ÇA!
-    'credit_card' => $card,     // NE JAMAIS FAIRE ÇA!
-]);
+    public function logSuspiciousActivity(
+        string $description,
+        array $context = [],
+    ): void {
+        $this->logger->error('Suspicious activity', array_merge([
+            'description' => $description,
+            'timestamp' => (new DateTimeImmutable())->format(DATE_ATOM),
+        ], $context));
+    }
+}
 ```
 
-### A10: Falsification de Requête Côté Serveur (SSRF)
+### A10 : Mauvaise gestion des conditions exceptionnelles
 
 ```php
 <?php
-// ✅ BON: Valider et restreindre les URLs
-final class SafeUrlFetcher
+
+declare(strict_types=1);
+
+// ✅ Échec fermé : journaliser le détail, renvoyer une erreur générique
+final class PaymentController
 {
-    private const ALLOWED_HOSTS = [
-        'api.example.com',
-        'cdn.example.com',
-    ];
+    public function __construct(
+        private readonly PaymentGatewayInterface $gateway,
+        private readonly LoggerInterface $logger,
+    ) {}
 
-    private const BLOCKED_IP_RANGES = [
-        '10.0.0.0/8',
-        '172.16.0.0/12',
-        '192.168.0.0/16',
-        '127.0.0.0/8',
-        '169.254.0.0/16',
-        '0.0.0.0/8',
-    ];
-
-    public function fetch(string $url): string
+    public function pay(Order $order): JsonResponse
     {
-        $parsedUrl = parse_url($url);
+        try {
+            $this->gateway->charge($order);
+        } catch (\Throwable $e) {
+            $this->logger->error('Échec du paiement', ['exception' => $e]);
 
-        if ($parsedUrl === false || !isset($parsedUrl['host'])) {
-            throw new InvalidUrlException('Format d\'URL invalide');
+            return new JsonResponse(['error' => 'Échec du paiement'], 502);
         }
 
-        // Vérifier contre la liste blanche
-        if (!in_array($parsedUrl['host'], self::ALLOWED_HOSTS, true)) {
-            throw new InvalidUrlException('Hôte non dans la liste des hôtes autorisés');
-        }
-
-        // Résoudre le nom d'hôte et vérifier l'IP
-        $ip = gethostbyname($parsedUrl['host']);
-        if ($this->isPrivateIp($ip)) {
-            throw new InvalidUrlException('Accès aux adresses IP privées non autorisé');
-        }
-
-        // Effectuer la requête avec un timeout strict
-        $context = stream_context_create([
-            'http' => [
-                'timeout' => 5,
-                'follow_location' => 0,  // Ne pas suivre les redirections
-            ],
-        ]);
-
-        $content = @file_get_contents($url, false, $context);
-
-        if ($content === false) {
-            throw new FetchException('Échec de la récupération de l\'URL');
-        }
-
-        return $content;
-    }
-
-    private function isPrivateIp(string $ip): bool
-    {
-        return filter_var(
-            $ip,
-            FILTER_VALIDATE_IP,
-            FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
-        ) === false;
+        return new JsonResponse(['status' => 'paid']);
     }
 }
+
+// ❌ MAUVAIS : un catch vide qui continue comme si le paiement avait réussi
 ```
 
-## Gestion des Secrets
+## Prévention XSS
 
 ```php
 <?php
-// ✅ BON: Utiliser des variables d'environnement
-$databaseUrl = $_ENV['DATABASE_URL'];
-$apiKey = $_ENV['API_SECRET_KEY'];
 
-// ✅ BON: Utiliser l'attribut #[\SensitiveParameter] de PHP 8.2
-function connect(
-    string $host,
-    string $user,
-    #[\SensitiveParameter]
-    string $password,
-): PDO {
-    // Le mot de passe ne sera pas affiché dans les traces de pile
+declare(strict_types=1);
+
+// ✅ Encodage des sorties
+final class HtmlEncoder
+{
+    public static function encode(string $value): string
+    {
+        return htmlspecialchars($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
+    public static function encodeAttribute(string $value): string
+    {
+        return htmlspecialchars($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
+    public static function encodeJs(string $value): string
+    {
+        return json_encode($value, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+    }
 }
 
-// ❌ MAUVAIS: Ne jamais coder en dur les secrets
-$apiKey = 'sk_live_<REDACTED>';  // NE JAMAIS FAIRE ÇA!
+// Utilisation dans les templates
+// ✅ BON
+echo HtmlEncoder::encode($userInput);
+echo '<div data-value="' . HtmlEncoder::encodeAttribute($value) . '">';
+
+// ❌ MAUVAIS — ne jamais faire cela
+echo $userInput;
+echo "<script>var data = '{$userInput}';</script>";
 ```
 
-## Checklist de Sécurité
+## Gestion des secrets
 
-- [ ] Mots de passe hashés avec Argon2ID ou bcrypt
-- [ ] Données sensibles chiffrées au repos
-- [ ] Requêtes paramétrées utilisées partout
-- [ ] Protection CSRF implémentée
-- [ ] Rate limiting en place
-- [ ] Headers de sécurité configurés
-- [ ] Téléchargements de fichiers validés
-- [ ] Événements de sécurité loggés
-- [ ] Dépendances régulièrement auditées
-- [ ] HTTPS forcé en production
-- [ ] Cookies sécurisés (HttpOnly, Secure, SameSite)
-- [ ] Secrets stockés dans les variables d'environnement
-- [ ] JWT avec expiration courte
-- [ ] Contrôle d'accès vérifié à chaque requête
+```php
+<?php
+
+declare(strict_types=1);
+
+// ✅ Lire les secrets depuis l'environnement (ou un coffre), jamais depuis le code
+$databaseUrl = $_ENV['DATABASE_URL'] ?? throw new RuntimeException('DATABASE_URL is not set');
+
+// ✅ #[\SensitiveParameter] (PHP 8.2+) masque la valeur dans les traces de pile
+function connect(string $dsn, string $user, #[\SensitiveParameter] string $password): PDO
+{
+    return new PDO($dsn, $user, $password);
+}
+
+// ❌ MAUVAIS : secret codé en dur
+$apiKey = 'hard-coded-api-key';
+```
+
+## Checklist de sécurité
+
+- [ ] Toutes les saisies utilisateur validées et assainies
+- [ ] Requêtes préparées pour toutes les requêtes en base
+- [ ] Mots de passe hachés avec Argon2id (128 Mio, t≥3) — jamais bcrypt dans du nouveau code
+- [ ] Protection CSRF sur tous les formulaires
+- [ ] Limitation de débit sur les points d'authentification
+- [ ] En-têtes de sécurité configurés
+- [ ] Cookies de session HttpOnly et Secure
+- [ ] Fichiers envoyés validés (type, taille, contenu)
+- [ ] Aucune donnée sensible dans les URL ou les journaux
+- [ ] Dépendances auditées régulièrement
+- [ ] Les messages d'erreur ne divulguent pas d'informations
+- [ ] HTTPS imposé partout

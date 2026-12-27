@@ -47,9 +47,12 @@ test('Notifier method updates state correctly', () async {
   // dispose automatique ; retry (actif par défaut en 3.0) désactivé
   final container = ProviderContainer.test(retry: (_, _) => null);
   
-  // Initial state
+  // Initial state : listen garde un provider autoDispose en vie,
+  // et il faut attendre .future avant de lire la valeur
+  container.listen(orderNotifierProvider('123'), (_, _) {});
+  final initial = await container.read(orderNotifierProvider('123').future);
+  expect(initial.id, '123');
   final notifier = container.read(orderNotifierProvider('123').notifier);
-  expect(container.read(orderNotifierProvider('123')).value?.id, '123');
   
   // Action
   await notifier.updateOrder(Order(id: '123', name: 'Updated'));
@@ -62,7 +65,7 @@ test('Notifier method updates state correctly', () async {
 });
 ```
 
-**Source :** [Riverpod — What's new](https://riverpod.dev/docs/whats_new)
+**Source :** [Riverpod — What's new](https://riverpod.dev/docs/whats_new), [Tester les providers](https://riverpod.dev/docs/how_to/testing)
 
 ---
 

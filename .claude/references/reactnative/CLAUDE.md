@@ -5,7 +5,7 @@
 | Composant | Version | Notes |
 |-----------|---------|-------|
 | React Native | 0.88 (bare et Expo SDK 58) | New Architecture activée par défaut |
-| Expo SDK | 58+ (embarque RN 0.88) | New Architecture on by default |
+| Expo SDK | 58 (embarque RN 0.88) | New Architecture on by default |
 | Node.js | **26.x** (Active LTS) | RN 0.88 requiert Node 22.13+ (ou 24.3+, 26+) minimum |
 | TypeScript | 5.x+ | Strict mode obligatoire |
 | React Navigation | 7.x (7.5 courant ; v8 en alpha, à surveiller) | Via Expo Router ou standalone |
@@ -37,7 +37,7 @@ src/
 └── types/            # Types globaux
 ```
 
-## New Architecture (activée par défaut RN 0.85)
+## New Architecture (par défaut depuis RN 0.76, seule disponible depuis 0.82)
 
 | Ancien (Paper / Bridge) | Nouveau (Fabric / TurboModules) |
 |------------------------|---------------------------------|
@@ -117,7 +117,7 @@ const animatedStyle = useAnimatedStyle(() => {
 
 ## RN 0.88 et Expo SDK 58
 
-> **Expo SDK 58 embarque RN 0.88** (0.88.1 `latest`, stable). Ne pas mélanger : un projet Expo suit la version RN de son SDK.
+> **Expo SDK 58 embarque RN 0.88** (0.88.2, dernier patch 0.88 ; le `latest` npm est 0.89.1, hors SDK 58). Ne pas mélanger : un projet Expo suit la version RN de son SDK.
 
 | Sujet | Bonne pratique |
 |-------|----------------|
@@ -128,7 +128,7 @@ const animatedStyle = useAnimatedStyle(() => {
 | Node.js | 22.13+ (branche 22), 24.3+ (branche 24) ou 26+ ; les versions impaires (23, 25) ne sont pas supportées |
 | Nouveautés RN 0.88 | dispatch d'événements web par défaut ; `fontVariationSettings` (polices variables) sur `Text` et `TextInput` ; support du cycle de vie SceneDelegate sur iOS ; support d'`ArrayBuffer` dans les TurboModules Java ; support expérimental de Swift Package Manager ; React 19.3.0 et Metro 0.87. Aucun breaking change côté utilisateur |
 | TypeScript strict | l'opt-out via `tsconfig.json` sera retiré après RN 0.89 |
-| Reanimated | Reanimated 4.7.x supporte RN 0.86-0.88 (avec `react-native-worklets` 0.13.x ; matrice : docs.swmansion.com/react-native-reanimated/docs/guides/compatibility). Expo SDK 58 embarque Reanimated 4.7.1 et `expo-router` ~58.0.30 (`bundledNativeModules.json` d'`expo@58.0.23`) |
+| Reanimated | Reanimated 4.7.x supporte RN 0.86-0.88 (avec `react-native-worklets` 0.13.x), 4.8.x et 4.9.x supportent RN 0.87-0.89 (worklets 0.14.x et 0.15.x) ; matrice : docs.swmansion.com/react-native-reanimated/docs/guides/compatibility). Expo SDK 58 embarque Reanimated 4.7.1 et `expo-router` ~58.1.2 (`bundledNativeModules.json` d'`expo@58.1.5`) |
 | Worklets bundle mode | Le bundle mode de Worklets est expérimental et non supporté : **ne pas l'utiliser en production** |
 | `expo-file-system` | SDK 58 : `File.write()` est désormais asynchrone (à `await`) ; `File.writeSync()` conserve l'ancien comportement |
 | Builds | Préférer les **development builds** à Expo Go dès que l'on vise les stores |
@@ -137,7 +137,7 @@ const animatedStyle = useAnimatedStyle(() => {
 
 **Breaking changes RN 0.87 (toujours applicables) :** API TypeScript stricte par défaut (imports profonds `react-native/Libraries/*` interdits, opt-out retiré après 0.89) ; `InteractionManager` retiré (utiliser `requestIdleCallback`) ; `ImageBackground` déprécié (`View` + `Image` absolu) ; props `Modal.animated` et `StatusBar` `backgroundColor`/`translucent` retirées ; Node 22.13+, Kotlin 2.0+ ; AGP 9 supporté (`android.builtInKotlin=false` et `android.newDsl=false` pour garder l'ancien comportement) ; Swift Package Manager iOS expérimental (opt-in, CocoaPods reste le défaut).
 
-**Sources :** [RN 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88), [Expo SDK 58](https://expo.dev/changelog/sdk-58), [RN 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87)
+**Sources :** [RN 0.88](https://reactnative.dev/blog/2026/10/16/react-native-0.88), [Expo SDK 58](https://expo.dev/changelog/sdk-58), [RN 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87)
 
 ## RN 0.89 (Expo SDK 59 bêta)
 
@@ -148,6 +148,6 @@ const animatedStyle = useAnimatedStyle(() => {
 | Swift Package Manager | par défaut pour les nouveaux projets : `init` exécute `react-native spm add --deintegrate` et ne lance plus `pod install` (expérimental depuis 0.87). Depuis 0.88 : ajouter `@react-native/community-cli-plugin` aux `devDependencies` (même version que `react-native`), lancer `react-native spm update`, puis nettoyer le dossier de build Xcode une fois (sinon « failed to emit precompiled module ») |
 | Animated | le Shared Animation Backend (introduit en 0.85) est activé par défaut : les props de layout (dimensions, position, flex, marges, padding, border width, gap) s'animent avec `useNativeDriver: true` ; avant 0.89 elles exigeaient `useNativeDriver: false`. Vérifier les animations après la mise à jour ; les bibliothèques qui référencent encore `RCTNativeAnimatedModule` sur iOS doivent migrer |
 | Hooks et globals | hook `useAppState` ; `structuredClone` et `DOMException` globaux |
-| Breaking changes | voir les sections « Breaking Changes » (toolchain minimale, changements d'API) de l'annonce officielle avant de migrer |
+| Breaking changes | Android : `targetSdk` 37, Kotlin 2.3.21 (API Kotlin 2.1 minimum pour le plugin Gradle) ; `TextInput` `blurOnSubmit` (→ `submitBehavior`), `View` `hasTVPreferredFocus` et `@react-native/assets-registry` retirés ; iOS : `RCTNativeAnimatedModule` et `bridgelessEnabled` retirés ; `@react-native/community-cli-plugin` à déclarer dans `devDependencies` ; Metro 0.88 change la résolution d'`exports` |
 
 **Source :** [RN 0.89](https://reactnative.dev/blog/2026/12/09/react-native-0.89)

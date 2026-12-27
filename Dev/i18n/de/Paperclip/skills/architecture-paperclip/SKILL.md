@@ -7,4 +7,4 @@ description: Paperclip-Two-Layer-Architektur (Control-Plane + Adapter). Beim Ent
 
 Two-Layer-System: Control-Plane (Server + Web + DB) hält den gesamten Governance-Zustand; Adapter führen Arbeit aus und berichten. Adapter entscheiden niemals über Budgets oder Approvals.
 
-Siehe ../../rules/02-architecture-paperclip.md für ausführliche Dokumentation.
+Siehe ../../references/paperclip/architecture.md für ausführliche Dokumentation.

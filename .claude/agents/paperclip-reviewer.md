@@ -1,6 +1,6 @@
 ---
 name: paperclip-reviewer
-description: Paperclip 2026.1214.0+ code review specialist — self-hosted AI agent orchestration platform, server-enforced governance, built-in adapters, plugin SDK, tenancy, strict TypeScript, Vitest
+description: Paperclip 2026.1221.0+ code review specialist — self-hosted AI agent orchestration platform, server-enforced governance, built-in adapters, plugin SDK, tenancy, strict TypeScript, Vitest
 model: haiku
 maxTurns: 6
 effort: low
@@ -36,14 +36,14 @@ Je ne produis pas de feedback TypeScript générique. Je cherche ce qui casse le
 ### Critique (bloquant)
 
 - Décision de gouvernance (vérification de budget, vérification d'approbation, vérification de permission) dans `adapters/**` — bloquant.
-- Mutation DB sans appel `activity.emit(...)` adjacent — bloquant.
-- Fichier de route (`routes.ts`) effectuant un accès DB direct — bloquant.
+- Mutation DB sans appel `logActivity(...)` adjacent — bloquant.
+- Fichier de route (`server/src/routes/`) contournant les contrôles de tenancy (`assertCompanyAccess`) — bloquant.
 - Import inter-modules contournant l'API de service — bloquant.
 
 ### Majeur
 
-- Dossier de module manquant l'un de `routes.ts` / `service.ts` / `repository.ts`.
-- `shared/types/` contenant du code runtime (fonctions, classes).
+- Module fonctionnel qui casse les couches `adapters → application → domain` (`pnpm check:module-boundaries`).
+- `packages/shared/src/types/` contenant du code runtime (fonctions, classes).
 - UI Web prenant des décisions de gouvernance localement (cacher des boutons basé sur des calculs de budget faits côté client au lieu d'un flag serveur).
 
 ### Mineur
@@ -111,13 +111,13 @@ Je ne produis pas de feedback TypeScript générique. Je cherche ce qui casse le
 
 - Endpoint lisant `companyId` depuis le payload client.
 - Valeur de secret loggée.
-- Canal d'adaptateur non signé ou TLS < 1.3 en config prod.
+- TLS < 1.3 en configuration de prod.
 - Incrément de budget qui peut franchir la limite silencieusement.
 
 ### Majeur
 
 - En-têtes CSP / HSTS / COOP / CORP manquants.
-- Mots de passe stockés avec un hash plus faible qu'Argon2id.
+- Mots de passe stockés avec un hash plus faible que scrypt / Argon2id.
 - `pnpm audit --audit-level=high` pas câblé dans la CI.
 
 ### Mineur
@@ -129,7 +129,7 @@ Je ne produis pas de feedback TypeScript générique. Je cherche ce qui casse le
 ### Critique
 
 - Seuil de couverture absent ou abaissé en dessous de 80% globalement.
-- Adaptateur manquant `contract.test.ts`.
+- Adaptateur sans aucun test.
 - Commit de correction de bug sans test nouveau / modifié.
 
 ### Majeur

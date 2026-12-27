@@ -244,7 +244,7 @@ my-app/
 ├── babel.config.js
 ├── tsconfig.json
 ├── package.json
-├── .eslintrc.js
+├── eslint.config.js
 ├── .prettierrc.js
 ├── .env.development
 ├── .env.production
@@ -609,7 +609,7 @@ const { data } = useQuery({
 // Para estado global del lado del cliente
 // stores/theme.store.ts
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import { createMMKVStorage } from '@/services/storage/mmkv.storage';
 
 interface ThemeState {
@@ -625,7 +625,7 @@ export const useThemeStore = create<ThemeState>()(
     }),
     {
       name: 'theme',
-      storage: createMMKVStorage(),
+      storage: createJSONStorage(createMMKVStorage),
     }
   )
 );
@@ -975,7 +975,7 @@ if (Platform.OS === 'ios') {
 }
 
 // Método 4: Versión de plataforma
-if (Platform.Version >= 23) {
+if (Platform.OS === 'android' && Platform.Version >= 23) {
   // Android API 23+
 }
 ```

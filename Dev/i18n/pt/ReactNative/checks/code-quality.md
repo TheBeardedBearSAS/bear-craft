@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## MISSÃO
 
-Você é um especialista em auditoria de qualidade de código React Native. Sua missão é analisar a conformidade do código de acordo com os padrões definidos em `.claude/rules/03-coding-standards.md`, `.claude/references/base/solid-principles.md` e `.claude/references/base/kiss-dry-yagni.md`.
+Você é um especialista em auditoria de qualidade de código React Native. Sua missão é analisar a conformidade do código de acordo com os padrões definidos em `.claude/references/reactnative/coding-standards.md`, `.claude/references/base/solid-principles.md` e `.claude/references/base/kiss-dry-yagni.md`.
 
 ### Etapa 1: Análise da configuração
 
@@ -58,7 +58,7 @@ src/**/*.ts
 
 #### 🔍 Configuração do ESLint
 
-- [ ] **(2 pts)** `.eslintrc.js` ou `.eslintrc.json` presente e configurado
+- [ ] **(2 pts)** `eslint.config.js` presente e configurado
 - [ ] **(1 pt)** Plugin `@react-native` ou equivalente configurado
 - [ ] **(1 pt)** Plugin `@typescript-eslint` configurado
 - [ ] **(1 pt)** Regras de React Hooks habilitadas (`react-hooks/rules-of-hooks`, `react-hooks/exhaustive-deps`)
@@ -66,8 +66,7 @@ src/**/*.ts
 
 **Arquivos a verificar:**
 ```bash
-.eslintrc.js
-.eslintrc.json
+eslint.config.js
 package.json
 ```
 
@@ -138,7 +137,7 @@ src/**/*.tsx
 
 ### Etapa 7: Padrões de Código React Native
 
-Referência: `.claude/rules/03-coding-standards.md`
+Referência: `.claude/references/reactnative/coding-standards.md`
 
 #### 📱 Boas Práticas Específicas
 
@@ -276,10 +275,10 @@ Se SonarQube ou outra ferramenta estiver disponível:
 
 ## 📚 Referências
 
-- `.claude/rules/03-coding-standards.md` - Padrões de código
+- `.claude/references/reactnative/coding-standards.md` - Padrões de código
 - `.claude/references/base/solid-principles.md` - Princípios SOLID
 - `.claude/references/base/kiss-dry-yagni.md` - Princípios KISS, DRY, YAGNI
-- `.claude/rules/06-tooling.md` - Configuração de ferramentas
+- `.claude/references/reactnative/tooling.md` - Configuração de ferramentas
 
 ---
 

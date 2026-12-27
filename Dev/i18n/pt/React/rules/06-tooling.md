@@ -26,12 +26,12 @@ export default defineConfig({
   // Aliases de caminho
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@/components': path.resolve(__dirname, './src/components'),
-      '@/features': path.resolve(__dirname, './src/features'),
-      '@/hooks': path.resolve(__dirname, './src/hooks'),
-      '@/utils': path.resolve(__dirname, './src/utils'),
-      '@/types': path.resolve(__dirname, './src/types')
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@/components': path.resolve(import.meta.dirname, './src/components'),
+      '@/features': path.resolve(import.meta.dirname, './src/features'),
+      '@/hooks': path.resolve(import.meta.dirname, './src/hooks'),
+      '@/utils': path.resolve(import.meta.dirname, './src/utils'),
+      '@/types': path.resolve(import.meta.dirname, './src/types')
     }
   },
 
@@ -52,13 +52,14 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          // Separar chunks de vendors
-          'react-vendor': ['react', 'react-dom', 'react-router'],
-          'query-vendor': ['@tanstack/react-query'],
-          'form-vendor': ['react-hook-form', 'zod']
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/, priority: 3 },
+            { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 2 },
+            { name: 'form-vendor', test: /node_modules[\\/](react-hook-form|zod)[\\/]/, priority: 1 }
+          ]
         }
       }
     },
@@ -72,8 +73,8 @@ export default defineConfig({
   },
 
   // Configuracao CSS
+  dev: { sourcemap: { css: true } },
   css: {
-    devSourcemap: true,
     modules: {
       localsConvention: 'camelCase'
     }
@@ -756,7 +757,7 @@ import * as utils from '@/utils';
 
     "analyze": "vite-bundle-visualizer",
 
-    "prepare": "husky install",
+    "prepare": "husky",
     "pre-commit": "lint-staged"
   }
 }

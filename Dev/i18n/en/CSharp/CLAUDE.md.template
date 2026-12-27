@@ -28,7 +28,7 @@ src/
 - **Application** orchestrates use cases via MediatR
 - **Infrastructure** implements technical details
 
-See `rules/02-architecture-csharp.md` for complete patterns.
+See `.claude/references/csharp/architecture.md` for complete patterns.
 
 ### Critical Rules
 | Rule | Reason |
@@ -64,12 +64,12 @@ dotnet test --collect:"XPlat Code Coverage"
 
 | Topic | Rule File |
 |-------|-----------|
-| Architecture | `rules/02-architecture-csharp.md` |
-| Coding Standards | `rules/03-coding-standards.md` |
+| Architecture | `.claude/references/csharp/architecture.md` |
+| Coding Standards | `.claude/references/csharp/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
-| Testing | `rules/07-testing-csharp.md` |
-| Quality | `rules/08-quality-tools.md` |
-| Security | `rules/11-security-csharp.md` |
+| Testing | `.claude/references/csharp/testing.md` |
+| Quality | `.claude/references/csharp/quality-tools.md` |
+| Security | `.claude/references/csharp/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Project Specifics

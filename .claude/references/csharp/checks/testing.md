@@ -131,13 +131,13 @@ public class OrderRepositoryTests : IAsyncLifetime
 {
     private PostgreSqlContainer _postgres;
 
-    public async Task InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
-        _postgres = new PostgreSqlBuilder().Build();
+        _postgres = new PostgreSqlBuilder("postgres:16-alpine").Build();
         await _postgres.StartAsync();
     }
 
-    public async Task DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         await _postgres.DisposeAsync();
     }

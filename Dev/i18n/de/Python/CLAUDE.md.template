@@ -32,7 +32,7 @@
 - **Application**: Use Cases koordinieren Domain-Logik
 - **Infrastructure**: Adapter fuer externe Systeme
 
-Siehe `rules/02-architecture.md` fuer Muster.
+Siehe `.claude/references/python/architecture.md` fuer Muster.
 
 ### Kritische Regeln
 | Regel | Beschreibung |
@@ -55,7 +55,7 @@ make shell    # Container Shell
 ### Qualitaets-Pipeline
 ```bash
 make lint           # ruff
-make format         # black + isort
+make format         # ruff format + imports
 make type-check     # mypy
 make security-check # bandit
 make quality        # Alle Pruefungen
@@ -72,12 +72,11 @@ make test-cov       # Tests mit Coverage
 | Kontext | Datei |
 |---------|-------|
 | Vor Aenderungen | `rules/01-workflow-analysis.md` |
-| Architektur | `rules/02-architecture.md` |
-| Code Standards | `rules/03-coding-standards.md` |
+| Architektur | `.claude/references/python/architecture.md` |
+| Code Standards | `.claude/references/python/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testing | `rules/07-testing.md` |
 | Sicherheit | `rules/11-security.md` |
-| Async | `rules/12-async.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Projektspezifika

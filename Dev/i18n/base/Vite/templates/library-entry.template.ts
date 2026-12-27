@@ -20,10 +20,11 @@ export type { {{PublicType}}, {{PublicOptions}} } from './core/{{public-module}}
 // import dts from 'vite-plugin-dts' // bundleTypes requires @microsoft/api-extractor
 //
 // export default defineConfig({
-//   plugins: [dts({ bundleTypes: true })],
+//   plugins: [dts({ bundleTypes: true, outDirs: ['dist', { dir: 'dist', moduleFormat: 'cjs' }] })],
 //   build: {
+//     copyPublicDir: false, // keep public/ assets out of the package
 //     lib: {
-//       entry: resolve(__dirname, 'src/index.ts'),
+//       entry: resolve(import.meta.dirname, 'src/index.ts'),
 //       formats: ['es', 'cjs'],
 //       fileName: (format) => `{{PACKAGE_NAME}}.${format === 'es' ? 'js' : 'cjs'}`,
 //     },
@@ -54,9 +55,8 @@ export type { {{PublicType}}, {{PublicOptions}} } from './core/{{public-module}}
 //   "types": "./dist/{{PACKAGE_NAME}}.d.ts",
 //   "exports": {
 //     ".": {
-//       "import": "./dist/{{PACKAGE_NAME}}.js",
-//       "require": "./dist/{{PACKAGE_NAME}}.cjs",
-//       "types": "./dist/{{PACKAGE_NAME}}.d.ts"
+//       "import": { "types": "./dist/{{PACKAGE_NAME}}.d.ts", "default": "./dist/{{PACKAGE_NAME}}.js" },
+//       "require": { "types": "./dist/{{PACKAGE_NAME}}.d.cts", "default": "./dist/{{PACKAGE_NAME}}.cjs" }
 //     }
 //   },
 //   "files": ["dist"],

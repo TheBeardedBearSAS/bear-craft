@@ -7,4 +7,4 @@ description: Stratégie de Tests Python. Use when writing tests, reviewing test 
 
 This skill provides guidelines and best practices.
 
-See ../../rules/07-testing-python.md for detailed documentation.
+See ../../references/python/testing.md for detailed documentation.
