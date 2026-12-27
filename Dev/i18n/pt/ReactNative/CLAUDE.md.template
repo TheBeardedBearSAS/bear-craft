@@ -12,32 +12,32 @@
 ```
 src/
 ├── app/              # Expo Router (file-based routing)
-├── components/       # Componentes reutilizaveis
-├── features/         # Features por dominio de negocio
+├── components/       # Componentes reutilizáveis
+├── features/         # Features por domínio de negocio
 ├── hooks/            # Custom hooks
 ├── services/         # API, Storage
 ├── stores/           # State management (Zustand)
 ├── types/            # Tipos TypeScript
-└── theme/            # Cores, espacamento
+└── theme/            # Cores, espaçamento
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: Feature-Based + Expo Router
 - **Layers**: Presentation -> Application -> Domain -> Data
-- **Estado**: React Query (servidor), Zustand (cliente), MMKV (persistencia)
-- **Navegacao**: File-based routing com Expo Router
+- **Estado**: React Query (servidor), Zustand (cliente), MMKV (persistência)
+- **Navegação**: File-based routing com Expo Router
 
-Ver `.claude/references/reactnative/architecture.md` para padroes.
+Ver `.claude/references/reactnative/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
-| Analise | OBRIGATORIA antes de qualquer codigo |
+| Análise | OBRIGATÓRIA antes de qualquer código |
 | TypeScript | Strict mode, zero `any` |
-| Performance | 60 FPS alvo em todas interacoes |
-| Seguranca | Tokens em SecureStore, HTTPS apenas |
+| Performance | 60 FPS alvo em todas interações |
+| Segurança | Tokens em SecureStore, HTTPS apenas |
 
 ## Como (Comandos & Workflows)
 
@@ -54,7 +54,7 @@ npm run type-check    # TypeScript
 npm run lint          # ESLint
 npm run format        # Prettier
 npm test              # Jest
-npm run test:coverage # Cobertura (80% minimo)
+npm run test:coverage # Cobertura (80% mínimo)
 ```
 
 ### Build & Deploy
@@ -79,9 +79,9 @@ eas update --branch production --message "Fix"
 | Standards | `.claude/references/reactnative/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
-| Seguranca | `rules/11-security.md` |
+| Segurança | `rules/11-security.md` |
 | State | `.claude/references/reactnative/state-management.md` |
-| Navegacao | `.claude/references/reactnative/navigation.md` |
+| Navegação | `.claude/references/reactnative/navigation.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

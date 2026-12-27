@@ -1,9 +1,9 @@
 # Flutter Performance
 
-## const Widgets
+## const-Widgets
 
 ```dart
-// ✅ GOOD - const
+// ✅ GUT - const
 class MyWidget extends StatelessWidget {
   const MyWidget({super.key});
 
@@ -19,7 +19,7 @@ class MyWidget extends StatelessWidget {
   }
 }
 
-// ❌ BAD - no const
+// ❌ SCHLECHT - ohne const
 class MyWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -36,10 +36,10 @@ class MyWidget extends StatelessWidget {
 
 ---
 
-## ListView Optimization
+## ListView-Optimierung
 
 ```dart
-// ✅ GOOD - ListView.builder (lazy loading)
+// ✅ GUT - ListView.builder (Lazy Loading)
 ListView.builder(
   itemCount: items.length,
   itemBuilder: (context, index) {
@@ -47,7 +47,7 @@ ListView.builder(
   },
 )
 
-// ❌ BAD - ListView with children (all created at once)
+// ❌ SCHLECHT - ListView mit children (alle werden sofort erzeugt)
 ListView(
   children: items.map((item) => ItemWidget(item)).toList(),
 )
@@ -70,7 +70,7 @@ class _ProductListPageState extends State<ProductListPage> {
   void _onScroll() {
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent * 0.9) {
-      // Load more
+      // Weitere laden
       context.read<ProductBloc>().add(LoadMore());
     }
   }
@@ -99,11 +99,11 @@ CachedNetworkImage(
   imageUrl: url,
   placeholder: (context, url) => CircularProgressIndicator(),
   errorWidget: (context, url, error) => Icon(Icons.error),
-  memCacheWidth: 400, // Resize in memory
+  memCacheWidth: 400, // Im Speicher skalieren
   maxWidthDiskCache: 400,
 )
 
-// Lazy loading with visibility detector
+// Lazy Loading mit Sichtbarkeitserkennung
 dependencies:
   visibility_detector: ^0.4.0
 
@@ -111,7 +111,7 @@ VisibilityDetector(
   key: Key('image-$index'),
   onVisibilityChanged: (info) {
     if (info.visibleFraction > 0.1) {
-      // Load image
+      // Bild laden
     }
   },
   child: CachedNetworkImage(imageUrl: url),
@@ -120,28 +120,28 @@ VisibilityDetector(
 
 ---
 
-## Avoid Rebuilds
+## Unnötige Rebuilds vermeiden
 
 ```dart
-// ✅ GOOD - Separate widgets
+// ✅ GUT - Getrennte Widgets
 class MyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const StaticHeader(), // const - never rebuilds
-        DynamicContent(), // Rebuilds when necessary
+        const StaticHeader(), // const - wird nie neu gebaut
+        DynamicContent(), // Wird bei Bedarf neu gebaut
       ],
     );
   }
 }
 
-// ✅ GOOD - RepaintBoundary
+// ✅ GUT - RepaintBoundary
 RepaintBoundary(
   child: ComplexWidget(),
 )
 
-// ✅ GOOD - AutomaticKeepAliveClientMixin for TabBar
+// ✅ GUT - AutomaticKeepAliveClientMixin für TabBar
 class MyTab extends StatefulWidget {
   @override
   State<MyTab> createState() => _MyTabState();
@@ -162,33 +162,33 @@ class _MyTabState extends State<MyTab>
 
 ---
 
-## DevTools Profiling
+## Profiling mit DevTools
 
 ```bash
-# 1. Run app in profile mode
+# 1. App im Profile-Modus starten
 flutter run --profile
 
-# 2. Open DevTools
-# Press 'v' in terminal
+# 2. DevTools öffnen
+# Im Terminal 'v' drücken
 
-# 3. Performance tab
-# - Frame rendering chart
+# 3. Tab Performance
+# - Diagramm zum Frame-Rendering
 # - Timeline
-# - CPU profiler
-# - Memory profiler
+# - CPU-Profiler
+# - Speicher-Profiler
 ```
 
-### Analyze Performance
+### Performance analysieren
 
 ```dart
-// Timeline events
+// Timeline-Ereignisse
 import 'dart:developer';
 
 Timeline.startSync('expensive_operation');
 expensiveOperation();
 Timeline.finishSync();
 
-// Performance overlay
+// Performance-Overlay
 MaterialApp(
   showPerformanceOverlay: true,
   // ...
@@ -197,20 +197,20 @@ MaterialApp(
 
 ---
 
-## Lazy Loading & Code Splitting
+## Lazy Loading und Code Splitting
 
 ```dart
-// Deferred loading
+// Verzögertes Laden
 import 'package:myapp/heavy_feature.dart' deferred as heavy;
 
-// Load when needed
+// Bei Bedarf laden
 await heavy.loadLibrary();
 heavy.showFeature();
 ```
 
 ---
 
-## Performance Checklist
+## Performance-Checkliste
 
 ```
 □ const widgets everywhere possible
@@ -227,4 +227,4 @@ heavy.showFeature();
 
 ---
 
-*Optimizing performance improves user experience.*
+*Performance-Optimierung verbessert das Nutzererlebnis.*

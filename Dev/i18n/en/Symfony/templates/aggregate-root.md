@@ -1,25 +1,25 @@
 # Template: Aggregate Root (DDD)
 
-> **Pattern DDD** - Racine d'un agrégat garantissant la cohérence métier
+> **DDD Pattern** - Root of an aggregate that guarantees business consistency
 > Reference: `.claude/references/symfony/architecture.md`
 
-## Qu'est-ce qu'un Aggregate Root ?
+## What Is an Aggregate Root?
 
-Un Aggregate Root est:
-- ✅ **Point d'entrée unique** pour modifier l'agrégat
-- ✅ **Gardien des invariants métier** (règles de cohérence)
-- ✅ **Émetteur d'événements de domaine**
-- ✅ **Propriétaire de ses entités enfants**
-- ✅ **Référencé par son ID uniquement** (pas de navigation directe)
+An Aggregate Root is:
+- ✅ **The single entry point** for modifying the aggregate
+- ✅ **The guardian of business invariants** (consistency rules)
+- ✅ **The emitter of domain events**
+- ✅ **The owner of its child entities**
+- ✅ **Referenced by its ID only** (no direct navigation)
 
-**Exemple Atoll Tourisme:**
-- `Reservation` est l'Aggregate Root
-- `Participant` est une entité enfant
-- On ne peut pas modifier un `Participant` sans passer par `Reservation`
+**Acme Travel example:**
+- `Reservation` is the Aggregate Root
+- `Participant` is a child entity
+- A `Participant` cannot be modified without going through `Reservation`
 
 ---
 
-## Template PHP 8.2+ (Doctrine ORM)
+## PHP 8.2+ Template (Doctrine ORM)
 
 ```php
 <?php
@@ -36,30 +36,30 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Aggregate Root: [NomAggregate]
+ * Aggregate Root: [AggregateName]
  *
- * Responsabilité: [Description de la responsabilité métier]
+ * Responsibility: [Description of the business responsibility]
  *
- * Invariants protégés:
- * - [Invariant 1: règle métier à toujours respecter]
+ * Protected invariants:
+ * - [Invariant 1: business rule that must always hold]
  * - [Invariant 2: ...]
  *
- * Événements de domaine:
- * - [DomainEvent1]: Quand [condition]
- * - [DomainEvent2]: Quand [condition]
+ * Domain events:
+ * - [DomainEvent1]: When [condition]
+ * - [DomainEvent2]: When [condition]
  */
 #[ORM\Entity(repositoryClass: [Aggregate]Repository::class)]
 #[ORM\Table(name: '[table_name]')]
-class [NomAggregate]
+class [AggregateName]
 {
     #[ORM\Id]
     #[ORM\Column(type: 'uuid', unique: true)]
     private Uuid $id;
 
-    // Propriétés métier...
+    // Business properties...
 
     /**
-     * Entités enfants (owned par l'aggregate)
+     * Child entities (owned by the aggregate)
      *
      * @var Collection<int, [ChildEntity]>
      */
@@ -72,7 +72,7 @@ class [NomAggregate]
     private Collection $[children];
 
     /**
-     * Événements de domaine à publier
+     * Domain events to publish
      *
      * @var array<DomainEvent>
      */
@@ -86,62 +86,62 @@ class [NomAggregate]
     }
 
     // ========================================
-    // BUSINESS METHODS (API publique)
+    // BUSINESS METHODS (public API)
     // ========================================
 
     /**
-     * [Description de la méthode métier]
+     * [Description of the business method]
      *
-     * Invariants vérifiés:
+     * Invariants checked:
      * - [Invariant 1]
      *
-     * Événements émis:
-     * - [DomainEvent] si [condition]
+     * Events emitted:
+     * - [DomainEvent] if [condition]
      *
-     * @throws [DomainException] Si [condition d'erreur]
+     * @throws [DomainException] If [error condition]
      */
     public function [businessMethod]([params]): void
     {
-        // 1. Vérifier les invariants
+        // 1. Check the invariants
         $this->ensureInvariant[X]();
 
-        // 2. Appliquer la logique métier
+        // 2. Apply the business logic
         // ...
 
-        // 3. Émettre l'événement de domaine
+        // 3. Emit the domain event
         $this->recordEvent(new [DomainEvent]($this));
     }
 
     /**
-     * Ajoute une entité enfant
+     * Adds a child entity
      *
-     * @throws [DomainException] Si [règle métier violée]
+     * @throws [DomainException] If [business rule violated]
      */
     public function add[Child]([ChildEntity] $child): void
     {
-        // Vérifier les invariants
+        // Check the invariants
         $this->ensureCanAdd[Child]();
 
-        // Établir la relation bidirectionnelle
+        // Set up the bidirectional relationship
         if (!$this->[children]->contains($child)) {
             $this->[children]->add($child);
             $child->set[Aggregate]($this);
         }
 
-        // Événement
+        // Event
         $this->recordEvent(new [Child]Added($this, $child));
     }
 
     /**
-     * Supprime une entité enfant
+     * Removes a child entity
      */
     public function remove[Child]([ChildEntity] $child): void
     {
         if ($this->[children]->removeElement($child)) {
-            // Casser la relation
+            // Break the relationship
             $child->set[Aggregate](null);
 
-            // Événement
+            // Event
             $this->recordEvent(new [Child]Removed($this, $child));
         }
     }
@@ -151,14 +151,14 @@ class [NomAggregate]
     // ========================================
 
     /**
-     * Invariant: [Description de la règle métier]
+     * Invariant: [Description of the business rule]
      *
      * @throws [DomainException]
      */
     private function ensureInvariant[X](): void
     {
-        if (/* condition violée */) {
-            throw new [DomainException]('[Message erreur métier]');
+        if (/* condition violated */) {
+            throw new [DomainException]('[Business error message]');
         }
     }
 
@@ -167,7 +167,7 @@ class [NomAggregate]
     // ========================================
 
     /**
-     * Enregistre un événement de domaine
+     * Records a domain event
      */
     private function recordEvent(object $event): void
     {
@@ -175,7 +175,7 @@ class [NomAggregate]
     }
 
     /**
-     * Récupère et vide les événements de domaine
+     * Retrieves and clears the domain events
      *
      * @return array<object>
      */
@@ -197,7 +197,7 @@ class [NomAggregate]
     }
 
     /**
-     * Retourne une copie immutable de la collection
+     * Returns an immutable copy of the collection
      *
      * @return Collection<int, [ChildEntity]>
      */
@@ -206,13 +206,13 @@ class [NomAggregate]
         return $this->[children];
     }
 
-    // Autres getters...
+    // Other getters...
 }
 ```
 
 ---
 
-## Example concret: Reservation (Aggregate Root)
+## Concrete Example: Reservation (Aggregate Root)
 
 ```php
 <?php
@@ -236,19 +236,19 @@ use Symfony\Component\Uid\Uuid;
 /**
  * Aggregate Root: Reservation
  *
- * Responsabilité: Gérer une réservation de séjour avec ses participants
+ * Responsibility: Manage a trip booking with its participants
  *
- * Invariants protégés:
- * - Une réservation doit avoir au moins 1 participant
- * - Le nombre de participants ne peut pas dépasser la capacité du séjour
- * - Une réservation confirmée ne peut pas être modifiée
- * - Le montant total doit toujours être cohérent avec les participants
+ * Protected invariants:
+ * - A booking must have at least 1 participant
+ * - The number of participants cannot exceed the trip capacity
+ * - A confirmed booking cannot be modified
+ * - The total amount must always be consistent with the participants
  *
- * Événements de domaine:
- * - ReservationCreated: Lors de la création
- * - ParticipantAdded: Ajout d'un participant
- * - ReservationConfirmed: Confirmation du paiement
- * - ReservationCancelled: Annulation
+ * Domain events:
+ * - ReservationCreated: On creation
+ * - ParticipantAdded: A participant is added
+ * - ReservationConfirmed: Payment confirmation
+ * - ReservationCancelled: Cancellation
  */
 #[ORM\Entity(repositoryClass: ReservationRepository::class)]
 #[ORM\Table(name: 'reservation')]
@@ -319,17 +319,17 @@ class Reservation
     // ========================================
 
     /**
-     * Ajoute un participant à la réservation
+     * Adds a participant to the booking
      *
-     * Invariants vérifiés:
-     * - La réservation ne doit pas être confirmée
-     * - Le séjour doit avoir assez de places
+     * Invariants checked:
+     * - The booking must not be confirmed
+     * - The trip must have enough places
      *
-     * Événements émis:
+     * Events emitted:
      * - ParticipantAdded
      *
-     * @throws ReservationInvalideException Si réservation confirmée
-     * @throws SejourCompletException Si séjour complet
+     * @throws ReservationInvalideException If the booking is confirmed
+     * @throws SejourCompletException If the trip is full
      */
     public function addParticipant(Participant $participant): void
     {
@@ -337,25 +337,25 @@ class Reservation
         $this->ensureNotConfirmed();
         $this->ensureSejourHasAvailablePlaces();
 
-        // Ajout
+        // Addition
         if (!$this->participants->contains($participant)) {
             $this->participants->add($participant);
             $participant->setReservation($this);
 
-            // Recalculer le prix
+            // Recalculate the price
             $this->recalculateMontantTotal();
 
-            // Événement
+            // Event
             $this->recordEvent(new ParticipantAdded($this, $participant));
         }
     }
 
     /**
-     * Confirme la réservation (paiement reçu)
+     * Confirms the booking (payment received)
      *
-     * Invariants vérifiés:
-     * - Doit avoir au moins 1 participant
-     * - Ne doit pas être déjà confirmée
+     * Invariants checked:
+     * - Must have at least 1 participant
+     * - Must not already be confirmed
      *
      * @throws ReservationInvalideException
      */
@@ -369,43 +369,43 @@ class Reservation
         $this->statut = 'confirmee';
         $this->confirmedAt = new \DateTimeImmutable();
 
-        // Réserver les places sur le séjour
+        // Reserve the places on the trip
         $this->sejour->reserverPlaces($this->getNbParticipants());
 
-        // Événement
+        // Event
         $this->recordEvent(new ReservationConfirmed($this));
     }
 
     /**
-     * Annule la réservation
+     * Cancels the booking
      *
-     * @throws ReservationInvalideException Si déjà annulée
+     * @throws ReservationInvalideException If already cancelled
      */
     public function cancel(string $motif): void
     {
         if ($this->statut === 'annulee') {
-            throw new ReservationInvalideException('Réservation déjà annulée');
+            throw new ReservationInvalideException('Booking already cancelled');
         }
 
-        // Si confirmée, libérer les places
+        // If confirmed, release the places
         if ($this->statut === 'confirmee') {
             $this->sejour->libererPlaces($this->getNbParticipants());
         }
 
-        // Annulation
+        // Cancellation
         $this->statut = 'annulee';
         $this->motifAnnulation = $motif;
 
-        // Événement
+        // Event
         $this->recordEvent(new ReservationCancelled($this, $motif));
     }
 
     /**
-     * Recalcule le montant total selon les règles métier
+     * Recalculates the total amount according to the business rules
      *
-     * Règles:
-     * - Prix de base × nombre de participants
-     * - + 30% de supplément single si 1 seul participant
+     * Rules:
+     * - Base price × number of participants
+     * - + 30% single supplement if only 1 participant
      */
     public function recalculateMontantTotal(): void
     {
@@ -416,11 +416,11 @@ class Reservation
             return;
         }
 
-        // Prix de base
+        // Base price
         $prixUnitaire = $this->sejour->getPrixTtc();
         $total = $prixUnitaire->multiply($nbParticipants);
 
-        // Supplément single (+30% si 1 participant)
+        // Single supplement (+30% if 1 participant)
         if ($nbParticipants === 1) {
             $supplement = $total->multiply(0.30);
             $total = $total->add($supplement);
@@ -434,7 +434,7 @@ class Reservation
     // ========================================
 
     /**
-     * Invariant: Une réservation doit avoir au moins 1 participant
+     * Invariant: A booking must have at least 1 participant
      *
      * @throws ReservationInvalideException
      */
@@ -442,13 +442,13 @@ class Reservation
     {
         if ($this->participants->isEmpty()) {
             throw new ReservationInvalideException(
-                'Une réservation doit avoir au moins 1 participant'
+                'A booking must have at least 1 participant'
             );
         }
     }
 
     /**
-     * Invariant: Une réservation confirmée ne peut pas être modifiée
+     * Invariant: A confirmed booking cannot be modified
      *
      * @throws ReservationInvalideException
      */
@@ -456,13 +456,13 @@ class Reservation
     {
         if ($this->statut === 'confirmee') {
             throw new ReservationInvalideException(
-                'Impossible de modifier une réservation confirmée'
+                'A confirmed booking cannot be modified'
             );
         }
     }
 
     /**
-     * Invariant: Le séjour doit avoir assez de places
+     * Invariant: The trip must have enough places
      *
      * @throws SejourCompletException
      */
@@ -473,7 +473,7 @@ class Reservation
         if (!$this->sejour->hasAvailablePlaces($nbParticipantsActuels + 1)) {
             throw new SejourCompletException(
                 sprintf(
-                    'Séjour %s complet: %d places restantes',
+                    'Trip %s is full: %d places left',
                     $this->sejour->getDestination(),
                     $this->sejour->getPlacesRestantes()
                 )
@@ -572,7 +572,7 @@ class Reservation
 
 ---
 
-## Entité enfant: Participant
+## Child Entity: Participant
 
 ```php
 <?php
@@ -585,9 +585,9 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Entité: Participant (owned by Reservation aggregate)
+ * Entity: Participant (owned by Reservation aggregate)
  *
- * ⚠️ Ne peut être modifié QUE via Reservation (l'aggregate root)
+ * ⚠️ Can ONLY be modified through Reservation (the aggregate root)
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'participant')]
@@ -598,7 +598,7 @@ class Participant
     private Uuid $id;
 
     /**
-     * Référence vers l'aggregate root (obligatoire)
+     * Reference to the aggregate root (mandatory)
      */
     #[ORM\ManyToOne(targetEntity: Reservation::class, inversedBy: 'participants')]
     #[ORM\JoinColumn(nullable: false)]
@@ -623,11 +623,11 @@ class Participant
 
     // ========================================
     // PACKAGE-PROTECTED SETTERS
-    // (accessible uniquement par Reservation)
+    // (accessible only from Reservation)
     // ========================================
 
     /**
-     * @internal Appelé uniquement par Reservation
+     * @internal Called only by Reservation
      */
     public function setReservation(?Reservation $reservation): void
     {
@@ -692,7 +692,7 @@ class Participant
 
 ---
 
-## Tests de l'Aggregate Root
+## Aggregate Root Tests
 
 ```php
 <?php
@@ -708,6 +708,7 @@ use App\Domain\Event\ParticipantAdded;
 use App\Domain\Event\ReservationConfirmed;
 use App\Domain\Exception\ReservationInvalideException;
 use App\Domain\Exception\SejourCompletException;
+use App\Domain\ValueObject\Money;
 use PHPUnit\Framework\TestCase;
 
 class ReservationTest extends TestCase
@@ -752,8 +753,8 @@ class ReservationTest extends TestCase
 
         // ASSERT
         $this->assertCount(1, $reservation->getParticipants());
-        // 1299.99 + 30% supplément single
-        $this->assertEquals(1689.99, $reservation->getMontantTotal()->toEuros(), '', 0.01);
+        // 1299.99 + 30% single supplement
+        $this->assertEqualsWithDelta(1689.99, $reservation->getMontantTotal()->toEuros(), 0.01);
 
         $events = $reservation->pullDomainEvents();
         $this->assertInstanceOf(ParticipantAdded::class, $events[1]); // events[0] = ReservationCreated
@@ -788,7 +789,7 @@ class ReservationTest extends TestCase
 
         // ASSERT
         $this->expectException(ReservationInvalideException::class);
-        $this->expectExceptionMessage('Une réservation doit avoir au moins 1 participant');
+        $this->expectExceptionMessage('A booking must have at least 1 participant');
 
         // ACT
         $reservation->confirm();
@@ -804,7 +805,7 @@ class ReservationTest extends TestCase
 
         // ASSERT
         $this->expectException(ReservationInvalideException::class);
-        $this->expectExceptionMessage('Impossible de modifier une réservation confirmée');
+        $this->expectExceptionMessage('A confirmed booking cannot be modified');
 
         // ACT
         $reservation->addParticipant(new Participant());
@@ -816,7 +817,7 @@ class ReservationTest extends TestCase
         // ARRANGE
         $sejourComplet = new Sejour();
         $sejourComplet->setCapacite(1);
-        $sejourComplet->setPlacesRestantes(0); // Complet
+        $sejourComplet->setPlacesRestantes(0); // Full
 
         $reservation = new Reservation($sejourComplet, 'client@example.com', '0612345678');
 
@@ -833,29 +834,29 @@ class ReservationTest extends TestCase
         // ARRANGE
         $reservation = new Reservation($this->sejour, 'client@example.com', '0612345678');
         $reservation->addParticipant(new Participant());
-        $reservation->confirm(); // Places réservées
+        $reservation->confirm(); // Places reserved
 
         // ACT
-        $reservation->cancel('Client a changé d\'avis');
+        $reservation->cancel('The customer changed their mind');
 
         // ASSERT
         $this->assertTrue($reservation->isAnnulee());
-        $this->assertEquals(10, $this->sejour->getPlacesRestantes()); // Places libérées
+        $this->assertEquals(10, $this->sejour->getPlacesRestantes()); // Places released
     }
 }
 ```
 
 ---
 
-## Checklist Aggregate Root
+## Aggregate Root Checklist
 
-- [ ] Classe avec identité (UUID)
-- [ ] Constructeur initialise l'état valide
-- [ ] Relations OneToMany en `cascade: ['persist', 'remove']`
-- [ ] `orphanRemoval: true` pour entités enfants
-- [ ] Invariants métier protégés (méthodes privées `ensure*()`)
-- [ ] Événements de domaine enregistrés (`recordEvent()`)
-- [ ] Pas de setters publics (encapsulation forte)
-- [ ] Business methods expressives (intention claire)
-- [ ] Tests unitaires exhaustifs (invariants, événements)
-- [ ] Documentation des règles métier en PHPDoc
+- [ ] Class with an identity (UUID)
+- [ ] Constructor initializes a valid state
+- [ ] OneToMany relations with `cascade: ['persist', 'remove']`
+- [ ] `orphanRemoval: true` for child entities
+- [ ] Business invariants protected (private `ensure*()` methods)
+- [ ] Domain events recorded (`recordEvent()`)
+- [ ] No public setters (strong encapsulation)
+- [ ] Expressive business methods (clear intent)
+- [ ] Exhaustive unit tests (invariants, events)
+- [ ] Business rules documented in PHPDoc

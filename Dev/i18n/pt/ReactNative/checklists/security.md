@@ -1,357 +1,380 @@
-# Checklist: Segurança React Native
+# Checklist de auditoria de segurança
 
-Use este checklist para garantir que sua aplicação React Native segue as melhores práticas de segurança.
-
----
-
-## 🔐 Armazenamento de Dados
-
-### Dados Sensíveis
-- [ ] SecureStore (expo-secure-store) usado para tokens, senhas, chaves API
-- [ ] AsyncStorage NUNCA usado para dados sensíveis
-- [ ] Dados sensíveis NUNCA em localStorage (web)
-- [ ] Dados criptografados quando necessário
-- [ ] Dados sensíveis NUNCA em logs
-- [ ] Dados sensíveis limpos ao fazer logout
-
-### MMKV Storage
-- [ ] MMKV usado para dados não sensíveis
-- [ ] Encryption ativada no MMKV quando apropriado
-- [ ] Keys de storage documentadas
-- [ ] Dados expiram quando apropriado
-- [ ] Storage limpo adequadamente
-
-### Persistência
-- [ ] State persistido NUNCA contém dados sensíveis
-- [ ] Redux persist / Zustand persist configurado com segurança
-- [ ] Blacklist para dados sensíveis configurada
-- [ ] Dados criptografados antes de persistir (se sensíveis)
+Auditoria de segurança completa para aplicações React Native.
 
 ---
 
-## 🔑 Autenticação e Autorização
+## 1. Armazenamento de dados sensíveis
 
-### Tokens
-- [ ] Access tokens armazenados no SecureStore
-- [ ] Refresh tokens armazenados no SecureStore
-- [ ] Tokens NUNCA armazenados em AsyncStorage
-- [ ] Tokens incluídos em headers, não query params
-- [ ] Tokens expiram e são renovados automaticamente
-- [ ] Tokens limpos ao fazer logout
+### SecureStore / Keychain
 
-### Sessões
-- [ ] Timeout de sessão implementado
-- [ ] Logout automático após inatividade
-- [ ] Renovação de sessão transparente
-- [ ] Multi-device login gerenciado
-- [ ] Logout força limpeza de dados
-
-### Biometria
-- [ ] Face ID / Touch ID / Fingerprint implementado quando disponível
-- [ ] Fallback para PIN/senha disponível
-- [ ] Biometria não substitui autenticação de servidor
-- [ ] Permissões solicitadas adequadamente
-- [ ] Erro de biometria tratado graciosamente
-
----
-
-## 🌐 Comunicação de Rede
-
-### HTTPS
-- [ ] TODAS as comunicações sobre HTTPS (nunca HTTP)
-- [ ] Certificate pinning implementado para APIs críticas
-- [ ] Certificate validation não desabilitada
-- [ ] Sem exceções SSL/TLS em produção
-
-### API Security
-- [ ] API keys NUNCA hardcoded
-- [ ] API keys em variáveis de ambiente
-- [ ] Bearer tokens em Authorization header
-- [ ] CORS configurado apropriadamente no backend
-- [ ] Rate limiting implementado
-- [ ] Retry logic com backoff exponencial
-
-### Interceptors
-- [ ] Auth token anexado automaticamente em requests
-- [ ] Token refresh automático em 401
-- [ ] Logout automático em 403
-- [ ] Erros de rede tratados adequadamente
-- [ ] Request/response logging sem dados sensíveis
-
----
-
-## 🛡️ Validação de Entrada
-
-### Client-Side
-- [ ] Todos os inputs do usuário validados
-- [ ] Validação de formato (email, telefone, etc.)
-- [ ] Validação de comprimento (min/max)
-- [ ] Validação de tipo (string, number, etc.)
-- [ ] Caracteres especiais escapados
-- [ ] SQL injection prevenida (se queries locais)
-
-### Server-Side
-- [ ] Validação client-side replicada no servidor
-- [ ] Server-side validation é autoritativa
-- [ ] DTOs/schemas usados para validação
-- [ ] Erros de validação retornados de forma segura
-
-### Sanitização
-- [ ] Dados de API sanitizados antes do uso
-- [ ] HTML escapado antes de renderizar
-- [ ] JavaScript injection prevenida
-- [ ] XSS prevenido
-- [ ] SQL injection prevenida
-
----
-
-## 🔒 Permissões
-
-### Solicitação
-- [ ] Permissões solicitadas no momento do uso
-- [ ] Justificativa clara fornecida ao usuário
-- [ ] Permissões negadas tratadas graciosamente
-- [ ] App funciona sem permissões opcionais
-- [ ] Status de permissões verificado antes do uso
-
-### Tipos
-- [ ] Câmera: Justificativa no Info.plist (iOS)
-- [ ] Galeria: Justificativa no Info.plist (iOS)
-- [ ] Localização: Justificativa no Info.plist (iOS)
-- [ ] Notificações: Opt-in, não opt-out
-- [ ] Contatos: Apenas se absolutamente necessário
-- [ ] Microfone: Justificativa no Info.plist (iOS)
-
----
-
-## 📱 Proteção de Dados
-
-### Dados do Usuário
-- [ ] Dados pessoais criptografados em repouso
-- [ ] Dados pessoais criptografados em trânsito
-- [ ] Dados pessoais NUNCA logados
-- [ ] Coleta de dados minimizada (apenas necessário)
-- [ ] Opção de deletar dados fornecida
-
-### GDPR/LGPD
-- [ ] Consentimento explícito coletado
-- [ ] Política de privacidade acessível
-- [ ] Termos de uso acessíveis
-- [ ] Direito ao esquecimento implementado
-- [ ] Portabilidade de dados implementada
-- [ ] Opt-out de tracking fornecido
-
-### Backup
-- [ ] Dados sensíveis excluídos de backups (iOS)
-- [ ] allowBackup=false ou rules configuradas (Android)
-- [ ] Auto-backup de dados sensíveis desabilitado
-
----
-
-## 🖼️ UI/UX Security
-
-### Inputs
-- [ ] Senhas em campos secureTextEntry
-- [ ] Copiar/colar desabilitado para senhas
-- [ ] Keyboard type apropriado (email, phone, etc.)
-- [ ] Autocomplete desabilitado para dados sensíveis
-- [ ] PINs ofuscados durante digitação
-
-### Screenshots
-- [ ] Telas sensíveis ocultas em app switcher (iOS)
-- [ ] FLAG_SECURE para telas sensíveis (Android)
-- [ ] Dados sensíveis ocultos em background
-- [ ] Screenshot listeners implementados se necessário
-
-### Deep Linking
-- [ ] URLs validados antes de abrir
-- [ ] Parâmetros de deep link sanitizados
-- [ ] Ações sensíveis requerem reautenticação
-- [ ] Universal links configurados (iOS)
-- [ ] App links configurados (Android)
-
----
-
-## 🔐 Código e Build
-
-### Configuração
-- [ ] .env NUNCA commitado
-- [ ] .env.example fornecido
-- [ ] Secrets em variáveis de ambiente
-- [ ] Configurações diferentes para dev/staging/prod
-- [ ] API keys diferentes por ambiente
+- [ ] Tokens armazenados no SecureStore (iOS Keychain / Android Keystore)
+- [ ] Refresh tokens protegidos
+- [ ] Chaves de API não expostas
+- [ ] Credenciais nunca em texto puro
+- [ ] Chaves biométricas protegidas
 
 ### Código
-- [ ] Sem console.logs com dados sensíveis
-- [ ] Sem debuggers em produção
-- [ ] Sem TODOs com informações sensíveis
-- [ ] Código ofuscado em produção
-- [ ] Source maps não expostos em produção
+
+- [ ] Nenhum segredo fixo no código
+- [ ] Nenhum token no código-fonte
+- [ ] Nenhuma credencial nos logs
+- [ ] `.env` no `.gitignore`
+- [ ] Segredos no EAS Secrets (produção)
+
+### Armazenamento
+
+- [ ] Criptografia do MMKV ativada (dados sensíveis)
+- [ ] Nenhum dado pessoal no AsyncStorage
+- [ ] Armazenamento limpo no logout
+- [ ] Backup criptografado (iOS/Android)
+
+---
+
+## 2. Segurança da API
+
+### Autenticação
+
+- [ ] Tokens JWT com expiração curta
+- [ ] Mecanismo de refresh token
+- [ ] Rotação de tokens implementada
+- [ ] Renovação automática do token
+- [ ] O logout apaga todos os tokens
+
+### HTTPS
+
+- [ ] Todas as chamadas de API em HTTPS
+- [ ] Sem HTTP em produção
+- [ ] Certificate pinning (se crítico)
+- [ ] TLS 1.2 ou superior
+
+### Cabeçalhos
+
+- [ ] Cabeçalho Authorization presente
+- [ ] Proteção CSRF (se aplicável)
+- [ ] Versão da API nos cabeçalhos
+- [ ] Rastreamento por request ID
+- [ ] User-Agent presente
+
+### Segurança das requisições
+
+- [ ] Timeout configurado (10s no máximo)
+- [ ] Novas tentativas com backoff
+- [ ] Rate limiting no cliente
+- [ ] Validação das requisições
+- [ ] Validação das respostas
+
+---
+
+## 3. Validação de entradas
+
+### Entradas do usuário
+
+- [ ] Validação com Zod/Yup
+- [ ] Sanitização antes da exibição
+- [ ] Comprimento máximo aplicado
+- [ ] Verificação estrita de tipos
+- [ ] Validação segura por regex
+
+### Formulários
+
+- [ ] Validação de e-mail
+- [ ] Exigência de senha forte
+- [ ] Caracteres especiais tratados
+- [ ] Injeção de SQL prevenida (backend)
+- [ ] Prevenção de XSS
+
+### URL e deep links
+
+- [ ] Validação de URL
+- [ ] Validação do esquema dos deep links
+- [ ] Sanitização de parâmetros
+- [ ] Lista de hosts permitidos
+- [ ] Validação de redirecionamentos
+
+---
+
+## 4. Autenticação e autorização
+
+### Autenticação
+
+- [ ] Fluxo de login seguro
+- [ ] Autenticação biométrica (se disponível)
+- [ ] Suporte a 2FA (se exigido)
+- [ ] Redefinição de senha segura
+- [ ] Bloqueio da conta após várias tentativas
+
+### Autorização
+
+- [ ] Controle de acesso baseado em papéis
+- [ ] Verificação de permissões antes das ações
+- [ ] Rotas protegidas implementadas
+- [ ] Permissões da API validadas
+- [ ] Propriedade dos recursos verificada
+
+### Gerenciamento de sessão
+
+- [ ] Timeout de sessão configurado
+- [ ] Logout automático por inatividade
+- [ ] Sessões simultâneas tratadas
+- [ ] Revogação de sessão
+- [ ] "Lembrar de mim" seguro
+
+---
+
+## 5. Segurança do código
 
 ### Dependências
-- [ ] Dependências auditadas regularmente (npm audit)
-- [ ] Vulnerabilidades conhecidas corrigidas
-- [ ] Dependências atualizadas regularmente
-- [ ] Dependências não confiáveis evitadas
-- [ ] Lock file (package-lock.json) commitado
 
-### Build
-- [ ] ProGuard/R8 habilitado (Android)
-- [ ] Bitcode habilitado (iOS)
-- [ ] Symbols stripped em produção
-- [ ] Debug mode desabilitado em produção
-- [ ] Logging desabilitado em produção
+- [ ] `npm audit` limpo (0 vulnerabilidades)
+- [ ] Dependências atualizadas
+- [ ] Nenhum pacote suspeito
+- [ ] Lock file commitado
+- [ ] Atualizações regulares planejadas
 
----
+### Qualidade do código
 
-## 🧪 Análise de Segurança
+- [ ] Regras de segurança do ESLint
+- [ ] Modo strict do TypeScript
+- [ ] Sem uso de `eval()`
+- [ ] Sem `dangerouslySetInnerHTML`
+- [ ] Nenhum código ofuscado malicioso
 
-### Code Review
-- [ ] Security code review realizado
-- [ ] Dados sensíveis identificados e protegidos
-- [ ] Vulnerabilidades comuns verificadas (OWASP Mobile Top 10)
-- [ ] Autenticação e autorização revisadas
-- [ ] Validação de entrada revisada
+### Gestão de segredos
 
-### Testes
-- [ ] Testes de segurança automatizados
-- [ ] Penetration testing realizado (se crítico)
-- [ ] Man-in-the-middle attack testado
-- [ ] Session hijacking testado
-- [ ] XSS testado
-
-### Ferramentas
-- [ ] ESLint security plugins usados
-- [ ] Dependências escaneadas (npm audit, Snyk)
-- [ ] SAST tools usados se apropriado
-- [ ] Mobile security framework usado (MobSF)
+- [ ] Variáveis de ambiente utilizadas
+- [ ] EAS Secrets para produção
+- [ ] Arquivos de configuração no gitignore
+- [ ] Nenhum segredo nos logs
+- [ ] Estratégia de rotação de segredos
 
 ---
 
-## 🚨 Monitoramento e Resposta
+## 6. Segurança da plataforma
+
+### iOS
+
+- [ ] Acesso ao Keychain configurado
+- [ ] NSAllowsArbitraryLoads = false
+- [ ] SSL pinning (se crítico)
+- [ ] Bloqueio de capturas de tela (se sensível)
+- [ ] Touch ID / Face ID configurados
+
+### Android
+
+- [ ] ProGuard / R8 ativado
+- [ ] Network security config
+- [ ] Certificate pinning (se crítico)
+- [ ] Bloqueio de capturas de tela (se sensível)
+- [ ] Digital / rosto configurados
+
+### Permissões
+
+- [ ] Permissões mínimas
+- [ ] Permissões em tempo de execução tratadas
+- [ ] Justificativa da permissão exibida
+- [ ] Permissões negadas tratadas
+- [ ] Permissões documentadas
+
+---
+
+## 7. Segurança de rede
+
+### Comunicação
+
+- [ ] Somente HTTPS
+- [ ] Sem conteúdo misto
+- [ ] Validação de certificados
+- [ ] Pinning (alta segurança)
+- [ ] Sem tráfego em texto puro
+
+### Dados em trânsito
+
+- [ ] Dados sensíveis criptografados
+- [ ] Sem credenciais na URL
+- [ ] POST para dados sensíveis
+- [ ] Uploads de arquivos protegidos
+- [ ] Validação de downloads
+
+---
+
+## 8. Segurança offline
+
+### Dados locais
+
+- [ ] Dados sensíveis criptografados
+- [ ] Invalidação do cache
+- [ ] Limpeza de dados antigos
+- [ ] Autenticação offline segura
+- [ ] Conflitos de sincronização tratados
+
+### Limpeza do armazenamento
+
+- [ ] O logout limpa o cache
+- [ ] Arquivos temporários excluídos
+- [ ] Imagens armazenadas em cache com segurança
+- [ ] Banco de dados criptografado
+- [ ] Backup criptografado
+
+---
+
+## 9. Tratamento de erros
+
+### Mensagens de erro
+
+- [ ] Sem informações sensíveis nos erros
+- [ ] Erros genéricos para os usuários
+- [ ] Logs detalhados apenas no servidor
+- [ ] Stack traces ocultos (produção)
+- [ ] Rastreamento de erros configurado
 
 ### Logging
-- [ ] Eventos de segurança logados
-- [ ] Tentativas de login falhadas logadas
-- [ ] Acessos não autorizados logados
-- [ ] Dados sensíveis NUNCA logados
-- [ ] Logs centralizados e monitorados
+
+- [ ] Nenhuma credencial registrada
+- [ ] Nenhum dado pessoal registrado
+- [ ] Logs sanitizados
+- [ ] Rotação de logs configurada
+- [ ] Relatórios de falhas protegidos
+
+---
+
+## 10. Segurança de terceiros
+
+### SDKs
+
+- [ ] SDKs de fontes confiáveis
+- [ ] Políticas de privacidade revisadas
+- [ ] Compartilhamento de dados documentado
+- [ ] Permissões mínimas
+- [ ] Analytics anonimizado
+
+### APIs
+
+- [ ] APIs de terceiros protegidas
+- [ ] Chaves de API nos segredos
+- [ ] OAuth implementado corretamente
+- [ ] Escopo mínimo
+- [ ] Tokens revogáveis
+
+---
+
+## 11. Segurança de WebView (se usada)
+
+- [ ] Somente HTTPS
+- [ ] Injeção de JavaScript impedida
+- [ ] Acesso a arquivos restrito
+- [ ] Content Security Policy
+- [ ] Lista de domínios permitidos
+
+---
+
+## 12. Segurança biométrica
+
+- [ ] Alternativa por código de acesso
+- [ ] Cadastro verificado
+- [ ] Elemento seguro utilizado
+- [ ] Dados biométricos nunca armazenados
+- [ ] Privacidade respeitada
+
+---
+
+## 13. Ofuscação de código (produção)
+
+- [ ] Código ofuscado (Hermes)
+- [ ] Source maps não incluídos
+- [ ] Informações de depuração removidas
+- [ ] Logs de console removidos
+- [ ] Código morto eliminado
+
+---
+
+## 14. Conformidade
+
+### GDPR (se UE)
+
+- [ ] Política de privacidade
+- [ ] Gestão de consentimento
+- [ ] Recurso de exportação de dados
+- [ ] Recurso de exclusão de dados
+- [ ] Consentimento de cookies
+
+### CCPA (se EUA/Califórnia)
+
+- [ ] Opção de não venda dos dados
+- [ ] Divulgação de dados
+- [ ] Direito de exclusão
+- [ ] Aviso de privacidade
+
+### HIPAA (se dados de saúde)
+
+- [ ] Criptografia em repouso
+- [ ] Criptografia em trânsito
+- [ ] Controles de acesso
+- [ ] Log de auditoria
+- [ ] BAA em vigor
+
+---
+
+## 15. Monitoramento e resposta
 
 ### Monitoramento
-- [ ] Crashes monitorados (Sentry, Bugsnag)
-- [ ] Performance monitorada
-- [ ] Comportamento anômalo detectado
-- [ ] Alertas configurados para eventos críticos
 
-### Resposta a Incidentes
-- [ ] Plano de resposta a incidentes definido
-- [ ] Equipe de segurança identificada
-- [ ] Processo de notificação definido
-- [ ] Rollback plan preparado
-- [ ] Comunicação com usuários planejada
+- [ ] Incidentes de segurança acompanhados
+- [ ] Detecção de anomalias
+- [ ] Monitoramento de falhas de autenticação
+- [ ] Detecção de abuso da API
+- [ ] Monitoramento de desempenho
 
----
+### Resposta a incidentes
 
-## 🔄 Atualizações e Patches
-
-### Over-the-Air (OTA)
-- [ ] CodePush ou EAS Update configurado
-- [ ] Updates assinados digitalmente
-- [ ] Updates podem ser revertidos
-- [ ] Updates testados antes de publicar
-- [ ] Rollout gradual implementado
-
-### App Store Updates
-- [ ] Patches de segurança priorizados
-- [ ] Processo de release rápido para emergências
-- [ ] Changelog menciona fixes de segurança
-- [ ] Usuários notificados de updates críticos
+- [ ] Plano de resposta documentado
+- [ ] Lista de contatos atualizada
+- [ ] Procedimento de rollback
+- [ ] Plano de comunicação
+- [ ] Processo de post-mortem
 
 ---
 
-## 📊 Checklist de Auditoria
+## 16. Testes
 
-### Trimestral
-- [ ] Audit de dependências (npm audit)
-- [ ] Review de permissões
-- [ ] Review de armazenamento de dados
-- [ ] Review de configurações de ambiente
-- [ ] Testes de penetração (se aplicável)
+### Testes de segurança
 
-### Pré-Release
-- [ ] Security checklist completo
-- [ ] Code review de segurança completo
-- [ ] Testes de segurança executados
-- [ ] Vulnerabilidades conhecidas corrigidas
-- [ ] Configurações de produção verificadas
+- [ ] Teste de intrusão realizado
+- [ ] OWASP Mobile Top 10 verificado
+- [ ] Man-in-the-middle testado
+- [ ] Sequestro de sessão testado
+- [ ] Injeção de SQL testada (backend)
 
----
+### Análise de código
 
-## ⚠️ OWASP Mobile Top 10
-
-Verificar proteção contra:
-
-- [ ] **M1: Uso Impróprio das Credenciais da Plataforma**
-  - Keychain (iOS) e Keystore (Android) usados corretamente
-
-- [ ] **M2: Armazenamento de Dados Inseguro**
-  - Dados sensíveis no SecureStore, não em local inseguro
-
-- [ ] **M3: Comunicação Insegura**
-  - HTTPS para tudo, certificate pinning para APIs críticas
-
-- [ ] **M4: Autenticação Insegura**
-  - Autenticação forte, tokens seguros, sessões gerenciadas
-
-- [ ] **M5: Criptografia Insuficiente**
-  - Algoritmos modernos, keys gerenciadas com segurança
-
-- [ ] **M6: Autorização Insegura**
-  - Controles de acesso no backend, não apenas frontend
-
-- [ ] **M7: Qualidade de Código Cliente**
-  - Code review, testes, ferramentas de análise estática
-
-- [ ] **M8: Adulteração de Código**
-  - Detecção de jailbreak/root, proteção contra reverse engineering
-
-- [ ] **M9: Engenharia Reversa**
-  - Ofuscação de código, anti-tampering
-
-- [ ] **M10: Funcionalidades Estranhas**
-  - Backdoors removidos, debug code removido, logs de produção limpos
+- [ ] Análise estática executada
+- [ ] Análise dinâmica executada
+- [ ] Análise de dependências
+- [ ] Varredura de segredos
+- [ ] Conformidade de licenças
 
 ---
 
-## 📚 Recursos
+## Verificação final
 
-### Documentação
-- [ ] OWASP Mobile Security Guide lido
-- [ ] React Native Security Best Practices revisadas
-- [ ] Expo Security Guide consultado
-- [ ] Platform security guides (iOS/Android) consultados
-
-### Ferramentas
-- [ ] expo-secure-store documentação
-- [ ] react-native-keychain avaliado
-- [ ] react-native-mmkv com encryption
-- [ ] Sentry ou Bugsnag para monitoramento
+- [ ] Todos os itens críticos tratados
+- [ ] Itens de severidade alta corrigidos
+- [ ] Itens de severidade média planejados
+- [ ] Documentação atualizada
+- [ ] Equipe treinada
 
 ---
 
-## ✅ Critérios de Aceitação
+## Pontuação de segurança
 
-**Antes de lançar, garanta que:**
-
-- [ ] Todos os dados sensíveis protegidos adequadamente
-- [ ] Todas as comunicações sobre HTTPS
-- [ ] Todas as entradas validadas e sanitizadas
-- [ ] Todas as permissões justificadas e gerenciadas
-- [ ] Code review de segurança completo
-- [ ] Testes de segurança executados
-- [ ] Monitoramento configurado
-- [ ] Plano de resposta a incidentes em vigor
+- **Crítico**: ___ / ___ ✅
+- **Alto**: ___ / ___ ✅
+- **Médio**: ___ / ___ ⚠️
+- **Baixo**: ___ / ___ ℹ️
 
 ---
 
-**Segurança não é um checklist único. É um processo contínuo. Revise regularmente e mantenha-se atualizado com as melhores práticas.**
+**Segurança não é um recurso, é um requisito.**
+
+Relatório gerado em: {{DATE}}
+Auditor: {{NAME}}

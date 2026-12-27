@@ -1,75 +1,75 @@
-# Analysis pré-implémentation
+# Análise pré-implementação
 
-> **Obligatoire avant toute implémentation** - Reference: `.claude/references/symfony/coding-standards.md`
+> **Obrigatória antes de qualquer implementação** - Referência: `.claude/references/symfony/coding-standards.md`
 
-## Objective
+## Objetivo
 
-**Quelle est la fonctionnalité à implémenter ?**
+**Qual é a funcionalidade a implementar?**
 
-[Décrire clairement l'objectif métier et technique]
+[Descrever claramente o objetivo de negócio e técnico]
 
-**Valeur métier:**
-- [En quoi cela améliore l'expérience utilisateur ou le business ?]
+**Valor de negócio:**
+- [De que forma isto melhora a experiência do utilizador ou o negócio?]
 
-**Acceptance criteria:**
-- [ ] Critère 1
-- [ ] Critère 2
-- [ ] Critère 3
+**Critérios de aceitação:**
+- [ ] Critério 1
+- [ ] Critério 2
+- [ ] Critério 3
 
 ---
 
-## Impacted files
+## Ficheiros afetados
 
-### Nouveaux fichiers à créer
+### Novos ficheiros a criar
 
 ```
 src/
 ├── Entity/
-│   └── [NomEntity].php
+│   └── [NomeEntity].php
 ├── Repository/
-│   └── [NomEntity]Repository.php
+│   └── [NomeEntity]Repository.php
 ├── Service/
-│   └── [NomService].php
+│   └── [NomeService].php
 └── Controller/
-    └── [NomController].php
+    └── [NomeController].php
 
 tests/
 ├── Unit/
-│   └── [NomTest].php
+│   └── [NomeTest].php
 └── Integration/
-    └── [NomIntegrationTest].php
+    └── [NomeIntegrationTest].php
 ```
 
-### Fichiers existants à modifier
+### Ficheiros existentes a modificar
 
-- `src/Entity/Reservation.php` - [Raison de modification]
-- `src/Controller/Admin/DashboardController.php` - [Raison de modification]
-- `config/services.yaml` - [Configuration à ajouter]
+- `src/Entity/Reservation.php` - [Motivo da alteração]
+- `src/Controller/Admin/DashboardController.php` - [Motivo da alteração]
+- `config/services.yaml` - [Configuração a adicionar]
 
 ---
 
-## Impacts
+## Impactos
 
 ### Breaking Changes
 
-**Y a-t-il des breaking changes ?** ☐ OUI ☑ NON
+**Há breaking changes?** ☐ SIM ☑ NÃO
 
-Si OUI:
-- [ ] Impact sur API publique
-- [ ] Impact sur formulaires existants
-- [ ] Impact sur commandes CLI
-- [ ] Migration de données nécessaire
+Se SIM:
+- [ ] Impacto na API pública
+- [ ] Impacto nos formulários existentes
+- [ ] Impacto nos comandos CLI
+- [ ] Migração de dados necessária
 
-**Plan de migration:**
+**Plano de migração:**
 ```
-[Décrire la stratégie de migration si nécessaire]
+[Descrever a estratégia de migração, se necessário]
 ```
 
-### Migration base de données
+### Migração da base de dados
 
-**Requiert une migration ?** ☐ OUI ☑ NON
+**Requer uma migração?** ☐ SIM ☑ NÃO
 
-Si OUI:
+Se SIM:
 ```php
 // Version20YYMMDDHHMMSS.php
 public function up(Schema $schema): void
@@ -85,45 +85,45 @@ public function down(Schema $schema): void
 }
 ```
 
-**Données de test:**
+**Dados de teste:**
 ```bash
 make fixtures-load
 ```
 
 ### Performance
 
-**Impact performance ?** ☐ OUI ☑ NON
+**Impacto no desempenho?** ☐ SIM ☑ NÃO
 
-Si OUI:
-- [ ] Requêtes N+1 potentielles → Check avec Symfony Profiler
-- [ ] Index manquants → `CREATE INDEX idx_xxx ON table(column)`
-- [ ] Cache nécessaire → Redis/Symfony Cache
-- [ ] Pagination requise → Pagerfanta
+Se SIM:
+- [ ] Potenciais queries N+1 → Verificar com o Symfony Profiler
+- [ ] Índices em falta → `CREATE INDEX idx_xxx ON table(column)`
+- [ ] Cache necessária → Redis/Symfony Cache
+- [ ] Paginação necessária → Pagerfanta
 
 **Benchmark:**
 ```bash
-# Avant
-ab -n 1000 -c 10 https://atoll.local/api/endpoint
+# Antes
+ab -n 1000 -c 10 https://acme.localhost/api/endpoint
 
-# Après
-ab -n 1000 -c 10 https://atoll.local/api/endpoint
+# Depois
+ab -n 1000 -c 10 https://acme.localhost/api/endpoint
 ```
 
-### RGPD / Données personnelles
+### RGPD / Dados pessoais
 
-**Traite des données personnelles ?** ☐ OUI ☑ NON
+**Trata dados pessoais?** ☐ SIM ☑ NÃO
 
-Reference: `.claude/references/symfony/security.md`
+Referência: `.claude/references/symfony/security.md`
 
-Si OUI:
-- [ ] Données collectées: [nom, prénom, email, téléphone, etc.]
-- [ ] Consentement explicite obtenu
-- [ ] Durée de conservation définie: [X mois/ans]
-- [ ] Droit à l'oubli implémenté
-- [ ] Chiffrement en base: `doctrine-encrypt-bundle`
-- [ ] Anonymisation dans les logs
+Se SIM:
+- [ ] Dados recolhidos: [apelido, nome próprio, e-mail, telefone, etc.]
+- [ ] Consentimento explícito obtido
+- [ ] Prazo de conservação definido: [X meses/anos]
+- [ ] Direito ao esquecimento implementado
+- [ ] Cifragem na base de dados: `doctrine-encrypt-bundle`
+- [ ] Anonimização nos logs
 
-**Exemple:**
+**Exemplo:**
 ```php
 use Doctrine\ORM\Mapping as ORM;
 use DoctrineEncryptBundle\Configuration\Encrypted;
@@ -132,30 +132,30 @@ class Participant
 {
     #[ORM\Column(type: 'string')]
     #[Encrypted]
-    private string $nom; // Chiffré en BDD
+    private string $nom; // Cifrado na base de dados
 }
 ```
 
 ---
 
-## Risques et mitigations
+## Riscos e mitigações
 
-| Risque | Probabilité | Impact | Mitigation |
+| Risco | Probabilidade | Impacto | Mitigação |
 |--------|-------------|--------|------------|
-| Perte de données lors de la migration | Faible | Critique | Backup BDD avant migration + migration réversible |
-| Performance dégradée | Moyenne | Moyen | Index BDD + cache Redis + tests de charge |
-| Régression fonctionnelle | Moyenne | Élevé | Tests automatisés exhaustifs (>80% coverage) |
-| Non-conformité RGPD | Faible | Critique | Revue sécurité + chiffrement + audit logs |
+| Perda de dados durante a migração | Baixa | Crítico | Backup da base antes da migração + migração reversível |
+| Desempenho degradado | Média | Médio | Índices na base + cache Redis + testes de carga |
+| Regressão funcional | Média | Elevado | Testes automatizados exaustivos (cobertura >80%) |
+| Não conformidade RGPD | Baixa | Crítico | Revisão de segurança + cifragem + audit logs |
 
 ---
 
-## Approche TDD
+## Abordagem TDD
 
-Reference: `.claude/references/symfony/architecture.md` et `.claude/references/symfony/testing.md`
+Referência: `.claude/references/symfony/architecture.md` e `.claude/references/symfony/testing.md`
 
-### 1. Tests à écrire AVANT implémentation
+### 1. Testes a escrever ANTES da implementação
 
-#### Tests unitaires (PHPUnit)
+#### Testes unitários (PHPUnit)
 
 ```php
 // tests/Unit/Service/ReservationServiceTest.php
@@ -186,7 +186,7 @@ class ReservationServiceTest extends TestCase
 }
 ```
 
-#### Tests d'intégration (Symfony Kernel)
+#### Testes de integração (Symfony Kernel)
 
 ```php
 // tests/Integration/Controller/ReservationControllerTest.php
@@ -203,93 +203,93 @@ class ReservationControllerTest extends WebTestCase
 
         // ASSERT
         $this->assertResponseIsSuccessful();
-        $this->assertEmailCount(2); // Client + Admin
+        $this->assertEmailCount(2); // Cliente + Admin
     }
 }
 ```
 
-#### Tests BDD (Behat)
+#### Testes BDD (Behat)
 
 ```gherkin
 # features/reservation.feature
-Fonctionnalité: Création de réservation
-  En tant que client
-  Je veux réserver un séjour
-  Afin de partir en vacances
+Funcionalidade: Criação de reserva
+  Como cliente
+  Quero reservar uma estadia
+  Para ir de férias
 
-  Scénario: Réservation avec 2 participants
-    Étant donné un séjour "Guadeloupe" avec 10 places disponibles
-    Quand je crée une réservation pour 2 participants
-    Alors la réservation est confirmée
-    Et il reste 8 places disponibles
-    Et je reçois un email de confirmation
+  Cenário: Reserva com 2 participantes
+    Dada uma estadia "Guadeloupe" com 10 lugares disponíveis
+    Quando crio uma reserva para 2 participantes
+    Então a reserva é confirmada
+    E restam 8 lugares disponíveis
+    E recebo um e-mail de confirmação
 ```
 
-### 2. Cycle TDD
+### 2. Ciclo TDD
 
 ```
-🔴 RED   → Écrire le test qui échoue
-🟢 GREEN → Implémenter le minimum pour passer le test
-🔵 REFACTOR → Améliorer le code (SOLID, Clean Code)
+🔴 RED   → Escrever o teste que falha
+🟢 GREEN → Implementar o mínimo para o teste passar
+🔵 REFACTOR → Melhorar o código (SOLID, Clean Code)
 ```
 
-**Commandes:**
+**Comandos:**
 ```bash
-# RED: Test échoue
+# RED: o teste falha
 make test-unit
 
-# GREEN: Implémentation minimale
+# GREEN: implementação mínima
 vim src/Service/ReservationService.php
 
-# Vérifier que ça passe
+# Verificar que passa
 make test-unit
 
-# REFACTOR: Améliorer le code
+# REFACTOR: melhorar o código
 make quality  # PHPStan + CS-Fixer
 
-# Vérifier que ça passe toujours
+# Verificar que continua a passar
 make test
 ```
 
-### 3. Coverage attendu
+### 3. Cobertura esperada
 
-**Objectif:** 80% minimum (référence: `.claude/references/symfony/testing.md`)
+**Objetivo:** 80% no mínimo (referência: `.claude/references/symfony/testing.md`)
 
 ```bash
 make test-coverage
-# Ouvre build/coverage/index.html
+# Abrir build/coverage/index.html
 ```
 
 ---
 
-## Checklist validation
+## Checklist de validação
 
-Avant de commencer l'implémentation:
+Antes de começar a implementação:
 
-- [ ] Analysis complétée et relue
-- [ ] Impacts identifiés et mitigations définies
-- [ ] Tests TDD écrits (RED)
-- [ ] Approche validée par l'équipe
-- [ ] Migration BDD préparée (si nécessaire)
-- [ ] Conformité RGPD vérifiée (si données perso)
+- [ ] Análise concluída e revista
+- [ ] Impactos identificados e mitigações definidas
+- [ ] Testes TDD escritos (RED)
+- [ ] Abordagem validada pela equipa
+- [ ] Migração da base preparada (se necessário)
+- [ ] Conformidade RGPD verificada (se houver dados pessoais)
 
-**Date d'analyse:** [YYYY-MM-DD]
-**Analyste:** [Nom]
-**Reviewers:** [Noms]
+**Data da análise:** [YYYY-MM-DD]
+**Analista:** [Nome]
+**Reviewers:** [Nomes]
 
 ---
 
-## Example concret Atoll Tourisme
+## Exemplo concreto da Acme Travel
 
-### Objective
-Ajouter la gestion des options payantes sur les réservations (assurance annulation, supplément single, etc.)
+### Objetivo
+Adicionar a gestão de opções pagas nas reservas (seguro de cancelamento, suplemento individual, etc.)
 
-### Impacted files
-- `src/Entity/Reservation.php` - Relation OneToMany vers OptionReservation
-- `src/Entity/OptionReservation.php` - Nouvelle entité
-- `src/Form/ReservationFormType.php` - Ajout CollectionType pour options
+### Ficheiros afetados
+- `src/Entity/Reservation.php` - Relação OneToMany para OptionReservation
+- `src/Entity/OptionReservation.php` - Nova entidade
+- `src/Form/ReservationFormType.php` - Adição de CollectionType para as opções
 
-### Migration BDD
+### Migração da base de dados
 ```sql
 CREATE TABLE option_reservation (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -300,7 +300,7 @@ CREATE TABLE option_reservation (
 );
 ```
 
-### Tests TDD
+### Testes TDD
 ```php
 #[Test]
 public function it_calculates_total_with_options(): void
@@ -318,6 +318,6 @@ public function it_calculates_total_with_options(): void
 }
 ```
 
-### Risques
-- Performance: N+1 queries → `$qb->leftJoin('r.options', 'o')`
-- RGPD: Non concerné (pas de données perso)
+### Riscos
+- Desempenho: queries N+1 → `$qb->leftJoin('r.options', 'o')`
+- RGPD: Não aplicável (sem dados pessoais)

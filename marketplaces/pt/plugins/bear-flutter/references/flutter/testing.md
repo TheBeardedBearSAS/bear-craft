@@ -23,7 +23,7 @@
 
 ---
 
-## Unit Tests
+## Testes unitários
 
 ### Testes de Entity
 
@@ -36,7 +36,7 @@ import 'package:myapp/features/user/domain/entities/user.dart';
 void main() {
   group('User Entity', () {
     test('should create user with valid data', () {
-      // Arrange & Act
+      // Arrange e Act
       final user = User(
         id: '123',
         name: 'John Doe',
@@ -254,7 +254,7 @@ void main() {
 
 ---
 
-## Widget Tests
+## Testes de widgets
 
 ### Testes Simples de Widget
 
@@ -284,7 +284,7 @@ void main() {
 
   group('UserCard Widget', () {
     testWidgets('displays user name', (tester) async {
-      // Arrange & Act
+      // Arrange e Act
       await tester.pumpWidget(createWidgetUnderTest());
 
       // Assert
@@ -435,7 +435,7 @@ void main() {
 
 ---
 
-## Integration Tests
+## Testes de integração
 
 ```dart
 // integration_test/app_test.dart
@@ -450,17 +450,17 @@ void main() {
 
   group('end-to-end test', () {
     testWidgets('login flow', (tester) async {
-      // Start app
+      // Iniciar o app
       app.main();
       await tester.pumpAndSettle();
 
-      // Navigate to login
+      // Navegar até o login
       final loginButton = find.text('Login');
       expect(loginButton, findsOneWidget);
       await tester.tap(loginButton);
       await tester.pumpAndSettle();
 
-      // Enter credentials
+      // Inserir as credenciais
       final emailField = find.byKey(const Key('email_field'));
       final passwordField = find.byKey(const Key('password_field'));
 
@@ -473,40 +473,40 @@ void main() {
       await tester.tap(submitButton);
       await tester.pumpAndSettle(const Duration(seconds: 3));
 
-      // Verify navigation to home
+      // Verificar a navegação para a tela inicial
       expect(find.text('Welcome'), findsOneWidget);
     });
 
     testWidgets('complete product purchase flow', (tester) async {
-      // 1. Start app
+      // 1. Iniciar o app
       app.main();
       await tester.pumpAndSettle();
 
-      // 2. Browse products
+      // 2. Navegar pelos produtos
       expect(find.text('Products'), findsOneWidget);
       await tester.pumpAndSettle();
 
-      // 3. Select a product
+      // 3. Selecionar um produto
       final productCard = find.byKey(const Key('product_1'));
       await tester.tap(productCard);
       await tester.pumpAndSettle();
 
-      // 4. Add to cart
+      // 4. Adicionar ao carrinho
       final addToCartButton = find.text('Add to Cart');
       await tester.tap(addToCartButton);
       await tester.pumpAndSettle();
 
-      // 5. Go to cart
+      // 5. Ir para o carrinho
       final cartIcon = find.byIcon(Icons.shopping_cart);
       await tester.tap(cartIcon);
       await tester.pumpAndSettle();
 
-      // 6. Proceed to checkout
+      // 6. Seguir para o pagamento
       final checkoutButton = find.text('Checkout');
       await tester.tap(checkoutButton);
       await tester.pumpAndSettle();
 
-      // 7. Verify checkout page
+      // 7. Verificar a página de pagamento
       expect(find.text('Order Summary'), findsOneWidget);
     });
   });
@@ -588,7 +588,7 @@ import 'package:myapp/features/user/domain/repositories/user_repository.dart';
 class MockAuthRepository extends Mock implements AuthRepository {}
 class MockUserRepository extends Mock implements UserRepository {}
 
-// Use Cases
+// Casos de uso
 class MockLogin extends Mock implements Login {}
 class MockLogout extends Mock implements Logout {}
 
@@ -609,7 +609,7 @@ class FakeAuthEvent extends Fake implements AuthEvent {}
 
 ## Cobertura de Testes
 
-### Configuracao
+### Configuração
 
 ```yaml
 # pubspec.yaml
@@ -636,7 +636,7 @@ lcov --remove coverage/lcov.info \
   '**/main.dart' \
   -o coverage/lcov.info
 
-# Visualizar relatorio HTML
+# Visualizar relatório HTML
 genhtml coverage/lcov.info -o coverage/html
 open coverage/html/index.html
 ```
@@ -666,27 +666,27 @@ test-coverage-check: test-coverage ## Verificar limite de cobertura
 
 ---
 
-## Boas Praticas
+## Boas Práticas
 
 ```
-ARRANGE, ACT, ASSERT (Padrao AAA):
+ARRANGE, ACT, ASSERT (Padrão AAA):
 
 1. ARRANGE: Preparar dados e mocks
-2. ACT: Executar a acao a ser testada
+2. ACT: Executar a ação a ser testada
 3. ASSERT: Verificar o resultado
 
- Testes isolados (sem dependencias entre testes)
- Testes rapidos
- Testes deterministicos (mesmo resultado sempre)
+ Testes isolados (sem dependências entre testes)
+ Testes rápidos
+ Testes determinísticos (mesmo resultado sempre)
  Um conceito testado por teste
  Nomes de testes descritivos
 
-L Testes flaky (instaveis)
-L Testes que dependem da ordem de execucao
+L Testes flaky (instáveis)
+L Testes que dependem da ordem de execução
 L Testes que testam muitas coisas
-L Testes que testam implementacao ao inves de comportamento
+L Testes que testam implementação ao invés de comportamento
 ```
 
 ---
 
-*Uma estrategia de testes completa garante a qualidade e confiabilidade da aplicacao Flutter.*
+*Uma estrategia de testes completa garante a qualidade e confiabilidade da aplicação Flutter.*

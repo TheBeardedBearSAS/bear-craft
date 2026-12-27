@@ -1,23 +1,23 @@
-# Seguranca React
+# Segurança React
 
-## Principios Fundamentais de Seguranca
+## Princípios Fundamentais de Segurança
 
 ### Defesa em Profundidade
 
-Aplicar multiplas camadas de seguranca:
+Aplicar múltiplas camadas de segurança:
 1. Validar no cliente E no servidor
-2. Escapar dados do usuario
+2. Escapar dados do usuário
 3. Usar HTTPS em todos os lugares
 4. Implementar CSP (Content Security Policy)
-5. Limitar permissoes
-6. Registrar eventos de seguranca
+5. Limitar permissões
+6. Registrar eventos de segurança
 
-## Prevencao de XSS (Cross-Site Scripting)
+## Prevenção de XSS (Cross-Site Scripting)
 
-### React Protege por Padrao
+### React Protege por Padrão
 
 ```typescript
-// ✅ SEGURO - React escapa automaticamente o conteudo
+// ✅ SEGURO - React escapa automaticamente o conteúdo
 const UserProfile: FC<{ name: string }> = ({ name }) => {
   return <div>{name}</div>;
   // Se name = "<script>alert('xss')</script>"
@@ -34,7 +34,7 @@ const UserLink: FC<{ url: string }> = ({ url }) => {
 ### Perigos com dangerouslySetInnerHTML
 
 ```typescript
-// ❌ PERIGOSO - NUNCA faca isso com dados do usuario
+// ❌ PERIGOSO - NUNCA faca isso com dados do usuário
 const UnsafeComponent: FC<{ html: string }> = ({ html }) => {
   return <div dangerouslySetInnerHTML={{ __html: html }} />;
   // Se html contem script malicioso, ele sera executado!
@@ -50,14 +50,14 @@ const SafeComponent: FC<{ html: string }> = ({ html }) => {
 };
 ```
 
-### Instalacao do DOMPurify
+### Instalação do DOMPurify
 
 ```bash
 npm install dompurify
 npm install -D @types/dompurify
 ```
 
-### Configuracao do DOMPurify
+### Configuração do DOMPurify
 
 ```typescript
 // utils/sanitize.ts
@@ -87,16 +87,16 @@ const SafeRichText: FC<{ content: string }> = ({ content }) => {
 };
 ```
 
-### Sanitizar Input do Usuario
+### Sanitizar Input do Usuário
 
 ```typescript
-// ❌ RUIM - Usar input do usuario diretamente
+// ❌ RUIM - Usar input do usuário diretamente
 const SearchResults: FC = () => {
   const [query] = useSearchParams();
   const searchTerm = query.get('q');
 
   return <h1>Resultados para: {searchTerm}</h1>;
-  // Vulneravel a XSS via manipulacao de URL
+  // Vulnerável a XSS via manipulação de URL
 };
 
 // ✅ BOM - Validar e sanitizar input
@@ -119,9 +119,9 @@ const SearchResults: FC = () => {
 };
 ```
 
-## Protecao CSRF (Cross-Site Request Forgery)
+## Proteção CSRF (Cross-Site Request Forgery)
 
-### Token CSRF em Requisicoes
+### Token CSRF em Requisições
 
 ```typescript
 // services/api.service.ts
@@ -147,7 +147,7 @@ apiClient.interceptors.request.use((config) => {
 export { apiClient };
 ```
 
-### Padrao Double Submit Cookie
+### Padrão Double Submit Cookie
 
 ```typescript
 // utils/csrf.ts
@@ -172,7 +172,7 @@ export const getCsrfToken = (): string | undefined => {
   return Cookies.get('XSRF-TOKEN');
 };
 
-// Uso em um formulario
+// Uso em um formulário
 const LoginForm: FC = () => {
   const handleSubmit = async (data: LoginData) => {
     const csrfToken = getCsrfToken();
@@ -191,22 +191,22 @@ const LoginForm: FC = () => {
 };
 ```
 
-## Autenticacao e Autorizacao
+## Autenticação e Autorização
 
 ### Armazenamento Seguro de Tokens
 
 ```typescript
-// ❌ RUIM - localStorage e vulneravel a XSS
+// ❌ RUIM - localStorage e vulnerável a XSS
 localStorage.setItem('token', jwtToken);
 
-// ❌ RUIM - sessionStorage tambem
+// ❌ RUIM - sessionStorage também
 sessionStorage.setItem('token', jwtToken);
 
 // ✅ BOM - Cookie HttpOnly (gerenciado pelo servidor)
 // Servidor define o cookie:
 // Set-Cookie: auth_token=xxx; HttpOnly; Secure; SameSite=Strict
 
-// ✅ ACEITAVEL - Se precisa armazenar no cliente, criptografar
+// ✅ ACEITÁVEL - Se precisa armazenar no cliente, criptografar
 import CryptoJS from 'crypto-js';
 
 const encryptToken = (token: string, secretKey: string): string => {
@@ -249,7 +249,7 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = ({
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  // Verificar funcoes se especificado
+  // Verificar funções se especificado
   if (requiredRole && user) {
     const hasRequiredRole = requiredRole.includes(user.role);
 
@@ -287,7 +287,7 @@ const App = () => (
 );
 ```
 
-### Validacao de Token JWT
+### Validação de Token JWT
 
 ```typescript
 // utils/jwt.ts
@@ -343,14 +343,14 @@ const useAuth = () => {
 };
 ```
 
-## Validacao e Sanitizacao de Input
+## Validação e Sanitização de Input
 
-### Validacao com Zod
+### Validação com Zod
 
 ```typescript
 import { z } from 'zod';
 
-// Schemas de validacao seguros
+// Schemas de validação seguros
 export const emailSchema = z
   .string()
   .trim()
@@ -376,7 +376,7 @@ export const usernameSchema = z
 
 export const urlSchema = z.url({ protocol: /^https?$/, error: 'URL invalida' });
 
-// Schema de formulario de registro
+// Schema de formulário de registro
 export const registerSchema = z
   .object({
     username: usernameSchema,
@@ -404,7 +404,7 @@ const RegisterForm: FC = () => {
 };
 ```
 
-### Sanitizacao de URL
+### Sanitização de URL
 
 ```typescript
 // utils/url.ts
@@ -453,7 +453,7 @@ const ExternalLink: FC<{ href: string; children: ReactNode }> = ({
     <a
       href={safeUrl}
       target="_blank"
-      rel="noopener noreferrer" // Importante para seguranca!
+      rel="noopener noreferrer" // Importante para segurança!
     >
       {children}
     </a>
@@ -463,7 +463,7 @@ const ExternalLink: FC<{ href: string; children: ReactNode }> = ({
 
 ## Content Security Policy (CSP)
 
-### Configuracao de Headers CSP
+### Configuração de Headers CSP
 
 ```typescript
 // vite.config.ts
@@ -486,7 +486,7 @@ export default defineConfig({
 });
 ```
 
-### CSP para Producao (Nginx)
+### CSP para Produção (Nginx)
 
 ```nginx
 # nginx.conf
@@ -501,7 +501,7 @@ add_header Cross-Origin-Embedder-Policy "require-corp" always;
 add_header Cross-Origin-Resource-Policy "same-origin" always;
 ```
 
-## Seguranca de Dependencias
+## Segurança de Dependências
 
 ### Auditorias Regulares
 
@@ -509,17 +509,17 @@ add_header Cross-Origin-Resource-Policy "same-origin" always;
 # Auditar vulnerabilidades
 npm audit
 
-# Auditar com correcoes automaticas
+# Auditar com correções automáticas
 npm audit fix
 
-# Auditar com correcoes major (cuidado!)
+# Auditar com correções major (cuidado!)
 npm audit fix --force
 
-# Usar pnpm (melhor para seguranca)
+# Usar pnpm (melhor para segurança)
 pnpm audit
 ```
 
-### Configuracao do Dependabot
+### Configuração do Dependabot
 
 ```yaml
 # .github/dependabot.yml
@@ -539,7 +539,7 @@ updates:
       - 'seguranca'
 ```
 
-### Integracao Snyk
+### Integração Snyk
 
 ```bash
 # Instalar CLI Snyk
@@ -565,26 +565,26 @@ Fontes: [GHSA-xqc2-xf4c-x3h3](https://github.com/facebook/react/security/advisor
 
 ### React Server Components — React2Shell (CVE-2025-55182)
 
-- **CVSS 10.0**: execucao remota de codigo sem autenticacao por meio de uma requisicao HTTP forjada para um endpoint de Server Function; apps que suportam React Server Components sao afetados mesmo sem Server Functions.
+- **CVSS 10.0**: execução remota de código sem autenticação por meio de uma requisição HTTP forjada para um endpoint de Server Function; apps que suportam React Server Components sao afetados mesmo sem Server Functions.
 - Afetados: `react-server-dom-webpack`, `-parcel`, `-turbopack` 19.0, 19.1.0, 19.1.1, 19.2.0. Corrigido em: 19.0.1, 19.1.2, 19.2.1.
-- Falhas posteriores (CVE-2025-55183, CVE-2025-55184, CVE-2025-67779, CVE-2026-23864: DoS / exposicao de codigo-fonte): usar sempre a ultima versao de patch.
-- Atualizar tambem os frameworks que embutem esses pacotes (Next.js, React Router, Waku, `@parcel/rsc`, `@vitejs/plugin-rsc`, rwsdk).
+- Falhas posteriores (CVE-2025-55183, CVE-2025-55184, CVE-2025-67779, CVE-2026-23864: DoS / exposição de código-fonte): usar sempre a ultima versão de patch.
+- Atualizar também os frameworks que embutem esses pacotes (Next.js, React Router, Waku, `@parcel/rsc`, `@vitejs/plugin-rsc`, rwsdk).
 
 Fonte: [React advisory](https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components)
 
 ## Gerenciamento de Segredos
 
-### Variaveis de Ambiente
+### Variáveis de Ambiente
 
 ```typescript
 // ❌ RUIM - NUNCA comitar segredos
 const API_KEY = '<YOUR_API_KEY>'; // PERIGO!
 
 // Variáveis VITE_* são incluídas no código do cliente: apenas valores públicos, nunca segredos
-// ✅ BOM - Usar variaveis de ambiente
+// ✅ BOM - Usar variáveis de ambiente
 const API_KEY = import.meta.env.VITE_API_KEY;
 
-// Validar presenca de segredos na inicializacao
+// Validar presença de segredos na inicialização
 if (!API_KEY) {
   throw new Error('VITE_API_KEY e obrigatorio');
 }
@@ -604,7 +604,7 @@ VITE_AUTH_DOMAIN=auth.exemplo.com
 ```env
 # .env (adicionar ao .gitignore)
 VITE_API_BASE_URL=https://api.producao.com
-VITE_API_KEY=<YOUR_API_KEY>
+VITE_API_KEY=sua-chave-publica-do-cliente
 VITE_AUTH_DOMAIN=auth.producao.com
 ```
 
@@ -639,7 +639,7 @@ class RateLimiter {
     const now = Date.now();
     const windowStart = now - this.config.windowMs;
 
-    // Limpar requisicoes antigas
+    // Limpar requisições antigas
     this.requests = this.requests.filter((time) => time > windowStart);
 
     // Verificar limite
@@ -700,7 +700,7 @@ class SecureLogger {
   private sensitiveFields = ['password', 'token', 'secret', 'apiKey'];
 
   /**
-   * Remover campos sensiveis antes de logar
+   * Remover campos sensíveis antes de logar
    */
   private sanitize(data: unknown): unknown {
     if (typeof data !== 'object' || data === null) {
@@ -731,7 +731,7 @@ class SecureLogger {
       metadata: entry.metadata ? this.sanitize(entry.metadata) : undefined
     };
 
-    // Enviar para servico de logging (Sentry, LogRocket, etc.)
+    // Enviar para serviço de logging (Sentry, LogRocket, etc.)
     console.log(sanitizedEntry);
   }
 
@@ -774,32 +774,32 @@ const handleLogin = async (credentials: LoginCredentials) => {
 };
 ```
 
-## Checklist de Seguranca
+## Checklist de Segurança
 
 ### Antes de Cada Release
 
-- [ ] Auditar dependencias (`npm audit`)
+- [ ] Auditar dependências (`npm audit`)
 - [ ] Sem segredos hardcoded
 - [ ] Headers CSP configurados
 - [ ] HTTPS habilitado em todos os lugares
-- [ ] Validacao de input no cliente E servidor
-- [ ] Protecao XSS (DOMPurify se HTML)
-- [ ] Protecao CSRF habilitada
+- [ ] Validação de input no cliente E servidor
+- [ ] Proteção XSS (DOMPurify se HTML)
+- [ ] Proteção CSRF habilitada
 - [ ] Rate limiting implementado
-- [ ] Logs seguros (sem dados sensiveis)
+- [ ] Logs seguros (sem dados sensíveis)
 - [ ] Rotas protegidas configuradas
 - [ ] Armazenamento seguro de tokens
 - [ ] URLs sanitizadas
 - [ ] `rel="noopener noreferrer"` em links externos
 
-## Conclusao
+## Conclusão
 
-Seguranca em React requer:
+Segurança em React requer:
 
-1. ✅ **Validacao**: Cliente E servidor
-2. ✅ **Sanitizacao**: Limpar todos os dados do usuario
-3. ✅ **Protecao**: XSS, CSRF, injecao
-4. ✅ **Autenticacao**: Tokens seguros, rotas protegidas
+1. ✅ **Validação**: Cliente E servidor
+2. ✅ **Sanitização**: Limpar todos os dados do usuário
+3. ✅ **Proteção**: XSS, CSRF, injeção
+4. ✅ **Autenticação**: Tokens seguros, rotas protegidas
 5. ✅ **Monitoramento**: Logs seguros, auditorias regulares
 
-**Regra de ouro**: NUNCA confie em dados do usuario. Sempre validar, sanitizar e proteger.
+**Regra de ouro**: NUNCA confie em dados do usuário. Sempre validar, sanitizar e proteger.

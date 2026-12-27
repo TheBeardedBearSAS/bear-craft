@@ -1,8 +1,8 @@
-# DDD-Patterns - Atoll Tourisme
+# DDD-Patterns
 
 ## Übersicht
 
-Dieses Dokument beschreibt die **Domain-Driven Design Patterns**, die für das Projekt Atoll Tourisme verpflichtend sind.
+Dieses Dokument beschreibt die **Domain-Driven Design Patterns**, die für das Projekt verpflichtend sind.
 
 > **Referenzen:**
 > - `02-architecture-clean-ddd.md` - Globale Architektur
@@ -382,7 +382,7 @@ class Reservation // Separates Aggregate Root
 - ✅ Vergleichbar per ID
 - ✅ Lebenszyklus
 
-**Beispiele Atoll Tourisme:**
+**Beispiele Acme Travel:**
 - `Reservation` (Eindeutige ID)
 - `Participant` (Eindeutige ID)
 - `Sejour` (Eindeutige ID)
@@ -423,7 +423,7 @@ final class Reservation
 - ✅ Keine Identität
 - ✅ Ersetzbar
 
-**Beispiele Atoll Tourisme:**
+**Beispiele Acme Travel:**
 - `Money` (Betrag)
 - `Email` (E-Mail-Adresse)
 - `DateRange` (Zeitraum)

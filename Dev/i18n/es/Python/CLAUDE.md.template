@@ -11,7 +11,7 @@
 ### Estructura del proyecto
 ```
 {{PROJECT_NAME}}/
-├── domain/           # Logica de negocio pura (sin dependencias)
+├── domain/           # Lógica de negocio pura (sin dependencias)
 │   ├── entities/     # Objetos con identidad
 │   ├── value_objects/# Inmutables, definidos por valores
 │   └── repositories/ # Interfaces (Protocols)
@@ -23,20 +23,20 @@
     └── api/          # Routes FastAPI/Flask
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: Clean/Hexagonal
-- **Domain**: Logica de negocio sin dependencias
+- **Domain**: Lógica de negocio sin dependencias
 - **Application**: Casos de uso que orquestan
-- **Infrastructure**: Implementaciones tecnicas
+- **Infrastructure**: Implementaciones técnicas
 
 Ver `.claude/references/python/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | Type hints | Obligatorios en funciones publicas |
 | Docstrings | Google style en funciones/clases publicas |
 | Cobertura | Global >80%, Domain >95% |
@@ -45,7 +45,7 @@ Ver `.claude/references/python/architecture.md` para patrones detallados.
 
 ### Comandos de desarrollo
 ```bash
-make setup     # Configuracion inicial
+make setup     # Configuración inicial
 make install   # Instalar dependencias
 make dev       # Iniciar entorno desarrollo
 make shell     # Shell en container
@@ -55,7 +55,7 @@ make shell     # Shell en container
 ```bash
 make lint          # Linting con ruff
 make format        # Formateo con ruff format
-make type-check    # Verificacion tipos con mypy
+make type-check    # Verificación tipos con mypy
 make security-check# Analisis seguridad con bandit
 make quality       # Todas las verificaciones
 ```
@@ -63,7 +63,7 @@ make quality       # Todas las verificaciones
 ### Flujo de desarrollo
 1. **Analizar** - `rules/01-workflow-analysis.md`
 2. **TDD** - Escribir test ANTES de implementar
-3. **Calidad** - `make quality` despues de cada cambio
+3. **Calidad** - `make quality` después de cada cambio
 4. **Commit** - Conventional Commits
 
 ## Referencias
@@ -72,7 +72,7 @@ make quality       # Todas las verificaciones
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/python/architecture.md` |
-| Estandares codigo | `.claude/references/python/coding-standards.md` |
+| Estándares código | `.claude/references/python/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

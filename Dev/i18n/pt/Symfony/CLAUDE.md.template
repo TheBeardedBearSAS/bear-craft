@@ -9,36 +9,36 @@
 ### Estrutura do projeto
 ```
 src/
-├── Domain/           # Logica de negocio (sem dependencias externas)
+├── Domain/           # Logica de negocio (sem dependências externas)
 │   ├── Entity/       # Aggregates roots
-│   ├── ValueObject/  # Objetos imutaveis
-│   └── Repository/   # Interfaces de repositorios
+│   ├── ValueObject/  # Objetos imutáveis
+│   └── Repository/   # Interfaces de repositórios
 ├── Application/      # Use Cases (CQRS)
-│   ├── Command/      # Operacoes de escrita
-│   ├── Query/        # Operacoes de leitura
+│   ├── Command/      # Operações de escrita
+│   ├── Query/        # Operações de leitura
 │   └── Handler/      # Handlers
-└── Infrastructure/   # Detalhes tecnicos
+└── Infrastructure/   # Detalhes técnicos
     ├── Persistence/  # Doctrine, migrations
     └── Http/         # Controllers
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: Clean Architecture + DDD
-- **Domain**: Logica de negocio pura, sem dependencias
-- **Application**: Orquestracao, CQRS com Commands/Queries
+- **Domain**: Logica de negocio pura, sem dependências
+- **Application**: Orquestração, CQRS com Commands/Queries
 - **Infrastructure**: Adaptadores externos (DB, HTTP, Cache)
 
-Ver `.claude/references/symfony/architecture.md` para padroes.
+Ver `.claude/references/symfony/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
 | Docker | TODAS as comandos via Makefile (`make console`, `make composer`) |
-| TDD | RED -> GREEN -> REFACTOR obrigatorio |
-| Qualidade | `make quality` apos cada modificacao |
-| Analise | OBRIGATORIA antes de qualquer codigo |
+| TDD | RED -> GREEN -> REFACTOR obrigatório |
+| Qualidade | `make quality` apos cada modificação |
+| Análise | OBRIGATÓRIA antes de qualquer código |
 
 ## Como (Comandos & Workflows)
 
@@ -54,7 +54,7 @@ make composer CMD="..."# Composer
 ```bash
 make quality           # PHPStan + CS-Fixer + Rector + Deptrac + Testes
 make test              # Todos os testes
-make test-coverage     # Cobertura HTML (minimo 80%)
+make test-coverage     # Cobertura HTML (mínimo 80%)
 make hadolint          # Lint Dockerfiles
 ```
 
@@ -75,7 +75,7 @@ make hadolint          # Lint Dockerfiles
 | KISS/DRY | `rules/05-kiss-dry-yagni.md` |
 | Testes | `.claude/references/symfony/testing.md` |
 | Git | `rules/09-git-workflow.md` |
-| Seguranca | `.claude/references/symfony/security.md` |
+| Segurança | `.claude/references/symfony/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

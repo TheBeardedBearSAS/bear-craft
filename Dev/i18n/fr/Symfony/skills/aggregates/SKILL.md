@@ -5,6 +5,6 @@ description: "Règle 05 : Aggregates et Aggregate Roots. Use when implementing D
 
 # Règle 05 : Aggregates et Aggregate Roots
 
-This skill provides guidelines and best practices.
+Ce skill fournit des directives et des bonnes pratiques.
 
-See ../../references/symfony/aggregates.md for detailed documentation.
+Voir ../../references/symfony/aggregates.md pour la documentation détaillée.

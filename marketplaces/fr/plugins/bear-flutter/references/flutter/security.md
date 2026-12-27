@@ -48,7 +48,7 @@ file.writeAsString(token); // NON CRYPTÉ !
 
 ---
 
-## API Keys & Secrets
+## Clés d'API et secrets
 
 ### Variables d'environnement
 
@@ -88,7 +88,7 @@ flutter build ios --obfuscate --split-debug-info=build/ios/symbols
 
 ---
 
-## HTTPS & Certificate Pinning
+## HTTPS et certificate pinning
 
 ```dart
 import 'dart:io';
@@ -123,12 +123,12 @@ class SecureApiClient {
 
 ```dart
 class InputValidator {
-  // SQL Injection prevention
+  // Prévention de l'injection SQL
   static String sanitize(String input) {
     return input.replaceAll(RegExp(r'[^\w\s]'), '');
   }
 
-  // XSS prevention
+  // Prévention du XSS
   static String escapeHtml(String input) {
     return input
         .replaceAll('&', '&amp;')
@@ -138,7 +138,7 @@ class InputValidator {
         .replaceAll("'", '&#x27;');
   }
 
-  // Email validation
+  // Validation de l'e-mail
   static bool isValidEmail(String email) {
     final regex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
     return regex.hasMatch(email);
@@ -151,7 +151,7 @@ class InputValidator {
 ## Authentication
 
 ```dart
-// JWT Token management
+// Gestion du token JWT
 class AuthService {
   final SecureStorageService _storage;
   final Dio _dio;

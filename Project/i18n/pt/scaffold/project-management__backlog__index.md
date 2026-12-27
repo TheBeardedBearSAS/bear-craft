@@ -1,49 +1,49 @@
-# Backlog Index
+# Índice do Backlog
 
-> Last updated: $(date +%Y-%m-%d)
+> Última atualização: $(date +%Y-%m-%d)
 
 ---
 
-## Global Summary
+## Resumo global
 
-| Type | 🔴 To Do | 🟡 In Progress | ⏸️ Blocked | 🟢 Done | Total |
+| Tipo | 🔴 To Do | 🟡 In Progress | ⏸️ Blocked | 🟢 Done | Total |
 |------|----------|----------------|------------|---------|-------|
 | EPICs | 0 | 0 | 0 | 0 | 0 |
 | User Stories | 0 | 0 | 0 | 0 | 0 |
-| Tasks | 0 | 0 | 0 | 0 | 0 |
+| Tarefas | 0 | 0 | 0 | 0 | 0 |
 
 ---
 
 ## EPICs
 
-| ID | Name | Status | Priority | US | Progress |
+| ID | Nome | Status | Prioridade | US | Progresso |
 |----|------|--------|----------|-----|----------|
-| - | No EPIC created | - | - | - | - |
+| - | Nenhum EPIC criado | - | - | - | - |
 
 ---
 
-## Current Sprint
+## Sprint atual
 
-_No active sprint_
+_Nenhum sprint ativo_
 
 ---
 
-## Prioritized Backlog (Outside Sprint)
+## Backlog priorizado (fora do sprint)
 
-| US | EPIC | Points | Priority | Status |
+| US | EPIC | Pontos | Prioridade | Status |
 |----|------|--------|----------|--------|
 | - | - | - | - | - |
 
 ---
 
-## Status Legend
+## Legenda de status
 
-| Icon | Status | Description |
+| Ícone | Status | Descrição |
 |------|--------|-------------|
-| 🔴 | To Do | Not started yet |
-| 🟡 | In Progress | Being worked on |
-| ⏸️ | Blocked | Blocked by an impediment |
-| 🟢 | Done | Completed |
+| 🔴 | To Do | Ainda não iniciado |
+| 🟡 | In Progress | Em andamento |
+| ⏸️ | Blocked | Bloqueado por um impedimento |
+| 🟢 | Done | Concluído |
 
 ### Workflow
 

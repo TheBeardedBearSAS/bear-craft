@@ -39,10 +39,10 @@ Un découpage en couches hexagonal ou Clean Architecture n'est **pas requis** da
 
 | Situation | Approche recommandée |
 |-----------|----------------------|
-| CRUD avec règles simples | Modèle + contrôleur classiques |
-| Règles touchant un seul enregistrement | Méthodes de modèle, validations, scopes |
-| Workflow couvrant plusieurs modèles ou systèmes externes | Service object |
-| Formulaire écrivant plusieurs modèles, ou attributs virtuels | Form object (`ActiveModel::Model`) |
+| CRUD avec des règles simples | Modèle + contrôleur classiques |
+| Règles qui ne touchent qu'un seul enregistrement | Méthodes de modèle, validations, scopes |
+| Workflow qui couvre plusieurs modèles ou des systèmes externes | Service object |
+| Formulaire qui écrit dans plusieurs modèles, ou avec des attributs virtuels | Form object (`ActiveModel::Model`) |
 | Lecture complexe et réutilisable | Query object ou scope |
 | Comportement cohésif partagé par plusieurs modèles | Concern |
 | Travail asynchrone ou lent | Active Job |

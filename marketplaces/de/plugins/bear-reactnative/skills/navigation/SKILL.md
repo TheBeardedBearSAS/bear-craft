@@ -5,6 +5,6 @@ description: Navigation - Expo Router. Use when implementing navigation.
 
 # Navigation - Expo Router
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/reactnative/navigation.md for detailed documentation.
+Ausführliche Dokumentation siehe ${CLAUDE_PLUGIN_ROOT}/references/reactnative/navigation.md.

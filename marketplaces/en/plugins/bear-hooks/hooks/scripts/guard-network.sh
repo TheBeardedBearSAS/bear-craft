@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# PreToolUse(Bash) : bloque l'exécution directe d'un script téléchargé.
-#   1. interpréteur nourri par une substitution : bash <(curl …), sh -c "$(curl …)", eval
-#   2. téléchargement suivi d'un interpréteur dans le même pipeline : curl … | [sudo] sh
-#   3. interpréteur lancé sur un fichier qui vient d'être téléchargé : curl -O …/i.sh && bash i.sh
-# Les commandes ne sont reconnues qu'en position de commande (après sudo/env/VAR=…),
-# donc `2>/dev/null`, `grep -o`, un domaine `.pl` ou un message de commit ne comptent pas.
-# Télécharger un fichier (`curl -o`) reste du ressort des permissions, pas de ce hook.
+# PreToolUse(Bash): blocks the direct execution of a downloaded script.
+#   1. interpreter fed by a substitution: bash <(curl …), sh -c "$(curl …)", eval
+#   2. download followed by an interpreter in the same pipeline: curl … | [sudo] sh
+#   3. interpreter run on a file that was just downloaded: curl -O …/i.sh && bash i.sh
+# Commands are only recognized in command position (after sudo/env/VAR=…),
+# so `2>/dev/null`, `grep -o`, a `.pl` domain or a commit message do not count.
+# Downloading a file (`curl -o`) remains a matter for permissions, not for this hook.
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"
@@ -15,10 +15,10 @@ hook_input
 CMD=$(hook_get tool_input.command)
 [[ -n "$CMD" ]] || exit 0
 
-# Corps de heredoc retirés, puis un segment par ligne (hook_shell_segments) : le texte
-# cité est une donnée, sauf après sh -c / eval et dans $(…) / `…`. Un segment "|"
-# prolonge le pipeline courant ; un segment "(" est le contenu de la substitution
-# portée (__SUB__) par le dernier segment parent.
+# Heredoc bodies removed, then one segment per line (hook_shell_segments): quoted
+# text is data, except after sh -c / eval and inside $(…) / `…`. A "|" segment
+# extends the current pipeline; a "(" segment is the content of the substitution
+# carried (__SUB__) by the last parent segment.
 verdict=$(printf '%s\n' "$CMD" | hook_strip_heredocs | hook_shell_segments | awk '
   function base(t) { sub(/[?#].*$/, "", t); sub(/.*\//, "", t); return t }
   function is_interp(c) {

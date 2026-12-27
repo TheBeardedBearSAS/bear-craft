@@ -1,57 +1,57 @@
-# Outils de qualité - Atoll Tourisme
+# Quality tools
 
 ## Overview
 
-L'utilisation des outils de qualité est **OBLIGATOIRE** pour garantir un code maintenable, sûr et performant.
+Using the quality tools is **MANDATORY** to guarantee maintainable, safe and high-performance code.
 
-**Objectifs:**
-- ✅ PHPStan niveau max (aucune erreur tolérée)
-- ✅ PHP-CS-Fixer automatique
-- ✅ Rector pour modernisation du code
-- ✅ Deptrac pour validation architecture
-- ✅ Infection pour mutation testing
+**Goals:**
+- ✅ PHPStan at max level (no error tolerated)
+- ✅ Automatic PHP-CS-Fixer
+- ✅ Rector for code modernization
+- ✅ Deptrac for architecture validation
+- ✅ Infection for mutation testing
 
-> **Références:**
-> - `03-coding-standards.md` - Standards de code
-> - `07-testing-tdd-bdd.md` - Tests et couverture
-> - `02-architecture-clean-ddd.md` - Architecture validée
+> **References:**
+> - `03-coding-standards.md` - Coding standards
+> - `07-testing-tdd-bdd.md` - Testing and coverage
+> - `02-architecture-clean-ddd.md` - Validated architecture
 
 ---
 
-## Table des matières
+## Table of contents
 
-1. [PHPStan - Analysis statique](#phpstan---analyse-statique)
+1. [PHPStan - Static analysis](#phpstan---static-analysis)
 2. [PHP-CS-Fixer - Code style](#php-cs-fixer---code-style)
-3. [Rector - Refactoring automatique](#rector---refactoring-automatique)
+3. [Rector - Automated refactoring](#rector---automated-refactoring)
 4. [Deptrac - Architecture boundaries](#deptrac---architecture-boundaries)
 5. [Infection - Mutation testing](#infection---mutation-testing)
-6. [PHPCPD - Détection duplication](#phpcpd---détection-duplication)
-7. [PHPMetrics - Métriques](#phpmetrics---métriques)
-8. [Pipeline de qualité](#pipeline-de-qualité)
+6. [PHPCPD - Duplication detection](#phpcpd---duplication-detection)
+7. [PHPMetrics - Metrics](#phpmetrics---metrics)
+8. [Quality pipeline](#quality-pipeline)
 
 ---
 
-## PHPStan - Analysis statique
+## PHPStan - Static analysis
 
-### Configuration phpstan.neon
+### phpstan.neon configuration
 
 ```neon
-# phpstan.neon - Configuration stricte pour Atoll Tourisme
+# phpstan.neon - Strict configuration for Acme Travel
 
 parameters:
-    # ✅ OBLIGATOIRE: Niveau maximum
+    # ✅ MANDATORY: maximum level
     level: max
 
     paths:
         - src
         - tests
 
-    # Exclusions justifiées
+    # Justified exclusions
     excludePaths:
         - src/Kernel.php
         - tests/bootstrap.php
 
-    # ✅ Checks supplémentaires stricts
+    # ✅ Additional strict checks
     checkExplicitMixedMissingReturn: true
     checkFunctionNameCase: true
     checkInternalClassCaseSensitivity: true
@@ -60,47 +60,47 @@ parameters:
     checkUninitializedProperties: true
     checkDynamicProperties: true
 
-    # ✅ Règles Doctrine strictes
+    # ✅ Strict Doctrine rules
     doctrine:
         repositoryClass: App\Infrastructure\Persistence\Doctrine\Repository\DoctrineReservationRepository
         objectManagerLoader: tests/object-manager.php
 
-    # ✅ Règles Symfony strictes
+    # ✅ Strict Symfony rules
     symfony:
         containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
         consoleApplicationLoader: tests/console-application.php
 
-    # Baseline pour migration progressive (à éliminer)
+    # Baseline for a gradual migration (to be removed)
     # includes:
     #     - phpstan-baseline.neon
 
-    # ✅ Extensions obligatoires
-    # (installées via composer)
+    # ✅ Mandatory extensions
+    # (installed through composer)
     # - phpstan/phpstan-doctrine
     # - phpstan/phpstan-symfony
     # - phpstan/phpstan-phpunit
     # - phpstan/phpstan-strict-rules
     # - phpstan/phpstan-deprecation-rules
 
-    # Ignorer certains patterns temporairement
+    # Temporarily ignore some patterns
     ignoreErrors:
-        # Exemple: erreurs legacy (à corriger progressivement)
+        # Example: legacy errors (to be fixed gradually)
         # - '#Call to an undefined method.*Repository::findCustom#'
 
-    # Report des erreurs non matchées (détecte baseline obsolète)
+    # Report unmatched errors (detects an outdated baseline)
     reportUnmatchedIgnoredErrors: true
 
-    # Parallélisation
+    # Parallelization
     parallel:
         jobSize: 20
         maximumNumberOfProcesses: 4
         minimumNumberOfJobsPerProcess: 2
 ```
 
-### Extensions PHPStan obligatoires
+### Mandatory PHPStan extensions
 
 ```bash
-# Installation via Composer
+# Installation through Composer
 make composer-require-dev PKG="phpstan/phpstan"
 make composer-require-dev PKG="phpstan/extension-installer"
 make composer-require-dev PKG="phpstan/phpstan-doctrine"
@@ -113,26 +113,26 @@ make composer-require-dev PKG="phpstan/phpstan-deprecation-rules"
 ### Usage
 
 ```bash
-# Analyse complète
+# Full analysis
 make phpstan
 
-# Génération baseline (UNIQUEMENT pour migration)
+# Baseline generation (ONLY for migration)
 make phpstan-baseline
 
-# ⚠️ La baseline doit être éliminée progressivement
-# Objectif: 0 erreur sans baseline
+# ⚠️ The baseline must be removed gradually
+# Goal: 0 errors without a baseline
 ```
 
-### Examples d'erreurs détectées
+### Examples of detected errors
 
-#### ❌ Type mixte non documenté
+#### ❌ Undocumented mixed type
 
 ```php
 <?php
 
 class ReservationService
 {
-    // ❌ PHPStan erreur: Missing return type
+    // ❌ PHPStan error: Missing return type
     public function calculate($reservation)
     {
         return $reservation->getTotal();
@@ -140,14 +140,14 @@ class ReservationService
 }
 ```
 
-#### ✅ Correction: Types explicites
+#### ✅ Fix: explicit types
 
 ```php
 <?php
 
 final readonly class ReservationService
 {
-    // ✅ Types explicites
+    // ✅ Explicit types
     public function calculate(Reservation $reservation): Money
     {
         return $reservation->getTotal();
@@ -155,31 +155,31 @@ final readonly class ReservationService
 }
 ```
 
-#### ❌ Property non initialisée
+#### ❌ Uninitialized property
 
 ```php
 <?php
 
 class Reservation
 {
-    // ❌ PHPStan erreur: Property not initialized
+    // ❌ PHPStan error: Property not initialized
     private Money $montantTotal;
 
     public function __construct()
     {
-        // Oubli d'initialisation
+        // Initialization forgotten
     }
 }
 ```
 
-#### ✅ Correction: Initialisation obligatoire
+#### ✅ Fix: mandatory initialization
 
 ```php
 <?php
 
 final class Reservation
 {
-    // ✅ Initialisé dans le constructeur
+    // ✅ Initialized in the constructor
     private Money $montantTotal;
 
     public function __construct(Money $montantTotal)
@@ -188,30 +188,30 @@ final class Reservation
     }
 }
 
-// Ou avec readonly property (PHP 8.2+)
+// Or with a readonly property (PHP 8.2+)
 final readonly class Reservation
 {
-    // ✅ readonly force l'initialisation
+    // ✅ readonly forces initialization
     public function __construct(
         private Money $montantTotal,
     ) {}
 }
 ```
 
-### Métriques PHPStan
+### PHPStan metrics
 
-| État | Erreurs | Action |
+| State | Errors | Action |
 |------|---------|--------|
-| 🔴 BLOQUANT | > 0 | Corriger immédiatement |
-| 🟢 OK | 0 | Maintenir |
+| 🔴 BLOCKING | > 0 | Fix immediately |
+| 🟢 OK | 0 | Keep it that way |
 
-**Règle d'or: ZERO erreur PHPStan niveau max**
+**Golden rule: ZERO PHPStan errors at max level**
 
 ---
 
 ## PHP-CS-Fixer - Code style
 
-### Configuration .php-cs-fixer.dist.php
+### .php-cs-fixer.dist.php configuration
 
 ```php
 <?php
@@ -238,7 +238,7 @@ return (new Config())
         '@Symfony' => true,
         '@PER-CS3x0' => true,
 
-        // ✅ Règles strictes supplémentaires
+        // ✅ Additional strict rules
         'array_syntax' => ['syntax' => 'short'],
         'declare_strict_types' => true,
         'final_class' => true,
@@ -263,15 +263,15 @@ return (new Config())
         // ✅ Void return type
         'void_return' => true,
 
-        // ✅ Type hints stricts
+        // ✅ Strict type hints
         'fully_qualified_strict_types' => true,
 
-        // ✅ Trailing comma dans les tableaux multilignes
+        // ✅ Trailing comma in multiline arrays
         'trailing_comma_in_multiline' => [
             'elements' => ['arrays', 'arguments', 'parameters'],
         ],
 
-        // ✅ Visibilité obligatoire
+        // ✅ Mandatory visibility
         'visibility_required' => [
             'elements' => ['const', 'method', 'property'],
         ],
@@ -288,10 +288,10 @@ return (new Config())
 ### Usage
 
 ```bash
-# Dry-run (vérification sans modification)
+# Dry-run (check without modifying)
 make cs-fixer-dry
 
-# Application des corrections
+# Apply the fixes
 make cs-fixer
 
 # Output:
@@ -305,7 +305,7 @@ make cs-fixer
 # Fixed 3 files in 2.5 seconds
 ```
 
-### Examples de corrections automatiques
+### Examples of automatic fixes
 
 #### Before PHP-CS-Fixer
 
@@ -366,9 +366,9 @@ final class Reservation
 
 ---
 
-## Rector - Refactoring automatique
+## Rector - Automated refactoring
 
-### Configuration rector.php
+### rector.php configuration
 
 ```php
 <?php
@@ -388,7 +388,7 @@ return RectorConfig::configure()
     ])
     ->withSkip([
         __DIR__ . '/src/Kernel.php',
-        // Trusts docblocks: a wrong @var makes it remove a required argument.
+        // Relies on docblocks: a wrong @var makes it remove a mandatory argument.
         RemoveExtraParametersRector::class,
     ])
     ->withPhpSets(php84: true)
@@ -402,7 +402,7 @@ return RectorConfig::configure()
         doctrineCodeQuality: true,
         symfonyCodeQuality: true,
     )
-    // Version sets inferred from the installed packages: run after `composer install`.
+    // Sets derived from the installed versions: run after `composer install`.
     ->withComposerBased(doctrine: true, phpunit: true, symfony: true)
     ->withSets([
         SymfonySetList::SYMFONY_CONSTRUCTOR_INJECTION,
@@ -415,15 +415,15 @@ return RectorConfig::configure()
     );
 ```
 
-If a dry-run reports no change at all, check this configuration and the lower bound of `require.php` in `composer.json` first: `withPhpSets()` ignores the rules above that bound.
+If a dry-run reports no change, first check this configuration and the lower bound of `require.php` in `composer.json`: `withPhpSets()` ignores rules above that bound.
 
 ### Usage
 
 ```bash
-# Dry-run (preview des changements)
+# Dry-run (preview the changes)
 make rector-dry
 
-# Application des modifications
+# Apply the changes
 make rector
 
 # Output:
@@ -436,7 +436,7 @@ make rector
 #   Constructor injection instead of setter injection
 ```
 
-### Examples de refactoring Rector
+### Examples of Rector refactoring
 
 #### Before Rector
 
@@ -455,7 +455,7 @@ class ReservationService
 
     public function find(string $id): ?Reservation
     {
-        // ❌ Pas de type de retour explicite
+        // ❌ No explicit return type
         return $this->repository->find($id);
     }
 }
@@ -473,7 +473,7 @@ final readonly class ReservationService
         private ReservationRepository $repository,
     ) {}
 
-    // ✅ Type de retour explicite
+    // ✅ Explicit return type
     public function find(string $id): ?Reservation
     {
         return $this->repository->find($id);
@@ -485,10 +485,10 @@ final readonly class ReservationService
 
 ## Deptrac - Architecture boundaries
 
-### Configuration deptrac.yaml
+### deptrac.yaml configuration
 
 ```yaml
-# deptrac.yaml - Validation architecture DDD
+# deptrac.yaml - DDD architecture validation
 
 deptrac:
     paths:
@@ -519,32 +519,32 @@ deptrac:
                 value: src/Presentation/.*
 
     ruleset:
-        # ✅ Domain ne dépend de RIEN
+        # ✅ Domain depends on NOTHING
         Domain: []
 
-        # ✅ Application dépend uniquement de Domain
+        # ✅ Application depends only on Domain
         Application:
             - Domain
 
-        # ✅ Infrastructure dépend de Domain et Application
+        # ✅ Infrastructure depends on Domain and Application
         Infrastructure:
             - Domain
             - Application
 
-        # ✅ Presentation dépend de Application, Infrastructure et Domain
+        # ✅ Presentation depends on Application, Infrastructure and Domain
         Presentation:
             - Application
             - Infrastructure
             - Domain
 
-    # Formatters pour les rapports
+    # Report formatters
     formatters:
         graphviz:
             hidden_layers: []
             groups: []
             pointToGroups: false
 
-    # Analyser les vendor si nécessaire
+    # Analyse vendor if needed
     analyser:
         types:
             - class
@@ -556,10 +556,10 @@ deptrac:
 ### Usage
 
 ```bash
-# Validation architecture
+# Architecture validation
 make deptrac
 
-# Output attendu (succès):
+# Expected output (success):
 # ✅ Domain layer: 0 violations
 # ✅ Application layer: 0 violations
 # ✅ Infrastructure layer: 0 violations
@@ -567,7 +567,7 @@ make deptrac
 #
 # All rules validated successfully!
 
-# Output (violation détectée):
+# Output (violation detected):
 # ❌ Domain layer: 1 violation
 #
 # src/Domain/Reservation/Entity/Reservation.php:5
@@ -575,9 +575,9 @@ make deptrac
 # Doctrine\ORM\Mapping\Entity
 ```
 
-### Examples de violations
+### Examples of violations
 
-#### ❌ VIOLATION: Domain dépend de Doctrine
+#### ❌ VIOLATION: Domain depends on Doctrine
 
 ```php
 <?php
@@ -593,14 +593,14 @@ class Reservation
 }
 ```
 
-#### ✅ CORRECTION: Mapping XML séparé (Infrastructure)
+#### ✅ FIX: separate XML mapping (Infrastructure)
 
 ```php
 <?php
 
 namespace App\Domain\Reservation\Entity;
 
-// ✅ Pas de dépendance Doctrine
+// ✅ No Doctrine dependency
 final class Reservation
 {
     private ReservationId $id;
@@ -621,7 +621,7 @@ final class Reservation
 
 ## Infection - Mutation testing
 
-### Configuration infection.json5
+### infection.json5 configuration
 
 ```json5
 {
@@ -653,7 +653,7 @@ final class Reservation
     "mutators": {
         "@default": true,
 
-        // ✅ Mutateurs supplémentaires stricts
+        // ✅ Additional strict mutators
         "@function_signature": true,
         "@number": true,
         "@operator": true,
@@ -661,7 +661,7 @@ final class Reservation
         "@unwrap": true,
         "@cast": true,
 
-        // Ignorer certains mutateurs si nécessaire
+        // Ignore some mutators if needed
         "MethodCallRemoval": {
             "ignore": [
                 // "Symfony\\Component\\HttpFoundation\\Response::setStatusCode"
@@ -669,29 +669,29 @@ final class Reservation
         }
     },
 
-    // ✅ Scores minimums OBLIGATOIRES
+    // ✅ MANDATORY minimum scores
     "minMsi": 80,
     "minCoveredMsi": 90,
 
-    // Parallélisation
+    // Parallelization
     "threads": 4,
 
-    // Bootstrap pour tests
+    // Bootstrap for tests
     "bootstrap": "tests/bootstrap.php",
 
-    // Utiliser PHPUnit
+    // Use PHPUnit
     "testFramework": "phpunit",
     "testFrameworkOptions": "--configuration=phpunit.xml.dist"
 }
 ```
 
-### Usage
+### Utilisation
 
 ```bash
-# Mutation testing complet
+# Full mutation testing
 make infection
 
-# Avec filtre sur fichiers
+# With a file filter
 docker-compose exec php vendor/bin/infection \
     --filter=src/Domain/Reservation/ValueObject/Money.php
 
@@ -718,46 +718,46 @@ docker-compose exec php vendor/bin/infection \
 #     Not Covered: 0 (0%)
 ```
 
-### Analysis des mutations
+### Mutation analysis
 
-#### Mutation tuée (✅ BON)
+#### Killed mutation (✅ GOOD)
 
 ```php
-// Code original
+// Original code
 if ($amount > 0) {
     return true;
 }
 
-// Mutation: Opérateur changé
-if ($amount >= 0) {  // ✅ KILLED par le test
+// Mutation: operator changed
+if ($amount >= 0) {  // ✅ KILLED by the test
     return true;
 }
 
-// Test qui tue la mutation:
+// Test that kills the mutation:
 public function testAmountMustBeStrictlyPositive(): void
 {
     self::assertTrue(Money::fromEuros(1)->isPositive());
-    self::assertFalse(Money::fromEuros(0)->isPositive()); // ✅ Détecte >= au lieu de >
+    self::assertFalse(Money::fromEuros(0)->isPositive()); // ✅ Detects >= instead of >
 }
 ```
 
-#### Mutation échappée (❌ MAUVAIS)
+#### Escaped mutation (❌ BAD)
 
 ```php
-// Code original
+// Original code
 public function add(Money $other): Money
 {
     return new Money($this->amount + $other->amount);
 }
 
-// Mutation: Opérateur changé
+// Mutation: operator changed
 public function add(Money $other): Money
 {
     return new Money($this->amount - $other->amount); // ❌ ESCAPED
 }
 
-// ❌ Pas de test vérifiant l'addition correcte!
-// ✅ CORRECTION: Ajouter ce test
+// ❌ No test checking that the addition is correct!
+// ✅ FIX: add this test
 public function testAddTwoMoneyAmounts(): void
 {
     $money1 = Money::fromEuros(100);
@@ -771,12 +771,12 @@ public function testAddTwoMoneyAmounts(): void
 
 ---
 
-## PHPCPD - Détection duplication
+## PHPCPD - Duplication detection
 
 ### Usage
 
 ```bash
-# Détection duplication de code
+# Code duplication detection
 make phpcpd
 
 # Output:
@@ -790,41 +790,41 @@ make phpcpd
 # 0.50% duplicated lines out of 9000 total lines of code.
 ```
 
-### Seuils acceptables
+### Acceptable thresholds
 
-| Duplication | État | Action |
+| Duplication | State | Action |
 |-------------|------|--------|
-| 0% | 🟢 EXCELLENT | Maintenir |
-| < 3% | 🟡 ACCEPTABLE | Surveiller |
-| 3-5% | 🟠 ATTENTION | Refactorer |
-| > 5% | 🔴 BLOQUANT | Corriger immédiatement |
+| 0% | 🟢 EXCELLENT | Keep it that way |
+| < 3% | 🟡 ACCEPTABLE | Monitor |
+| 3-5% | 🟠 WARNING | Refactor |
+| > 5% | 🔴 BLOCKING | Fix immediately |
 
 ---
 
-## PHPMetrics - Métriques
+## PHPMetrics - Metrics
 
 ### Usage
 
 ```bash
-# Génération des métriques
+# Generate the metrics
 make phpmetrics
 
-# Ouvre: var/phpmetrics/index.html
+# Opens: var/phpmetrics/index.html
 ```
 
-### Métriques suivies
+### Tracked metrics
 
-| Métrique | Cible | Limite |
+| Metric | Target | Limit |
 |----------|-------|--------|
-| Complexité cyclomatique | < 5 | < 10 |
-| Maintenabilité (0-100) | > 80 | > 60 |
-| LOC par classe | < 150 | < 200 |
-| Couplage (afferent) | < 5 | < 10 |
-| Couplage (efferent) | < 5 | < 10 |
+| Cyclomatic complexity | < 5 | < 10 |
+| Maintainability (0-100) | > 80 | > 60 |
+| LOC per class | < 150 | < 200 |
+| Coupling (afferent) | < 5 | < 10 |
+| Coupling (efferent) | < 5 | < 10 |
 
 ---
 
-## Pipeline de qualité
+## Quality pipeline
 
 ### Makefile: make quality
 
@@ -839,17 +839,17 @@ quality-fix: cs-fixer rector
 ### Usage
 
 ```bash
-# Vérification (dry-run)
+# Check (dry-run)
 make quality
 
-# Corrections automatiques
+# Automatic fixes
 make quality-fix
 
-# Pipeline complète CI
+# Full CI pipeline
 make ci
 ```
 
-### Pipeline CI (.github/workflows/ci.yml)
+### CI pipeline (.github/workflows/ci.yml)
 
 ```yaml
 name: CI
@@ -917,34 +917,34 @@ jobs:
 
 ---
 
-## Checklist de validation
+## Validation checklist
 
-### Before chaque commit
+### Before each commit
 
-- [ ] **PHPStan:** `make phpstan` → 0 erreur
-- [ ] **CS-Fixer:** `make cs-fixer-dry` → 0 violation
+- [ ] **PHPStan:** `make phpstan` → 0 errors
+- [ ] **CS-Fixer:** `make cs-fixer-dry` → 0 violations
 - [ ] **Rector:** `make rector-dry` → 0 suggestion
-- [ ] **Deptrac:** `make deptrac` → 0 violation architecture
+- [ ] **Deptrac:** `make deptrac` → 0 architecture violations
 - [ ] **PHPCPD:** Duplication < 3%
 - [ ] **Tests:** Coverage > 80%
 - [ ] **Infection:** MSI > 80%
 
-### Commands rapides
+### Quick commands
 
 ```bash
-# ✅ Pipeline qualité complète
+# ✅ Full quality pipeline
 make quality
 
-# ✅ Corrections automatiques
+# ✅ Automatic fixes
 make quality-fix
 
-# ✅ Tests + qualité
+# ✅ Tests + quality
 make ci
 ```
 
 ---
 
-## Ressources
+## Resources
 
 - **PHPStan:** [Documentation](https://phpstan.org/user-guide/getting-started)
 - **PHP-CS-Fixer:** [Documentation](https://cs.symfony.com/)
@@ -954,6 +954,6 @@ make ci
 
 ---
 
-**Date de dernière mise à jour:** 2025-01-26
+**Last updated:** 2025-01-26
 **Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Author:** The Bearded Bear

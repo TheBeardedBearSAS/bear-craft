@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# SessionStart (matcher startup) : détecte la stack du projet et la transmet au modèle
-# (hookSpecificOutput.additionalContext) ; exporte quelques variables d'environnement
-# non sensibles de .env.local dans CLAUDE_ENV_FILE.
+# SessionStart (matcher startup): detects the project stack and passes it to the model
+# (hookSpecificOutput.additionalContext); exports a few non-sensitive
+# environment variables from .env.local into CLAUDE_ENV_FILE.
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"
@@ -11,15 +11,15 @@ hook_input
 CWD=$(hook_get cwd)
 [[ -z "$CWD" ]] || cd "$CWD" 2>/dev/null || true
 
-# Variables sûres de .env.local, au format `export NAME=valeur`. Valeurs limitées à
-# [A-Za-z0-9_.:/-] : CLAUDE_ENV_FILE est sourcé par le shell, pas de métacaractères.
-# DATABASE_URL est exclue (identifiants possibles) ; commentaires et lignes vides ignorés.
+# Safe variables from .env.local, as `export NAME=value`. Values restricted to
+# [A-Za-z0-9_.:/-]: CLAUDE_ENV_FILE is sourced by the shell, no metacharacters.
+# DATABASE_URL is excluded (may hold credentials); comments and empty lines are ignored.
 if [[ -n "${CLAUDE_ENV_FILE:-}" ]] && [[ -f .env.local ]]; then
   sed -n -E 's#^(NODE_ENV|APP_ENV|APP_DEBUG|DATABASE_HOST|DATABASE_PORT|LOG_LEVEL|PORT|HOST)=([A-Za-z0-9_.:/-]*)$#export \1=\2#p' \
     .env.local >>"$CLAUDE_ENV_FILE" 2>/dev/null
 fi
 
-# json_field <fichier> <chemin.pointé> : valeur d'un champ d'un fichier JSON.
+# json_field <file> <dotted.path>: value of a field in a JSON file.
 json_field() {
   local saved=$HOOK_INPUT value
   HOOK_INPUT=$(cat "$1" 2>/dev/null)
@@ -42,7 +42,7 @@ fi
 [[ ! -f pubspec.yaml ]] || CONTEXT="${CONTEXT}Flutter/Dart, "
 [[ ! -f pyproject.toml ]] || CONTEXT="${CONTEXT}Python, "
 
-# Services déclarés dans les fichiers Compose (noms canoniques et historiques).
+# Services declared in the Compose files (canonical and legacy names).
 COMPOSE=$(cat compose.yaml compose.yml docker-compose.yaml docker-compose.yml 2>/dev/null)
 for svc in postgres:PostgreSQL mysql:MySQL redis:Redis; do
   ! printf '%s' "$COMPOSE" | grep -qi "${svc%%:*}" || CONTEXT="${CONTEXT}${svc##*:}, "

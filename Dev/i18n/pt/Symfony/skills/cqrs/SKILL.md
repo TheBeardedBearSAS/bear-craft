@@ -1,10 +1,10 @@
 ---
 name: cqrs
-description: "Règle 07 : CQRS - Command Query Responsibility Segregation. Use when implementing DDD patterns."
+description: "Regra 07: CQRS - Command Query Responsibility Segregation. Use when implementing DDD patterns."
 ---
 
-# Règle 07 : CQRS - Command Query Responsibility Segregation
+# Regra 07: CQRS - Command Query Responsibility Segregation
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/symfony/cqrs.md for detailed documentation.
+Consulte ../../references/symfony/cqrs.md para a documentação detalhada.

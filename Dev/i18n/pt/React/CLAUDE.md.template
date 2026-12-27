@@ -11,7 +11,7 @@
 ### Estrutura do projeto
 ```
 src/
-├── components/        # Componentes reutilizaveis (Atomic Design)
+├── components/        # Componentes reutilizáveis (Atomic Design)
 │   ├── atoms/        # Botoes, inputs
 │   ├── molecules/    # FormField, Card
 │   └── organisms/    # Header, DataTable
@@ -22,24 +22,24 @@ src/
 │       ├── services/
 │       └── types/
 ├── hooks/            # Hooks globais
-├── services/         # Servicos API
+├── services/         # Serviços API
 └── store/            # State management
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: Feature-Based + Atomic Design
-- **Features**: Logica de negocio isolada por dominio
-- **Components**: UI reutilizavel em niveis atomicos
-- TypeScript strict mode obrigatorio
+- **Features**: Logica de negocio isolada por domínio
+- **Components**: UI reutilizável em níveis atômicos
+- TypeScript strict mode obrigatório
 
-Ver `.claude/references/react/architecture.md` para padroes.
+Ver `.claude/references/react/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
-| Analise | OBRIGATORIA antes de qualquer codigo |
+| Análise | OBRIGATÓRIA antes de qualquer código |
 | TypeScript | strict mode, sem `any` |
 | Testes | 80% cobertura minima |
 | State | React Query (server), Zustand (client) |
@@ -50,7 +50,7 @@ Ver `.claude/references/react/architecture.md` para padroes.
 ```bash
 {{PACKAGE_MANAGER}} install      # Instalar
 {{PACKAGE_MANAGER}} run dev      # Servidor de desenvolvimento
-{{PACKAGE_MANAGER}} run build    # Build producao
+{{PACKAGE_MANAGER}} run build    # Build produção
 ```
 
 ### Pipeline de qualidade
@@ -58,12 +58,12 @@ Ver `.claude/references/react/architecture.md` para padroes.
 {{PACKAGE_MANAGER}} run lint     # ESLint
 {{PACKAGE_MANAGER}} run type-check # TypeScript
 {{PACKAGE_MANAGER}} run test:coverage # Testes com cobertura
-{{PACKAGE_MANAGER}} run quality  # Todas verificacoes
+{{PACKAGE_MANAGER}} run quality  # Todas verificações
 ```
 
 ### Workflow de desenvolvimento
 1. **Analisar** - `rules/01-workflow-analysis.md`
-2. **TDD** - Testes antes do codigo
+2. **TDD** - Testes antes do código
 3. **Qualidade** - `{{PACKAGE_MANAGER}} run quality`
 4. **Commit** - Conventional Commits
 
@@ -76,7 +76,7 @@ Ver `.claude/references/react/architecture.md` para padroes.
 | Standards | `.claude/references/react/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
-| Seguranca | `rules/11-security.md` |
+| Segurança | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

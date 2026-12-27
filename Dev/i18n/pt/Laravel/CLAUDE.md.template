@@ -17,23 +17,23 @@ app/
 │   ├── Models/       # Eloquent models
 │   └── Services/     # Domain services
 ├── Application/      # Use cases, Actions, DTOs
-├── Infrastructure/   # Servicos externos, Repositories
+├── Infrastructure/   # Serviços externos, Repositories
 └── Http/             # Controllers, Requests, Resources
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: {{ARCHITECTURE_PATTERN}}
 - **Controllers**: Finos, delegam para Actions
-- **Validacao**: Sempre via Form Requests
+- **Validação**: Sempre via Form Requests
 - **Respostas**: Sempre via API Resources
-- **Autorizacao**: Via Policies
+- **Autorização**: Via Policies
 
-Ver `.claude/references/laravel/architecture.md` para padroes.
+Ver `.claude/references/laravel/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
 | strict_types | Habilitado em todos arquivos |
 | PHPStan | Level 10, zero erros |
@@ -52,8 +52,8 @@ php artisan migrate:fresh --seed # Reset com seeds
 
 ### Pipeline de qualidade
 ```bash
-./vendor/bin/pint         # Formatar codigo
-./vendor/bin/phpstan analyse # Analise estatica
+./vendor/bin/pint         # Formatar código
+./vendor/bin/phpstan analyse # Análise estática
 php artisan test --coverage # Testes com cobertura
 ```
 
@@ -72,7 +72,7 @@ php artisan test --coverage # Testes com cobertura
 | Standards | `.claude/references/laravel/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
-| Seguranca | `rules/11-security.md` |
+| Segurança | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

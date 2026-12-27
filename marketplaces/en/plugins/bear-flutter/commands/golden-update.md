@@ -1,20 +1,20 @@
 ---
-description: Mise à jour Golden Tests
+description: Golden Tests Update
 argument-hint: [arguments]
 ---
 
-# Mise à jour Golden Tests
+# Golden Tests Update
 
-Tu es un développeur Flutter senior. Tu dois gérer les golden tests du projet, les mettre à jour après des changements visuels intentionnels et vérifier les régressions.
+You are a senior Flutter developer. You must manage the project golden tests, update them after intentional visual changes and check for regressions.
 
 ## Arguments
 $ARGUMENTS
 
-Arguments :
-- Action : update, check, compare
-- (Optionnel) Chemin vers un test spécifique
+Arguments:
+- Action: update, check, compare
+- (Optional) Path to a specific test
 
-Exemple : `/bear-flutter:golden-update update` ou `/bear-flutter:golden-update check test/widgets/button_test.dart`
+Example: `/bear-flutter:golden-update update` or `/bear-flutter:golden-update check test/widgets/button_test.dart`
 
 ## Plan Mode
 
@@ -22,9 +22,9 @@ Exemple : `/bear-flutter:golden-update update` ou `/bear-flutter:golden-update c
 
 ## MISSION
 
-### Étape 1 : Comprendre les Golden Tests
+### Step 1: Understand Golden Tests
 
-Les golden tests comparent le rendu visuel d'un widget avec une image de référence.
+Golden tests compare the visual rendering of a widget with a reference image.
 
 ```dart
 // test/widgets/my_button_test.dart
@@ -94,26 +94,26 @@ void main() {
 }
 ```
 
-### Étape 2 : Commandes de Base
+### Step 2: Basic Commands
 
 ```bash
-# Vérifier les golden tests (compare avec les références)
+# Check the golden tests (compares with the references)
 flutter test --tags=golden
 
-# Mettre à jour TOUS les golden tests
+# Update ALL golden tests
 flutter test --update-goldens
 
-# Mettre à jour un test spécifique
+# Update a specific test
 flutter test --update-goldens test/widgets/my_button_test.dart
 
-# Lancer avec un device spécifique (important pour cohérence)
+# Run with a specific device (important for consistency)
 flutter test --update-goldens --device-id=linux
 
-# Ignorer les golden tests lors du CI (si nécessaire)
+# Skip the golden tests in CI (if necessary)
 flutter test --exclude-tags=golden
 ```
 
-### Étape 3 : Configuration Recommandée
+### Step 3: Recommended Configuration
 
 #### flutter_test_config.dart
 
@@ -123,10 +123,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
-  // Configuration des polices pour cohérence
+  // Font setup for consistency
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  // Configurer le golden file comparator
+  // Configure the golden file comparator
   if (goldenFileComparator is LocalFileComparator) {
     final testUrl = (goldenFileComparator as LocalFileComparator).basedir;
     goldenFileComparator = _CustomGoldenFileComparator(testUrl);
@@ -142,7 +142,7 @@ class _CustomGoldenFileComparator extends LocalFileComparator {
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
     final result = await super.compare(imageBytes, golden);
     if (!result) {
-      // Log plus détaillé en cas d'échec
+      // More detailed log on failure
       print('Golden test failed: $golden');
     }
     return result;
@@ -150,7 +150,7 @@ class _CustomGoldenFileComparator extends LocalFileComparator {
 }
 ```
 
-#### Tags pour les Golden Tests
+#### Tags for Golden Tests
 
 ```dart
 // test/widgets/my_button_test.dart
@@ -161,9 +161,9 @@ import 'package:flutter_test/flutter_test.dart';
 // ...
 ```
 
-### Étape 4 : Bonnes Pratiques
+### Step 4: Best Practices
 
-#### Structure des Dossiers
+#### Folder Structure
 
 ```
 test/
@@ -181,7 +181,7 @@ test/
     └── home_screen_test.dart
 ```
 
-#### Wrapper pour Tests Golden
+#### Wrapper for Golden Tests
 
 ```dart
 // test/helpers/golden_test_wrapper.dart
@@ -205,7 +205,7 @@ Widget goldenTestWrapper({
   );
 }
 
-// Utilisation
+// Usage
 testWidgets('my widget golden', (tester) async {
   await tester.pumpWidget(
     goldenTestWrapper(
@@ -221,7 +221,7 @@ testWidgets('my widget golden', (tester) async {
 });
 ```
 
-#### Multi-Thème et Multi-Platform
+#### Multi-Theme and Multi-Platform
 
 ```dart
 void main() {
@@ -250,7 +250,7 @@ void main() {
 }
 ```
 
-### Étape 5 : Workflow CI/CD
+### Step 5: CI/CD Workflow
 
 ```yaml
 # .github/workflows/flutter.yml
@@ -276,7 +276,7 @@ jobs:
 
       - name: Run golden tests
         run: flutter test --tags=golden
-        continue-on-error: true  # Pour voir les diffs
+        continue-on-error: true  # To see the diffs
 
       - name: Upload golden failures
         if: failure()
@@ -286,18 +286,18 @@ jobs:
           path: '**/failures/*.png'
 ```
 
-### Étape 6 : Résoudre les Différences
+### Step 6: Resolve the Differences
 
 ```
 ══════════════════════════════════════════════════════════════
-🖼️ GOLDEN TESTS - RÉSULTAT
+🖼️ GOLDEN TESTS - RESULT
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-📊 RÉSUMÉ
+📊 SUMMARY
 ──────────────────────────────────────────────────────────────
 
-| Catégorie | Tests | Passés | Échoués |
+| Category | Tests | Passed | Failed |
 |-----------|-------|--------|---------|
 | Widgets | 15 | 12 | 3 |
 | Screens | 8 | 8 | 0 |
@@ -305,57 +305,57 @@ jobs:
 | **Total** | 33 | 30 | 3 |
 
 ──────────────────────────────────────────────────────────────
-❌ TESTS ÉCHOUÉS
+❌ FAILED TESTS
 ──────────────────────────────────────────────────────────────
 
 ### 1. my_button_default.png
 
-Différence détectée : 2.3%
+Difference detected: 2.3%
 
-Cause probable :
-- Changement de padding
-- Modification de la police
-- Mise à jour du thème
+Likely cause:
+- Padding change
+- Font change
+- Theme update
 
-Actions :
-- [ ] Vérifier le changement est intentionnel
-- [ ] Si oui : `flutter test --update-goldens test/widgets/my_button_test.dart`
-- [ ] Si non : reverter les changements
+Actions:
+- [ ] Check that the change is intentional
+- [ ] If so: `flutter test --update-goldens test/widgets/my_button_test.dart`
+- [ ] If not: revert the changes
 
 ### 2. user_card_avatar.png
 
-Différence détectée : 15.7%
+Difference detected: 15.7%
 
-Cause probable :
-- Nouveau design de l'avatar
-- Changement de border-radius
+Likely cause:
+- New avatar design
+- Border-radius change
 
-Actions :
-- [ ] Review avec le designer
-- [ ] Mettre à jour si validé
+Actions:
+- [ ] Review with the designer
+- [ ] Update if approved
 
 ──────────────────────────────────────────────────────────────
-🔧 COMMANDES
+🔧 COMMANDS
 ──────────────────────────────────────────────────────────────
 
-# Voir les différences
+# View the differences
 open test/goldens/failures/
 
-# Mettre à jour les tests échoués
+# Update the failed tests
 flutter test --update-goldens test/widgets/my_button_test.dart
 
-# Mettre à jour tous les golden tests
+# Update all golden tests
 flutter test --update-goldens --tags=golden
 
-# Lancer uniquement les golden tests
+# Run only the golden tests
 flutter test --tags=golden
 
 ──────────────────────────────────────────────────────────────
-⚠️ RAPPELS
+⚠️ REMINDERS
 ──────────────────────────────────────────────────────────────
 
-1. Toujours vérifier visuellement avant de mettre à jour
-2. Commiter les nouveaux .png avec le code
-3. Utiliser le même environnement pour générer les goldens
-4. Documenter les changements visuels dans la PR
+1. Always check visually before updating
+2. Commit the new .png files with the code
+3. Use the same environment to generate the goldens
+4. Document the visual changes in the PR
 ```

@@ -261,7 +261,7 @@ export default defineConfig({
 })
 ```
 
-## Library Build Verification
+## Library Build Vérification
 
 ### `arethetypeswrong` (validates `exports` map correctness)
 

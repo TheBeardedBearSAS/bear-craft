@@ -741,7 +741,7 @@ user.Id.Should().NotBeEmpty();
 
 - [ ] Unit tests for business logic
 - [ ] Integration tests for external connections
-- [ ] BDD scenarios for user stories
+- [ ] BDD scénarios for user stories
 - [ ] Edge case tests
 
 ### For each bug fix

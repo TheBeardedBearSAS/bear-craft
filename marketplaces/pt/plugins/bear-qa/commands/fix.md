@@ -1,21 +1,21 @@
 ---
-description: Correcao automatizada de bugs identificados pela QA Recette
+description: Correção automatizada de bugs identificados pela QA Recette
 argument-hint: --session=<session-id> [--dry-run|--skip-fix|--severity=<level>|--auto-commit]
 ---
 
-# QA Recette Fix - Correcao Automatizada de Bugs
+# QA Recette Fix - Correção Automatizada de Bugs
 
-Complemento do `/bear-qa:recette`. Le um relatorio/sessao de recette, refina cada erro para torna-lo processavel, gera documentos de gestao de projeto (stories BMAD, backlog, sprint), e entao lanca a correcao TDD para cada bug. Implementa a **Regra de Ouro**: Um bug corrigido NUNCA deve reaparecer.
+Complemento do `/bear-qa:recette`. Le um relatorio/sessao de recette, refina cada erro para torna-lo processável, gera documentos de gestão de projeto (stories BMAD, backlog, sprint), e então lança a correção TDD para cada bug. Implementa a **Regra de Ouro**: Um bug corrigido NUNCA deve reaparecer.
 
 ## Argumentos
 
 **$ARGUMENTS**
 
-- `--session=<id>` : ID de sessao recette (ex: REC-20260130-143022) **[obrigatorio]**
+- `--session=<id>` : ID de sessão recette (ex: REC-20260130-143022) **[obrigatório]**
 - `--dry-run` : Refinar erros e gerar documentos BMAD sem corrigir
 - `--severity=<level>` : Filtrar por severidade minima (critical, high, medium, low)
-- `--skip-fix` : Gerar apenas documentos, sem correcao TDD
-- `--auto-commit` : Commit automatico apos cada bug corrigido
+- `--skip-fix` : Gerar apenas documentos, sem correção TDD
+- `--auto-commit` : Commit automático apos cada bug corrigido
 
 ## Modo Plano
 
@@ -23,57 +23,57 @@ Complemento do `/bear-qa:recette`. Le um relatorio/sessao de recette, refina cad
 
 ## Funcionalidades Principais
 
-| Funcionalidade | Descricao |
+| Funcionalidade | Descrição |
 |----------------|-----------|
-| **Refinamento de Erros** | Analisa a causa raiz, reproduz via Chrome se disponivel |
+| **Refinamento de Erros** | Analisa a causa raiz, reproduz via Chrome se disponível |
 | **Agrupamento Inteligente** | Deduplica erros por causa raiz comum |
 | **Documentos BMAD** | Gera bug stories, atualiza backlog e sprint |
-| **Correcao TDD** | Workflow RED → GREEN → REFACTOR para cada bug |
-| **Testes de Regressao** | Geracao automatica e atualizacao do registro |
+| **Correção TDD** | Workflow RED → GREEN → REFACTOR para cada bug |
+| **Testes de Regressão** | Geração automática e atualização do registro |
 | **Acompanhamento de Progresso** | fix-state.yaml para retomada e monitoramento |
 
 ## Processo em 7 Fases
 
 ```
-Sessao recette (.recette/sessions/{id}/)
+Sessão recette (.recette/sessions/{id}/)
         |
         v
-  Fase 1: Carregar a sessao e os erros
+  Fase 1: Carregar a sessão e os erros
         |
         v
-  Fase 2: Refinar as descricoes de erros
-        |     - Reproduzir via Chrome se necessario
+  Fase 2: Refinar as descrições de erros
+        |     - Reproduzir via Chrome se necessário
         |     - Identificar a causa raiz
         |     - Classificar severidade
         |
         v
   Fase 3: Agrupar por causa raiz
-        |     - Deduplicacao
-        |     - Priorizacao
+        |     - Deduplicação
+        |     - Priorização
         |
         v
   Fase 4: Gerar os documentos BMAD
         |     - Bug stories (US-XXX-bug-YYY)
-        |     - Atualizacao do backlog
-        |     - Atualizacao do sprint-status.yaml
+        |     - Atualização do backlog
+        |     - Atualização do sprint-status.yaml
         |
         v
-  Fase 5: Correcao TDD por bug
+  Fase 5: Correção TDD por bug
         |     - RED: teste que reproduz o bug
-        |     - GREEN: correcao minima
+        |     - GREEN: correção minima
         |     - REFACTOR: melhoria
         |
         v
-  Fase 6: Verificacao
+  Fase 6: Verificação
         |     - Todos os testes passam
-        |     - Testes de regressao gerados
-        |     - Registro de regressao atualizado
+        |     - Testes de regressão gerados
+        |     - Registro de regressão atualizado
         |
         v
-  Fase 7: Relatorio de sintese
+  Fase 7: Relatório de síntese
 ```
 
-### Fase 1: Carregamento da Sessao
+### Fase 1: Carregamento da Sessão
 
 ```
 ┌─────────────────────────────────────────┐
@@ -89,14 +89,14 @@ Sessao recette (.recette/sessions/{id}/)
 
 Para cada erro detectado:
 
-1. Reler o screenshot/log do erro na sessao
-2. Se o Chrome MCP esta disponivel: reproduzir o erro para confirmar
-3. Analisar o codigo fonte para identificar a causa raiz
-4. Reformular a descricao com: comportamento atual, comportamento esperado, arquivos afetados, causa raiz suposta
+1. Reler o screenshot/log do erro na sessão
+2. Se o Chrome MCP esta disponível: reproduzir o erro para confirmar
+3. Analisar o código fonte para identificar a causa raiz
+4. Reformular a descrição com: comportamento atual, comportamento esperado, arquivos afetados, causa raiz suposta
 
 **Matriz de severidade:**
 
-| Tipo erro | Impacto usuario | Frequencia | Severidade |
+| Tipo erro | Impacto usuário | Frequência | Severidade |
 |-----------|-----------------|------------|------------|
 | security | Qualquer | Qualquer | critical |
 | logic | Bloqueante | Qualquer | critical |
@@ -104,30 +104,30 @@ Para cada erro detectado:
 | validation | Bloqueante | Qualquer | high |
 | validation | Nao bloqueante | Rara | medium |
 | interaction | Qualquer | Qualquer | high |
-| visual | Degradacao maior | Qualquer | medium |
-| visual | Cosmetico | Qualquer | low |
+| visual | Degradação maior | Qualquer | medium |
+| visual | Cosmético | Qualquer | low |
 | api | Erro 5xx | Qualquer | critical |
 | api | Erro 4xx inesperado | Qualquer | high |
 
 ### Fase 3: Agrupamento por Causa Raiz
 
-Varios erros de recette podem ter a mesma causa raiz:
+Vários erros de recette podem ter a mesma causa raiz:
 
-- Erro de validacao de formulario + erro de exibicao de mensagem = mesmo componente de validacao
-- Erro API em 3 endpoints = mesmo middleware de autenticacao
+- Erro de validação de formulário + erro de exibição de mensagem = mesmo componente de validação
+- Erro API em 3 endpoints = mesmo middleware de autenticação
 
-O agrupamento cria **uma unica bug story** por causa raiz em vez de uma por erro.
+O agrupamento cria **uma única bug story** por causa raiz em vez de uma por erro.
 
-### Fase 4: Geracao de Documentos BMAD
+### Fase 4: Geração de Documentos BMAD
 
 Para cada bug agrupado:
 
 1. Gerar a bug story a partir do template `bug-story.md`
 2. Adicionar ao `.bmad/sprint-status.yaml` com status `ready-for-dev`
 3. Se um sprint esta ativo: adicionar ao sprint atual
-4. Senao: adicionar ao backlog
+4. Senão: adicionar ao backlog
 
-### Fase 5: Correcao TDD
+### Fase 5: Correção TDD
 
 Para cada bug story (por ordem de severidade):
 
@@ -138,12 +138,12 @@ Para cada bug story (por ordem de severidade):
 │  1. RED   : Escrever teste que reproduz o    │
 │             bug → Executar → DEVE falhar     │
 │                                              │
-│  2. GREEN : Correcao minima do codigo        │
+│  2. GREEN : Correção minima do código        │
 │             → Executar → DEVE passar         │
 │             → Todos os testes → nao-regressao│
 │                                              │
-│  3. REFACTOR : Melhorar se necessario        │
-│             → Gerar teste de regressao       │
+│  3. REFACTOR : Melhorar se necessário        │
+│             → Gerar teste de regressão       │
 │             → Atualizar registro             │
 │             → Atualizar fix-state.yaml       │
 │                                              │
@@ -152,9 +152,9 @@ Para cada bug story (por ordem de severidade):
 └──────────────────────────────────────────────┘
 ```
 
-**Tipos de testes gerados por classificacao:**
+**Tipos de testes gerados por classificação:**
 
-| Tipo erro | Teste unitario | Teste funcional | Feature Behat |
+| Tipo erro | Teste unitário | Teste funcional | Feature Behat |
 |-----------|:---:|:---:|:---:|
 | logic | X | | |
 | validation | X | X | |
@@ -163,21 +163,21 @@ Para cada bug story (por ordem de severidade):
 | visual | | | X |
 | security | X | X | |
 
-### Fase 6: Verificacao
+### Fase 6: Verificação
 
 1. Executar todos os testes do projeto
-2. Verificar que os testes de regressao gerados estao em `.recette/regression/tests/`
+2. Verificar que os testes de regressão gerados estão em `.recette/regression/tests/`
 3. Verificar que o registro `.recette/regression/registry.yaml` esta atualizado
 4. Verificar que o fix-state.yaml reflete o estado correto
 
-### Fase 7: Relatorio de Sintese
+### Fase 7: Relatório de Síntese
 
-Gera um relatorio resumo com:
+Gera um relatório resumo com:
 
-- Numero total de erros processados
-- Numero de bugs agrupados (apos deduplicacao)
-- Correcoes bem-sucedidas / falhadas / ignoradas
-- Testes de regressao gerados
+- Número total de erros processados
+- Número de bugs agrupados (apos deduplicação)
+- Correções bem-sucedidas / falhadas / ignoradas
+- Testes de regressão gerados
 - Commits realizados (se `--auto-commit`)
 
 ## Estado de Progresso (fix-state.yaml)
@@ -226,28 +226,28 @@ resume_from:
 ## Exemplos
 
 ```bash
-# Corrigir todos os bugs de uma sessao recette
+# Corrigir todos os bugs de uma sessão recette
 /bear-qa:fix --session=REC-20260130-143022
 
 # Dry run: refinar e documentar sem corrigir
 /bear-qa:fix --session=REC-20260130-143022 --dry-run
 
-# Corrigir apenas bugs criticos e altos
+# Corrigir apenas bugs críticos e altos
 /bear-qa:fix --session=REC-20260130-143022 --severity=high
 
-# Gerar documentos BMAD sem lancar o TDD
+# Gerar documentos BMAD sem lançar o TDD
 /bear-qa:fix --session=REC-20260130-143022 --skip-fix
 
-# Corrigir com commit automatico
+# Corrigir com commit automático
 /bear-qa:fix --session=REC-20260130-143022 --auto-commit
 ```
 
-## Estrutura de Saida
+## Estrutura de Saída
 
 ```
 .recette/sessions/{session-id}/
-├── state.yaml              # Estado da sessao recette
-├── fix-state.yaml          # Estado de progresso das correcoes
+├── state.yaml              # Estado da sessão recette
+├── fix-state.yaml          # Estado de progresso das correções
 ├── screenshots/            # Capturas de tela dos erros
 └── logs/                   # Logs detalhados
 
@@ -266,29 +266,29 @@ resume_from:
 
 ## Comandos Relacionados
 
-| Comando | Descricao |
+| Comando | Descrição |
 |---------|-----------|
-| `/bear-qa:recette` | Executar testes de aceitacao |
-| `/bear-qa:status` | Mostrar status da sessao |
-| `/bear-qa:regression` | Ver testes de regressao |
-| `/bear-qa:status --report` | Gerar relatorio |
+| `/bear-qa:recette` | Executar testes de aceitação |
+| `/bear-qa:status` | Mostrar status da sessão |
+| `/bear-qa:regression` | Ver testes de regressão |
+| `/bear-qa:status --report` | Gerar relatório |
 
 ## Mensagens de Erro
 
-| Erro | Solucao |
+| Erro | Solução |
 |------|---------|
-| "Sessao nao encontrada" | Verifique o ID de sessao em `.recette/sessions/` |
-| "Sem erros na sessao" | A sessao nao tem erros a corrigir |
+| "Sessão nao encontrada" | Verifique o ID de sessão em `.recette/sessions/` |
+| "Sem erros na sessão" | A sessão nao tem erros a corrigir |
 | "sprint-status.yaml nao encontrado" | Inicialize o BMAD com `/bear-workflow:init` |
 | "Teste RED nao falha" | O bug pode nao existir mais, verificar manualmente |
 
-## Melhores Praticas
+## Melhores Práticas
 
-1. **Comecar com dry-run** : Verificar erros refinados e documentos antes de corrigir
-2. **Priorizar por severidade** : Comecar pelos bugs criticos
+1. **Começar com dry-run** : Verificar erros refinados e documentos antes de corrigir
+2. **Priorizar por severidade** : Começar pelos bugs críticos
 3. **Validar agrupamentos** : Verificar que os erros agrupados compartilham a mesma causa
-4. **Revisar stories** : Verificar as bug stories geradas antes de lancar o TDD
-5. **Usar auto-commit** : Para manter um historico limpo de correcoes
+4. **Revisar stories** : Verificar as bug stories geradas antes de lançar o TDD
+5. **Usar auto-commit** : Para manter um histórico limpo de correções
 
 ## Próximo passo
 

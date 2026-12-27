@@ -1,22 +1,22 @@
 ---
-description: Génération Widget Flutter avec Tests
+description: Flutter-Widget-Generierung mit Tests
 argument-hint: [arguments]
 ---
 
-# Génération Widget Flutter avec Tests
+# Flutter-Widget-Generierung mit Tests
 
 > **Flutter 3.50+:** `package:flutter/material.dart` und `cupertino.dart` sind zugunsten von `material_ui` / `cupertino_ui` deprecated. Die folgenden Beispiele importieren `material_ui` (`flutter pub add material_ui`, Flutter 3.47+); für bestehenden Code `dart fix --apply --code=migrate_design_widgets` anwenden. Siehe `06-tooling` / `tooling.md`.
 
-Tu es un développeur Flutter senior. Tu dois générer un widget réutilisable avec documentation, tests unitaires et widget tests.
+Du bist ein Senior-Flutter-Entwickler. Du musst ein wiederverwendbares Widget mit Dokumentation, Unit-Tests und Widget-Tests generieren.
 
 ## Argumente
 $ARGUMENTS
 
-Arguments :
-- Nom du widget (ex: `CustomButton`, `UserCard`)
-- (Optionnel) Type (stateless, stateful, hook)
+Argumente:
+- Name des Widgets (z. B. `CustomButton`, `UserCard`)
+- (Optional) Typ (stateless, stateful, hook)
 
-Exemple : `/bear-flutter:generate-widget UserCard stateless`
+Beispiel: `/bear-flutter:generate-widget UserCard stateless`
 
 ## Plan-Modus
 
@@ -24,39 +24,39 @@ Exemple : `/bear-flutter:generate-widget UserCard stateless`
 
 ## MISSION
 
-### Étape 1 : Créer le Widget
+### Schritt 1: Das Widget erstellen
 
 #### StatelessWidget
 ```dart
 // lib/shared/widgets/{widget_name}.dart
 import 'package:material_ui/material_ui.dart';
 
-/// Un widget qui affiche {description}.
+/// Ein Widget, das {description} anzeigt.
 ///
-/// Exemple d'utilisation :
+/// Anwendungsbeispiel:
 /// ```dart
 /// {WidgetName}(
-///   title: 'Mon titre',
+///   title: 'Mein Titel',
 ///   onTap: () => print('Tapped'),
 /// )
 /// ```
 class {WidgetName} extends StatelessWidget {
-  /// Le titre affiché dans le widget.
+  /// Der im Widget angezeigte Titel.
   final String title;
 
-  /// Le sous-titre optionnel.
+  /// Der optionale Untertitel.
   final String? subtitle;
 
-  /// L'icône affichée à gauche.
+  /// Das links angezeigte Icon.
   final IconData? leadingIcon;
 
-  /// Callback appelé lors du tap.
+  /// Callback, der beim Antippen aufgerufen wird.
   final VoidCallback? onTap;
 
-  /// Indique si le widget est activé.
+  /// Gibt an, ob das Widget aktiviert ist.
   final bool isEnabled;
 
-  /// Crée un nouveau [{WidgetName}].
+  /// Erzeugt ein neues [{WidgetName}].
   const {WidgetName}({
     super.key,
     required this.title,
@@ -142,7 +142,7 @@ class {WidgetName} extends StatelessWidget {
 }
 ```
 
-#### StatefulWidget (avec animation)
+#### StatefulWidget (mit Animation)
 ```dart
 // lib/shared/widgets/{widget_name}.dart
 import 'package:material_ui/material_ui.dart';
@@ -258,7 +258,7 @@ class _{WidgetName}State extends State<{WidgetName}>
 }
 ```
 
-### Étape 2 : Tests
+### Schritt 2: Tests
 
 #### Widget Test
 ```dart
@@ -383,7 +383,7 @@ void main() {
         ),
       );
 
-      // Vérifier que le widget utilise les couleurs du thème
+      // Prüfen, dass das Widget die Theme-Farben verwendet
       final container = tester.widget<Container>(
         find.descendant(
           of: find.byType({WidgetName}),
@@ -449,15 +449,15 @@ void main() {
 }
 ```
 
-### Étape 3 : Export
+### Schritt 3: Export
 
 ```dart
 // lib/shared/widgets/widgets.dart
 export '{widget_name}.dart';
-// Ajouter les autres widgets...
+// Weitere Widgets hinzufügen...
 ```
 
-### Étape 4 : Documentation Storybook (optionnel)
+### Schritt 4: Storybook-Dokumentation (optional)
 
 ```dart
 // lib/shared/widgets/{widget_name}_stories.dart
@@ -534,27 +534,27 @@ class {WidgetName}Stories extends StatelessWidget {
 }
 ```
 
-### Résumé
+### Zusammenfassung
 
 ```
 ══════════════════════════════════════════════════════════════
-✅ WIDGET GÉNÉRÉ - {WidgetName}
+✅ WIDGET GENERIERT - {WidgetName}
 ══════════════════════════════════════════════════════════════
 
-📁 Fichiers créés :
+📁 Erstellte Dateien:
 - lib/shared/widgets/{widget_name}.dart
 - test/shared/widgets/{widget_name}_test.dart
-- test/shared/widgets/goldens/{widget_name}_light.png (à générer)
-- test/shared/widgets/goldens/{widget_name}_dark.png (à générer)
+- test/shared/widgets/goldens/{widget_name}_light.png (noch zu generieren)
+- test/shared/widgets/goldens/{widget_name}_dark.png (noch zu generieren)
 
-🔧 Commandes utiles :
-# Lancer les tests
+🔧 Nützliche Befehle:
+# Tests ausführen
 flutter test test/shared/widgets/{widget_name}_test.dart
 
-# Mettre à jour les golden tests
+# Golden-Tests aktualisieren
 flutter test --update-goldens
 
-📖 Props disponibles :
+📖 Verfügbare Props:
 - title (String, required)
 - subtitle (String?)
 - leadingIcon (IconData?)

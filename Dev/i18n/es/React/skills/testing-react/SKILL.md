@@ -5,6 +5,6 @@ description: Estrategia de Testing React. Use when writing tests, reviewing test
 
 # Estrategia de Testing React
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/react/testing.md for detailed documentation.
+Consulte ../../references/react/testing.md para la documentación detallada.

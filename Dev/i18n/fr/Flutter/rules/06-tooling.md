@@ -12,7 +12,7 @@ flutter create --org com.company my_app
 # Exécuter l'app
 flutter run
 flutter run -d chrome        # Web
-flutter run -d emulator-5554 # Android emulator
+flutter run -d emulator-5554 # Émulateur Android
 flutter run --release        # Mode release
 
 # Build
@@ -37,7 +37,7 @@ flutter clean
 flutter pub cache clean
 ```
 
-### Pub commands
+### Commandes pub
 
 ```bash
 # Gestion des dépendances
@@ -445,7 +445,7 @@ build:web:
 
 ---
 
-## VS Code Configuration
+## Configuration VS Code
 
 ### .vscode/settings.json
 

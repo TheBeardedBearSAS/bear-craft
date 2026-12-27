@@ -101,7 +101,7 @@ Proceso seguro para refactorizar código existente.
 
 ## Fase 5: Deployment
 
-### Pre-Deployment
+### Antes del despliegue
 
 - [ ] Tests de CI/CD pasando
 - [ ] Código revisado y aprobado
@@ -115,7 +115,7 @@ Proceso seguro para refactorizar código existente.
 - [ ] Monitoreo de staging
 - [ ] Deploy a producción (si OK)
 
-### Post-Deployment
+### Después del despliegue
 
 - [ ] Monitoreo de errores
 - [ ] Verificación de métricas de rendimiento
@@ -126,7 +126,7 @@ Proceso seguro para refactorizar código existente.
 
 ## Patrones de Refactorización
 
-### Extract Method
+### Extraer un método
 
 **Antes**:
 ```typescript
@@ -166,7 +166,7 @@ const processUser = (user: User) => {
 
 ---
 
-### Extract Component
+### Extraer un componente
 
 **Antes**:
 ```typescript
@@ -218,7 +218,7 @@ const UserProfile = () => (
 
 ---
 
-### Introduce Hook
+### Introducir un hook
 
 **Antes**:
 ```typescript

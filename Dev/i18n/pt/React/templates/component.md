@@ -1,6 +1,6 @@
 # Template: Componente Funcional React
 
-## Estrutura Basica
+## Estrutura Básica
 
 ```typescript
 // ComponentName.tsx
@@ -8,7 +8,7 @@ import { FC } from 'react';
 import { cn } from '@/utils/classnames';
 
 /**
- * Descricao e proposito do componente.
+ * Descrição e proposito do componente.
  *
  * @component
  * @example
@@ -23,18 +23,18 @@ import { cn } from '@/utils/classnames';
 
 interface ComponentNameProps {
   /**
-   * Descricao da prop
+   * Descrição da prop
    */
   prop1: string;
 
   /**
-   * Descricao da prop
+   * Descrição da prop
    * @default 0
    */
   prop2?: number;
 
   /**
-   * Callback chamado durante acao
+   * Callback chamado durante ação
    */
   onAction?: () => void;
 
@@ -50,10 +50,10 @@ export const ComponentName: FC<ComponentNameProps> = ({
   onAction,
   className
 }) => {
-  // Estado local se necessario
+  // Estado local se necessário
   // const [state, setState] = useState();
 
-  // Hooks personalizados se necessario
+  // Hooks personalizados se necessário
   // const { data } = useCustomHook();
 
   // Handlers
@@ -64,12 +64,12 @@ export const ComponentName: FC<ComponentNameProps> = ({
   return (
     <div className={cn('classes-base', className)}>
       <h2>{prop1}</h2>
-      <button onClick={handleClick}>Acao</button>
+      <button onClick={handleClick}>Ação</button>
     </div>
   );
 };
 
-// Exportar tipo para reutilizacao
+// Exportar tipo para reutilização
 export type { ComponentNameProps };
 ```
 
@@ -150,7 +150,7 @@ export const ComponentName = ({
 };
 ```
 
-## Padrao Container/Presenter
+## Padrão Container/Presenter
 
 ```typescript
 // ComponentNameContainer.tsx (Componente Inteligente)
@@ -193,7 +193,7 @@ export const ComponentNamePresenter: FC<ComponentNamePresenterProps> = ({
   return (
     <div>
       <h2>{data.title}</h2>
-      <button onClick={onAction}>Acao</button>
+      <button onClick={onAction}>Ação</button>
     </div>
   );
 };
@@ -270,16 +270,16 @@ export { ComponentName } from './ComponentName';
 export type { ComponentNameProps } from './ComponentName';
 ```
 
-## Organizacao Completa
+## Organização Completa
 
 ```
 ComponentName/
 ├── ComponentName.tsx          # Componente principal
 ├── ComponentName.test.tsx     # Testes
 ├── ComponentName.stories.tsx  # Storybook
-├── hooks/                     # Hooks locais (se necessario)
+├── hooks/                     # Hooks locais (se necessário)
 │   └── useCustomLogic.ts
-├── components/                # Sub-componentes (se necessario)
+├── components/                # Sub-componentes (se necessário)
 │   └── SubComponent.tsx
 └── index.ts                   # Exports
 ```

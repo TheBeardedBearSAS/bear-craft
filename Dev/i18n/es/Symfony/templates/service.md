@@ -169,7 +169,7 @@ final readonly class ReservationService
         // 1. Recuperar la estancia
         $sejour = $this->sejourRepository->find($data['sejour_id']);
         if (!$sejour) {
-            throw new \InvalidArgumentException('Séjour non trouvé');
+            throw new \InvalidArgumentException('Estancia no encontrada');
         }
 
         // 2. Verificar la disponibilidad
@@ -177,7 +177,7 @@ final readonly class ReservationService
         if (!$sejour->hasAvailablePlaces($nbParticipants)) {
             throw new SejourCompletException(
                 sprintf(
-                    'Séjour complet: %d places demandées, %d disponibles',
+                    'Estancia completa: %d plazas solicitadas, %d disponibles',
                     $nbParticipants,
                     $sejour->getPlacesRestantes()
                 )
@@ -215,7 +215,7 @@ final readonly class ReservationService
             $this->mailer->sendNotificationAdmin($reservation);
 
             // 10. Log
-            $this->logger->info('Réservation créée avec succès', [
+            $this->logger->info('Reserva creada correctamente', [
                 'reservation_id' => $reservation->getId(),
                 'sejour_id' => $sejour->getId(),
                 'nb_participants' => $nbParticipants,
@@ -225,7 +225,7 @@ final readonly class ReservationService
 
         } catch (\Exception $e) {
             $this->entityManager->rollback();
-            $this->logger->error('Erreur création réservation', [
+            $this->logger->error('Error al crear la reserva', [
                 'error' => $e->getMessage(),
                 'sejour_id' => $data['sejour_id'],
             ]);
@@ -245,7 +245,7 @@ final readonly class ReservationService
 
         $this->mailer->sendReservationConfirmee($reservation);
 
-        $this->logger->info('Réservation confirmée', [
+        $this->logger->info('Reserva confirmada', [
             'reservation_id' => $reservation->getId(),
         ]);
     }
@@ -268,7 +268,7 @@ final readonly class ReservationService
 
         $this->mailer->sendReservationAnnulee($reservation);
 
-        $this->logger->warning('Réservation annulée', [
+        $this->logger->warning('Reserva cancelada', [
             'reservation_id' => $reservation->getId(),
             'motif' => $motif,
         ]);
@@ -283,7 +283,7 @@ final readonly class ReservationService
     {
         // Validación
         if (empty($data['nom']) || empty($data['prenom'])) {
-            throw new ParticipantInvalideException('Nom et prénom obligatoires');
+            throw new ParticipantInvalideException('Apellido y nombre obligatorios');
         }
 
         // Validación edad (ejemplo: solo mayores)
@@ -291,7 +291,7 @@ final readonly class ReservationService
         $age = $dateNaissance->diff(new \DateTimeImmutable())->y;
 
         if ($age < 18) {
-            throw new ParticipantInvalideException('Participant doit être majeur');
+            throw new ParticipantInvalideException('El participante debe ser mayor de edad');
         }
 
         $participant = new Participant();
@@ -360,7 +360,7 @@ class ReservationServiceTest extends KernelTestCase
 
         // ASSERT
         $this->expectException(SejourCompletException::class);
-        $this->expectExceptionMessage('Séjour complet: 2 places demandées, 1 disponibles');
+        $this->expectExceptionMessage('Estancia completa: 2 plazas solicitadas, 1 disponibles');
 
         // ACT
         $this->service->createReservation($data);
@@ -379,7 +379,7 @@ class ReservationServiceTest extends KernelTestCase
         // ASSERT
         $this->assertEmailCount(2); // Cliente + Admin
         $this->assertEmailAddressContains($emails[0], 'to', 'client@example.com');
-        $this->assertEmailAddressContains($emails[1], 'to', 'admin@atoll-tourisme.com');
+        $this->assertEmailAddressContains($emails[1], 'to', 'admin@example.com');
     }
 }
 ```

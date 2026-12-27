@@ -1,319 +1,319 @@
-# Claude Code Checklists - Atoll Tourisme
+# Checklists do Claude Code
 
-> Checklists to ensure code quality and security
+> Checklists para garantir a qualidade e a segurança do código
 
-## Overview
+## Visão geral
 
-This folder contains 4 essential checklists for the development workflow.
+Esta pasta contém 4 checklists essenciais para o workflow de desenvolvimento.
 
-**Total:** 4 checklists | ~3700 lines of detailed procedures
+**Total:** 4 checklists | ~3700 linhas de procedimentos detalhados
 
 ---
 
-## 📋 Checklist List
+## 📋 Lista de checklists
 
-### 1. `pre-commit.md` - Before each commit
-**Estimated time:** 2-5 minutes
+### 1. `pre-commit.md` - Antes de cada commit
+**Tempo estimado:** 2-5 minutos
 
-**Usage:** BEFORE each `git commit`
+**Uso:** ANTES de cada `git commit`
 
-**Automatic checks:**
-- ✅ Tests pass (unit + integration + Behat)
-- ✅ PHPStan level 10 (0 errors)
-- ✅ CS-Fixer (PER-CS 3.0 formatted code)
-- ✅ Hadolint (valid Dockerfile)
-- ✅ Coverage ≥ 80%
-- ✅ Conformant commit message (Conventional Commits)
+**Verificações automáticas:**
+- ✅ Testes passam (unitários + integração + Behat)
+- ✅ PHPStan nível 10 (0 erros)
+- ✅ CS-Fixer (código formatado em PER-CS 3.0)
+- ✅ Hadolint (Dockerfile válido)
+- ✅ Cobertura ≥ 80%
+- ✅ Mensagem de commit conforme (Conventional Commits)
 
-**Quick command:**
+**Comando rápido:**
 ```bash
 make pre-commit && git commit
 ```
 
-**Sections:**
-1. Automated tests
-2. Static analysis (PHPStan)
-3. Coding Standards (PHP CS Fixer)
+**Seções:**
+1. Testes automatizados
+2. Análise estática (PHPStan)
+3. Padrões de código (PHP CS Fixer)
 4. Docker (Hadolint)
-5. Test coverage
-6. Commit message (Conventional Commits)
-7. Documentation (if applicable)
-8. Security & GDPR (if personal data)
+5. Cobertura de testes
+6. Mensagem de commit (Conventional Commits)
+7. Documentação (se aplicável)
+8. Segurança e RGPD (se houver dados pessoais)
 
-**When to use:**
-- ✅ Before EVERY commit
-- ✅ Continuous validation
-- ✅ Avoid regressions
+**Quando usar:**
+- ✅ Antes de CADA commit
+- ✅ Validação contínua
+- ✅ Evitar regressões
 
-**Commit message examples:**
+**Exemplos de mensagens de commit:**
 ```bash
-✅ feat(reservation): add single supplement for 1 participant
-✅ fix(value-object): fix rounding in Money::multiply
-✅ refactor(reservation): extract PrixCalculatorService
-✅ test(reservation): add total price calculation tests
+✅ feat(reservation): adiciona suplemento single para 1 participante
+✅ fix(value-object): corrige o arredondamento em Money::multiply
+✅ refactor(reservation): extrai PrixCalculatorService
+✅ test(reservation): adiciona testes do cálculo do preço total
 
-❌ "update code"  (too vague)
-❌ "fix bug"      (which bug?)
-❌ "WIP"          (don't commit WIP)
+❌ "update code"  (muito vago)
+❌ "fix bug"      (qual bug?)
+❌ "WIP"          (não fazer commit de WIP)
 ```
 
 ---
 
-### 2. `new-feature.md` - New feature
-**Estimated time:** 2h30 (small) to 10h (large)
+### 2. `new-feature.md` - Nova funcionalidade
+**Tempo estimado:** 2h30 (pequena) a 10h (grande)
 
-**Usage:** Complete workflow to implement a new feature
+**Uso:** Workflow completo para implementar uma nova funcionalidade
 
-**TDD Phases:**
+**Fases TDD:**
 ```
-1. ANALYSIS (30 min)    → Template: .claude/templates/analysis.md
+1. ANÁLISE (30 min)     → Template: .claude/templates/analysis.md
 2. TDD RED (1h)         → Templates: test-*.md
 3. TDD GREEN (2h)       → Templates: service.md, value-object.md, etc.
-4. TDD REFACTOR (1h)    → SOLID principles
-5. VALIDATION (30 min)  → Pre-commit checklist
-6. PULL REQUEST         → PR template
+4. TDD REFACTOR (1h)    → Princípios SOLID
+5. VALIDAÇÃO (30 min)   → Checklist pre-commit
+6. PULL REQUEST         → Template de PR
 ```
 
-**Sections:**
-1. **Phase 1:** Pre-implementation analysis
-2. **Phase 2:** TDD RED (failing tests)
-3. **Phase 3:** TDD GREEN (minimal implementation)
-4. **Phase 4:** TDD REFACTOR (SOLID improvement)
-5. **Phase 5:** Final validation (quality + tests)
-6. **Phase 6:** Pull Request
+**Seções:**
+1. **Fase 1:** Análise pré-implementação
+2. **Fase 2:** TDD RED (testes que falham)
+3. **Fase 3:** TDD GREEN (implementação mínima)
+4. **Fase 4:** TDD REFACTOR (melhoria SOLID)
+5. **Fase 5:** Validação final (qualidade + testes)
+6. **Fase 6:** Pull Request
 
-**When to use:**
-- ✅ New business feature
-- ✅ New API endpoint
-- ✅ New use case
+**Quando usar:**
+- ✅ Nova funcionalidade de negócio
+- ✅ Novo endpoint de API
+- ✅ Novo caso de uso
 
-**Complete example:** "Paid options" feature
-- Analysis: 30 min
-- TDD RED: 1h (12 tests written)
-- TDD GREEN: 2h (implementation + DB migration)
-- TDD REFACTOR: 1h (Value Objects + services)
-- Validation: 30 min (PHPStan + coverage)
+**Exemplo completo:** funcionalidade "Opções pagas"
+- Análise: 30 min
+- TDD RED: 1h (12 testes escritos)
+- TDD GREEN: 2h (implementação + migração do banco)
+- TDD REFACTOR: 1h (Value Objects + serviços)
+- Validação: 30 min (PHPStan + cobertura)
 - **Total:** 5h
 
-**Time by size:**
-| Size | Files | Total time |
+**Tempo por tamanho:**
+| Tamanho | Arquivos | Tempo total |
 |--------|----------|-------------|
-| Small | 1 file | 2h30 |
-| Medium | 3-5 files | 5h |
-| Large | 10+ files | 10h |
+| Pequena | 1 arquivo | 2h30 |
+| Média | 3-5 arquivos | 5h |
+| Grande | 10+ arquivos | 10h |
 
 ---
 
-### 3. `refactoring.md` - Secure refactoring
-**Estimated time:** 30 min to 4h
+### 3. `refactoring.md` - Refactoring seguro
+**Tempo estimado:** 30 min a 4h
 
-**Usage:** Improve code without breaking behavior
+**Uso:** Melhorar o código sem quebrar o comportamento
 
-**Principle:** Safety net = Green tests
+**Princípio:** Rede de segurança = testes verdes
 
-**Phases:**
-1. **Preparation:** Stable state (green tests)
-2. **Analysis:** Identify code smells
-3. **Refactoring:** Baby steps
-4. **Patterns:** Apply refactoring patterns
-5. **Validation:** Tests always green + performance OK
-6. **Commit:** Refactoring documentation
+**Fases:**
+1. **Preparação:** Estado estável (testes verdes)
+2. **Análise:** Identificar os code smells
+3. **Refactoring:** Passos pequenos
+4. **Patterns:** Aplicar padrões de refactoring
+5. **Validação:** Testes sempre verdes + desempenho OK
+6. **Commit:** Documentação do refactoring
 
-**Detected code smells:**
-- ❌ Method too long (> 20 lines)
-- ❌ Duplication (DRY violation)
-- ❌ High cyclomatic complexity (> 5)
+**Code smells detectados:**
+- ❌ Método longo demais (> 20 linhas)
+- ❌ Duplicação (violação de DRY)
+- ❌ Complexidade ciclomática alta (> 5)
 - ❌ Primitive Obsession
 - ❌ God Class (> 300 lines)
 
-**Refactoring patterns:**
+**Padrões de refactoring:**
 1. Extract Method
 2. Extract Class
 3. Replace Conditional with Polymorphism
 4. Introduce Parameter Object
 5. Replace Magic Number with Constant
 
-**When to use:**
-- ✅ Complex code to simplify
-- ✅ Detected duplication
-- ✅ SOLID violation
-- ✅ Reduce technical debt
+**Quando usar:**
+- ✅ Código complexo a simplificar
+- ✅ Duplicação detectada
+- ✅ Violação de SOLID
+- ✅ Reduzir a dívida técnica
 
-**Golden rule:** One change at a time + green tests
+**Regra de ouro:** uma mudança de cada vez + testes verdes
 
 **Workflow:**
 ```bash
-# 1. Stable state
-git commit -m "chore: stable state before refactoring"
+# 1. Estado estável
+git commit -m "chore: estado estável antes do refactoring"
 
-# 2. Small change
+# 2. Pequena mudança
 vim src/Service/ReservationService.php
-# Rename variable
+# Renomear variável
 
-# 3. Tests
-make test  # ✅ Green
+# 3. Testes
+make test  # ✅ Verde
 
 # 4. Commit
-git commit -m "refactor: rename data variable"
+git commit -m "refactor: renomeia a variável data"
 
-# 5. Repeat (baby steps)
+# 5. Repetir (passos pequenos)
 ```
 
 ---
 
-### 4. `security-rgpd.md` - Security & GDPR
-**Estimated time:** 1-2h (complete audit)
+### 4. `security-rgpd.md` - Segurança e RGPD
+**Tempo estimado:** 1-2h (auditoria completa)
 
-**Usage:** Before each release + every 3 months
+**Uso:** Antes de cada release + a cada 3 meses
 
-**Sections:**
+**Seções:**
 
-#### Security (11 points)
-1. Personal data protection (DB encryption)
-2. User input validation
-3. CSRF protection
-4. XSS protection
-5. SQL Injection protection
+#### Segurança (11 pontos)
+1. Proteção de dados pessoais (criptografia no banco)
+2. Validação das entradas do usuário
+3. Proteção CSRF
+4. Proteção XSS
+5. Proteção contra SQL Injection
 6. Security Headers (CSP, HSTS, etc.)
-7. Authentication & Authorization
-8. Security tests
+7. Autenticação e autorização
+8. Testes de segurança
 
-#### GDPR (4 points)
-8. Consent & Rights
-9. Right to be forgotten (anonymization)
-10. Data portability (JSON export)
-11. Retention period (automatic cleanup)
-12. Audit & Traceability (logs)
+#### RGPD (4 pontos)
+8. Consentimento e direitos
+9. Direito ao esquecimento (anonimização)
+10. Portabilidade dos dados (exportação JSON)
+11. Prazo de retenção (limpeza automática)
+12. Auditoria e rastreabilidade (logs)
 
-**Final checklist:**
+**Checklist final:**
 
-**Security:**
-- [ ] Sensitive data encrypted (`doctrine-encrypt-bundle`)
-- [ ] Strict input validation (Symfony Forms + Constraints)
-- [ ] CSRF enabled
-- [ ] XSS protection (Twig autoescape)
-- [ ] SQL Injection impossible (Doctrine ORM)
+**Segurança:**
+- [ ] Dados sensíveis criptografados (`doctrine-encrypt-bundle`)
+- [ ] Validação estrita das entradas (Symfony Forms + Constraints)
+- [ ] CSRF ativado
+- [ ] Proteção XSS (autoescape do Twig)
+- [ ] SQL Injection impossível (Doctrine ORM)
 - [ ] Security headers (CSP, HSTS, X-Frame-Options)
-- [ ] HTTPS enforced
-- [ ] Hashed passwords (Bcrypt/Argon2)
-- [ ] Rate limiting on login
-- [ ] No committed secrets
+- [ ] HTTPS obrigatório
+- [ ] Senhas com hash (Argon2id)
+- [ ] Rate limiting no login
+- [ ] Nenhum segredo commitado
 
-**GDPR:**
-- [ ] Published privacy policy
-- [ ] Explicit consent (checkbox)
-- [ ] Consent traceability (date, IP)
-- [ ] Right to be forgotten implemented (CLI command)
-- [ ] Data portability (JSON export)
-- [ ] Defined retention period (max 3 years)
-- [ ] Automatic cleanup (cron)
-- [ ] Sensitive action logs
-- [ ] Personal data encryption
-- [ ] Documented breach procedure
+**RGPD:**
+- [ ] Política de privacidade publicada
+- [ ] Consentimento explícito (checkbox)
+- [ ] Rastreabilidade do consentimento (data, IP)
+- [ ] Direito ao esquecimento implementado (comando CLI)
+- [ ] Portabilidade dos dados (exportação JSON)
+- [ ] Prazo de retenção definido (máx. 3 anos)
+- [ ] Limpeza automática (cron)
+- [ ] Logs de ações sensíveis
+- [ ] Criptografia dos dados pessoais
+- [ ] Procedimento em caso de violação documentado
 
-**When to use:**
-- ✅ Before major release
-- ✅ Quarterly audit (every 3 months)
-- ✅ After security incident
-- ✅ New data collection
+**Quando usar:**
+- ✅ Antes de uma release importante
+- ✅ Auditoria trimestral (a cada 3 meses)
+- ✅ Após um incidente de segurança
+- ✅ Nova coleta de dados
 
-**Audit commands:**
+**Comandos de auditoria:**
 ```bash
-# Composer vulnerabilities
+# Vulnerabilidades do Composer
 composer audit
 
 # Symfony security checker
 symfony security:check
 
-# Check DB encryption
-docker compose exec db mysql -u root -p atoll
+# Verificar a criptografia no banco
+docker compose exec db mysql -u root -p acme
 SELECT nom FROM participant LIMIT 1;
-# Expected: "enc:def502000..." (encrypted)
+# Esperado: "enc:def502000..." (criptografado)
 
-# Test security headers
-curl -I https://atoll-tourisme.com
-# Expected: CSP, HSTS, X-Frame-Options, etc.
+# Testar os headers de segurança
+curl -I https://example.com
+# Esperado: CSP, HSTS, X-Frame-Options, etc.
 ```
 
 ---
 
-## 🎯 Recommended Workflow
+## 🎯 Workflow recomendado
 
-### Daily Development
+### Desenvolvimento diário
 
 ```bash
-# 1. New feature
-# Use: new-feature.md
+# 1. Nova funcionalidade
+# Usar: new-feature.md
 
-# 2. Before each commit
-# Use: pre-commit.md
+# 2. Antes de cada commit
+# Usar: pre-commit.md
 make pre-commit && git commit
 
-# 3. Refactoring if needed
-# Use: refactoring.md
+# 3. Refactoring se necessário
+# Usar: refactoring.md
 
-# 4. Security/GDPR audit (quarterly)
-# Use: security-rgpd.md
+# 4. Auditoria de segurança/RGPD (trimestral)
+# Usar: security-rgpd.md
 ```
 
-### Complete Feature Workflow
+### Workflow completo de uma funcionalidade
 
 ```bash
-# Step 1: Analysis (new-feature.md phase 1)
+# Step 1: Análise (new-feature.md fase 1)
 vim docs/analysis/2025-01-15-feature.md
 
-# Step 2: TDD RED (new-feature.md phase 2)
+# Step 2: TDD RED (new-feature.md fase 2)
 vim tests/Unit/Service/MyServiceTest.php
-make test  # ❌ Failed (expected)
+make test  # ❌ Failed (esperado)
 
-# Step 3: TDD GREEN (new-feature.md phase 3)
+# Step 3: TDD GREEN (new-feature.md fase 3)
 vim src/Service/MyService.php
 make test  # ✅ Passed
 
-# Step 4: TDD REFACTOR (new-feature.md phase 4 + refactoring.md)
-# Improve code (SOLID, DRY)
-make test  # ✅ Still passed
+# Step 4: TDD REFACTOR (new-feature.md fase 4 + refactoring.md)
+# Melhorar o código (SOLID, DRY)
+make test  # ✅ Continua passando
 
 # Step 5: Pre-commit (pre-commit.md)
-make pre-commit  # ✅ All OK
-git commit -m "feat(service): add MyService"
+make pre-commit  # ✅ Tudo OK
+git commit -m "feat(service): adiciona MyService"
 
 # Step 6: PR
 git push origin feature/my-feature
-# Create PR
+# Criar a PR
 ```
 
 ---
 
-## 📚 Cross-references
+## 📚 Referências cruzadas
 
-### Associated Templates
+### Templates associados
 `.claude/templates/`:
-- `analysis.md` → Used in `new-feature.md` phase 1
-- `test-*.md` → Used in `new-feature.md` phases 2-3
-- `service.md`, `value-object.md`, etc. → Used in `new-feature.md` phase 3
+- `analysis.md` → Usado em `new-feature.md` fase 1
+- `test-*.md` → Usados em `new-feature.md` fases 2-3
+- `service.md`, `value-object.md`, etc. → Usados em `new-feature.md` fase 3
 
-### Associated Rules
-`.claude/rules/`:
-- `01-architecture-ddd.md` → DDD Architecture
-- `03-coding-standards.md` → Code standards
-- `04-testing-tdd.md` → TDD strategy
-- `07-security-rgpd.md` → Security and GDPR
+### Regras associadas
+`.claude/references/symfony/`:
+- `architecture.md` → Arquitetura DDD
+- `coding-standards.md` → Padrões de código
+- `testing.md` → Estratégia TDD
+- `security.md` → Segurança e RGPD
 
 ---
 
-## 💡 Usage Tips
+## 💡 Dicas de uso
 
-### 1. Pre-commit: Automation
+### 1. Pre-commit: Automação
 
-Create a Git hook:
+Criar um hook Git:
 ```bash
 # .git/hooks/pre-commit
 #!/bin/bash
 make pre-commit || exit 1
 ```
 
-Or use Husky (npm):
+Ou usar o Husky (npm):
 ```json
 // package.json
 {
@@ -325,105 +325,105 @@ Or use Husky (npm):
 }
 ```
 
-### 2. New-feature: TDD Compliance
+### 2. New-feature: Respeitar o TDD
 
-**DO NOT** code before tests:
+**NÃO** programar antes dos testes:
 ```bash
-# ❌ BAD
-vim src/Service/MyService.php  # Code first
-vim tests/Unit/Service/MyServiceTest.php  # Tests after
+# ❌ RUIM
+vim src/Service/MyService.php  # Código primeiro
+vim tests/Unit/Service/MyServiceTest.php  # Testes depois
 
-# ✅ GOOD
-vim tests/Unit/Service/MyServiceTest.php  # Tests first (RED)
+# ✅ BOM
+vim tests/Unit/Service/MyServiceTest.php  # Testes primeiro (RED)
 make test  # ❌ Failed
-vim src/Service/MyService.php  # Code after (GREEN)
+vim src/Service/MyService.php  # Código depois (GREEN)
 make test  # ✅ Passed
 ```
 
-### 3. Refactoring: Baby Steps
+### 3. Refactoring: Passos pequenos
 
-**DO NOT** refactor everything at once:
+**NÃO** refatorar tudo de uma vez:
 ```bash
-# ❌ BAD (Big Bang)
-# 3 days of refactoring
-git commit -m "refactor: improve everything"  # 50 files
+# ❌ RUIM (Big Bang)
+# 3 dias de refactoring
+git commit -m "refactor: melhora tudo"  # 50 arquivos
 
-# ✅ GOOD (Baby Steps)
-git commit -m "refactor: rename variable"  # 1 file
-git commit -m "refactor: extract method"   # 1 file
-git commit -m "refactor: move class"       # 2 files
+# ✅ BOM (passos pequenos)
+git commit -m "refactor: renomeia variável"  # 1 arquivo
+git commit -m "refactor: extrai método"      # 1 arquivo
+git commit -m "refactor: move classe"        # 2 arquivos
 ```
 
-### 4. Security-GDPR: Automation
+### 4. Segurança-RGPD: Automação
 
-Create a cron for GDPR cleanup:
+Criar um cron para a limpeza RGPD:
 ```bash
 # crontab -e
-# GDPR cleanup every day at 2am
+# Limpeza RGPD todos os dias às 2h
 0 2 * * * cd /path/to/project && docker compose exec php bin/console app:gdpr:cleanup
 ```
 
 ---
 
-## 📊 Statistics
+## 📊 Estatísticas
 
-| Checklist | Lines | Estimated time | Frequency |
+| Checklist | Linhas | Tempo estimado | Frequência |
 |-----------|--------|--------------|-----------|
-| pre-commit.md | 527 | 2-5 min | Each commit |
-| new-feature.md | 765 | 2h30-10h | Each feature |
-| refactoring.md | 975 | 30min-4h | As needed |
-| security-rgpd.md | 920 | 1-2h | Quarterly |
+| pre-commit.md | 527 | 2-5 min | Cada commit |
+| new-feature.md | 765 | 2h30-10h | Cada funcionalidade |
+| refactoring.md | 975 | 30min-4h | Conforme necessário |
+| security-rgpd.md | 920 | 1-2h | Trimestral |
 
-**Total:** ~3700 lines of detailed procedures
-
----
-
-## ⚠️ Points of Attention
-
-### NEVER
-- ❌ Commit without validated `pre-commit.md`
-- ❌ Feature without analysis (`new-feature.md` phase 1)
-- ❌ Refactoring without green tests
-- ❌ Release without security/GDPR audit
-
-### ALWAYS
-- ✅ Run tests before commit
-- ✅ PHPStan level 10 without errors
-- ✅ Coverage ≥ 80%
-- ✅ Conformant commit message (Conventional Commits)
+**Total:** ~3700 linhas de procedimentos detalhados
 
 ---
 
-## 🚀 Makefile Shortcuts
+## ⚠️ Pontos de atenção
 
-Add to `Makefile`:
+### NUNCA
+- ❌ Commit sem o `pre-commit.md` validado
+- ❌ Funcionalidade sem análise (`new-feature.md` fase 1)
+- ❌ Refactoring sem testes verdes
+- ❌ Release sem auditoria de segurança/RGPD
+
+### SEMPRE
+- ✅ Executar os testes antes do commit
+- ✅ PHPStan nível 10 sem erros
+- ✅ Cobertura ≥ 80%
+- ✅ Mensagem de commit conforme (Conventional Commits)
+
+---
+
+## 🚀 Atalhos do Makefile
+
+Adicionar ao `Makefile`:
 
 ```makefile
 .PHONY: pre-commit
-pre-commit: ## Pre-commit checklist
-	@echo "🔍 Pre-commit validation..."
+pre-commit: ## Checklist pre-commit
+	@echo "🔍 Validação pre-commit..."
 	@$(MAKE) phpstan
 	@$(MAKE) cs-fix
 	@$(MAKE) test
 	@$(MAKE) test-coverage
-	@echo "✅ Ready to commit!"
+	@echo "✅ Pronto para o commit!"
 
 .PHONY: security-audit
-security-audit: ## Security/GDPR audit
-	@echo "🔒 Security audit..."
+security-audit: ## Auditoria de segurança/RGPD
+	@echo "🔒 Auditoria de segurança..."
 	composer audit
 	symfony security:check
-	@echo "📋 See checklist: .claude/checklists/security-rgpd.md"
+	@echo "📋 Ver checklist: .claude/checklists/security-rgpd.md"
 ```
 
-Usage:
+Uso:
 ```bash
-make pre-commit       # Before each commit
-make security-audit   # Quarterly security audit
+make pre-commit       # Antes de cada commit
+make security-audit   # Auditoria de segurança trimestral
 ```
 
 ---
 
-**Last update:** 2025-11-26
-**Responsible:** Lead Dev
-**Review frequency:** Monthly
+**Última atualização:** 2025-11-26
+**Responsável:** Lead Dev
+**Frequência de revisão:** Mensal

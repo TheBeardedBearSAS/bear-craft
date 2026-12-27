@@ -45,12 +45,12 @@ npx expo install expo-router react-native-safe-area-context react-native-screens
 
 ```
 app/
-├── _layout.tsx              # Root layout
-├── index.tsx                # Home screen (/)
-├── about.tsx                # About screen (/about)
-├── profile.tsx              # Profile screen (/profile)
+├── _layout.tsx              # Layout raíz
+├── index.tsx                # Pantalla principal (/)
+├── about.tsx                # Pantalla Acerca de (/about)
+├── profile.tsx              # Pantalla de perfil (/profile)
 └── article/
-    └── [id].tsx            # Dynamic route (/article/123)
+    └── [id].tsx            # Ruta dinámica (/article/123)
 ```
 
 ### Layout Raíz
@@ -94,10 +94,10 @@ export default function RootLayout() {
 app/
 ├── _layout.tsx
 └── (tabs)/
-    ├── _layout.tsx          # Tabs layout
-    ├── index.tsx            # Home tab
-    ├── explore.tsx          # Explore tab
-    └── profile.tsx          # Profile tab
+    ├── _layout.tsx          # Layout de las pestañas
+    ├── index.tsx            # Pestaña Inicio
+    ├── explore.tsx          # Pestaña Explorar
+    └── profile.tsx          # Pestaña Perfil
 ```
 
 ```typescript
@@ -152,7 +152,7 @@ app/
 ├── _layout.tsx
 ├── (tabs)/
 └── (auth)/
-    ├── _layout.tsx          # Auth layout
+    ├── _layout.tsx          # Layout de autenticación
     ├── login.tsx            # /login
     └── register.tsx         # /register
 ```
@@ -204,7 +204,7 @@ export default function ArticleScreen() {
   );
 }
 
-// Navigate: router.push('/article/123')
+// Navegar: router.push('/article/123')
 // URL: /article/123
 ```
 
@@ -223,7 +223,7 @@ export default function PostScreen() {
   return <Text>User {userId}, Post {postId}</Text>;
 }
 
-// Navigate: router.push('/user/42/post/100')
+// Navegar: router.push('/user/42/post/100')
 // URL: /user/42/post/100
 ```
 
@@ -242,7 +242,7 @@ export default function BlogScreen() {
   return <Text>{path}</Text>;
 }
 
-// Navigate: router.push('/blog/2024/01/my-article')
+// Navegar: router.push('/blog/2024/01/my-article')
 // URL: /blog/2024/01/my-article
 ```
 
@@ -255,23 +255,23 @@ export default function BlogScreen() {
 ```typescript
 import { router } from 'expo-router';
 
-// Push (add to stack)
+// Push (añadir a la pila)
 router.push('/article/123');
 
-// Replace (replace current screen)
+// Replace (sustituir la pantalla actual)
 router.replace('/login');
 
-// Go back
+// Volver atrás
 router.back();
 
-// Can go back?
+// ¿Se puede volver atrás?
 if (router.canGoBack()) {
   router.back();
 } else {
   router.replace('/');
 }
 
-// Navigate with params
+// Navegar con parámetros
 router.push({
   pathname: '/article/[id]',
   params: { id: '123', source: 'home' },
@@ -361,7 +361,7 @@ export default function ArticleScreen() {
   const params = useLocalSearchParams<{ id: string }>();
   const globalParams = useGlobalSearchParams();
 
-  // Both work:
+  // Ambos funcionan:
   // myapp://article/123
   // https://myapp.com/article/123
 
@@ -398,7 +398,7 @@ export default function ModalScreen() {
   );
 }
 
-// Open modal
+// Abrir el modal
 router.push('/modal');
 ```
 
@@ -414,7 +414,7 @@ import { useAuthStore } from '@/stores/auth.store';
 export default function RootLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  // Redirect to login if not authenticated
+  // Redirigir al login si no hay sesión
   if (!isAuthenticated) {
     return <Redirect href="/(auth)/login" />;
   }
@@ -426,7 +426,7 @@ export default function RootLayout() {
   );
 }
 
-// Or per-screen protection
+// O protección por pantalla
 // app/profile.tsx
 export default function ProfileScreen() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -456,7 +456,7 @@ export type RootStackParamList = {
 // Usage
 import { router } from 'expo-router';
 
-// Type-safe navigation
+// Navegación con tipado seguro
 const navigateToArticle = (id: string) => {
   router.push({
     pathname: '/article/[id]',
@@ -478,8 +478,8 @@ app/
     ├── _layout.tsx
     ├── home/
     │   ├── _layout.tsx
-    │   ├── index.tsx        # Home list
-    │   └── [id].tsx         # Home detail
+    │   ├── index.tsx        # Lista de inicio
+    │   └── [id].tsx         # Detalle de inicio
     └── profile/
         ├── _layout.tsx
         ├── index.tsx        # Profile
@@ -489,7 +489,7 @@ app/
 ### 2. Navegación por Cajón
 
 ```typescript
-// Use expo-router with react-navigation drawer
+// Usar expo-router con el drawer de react-navigation
 import { Drawer } from 'expo-router/drawer';
 
 export default function DrawerLayout() {
@@ -519,12 +519,12 @@ app/
 ## Opciones de Pantalla
 
 ```typescript
-// Per-screen options
+// Opciones por pantalla
 export default function ArticleScreen() {
   return <View />;
 }
 
-// Export options
+// Exportar las opciones
 export const options = {
   title: 'Article',
   headerShown: true,
@@ -532,7 +532,7 @@ export const options = {
   headerBackTitle: 'Back',
 };
 
-// Or use useNavigation
+// O usar useNavigation
 const ArticleScreen = () => {
   const navigation = useNavigation();
 
@@ -572,9 +572,9 @@ app/
 
 ```
 app/
-├── (public)/        # Public routes
-├── (protected)/     # Protected routes
-└── (modal)/         # Modal screens
+├── (public)/        # Rutas públicas
+├── (protected)/     # Rutas protegidas
+└── (modal)/         # Pantallas modales
 ```
 
 ### 3. Tipar Todos los Parámetros
@@ -611,6 +611,8 @@ cd ios && pod install
 // navigation/AppNavigator.tsx
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { HomeScreen } from '../screens/HomeScreen';
+import { DetailScreen } from '../screens/DetailScreen';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -645,6 +647,10 @@ export function AppNavigator() {
 ### Navegar desde una pantalla
 
 ```typescript
+// screens/HomeScreen.tsx
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../navigation/AppNavigator';
+
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: Props) {
@@ -664,7 +670,15 @@ export function HomeScreen({ navigation }: Props) {
 ### Bottom Tab Navigator
 
 ```typescript
+// navigation/TabNavigator.tsx
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import Ionicons from '@react-native-vector-icons/ionicons';
+
+export type TabParamList = {
+  Home: undefined;
+  Search: undefined;
+  Profile: undefined;
+};
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
@@ -674,11 +688,14 @@ export function TabNavigator() {
       screenOptions={({ route }) => ({
         tabBarIcon: ({ color, size }) => {
           const icons: Record<string, React.ComponentProps<typeof Ionicons>['name']> = {
-            Home: 'home', Search: 'search', Profile: 'person',
+            Home: 'home',
+            Search: 'search',
+            Profile: 'person',
           };
           return <Ionicons name={icons[route.name]} size={size} color={color as string} />;
         },
         tabBarActiveTintColor: '#007AFF',
+        tabBarInactiveTintColor: 'gray',
         headerShown: false,
       })}
     >
@@ -693,6 +710,7 @@ export function TabNavigator() {
 ### Drawer Navigator
 
 ```typescript
+// navigation/DrawerNavigator.tsx
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -702,7 +720,13 @@ export function DrawerNavigator() {
   return (
     // GestureHandlerRootView es obligatorio para el Drawer
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <Drawer.Navigator initialRouteName="Home">
+      <Drawer.Navigator
+        initialRouteName="Home"
+        screenOptions={{
+          drawerStyle: { backgroundColor: '#f9f9f9', width: 240 },
+          drawerActiveTintColor: '#007AFF',
+        }}
+      >
         <Drawer.Screen name="Home" component={HomeScreen} options={{ title: 'Inicio' }} />
         <Drawer.Screen name="Settings" component={SettingsScreen} options={{ title: 'Ajustes' }} />
       </Drawer.Navigator>

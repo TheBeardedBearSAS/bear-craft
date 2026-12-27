@@ -43,7 +43,7 @@ L'utilisation des outils de qualité est **OBLIGATOIRE** pour garantir un code m
 ### Configuration phpstan.neon
 
 ```neon
-# phpstan.neon - Configuration stricte pour Atoll Tourisme
+# phpstan.neon - Configuration stricte pour Acme Travel
 
 parameters:
     # ✅ OBLIGATOIRE: Niveau maximum

@@ -377,7 +377,7 @@ Content-Security-Policy:
 ### Server Configuration
 
 ```nginx
-# nginx.conf — X-XSS-Protection est déprécié ; s'appuyer sur CSP Level 3
+# nginx.conf — X-XSS-Protection is deprecated; rely on CSP Level 3
 sub_filter_once off;
 sub_filter CSP_NONCE $request_id;
 add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'nonce-$request_id'; style-src 'self' 'nonce-$request_id'; frame-ancestors 'none'; upgrade-insecure-requests;" always;

@@ -63,7 +63,8 @@ claudeCode:
   # de 2.1.321 et les contournements permissions Bash/sandbox de 2.1.323 et 2.1.325 (sans GHSA publié).
   # Relevé 2.1.260 → 2.1.321 le 2026-11-10, puis 2.1.321 → 2.1.325 à l'audit d'alignement du 2026-11-16,
   # puis 2.1.325 → 2.1.353 le 2026-12-21 (durcissements sans GHSA : find -prune -delete, xargs vs Bash(rm *), sandbox).
-  minimum: '2.1.353'
+  # Ramené à 2.1.352 le 2026-12-27 : version du canal `stable`, que 2.1.353 excluait sans avis de sécurité à l'appui.
+  minimum: '2.1.352'
   recommended: '2.1.353'
   testedUpTo: '2.1.353'
   # Génération courante (2026-11) : Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (audit d'alignement 2026-11-10).

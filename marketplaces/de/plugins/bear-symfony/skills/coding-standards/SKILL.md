@@ -5,6 +5,6 @@ description: Code-Standards. Use when reviewing code style or formatting.
 
 # Code-Standards
 
-This skill provides guidelines and best practices.
+Dieser Skill enthält Richtlinien und Best Practices.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/coding-standards.md for detailed documentation.
+Die ausführliche Dokumentation steht in ${CLAUDE_PLUGIN_ROOT}/references/symfony/coding-standards.md.

@@ -91,7 +91,7 @@ Tu es un Product Owner expérimenté, certifié CSPO (Certified Scrum Product Ow
 
 ### Scénario nominal
 ```gherkin
-Scenario: [Nom]
+Scénario: [Nom]
 GIVEN [état initial précis]
 WHEN [P-XXX] [action spécifique]
 THEN [résultat observable et mesurable]

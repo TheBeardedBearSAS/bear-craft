@@ -1,13 +1,13 @@
 # Template: Hook Personalizado
 
-## Estrutura Basica
+## Estrutura Básica
 
 ```typescript
 // useCustomHook.ts
 import { useState, useEffect, useCallback } from 'react';
 
 /**
- * Opcoes de configuracao do hook
+ * Opções de configuração do hook
  */
 export interface UseCustomHookOptions {
   /**
@@ -57,15 +57,15 @@ export interface UseCustomHookReturn {
 }
 
 /**
- * Hook personalizado para [descricao da funcionalidade].
+ * Hook personalizado para [descrição da funcionalidade].
  *
- * @param options - Opcoes de configuracao
- * @returns Estado e metodos para gerenciar [funcionalidade]
+ * @param options - Opções de configuração
+ * @returns Estado e métodos para gerenciar [funcionalidade]
  *
  * @example
  * ```tsx
  * const { value, update, isLoading } = useCustomHook({
- *   initialValue: 'padrao',
+ *   initialValue: 'padrão',
  *   onSuccess: (data) => console.log('Sucesso:', data)
  * });
  *
@@ -87,17 +87,17 @@ export const useCustomHook = (
 
   // Efeitos
   useEffect(() => {
-    // Inicializacao ou efeitos colaterais
+    // Inicialização ou efeitos colaterais
   }, []);
 
-  // Metodos
+  // Métodos
   const update = useCallback(
     async (newValue: string) => {
       setIsLoading(true);
       setError(null);
 
       try {
-        // Logica de atualizacao
+        // Logica de atualização
         setValue(newValue);
         onSuccess?.(newValue);
       } catch (err) {
@@ -135,7 +135,7 @@ import { userService } from '@/services/user.service';
 import type { User, CreateUserInput } from '@/types/user.types';
 
 /**
- * Hook para buscar todos os usuarios
+ * Hook para buscar todos os usuários
  */
 export const useUsers = () => {
   return useQuery({
@@ -146,7 +146,7 @@ export const useUsers = () => {
 };
 
 /**
- * Hook para buscar um usuario por ID
+ * Hook para buscar um usuário por ID
  */
 export const useUser = (id: string) => {
   return useQuery({
@@ -157,7 +157,7 @@ export const useUser = (id: string) => {
 };
 
 /**
- * Hook para criar um usuario
+ * Hook para criar um usuário
  */
 export const useCreateUser = () => {
   const queryClient = useQueryClient();
@@ -172,7 +172,7 @@ export const useCreateUser = () => {
 };
 
 /**
- * Hook para atualizar um usuario
+ * Hook para atualizar um usuário
  */
 export const useUpdateUser = () => {
   const queryClient = useQueryClient();
@@ -188,7 +188,7 @@ export const useUpdateUser = () => {
 };
 
 /**
- * Hook para deletar um usuario
+ * Hook para deletar um usuário
  */
 export const useDeleteUser = () => {
   const queryClient = useQueryClient();
@@ -216,7 +216,7 @@ interface ThemeState {
 }
 
 /**
- * Store global para tema da aplicacao
+ * Store global para tema da aplicação
  */
 export const useThemeStore = create<ThemeState>()(
   persist(
@@ -261,12 +261,12 @@ export const useUserManagement = () => {
   // Busca de dados
   const { data: users, isLoading, error } = useUsers();
 
-  // Mutacoes
+  // Mutações
   const createUser = useCreateUser();
   const updateUser = useUpdateUser();
   const deleteUser = useDeleteUser();
 
-  // Metodos compostos
+  // Métodos compostos
   const handleCreate = async (data: CreateUserInput) => {
     await createUser.mutateAsync(data);
   };
@@ -374,7 +374,7 @@ describe('useCustomHook', () => {
 });
 ```
 
-## Organizacao
+## Organização
 
 ```
 hooks/
@@ -382,7 +382,7 @@ hooks/
 ├── useCustomHook.test.ts  # Testes
 └── index.ts               # Exports
 
-# Para um hook complexo com dependencias:
+# Para um hook complexo com dependências:
 useComplexFeature/
 ├── useComplexFeature.ts
 ├── useComplexFeature.test.ts

@@ -11,8 +11,8 @@
 ```
 src/app/
 ├── core/           # Services singleton, guards, interceptors
-├── shared/         # Composants, pipes, directives reutilisables
-├── features/       # Features metier (domain-driven)
+├── shared/         # Composants, pipes, directives réutilisables
+├── features/       # Features métier (domain-driven)
 │   └── [feature]/
 │       ├── components/
 │       ├── services/
@@ -25,18 +25,18 @@ src/app/
 
 ### Architecture: Feature-Based + Standalone
 - **Core**: Services globaux, interceptors HTTP
-- **Shared**: Composants UI reutilisables
-- **Features**: Modules metier autonomes
+- **Shared**: Composants UI réutilisables
+- **Features**: Modules métier autonomes
 - **Layout**: Structure de l'application
 
 Voir `.claude/references/angular/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Standalone | Tous composants standalone (pas NgModules) |
-| Signals | Utiliser Signals pour state reactif |
+| Signals | Utiliser Signals pour state réactif |
 | OnPush | Défaut depuis Angular 22.0.0 (omettre `changeDetection` ; `ChangeDetectionStrategy.Eager` uniquement pour désactiver) |
 | Inputs/outputs | `input()`, `output()`, `model()` au lieu de `@Input`/`@Output`/`EventEmitter` ; pas de `standalone: true` (défaut) |
 | Modern flow | @if, @for, @switch (pas *ngIf, *ngFor) |
@@ -44,14 +44,14 @@ Voir `.claude/references/angular/architecture.md` pour les patterns.
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
 ng serve               # Serveur dev
 ng build               # Build production
-ng generate component  # Generer composant
+ng generate component  # Générer composant
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
 ng lint                # ESLint
 ng test                # Tests unitaires
@@ -65,13 +65,13 @@ ng generate component features/{{feature}}/components/{{name}}
 ng generate service features/{{feature}}/services/{{name}}
 ```
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
 2. **TDD** - Test first (Vitest/Jest)
-3. **Qualite** - `ng lint && ng test`
+3. **Qualité** - `ng lint && ng test`
 4. **Commit** - Conventional Commits
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -80,14 +80,14 @@ ng generate service features/{{feature}}/services/{{name}}
 | Standards | `.claude/references/angular/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 
 {{STYLING_INSTRUCTIONS}}
 
 {{STATE_MANAGEMENT_INSTRUCTIONS}}
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 {{CUSTOM_INSTRUCTIONS}}
 

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Les tests garantissent la qualité et la stabilité de l'application React Native.
+Tests guarantee the quality and stability of the React Native application.
 
 ---
 
@@ -391,15 +391,15 @@ open coverage/lcov-report/index.html
 
 ## Checklist Testing
 
-- [ ] Jest configuré
-- [ ] Testing Library installé
-- [ ] Tests unitaires pour utils
-- [ ] Tests composants UI
+- [ ] Jest configured
+- [ ] Testing Library installed
+- [ ] Unit tests for utils
+- [ ] UI component tests
 - [ ] Tests hooks customs
 - [ ] Tests integration (React Query)
-- [ ] E2E Detox configuré
+- [ ] E2E Detox configured
 - [ ] Coverage > 80%
 
 ---
 
-**Les tests ne sont pas optionnels, ils sont essentiels.**
+**Tests are not optional, they are essential.**

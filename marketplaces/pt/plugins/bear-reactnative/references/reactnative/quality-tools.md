@@ -1,4 +1,4 @@
-# Quality Tools - ESLint, TypeScript, Prettier
+# Ferramentas de qualidade - ESLint, TypeScript, Prettier
 
 ## Configuração ESLint
 
@@ -107,14 +107,14 @@ npx lint-staged
 
 ---
 
-## Checklist Quality Tools
+## Checklist de ferramentas de qualidade
 
 - [ ] ESLint configurado e 0 erros
 - [ ] Prettier auto-format ativado
-- [ ] TypeScript strict mode
+- [ ] Modo strict do TypeScript
 - [ ] Husky pre-commit hooks
 - [ ] Scripts npm para lint/format
-- [ ] CI/CD checks quality
+- [ ] O CI/CD verifica a qualidade
 
 ---
 

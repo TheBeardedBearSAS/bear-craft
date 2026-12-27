@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# PreToolUse(Bash) : bloque les commandes système destructrices.
-#   - rm récursif + forcé : BLOCK_RM_RF=dangerous (défaut) ne bloque que les cibles
-#     critiques (/, ~, $HOME, ., .., *, dossiers système) ; BLOCK_RM_RF=all bloque tout
-#     rm -rf (utilisé par le dépôt bear-craft lui-même)
-#   - mkfs, dd of=/dev/<disque>, redirection vers un disque, fork bomb
+# PreToolUse(Bash): blocks destructive system commands.
+#   - recursive + forced rm: BLOCK_RM_RF=dangerous (default) only blocks critical
+#     targets (/, ~, $HOME, ., .., *, system directories); BLOCK_RM_RF=all blocks every
+#     rm -rf (used by the bear-craft repository itself)
+#   - mkfs, dd of=/dev/<disk>, redirection to a disk, fork bomb
 #   - sudo / su / doas, chmod 777, chown -R /
-#   - lecture de secrets (cat/less/head/… sur .env, clés, credentials)
-# Les commandes ne sont reconnues qu'en position de commande (début de segment, après
-# sudo/xargs/env/VAR=…, ou find -exec) et les corps de heredoc sont ignorés : `docker run
-# --rm … chown -R`, `grep -r mkfs`, un message de commit ou `2>/dev/null` ne déclenchent rien.
+#   - reading secrets (cat/less/head/… on .env, keys, credentials)
+# Commands are only recognized in command position (start of a segment, after
+# sudo/xargs/env/VAR=…, or find -exec) and heredoc bodies are ignored: `docker run
+# --rm … chown -R`, `grep -r mkfs`, a commit message or `2>/dev/null` trigger nothing.
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"
@@ -21,10 +21,10 @@ CMD=$(hook_get tool_input.command)
 MODE=${BLOCK_RM_RF:-dangerous}
 TEXT=$(printf '%s\n' "$CMD" | hook_strip_heredocs | hook_shell_segments)
 
-# Fork bomb `f(){ f|f& }` (f = `:` ou un nom) sur le texte non découpé : texte cité-donnée
-# masqué, texte cité-code (sh -c '…', eval "…") conservé.
+# Fork bomb `f(){ f|f& }` (f = `:` or a name) on the unsplit text: quoted data is
+# masked, quoted code (sh -c '…', eval "…") is kept.
 FLAT=$(printf '%s\n' "$CMD" | hook_strip_heredocs | hook_shell_segments flat)
-# (awk plutôt qu'une rétro-référence ERE, absente de grep -E sous busybox/musl)
+# (awk rather than an ERE backreference, which grep -E lacks under busybox/musl)
 if printf '%s\n' "$FLAT" | awk '
   {
     s = $0
@@ -41,7 +41,7 @@ if printf '%s' "$TEXT" | grep -qE '>[[:space:]]*/dev/(sd|hd|nvme|mmcblk|disk|xvd
   hook_block "Writing to a block device is not allowed"
 fi
 
-# Un segment par ligne (hook_shell_segments) ; chacun est analysé à partir de son premier mot.
+# One segment per line (hook_shell_segments); each is analyzed from its first word.
 verdicts=$(printf '%s\n' "$TEXT" | awk -v mode="$MODE" '
   function base(t) { sub(/.*\//, "", t); return t }
   function dangerous(a) {
@@ -91,7 +91,7 @@ while IFS= read -r line; do
   case "$line" in
     "BLOCK "*) hook_block "${line#BLOCK }" ;;
     "READ "*)
-      # \037 = blanc à l'intérieur d'un nom cité (`cat "my .env"`)
+      # \037 = blank inside a quoted name (`cat "my .env"`)
       f=$(printf '%s' "${line#READ }" | tr '\037' ' ')
       is_sensitive_path "$f" && hook_block "Command might expose secrets ($f)" ;;
   esac

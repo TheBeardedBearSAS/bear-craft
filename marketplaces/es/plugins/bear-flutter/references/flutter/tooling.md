@@ -5,15 +5,15 @@
 ### Comandos Esenciales
 
 ```bash
-# Create new project
+# Crear un proyecto nuevo
 flutter create my_app
 flutter create --org com.company my_app
 
-# Run app
+# Ejecutar la app
 flutter run
 flutter run -d chrome        # Web
-flutter run -d emulator-5554 # Android emulator
-flutter run --release        # Release mode
+flutter run -d emulator-5554 # Emulador Android
+flutter run --release        # Modo release
 
 # Build
 flutter build apk           # Android APK
@@ -26,34 +26,34 @@ flutter test
 flutter test --coverage
 flutter test test/unit/specific_test.dart
 
-# Analysis and format
+# Análisis y formato
 flutter analyze
 dart format lib/ test/
-dart fix --dry-run          # See possible fixes
-dart fix --apply            # Apply fixes
+dart fix --dry-run          # Ver las correcciones posibles
+dart fix --apply            # Aplicar las correcciones
 
 # Cleaning
 flutter clean
 flutter pub cache clean
 ```
 
-### Pub commands
+### Comandos pub
 
 ```bash
-# Dependency management
-flutter pub get              # Download dependencies
+# Gestión de dependencias
+flutter pub get              # Descargar las dependencias
 flutter pub upgrade          # Update
-flutter pub outdated         # See outdated packages
-flutter pub deps             # Dependency tree
+flutter pub outdated         # Ver los paquetes desactualizados
+flutter pub deps             # Árbol de dependencias
 
-# Code generation
+# Generación de código
 dart run build_runner build --delete-conflicting-outputs
-dart run build_runner watch  # Watch mode
+dart run build_runner watch  # Modo watch
 ```
 
 ---
 
-## Docker for Flutter
+## Docker para Flutter
 
 ### Dockerfile
 
@@ -146,7 +146,7 @@ build-appbundle: build-apk ## Compilar App Bundle (con Dockerfile.android)
 build-web: ## Build Web
 	$(FLUTTER) build web --release
 
-test: ## Run all tests
+test: ## Ejecutar todos los tests
 	$(FLUTTER) test
 
 test-unit: ## Unit tests only
@@ -199,7 +199,7 @@ outdated: ## Check outdated dependencies
 docker-build: ## Build Docker image
 	docker build -t $(IMAGE) -f Dockerfile.flutter .
 
-docker-run: run ## Run in Docker
+docker-run: run ## Ejecutar en Docker
 
 docker-test: test ## Tests in Docker
 
@@ -221,22 +221,22 @@ ci: analyze format-check test ## Complete CI pipeline
 brew tap leoafarias/fvm
 brew install fvm
 
-# Or with pub
+# O con pub
 dart pub global activate fvm
 ```
 
 ### Configuration
 
 ```bash
-# Initialize FVM in project
+# Inicializar FVM en el proyecto
 fvm install stable
 fvm use stable
 
-# Specific versions
+# Versiones concretas
 fvm install 3.50.4
 fvm use 3.50.4
 
-# List versions
+# Listar las versiones
 fvm list
 fvm releases
 ```
@@ -249,10 +249,10 @@ fvm releases
 }
 ```
 
-### Modify Makefile for FVM
+### Modificar el Makefile para FVM
 
 ```makefile
-# Use FVM if available
+# Usar FVM si está disponible
 FLUTTER_CMD := $(shell command -v fvm 2> /dev/null)
 ifdef FLUTTER_CMD
     FLUTTER := fvm flutter
@@ -275,7 +275,7 @@ set -e
 
 echo "🚀 Flutter project setup..."
 
-# Check Flutter
+# Comprobar Flutter
 if ! command -v flutter &> /dev/null; then
     echo "❌ Flutter is not installed"
     exit 1
@@ -445,7 +445,7 @@ build:web:
 
 ---
 
-## VS Code Configuration
+## Configuración de VS Code
 
 ### .vscode/settings.json
 
@@ -505,46 +505,46 @@ build:web:
 
 ## DevTools
 
-### Launch DevTools
+### Lanzar DevTools
 
 ```bash
-# From running app
+# Desde la app en ejecución
 dart devtools
 
-# Or in app
+# O en la app
 # 1. flutter run
-# 2. Press 'v' to open DevTools
+# 2. Pulsar 'v' para abrir DevTools
 ```
 
-### DevTools Features
+### Funcionalidades de DevTools
 
-- **Inspector**: Widget tree, layout explorer
-- **Performance**: Frame rendering, timeline
-- **Memory**: Heap snapshot, memory tracking
-- **Network**: HTTP requests monitoring
-- **Logging**: Console logs
-- **App size**: App size analysis
+- **Inspector**: árbol de widgets, explorador de layout
+- **Performance**: renderizado de frames, timeline
+- **Memory**: heap snapshot, seguimiento de memoria
+- **Network**: monitorización de peticiones HTTP
+- **Logging**: logs de consola
+- **App size**: análisis del tamaño de la app
 
 ---
 
-## Daily Useful Commands
+## Comandos útiles del día a día
 
 ```bash
-# Daily development workflow
+# Flujo de desarrollo diario
 
-# 1. Update dependencies
+# 1. Actualizar las dependencias
 make setup
 
-# 2. Generate code
+# 2. Generar el código
 make generate
 
-# 3. Run app
+# 3. Ejecutar la app
 make run
 
-# 4. Tests during dev
+# 4. Tests durante el desarrollo
 make test-unit
 
-# 5. Before commit
+# 5. Antes del commit
 make ci
 
 # 6. Build release

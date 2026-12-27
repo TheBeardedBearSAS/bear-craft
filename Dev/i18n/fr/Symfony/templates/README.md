@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADR)
 
-> Documentation des décisions architecturales majeures du projet Atoll Tourisme
+> Documentation des décisions architecturales majeures du projet
 
 ## 📖 Qu'est-ce qu'une ADR ?
 

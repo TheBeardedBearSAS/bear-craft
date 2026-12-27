@@ -352,10 +352,9 @@ export const FormField: FC<FormFieldProps> = ({
 
 ```typescript
 // components/molecules/SearchBar/SearchBar.tsx
-import { FC, useState, ChangeEvent } from 'react';
+import { useState, useEffect } from 'react';
 import { Input } from '@/components/atoms/Input';
 import { Button } from '@/components/atoms/Button';
-import { Icon } from '@/components/atoms/Icon';
 import { useDebounce } from '@/hooks/useDebounce';
 
 export interface SearchBarProps {
@@ -364,11 +363,7 @@ export interface SearchBarProps {
   debounceMs?: number;
 }
 
-export const SearchBar: FC<SearchBarProps> = ({
-  onSearch,
-  placeholder = 'Search...',
-  debounceMs = 300
-}) => {
+export const SearchBar = ({ onSearch, placeholder = 'Search...', debounceMs = 300 }: SearchBarProps) => {
   const [query, setQuery] = useState('');
   const debouncedQuery = useDebounce(query, debounceMs);
 
@@ -376,32 +371,17 @@ export const SearchBar: FC<SearchBarProps> = ({
     onSearch(debouncedQuery);
   }, [debouncedQuery, onSearch]);
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setQuery(e.target.value);
-  };
-
-  const handleClear = () => {
-    setQuery('');
-  };
-
   return (
     <div className="relative flex items-center">
-      <Icon name="search" className="absolute left-3 text-gray-400" />
       <Input
+        aria-label={placeholder}
         value={query}
-        onChange={handleChange}
+        onChange={(e) => setQuery(e.target.value)}
         placeholder={placeholder}
-        className="pl-10 pr-10"
-        fullWidth
       />
       {query && (
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleClear}
-          className="absolute right-2"
-        >
-          <Icon name="x" />
+        <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>
+          ×
         </Button>
       )}
     </div>
@@ -409,132 +389,90 @@ export const SearchBar: FC<SearchBarProps> = ({
 };
 ```
 
-#### 3. Organisms (Organismes)
+#### 3. Organisms (organismes)
 
 **Composants complexes combinant molecules et atoms.**
 
 ```typescript
 // components/organisms/DataTable/DataTable.tsx
-import { FC, useMemo } from 'react';
 import {
-  useReactTable,
-  getCoreRowModel,
-  getSortedRowModel,
-  getPaginationRowModel,
-  ColumnDef,
-  flexRender
+  useTable,
+  tableFeatures,
+  rowSortingFeature,
+  rowPaginationFeature,
+  createSortedRowModel,
+  createPaginatedRowModel,
+  sortFn_alphanumeric,
+  type ColumnDef,
+  type RowData
 } from '@tanstack/react-table';
 import { Button } from '@/components/atoms/Button';
-import { Icon } from '@/components/atoms/Icon';
 
-export interface DataTableProps<TData> {
+// TanStack Table v9 : seules les features déclarées sont incluses dans le bundle
+export const features = tableFeatures({
+  rowSortingFeature,
+  rowPaginationFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric }
+});
+
+export interface DataTableProps<TData extends RowData> {
   data: TData[];
-  columns: ColumnDef<TData>[];
+  columns: ColumnDef<typeof features, TData>[];
   pageSize?: number;
-  onRowClick?: (row: TData) => void;
 }
 
-export function DataTable<TData>({
-  data,
-  columns,
-  pageSize = 10,
-  onRowClick
-}: DataTableProps<TData>) {
-  const table = useReactTable({
+export function DataTable<TData extends RowData>({ data, columns, pageSize = 10 }: DataTableProps<TData>) {
+  const table = useTable({
+    features,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    initialState: {
-      pagination: {
-        pageSize
-      }
-    }
+    initialState: { pagination: { pageIndex: 0, pageSize } }
   });
 
   return (
     <div className="space-y-4">
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse">
-          <thead>
-            {table.getHeaderGroups().map(headerGroup => (
-              <tr key={headerGroup.id} className="border-b">
-                {headerGroup.headers.map(header => (
-                  <th
-                    key={header.id}
-                    className="px-4 py-3 text-left font-semibold"
-                  >
-                    {header.isPlaceholder ? null : (
-                      <div
-                        className={
-                          header.column.getCanSort()
-                            ? 'cursor-pointer select-none flex items-center gap-2'
-                            : ''
-                        }
-                        onClick={header.column.getToggleSortingHandler()}
-                      >
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                        {header.column.getIsSorted() && (
-                          <Icon
-                            name={
-                              header.column.getIsSorted() === 'asc'
-                                ? 'arrow-up'
-                                : 'arrow-down'
-                            }
-                          />
-                        )}
-                      </div>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody>
-            {table.getRowModel().rows.map(row => (
-              <tr
-                key={row.id}
-                className="border-b hover:bg-gray-50 cursor-pointer"
-                onClick={() => onRowClick?.(row.original)}
-              >
-                {row.getVisibleCells().map(cell => (
-                  <td key={cell.id} className="px-4 py-3">
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <table className="w-full border-collapse">
+        <thead>
+          {table.getHeaderGroups().map(headerGroup => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map(header => (
+                <th key={header.id}>
+                  <button type="button" onClick={header.column.getToggleSortingHandler()}>
+                    <table.FlexRender header={header} />
+                    {header.column.getIsSorted() === 'asc' && ' ↑'}
+                    {header.column.getIsSorted() === 'desc' && ' ↓'}
+                  </button>
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody>
+          {table.getRowModel().rows.map(row => (
+            <tr key={row.id}>
+              {row.getAllCells().map(cell => (
+                <td key={cell.id}>
+                  <table.FlexRender cell={cell} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
-      {/* Pagination */}
-      <div className="flex items-center justify-between">
-        <div className="text-sm text-gray-600">
-          Page {table.getState().pagination.pageIndex + 1} of{' '}
-          {table.getPageCount()}
-        </div>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-          >
-            Previous
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-          >
-            Next
-          </Button>
-        </div>
-      </div>
+      <nav aria-label="Pagination" className="flex items-center gap-2">
+        <span>
+          Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
+        </span>
+        <Button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+          Previous
+        </Button>
+        <Button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+          Next
+        </Button>
+      </nav>
     </div>
   );
 }
@@ -542,11 +480,11 @@ export function DataTable<TData>({
 
 #### 4. Templates
 
-**Layouts de pages.**
+**Mises en page des pages.**
 
 ```typescript
 // components/templates/DashboardTemplate/DashboardTemplate.tsx
-import { FC, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Header } from '@/components/organisms/Header';
 import { Sidebar } from '@/components/organisms/Sidebar';
 
@@ -555,17 +493,14 @@ export interface DashboardTemplateProps {
   title: string;
 }
 
-export const DashboardTemplate: FC<DashboardTemplateProps> = ({
-  children,
-  title
-}) => {
+export const DashboardTemplate = ({ children, title }: DashboardTemplateProps) => {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       <Header />
       <div className="flex">
         <Sidebar />
         <main className="flex-1 p-6">
-          <h1 className="text-3xl font-bold mb-6">{title}</h1>
+          <h1>{title}</h1>
           {children}
         </main>
       </div>
@@ -754,15 +689,14 @@ export const useExample = (
 };
 ```
 
-### Hooks par Catégorie
+### Hooks par catégorie
 
-#### 1. Data Fetching Hooks
+#### 1. Hooks de récupération de données
 
 ```typescript
 // features/users/hooks/useUsers.ts
 import { useQuery } from '@tanstack/react-query';
 import { userService } from '../services/user.service';
-import { User } from '../types';
 
 export const useUsers = () => {
   return useQuery({
@@ -774,20 +708,20 @@ export const useUsers = () => {
 
 export const useUser = (id: string) => {
   return useQuery({
-    queryKey: ['user', id],
+    queryKey: ['users', id],
     queryFn: () => userService.getById(id),
     enabled: !!id
   });
 };
 ```
 
-#### 2. Mutation Hooks
+#### 2. Hooks de mutation
 
 ```typescript
 // features/users/hooks/useUserMutations.ts
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { userService } from '../services/user.service';
-import { User, CreateUserInput } from '../types';
+import type { User, CreateUserInput } from '../types';
 
 export const useCreateUser = () => {
   const queryClient = useQueryClient();
@@ -806,8 +740,8 @@ export const useUpdateUser = () => {
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<User> }) =>
       userService.update(id, data),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['user', variables.id] });
+    onSuccess: () => {
+      // Le préfixe ['users'] couvre aussi ['users', id]
       queryClient.invalidateQueries({ queryKey: ['users'] });
     }
   });
@@ -825,40 +759,25 @@ export const useDeleteUser = () => {
 };
 ```
 
-#### 3. State Management Hooks
+#### 3. Hooks de gestion d'état
 
 ```typescript
 // features/users/hooks/useUserFilters.ts
-import { useState, useCallback } from 'react';
-import { UserFilters } from '../types';
+import { useState } from 'react';
+import type { UserFilters } from '../types';
+
+const initialFilters: UserFilters = { search: '', role: null, status: null };
 
 export const useUserFilters = () => {
-  const [filters, setFilters] = useState<UserFilters>({
-    search: '',
-    role: null,
-    status: null
-  });
+  const [filters, setFilters] = useState<UserFilters>(initialFilters);
 
-  const updateFilter = useCallback(
-    <K extends keyof UserFilters>(key: K, value: UserFilters[K]) => {
-      setFilters(prev => ({ ...prev, [key]: value }));
-    },
-    []
-  );
-
-  const resetFilters = useCallback(() => {
-    setFilters({
-      search: '',
-      role: null,
-      status: null
-    });
-  }, []);
-
-  return {
-    filters,
-    updateFilter,
-    resetFilters
+  const updateFilter = <K extends keyof UserFilters>(key: K, value: UserFilters[K]) => {
+    setFilters(prev => ({ ...prev, [key]: value }));
   };
+
+  const resetFilters = () => setFilters(initialFilters);
+
+  return { filters, updateFilter, resetFilters };
 };
 ```
 
@@ -967,7 +886,7 @@ export const router = createBrowserRouter([
 ]);
 ```
 
-### 4. Feature Flags
+### 4. Feature flags
 
 ```typescript
 // config/features.ts
@@ -976,11 +895,14 @@ export const features = {
   betaFeatures: import.meta.env.VITE_FEATURE_BETA === 'true',
   analytics: import.meta.env.VITE_FEATURE_ANALYTICS === 'true'
 } as const;
+```
 
-// Usage dans un composant
+**Utilisation** :
+```typescript
+// features/dashboard/Dashboard.tsx
 import { features } from '@/config/features';
 
-export const Dashboard: FC = () => {
+export const Dashboard = () => {
   if (features.newDashboard) {
     return <NewDashboard />;
   }

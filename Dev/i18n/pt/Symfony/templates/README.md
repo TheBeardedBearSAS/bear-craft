@@ -1,279 +1,279 @@
 # Architecture Decision Records (ADR)
 
-> Documentation des décisions architecturales majeures du projet Atoll Tourisme
+> Documentação das principais decisões de arquitetura do projeto
 
-## 📖 Qu'est-ce qu'une ADR ?
+## 📖 O que é uma ADR?
 
-Une **Architecture Decision Record** (ADR) est un document qui capture une décision architecturale importante, incluant :
-- Le **contexte** et le problème à résoudre
-- Les **alternatives** considérées avec leurs avantages/inconvénients
-- La **décision** prise et sa justification
-- Les **conséquences** positives ET négatives
-- Les détails d'**implémentation**
+Uma **Architecture Decision Record** (ADR) é um documento que regista uma decisão de arquitetura importante, incluindo:
+- O **contexto** e o problema a resolver
+- As **alternativas** consideradas, com as respetivas vantagens/desvantagens
+- A **decisão** tomada e a sua justificação
+- As **consequências** positivas E negativas
+- Os detalhes de **implementação**
 
-**Format utilisé** : MADR 4.0.0 (Markdown Any Decision Records) en français
+**Formato utilizado**: MADR 4.0.0 (Markdown Any Decision Records), em português
 
 ---
 
-## 📚 Index des ADRs
+## 📚 Índice das ADRs
 
-### Critiques (P0)
+### Críticas (P0)
 
-| ADR | Titre | Statut | Date | Tags |
+| ADR | Título | Estado | Data | Tags |
 |-----|-------|--------|------|------|
-| [0001](0001-chiffrement-halite.md) | Chiffrement Halite pour Données Sensibles RGPD | ✅ Accepted | 2025-11-26 | security, rgpd, halite |
-| [0002](0002-gedmo-doctrine-extensions.md) | Gedmo Doctrine Extensions pour Audit Trail | ✅ Accepted | 2025-11-26 | audit, gedmo, rgpd |
+| [0001](0001-chiffrement-halite.md) | Cifragem Halite para Dados Sensíveis RGPD | ✅ Accepted | 2025-11-26 | security, rgpd, halite |
+| [0002](0002-gedmo-doctrine-extensions.md) | Gedmo Doctrine Extensions para Audit Trail | ✅ Accepted | 2025-11-26 | audit, gedmo, rgpd |
 | [0003](0003-clean-architecture-ddd.md) | Clean Architecture + DDD + Hexagonal | 🔄 Refactoring | 2025-11-26 | architecture, ddd |
 
 ### Importantes (P1)
 
-| ADR | Titre | Statut | Date | Tags |
+| ADR | Título | Estado | Data | Tags |
 |-----|-------|--------|------|------|
-| [0004](0004-docker-multi-stage.md) | Docker Multi-stage pour Dev et Prod | ✅ Accepted | 2025-11-26 | docker, infra |
-| [0005](0005-symfony-messenger-async.md) | Symfony Messenger pour Emails Asynchrones | 📝 Proposed | 2025-11-26 | async, messaging |
-| [0006](0006-postgresql-database.md) | PostgreSQL 16 comme Base de Données | ✅ Accepted | 2025-11-26 | database |
+| [0004](0004-docker-multi-stage.md) | Docker Multi-stage para Dev e Prod | ✅ Accepted | 2025-11-26 | docker, infra |
+| [0005](0005-symfony-messenger-async.md) | Symfony Messenger para E-mails Assíncronos | 📝 Proposed | 2025-11-26 | async, messaging |
+| [0006](0006-postgresql-database.md) | PostgreSQL 16 como Base de Dados | ✅ Accepted | 2025-11-26 | database |
 
-### Standards (P2)
+### Padrão (P2)
 
-| ADR | Titre | Statut | Date | Tags |
+| ADR | Título | Estado | Data | Tags |
 |-----|-------|--------|------|------|
-| [0007](0007-easyadmin-backoffice.md) | EasyAdmin pour le Backoffice | ✅ Accepted | 2025-11-26 | admin, crud |
-| [0008](0008-tailwind-alpine-frontend.md) | Tailwind CSS + Alpine.js pour Frontend | ✅ Accepted | 2025-11-26 | frontend |
-| [0009](0009-phpstan-quality-tools.md) | PHPStan et Outils de Qualité | ✅ Accepted | 2025-11-26 | quality, phpstan |
+| [0007](0007-easyadmin-backoffice.md) | EasyAdmin para o Backoffice | ✅ Accepted | 2025-11-26 | admin, crud |
+| [0008](0008-tailwind-alpine-frontend.md) | Tailwind CSS + Alpine.js para o Frontend | ✅ Accepted | 2025-11-26 | frontend |
+| [0009](0009-phpstan-quality-tools.md) | PHPStan e Ferramentas de Qualidade | ✅ Accepted | 2025-11-26 | quality, phpstan |
 | [0010](0010-conventional-commits.md) | Conventional Commits | ✅ Accepted | 2025-11-26 | git, commits |
 
-### Légende des Statuts
+### Legenda dos Estados
 
-- 📝 **Proposed** : En cours de discussion, pas encore acceptée
-- ✅ **Accepted** : Décision validée et en production
-- 🔄 **Refactoring** : Implementation en cours (migration progressive)
-- ⚠️ **Deprecated** : Obsolète, à ne plus utiliser
-- 🔄 **Superseded** : Remplacée par une nouvelle ADR (voir lien)
-
----
-
-## ✍️ Quand Créer une ADR ?
-
-### ✅ CRÉER une ADR si :
-
-- **Décision architecturale structurante** impactant > 1 bounded context
-- **Trade-offs significatifs** entre plusieurs options viables
-- **Contrainte** réglementaire/sécurité/performance imposant un choix
-- **Question récurrente** en code review nécessitant une réponse officielle
-- **Changement de paradigme** (ex: sync → async, monolithe → microservices)
-- **Choix de technologie** majeur (framework, bibliothèque, infrastructure)
-- **Pattern architectural** nouveau pour l'équipe
-
-### ❌ NE PAS CRÉER d'ADR si :
-
-- **Décision tactique locale** affectant < 3 fichiers
-- **Bug fix** simple sans impact architectural
-- **CRUD standard** suivant les patterns existants
-- **Update dépendance mineure** (patch/minor version)
-- **Choix évident** sans alternative viable
-- **Configuration** environnement (sauf si impact sécurité/conformité)
-
-**Règle d'or** : Si vous hésitez, discutez-en avec le Lead Dev avant de créer l'ADR.
+- 📝 **Proposed**: Em discussão, ainda não aceite
+- ✅ **Accepted**: Decisão validada e em produção
+- 🔄 **Refactoring**: Implementação em curso (migração progressiva)
+- ⚠️ **Deprecated**: Obsoleta, já não deve ser utilizada
+- 🔄 **Superseded**: Substituída por uma nova ADR (ver ligação)
 
 ---
 
-## 🔄 Processus de Création d'une ADR
+## ✍️ Quando criar uma ADR?
 
-### 1️⃣ Proposition (Status: Proposed)
+### ✅ CRIAR uma ADR se:
+
+- **Decisão de arquitetura estruturante** com impacto em > 1 bounded context
+- **Trade-offs significativos** entre várias opções viáveis
+- **Restrição** regulamentar/de segurança/de desempenho que impõe uma escolha
+- **Questão recorrente** em code review que exige uma resposta oficial
+- **Mudança de paradigma** (ex.: sync → async, monólito → microsserviços)
+- **Escolha de tecnologia** importante (framework, biblioteca, infraestrutura)
+- **Padrão de arquitetura** novo para a equipa
+
+### ❌ NÃO CRIAR uma ADR se:
+
+- **Decisão tática local** que afeta < 3 ficheiros
+- **Bug fix** simples sem impacto na arquitetura
+- **CRUD padrão** que segue os patterns existentes
+- **Atualização de dependência menor** (versão patch/minor)
+- **Escolha óbvia** sem alternativa viável
+- **Configuração** de ambiente (salvo se houver impacto na segurança/conformidade)
+
+**Regra de ouro**: Em caso de dúvida, discuta com o Lead Dev antes de criar a ADR.
+
+---
+
+## 🔄 Processo de criação de uma ADR
+
+### 1️⃣ Proposta (Status: Proposed)
 
 ```bash
-# 1. Créer branche dédiée
+# 1. Criar um branch dedicado
 git checkout -b adr/0011-titre-decision
 
-# 2. Copier le template
+# 2. Copiar o template
 cp .claude/adr/template.md .claude/adr/0011-titre-decision.md
 
-# 3. Remplir toutes les sections obligatoires
-# - Minimum 2 options avec avantages/inconvénients
-# - Justification claire de la décision
-# - Conséquences positives ET négatives
+# 3. Preencher todas as secções obrigatórias
+# - Pelo menos 2 opções com vantagens/desvantagens
+# - Justificação clara da decisão
+# - Consequências positivas E negativas
 
 # 4. Commit
 git add .claude/adr/0011-titre-decision.md
 git commit -m "docs: add ADR-0011 for [titre] (Proposed)"
 ```
 
-### 2️⃣ Discussion (Pull Request)
+### 2️⃣ Discussão (Pull Request)
 
 ```bash
-# 5. Push et créer PR
+# 5. Fazer push e criar a PR
 git push origin adr/0011-titre-decision
 
-# 6. Ouvrir PR avec titre : [ADR] ADR-0011 : Titre Décision
-#    - Tag : [ADR]
-#    - Reviewers : Lead Dev + 1 Senior minimum
-#    - Description : Lien vers ADR dans le corps de la PR
+# 6. Abrir a PR com o título: [ADR] ADR-0011: Título da Decisão
+#    - Tag: [ADR]
+#    - Reviewers: Lead Dev + 1 Senior no mínimo
+#    - Descrição: Ligação para a ADR no corpo da PR
 ```
 
-**Éléments à discuter en PR** :
-- Les options ont-elles toutes été considérées ?
-- La justification est-elle convaincante ?
-- Les conséquences négatives sont-elles acceptables ?
-- Y a-t-il des risques non documentés ?
-- L'implémentation est-elle claire ?
+**Pontos a discutir na PR**:
+- Todas as opções foram consideradas?
+- A justificação é convincente?
+- As consequências negativas são aceitáveis?
+- Há riscos não documentados?
+- A implementação é clara?
 
-### 3️⃣ Acceptation (Status: Accepted)
+### 3️⃣ Aceitação (Status: Accepted)
 
-**Acceptance criteria** :
-- ✅ Minimum 2 reviewers ont approuvé (Lead Dev + 1 Senior)
-- ✅ Toutes les sections obligatoires remplies
-- ✅ Minimum 2 options documentées avec pros/cons
-- ✅ Conséquences positives ET négatives listées
-- ✅ Références vers règles/code existantes présentes
-- ✅ Exemples de code concrets (pas génériques)
+**Critérios de aceitação**:
+- ✅ Pelo menos 2 reviewers aprovaram (Lead Dev + 1 Senior)
+- ✅ Todas as secções obrigatórias preenchidas
+- ✅ Pelo menos 2 opções documentadas com prós/contras
+- ✅ Consequências positivas E negativas listadas
+- ✅ Referências a regras/código existentes presentes
+- ✅ Exemplos de código concretos (não genéricos)
 
 **Merge** :
 ```bash
-# 7. Merger la PR dans main
+# 7. Fazer merge da PR na main
 git checkout main
 git merge adr/0011-titre-decision
 
-# 8. Mettre à jour le statut dans README.md (ce fichier)
+# 8. Atualizar o estado no README.md (este ficheiro)
 # 9. Push
 git push origin main
 ```
 
-L'ADR devient alors la **référence officielle** pour cette décision.
+A ADR passa então a ser a **referência oficial** para esta decisão.
 
-### 4️⃣ Implementation
+### 4️⃣ Implementação
 
 ```bash
-# Lors de l'implémentation de la décision :
+# Durante a implementação da decisão:
 git commit -m "feat: implement [feature] (see ADR-0011)"
 ```
 
-**Règles d'implémentation** :
-- Suivre strictement la décision documentée dans l'ADR
-- Référencer l'ADR dans les commits pertinents
-- Créer les tests validant la décision
-- Documenter tout écart significatif avec l'ADR (et potentiellement l'amender)
+**Regras de implementação**:
+- Seguir estritamente a decisão documentada na ADR
+- Referenciar a ADR nos commits pertinentes
+- Criar os testes que validam a decisão
+- Documentar qualquer desvio significativo em relação à ADR (e eventualmente emendá-la)
 
-### 5️⃣ Superseded (Si Évolution Nécessaire)
+### 5️⃣ Superseded (se for necessária uma evolução)
 
-Si une décision doit être modifiée significativement :
+Se uma decisão tiver de ser alterada significativamente:
 
 ```bash
-# 1. JAMAIS supprimer l'ancienne ADR
-# 2. Marquer l'ancienne ADR comme Superseded
+# 1. NUNCA eliminar a ADR antiga
+# 2. Marcar a ADR antiga como Superseded
 #    Status: Superseded by ADR-0015
-# 3. Créer nouvelle ADR (ADR-0015) expliquant :
-#    - Pourquoi la décision initiale ne tient plus
-#    - Ce qui a changé (contexte, contraintes)
-#    - La nouvelle décision
-# 4. Lier les deux ADRs mutuellement
+# 3. Criar uma nova ADR (ADR-0015) que explique:
+#    - Porque é que a decisão inicial já não se mantém
+#    - O que mudou (contexto, restrições)
+#    - A nova decisão
+# 4. Ligar as duas ADRs entre si
 ```
 
-**Raisons valides de Superseded** :
-- Changement de contraintes métier/réglementaires
-- Nouvelle technologie plus adaptée disponible
-- Problème de performance/sécurité découvert
-- Évolution des besoins métier
+**Razões válidas para Superseded**:
+- Alteração das restrições de negócio/regulamentares
+- Disponibilidade de uma nova tecnologia mais adequada
+- Descoberta de um problema de desempenho/segurança
+- Evolução das necessidades de negócio
 
 ---
 
-## 📋 Checklist de Validation
+## 📋 Checklist de validação
 
-Avant de soumettre une ADR en PR, vérifiez :
+Antes de submeter uma ADR numa PR, verifique:
 
-- [ ] **Titre** clair et descriptif (≤10 mots)
-- [ ] **Statut** correct (Proposed pour nouvelle ADR)
-- [ ] **Date** au format YYYY-MM-DD
-- [ ] **Décideurs** listés avec noms complets
-- [ ] **Tags** pertinents (3-5 tags)
-- [ ] **Contexte** explique clairement le problème (2-3 paragraphes)
-- [ ] **Minimum 2 options** documentées
-- [ ] Chaque option a **avantages** ET **inconvénients**
-- [ ] **Décision** justifiée en détail (pourquoi cette option ?)
-- [ ] **Conséquences positives** listées (3-5)
-- [ ] **Conséquences négatives** listées honnêtement (2-4)
-- [ ] **Risques** identifiés avec mitigation
-- [ ] **Implementation** : fichiers affectés listés
-- [ ] **Exemple de code** concret du projet (PAS générique)
-- [ ] **Références** vers règles `.claude/`, docs, ADRs liées
-- [ ] **Tests** requis décrits
-- [ ] Relecture orthographe/grammaire
+- [ ] **Título** claro e descritivo (≤10 palavras)
+- [ ] **Estado** correto (Proposed para uma nova ADR)
+- [ ] **Data** no formato YYYY-MM-DD
+- [ ] **Decisores** listados com nomes completos
+- [ ] **Tags** pertinentes (3-5 tags)
+- [ ] O **contexto** explica claramente o problema (2-3 parágrafos)
+- [ ] **Pelo menos 2 opções** documentadas
+- [ ] Cada opção tem **vantagens** E **desvantagens**
+- [ ] **Decisão** justificada em detalhe (porquê esta opção?)
+- [ ] **Consequências positivas** listadas (3-5)
+- [ ] **Consequências negativas** listadas com honestidade (2-4)
+- [ ] **Riscos** identificados com mitigação
+- [ ] **Implementação**: ficheiros afetados listados
+- [ ] **Exemplo de código** concreto do projeto (NÃO genérico)
+- [ ] **Referências** a regras `.claude/`, documentação, ADRs relacionadas
+- [ ] **Testes** necessários descritos
+- [ ] Revisão ortográfica/gramatical
 
 ---
 
-## 🔗 Ressources et Références
+## 🔗 Recursos e referências
 
-### Documentation Interne
+### Documentação interna
 
-- **Configuration projet** : [`.claude/CLAUDE.md`](../CLAUDE.md)
-- **Règles architecture** : [`.claude/references/symfony/architecture.md`](../references/symfony/architecture.md)
-- **Règles sécurité RGPD** : [`.claude/references/symfony/security.md`](../references/symfony/security.md)
-- **Templates développement** : [`.claude/templates/`](../templates/)
-- **Checklists qualité** : [`.claude/checklists/`](../checklists/)
+- **Configuração do projeto**: [`.claude/CLAUDE.md`](../CLAUDE.md)
+- **Regras de arquitetura**: [`.claude/references/symfony/architecture.md`](../references/symfony/architecture.md)
+- **Regras de segurança RGPD**: [`.claude/references/symfony/security.md`](../references/symfony/security.md)
+- **Templates de desenvolvimento**: [`.claude/templates/`](../templates/)
+- **Checklists de qualidade**: [`.claude/checklists/`](../checklists/)
 
-### Ressources MADR
+### Recursos MADR
 
-- [MADR (Markdown Any Decision Records)](https://adr.github.io/madr/) - Format officiel
-- [ADR Tools](https://github.com/npryce/adr-tools) - CLI pour gérer ADRs
-- [Architecture Decision Records (Michael Nygard)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) - Article fondateur
+- [MADR (Markdown Any Decision Records)](https://adr.github.io/madr/) - Formato oficial
+- [ADR Tools](https://github.com/npryce/adr-tools) - CLI para gerir ADRs
+- [Architecture Decision Records (Michael Nygard)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) - Artigo fundador
 
-### Examples Projets Open Source
+### Exemplos de projetos Open Source
 
 - [Symfony ADRs](https://github.com/symfony/symfony-docs/tree/master/adr)
 - [adr/adr-examples](https://github.com/adr/adr-examples)
 
 ---
 
-## 🎯 Bonnes Pratiques
+## 🎯 Boas práticas
 
 ### ✅ DO
 
-- **Soyez concis** : 2 pages maximum par ADR (sauf cas exceptionnels)
-- **Soyez honnête** : Documentez les inconvénients et risques
-- **Soyez concret** : Exemples code du projet, pas génériques
-- **Référencez** : Liez ADRs, règles, code existant
-- **Mettez à jour** : Ajoutez feedback post-implémentation
-- **Versionnez** : Numérotation séquentielle (0001, 0002, ...)
-- **Datez** : Date de création/acceptation claire
+- **Seja conciso**: 2 páginas no máximo por ADR (salvo casos excecionais)
+- **Seja honesto**: Documente as desvantagens e os riscos
+- **Seja concreto**: Exemplos de código do projeto, não genéricos
+- **Referencie**: Ligue ADRs, regras e código existente
+- **Mantenha atualizado**: Acrescente feedback pós-implementação
+- **Versione**: Numeração sequencial (0001, 0002, ...)
+- **Date**: Data de criação/aceitação clara
 
 ### ❌ DON'T
 
-- **Ne supprimez jamais** une ADR (utilisez Superseded)
-- **Ne copiez pas** du code depuis les règles (référencez-les)
-- **Ne généralisez pas** à l'excès (gardez le contexte projet)
-- **N'oubliez pas** les conséquences négatives (c'est crucial)
-- **Ne tardez pas** : Créez l'ADR AVANT l'implémentation si possible
-- **Ne négligez pas** les reviews (2+ reviewers obligatoires)
+- **Nunca elimine** uma ADR (utilize Superseded)
+- **Não copie** código das regras (referencie-as)
+- **Não generalize** em excesso (mantenha o contexto do projeto)
+- **Não esqueça** as consequências negativas (é crucial)
+- **Não adie**: Crie a ADR ANTES da implementação, se possível
+- **Não descure** as reviews (2+ reviewers obrigatórios)
 
 ---
 
-## 📞 Contact et Support
+## 📞 Contacto e suporte
 
-**Questions sur les ADRs ?**
-- Lead Dev : [Nom Lead Dev]
-- Architecture Team : [Équipe]
+**Questões sobre as ADRs?**
+- Lead Dev: [Nome do Lead Dev]
+- Architecture Team: [Equipa]
 - Slack : #architecture-decisions
 
-**Proposer une modification de ce README** :
+**Propor uma alteração a este README**:
 ```bash
 git checkout -b docs/update-adr-readme
-# Modifier .claude/adr/README.md
+# Modificar .claude/adr/README.md
 git commit -m "docs: update ADR README with [description]"
-# Ouvrir PR avec tag [Documentation]
+# Abrir uma PR com a tag [Documentation]
 ```
 
 ---
 
-## 📊 Statistiques
+## 📊 Estatísticas
 
-**Dernière mise à jour** : 2025-11-26
+**Última atualização**: 2025-11-26
 
-- **Total ADRs** : 10
-- **Acceptées** : 9
-- **Proposées** : 1
+- **Total de ADRs**: 10
+- **Aceites**: 9
+- **Propostas**: 1
 - **Refactoring** : 1
 - **Deprecated** : 0
-- **Superseded** : 0
+- **Superseded**: 0
 
 ---
 
-*Ce README est maintenu par l'équipe Architecture. Toute modification doit être validée par le Lead Dev.*
+*Este README é mantido pela equipa de Arquitetura. Qualquer alteração deve ser validada pelo Lead Dev.*

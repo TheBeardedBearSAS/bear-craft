@@ -1,9 +1,9 @@
-# Makefile Example for Python Projects with Docker
-# Copy this to your project root and adapt to your needs
+# Exemplo de Makefile para projetos Python com Docker
+# Copie para a raiz do seu projeto e adapte às suas necessidades
 
 .PHONY: help setup install dev test lint format clean
 
-# Variables
+# Variáveis
 PROJECT_NAME = myproject
 DOCKER_COMPOSE = docker compose
 DOCKER_EXEC = $(DOCKER_COMPOSE) exec app
@@ -11,321 +11,321 @@ PYTHON = $(DOCKER_EXEC) python
 POETRY = $(DOCKER_EXEC) poetry
 PYTEST = $(DOCKER_EXEC) pytest
 
-# Colors for output
+# Cores para a saída
 BLUE = \033[0;34m
 GREEN = \033[0;32m
 RED = \033[0;31m
-NC = \033[0m # No Color
+NC = \033[0m # Sem cor
 
-help: ## Affiche cette aide
-	@echo "$(BLUE)Commandes disponibles:$(NC)"
+help: ## Exibe esta ajuda
+	@echo "$(BLUE)Comandos disponíveis:$(NC)"
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(GREEN)%-20s$(NC) %s\n", $$1, $$2}'
 
 # ============================================================================
-# Setup & Installation
+# Configuração e instalação
 # ============================================================================
 
-setup: ## Configuration initiale complète du projet
-	@echo "$(BLUE)Setup du projet $(PROJECT_NAME)...$(NC)"
+setup: ## Configuração inicial completa do projeto
+	@echo "$(BLUE)Configurando o projeto $(PROJECT_NAME)...$(NC)"
 	@if [ ! -f .env ]; then \
-		echo "$(GREEN)Création de .env depuis .env.example$(NC)"; \
+		echo "$(GREEN)Criando .env a partir de .env.example$(NC)"; \
 		cp .env.example .env; \
 	fi
 	$(DOCKER_COMPOSE) build
 	$(DOCKER_COMPOSE) up -d
-	@echo "$(GREEN)Attente du démarrage des services...$(NC)"
+	@echo "$(GREEN)Aguardando a inicialização dos serviços...$(NC)"
 	@sleep 5
 	$(POETRY) install
 	$(DOCKER_COMPOSE) exec app alembic upgrade head
-	@echo "$(GREEN)Setup terminé!$(NC)"
+	@echo "$(GREEN)Configuração concluída!$(NC)"
 
-install: ## Installation des dépendances
-	@echo "$(BLUE)Installation des dépendances...$(NC)"
+install: ## Instala as dependências
+	@echo "$(BLUE)Instalando as dependências...$(NC)"
 	$(DOCKER_COMPOSE) build
 	$(POETRY) install
-	@echo "$(GREEN)Installation terminée!$(NC)"
+	@echo "$(GREEN)Instalação concluída!$(NC)"
 
-install-dev: ## Installation avec dépendances dev
-	@echo "$(BLUE)Installation avec dépendances dev...$(NC)"
+install-dev: ## Instala com as dependências de desenvolvimento
+	@echo "$(BLUE)Instalando com as dependências de desenvolvimento...$(NC)"
 	$(DOCKER_COMPOSE) build
 	$(POETRY) install --with dev
-	@echo "$(GREEN)Installation terminée!$(NC)"
+	@echo "$(GREEN)Instalação concluída!$(NC)"
 
 # ============================================================================
-# Development
+# Desenvolvimento
 # ============================================================================
 
-dev: ## Lance l'environnement de développement
-	@echo "$(BLUE)Lancement de l'environnement de développement...$(NC)"
+dev: ## Inicia o ambiente de desenvolvimento
+	@echo "$(BLUE)Iniciando o ambiente de desenvolvimento...$(NC)"
 	$(DOCKER_COMPOSE) up
 
-dev-bg: ## Lance l'environnement en background
-	@echo "$(BLUE)Lancement en background...$(NC)"
+dev-bg: ## Inicia o ambiente em segundo plano
+	@echo "$(BLUE)Iniciando em segundo plano...$(NC)"
 	$(DOCKER_COMPOSE) up -d
-	@echo "$(GREEN)Services démarrés!$(NC)"
+	@echo "$(GREEN)Serviços iniciados!$(NC)"
 	@$(MAKE) ps
 
-down: ## Arrête tous les containers
-	@echo "$(BLUE)Arrêt des containers...$(NC)"
+down: ## Para todos os contêineres
+	@echo "$(BLUE)Parando os contêineres...$(NC)"
 	$(DOCKER_COMPOSE) down
-	@echo "$(GREEN)Containers arrêtés!$(NC)"
+	@echo "$(GREEN)Contêineres parados!$(NC)"
 
-restart: ## Redémarre tous les containers
-	@echo "$(BLUE)Redémarrage des containers...$(NC)"
+restart: ## Reinicia todos os contêineres
+	@echo "$(BLUE)Reiniciando os contêineres...$(NC)"
 	$(DOCKER_COMPOSE) restart
-	@echo "$(GREEN)Containers redémarrés!$(NC)"
+	@echo "$(GREEN)Contêineres reiniciados!$(NC)"
 
-shell: ## Ouvre un shell dans le container app
-	@echo "$(BLUE)Ouverture du shell...$(NC)"
+shell: ## Abre um shell no contêiner app
+	@echo "$(BLUE)Abrindo o shell...$(NC)"
 	$(DOCKER_EXEC) bash
 
-python-shell: ## Ouvre un shell Python interactif
-	@echo "$(BLUE)Ouverture du shell Python...$(NC)"
+python-shell: ## Abre um shell Python interativo
+	@echo "$(BLUE)Abrindo o shell Python...$(NC)"
 	$(PYTHON) -i
 
-logs: ## Affiche les logs (app)
+logs: ## Exibe os logs (app)
 	$(DOCKER_COMPOSE) logs -f app
 
-logs-all: ## Affiche les logs de tous les services
+logs-all: ## Exibe os logs de todos os serviços
 	$(DOCKER_COMPOSE) logs -f
 
-ps: ## État des containers
-	@echo "$(BLUE)État des containers:$(NC)"
+ps: ## Status dos contêineres
+	@echo "$(BLUE)Status dos contêineres:$(NC)"
 	$(DOCKER_COMPOSE) ps
 
 # ============================================================================
-# Tests
+# Testes
 # ============================================================================
 
-test: ## Execute tous les tests
-	@echo "$(BLUE)Exécution de tous les tests...$(NC)"
+test: ## Executa todos os testes
+	@echo "$(BLUE)Executando todos os testes...$(NC)"
 	$(PYTEST) tests/ -v
 
-test-unit: ## Tests unitaires uniquement
-	@echo "$(BLUE)Exécution des tests unitaires...$(NC)"
+test-unit: ## Apenas testes unitários
+	@echo "$(BLUE)Executando os testes unitários...$(NC)"
 	$(PYTEST) tests/unit/ -v -m unit
 
-test-integration: ## Tests d'intégration uniquement
-	@echo "$(BLUE)Exécution des tests d'intégration...$(NC)"
+test-integration: ## Apenas testes de integração
+	@echo "$(BLUE)Executando os testes de integração...$(NC)"
 	$(PYTEST) tests/integration/ -v -m integration
 
-test-e2e: ## Tests end-to-end uniquement
-	@echo "$(BLUE)Exécution des tests E2E...$(NC)"
+test-e2e: ## Apenas testes end-to-end
+	@echo "$(BLUE)Executando os testes E2E...$(NC)"
 	$(PYTEST) tests/e2e/ -v -m e2e
 
-test-cov: ## Tests avec rapport de couverture
-	@echo "$(BLUE)Exécution des tests avec couverture...$(NC)"
+test-cov: ## Testes com relatório de cobertura
+	@echo "$(BLUE)Executando os testes com cobertura...$(NC)"
 	$(PYTEST) tests/ -v --cov=src --cov-report=html --cov-report=term-missing
-	@echo "$(GREEN)Rapport de couverture: htmlcov/index.html$(NC)"
+	@echo "$(GREEN)Relatório de cobertura: htmlcov/index.html$(NC)"
 
-test-cov-xml: ## Tests avec couverture (format XML pour CI)
-	@echo "$(BLUE)Exécution des tests avec couverture (XML)...$(NC)"
+test-cov-xml: ## Testes com cobertura (formato XML para CI)
+	@echo "$(BLUE)Executando os testes com cobertura (XML)...$(NC)"
 	$(PYTEST) tests/ -v --cov=src --cov-report=xml
 
-test-watch: ## Tests en mode watch (re-run auto)
-	@echo "$(BLUE)Mode watch activé...$(NC)"
+test-watch: ## Testes em modo watch (reexecução automática)
+	@echo "$(BLUE)Modo watch ativado...$(NC)"
 	$(PYTEST) tests/ -v --watch
 
-test-failed: ## Re-run seulement les tests qui ont échoué
-	@echo "$(BLUE)Re-run des tests échoués...$(NC)"
+test-failed: ## Reexecuta apenas os testes que falharam
+	@echo "$(BLUE)Reexecutando os testes que falharam...$(NC)"
 	$(PYTEST) tests/ -v --lf
 
-test-parallel: ## Execute les tests en parallèle
-	@echo "$(BLUE)Exécution des tests en parallèle...$(NC)"
+test-parallel: ## Executa os testes em paralelo
+	@echo "$(BLUE)Executando os testes em paralelo...$(NC)"
 	$(PYTEST) tests/ -v -n auto
 
-test-verbose: ## Tests en mode très verbose
-	@echo "$(BLUE)Tests en mode verbose...$(NC)"
+test-verbose: ## Testes em modo muito detalhado
+	@echo "$(BLUE)Testes em modo detalhado...$(NC)"
 	$(PYTEST) tests/ -vv -s
 
 # ============================================================================
-# Code Quality
+# Qualidade do código
 # ============================================================================
 
-lint: ## Vérifie le code avec ruff
-	@echo "$(BLUE)Linting avec ruff...$(NC)"
+lint: ## Verifica o código com ruff
+	@echo "$(BLUE)Linting com ruff...$(NC)"
 	$(DOCKER_EXEC) ruff check src/ tests/
 
-lint-fix: ## Corrige automatiquement les problèmes de linting
-	@echo "$(BLUE)Auto-fix avec ruff...$(NC)"
+lint-fix: ## Corrige automaticamente os problemas de linting
+	@echo "$(BLUE)Correção automática com ruff...$(NC)"
 	$(DOCKER_EXEC) ruff check --fix src/ tests/
-	@echo "$(GREEN)Corrections appliquées!$(NC)"
+	@echo "$(GREEN)Correções aplicadas!$(NC)"
 
 format: ## Formata o código com Ruff
 	@echo "$(BLUE)ruff format...$(NC)"
 	$(DOCKER_EXEC) ruff format src/ tests/
 	$(DOCKER_EXEC) ruff check --fix --select I src/ tests/
-	@echo "$(GREEN)Formatage terminé!$(NC)"
+	@echo "$(GREEN)Formatação concluída!$(NC)"
 
-format-check: ## Vérifie le formatage sans modifier
-	@echo "$(BLUE)Vérification du formatage...$(NC)"
+format-check: ## Verifica a formatação sem modificar
+	@echo "$(BLUE)Verificando a formatação...$(NC)"
 	$(DOCKER_EXEC) ruff format --check src/ tests/
 	$(DOCKER_EXEC) ruff check --select I src/ tests/
 
-type-check: ## Vérification des types avec mypy
-	@echo "$(BLUE)Vérification des types avec mypy...$(NC)"
+type-check: ## Verificação de tipos com mypy
+	@echo "$(BLUE)Verificando os tipos com mypy...$(NC)"
 	$(DOCKER_EXEC) mypy src/
 
-type-check-report: ## Génère un rapport HTML de mypy
-	@echo "$(BLUE)Génération du rapport mypy...$(NC)"
+type-check-report: ## Gera um relatório HTML do mypy
+	@echo "$(BLUE)Gerando o relatório do mypy...$(NC)"
 	$(DOCKER_EXEC) mypy src/ --html-report mypy-report
-	@echo "$(GREEN)Rapport mypy: mypy-report/index.html$(NC)"
+	@echo "$(GREEN)Relatório do mypy: mypy-report/index.html$(NC)"
 
-security-check: ## Analyse de sécurité avec bandit
-	@echo "$(BLUE)Analyse de sécurité avec bandit...$(NC)"
+security-check: ## Análise de segurança com bandit
+	@echo "$(BLUE)Análise de segurança com bandit...$(NC)"
 	$(DOCKER_EXEC) bandit -r src/ -ll
 
-security-check-all: ## Analyse de sécurité complète
-	@echo "$(BLUE)Analyse de sécurité complète...$(NC)"
+security-check-all: ## Análise de segurança completa
+	@echo "$(BLUE)Análise de segurança completa...$(NC)"
 	$(DOCKER_EXEC) bandit -r src/ -f json -o bandit-report.json
-	@echo "$(GREEN)Rapport: bandit-report.json$(NC)"
+	@echo "$(GREEN)Relatório: bandit-report.json$(NC)"
 
-deps-audit: ## Audit des dépendances pour vulnérabilités
-	@echo "$(BLUE)Audit des dépendances...$(NC)"
+deps-audit: ## Audita as dependências em busca de vulnerabilidades
+	@echo "$(BLUE)Auditando as dependências...$(NC)"
 	$(DOCKER_EXEC) safety --key "$(SAFETY_API_KEY)" scan
 
-quality: lint type-check security-check ## Tous les checks de qualité
-	@echo "$(GREEN)Tous les checks de qualité passent!$(NC)"
+quality: lint type-check security-check ## Todas as verificações de qualidade
+	@echo "$(GREEN)Todas as verificações de qualidade passaram!$(NC)"
 
-quality-fix: lint-fix format ## Auto-fix de tous les problèmes
-	@echo "$(GREEN)Auto-fix terminé!$(NC)"
+quality-fix: lint-fix format ## Corrige automaticamente todos os problemas
+	@echo "$(GREEN)Correção automática concluída!$(NC)"
 
-pre-commit: quality test ## Check complet avant commit
-	@echo "$(GREEN)Prêt à commiter!$(NC)"
+pre-commit: quality test ## Verificação completa antes do commit
+	@echo "$(GREEN)Pronto para o commit!$(NC)"
 
 # ============================================================================
-# Database
+# Banco de dados
 # ============================================================================
 
-db-shell: ## Ouvre un shell PostgreSQL
-	@echo "$(BLUE)Ouverture du shell PostgreSQL...$(NC)"
+db-shell: ## Abre um shell do PostgreSQL
+	@echo "$(BLUE)Abrindo o shell do PostgreSQL...$(NC)"
 	$(DOCKER_COMPOSE) exec db psql -U $(shell grep POSTGRES_USER .env | cut -d '=' -f2) -d $(shell grep POSTGRES_DB .env | cut -d '=' -f2)
 
-db-migrate: ## Crée une nouvelle migration Alembic
-	@read -p "Message de migration: " msg; \
-	echo "$(BLUE)Création de la migration: $$msg$(NC)"; \
+db-migrate: ## Cria uma nova migração do Alembic
+	@read -p "Mensagem da migração: " msg; \
+	echo "$(BLUE)Criando a migração: $$msg$(NC)"; \
 	$(DOCKER_EXEC) alembic revision --autogenerate -m "$$msg"
 
-db-upgrade: ## Applique toutes les migrations
-	@echo "$(BLUE)Application des migrations...$(NC)"
+db-upgrade: ## Aplica todas as migrações
+	@echo "$(BLUE)Aplicando as migrações...$(NC)"
 	$(DOCKER_EXEC) alembic upgrade head
-	@echo "$(GREEN)Migrations appliquées!$(NC)"
+	@echo "$(GREEN)Migrações aplicadas!$(NC)"
 
-db-downgrade: ## Rollback de la dernière migration
-	@echo "$(BLUE)Rollback de la dernière migration...$(NC)"
+db-downgrade: ## Reverte a última migração
+	@echo "$(BLUE)Revertendo a última migração...$(NC)"
 	$(DOCKER_EXEC) alembic downgrade -1
-	@echo "$(GREEN)Rollback effectué!$(NC)"
+	@echo "$(GREEN)Reversão concluída!$(NC)"
 
-db-history: ## Affiche l'historique des migrations
-	@echo "$(BLUE)Historique des migrations:$(NC)"
+db-history: ## Exibe o histórico de migrações
+	@echo "$(BLUE)Histórico de migrações:$(NC)"
 	$(DOCKER_EXEC) alembic history
 
-db-current: ## Affiche la version actuelle de la DB
-	@echo "$(BLUE)Version actuelle:$(NC)"
+db-current: ## Exibe a versão atual do banco de dados
+	@echo "$(BLUE)Versão atual:$(NC)"
 	$(DOCKER_EXEC) alembic current
 
-db-reset: ## Reset complet de la base de données
-	@echo "$(RED)⚠️  Attention: Cela va détruire toutes les données!$(NC)"
-	@read -p "Confirmer (y/N): " confirm; \
+db-reset: ## Redefinição completa do banco de dados
+	@echo "$(RED)⚠️  Atenção: todos os dados serão destruídos!$(NC)"
+	@read -p "Confirmar (y/N): " confirm; \
 	if [ "$$confirm" = "y" ]; then \
-		echo "$(BLUE)Reset de la base de données...$(NC)"; \
+		echo "$(BLUE)Redefinindo o banco de dados...$(NC)"; \
 		$(DOCKER_COMPOSE) down -v; \
 		$(DOCKER_COMPOSE) up -d db; \
 		sleep 3; \
 		$(DOCKER_COMPOSE) up -d app; \
 		sleep 2; \
 		$(DOCKER_EXEC) alembic upgrade head; \
-		echo "$(GREEN)Base de données resetée!$(NC)"; \
+		echo "$(GREEN)Banco de dados redefinido!$(NC)"; \
 	else \
-		echo "$(GREEN)Annulé.$(NC)"; \
+		echo "$(GREEN)Cancelado.$(NC)"; \
 	fi
 
-db-seed: ## Peuple la base de données avec des données de test
-	@echo "$(BLUE)Seeding de la base de données...$(NC)"
+db-seed: ## Popula o banco de dados com dados de teste
+	@echo "$(BLUE)Populando o banco de dados...$(NC)"
 	$(PYTHON) scripts/seed_data.py
-	@echo "$(GREEN)Seeding terminé!$(NC)"
+	@echo "$(GREEN)Carga de dados concluída!$(NC)"
 
-db-backup: ## Crée un backup de la base de données
-	@echo "$(BLUE)Création du backup...$(NC)"
+db-backup: ## Cria um backup do banco de dados
+	@echo "$(BLUE)Criando o backup...$(NC)"
 	@mkdir -p backups
 	$(DOCKER_COMPOSE) exec -T db pg_dump -U $(shell grep POSTGRES_USER .env | cut -d '=' -f2) $(shell grep POSTGRES_DB .env | cut -d '=' -f2) > backups/backup_$(shell date +%Y%m%d_%H%M%S).sql
-	@echo "$(GREEN)Backup créé dans backups/$(NC)"
+	@echo "$(GREEN)Backup criado em backups/$(NC)"
 
-db-restore: ## Restaure un backup (usage: make db-restore FILE=backup.sql)
+db-restore: ## Restaura um backup (uso: make db-restore FILE=backup.sql)
 	@if [ -z "$(FILE)" ]; then \
-		echo "$(RED)Erreur: Spécifier FILE=backup.sql$(NC)"; \
+		echo "$(RED)Erro: informe FILE=backup.sql$(NC)"; \
 		exit 1; \
 	fi
-	@echo "$(BLUE)Restauration du backup $(FILE)...$(NC)"
+	@echo "$(BLUE)Restaurando o backup $(FILE)...$(NC)"
 	$(DOCKER_COMPOSE) exec -T db psql -U $(shell grep POSTGRES_USER .env | cut -d '=' -f2) -d $(shell grep POSTGRES_DB .env | cut -d '=' -f2) < $(FILE)
-	@echo "$(GREEN)Backup restauré!$(NC)"
+	@echo "$(GREEN)Backup restaurado!$(NC)"
 
 # ============================================================================
 # Cache (Redis)
 # ============================================================================
 
-redis-shell: ## Ouvre un shell Redis
-	@echo "$(BLUE)Ouverture du shell Redis...$(NC)"
+redis-shell: ## Abre um shell do Redis
+	@echo "$(BLUE)Abrindo o shell do Redis...$(NC)"
 	$(DOCKER_COMPOSE) exec redis redis-cli
 
-redis-flush: ## Vide tout le cache Redis
-	@echo "$(RED)⚠️  Attention: Cela va vider tout le cache!$(NC)"
-	@read -p "Confirmer (y/N): " confirm; \
+redis-flush: ## Esvazia todo o cache do Redis
+	@echo "$(RED)⚠️  Atenção: todo o cache será esvaziado!$(NC)"
+	@read -p "Confirmar (y/N): " confirm; \
 	if [ "$$confirm" = "y" ]; then \
-		echo "$(BLUE)Vidage du cache...$(NC)"; \
+		echo "$(BLUE)Esvaziando o cache...$(NC)"; \
 		$(DOCKER_COMPOSE) exec redis redis-cli FLUSHALL; \
-		echo "$(GREEN)Cache vidé!$(NC)"; \
+		echo "$(GREEN)Cache esvaziado!$(NC)"; \
 	else \
-		echo "$(GREEN)Annulé.$(NC)"; \
+		echo "$(GREEN)Cancelado.$(NC)"; \
 	fi
 
 # ============================================================================
-# Celery (Tasks)
+# Celery (tarefas)
 # ============================================================================
 
-celery-logs: ## Affiche les logs Celery
+celery-logs: ## Exibe os logs do Celery
 	$(DOCKER_COMPOSE) logs -f celery
 
-celery-shell: ## Ouvre un shell Celery
-	@echo "$(BLUE)Ouverture du shell Celery...$(NC)"
+celery-shell: ## Abre um shell do Celery
+	@echo "$(BLUE)Abrindo o shell do Celery...$(NC)"
 	$(DOCKER_COMPOSE) exec celery celery -A src.$(PROJECT_NAME).infrastructure.messaging.celery_app shell
 
-celery-status: ## Affiche le statut des workers Celery
-	@echo "$(BLUE)Statut des workers Celery:$(NC)"
+celery-status: ## Exibe o status dos workers do Celery
+	@echo "$(BLUE)Status dos workers do Celery:$(NC)"
 	$(DOCKER_COMPOSE) exec celery celery -A src.$(PROJECT_NAME).infrastructure.messaging.celery_app inspect active
 
-celery-purge: ## Purge toutes les tâches en attente
-	@echo "$(RED)⚠️  Attention: Cela va supprimer toutes les tâches en attente!$(NC)"
-	@read -p "Confirmer (y/N): " confirm; \
+celery-purge: ## Elimina todas as tarefas pendentes
+	@echo "$(RED)⚠️  Atenção: todas as tarefas pendentes serão excluídas!$(NC)"
+	@read -p "Confirmar (y/N): " confirm; \
 	if [ "$$confirm" = "y" ]; then \
-		echo "$(BLUE)Purge des tâches...$(NC)"; \
+		echo "$(BLUE)Eliminando as tarefas...$(NC)"; \
 		$(DOCKER_COMPOSE) exec celery celery -A src.$(PROJECT_NAME).infrastructure.messaging.celery_app purge -f; \
-		echo "$(GREEN)Tâches purgées!$(NC)"; \
+		echo "$(GREEN)Tarefas eliminadas!$(NC)"; \
 	else \
-		echo "$(GREEN)Annulé.$(NC)"; \
+		echo "$(GREEN)Cancelado.$(NC)"; \
 	fi
 
 # ============================================================================
-# Build & Deploy
+# Build e implantação
 # ============================================================================
 
-build: ## Build les images Docker
-	@echo "$(BLUE)Build des images Docker...$(NC)"
+build: ## Constrói as imagens Docker
+	@echo "$(BLUE)Construindo as imagens Docker...$(NC)"
 	$(DOCKER_COMPOSE) build
 
-build-no-cache: ## Build les images sans cache
-	@echo "$(BLUE)Build sans cache...$(NC)"
+build-no-cache: ## Constrói as imagens sem cache
+	@echo "$(BLUE)Construindo sem cache...$(NC)"
 	$(DOCKER_COMPOSE) build --no-cache
 
-rebuild: build down dev-bg ## Rebuild complet et redémarrage
-	@echo "$(GREEN)Rebuild terminé!$(NC)"
+rebuild: build down dev-bg ## Reconstrução completa e reinício
+	@echo "$(GREEN)Reconstrução concluída!$(NC)"
 
 # ============================================================================
-# Clean
+# Limpeza
 # ============================================================================
 
-clean: ## Nettoyage des fichiers temporaires
-	@echo "$(BLUE)Nettoyage...$(NC)"
+clean: ## Limpa os arquivos temporários
+	@echo "$(BLUE)Limpando...$(NC)"
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
 	find . -type f -name "*.pyc" -delete
 	find . -type f -name "*.pyo" -delete
@@ -338,97 +338,97 @@ clean: ## Nettoyage des fichiers temporaires
 	rm -f .coverage
 	rm -f coverage.xml
 	rm -f bandit-report.json
-	@echo "$(GREEN)Nettoyage terminé!$(NC)"
+	@echo "$(GREEN)Limpeza concluída!$(NC)"
 
-clean-all: clean down ## Nettoyage complet (containers + volumes + images)
-	@echo "$(RED)⚠️  Attention: Cela va supprimer tous les containers, volumes et images!$(NC)"
-	@read -p "Confirmer (y/N): " confirm; \
+clean-all: clean down ## Limpeza completa (contêineres + volumes + imagens)
+	@echo "$(RED)⚠️  Atenção: todos os contêineres, volumes e imagens serão excluídos!$(NC)"
+	@read -p "Confirmar (y/N): " confirm; \
 	if [ "$$confirm" = "y" ]; then \
-		echo "$(BLUE)Nettoyage complet...$(NC)"; \
+		echo "$(BLUE)Limpeza completa...$(NC)"; \
 		$(DOCKER_COMPOSE) down -v --rmi local; \
 		rm -rf .venv; \
-		echo "$(GREEN)Nettoyage complet terminé!$(NC)"; \
+		echo "$(GREEN)Limpeza completa concluída!$(NC)"; \
 	else \
-		echo "$(GREEN)Annulé.$(NC)"; \
+		echo "$(GREEN)Cancelado.$(NC)"; \
 	fi
 
 # ============================================================================
-# Documentation
+# Documentação
 # ============================================================================
 
-docs-serve: ## Serve la documentation (MkDocs/Sphinx)
-	@echo "$(BLUE)Lancement de la documentation...$(NC)"
+docs-serve: ## Serve a documentação (MkDocs/Sphinx)
+	@echo "$(BLUE)Iniciando a documentação...$(NC)"
 	$(DOCKER_EXEC) mkdocs serve -a 0.0.0.0:8001
 
-docs-build: ## Build la documentation
-	@echo "$(BLUE)Build de la documentation...$(NC)"
+docs-build: ## Gera a documentação
+	@echo "$(BLUE)Gerando a documentação...$(NC)"
 	$(DOCKER_EXEC) mkdocs build
 
 # ============================================================================
-# Utils
+# Utilitários
 # ============================================================================
 
-check-env: ## Vérifie que .env existe et contient les variables nécessaires
-	@echo "$(BLUE)Vérification de .env...$(NC)"
+check-env: ## Verifica se o .env existe e contém as variáveis necessárias
+	@echo "$(BLUE)Verificando o .env...$(NC)"
 	@if [ ! -f .env ]; then \
-		echo "$(RED)Erreur: .env n'existe pas. Copier depuis .env.example$(NC)"; \
+		echo "$(RED)Erro: o .env não existe. Copie a partir de .env.example$(NC)"; \
 		exit 1; \
 	fi
 	@echo "$(GREEN).env OK!$(NC)"
 
-version: ## Affiche la version du projet
-	@echo "$(BLUE)Version:$(NC)"
+version: ## Exibe a versão do projeto
+	@echo "$(BLUE)Versão:$(NC)"
 	@grep version pyproject.toml | head -1 | cut -d '"' -f 2
 
-deps-update: ## Met à jour toutes les dépendances
-	@echo "$(BLUE)Mise à jour des dépendances...$(NC)"
+deps-update: ## Atualiza todas as dependências
+	@echo "$(BLUE)Atualizando as dependências...$(NC)"
 	$(POETRY) update
-	@echo "$(GREEN)Dépendances mises à jour!$(NC)"
+	@echo "$(GREEN)Dependências atualizadas!$(NC)"
 
-deps-outdated: ## Liste les dépendances obsolètes
-	@echo "$(BLUE)Dépendances obsolètes:$(NC)"
+deps-outdated: ## Lista as dependências desatualizadas
+	@echo "$(BLUE)Dependências desatualizadas:$(NC)"
 	$(POETRY) show --outdated
 
-deps-tree: ## Affiche l'arbre des dépendances
-	@echo "$(BLUE)Arbre des dépendances:$(NC)"
+deps-tree: ## Exibe a árvore de dependências
+	@echo "$(BLUE)Árvore de dependências:$(NC)"
 	$(POETRY) show --tree
 
-run: ## Execute un script Python (usage: make run SCRIPT=path/to/script.py)
+run: ## Executa um script Python (uso: make run SCRIPT=path/to/script.py)
 	@if [ -z "$(SCRIPT)" ]; then \
-		echo "$(RED)Erreur: Spécifier SCRIPT=path/to/script.py$(NC)"; \
+		echo "$(RED)Erro: informe SCRIPT=path/to/script.py$(NC)"; \
 		exit 1; \
 	fi
-	@echo "$(BLUE)Exécution de $(SCRIPT)...$(NC)"
+	@echo "$(BLUE)Executando $(SCRIPT)...$(NC)"
 	$(PYTHON) $(SCRIPT)
 
 # ============================================================================
-# CI Helpers
+# Auxiliares de CI
 # ============================================================================
 
-ci-test: ## Tests pour CI (avec XML coverage)
-	@echo "$(BLUE)Tests CI...$(NC)"
+ci-test: ## Testes para CI (com cobertura XML)
+	@echo "$(BLUE)Testes de CI...$(NC)"
 	$(PYTEST) tests/ -v --cov=src --cov-report=xml --cov-report=term
 
-ci-quality: lint type-check security-check ## Checks qualité pour CI
-	@echo "$(GREEN)Checks qualité OK!$(NC)"
+ci-quality: lint type-check security-check ## Verificações de qualidade para CI
+	@echo "$(GREEN)Verificações de qualidade OK!$(NC)"
 
-ci: ci-quality ci-test ## Pipeline CI complète
-	@echo "$(GREEN)Pipeline CI terminée avec succès!$(NC)"
+ci: ci-quality ci-test ## Pipeline de CI completo
+	@echo "$(GREEN)Pipeline de CI concluído com sucesso!$(NC)"
 
 # ============================================================================
-# Development Shortcuts
+# Atalhos de desenvolvimento
 # ============================================================================
 
-full-check: quality test-cov ## Check complet (qualité + tests + couverture)
-	@echo "$(GREEN)✓ Tous les checks passent!$(NC)"
+full-check: quality test-cov ## Verificação completa (qualidade + testes + cobertura)
+	@echo "$(GREEN)✓ Todas as verificações passaram!$(NC)"
 
-quick-test: lint test-unit ## Check rapide (lint + tests unitaires)
-	@echo "$(GREEN)✓ Quick check OK!$(NC)"
+quick-test: lint test-unit ## Verificação rápida (lint + testes unitários)
+	@echo "$(GREEN)✓ Verificação rápida OK!$(NC)"
 
-watch: ## Mode développement avec auto-reload
-	@echo "$(BLUE)Mode watch activé...$(NC)"
+watch: ## Modo de desenvolvimento com recarga automática
+	@echo "$(BLUE)Modo watch ativado...$(NC)"
 	$(DOCKER_COMPOSE) up app
 
-init: setup db-seed ## Initialisation complète pour nouveau dev
-	@echo "$(GREEN)✓ Projet initialisé!$(NC)"
-	@echo "$(BLUE)Vous pouvez maintenant lancer: make dev$(NC)"
+init: setup db-seed ## Inicialização completa para um novo desenvolvedor
+	@echo "$(GREEN)✓ Projeto inicializado!$(NC)"
+	@echo "$(BLUE)Agora você pode executar: make dev$(NC)"

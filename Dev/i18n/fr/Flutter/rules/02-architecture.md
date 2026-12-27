@@ -294,7 +294,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'product.freezed.dart';
 
 @freezed
-class Product with _$Product {
+abstract class Product with _$Product {
   const Product._(); // Private constructor pour méthodes custom
 
   const factory Product({
@@ -378,10 +378,16 @@ abstract class ProductRepository {
 
 ```dart
 // lib/core/utils/result.dart
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../features/products/domain/entities/product.dart';
+
+part 'result.freezed.dart';
+
 @freezed
-class Result<T> with _$Result<T> {
+sealed class Result<T> with _$Result<T> {
   const factory Result.success(T data) = Success<T>;
-  const factory Result.failure(String error) = Failure<T>;
+  const factory Result.failure(String error) = ResultFailure<T>;
 }
 
 // Usage dans repository
@@ -450,8 +456,6 @@ class GetProducts {
 }
 ```
 
-**Use Case avec paramètres complexes** :
-
 ```dart
 // lib/features/products/domain/usecases/search_products.dart
 
@@ -461,7 +465,7 @@ import '../../../../core/errors/failures.dart';
 import '../entities/product.dart';
 import '../repositories/product_repository.dart';
 
-/// Paramètres pour la recherche de produits.
+/// Paramètres de la recherche de produits.
 class SearchProductsParams extends Equatable {
   final String query;
   final String? category;
@@ -532,7 +536,7 @@ class SearchProducts {
               .toList();
         }
 
-        // Filtre stock
+        // Filtre par stock
         if (params.inStockOnly) {
           filtered = filtered.where((p) => p.isInStock).toList();
         }
@@ -546,17 +550,17 @@ class SearchProducts {
 
 ---
 
-## Couche DATA : Accès aux Données
+## Couche DATA : accès aux données
 
 ### 1. Models (DTOs - Data Transfer Objects)
 
-**Rôle** : Représentation des données pour sérialization/désérialisation.
+**Rôle** : représentation des données pour la sérialisation/désérialisation.
 
 **Caractéristiques** :
 - Annotations JSON
 - Méthodes `fromJson` / `toJson`
-- Conversion vers/depuis Entity
-- Peut contenir logique de mapping
+- Conversion vers/depuis l'Entity
+- Peut contenir la logique de mapping
 
 ```dart
 // lib/features/products/data/models/product_model.dart
@@ -567,9 +571,9 @@ import '../../domain/entities/product.dart';
 part 'product_model.freezed.dart';
 part 'product_model.g.dart';
 
-/// Modèle de données pour Product avec sérialization JSON.
+/// Modèle de données de Product avec sérialisation JSON.
 @freezed
-class ProductModel with _$ProductModel {
+abstract class ProductModel with _$ProductModel {
   const ProductModel._();
 
   const factory ProductModel({
@@ -587,7 +591,7 @@ class ProductModel with _$ProductModel {
   factory ProductModel.fromJson(Map<String, dynamic> json) =>
       _$ProductModelFromJson(json);
 
-  /// Conversion vers l'entité domain
+  /// Conversion vers l'entité du domaine
   Product toEntity() {
     return Product(
       id: id,
@@ -601,7 +605,7 @@ class ProductModel with _$ProductModel {
     );
   }
 
-  /// Création depuis l'entité domain
+  /// Création depuis l'entité du domaine
   factory ProductModel.fromEntity(Product product) {
     return ProductModel(
       id: product.id,
@@ -622,15 +626,15 @@ class ProductModel with _$ProductModel {
 ```dart
 // Cas où l'API peut renvoyer null
 @freezed
-class ProductModel with _$ProductModel {
+abstract class ProductModel with _$ProductModel {
   const ProductModel._();
 
   const factory ProductModel({
     required String id,
     required String name,
-    String? description, // Nullable dans API
+    String? description, // Nullable dans l'API
     @JsonKey(name: 'price_cents') required int priceInCents,
-    @JsonKey(name: 'image_url') String? imageUrl, // Nullable dans API
+    @JsonKey(name: 'image_url') String? imageUrl, // Nullable dans l'API
     required String category,
     @Default(0) int stock, // Valeur par défaut
     @JsonKey(name: 'created_at') required DateTime createdAt,
@@ -643,7 +647,7 @@ class ProductModel with _$ProductModel {
     return Product(
       id: id,
       name: name,
-      description: description ?? '', // Valeur par défaut pour entity
+      description: description ?? '', // Valeur par défaut pour l'entité
       priceInCents: priceInCents,
       imageUrl: imageUrl ?? 'assets/images/placeholder.png',
       category: category,
@@ -656,7 +660,7 @@ class ProductModel with _$ProductModel {
 
 ### 2. Data Sources
 
-**Rôle** : Accès direct aux sources de données (API, BDD locale, cache).
+**Rôle** : accès direct aux sources de données (API, base locale, cache).
 
 **Types** :
 - `RemoteDataSource` : API REST, GraphQL, etc.
@@ -673,7 +677,7 @@ import '../models/product_model.dart';
 
 part 'product_remote_datasource.g.dart';
 
-/// Source de données distante pour les produits (API).
+/// Source de données distante des produits (API).
 @RestApi()
 abstract class ProductRemoteDataSource {
   factory ProductRemoteDataSource(Dio dio, {String baseUrl}) =
@@ -686,7 +690,7 @@ abstract class ProductRemoteDataSource {
     @Query('limit') int limit = 20,
   });
 
-  /// Récupère un produit par ID
+  /// Récupère un produit par son ID
   @GET('/products/{id}')
   Future<ProductModel> getProductById(@Path('id') String id);
 
@@ -697,7 +701,7 @@ abstract class ProductRemoteDataSource {
     @Query('category') String? category,
   });
 
-  /// Récupère produits par catégorie
+  /// Récupère les produits d'une catégorie
   @GET('/products/category/{category}')
   Future<List<ProductModel>> getProductsByCategory(
     @Path('category') String category, {
@@ -716,13 +720,18 @@ import 'package:dio/dio.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../models/product_model.dart';
 
-/// Interface pour la source de données distante
+/// Interface de la source de données distante
 abstract class ProductRemoteDataSource {
   Future<List<ProductModel>> getProducts({int page = 1, int limit = 20});
   Future<ProductModel> getProductById(String id);
   Future<List<ProductModel>> searchProducts({
     required String query,
     String? category,
+  });
+  Future<List<ProductModel>> getProductsByCategory(
+    String category, {
+    int page = 1,
+    int limit = 20,
   });
 }
 
@@ -796,6 +805,24 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     }
   }
 
+  @override
+  Future<List<ProductModel>> getProductsByCategory(
+    String category, {
+    int page = 1,
+    int limit = 20,
+  }) async {
+    try {
+      final response = await dio.get(
+        '/products/category/$category',
+        queryParameters: {'page': page, 'limit': limit},
+      );
+      final List<dynamic> data = response.data['data'] ?? response.data;
+      return data.map((json) => ProductModel.fromJson(json)).toList();
+    } on DioException catch (e) {
+      throw ServerException(_handleDioError(e));
+    }
+  }
+
   String _handleDioError(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
@@ -813,16 +840,16 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
 }
 ```
 
-#### Local Data Source (Cache)
+#### Local Data Source (cache)
 
 ```dart
 // lib/features/products/data/datasources/product_local_datasource.dart
 
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../models/product_model.dart';
 
-/// Interface pour la source de données locale
+/// Interface de la source de données locale
 abstract class ProductLocalDataSource {
   Future<List<ProductModel>> getCachedProducts();
   Future<void> cacheProducts(List<ProductModel> products);
@@ -831,16 +858,19 @@ abstract class ProductLocalDataSource {
   Future<void> clearCache();
 }
 
-/// Implémentation avec Hive
+/// Implémentation avec Hive : produits stockés en maps JSON (sans TypeAdapter)
 class ProductLocalDataSourceImpl implements ProductLocalDataSource {
-  final Box<ProductModel> productBox;
+  final Box<Map<dynamic, dynamic>> productBox;
 
   ProductLocalDataSourceImpl({required this.productBox});
+
+  ProductModel _decode(Map<dynamic, dynamic> json) =>
+      ProductModel.fromJson(Map<String, dynamic>.from(json));
 
   @override
   Future<List<ProductModel>> getCachedProducts() async {
     try {
-      return productBox.values.toList();
+      return productBox.values.map(_decode).toList();
     } catch (e) {
       throw CacheException('Failed to get cached products: $e');
     }
@@ -849,14 +879,11 @@ class ProductLocalDataSourceImpl implements ProductLocalDataSource {
   @override
   Future<void> cacheProducts(List<ProductModel> products) async {
     try {
-      // Clear et re-cache
+      // Vide puis remplit à nouveau le cache
       await productBox.clear();
-
-      final Map<String, ProductModel> productMap = {
-        for (var product in products) product.id: product
-      };
-
-      await productBox.putAll(productMap);
+      await productBox.putAll({
+        for (final product in products) product.id: product.toJson(),
+      });
     } catch (e) {
       throw CacheException('Failed to cache products: $e');
     }
@@ -864,23 +891,17 @@ class ProductLocalDataSourceImpl implements ProductLocalDataSource {
 
   @override
   Future<ProductModel> getCachedProduct(String id) async {
-    try {
-      final product = productBox.get(id);
-
-      if (product == null) {
-        throw CacheException('Product not found in cache');
-      }
-
-      return product;
-    } catch (e) {
-      throw CacheException('Failed to get cached product: $e');
+    final json = productBox.get(id);
+    if (json == null) {
+      throw CacheException('Product not found in cache');
     }
+    return _decode(json);
   }
 
   @override
   Future<void> cacheProduct(ProductModel product) async {
     try {
-      await productBox.put(product.id, product);
+      await productBox.put(product.id, product.toJson());
     } catch (e) {
       throw CacheException('Failed to cache product: $e');
     }
@@ -897,15 +918,15 @@ class ProductLocalDataSourceImpl implements ProductLocalDataSource {
 }
 ```
 
-### 3. Repository Implementation
+### 3. Implémentation du Repository
 
-**Rôle** : Orchestrer les data sources et implémenter l'interface du domain.
+**Rôle** : orchestrer les data sources et implémenter l'interface du domaine.
 
 **Responsabilités** :
-- Choisir entre remote/local selon contexte
+- Choisir entre distant et local selon le contexte
 - Gérer le cache
-- Mapper les exceptions en Failures
-- Convertir Models en Entities
+- Convertir les exceptions en Failures
+- Convertir les Models en Entities
 
 ```dart
 // lib/features/products/data/repositories/product_repository_impl.dart
@@ -921,7 +942,7 @@ import '../datasources/product_remote_datasource.dart';
 
 /// Implémentation du repository produit.
 ///
-/// Orchestre les sources de données remote et local,
+/// Orchestre les sources de données distante et locale,
 /// gère le cache et les stratégies offline-first.
 class ProductRepositoryImpl implements ProductRepository {
   final ProductRemoteDataSource remoteDataSource;
@@ -940,19 +961,19 @@ class ProductRepositoryImpl implements ProductRepository {
     int limit = 20,
   }) async {
     if (await networkInfo.isConnected) {
-      // Online : récupérer depuis API et cacher
+      // En ligne : récupérer depuis l'API et mettre en cache
       try {
         final remoteProducts = await remoteDataSource.getProducts(
           page: page,
           limit: limit,
         );
 
-        // Cache seulement la première page
+        // Mettre en cache la première page uniquement
         if (page == 1) {
           await localDataSource.cacheProducts(remoteProducts);
         }
 
-        // Convertir models en entities
+        // Convertir les models en entities
         final products = remoteProducts.map((model) => model.toEntity()).toList();
 
         return Right(products);
@@ -962,7 +983,7 @@ class ProductRepositoryImpl implements ProductRepository {
         return Left(ServerFailure('Unexpected error: $e'));
       }
     } else {
-      // Offline : récupérer depuis cache
+      // Hors ligne : lire depuis le cache
       try {
         final cachedProducts = await localDataSource.getCachedProducts();
 
@@ -987,7 +1008,7 @@ class ProductRepositoryImpl implements ProductRepository {
       try {
         final remoteProduct = await remoteDataSource.getProductById(id);
 
-        // Cacher le produit
+        // Mettre le produit en cache
         await localDataSource.cacheProduct(remoteProduct);
 
         return Right(remoteProduct.toEntity());
@@ -1009,7 +1030,7 @@ class ProductRepositoryImpl implements ProductRepository {
     required String query,
     String? category,
   }) async {
-    // Recherche nécessite connexion
+    // La recherche nécessite une connexion
     if (!await networkInfo.isConnected) {
       return const Left(NetworkFailure('No internet connection'));
     }
@@ -1049,7 +1070,7 @@ class ProductRepositoryImpl implements ProductRepository {
         return Left(ServerFailure(e.message));
       }
     } else {
-      // Fallback : filtrer cache local
+      // Repli : filtrer le cache local
       try {
         final cachedProducts = await localDataSource.getCachedProducts();
 
@@ -1069,19 +1090,21 @@ class ProductRepositoryImpl implements ProductRepository {
 
 ---
 
-## Couche PRESENTATION : Interface Utilisateur
+## Couche PRESENTATION : interface utilisateur
 
-### 1. State Management avec BLoC
+### 1. Gestion d'état avec BLoC
 
 **Pattern BLoC (Business Logic Component)** :
-- Séparer logique métier de l'UI
+- Séparer la logique métier de l'UI
 - Events → BLoC → States
-- Testable facilement
+- Facile à tester
 
 #### Events
 
 ```dart
 // lib/features/products/presentation/bloc/product_list/product_list_event.dart
+
+import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 
@@ -1104,7 +1127,13 @@ class LoadProducts extends ProductListEvent {
 
 /// Demande de rafraîchissement (pull-to-refresh)
 class RefreshProducts extends ProductListEvent {
-  const RefreshProducts();
+  /// Complété à la fin du rafraîchissement, même si la liste n'a pas changé
+  final Completer<void> completer;
+
+  const RefreshProducts(this.completer);
+
+  @override
+  List<Object?> get props => [completer];
 }
 
 /// Chargement de la page suivante (pagination)
@@ -1123,10 +1152,10 @@ class FilterByCategory extends ProductListEvent {
 }
 
 /// Recherche de produits
-class SearchProducts extends ProductListEvent {
+class SearchProductsRequested extends ProductListEvent {
   final String query;
 
-  const SearchProducts(this.query);
+  const SearchProductsRequested(this.query);
 
   @override
   List<Object?> get props => [query];
@@ -1169,7 +1198,7 @@ class ProductListLoaded extends ProductListState {
   @override
   List<Object?> get props => [products, currentPage, hasReachedMax];
 
-  /// CopyWith pour modifications
+  /// CopyWith pour les modifications
   ProductListLoaded copyWith({
     List<Product>? products,
     int? currentPage,
@@ -1183,7 +1212,7 @@ class ProductListLoaded extends ProductListState {
   }
 }
 
-/// Chargement de plus de produits (pagination)
+/// Chargement d'autres produits (pagination)
 class ProductListLoadingMore extends ProductListState {
   final List<Product> currentProducts;
 
@@ -1193,7 +1222,7 @@ class ProductListLoadingMore extends ProductListState {
   List<Object?> get props => [currentProducts];
 }
 
-/// Erreur lors du chargement
+/// Erreur de chargement
 class ProductListError extends ProductListState {
   final String message;
 
@@ -1226,7 +1255,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
     on<LoadProducts>(_onLoadProducts);
     on<RefreshProducts>(_onRefreshProducts);
     on<LoadMoreProducts>(_onLoadMoreProducts);
-    on<SearchProducts>(_onSearchProducts);
+    on<SearchProductsRequested>(_onSearchProducts);
   }
 
   Future<void> _onLoadProducts(
@@ -1262,6 +1291,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
         hasReachedMax: products.length < 20,
       )),
     );
+    event.completer.complete();
   }
 
   Future<void> _onLoadMoreProducts(
@@ -1271,7 +1301,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
     final currentState = state;
 
     if (currentState is ProductListLoaded && !currentState.hasReachedMax) {
-      // Indiquer qu'on charge plus
+      // Signaler que d'autres produits sont en cours de chargement
       emit(ProductListLoadingMore(currentState.products));
 
       final nextPage = currentState.currentPage + 1;
@@ -1280,7 +1310,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
       result.fold(
         (failure) => emit(ProductListError(failure.message)),
         (newProducts) {
-          // Fusionner avec produits existants
+          // Fusionner avec les produits existants
           final allProducts = List.of(currentState.products)
             ..addAll(newProducts);
 
@@ -1295,7 +1325,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   }
 
   Future<void> _onSearchProducts(
-    SearchProducts event,
+    SearchProductsRequested event,
     Emitter<ProductListState> emit,
   ) async {
     emit(ProductListLoading());
@@ -1309,17 +1339,19 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
       (products) => emit(ProductListLoaded(
         products: products,
         currentPage: 1,
-        hasReachedMax: true, // Pas de pagination pour recherche
+        hasReachedMax: true, // Pas de pagination pour la recherche
       )),
     );
   }
 }
 ```
 
-### 2. Pages (Screens)
+### 2. Pages (écrans)
 
 ```dart
 // lib/features/products/presentation/pages/product_list_page.dart
+
+import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -1336,7 +1368,7 @@ class ProductListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      // Créer le BLoC via DI
+      // Créer le BLoC via l'injection de dépendances
       create: (_) => getIt<ProductListBloc>()..add(const LoadProducts()),
       child: const ProductListView(),
     );
@@ -1387,7 +1419,9 @@ class _ProductListViewState extends State<ProductListView> {
           preferredSize: const Size.fromHeight(60),
           child: ProductSearchBar(
             onSearch: (query) {
-              context.read<ProductListBloc>().add(SearchProducts(query));
+              context
+                  .read<ProductListBloc>()
+                  .add(SearchProductsRequested(query));
             },
           ),
         ),
@@ -1424,13 +1458,11 @@ class _ProductListViewState extends State<ProductListView> {
                 : (state as ProductListLoadingMore).currentProducts;
 
             return RefreshIndicator(
-              onRefresh: () async {
-                context.read<ProductListBloc>().add(const RefreshProducts());
-                // Attendre la fin du refresh
-                await context
-                    .read<ProductListBloc>()
-                    .stream
-                    .firstWhere((s) => s is! ProductListLoading);
+              onRefresh: () {
+                final completer = Completer<void>();
+                context.read<ProductListBloc>().add(RefreshProducts(completer));
+                // L'indicateur reste affiché jusqu'à ce que le BLoC ait terminé
+                return completer.future;
               },
               child: Column(
                 children: [
@@ -1465,7 +1497,7 @@ class _ProductListViewState extends State<ProductListView> {
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../../domain/entities/product.dart';
+import '../../domain/entities/product.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
@@ -1502,7 +1534,7 @@ class ProductCard extends StatelessWidget {
               ),
             ),
 
-            // Info
+            // Informations
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Column(
@@ -1575,21 +1607,19 @@ class ProductCard extends StatelessWidget {
 
 ---
 
-## Dependency Injection avec get_it
+## Injection de dépendances avec get_it
 
 ```dart
 // lib/dependency_injection.dart
 
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
-import 'core/network/api_client.dart';
 import 'core/network/network_info.dart';
 import 'features/products/data/datasources/product_local_datasource.dart';
 import 'features/products/data/datasources/product_remote_datasource.dart';
-import 'features/products/data/models/product_model.dart';
 import 'features/products/data/repositories/product_repository_impl.dart';
 import 'features/products/domain/repositories/product_repository.dart';
 import 'features/products/domain/usecases/get_products.dart';
@@ -1602,19 +1632,19 @@ final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
   // ===== CORE =====
 
-  // Network
+  // Réseau
   getIt.registerLazySingleton<Dio>(() => createDio());
   getIt.registerLazySingleton<InternetConnectionChecker>(
-    () => InternetConnectionChecker(),
+    InternetConnectionChecker.createInstance,
   );
   getIt.registerLazySingleton<NetworkInfo>(
     () => NetworkInfoImpl(getIt()),
   );
 
-  // ===== PRODUCTS FEATURE =====
+  // ===== FONCTIONNALITÉ PRODUITS =====
 
   // Data Sources
-  final productBox = await Hive.openBox<ProductModel>('products');
+  final productBox = await Hive.openBox<Map<dynamic, dynamic>>('products');
 
   getIt.registerLazySingleton<ProductLocalDataSource>(
     () => ProductLocalDataSourceImpl(productBox: productBox),
@@ -1659,7 +1689,7 @@ Dio createDio() {
     ),
   );
 
-  // Interceptors
+  // Intercepteurs
   dio.interceptors.add(LogInterceptor(
     requestBody: true,
     responseBody: true,
@@ -1669,18 +1699,20 @@ Dio createDio() {
 }
 ```
 
-**Alternative avec injectable** (génération automatique) :
+**Alternative avec injectable** (génération de code) :
 
-```dart
-// pubspec.yaml
+```yaml
+# pubspec.yaml
 dependencies:
   get_it: ^9.3.0
   injectable: ^3.0.0
 
 dev_dependencies:
   injectable_generator: ^3.1.3
-  build_runner: ^2.17.1
+  build_runner: ^2.16.2
+```
 
+```dart
 // lib/dependency_injection.dart
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
@@ -1692,7 +1724,7 @@ final getIt = GetIt.instance;
 @InjectableInit()
 Future<void> configureDependencies() async => getIt.init();
 
-// Dans vos classes :
+// Dans vos classes (annotez chaque dépendance de la même façon) :
 @lazySingleton
 class ProductRepositoryImpl implements ProductRepository {
   final ProductRemoteDataSource remoteDataSource;
@@ -1705,13 +1737,13 @@ class ProductRepositoryImpl implements ProductRepository {
     required this.networkInfo,
   });
 
-  // ... implementation
+  // ... implémentation
 }
 ```
 
 ---
 
-## Récapitulatif des Responsabilités
+## Récapitulatif des responsabilités
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -1719,12 +1751,12 @@ class ProductRepositoryImpl implements ProductRepository {
 ├─────────────────────────────────────────────────────────┤
 │ - Afficher l'UI                                         │
 │ - Gérer les interactions utilisateur                   │
-│ - Dispatcher des events au BLoC                        │
-│ - Observer les states et rebuild l'UI                  │
+│ - Envoyer les events au BLoC                           │
+│ - Observer les states et reconstruire l'UI             │
 │ - Navigation                                            │
 │                                                         │
 │ NE DOIT PAS :                                           │
-│ - Contenir de la logique métier                        │
+│ - Contenir de logique métier                           │
 │ - Accéder directement aux data sources                 │
 │ - Faire des appels HTTP                                │
 └─────────────────────────────────────────────────────────┘
@@ -1740,24 +1772,24 @@ class ProductRepositoryImpl implements ProductRepository {
 │ NE DOIT PAS :                                           │
 │ - Dépendre de Flutter/Dart:ui                          │
 │ - Connaître l'implémentation des repositories          │
-│ - Gérer la sérialization JSON                          │
+│ - Gérer la sérialisation JSON                          │
 └─────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────┐
 │ DATA                                                    │
 ├─────────────────────────────────────────────────────────┤
 │ - Implémenter les repositories                         │
-│ - Gérer les sources de données (API, BDD, Cache)      │
+│ - Gérer les sources de données (API, base, cache)     │
 │ - Mapper les données (JSON ↔ Models ↔ Entities)       │
 │ - Gérer le cache et la synchronisation                 │
 │ - Transformer les exceptions en Failures               │
 │                                                         │
 │ NE DOIT PAS :                                           │
-│ - Contenir de la logique métier                        │
+│ - Contenir de logique métier                           │
 │ - Connaître la couche présentation                     │
 └─────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-*Cette architecture assure une séparation claire des responsabilités, facilite les tests, et permet une évolution progressive du code.*
+*Cette architecture assure une séparation claire des responsabilités, facilite les tests et permet une évolution progressive du code.*

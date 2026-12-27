@@ -1,9 +1,9 @@
 ---
 name: multitenant
-description: "Règle 08 : Multitenant - Isolation et Sécurité. Use when working with multitenant."
+description: "Rule 08: Multitenant - Isolation and Security. Use when working with multitenant."
 ---
 
-# Règle 08 : Multitenant - Isolation et Sécurité
+# Rule 08: Multitenant - Isolation and Security
 
 This skill provides guidelines and best practices.
 

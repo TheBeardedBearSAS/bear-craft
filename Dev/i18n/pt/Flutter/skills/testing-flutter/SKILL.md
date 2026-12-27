@@ -1,10 +1,10 @@
 ---
 name: testing-flutter
-description: Estratégia de testes Flutter. Use ao escrever testes, revisar a cobertura ou configurar testes.
+description: Estratégia de testes Flutter. Use when writing tests, reviewing coverage, or setting up testing.
 ---
 
 # Estratégia de testes Flutter
 
-Esta skill fornece diretrizes e boas praticas.
+Esta skill fornece diretrizes e boas práticas.
 
-Consulte ../../references/flutter/testing.md para documentacao detalhada.
+Consulte ../../references/flutter/testing.md para documentação detalhada.

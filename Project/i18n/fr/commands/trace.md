@@ -30,7 +30,7 @@ Analyser `$ARGUMENTS` :
 - Premier argument positionnel parmi `all|requirement|story|code` → périmètre (défaut `all`).
 - Argument positionnel suivant correspondant à `FR-\d+` ou `US-\d+` → ID à tracer (nécessaire pour `requirement` et `story`).
 - `--gaps` → mode couverture. `--level` n'est lu que dans ce mode.
-- `--by-priority` → regroupement par priorité : P0 = Must have, P1 = Should have, P2 = Could have / Nice to have.
+- `--by-priority` → regroupement par priorité : P0 = `Must have`, P1 = `Should have`, P2 = `Could have` / `Nice to have`.
 - `--format` → `table` (défaut), `mermaid`, `json`.
 
 ## Prérequis

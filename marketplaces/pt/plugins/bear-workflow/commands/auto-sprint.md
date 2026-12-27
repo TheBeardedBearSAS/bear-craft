@@ -64,13 +64,13 @@ Resolva a pasta do sprint fazendo glob de `project-management/sprints/sprint-{N}
 
 ### Fase 0 — Normalizar e criar branch (inline)
 
-1. Analise `<N>` e as flags. Derive `N`, `00N`, o slug e o nome do sprint.
+1. Análise `<N>` e as flags. Derive `N`, `00N`, o slug e o nome do sprint.
 2. Resolva `project-management/sprints/sprint-{N}-*/` e `.bmad/sprint-status.yaml`.
-   Se nenhum existir, o sprint é novo: a Fase 1 cria ambos (sem abortar).
+   Caso nenhum exista, o sprint é novo: a Fase 1 cria ambos (sem abortar).
 3. Verifique se a árvore de trabalho está limpa e se `--base` está atualizado. **Aborte** se estiver suja.
 4. Crie / faça checkout do branch de feature `feature/sprint-{N}-<slug>` a partir de `--base`
    (regra 09: `main` sempre implantável — nunca trabalhe diretamente no branch base).
-5. Se `--dry-run`: exiba o contexto resolvido + as 9 fases planejadas e **pare aqui**.
+5. Com `--dry-run`: exiba o contexto resolvido + as 9 fases planejadas e **pare aqui**.
 
 ### Fase 0b — Backlog a partir do PRD (sub-agente, somente com `--from-prd`)
 
@@ -110,7 +110,7 @@ Assuma diretamente o **papel de Lead da fase de implementação de `/bear-team:d
 **Motor**: com `--engine=subagents` (padrão), na etapa 4 lançar um subagente por story pela ferramenta `Agent` (`isolation: "worktree"`, todos numa mesma mensagem) em vez de `TaskCreate`, e na etapa 5 aguardar seu retorno em vez de consultar `TaskList` (correspondência completa em `/bear-team:delivery --phase=implementation`, seção "Motor de execução"). Com `--engine=teams`, seguir as etapas como estão escritas.
 
 1. Leia `.bmad/sprint-status.yaml`; filtre histórias em `ready-for-dev`.
-2. Analise a independência por domínio de arquivo (sinalize sobreposições de `**/Shared/**`, `**/Common/**`, `**/Utils/**`,
+2. Análise a independência por domínio de arquivo (sinalize sobreposições de `**/Shared/**`, `**/Common/**`, `**/Utils/**`,
    `**/Helpers/**` → sequencie no mesmo worker).
 3. Estime o custo via `Tools/AgentTeams/lib/cost-estimator.sh` (respeite o bloqueio de Fast Mode
    e `--max-cost` se presente).

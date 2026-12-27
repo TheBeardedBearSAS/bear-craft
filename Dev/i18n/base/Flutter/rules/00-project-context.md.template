@@ -1,60 +1,60 @@
-# Contexte du Projet {{PROJECT_NAME}}
+# Project Context {{PROJECT_NAME}}
 
-## Vue d'ensemble
+## Overview
 
-**Nom du projet** : {{PROJECT_NAME}}
+**Project name**: {{PROJECT_NAME}}
 
-**Stack technologique** : {{TECH_STACK}}
+**Technology stack**: {{TECH_STACK}}
 
-**Description** :
-[Décrire brièvement le projet, ses objectifs et son contexte métier]
+**Description**:
+[Briefly describe the project, its goals and its business context]
 
 ---
 
-## Architecture globale
+## Overall architecture
 
-### Structure de dossiers
+### Folder structure
 
 ```
 lib/
-├── core/                   # Fonctionnalités communes
-│   ├── constants/         # Constantes globales
-│   ├── errors/            # Gestion des erreurs
-│   ├── extensions/        # Extensions Dart
-│   ├── network/           # Configuration réseau
-│   ├── theme/             # Thème de l'application
-│   └── utils/             # Utilitaires
-├── features/              # Fonctionnalités métier
-│   └── [feature_name]/    # Une feature = un module métier
-│       ├── data/          # Couche données
+├── core/                   # Shared functionality
+│   ├── constants/         # Global constants
+│   ├── errors/            # Error handling
+│   ├── extensions/        # Dart extensions
+│   ├── network/           # Network configuration
+│   ├── theme/             # Application theme
+│   └── utils/             # Utilities
+├── features/              # Business features
+│   └── [feature_name]/    # One feature = one business module
+│       ├── data/          # Data layer
 │       │   ├── datasources/
 │       │   ├── models/
 │       │   └── repositories/
-│       ├── domain/        # Couche métier
+│       ├── domain/        # Domain layer
 │       │   ├── entities/
 │       │   ├── repositories/
 │       │   └── usecases/
-│       └── presentation/  # Couche présentation
+│       └── presentation/  # Presentation layer
 │           ├── bloc/      # State management
-│           ├── pages/     # Écrans
-│           └── widgets/   # Composants UI
-├── dependency_injection.dart  # Configuration DI
-└── main.dart              # Point d'entrée
+│           ├── pages/     # Screens
+│           └── widgets/   # UI components
+├── dependency_injection.dart  # DI configuration
+└── main.dart              # Entry point
 ```
 
-### Pattern de state management
+### State management pattern
 
-**Choix** : {{STATE_MANAGEMENT_PATTERN}}
-- Options : Riverpod (recommandé) / BLoC / Provider / GetX
+**Choice**: {{STATE_MANAGEMENT_PATTERN}}
+- Options: Riverpod (recommended) / BLoC / Provider / GetX
 
-**Justification** :
-[Expliquer pourquoi ce pattern a été choisi pour ce projet]
+**Rationale**:
+[Explain why this pattern was chosen for this project]
 
 ---
 
-## Spécificités du projet
+## Project specifics
 
-### Dépendances principales
+### Main dependencies
 
 ```yaml
 dependencies:
@@ -88,7 +88,7 @@ dev_dependencies:
     sdk: flutter
 
   # Code Generation
-  build_runner: ^2.16.2  # injectable_generator 3.x exige build 4 (build_runner < 2.17.1)
+  build_runner: ^2.16.2  # injectable_generator 3.x requires build 4 (build_runner < 2.17.1)
   freezed: ^4.0.3
   json_serializable: ^6.15.2
   injectable_generator: ^3.1.4
@@ -103,9 +103,9 @@ dev_dependencies:
   bloc_test: ^10.0.0
 ```
 
-### Variables d'environnement
+### Environment variables
 
-Créer `.env` pour les configurations :
+Create `.env` for the configuration:
 
 ```env
 # API Configuration
@@ -119,14 +119,14 @@ ENVIRONMENT={{ENVIRONMENT}}  # dev, staging, prod
 FEATURE_X_ENABLED={{FEATURE_FLAG}}
 ```
 
-### Thème et Design System
+### Theme and Design System
 
-**Design System utilisé** : {{DESIGN_SYSTEM}}
+**Design System used**: {{DESIGN_SYSTEM}}
 - Material Design 3
 - Custom Design System
 - Cupertino (iOS)
 
-**Breakpoints responsive** :
+**Responsive breakpoints**:
 ```dart
 // lib/core/theme/breakpoints.dart
 class Breakpoints {
@@ -138,11 +138,11 @@ class Breakpoints {
 
 ---
 
-## Règles spécifiques au projet
+## Project-specific rules
 
-### 1. Gestion des erreurs
+### 1. Error handling
 
-Utiliser le système d'erreurs centralisé :
+Use the centralized error system:
 
 ```dart
 // lib/core/errors/failures.dart
@@ -166,22 +166,22 @@ class NetworkFailure extends Failure {
 
 ### 2. Navigation
 
-**Router utilisé** : {{ROUTER}}
-- go_router (recommandé)
+**Router used**: {{ROUTER}}
+- go_router (recommended)
 - auto_route
 - Native Navigator 2.0
 
 ### 3. Internationalisation (i18n)
 
-**Approche** : {{I18N_APPROACH}}
+**Approach**: {{I18N_APPROACH}}
 - flutter_localizations + ARB files
 - easy_localization
 - intl package
 
-### 4. Analytics et Monitoring
+### 4. Analytics and Monitoring
 
 ```dart
-// Outils configurés
+// Configured tools
 - Firebase Analytics
 - Firebase Crashlytics
 - Sentry
@@ -189,71 +189,71 @@ class NetworkFailure extends Failure {
 
 ---
 
-## Workflow de développement
+## Development workflow
 
-### 1. Création d'une nouvelle feature
+### 1. Creating a new feature
 
 ```bash
-# Créer la structure
-make create-feature name=ma_feature
+# Create the structure
+make create-feature name=my_feature
 
-# Ou manuellement
-mkdir -p lib/features/ma_feature/{data,domain,presentation}/{datasources,models,repositories,entities,usecases,bloc,pages,widgets}
+# Or manually
+mkdir -p lib/features/my_feature/{data,domain,presentation}/{datasources,models,repositories,entities,usecases,bloc,pages,widgets}
 ```
 
-### 2. Génération de code
+### 2. Code generation
 
 ```bash
-# Générer le code (freezed, json_serializable, etc.)
+# Generate the code (freezed, json_serializable, etc.)
 make generate
 
-# Ou avec Docker (image flutter-dev : Dockerfile.flutter des règles d'outillage)
+# Or with Docker (flutter-dev image: Dockerfile.flutter from the tooling rules)
 docker run --rm --user $(id -u):$(id -g) -v $(pwd):/app -v flutter-pub-cache:/var/pub-cache flutter-dev:3.50.4 dart run build_runner build --delete-conflicting-outputs
 ```
 
 ### 3. Tests
 
 ```bash
-# Tous les tests
+# All tests
 make test
 
-# Tests avec coverage
+# Tests with coverage
 make test-coverage
 
-# Widget tests uniquement
+# Widget tests only
 make test-widget
 
 # Integration tests
 make test-integration
 ```
 
-### 4. Linting et formatage
+### 4. Linting and formatting
 
 ```bash
-# Analyse statique
+# Static analysis
 make analyze
 
-# Formater le code
+# Format the code
 make format
 
-# Fixer les problèmes auto-corrigeables
+# Fix the auto-fixable issues
 make fix
 ```
 
 ---
 
-## Conventions de nommage
+## Naming conventions
 
-### Fichiers
+### Files
 
 ```
-snake_case.dart           # Tous les fichiers Dart
+snake_case.dart           # All Dart files
 my_widget.dart
 user_repository.dart
 authentication_bloc.dart
 ```
 
-### Classes et Types
+### Classes and types
 
 ```dart
 UpperCamelCase            // Classes, enums, typedefs, extensions
@@ -263,37 +263,37 @@ typedef Validator = bool Function(String);
 extension StringExtension on String {}
 ```
 
-### Variables, fonctions, paramètres
+### Variables, functions, parameters
 
 ```dart
-lowerCamelCase            // Variables, méthodes, paramètres
+lowerCamelCase            // Variables, methods, parameters
 String userName;
 void fetchUserData() {}
 final isAuthenticated = true;
 ```
 
-### Constantes
+### Constants
 
 ```dart
-lowerCamelCase            // Même pour les constantes
+lowerCamelCase            // Constants too
 const apiBaseUrl = 'https://api.example.com';
 const maxRetryAttempts = 3;
 ```
 
-### Fichiers privés
+### Private files
 
 ```dart
-_leading_underscore.dart  // Fichiers internes à un package
+_leading_underscore.dart  // Files internal to a package
 _internal_helper.dart
 ```
 
 ---
 
-## Standards de code
+## Code standards
 
 ### Widgets
 
-Toujours préférer `const` quand possible :
+Always prefer `const` when possible:
 
 ```dart
 class MyWidget extends StatelessWidget {
@@ -301,7 +301,7 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Text('Hello');  // const quand possible
+    return const Text('Hello');  // const when possible
   }
 }
 ```
@@ -309,7 +309,7 @@ class MyWidget extends StatelessWidget {
 ### Composition over inheritance
 
 ```dart
-// ✅ BON - Composition
+// ✅ GOOD - Composition
 class UserCard extends StatelessWidget {
   const UserCard({super.key, required this.user});
 
@@ -329,18 +329,18 @@ class UserCard extends StatelessWidget {
   }
 }
 
-// ❌ MAUVAIS - Héritage profond
+// ❌ BAD - Deep inheritance
 class UserCard extends BaseCard<User> {
-  // Éviter l'héritage profond
+  // Avoid deep inheritance
 }
 ```
 
-### Gestion d'état
+### State management
 
-Isoler la logique métier de l'UI :
+Isolate business logic from the UI:
 
 ```dart
-// ✅ BON - Séparation claire
+// ✅ GOOD - Clear separation
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final LoginUseCase _loginUseCase;
 
@@ -366,10 +366,10 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   }
 }
 
-// ❌ MAUVAIS - Logique dans l'UI
+// ❌ BAD - Logic in the UI
 class LoginPage extends StatelessWidget {
   void _login() async {
-    // Ne pas mettre la logique métier ici
+    // Do not put business logic here
     final response = await http.post(...);
   }
 }
@@ -377,46 +377,46 @@ class LoginPage extends StatelessWidget {
 
 ---
 
-## Performances
+## Performance
 
-### 1. Utiliser const constructors
+### 1. Use const constructors
 
 ```dart
-// ✅ BON
+// ✅ GOOD
 const Text('Hello')
 const SizedBox(height: 16)
 const Icon(Icons.home)
 
-// ❌ MAUVAIS (si le widget ne change pas)
+// ❌ BAD (if the widget does not change)
 Text('Hello')
 ```
 
-### 2. ListView.builder pour listes longues
+### 2. ListView.builder for long lists
 
 ```dart
-// ✅ BON - Lazy loading
+// ✅ GOOD - Lazy loading
 ListView.builder(
   itemCount: items.length,
   itemBuilder: (context, index) => ItemWidget(items[index]),
 )
 
-// ❌ MAUVAIS - Tous les widgets créés d'un coup
+// ❌ BAD - All widgets built at once
 ListView(
   children: items.map((item) => ItemWidget(item)).toList(),
 )
 ```
 
-### 3. Éviter les rebuilds inutiles
+### 3. Avoid unnecessary rebuilds
 
 ```dart
-// ✅ BON - Séparer les parties qui changent
+// ✅ GOOD - Separate the parts that change
 class MyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const StaticHeader(),  // Ne rebuild jamais
-        DynamicContent(),      // Rebuild quand nécessaire
+        const StaticHeader(),  // Never rebuilds
+        DynamicContent(),      // Rebuilds when needed
       ],
     );
   }
@@ -425,53 +425,53 @@ class MyPage extends StatelessWidget {
 
 ---
 
-## Sécurité
+## Security
 
-### 1. Données sensibles
+### 1. Sensitive data
 
 ```dart
-// ✅ BON - Utiliser flutter_secure_storage
+// ✅ GOOD - Use flutter_secure_storage
 final storage = FlutterSecureStorage();
 await storage.write(key: 'token', value: authToken);
 
-// ❌ MAUVAIS - SharedPreferences pour données sensibles
+// ❌ BAD - SharedPreferences for sensitive data
 final prefs = await SharedPreferences.getInstance();
-prefs.setString('token', authToken);  // Non crypté !
+prefs.setString('token', authToken);  // Not encrypted!
 ```
 
 ### 2. API Keys
 
 ```dart
-// ✅ BON - Variables d'environnement
+// ✅ GOOD - Environment variables
 const apiKey = String.fromEnvironment('API_KEY');
 
-// ❌ MAUVAIS - Hardcodé dans le code
-const apiKey = 'sk_live_<REDACTED>...';  // Jamais !
+// ❌ BAD - Hardcoded in the code
+const apiKey = 'sk_live_<REDACTED>...';  // Never!
 ```
 
 ---
 
 ## Documentation
 
-### dartdoc pour classes publiques
+### dartdoc for public classes
 
 ```dart
-/// Gère l'authentification des utilisateurs.
+/// Handles user authentication.
 ///
-/// Cette classe fournit des méthodes pour se connecter, se déconnecter
-/// et vérifier l'état de connexion de l'utilisateur.
+/// This class provides methods to sign in, sign out
+/// and check the user's sign-in state.
 ///
-/// Exemple :
+/// Example:
 /// ```dart
 /// final authService = AuthService();
 /// final result = await authService.login(email, password);
 /// ```
 class AuthService {
-  /// Connecte un utilisateur avec son email et mot de passe.
+  /// Signs a user in with their email and password.
   ///
-  /// Retourne [Right<User>] en cas de succès ou [Left<Failure>] en cas d'erreur.
+  /// Returns [Right<User>] on success or [Left<Failure>] on error.
   ///
-  /// Throws [NetworkException] si aucune connexion réseau n'est disponible.
+  /// Throws [NetworkException] if no network connection is available.
   Future<Either<Failure, User>> login({
     required String email,
     required String password,
@@ -483,9 +483,9 @@ class AuthService {
 
 ---
 
-## Ressources
+## Resources
 
-### Documentation officielle
+### Official documentation
 - [Flutter Documentation](https://docs.flutter.dev/)
 - [Dart Language Tour](https://dart.dev/guides/language/language-tour)
 - [Effective Dart](https://dart.dev/guides/language/effective-dart)
@@ -495,20 +495,20 @@ class AuthService {
 - [BLoC Pattern](https://bloclibrary.dev/)
 - [Riverpod Documentation](https://riverpod.dev/)
 
-### Outils
+### Tools
 - [Flutter DevTools](https://docs.flutter.dev/development/tools/devtools/overview)
 - [FVM - Flutter Version Management](https://fvm.app/)
 - [Dart Code Metrics](https://dcm.dev/)
 
 ---
 
-## Contacts et Support
+## Contacts and Support
 
-**Lead Developer** : {{LEAD_DEVELOPER}}
-**Repository** : {{REPOSITORY_URL}}
-**CI/CD** : {{CI_CD_PLATFORM}}
-**Documentation** : {{DOCS_URL}}
+**Lead Developer**: {{LEAD_DEVELOPER}}
+**Repository**: {{REPOSITORY_URL}}
+**CI/CD**: {{CI_CD_PLATFORM}}
+**Documentation**: {{DOCS_URL}}
 
 ---
 
-*Ce document doit être mis à jour à chaque évolution majeure du projet.*
+*This document must be updated at every major change of the project.*

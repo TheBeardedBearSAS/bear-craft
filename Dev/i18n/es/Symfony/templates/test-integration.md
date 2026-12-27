@@ -165,7 +165,7 @@ class ReservationControllerTest extends WebTestCase
         // ACT - Enviar el formulario
         $crawler = $client->request('GET', '/reservation/new');
 
-        $form = $crawler->selectButton('Réserver')->form([
+        $form = $crawler->selectButton('Reservar')->form([
             'reservation_form[sejour]' => $sejour->getId(),
             'reservation_form[emailContact]' => 'client@example.com',
             'reservation_form[telephoneContact]' => '0612345678',
@@ -181,7 +181,7 @@ class ReservationControllerTest extends WebTestCase
 
         $client->followRedirect();
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Réservation confirmée');
+        $this->assertSelectorTextContains('h1', 'Reserva confirmada');
 
         // Verificar en BD
         $reservations = $this->entityManager
@@ -221,10 +221,10 @@ class ReservationControllerTest extends WebTestCase
 
         $clientEmail = $this->getMailerMessage(0);
         $this->assertEmailAddressContains($clientEmail, 'to', 'client@example.com');
-        $this->assertEmailHeaderSame($clientEmail, 'subject', 'Confirmation de réservation');
+        $this->assertEmailHeaderSame($clientEmail, 'subject', 'Confirmación de reserva');
 
         $adminEmail = $this->getMailerMessage(1);
-        $this->assertEmailAddressContains($adminEmail, 'to', 'admin@atoll-tourisme.com');
+        $this->assertEmailAddressContains($adminEmail, 'to', 'admin@example.com');
     }
 
     #[Test]
@@ -252,7 +252,7 @@ class ReservationControllerTest extends WebTestCase
         $this->assertResponseStatusCodeSame(Response::HTTP_CONFLICT);
 
         $response = json_decode($client->getResponse()->getContent(), true);
-        $this->assertEquals('Séjour complet', $response['error']);
+        $this->assertEquals('Estancia completa', $response['error']);
     }
 
     #[Test]
@@ -265,7 +265,7 @@ class ReservationControllerTest extends WebTestCase
         // ACT - Datos inválidos
         $crawler = $client->request('GET', '/reservation/new');
 
-        $form = $crawler->selectButton('Réserver')->form([
+        $form = $crawler->selectButton('Reservar')->form([
             'reservation_form[sejour]' => $sejour->getId(),
             'reservation_form[emailContact]' => 'invalid-email', // Email inválido
             'reservation_form[telephoneContact]' => '123', // Demasiado corto
@@ -277,8 +277,8 @@ class ReservationControllerTest extends WebTestCase
         // ASSERT - Sin redirección (errores de validación)
         $this->assertResponseIsUnprocessable();
         $this->assertSelectorExists('.form-error');
-        $this->assertSelectorTextContains('.form-error', 'Email invalide');
-        $this->assertSelectorTextContains('.form-error', 'Nom obligatoire');
+        $this->assertSelectorTextContains('.form-error', 'Email no válido');
+        $this->assertSelectorTextContains('.form-error', 'Apellido obligatorio');
     }
 
     #[Test]

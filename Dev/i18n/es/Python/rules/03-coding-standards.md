@@ -1,218 +1,448 @@
-# Regla 03: Estándares de Codificación
+# Estándares de código Python
 
-## Cumplimiento de PEP 8
+## PEP 8 - Guía de estilo para código Python
 
-Seguir la Propuesta de Mejora de Python 8 (PEP 8) para el estilo de código.
-
-### Convenciones de Nomenclatura
+### Organización de los imports
 
 ```python
-# Clases: PascalCase
-class UserRepository:
-    pass
-
-# Funciones y variables: snake_case
-def calculate_total_price():
-    user_count = 10
-
-# Constantes: UPPER_CASE
-MAX_RETRY_ATTEMPTS = 3
-DATABASE_URL = "postgresql://localhost/db"
-
-# Atributos privados: prefijo con guión bajo
-class BankAccount:
-    def __init__(self):
-        self._balance = 0  # Privado
-
-# Atributos protegidos: guión bajo simple
-class BaseRepository:
-    def __init__(self):
-        self._session = None  # Protegido
-```
-
-### Formato del Código
-
-- **Indentación**: 4 espacios (sin tabs)
-- **Longitud de línea**: Máximo 88 caracteres (ruff format)
-- **Líneas en blanco**:
-  - 2 líneas en blanco antes de clases y funciones de nivel superior
-  - 1 línea en blanco entre métodos en una clase
-- **Importaciones**:
-  - Librería estándar
-  - Librerías de terceros
-  - Importaciones locales
-  - Separadas por líneas en blanco
-
-```python
-# Librería estándar
+# 1. Imports de la biblioteca estándar
 import os
 import sys
 from datetime import datetime
-
-# Terceros
-from fastapi import FastAPI
-from pydantic import BaseModel
-import sqlalchemy
-
-# Local
-from myproject.domain.entities.user import User
-from myproject.infrastructure.database import get_session
-```
-
-### Docstrings
-
-Usar docstrings estilo Google para todos los módulos, clases y funciones públicas.
-
-```python
-def calculate_order_total(
-    items: list[OrderItem],
-    tax_rate: Decimal,
-    discount: Decimal | None = None
-) -> Money:
-    """
-    Calcula el monto total de una orden.
-
-    Aplica descuentos e impuestos según las reglas de negocio.
-    El total no puede ser negativo.
-
-    Args:
-        items: Lista de artículos en la orden
-        tax_rate: Tasa de impuesto a aplicar (ejemplo: Decimal("0.20") para 20%)
-        discount: Descuento opcional a aplicar (por defecto: None)
-
-    Returns:
-        Monto total incluyendo impuestos y descuentos
-
-    Raises:
-        ValueError: Si la lista de artículos está vacía
-        ValueError: Si la tasa de impuesto es negativa
-
-    Example:
-        >>> items = [OrderItem(price=Money(100), quantity=2)]
-        >>> total = calculate_order_total(items, Decimal("0.20"))
-        >>> total.amount
-        Decimal("240.00")
-    """
-    pass
-```
-
-## Anotaciones de Tipo
-
-Tipar todos los parámetros de función y valores de retorno.
-
-### Tipos Básicos
-
-```python
-from typing import Union
-from decimal import Decimal
-from datetime import datetime
-
-def process_user(
-    user_id: str,
-    age: int,
-    balance: Decimal,
-    created_at: datetime,
-    is_active: bool = True
-) -> dict[str, any]:
-    """Procesa un usuario."""
-    pass
-
-# Optional (nullable)
-def find_user(user_id: str) -> User | None:
-    """Devuelve User o None si no se encuentra."""
-    pass
-
-# Union (múltiples tipos posibles)
-def parse_id(value: Union[str, int]) -> str:
-    """Acepta str o int, devuelve str."""
-    return str(value)
-
-# Sintaxis moderna Python 3.10+
-def parse_id(value: str | int) -> str:
-    return str(value)
-```
-
-### Colecciones
-
-```python
-from collections.abc import Sequence, Mapping
-
-# Listas
-def process_users(users: list[User]) -> list[str]:
-    return [u.email for u in users]
-
-# Dicts
-def get_config() -> dict[str, str]:
-    return {"key": "value"}
-
-# Tuplas
-def get_coordinates() -> tuple[float, float]:
-    return (48.8566, 2.3522)
-
-# Sets
-def get_unique_tags() -> set[str]:
-    return {"python", "fastapi"}
-
-# Sequence (más genérico que list)
-def count_items(items: Sequence[str]) -> int:
-    return len(items)
-```
-
-### Protocolos e Interfaces
-
-```python
 from typing import Protocol
+from uuid import UUID, uuid4
 
-class Closeable(Protocol):
-    """Protocolo para recursos cerrables."""
+# 2. Imports de terceros
+import numpy as np
+import pandas as pd
+from fastapi import FastAPI, Depends
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
 
-    def close(self) -> None:
-        """Cierra el recurso."""
-        ...
+# 3. Imports locales de la aplicación/biblioteca
+from myproject.domain.entities.user import User
+from myproject.domain.value_objects.email import Email
+from myproject.application.use_cases.create_user import CreateUserUseCase
 
-class Saveable(Protocol):
-    """Protocolo para entidades guardables."""
-
-    def save(self) -> None:
-        """Guarda la entidad."""
-        ...
-
-def cleanup_resource(resource: Closeable) -> None:
-    """Cierra cualquier recurso cerrable."""
-    resource.close()
+# Orden alfabético dentro de cada grupo
+# Grupos separados por una línea en blanco
 ```
 
-### Genéricos
+### Reglas de import
 
 ```python
-# PEP 695 (Python 3.12+)
-class Repository[T]:
-    """Repositorio genérico."""
+# ✅ BIEN: Imports explícitos
+from typing import List, Dict
 
-    def find_by_id(self, entity_id: str) -> T | None:
+# ❌ MAL: Import con comodín
+from typing import *
+
+# ✅ BIEN: Import absoluto
+from myproject.domain.entities.user import User
+
+# ❌ MAL: Import relativo para paquetes no adyacentes
+from ....domain.entities.user import User
+
+# ✅ ACEPTABLE: Import relativo para paquetes adyacentes
+from .user import User  # En el mismo paquete
+from ..entities.user import User  # Paquete padre
+
+# ✅ BIEN: Alias para evitar conflictos
+from myproject.domain.entities.user import User as DomainUser
+from myproject.infrastructure.models.user import User as UserModel
+```
+
+### Longitud de línea
+
+```python
+# Máximo 88 caracteres (ruff format) o 79 (PEP 8)
+# Para docstrings y comentarios: 72 caracteres
+
+# ✅ BIEN: Continuación implícita
+result = some_function(
+    argument1,
+    argument2,
+    argument3,
+    keyword_arg1=value1,
+    keyword_arg2=value2
+)
+
+# ✅ BIEN: Continuación con paréntesis
+if (this_is_one_thing
+    and that_is_another_thing
+    and yet_another_condition):
+    do_something()
+
+# ✅ BIEN: Encadenamiento de métodos
+result = (
+    some_dataframe
+    .filter(lambda x: x > 0)
+    .groupby('category')
+    .sum()
+)
+
+# ❌ MAL: Backslash
+result = some_very_long_function_name(argument1, argument2, \
+                                      argument3, argument4)
+```
+
+### Indentación
+
+```python
+# ✅ BIEN: 4 espacios por nivel de indentación
+def long_function_name(
+    var_one,
+    var_two,
+    var_three,
+    var_four
+):
+    print(var_one)
+
+# ✅ BIEN: Alineado con el delimitador
+foo = long_function_name(
+    var_one, var_two,
+    var_three, var_four
+)
+
+# ✅ BIEN: Sangría francesa (hanging indent)
+foo = long_function_name(
+    var_one,
+    var_two,
+    var_three,
+    var_four
+)
+```
+
+### Espaciado
+
+```python
+# ✅ BIEN: Espacios alrededor de los operadores
+i = i + 1
+submitted += 1
+x = x * 2 - 1
+hypot2 = x * x + y * y
+c = (a + b) * (a - b)
+
+# ❌ MAL: Sin espacios o con demasiados
+i=i+1
+submitted +=1
+x = x*2 - 1
+hypot2 = x*x + y*y
+c = (a+b) * (a-b)
+
+# ✅ BIEN: Sin espacios en los argumentos de función
+spam(ham[1], {eggs: 2})
+dct['key'] = lst[index]
+
+# ❌ MAL
+spam( ham[ 1 ], { eggs: 2 } )
+dct ['key'] = lst [index]
+
+# ✅ BIEN: Un espacio después de la coma
+def complex(real, imag=0.0):
+    return magic(r=real, i=imag)
+
+# ❌ MAL
+def complex(real,imag = 0.0):
+    return magic(r = real,i = imag)
+```
+
+### Convenciones de nombres
+
+```python
+# MÓDULOS Y PAQUETES
+# snake_case, corto, en minúsculas
+# ✅ myproject, user_service, data_processor
+# ❌ MyProject, UserService, data-processor
+
+# CLASES
+# PascalCase (CapWords)
+# ✅ UserService, OrderRepository, EmailAddress
+# ❌ user_service, orderRepository, email_address
+
+class UserService:
+    pass
+
+class HTTPResponseError(Exception):
+    pass
+
+# FUNCIONES Y MÉTODOS
+# snake_case
+# ✅ get_user, calculate_total, send_email
+# ❌ getUser, CalculateTotal, SendEmail
+
+def calculate_order_total(order):
+    pass
+
+# VARIABLES
+# snake_case
+# ✅ user_count, total_amount, is_active
+# ❌ userCount, TotalAmount, IsActive
+
+user_count = 10
+total_amount = 100.50
+is_active = True
+
+# CONSTANTES
+# UPPER_CASE con guiones bajos
+# ✅ MAX_RETRIES, DEFAULT_TIMEOUT, API_BASE_URL
+# ❌ max_retries, DefaultTimeout, apiBaseUrl
+
+MAX_RETRIES = 3
+DEFAULT_TIMEOUT = 30
+API_BASE_URL = "https://api.example.com"
+
+# VARIABLES PRIVADAS
+# Prefijo de un solo guion bajo
+# ✅ _internal_cache, _process_data
+# ❌ __private_var (doble guion bajo = name mangling, rara vez necesario)
+
+class MyClass:
+    def __init__(self):
+        self._internal_state = {}  # Convención: privado
+        self.public_state = {}     # Público
+
+    def _helper_method(self):  # Convención: privado
         pass
 
-    def save(self, entity: T) -> T:
+    def public_method(self):   # API pública
         pass
 
-# Uso
-user_repo: Repository[User] = UserRepository()
-product_repo: Repository[Product] = ProductRepository()
+# PROTECCIÓN CON NAME MANGLING
+# Doble guion bajo (rara vez necesario)
+class MyClass:
+    def __init__(self):
+        self.__truly_private = 42  # Se convierte en _MyClass__truly_private
+```
+
+## Type Hints (PEP 484, 585, 604)
+
+### Tipos básicos
+
+```python
+from typing import Union, List, Dict, Set, Tuple, Any
+
+# ✅ BIEN: Type hints en todo
+def greet(name: str) -> str:
+    return f"Hello, {name}"
+
+# Variables anotadas
+age: int = 30
+price: float = 19.99
+is_valid: bool = True
+name: str = "John"
+
+# Colecciones (Python 3.9+)
+# ✅ Sintaxis nueva (preferida)
+numbers: list[int] = [1, 2, 3]
+scores: dict[str, float] = {"math": 95.5}
+unique_ids: set[int] = {1, 2, 3}
+coordinates: tuple[float, float] = (10.5, 20.3)
+
+# ❌ Sintaxis antigua (obsoleta desde Python 3.9)
+from typing import List, Dict, Set, Tuple
+numbers: List[int] = [1, 2, 3]
+scores: Dict[str, float] = {"math": 95.5}
+
+# Optional (puede ser None)
+def find_user(user_id: int) -> User | None:
+    """Devuelve un User o None."""
+    return user or None
+
+# Union (varios tipos posibles) - Python 3.10+
+def process_id(user_id: int | str) -> None:
+    """Acepta int o str."""
+    pass
+
+# Sintaxis antigua de Union (antes de Python 3.10)
+from typing import Union
+def process_id(user_id: Union[int, str]) -> None:
+    pass
+
+# Any (evitar en lo posible)
+from typing import Any
+def process_data(data: Any) -> Any:  # ❌ Demasiado vago
+    pass
+```
+
+### Tipos avanzados
+
+```python
+from typing import (
+    Protocol, Callable,
+    Literal, Final, TypedDict, NewType
+)
+from collections.abc import Sequence, Iterable, Mapping
+
+# Genéricos (PEP 695, Python 3.12+)
+def first[T](items: list[T]) -> T | None:
+    """Devuelve el primer elemento o None."""
+    return items[0] if items else None
+
+# Clase genérica
+class Stack[T]:
+    def __init__(self) -> None:
+        self._items: list[T] = []
+
+    def push(self, item: T) -> None:
+        self._items.append(item)
+
+    def pop(self) -> T:
+        return self._items.pop()
+
+# Protocol (subtipado estructural - PEP 544)
+class Drawable(Protocol):
+    """Interfaz para objetos dibujables."""
+
+    def draw(self) -> None:
+        """Dibuja el objeto."""
+        ...
+
+def render(obj: Drawable) -> None:
+    """Acepta cualquier objeto con un método draw()."""
+    obj.draw()
+
+# Callable
+from collections.abc import Callable
+
+def execute_callback(
+    callback: Callable[[int, str], bool],
+    value: int,
+    name: str
+) -> bool:
+    """Ejecuta un callback con los parámetros dados."""
+    return callback(value, name)
+
+# Literal (valores exactos)
+from typing import Literal
+
+def set_mode(mode: Literal["read", "write", "append"]) -> None:
+    """El modo debe ser exactamente uno de estos valores."""
+    pass
+
+set_mode("read")  # ✅ OK
+set_mode("delete")  # ❌ Type error
+
+# Final (constante)
+from typing import Final
+
+MAX_CONNECTIONS: Final = 100
+MAX_CONNECTIONS = 200  # ❌ Type error
+
+# TypedDict (diccionarios tipados)
+from typing import TypedDict
+
+class UserDict(TypedDict):
+    id: int
+    name: str
+    email: str
+    is_active: bool
+
+def process_user(user: UserDict) -> None:
+    print(user["name"])
+
+# NewType (alias semántico)
+from typing import NewType
+
+UserId = NewType('UserId', int)
+OrderId = NewType('OrderId', int)
+
+def get_user(user_id: UserId) -> User:
+    pass
+
+user_id = UserId(42)
+order_id = OrderId(42)
+
+get_user(user_id)    # ✅ OK
+get_user(order_id)   # ❌ Error de tipo (aunque el tipo base sea el mismo)
+```
+
+### Type hints en clases
+
+```python
+from __future__ import annotations  # PEP 563 - Referencias adelantadas
+from typing import ClassVar, Self  # Python 3.11+
+from dataclasses import dataclass
+
+@dataclass
+class User:
+    """Usuario del sistema."""
+
+    # Variable de clase
+    _instances: ClassVar[int] = 0
+
+    # Variables de instancia con tipos
+    id: int
+    name: str
+    email: str
+    is_active: bool = True
+
+    def __post_init__(self) -> None:
+        User._instances += 1
+
+    def deactivate(self) -> None:
+        """Desactiva al usuario."""
+        self.is_active = False
+
+    # Tipo Self (Python 3.11+)
+    def clone(self) -> Self:
+        """Clona el usuario."""
+        return User(
+            id=self.id,
+            name=self.name,
+            email=self.email,
+            is_active=self.is_active
+        )
+
+    # Antes de Python 3.11
+    def clone_old(self) -> User:
+        """Clona el usuario."""
+        return User(...)
+
+# Referencia adelantada (para referencias circulares)
+class Node:
+    def __init__(self, value: int, parent: Node | None = None):
+        self.value = value
+        self.parent = parent
+```
+
+### Comprobación de tipos con mypy
+
+```python
+# Ignorar el tipo en línea (usar con moderación)
+result = some_untyped_library()  # type: ignore
+
+# Más específico
+result = some_untyped_library()  # type: ignore[no-untyped-call]
+
+# Tipos condicionales para mypy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    # Imports usados solo para la comprobación de tipos
+    # Evita los imports circulares
+    from myproject.domain.entities.order import Order
+
+def process_order(order: Order) -> None:
+    pass
+
+# reveal_type para depurar
+reveal_type(my_variable)  # mypy mostrará el tipo inferido
 ```
 
 ### Novedades de Python 3.15
 
-Python 3.15 (estable desde el 9 de octubre de 2026) aporta, entre otras cosas:
-- **PEP 810**: imports perezosos explícitos (`lazy import json`, solo a nivel de módulo).
+Python 3.15 (estable desde el 9 de octubre de 2026) aporta en particular:
+- **PEP 810**: imports diferidos explícitos (`lazy import json`, solo a nivel de módulo).
 - **PEP 814** (`frozendict`): diccionario inmutable nativo.
-- **PEP 661** (`sentinel`): tipo nativo para valores centinela únicos (sustituye los `_MISSING = object()` artesanales).
-- **PEP 686 / PEP 798**: UTF-8 por defecto para `open()` sin `encoding`; desempaquetado `*` / `**` en comprensiones.
-- **PEP 799** (`profiling`): `profiling.tracing` (antes `cProfile`, que se mantiene como alias) y `profiling.sampling` (perfilador estadístico Tachyon); el módulo `profile` está obsoleto (eliminación en 3.17).
+- **PEP 661** (`sentinel`): tipo nativo para valores centinela únicos (sustituye a los `_MISSING = object()` caseros).
+- **PEP 686 / PEP 798**: UTF-8 por defecto en `open()` sin `encoding`; desempaquetado `*` / `**` en las comprensiones.
+- **PEP 799** (`profiling`): `profiling.tracing` (antes `cProfile`, conservado como alias) y `profiling.sampling` (perfilador estadístico Tachyon); el módulo `profile` está obsoleto (se retira en 3.17).
 - **`re.prefixmatch()`**: nombre explícito de `re.match()`, ahora "soft deprecated".
 
 ### asyncio: TaskGroup y obsolescencias
 
-Preferir `asyncio.TaskGroup` (3.11+) a `asyncio.gather()` cuando el fallo de una tarea deba cancelar las demás; los errores llegan en un `ExceptionGroup`. Python 3.15 añade `TaskGroup.cancel()` para terminar un grupo antes de tiempo.
+Prefiere `asyncio.TaskGroup` (3.11+) a `asyncio.gather()` cuando el fallo de una tarea deba cancelar las demás; los errores llegan en un `ExceptionGroup`. Python 3.15 añade `TaskGroup.cancel()` para detener un grupo antes de que termine.
 
 ```python
 import asyncio
@@ -229,270 +459,482 @@ async def fetch_all(ids: list[int]) -> list[int]:
     return [task.result() for task in tasks]
 ```
 
-Obsoletos desde 3.14, eliminación en 3.16: `asyncio.iscoroutinefunction()` (usar `inspect.iscoroutinefunction()`) y el sistema de políticas del bucle de eventos, incluidas `get_event_loop_policy()` / `set_event_loop_policy()` (usar `asyncio.run(main(), loop_factory=...)` o `asyncio.Runner`). Desde 3.14, `asyncio.get_event_loop()` lanza `RuntimeError` si no hay bucle actual. Fuente: https://docs.python.org/3.15/deprecations/pending-removal-in-3.16.html
+Obsoletos desde 3.14, eliminación en 3.16: `asyncio.iscoroutinefunction()` (usa `inspect.iscoroutinefunction()`) y el sistema de políticas de bucle, incluidos `get_event_loop_policy()` / `set_event_loop_policy()` (usa `asyncio.run(main(), loop_factory=...)` o `asyncio.Runner`). Desde 3.14, `asyncio.get_event_loop()` lanza `RuntimeError` si no hay bucle actual. Fuente: https://docs.python.org/3.15/deprecations/pending-removal-in-3.16.html
 
-Source: docs.python.org/3.15/whatsnew/3.15.html
+Fuente: docs.python.org/3.15/whatsnew/3.15.html
 
-## Manejo de Errores
+## Docstrings
 
-### Excepciones Específicas
-
-Siempre capturar y lanzar excepciones específicas, no `Exception` genérica.
+### Estilo Google (Recomendado)
 
 ```python
-# ❌ Malo
-try:
-    result = risky_operation()
-except Exception:
-    pass  # Silenciosamente ignora todos los errores
+def calculate_order_total(
+    order_id: int,
+    apply_discount: bool = True,
+    discount_code: str | None = None
+) -> float:
+    """
+    Calcula el total de un pedido con descuentos opcionales.
 
-# ✅ Bueno
-try:
-    result = risky_operation()
-except FileNotFoundError as e:
-    logger.error(f"Archivo no encontrado: {e}")
-    raise
-except PermissionError as e:
-    logger.error(f"Permiso denegado: {e}")
-    raise
-```
+    Esta función obtiene un pedido, aplica los descuentos si se solicita
+    y devuelve el importe total con impuestos incluidos.
 
-### Excepciones Personalizadas
+    Args:
+        order_id: El identificador único del pedido
+        apply_discount: Si es True, aplica los descuentos disponibles
+        discount_code: Código promocional opcional que aplicar
 
-Crear excepciones personalizadas para el dominio de negocio.
+    Returns:
+        El importe total del pedido en euros
 
-```python
-# domain/exceptions.py
-class DomainException(Exception):
-    """Excepción base para errores de dominio."""
+    Raises:
+        OrderNotFoundError: Si el pedido no existe
+        InvalidDiscountCodeError: Si el código promocional no es válido
+
+    Examples:
+        >>> calculate_order_total(123)
+        99.99
+        >>> calculate_order_total(123, discount_code="SAVE10")
+        89.99
+
+    Note:
+        Los descuentos se aplican antes que los impuestos.
+
+    Warning:
+        Esta función consulta la base de datos.
+    """
     pass
 
-class UserNotFoundError(DomainException):
-    """Usuario no encontrado."""
 
-    def __init__(self, user_id: str):
-        self.user_id = user_id
-        super().__init__(f"Usuario no encontrado: {user_id}")
+class OrderService:
+    """
+    Servicio de gestión de pedidos.
 
-class InsufficientBalanceError(DomainException):
-    """Saldo insuficiente para la operación."""
+    Este servicio coordina las operaciones relacionadas con los pedidos:
+    creación, validación, cálculo de precios y persistencia.
 
-    def __init__(self, required: Decimal, available: Decimal):
-        self.required = required
-        self.available = available
-        super().__init__(
-            f"Saldo insuficiente: requerido {required}, disponible {available}"
-        )
+    Attributes:
+        order_repository: Repositorio para acceder a los pedidos
+        pricing_service: Servicio de cálculo de precios
+
+    Example:
+        >>> service = OrderService(repo, pricing)
+        >>> order = service.create_order(customer_id=123, items=[...])
+    """
+
+    def __init__(
+        self,
+        order_repository: OrderRepository,
+        pricing_service: PricingService
+    ) -> None:
+        """
+        Inicializa el servicio.
+
+        Args:
+            order_repository: Repositorio de pedidos
+            pricing_service: Servicio de precios
+        """
+        self.order_repository = order_repository
+        self.pricing_service = pricing_service
 ```
 
-### Gestores de Contexto
-
-Usar gestores de contexto para el manejo de recursos.
+### Estilo NumPy (Alternativa)
 
 ```python
-# ❌ Malo
-file = open("data.txt")
-content = file.read()
-file.close()
+def calculate_statistics(data: list[float]) -> dict[str, float]:
+    """
+    Calcula estadísticas sobre un conjunto de datos.
 
-# ✅ Bueno
-with open("data.txt") as file:
-    content = file.read()
-# Archivo automáticamente cerrado
+    Parameters
+    ----------
+    data : list[float]
+        Lista de valores numéricos que analizar
 
-# Gestor de contexto personalizado
-from contextlib import contextmanager
+    Returns
+    -------
+    dict[str, float]
+        Diccionario que contiene:
+        - mean: Media
+        - median: Mediana
+        - std: Desviación típica
 
-@contextmanager
-def database_transaction(session):
-    """Gestor de contexto para transacción de base de datos."""
-    try:
-        yield session
-        session.commit()
-    except Exception:
-        session.rollback()
-        raise
-    finally:
-        session.close()
+    Raises
+    ------
+    ValueError
+        Si la lista está vacía
 
-# Uso
-with database_transaction(session) as db:
-    user = User(name="John")
-    db.add(user)
-# Automáticamente hace commit o rollback
+    Examples
+    --------
+    >>> calculate_statistics([1, 2, 3, 4, 5])
+    {'mean': 3.0, 'median': 3.0, 'std': 1.41}
+
+    Notes
+    -----
+    Usa los algoritmos de la biblioteca statistics.
+
+    See Also
+    --------
+    numpy.mean : Para grandes conjuntos de datos
+    """
+    pass
 ```
 
-## Documentación
-
-### Docstrings de Módulo
+### Docstrings de módulos
 
 ```python
 """
 Módulo de gestión de usuarios.
 
-Este módulo contiene entidades de dominio de usuario, value objects,
-y reglas de negocio relacionadas con la gestión de usuarios.
-
-Classes:
-    User: Entidad de dominio de usuario
-    Email: Value object de email
-    UserRole: Enumeración de roles de usuario
+Este módulo contiene:
+- Entidad User
+- Excepciones relacionadas con los usuarios
+- Funciones de utilidad para la validación
 
 Example:
-    >>> from myproject.domain.user import User, Email
-    >>> user = User(name="John", email=Email("john@example.com"))
+    >>> from myproject.domain.entities import user
+    >>> u = user.User(email="test@example.com", name="Test")
+
+Todo:
+    * Añadir soporte para roles
+    * Implementar la verificación 2FA
 """
+
+from __future__ import annotations
+# ... resto del módulo
 ```
 
-### Comentarios en Línea
+## Convenciones de código
 
-Comentar solo el "por qué", no el "qué".
+### Constantes y Enums
 
 ```python
-# ❌ Mal comentario (explica qué hace el código)
-# Incrementar contador en 1
-counter += 1
+# Constantes
+MAX_RETRY_ATTEMPTS = 3
+DEFAULT_TIMEOUT_SECONDS = 30
+API_VERSION = "v1"
 
-# ✅ Buen comentario (explica por qué)
-# Compensar por indexación basada en cero
-counter += 1
+# Enums
+from enum import Enum, auto
 
-# ✅ Buen comentario (explica regla de negocio)
-# Según GDPR, guardamos datos de usuario por máximo 3 años
-retention_days = 365 * 3
+class OrderStatus(str, Enum):
+    """Estado de un pedido."""
+
+    PENDING = "pending"
+    CONFIRMED = "confirmed"
+    SHIPPED = "shipped"
+    DELIVERED = "delivered"
+    CANCELLED = "cancelled"
+
+class UserRole(Enum):
+    """Rol de usuario."""
+
+    ADMIN = auto()
+    MODERATOR = auto()
+    USER = auto()
+
+# Uso
+status = OrderStatus.PENDING
+if status == OrderStatus.CONFIRMED:
+    ship_order()
 ```
 
-### TODOs y FIXMEs
-
-Usar comentarios estandarizados para trabajo pendiente.
+### Comprensiones
 
 ```python
-# TODO: Implementar caché para consultas de usuario
-# TODO(john): Agregar soporte para operaciones por lotes
-# FIXME: Manejar caso cuando API devuelve 429
-# HACK: Workaround temporal hasta que la librería corrija bug #123
-# NOTE: Esta implementación está intencionalmente simplificada
+# ✅ BIEN: List comprehension legible
+active_users = [user for user in users if user.is_active]
+
+# ✅ BIEN: Dict comprehension
+user_map = {user.id: user for user in users}
+
+# ✅ BIEN: Set comprehension
+unique_emails = {user.email for user in users}
+
+# ✅ BIEN: Expresión generadora para una lista grande
+total = sum(order.total for order in orders)
+
+# ❌ MAL: Demasiado complejo
+result = [
+    user.name.upper()
+    for user in users
+    if user.is_active and user.email_verified
+    if user.created_at > cutoff_date
+    for order in user.orders
+    if order.status == "completed"
+]
+
+# ✅ MEJOR: Descomponer
+active_verified_users = [
+    user for user in users
+    if user.is_active and user.email_verified
+    if user.created_at > cutoff_date
+]
+completed_orders = [
+    order for user in active_verified_users
+    for order in user.orders
+    if order.status == "completed"
+]
 ```
 
-**Importante**: Los TODOs deben rastrearse en el sistema de seguimiento de issues del proyecto.
-
-## Organización del Código
-
-### Estructura de Archivos
-
-```
-src/myproject/
-├── domain/              # Capa de dominio (lógica de negocio)
-│   ├── entities/        # Entidades de dominio
-│   ├── value_objects/   # Value objects
-│   ├── repositories/    # Interfaces de repositorio (ports)
-│   ├── services/        # Servicios de dominio
-│   └── exceptions.py    # Excepciones de dominio
-│
-├── application/         # Capa de aplicación (casos de uso)
-│   ├── use_cases/       # Casos de uso / Servicios de aplicación
-│   ├── dtos/           # Data Transfer Objects
-│   └── commands/       # Comandos
-│
-├── infrastructure/     # Capa de infraestructura (adaptadores externos)
-│   ├── database/       # Base de datos (SQLAlchemy, etc.)
-│   ├── api/           # API (FastAPI, etc.)
-│   ├── messaging/     # Message broker (RabbitMQ, etc.)
-│   └── external/      # Servicios externos (clientes HTTP, etc.)
-│
-└── config/            # Configuración
-    ├── settings.py    # Configuración de aplicación
-    └── dependencies.py # Inyección de dependencias
-```
-
-### Orden de Importaciones
+### Context Managers
 
 ```python
-# 1. Librería estándar
-import os
-import sys
-from datetime import datetime
+# ✅ BIEN: Usar context managers
+with open("file.txt", "r") as f:
+    content = f.read()
 
-# 2. Terceros
-from fastapi import FastAPI
-from pydantic import BaseModel
+# Sesión de base de datos
+with get_db_session() as session:
+    user = session.query(User).first()
+
+# Varios context managers
+with open("input.txt") as fin, open("output.txt", "w") as fout:
+    fout.write(fin.read())
+
+# Context manager propio
+from contextlib import contextmanager
+
+@contextmanager
+def timer(name: str):
+    """Context manager para medir el tiempo."""
+    start = time.time()
+    try:
+        yield
+    finally:
+        elapsed = time.time() - start
+        print(f"{name} took {elapsed:.2f}s")
+
+# Uso
+with timer("Database query"):
+    results = expensive_query()
+```
+
+### Gestión de excepciones
+
+```python
+# ✅ BIEN: Excepciones específicas
+try:
+    user = get_user(user_id)
+except UserNotFoundError:
+    logger.error(f"User {user_id} not found")
+    raise
+except DatabaseError as e:
+    logger.error(f"Database error: {e}")
+    raise
+
+# ✅ BIEN: finally para la limpieza
+try:
+    file = open("data.txt")
+    process_file(file)
+except IOError as e:
+    logger.error(f"IO error: {e}")
+finally:
+    file.close()  # Siempre se ejecuta
+
+# ✅ BIEN: Cláusula else (se ejecuta si no hay excepción)
+try:
+    user = get_user(user_id)
+except UserNotFoundError:
+    create_default_user()
+else:
+    update_user(user)  # Solo si no hay excepción
+
+# ❌ MAL: except desnudo
+try:
+    risky_operation()
+except:  # Captura TODO, incluso KeyboardInterrupt
+    pass
+
+# ❌ MAL: pass silencioso
+try:
+    important_operation()
+except Exception:
+    pass  # ¡Error ignorado!
+
+# ✅ MEJOR
+try:
+    important_operation()
+except SpecificError as e:
+    logger.warning(f"Expected error: {e}")
+    # Gestionar con elegancia
+```
+
+### Comparaciones
+
+```python
+# ✅ BIEN: Comparación con None
+if value is None:
+    pass
+
+# ❌ MAL
+if value == None:
+    pass
+
+# ✅ BIEN: Comprobar si está vacío
+if not items:  # Comprueba [], "", 0, None, False
+    pass
+
+# ✅ BIEN: Comprobar el tipo
+if isinstance(value, str):
+    pass
+
+# ❌ MAL
+if type(value) == str:
+    pass
+
+# ✅ BIEN: Comparación booleana
+if is_valid:  # No: if is_valid == True
+    pass
+
+if not is_valid:  # No: if is_valid == False
+    pass
+```
+
+### Formato de cadenas
+
+```python
+name = "Alice"
+age = 30
+
+# ✅ BIEN: f-strings (Python 3.6+) - Preferido
+message = f"Hello, {name}! You are {age} years old."
+
+# ✅ BIEN: f-strings con expresiones
+message = f"Next year you'll be {age + 1}"
+
+# ✅ BIEN: f-strings con especificadores de formato
+price = 19.99
+message = f"Price: ${price:.2f}"
+
+# ✅ ACEPTABLE: str.format() para plantillas
+template = "Hello, {name}! You are {age} years old."
+message = template.format(name=name, age=age)
+
+# ❌ EVITAR: formato con % (estilo antiguo)
+message = "Hello, %s! You are %d years old." % (name, age)
+
+# ❌ EVITAR: Concatenación
+message = "Hello, " + name + "! You are " + str(age) + " years old."
+```
+
+## Organización del código
+
+### Estructura de un módulo
+
+```python
+"""Docstring del módulo."""
+
+# Imports (ver la sección Organización de los imports)
+
+# Constantes
+MAX_RETRIES = 3
+DEFAULT_TIMEOUT = 30
+
+# Alias de tipo
+UserId = int
+EmailAddress = str
+
+# Excepciones
+class ModuleException(Exception):
+    """Excepción base de este módulo."""
+    pass
+
+# Funciones
+def public_function():
+    """API pública."""
+    pass
+
+def _private_helper():
+    """Helper privado."""
+    pass
+
+# Clases
+class PublicClass:
+    """Clase pública."""
+    pass
+
+class _PrivateClass:
+    """Clase privada."""
+    pass
+
+# Código de inicialización del módulo
+if __name__ == "__main__":
+    # Punto de entrada del script
+    main()
+```
+
+### Organización de una función
+
+```python
+def process_order(
+    order_id: int,
+    apply_discount: bool = True
+) -> OrderResult:
+    """
+    Procesa un pedido.
+
+    Organización:
+    1. Validación de las entradas
+    2. Recuperación de los datos
+    3. Lógica de negocio
+    4. Persistencia
+    5. Return
+    """
+    # 1. Validación
+    if order_id <= 0:
+        raise ValueError("Invalid order_id")
+
+    # 2. Recuperación
+    order = _fetch_order(order_id)
+    customer = _fetch_customer(order.customer_id)
+
+    # 3. Lógica de negocio
+    total = _calculate_total(order)
+    if apply_discount:
+        total = _apply_discount(total, customer)
+
+    # 4. Persistencia
+    result = _save_order(order, total)
+
+    # 5. Return
+    return result
+
+
+# Helpers privados
+def _fetch_order(order_id: int) -> Order:
+    """Helper privado para obtener un pedido."""
+    pass
+```
+
+## Seguridad
+
+### Prevención de inyecciones SQL
+
+Usar siempre consultas parametrizadas.
+
+```python
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
-# 3. Aplicación local
-from myproject.domain.entities.user import User
-from myproject.domain.repositories.user_repository import UserRepository
-from myproject.infrastructure.database.session import get_session
-```
 
-## Mejores Prácticas de Seguridad
-
-### Nunca Codificar Secretos en Duro
-
-```python
-# ❌ Nunca hacer esto
-API_KEY = "sk_live_<REDACTED>"
-DATABASE_PASSWORD = "password123"
-
-# ✅ Usar variables de entorno
-import os
-
-API_KEY = os.getenv("API_KEY")
-if not API_KEY:
-    raise ValueError("Variable de entorno API_KEY no establecida")
-```
-
-### Validación de Entrada
-
-Siempre validar entradas de usuario con Pydantic.
-
-```python
-from pydantic import BaseModel, Field, field_validator
-
-class CreateUserDTO(BaseModel):
-    """DTO para crear un usuario."""
-
-    email: str = Field(..., min_length=3, max_length=255)
-    password: str = Field(..., min_length=8)
-    age: int = Field(..., ge=18, le=150)
-
-    @field_validator('email')
-    @classmethod
-    def validate_email(cls, v):
-        """Valida formato de email."""
-        if '@' not in v:
-            raise ValueError('Formato de email inválido')
-        return v.lower()
-
-    @field_validator('password')
-    @classmethod
-    def validate_password(cls, v):
-        """Valida fortaleza de contraseña."""
-        if not any(char.isdigit() for char in v):
-            raise ValueError('La contraseña debe contener al menos un dígito')
-        return v
-```
-
-### Prevención de Inyección SQL
-
-Siempre usar consultas parametrizadas.
-
-```python
-# ❌ Vulnerable a inyección SQL
-def find_user(email: str):
+# ❌ Vulnerable a inyecciones SQL
+def find_user_unsafe(session: Session, email: str):
     query = f"SELECT * FROM users WHERE email = '{email}'"
-    return db.execute(query)
+    return session.execute(text(query))
 
-# ✅ Seguro con consulta parametrizada
-def find_user(email: str):
-    query = "SELECT * FROM users WHERE email = :email"
-    return db.execute(query, {"email": email})
 
-# ✅ Aún mejor con ORM
-def find_user(email: str):
-    return session.query(User).filter(User.email == email).first()
+# ✅ Seguro con una consulta parametrizada
+def find_user_sql(session: Session, email: str):
+    query = text("SELECT * FROM users WHERE email = :email")
+    return session.execute(query, {"email": email})
+
+
+# ✅ Aún mejor con el ORM
+def find_user_orm(session: Session, email: str) -> User | None:
+    return session.scalars(select(User).where(User.email == email)).first()
 ```
 
-## Registro de Eventos (Logging)
+## Logging
 
 Usar el módulo `logging` de Python, no `print()`.
 
@@ -501,47 +943,41 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-# Niveles de log: DEBUG, INFO, WARNING, ERROR, CRITICAL
-logger.debug("Información detallada para depuración")
+# Niveles: DEBUG, INFO, WARNING, ERROR, CRITICAL
+logger.debug("Información detallada para depurar")
 logger.info("Información general")
-logger.warning("Mensaje de advertencia")
-logger.error("Ocurrió un error")
+logger.warning("Message d'avertissement")
+logger.error("Se ha producido un error")
 logger.critical("Error crítico")
 
-# Con contexto
-logger.info(
-    "Usuario creado exitosamente",
-    extra={
-        "user_id": user.id,
-        "email": user.email,
-        "request_id": request_id
-    }
-)
+# Con contexto (sin datos personales en los logs)
+logger.info("Usuario creado", extra={"user_id": user.id, "request_id": request_id})
 
-# Registro de excepciones
+# Registrar una excepción con su traza
 try:
     risky_operation()
-except Exception as e:
-    logger.error("Operación falló", exc_info=True)
+except Exception:
+    logger.exception("La operación ha fallado")
     raise
 ```
 
-## Pruebas
+## Tests
 
-Las pruebas también deben seguir estándares de codificación.
+Los tests siguen los mismos estándares de código.
 
 ```python
 # tests/unit/domain/test_user.py
 import pytest
+
 from myproject.domain.entities.user import User
 from myproject.domain.exceptions import InvalidEmailError
 
 
 class TestUser:
-    """Pruebas para la entidad User."""
+    """Tests de la entidad User."""
 
     def test_create_user_with_valid_data(self):
-        """Prueba creación de usuario con datos válidos."""
+        """Creación de un usuario con datos válidos."""
         # Arrange
         name = "John Doe"
         email = "john@example.com"
@@ -554,47 +990,56 @@ class TestUser:
         assert user.email == email
 
     def test_create_user_with_invalid_email_raises_error(self):
-        """Prueba que email inválido lanza error."""
+        """Un email no válido lanza un error."""
         # Act & Assert
         with pytest.raises(InvalidEmailError):
             User(name="John", email="invalid-email")
 ```
 
-## Configuración de Herramientas
+## Configuración de herramientas
 
 ### pyproject.toml
 
 ```toml
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
 [tool.ruff]
 line-length = 88
 target-version = "py314"
 
 [tool.ruff.lint]
-select = ["E", "W", "F", "I", "UP", "B"]
-
-[tool.mypy]
-python_version = "3.14"
-strict = true
-warn_return_any = true
-disallow_untyped_defs = true
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-python_files = ["test_*.py"]
+python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 ```
 
-## Lista de Verificación
+## Checklist
 
-Antes de hacer commit:
-
-- [ ] El código sigue PEP 8
-- [ ] Todas las funciones públicas tienen docstrings
-- [ ] Todos los parámetros y retornos tienen anotaciones de tipo
-- [ ] No hay secretos codificados en duro
-- [ ] Las excepciones son específicas y bien manejadas
-- [ ] Las importaciones están organizadas
-- [ ] `ruff format` aplicado
-- [ ] `ruff` pasa sin errores
-- [ ] `mypy` pasa en modo estricto
+- [ ] Imports organizados (stdlib, terceros, locales)
+- [ ] Línea máxima de 88 caracteres (ruff format) o 79 (PEP 8)
+- [ ] Convenciones de nombres respetadas
+- [ ] Type hints en todas las funciones públicas
+- [ ] Docstrings estilo Google en todas las funciones y clases públicas
+- [ ] Sin código muerto (comentado)
+- [ ] Sin print() (usar logging)
+- [ ] Gestión de excepciones adecuada
+- [ ] Context managers para los recursos
+- [ ] F-strings para el formato

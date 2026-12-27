@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# SubagentStart (matcher Plan) : le sous-agent Plan ne charge pas .claude/rules/ (mesuré le
-# 2026-11-26, RFC-002), alors que general-purpose et les agents personnalisés le font. Plan
-# décide du périmètre d'un changement : on lui transmet la règle 24 (minimal-change).
+# SubagentStart (matcher Plan): the Plan subagent does not load .claude/rules/ (measured on
+# 2026-11-26, RFC-002), whereas general-purpose and custom agents do. Plan
+# decides the scope of a change: we pass it rule 24 (minimal-change).
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"

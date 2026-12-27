@@ -1,8 +1,8 @@
 # Herramientas de Calidad Flutter
 
-## Dart Analyze
+## Análisis de Dart (dart analyze)
 
-### Configure analysis_options.yaml
+### Configurar analysis_options.yaml
 
 ```yaml
 include: package:flutter_lints/flutter.yaml
@@ -56,16 +56,16 @@ linter:
 ### Commands
 
 ```bash
-# Analyze code
+# Analizar el código
 flutter analyze
 
-# Analyze with verbosity
+# Analizar con más detalle
 flutter analyze --verbose
 
-# Analyze specific file
+# Analizar un archivo concreto
 flutter analyze lib/features/auth/
 
-# CI mode
+# Modo CI
 flutter analyze --no-pub --fatal-infos
 ```
 
@@ -105,10 +105,10 @@ dart_code_metrics:
 # Analyze
 dcm analyze lib
 
-# Check unused files
+# Comprobar los archivos sin usar
 dcm check-unused-files lib
 
-# Check unused code
+# Comprobar el código sin usar
 dcm check-unused-code lib
 ```
 
@@ -138,7 +138,7 @@ dev_dependencies:
 
 ---
 
-## Custom Lint Rules
+## Reglas de lint personalizadas
 
 `custom_lint` (0.8.1) exige `analyzer` 8 y no convive con `freezed` 4: usar los plugins oficiales del analizador (Dart 3.10+). Dependencias del paquete `custom_lints/`: `analysis_server_plugin: ^0.3.27`, `analyzer: 14.8.0`.
 
@@ -193,7 +193,7 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   @override
   void visitSimpleStringLiteral(SimpleStringLiteral node) {
-    // Logic to detect hardcoded strings in Text widgets
+    // Lógica para detectar cadenas hardcodeadas en los widgets Text
     rule.reportAtNode(node);
   }
 }
@@ -209,7 +209,7 @@ plugins:
 
 ---
 
-## CI/CD Integration
+## Integración CI/CD
 
 ```yaml
 # .github/workflows/quality.yml
@@ -255,4 +255,4 @@ fix: ## Apply automatic fixes
 
 ---
 
-*These tools ensure high-quality Flutter code.*
+*Estas herramientas garantizan un código Flutter de calidad.*

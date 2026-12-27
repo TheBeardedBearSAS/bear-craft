@@ -1,14 +1,14 @@
-# Règle 08 : Multitenant - Isolation et Sécurité
+# Rule 08: Multitenant - Isolation and Security
 
-## Principe fondamental
+## Fundamental Principle
 
-**CHAQUE donnée appartient à UN et UN SEUL tenant.**
+**EVERY piece of data belongs to ONE and ONLY ONE tenant.**
 
-Isolation stricte : Un utilisateur du tenant A ne doit JAMAIS voir/modifier les données du tenant B.
+Strict isolation: A user of tenant A must NEVER see/modify the data of tenant B.
 
-## Architecture multitenant
+## Multitenant Architecture
 
-### 1. Identification du tenant
+### 1. Tenant Identification
 
 ```php
 // Shared/Domain/ValueObject/TenantId.php
@@ -40,7 +40,7 @@ final readonly class TenantId
 }
 ```
 
-### 2. Stockage du contexte tenant
+### 2. Tenant Context Storage
 
 ```php
 // Shared/Infrastructure/Multitenant/TenantContext.php
@@ -75,7 +75,7 @@ final class TenantContext
 }
 ```
 
-### 3. Extraction du tenant (JWT)
+### 3. Tenant Extraction (JWT)
 
 ```php
 // Shared/Infrastructure/Security/TenantExtractor.php
@@ -95,7 +95,7 @@ final readonly class TenantExtractor
 }
 ```
 
-### 4. Middleware HTTP
+### 4. HTTP Middleware
 
 ```php
 // Shared/Infrastructure/Http/Middleware/TenantMiddleware.php
@@ -110,16 +110,16 @@ final readonly class TenantMiddleware
     public function __invoke(Request $request, callable $next): Response
     {
         try {
-            // Extraire tenant du JWT token
+            // Extract the tenant from the JWT token
             $token = $this->extractToken($request);
             $tenantId = $this->tenantExtractor->extractFromToken($token);
 
-            // Définir dans le contexte
+            // Set it in the context
             $this->tenantContext->setCurrentTenant($tenantId);
 
             $response = $next($request);
 
-            // Nettoyer après requête
+            // Clean up after the request
             $this->tenantContext->clear();
 
             return $response;
@@ -134,9 +134,9 @@ final readonly class TenantMiddleware
 }
 ```
 
-## Filtrage automatique - Doctrine
+## Automatic Filtering - Doctrine
 
-### 1. Trait TenantAware
+### 1. TenantAware Trait
 
 ```php
 // Shared/Infrastructure/Doctrine/TenantAwareTrait.php
@@ -169,7 +169,7 @@ final class TenantFilter extends SQLFilter
         ClassMetadata $targetEntity,
         string $targetTableAlias
     ): string {
-        // Appliquer uniquement aux entités avec TenantAwareTrait
+        // Apply only to entities using TenantAwareTrait
         if (!$this->hasTenantAware($targetEntity)) {
             return '';
         }
@@ -194,7 +194,7 @@ final class TenantFilter extends SQLFilter
 }
 ```
 
-### 3. Activation du filtre
+### 3. Enabling the Filter
 
 ```php
 // Shared/Infrastructure/Doctrine/Listener/TenantFilterSubscriber.php
@@ -227,28 +227,28 @@ final readonly class TenantFilterSubscriber implements EventSubscriber
 }
 ```
 
-## Repositories - Filtrage explicite
+## Repositories - Explicit Filtering
 
 ```php
 // Commercial/Domain/Client/ClientRepositoryInterface.php
 
 interface ClientRepositoryInterface
 {
-    // ❌ INTERDIT - Pas de filtrage tenant
+    // ❌ FORBIDDEN - No tenant filtering
     public function findAll(): array;
 
-    // ✅ OBLIGATOIRE - Tenant explicite
+    // ✅ MANDATORY - Explicit tenant
     public function findByTenant(TenantId $tenantId, int $page = 1): ClientCollection;
 
-    // ✅ OBLIGATOIRE - Tenant + critères
+    // ✅ MANDATORY - Tenant + criteria
     public function findByEmail(TenantId $tenantId, Email $email): ?Client;
 
-    // ✅ OK - ID unique déjà lié au tenant
+    // ✅ OK - Unique ID already bound to the tenant
     public function findById(ClientId $id): ?Client;
 }
 ```
 
-### Implementation Doctrine
+### Doctrine Implementation
 
 ```php
 final class DoctrineClientRepository implements ClientRepositoryInterface
@@ -266,7 +266,7 @@ final class DoctrineClientRepository implements ClientRepositoryInterface
 
     public function save(Client $client): void
     {
-        // Vérifier que le tenant est défini
+        // Check that the tenant is set
         if ($client->getTenantId() === null) {
             throw new MissingTenantException();
         }
@@ -277,7 +277,7 @@ final class DoctrineClientRepository implements ClientRepositoryInterface
 }
 ```
 
-## Security - Voters Symfony
+## Security - Symfony Voters
 
 ```php
 // Shared/Infrastructure/Security/Voter/TenantAwareVoter.php
@@ -302,15 +302,15 @@ final class TenantAwareVoter extends Voter
         $currentTenant = $this->tenantContext->getCurrentTenant();
         $resourceTenant = $subject->getTenantId();
 
-        // Vérifier que le tenant correspond
+        // Check that the tenant matches
         return $currentTenant->equals($resourceTenant);
     }
 }
 ```
 
-## Tests multitenant
+## Multitenant Tests
 
-### 1. Test d'isolation
+### 1. Isolation Test
 
 ```php
 final class ClientMultitenantTest extends KernelTestCase
@@ -320,30 +320,30 @@ final class ClientMultitenantTest extends KernelTestCase
         $tenantA = TenantId::fromString(Uuid::v4());
         $tenantB = TenantId::fromString(Uuid::v4());
 
-        // Créer client pour tenant A
+        // Create a client for tenant A
         $clientA = ClientFactory::createOne([
             'tenantId' => $tenantA->getValue(),
             'name' => 'Client A',
         ]);
 
-        // Créer client pour tenant B
+        // Create a client for tenant B
         $clientB = ClientFactory::createOne([
             'tenantId' => $tenantB->getValue(),
             'name' => 'Client B',
         ]);
 
-        // Requête avec contexte tenant A
+        // Request with tenant A context
         $this->tenantContext->setCurrentTenant($tenantA);
         $clients = $this->clientRepository->findByTenant($tenantA);
 
-        // Doit contenir uniquement client A
+        // Must contain only client A
         $this->assertCount(1, $clients);
         $this->assertEquals('Client A', $clients[0]->getName());
     }
 }
 ```
 
-### 2. Test de fuite de données
+### 2. Data Leak Test
 
 ```php
 public function testCannotAccessOtherTenantData(): void
@@ -353,7 +353,7 @@ public function testCannotAccessOtherTenantData(): void
 
     $clientA = ClientFactory::createOne(['tenantId' => $tenantA->getValue()]);
 
-    // Tenter d'accéder au client A avec tenant B
+    // Try to access client A with tenant B
     $this->tenantContext->setCurrentTenant($tenantB);
 
     $this->expectException(AccessDeniedException::class);
@@ -361,7 +361,7 @@ public function testCannotAccessOtherTenantData(): void
 }
 ```
 
-### 3. Test API avec tenant
+### 3. API Test with a Tenant
 
 ```php
 public function testApiEnforcesTenan tIsolation(): void
@@ -372,7 +372,7 @@ public function testApiEnforcesTenan tIsolation(): void
     $clientA = ClientFactory::createOne(['tenantId' => $tenantA->getValue()]);
     $clientB = ClientFactory::createOne(['tenantId' => $tenantB->getValue()]);
 
-    // Token pour tenant A
+    // Token for tenant A
     $tokenA = $this->getJwtTokenForTenant($tenantA);
 
     $client = static::createClient();
@@ -382,13 +382,13 @@ public function testApiEnforcesTenan tIsolation(): void
 
     $data = json_decode($client->getResponse()->getContent(), true);
 
-    // Doit contenir uniquement client A
+    // Must contain only client A
     $this->assertCount(1, $data['member']);
     $this->assertEquals($clientA->getId(), $data['member'][0]['id']);
 }
 ```
 
-## Gestion des erreurs
+## Error Handling
 
 ```php
 // Shared/Domain/Exception/NoTenantContextException.php
@@ -418,15 +418,15 @@ final class TenantMismatchException extends DomainException
 }
 ```
 
-## Checklist multitenant
+## Multitenant Checklist
 
-- [ ] Toutes les entités ont `TenantAwareTrait`
-- [ ] Doctrine Filter activé
-- [ ] Middleware HTTP extrait tenant du JWT
-- [ ] Tous les repositories filtrent par tenant
-- [ ] Voters vérifient le tenant
-- [ ] Tests d'isolation passent
-- [ ] Pas de query sans tenant (sauf User/Tenant entities)
-- [ ] Tenant défini avant toute persistence
-- [ ] Logs incluent le tenant ID
-- [ ] Métriques par tenant disponibles
+- [ ] All entities have `TenantAwareTrait`
+- [ ] Doctrine Filter enabled
+- [ ] HTTP middleware extracts the tenant from the JWT
+- [ ] All repositories filter by tenant
+- [ ] Voters check the tenant
+- [ ] Isolation tests pass
+- [ ] No query without a tenant (except User/Tenant entities)
+- [ ] Tenant set before any persistence
+- [ ] Logs include the tenant ID
+- [ ] Per-tenant metrics available

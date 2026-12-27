@@ -122,7 +122,7 @@ final readonly class [NombreValueObject]
 
 ---
 
-## Ejemplos concretos Atoll Tourisme
+## Ejemplos concretos Acme Travel
 
 ### 1. Money - Monto en euros
 
@@ -180,13 +180,13 @@ final readonly class Money
     {
         if ($this->cents < self::MIN_CENTS) {
             throw new InvalidArgumentException(
-                sprintf('Le montant ne peut pas être négatif: %d centimes', $this->cents)
+                sprintf('El importe no puede ser negativo: %d céntimos', $this->cents)
             );
         }
 
         if ($this->cents > self::MAX_CENTS) {
             throw new InvalidArgumentException(
-                sprintf('Le montant dépasse la limite: %d centimes', $this->cents)
+                sprintf('El importe supera el límite: %d céntimos', $this->cents)
             );
         }
     }
@@ -313,13 +313,13 @@ final readonly class Email
     {
         if (!filter_var($this->value, FILTER_VALIDATE_EMAIL)) {
             throw new InvalidArgumentException(
-                sprintf('Adresse email invalide: %s', $this->value)
+                sprintf('Dirección de email no válida: %s', $this->value)
             );
         }
 
         if (!preg_match(self::PATTERN, $this->value)) {
             throw new InvalidArgumentException(
-                sprintf('Format d\'email non conforme: %s', $this->value)
+                sprintf('Formato de email no conforme: %s', $this->value)
             );
         }
     }
@@ -396,7 +396,7 @@ final readonly class DateRange
         if ($this->start >= $this->end) {
             throw new InvalidArgumentException(
                 sprintf(
-                    'La date de début doit être avant la date de fin: %s >= %s',
+                    'La fecha de inicio debe ser anterior a la fecha de fin: %s >= %s',
                     $this->start->format('Y-m-d'),
                     $this->end->format('Y-m-d')
                 )

@@ -5,6 +5,6 @@ description: Architecture React - Principes. Use when designing architecture or 
 
 # Architecture React - Principes et Organisation
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/react/architecture.md for detailed documentation.
+Voir ${CLAUDE_PLUGIN_ROOT}/references/react/architecture.md pour la documentation détaillée.

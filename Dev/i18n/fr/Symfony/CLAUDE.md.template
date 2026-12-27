@@ -9,13 +9,13 @@
 ### Structure du projet
 ```
 src/
-├── Domain/              # Coeur metier (AUCUNE dependance externe)
+├── Domain/              # Coeur métier (AUCUNE dépendance externe)
 │   ├── Entity/          # Aggregates roots
 │   ├── ValueObject/     # Objets immuables
 │   ├── Event/           # Domain Events
 │   └── Repository/      # Interfaces repositories
 ├── Application/         # Use Cases (CQRS)
-│   ├── Command/         # Ecriture
+│   ├── Command/         # Écriture
 │   ├── Query/           # Lecture
 │   └── Handler/         # Handlers
 └── Infrastructure/      # Details techniques
@@ -27,33 +27,33 @@ src/
 ## Pourquoi (Objectif & Organisation)
 
 ### Architecture: Clean Architecture + DDD + Hexagonale
-- **Domain**: Logique metier pure, aucune dependance externe
+- **Domain**: Logique métier pure, aucune dépendance externe
 - **Application**: Orchestration des use cases
 - **Infrastructure**: Adaptateurs techniques
 
 Voir `.claude/references/symfony/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Analyse avant code | Consulter `rules/01-workflow-analysis.md` |
 | Docker obligatoire | Toutes commandes via `make` |
 | TDD strict | RED -> GREEN -> REFACTOR |
-| Qualite | `make quality` apres chaque modif |
+| Qualité | `make quality` après chaque modif |
 | Couverture | Tests 80%+ obligatoire |
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
-make up                # Demarrer la stack
+make up                # Démarrer la stack
 make shell             # Shell dans container PHP
 make console CMD="..." # Symfony console
 make composer CMD="..."# Composer
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
 make quality           # PHPStan + CS-Fixer + Rector + Deptrac + Tests
 make test              # Tous les tests
@@ -62,20 +62,20 @@ make phpstan           # Analyse statique
 make cs-fix            # Fix code style
 ```
 
-### Base de donnees
+### Base de données
 ```bash
 make db-migrate        # Migrations
 make db-fixtures       # Fixtures
 make db-reset          # Reset complet
 ```
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
-2. **TDD** - Ecrire test (RED) -> Implementer (GREEN) -> Refactorer
-3. **Qualite** - `make quality`
+2. **TDD** - Écrire test (RED) -> Implementer (GREEN) -> Refactorer
+3. **Qualité** - `make quality`
 4. **Commit** - Conventional Commits
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -87,10 +87,10 @@ make db-reset          # Reset complet
 | Docker | `.claude/references/symfony/docker.md` |
 | Tests | `.claude/references/symfony/testing.md` |
 | Git | `rules/09-git-workflow.md` |
-| Securite | `.claude/references/symfony/security.md` |
+| Sécurité | `.claude/references/symfony/security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Cette section est preservee lors des mises a jour -->
 

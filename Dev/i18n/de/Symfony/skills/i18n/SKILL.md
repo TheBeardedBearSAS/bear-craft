@@ -5,6 +5,6 @@ description: "Regel 09: Internationalisierung (i18n). Use when implementing inte
 
 # Regel 09: Internationalisierung (i18n)
 
-This skill provides guidelines and best practices.
+Dieser Skill enthält Richtlinien und Best Practices.
 
-See ../../references/symfony/i18n.md for detailed documentation.
+Die ausführliche Dokumentation steht in ../../references/symfony/i18n.md.

@@ -21,7 +21,7 @@ Analyse de votre projet pour identifier la stack technologique...
    - `pyproject.toml` ou `requirements.txt` → Python
    - `pubspec.yaml` → Flutter/Dart
    - `*.csproj` ou `*.sln` → C# / .NET
-   - Paperclip is Node.js/TypeScript — not auto-detected; install explicitly with `--tech=paperclip`
+   - Paperclip est en Node.js/TypeScript — non détecté automatiquement ; installez-le explicitement avec `--tech=paperclip`
 
 2. Pour les projets JavaScript/TypeScript, vérifier les dépendances pour déterminer le framework :
    - Chercher `react`, `@angular/core`, `vue`, `react-native` dans les dépendances package.json

@@ -4,7 +4,7 @@ Processus sécurisé pour refactorer du code existant.
 
 ---
 
-## Phase 1: Preparation
+## Phase 1 : Préparation
 
 ### Compréhension
 
@@ -29,7 +29,7 @@ Processus sécurisé pour refactorer du code existant.
 
 ---
 
-## Phase 2: Planning
+## Phase 2 : Planification
 
 ### Strategy
 
@@ -38,7 +38,7 @@ Processus sécurisé pour refactorer du code existant.
 - [ ] Migration path planifié
 - [ ] Rollback strategy préparée
 
-### Risk Assessment
+### Évaluation des risques
 
 - [ ] Risques identifiés
 - [ ] Breaking changes anticipés
@@ -47,16 +47,16 @@ Processus sécurisé pour refactorer du code existant.
 
 ---
 
-## Phase 3: Refactoring
+## Phase 3 : Refactoring
 
-### Incremental Changes
+### Changements incrémentaux
 
 - [ ] Petits commits atomiques
 - [ ] Tests passent après chaque commit
 - [ ] Fonctionnalité préservée
 - [ ] Pas de changements comportement
 
-### Code Quality
+### Qualité du code
 
 - [ ] Code plus simple (KISS)
 - [ ] Duplication éliminée (DRY)
@@ -73,65 +73,65 @@ Processus sécurisé pour refactorer du code existant.
 
 ---
 
-## Phase 4: Validation
+## Phase 4 : Validation
 
-### Automated Testing
+### Tests automatisés
 
-- [ ] Unit tests: All pass
-- [ ] Component tests: All pass
-- [ ] Integration tests: All pass
-- [ ] E2E tests: All pass
+- [ ] Tests unitaires : tous au vert
+- [ ] Tests de composants : tous au vert
+- [ ] Tests d'intégration : tous au vert
+- [ ] Tests E2E : tous au vert
 - [ ] No regressions détectées
 
-### Manual Testing
+### Tests manuels
 
 - [ ] Fonctionnalité testée manuellement
 - [ ] Edge cases vérifiés
 - [ ] Error cases testés
 - [ ] Performance comparée
 
-### Code Review
+### Revue de code
 
 - [ ] Self-review complet
 - [ ] Diff analysé ligne par ligne
-- [ ] No accidental changes
+- [ ] Aucun changement accidentel
 - [ ] Documentation mise à jour
 
 ---
 
-## Phase 5: Deployment
+## Phase 5 : Déploiement
 
-### Pre-Deployment
+### Avant le déploiement
 
 - [ ] Tests CI/CD passent
 - [ ] Code reviewed et approved
 - [ ] Changelog mis à jour
-- [ ] Rollback plan ready
+- [ ] Plan de retour arrière prêt
 
 ### Deployment
 
-- [ ] Deploy staging first
-- [ ] Smoke tests staging
-- [ ] Monitor staging
+- [ ] Déployer d'abord en staging
+- [ ] Smoke tests en staging
+- [ ] Surveiller le staging
 - [ ] Deploy production (si OK)
 
-### Post-Deployment
+### Après le déploiement
 
-- [ ] Monitor errors
-- [ ] Check performance metrics
-- [ ] User feedback
+- [ ] Surveiller les erreurs
+- [ ] Vérifier les métriques de performance
+- [ ] Retours des utilisateurs
 - [ ] Rollback si problème
 
 ---
 
-## Refactoring Patterns
+## Patterns de refactoring
 
-### Extract Method
+### Extraire une méthode
 
 **Avant**:
 ```typescript
 const processUser = (user: User) => {
-  // 50 lines of code
+  // 50 lignes de code
   const validated = validateEmail(user.email) && validateAge(user.age);
   if (!validated) throw new Error('Invalid');
   const processed = {
@@ -160,13 +160,13 @@ const processUser = (user: User) => {
 };
 ```
 
-- [ ] Long functions extracted
-- [ ] Single responsibility respected
-- [ ] Reusability improved
+- [ ] Fonctions longues découpées
+- [ ] Responsabilité unique respectée
+- [ ] Réutilisabilité améliorée
 
 ---
 
-### Extract Component
+### Extraire un composant
 
 **Avant**:
 ```typescript
@@ -212,13 +212,13 @@ const UserProfile = () => (
 );
 ```
 
-- [ ] Components extracted
-- [ ] Reusability improved
-- [ ] Props clearly defined
+- [ ] Composants extraits
+- [ ] Réutilisabilité améliorée
+- [ ] Props clairement définies
 
 ---
 
-### Introduce Hook
+### Introduire un hook
 
 **Avant**:
 ```typescript
@@ -261,13 +261,13 @@ const MyComponent = () => {
 };
 ```
 
-- [ ] Logic extracted to hook
-- [ ] Reusability improved
-- [ ] Component simplified
+- [ ] Logique extraite dans un hook
+- [ ] Réutilisabilité améliorée
+- [ ] Composant simplifié
 
 ---
 
-## Common Pitfalls
+## Pièges courants
 
 ### ❌ Avoid
 
@@ -295,8 +295,8 @@ const MyComponent = () => {
 - [ ] Performance égale ou meilleure
 - [ ] Fonctionnalité identique
 - [ ] Documentation à jour
-- [ ] Code review OK
-- [ ] Deployed successfully
+- [ ] Revue de code OK
+- [ ] Déploiement réussi
 
 ---
 

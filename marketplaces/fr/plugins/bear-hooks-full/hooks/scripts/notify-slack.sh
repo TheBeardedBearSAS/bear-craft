@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Notification : envoie une notification Slack quand Claude attend l'utilisateur.
-# Payload JSON lu sur stdin. Sans SLACK_WEBHOOK_URL (ou sans jq/node), ne fait rien.
+# Notification: sends a Slack notification when Claude is waiting for the user.
+# JSON payload read from stdin. Without SLACK_WEBHOOK_URL (or without jq/node), does nothing.
 #
-# SETUP : définir SLACK_WEBHOOK_URL (https://api.slack.com/apps -> Incoming Webhooks)
+# SETUP: define SLACK_WEBHOOK_URL (https://api.slack.com/apps -> Incoming Webhooks)
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"

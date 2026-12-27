@@ -1,8 +1,8 @@
-# Testing TDD & BDD - Atoll Tourisme
+# Testing TDD & BDD
 
 ## Descripción General
 
-El desarrollo **TDD (Test-Driven Development)** es **OBLIGATORIO** para todo el proyecto Atoll Tourisme. El ciclo RED → GREEN → REFACTOR debe respetarse estrictamente.
+El desarrollo **TDD (Test-Driven Development)** es **OBLIGATORIO** para todo el proyecto. El ciclo RED → GREEN → REFACTOR debe respetarse estrictamente.
 
 **Objetivos:**
 - ✅ Cobertura de código: **80% mínimo**

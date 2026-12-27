@@ -50,7 +50,7 @@ make test
 
 ## 2. Statische Analyse (PHPStan)
 
-### ✅ PHPStan Level 8 ohne Fehler
+### ✅ PHPStan Level 10 ohne Fehler
 
 ```bash
 make phpstan
@@ -58,7 +58,7 @@ make phpstan
 ```
 
 **Erfolgskriterium:**
-- ✅ 0 PHPStan-Fehler auf Level 8
+- ✅ 0 PHPStan-Fehler auf Level 10
 - ✅ Überall korrekte Typen
 - ✅ Kein toter Code erkannt
 
@@ -247,7 +247,7 @@ bei Beträgen zu vermeiden.
 ❌ "update code"  (zu vage)
 ❌ "fix bug"      (welcher Bug?)
 ❌ "WIP"          (kein WIP committen)
-❌ "mise à jour"  (auf Französisch, Typ fehlt)
+❌ "update"       (Typ fehlt)
 ```
 
 **Regeln:**
@@ -368,7 +368,7 @@ make test-unit                                     # ✅
 
 # 2. Qualität
 make cs-fix                                        # Auto-Format
-make phpstan                                       # ✅ Level 8
+make phpstan                                       # ✅ Level 10
 
 # 3. Vollständige Tests
 make test                                          # ✅ Alle bestehen
@@ -386,7 +386,7 @@ Implementiert Gesamtpreisberechnung inklusive:
 - Kostenpflichtige Optionen (Versicherung, etc.)
 
 Tests: 12 Tests hinzugefügt (85% Coverage)
-PHPStan: Level 8 OK
+PHPStan: Level 10 OK
 
 Closes #45
 "
@@ -503,7 +503,7 @@ make pre-commit && git commit
 
 - ❌ Fehlschlagende Tests
 - ❌ Code der nicht kompiliert
-- ❌ PHPStan Level 8 Fehler
+- ❌ PHPStan Level 10 Fehler
 - ❌ Secrets/Passwörter im Klartext
 - ❌ `.env`-Dateien (außer `.env.dist`)
 - ❌ Auskommentierter Code (löschen, nicht kommentieren)
@@ -515,7 +515,7 @@ make pre-commit && git commit
 
 - ✅ Bestandene Tests
 - ✅ Formatierter Code (PER-CS 3.0)
-- ✅ PHPStan Level 8 OK
+- ✅ PHPStan Level 10 OK
 - ✅ Aktualisierte Dokumentation
 - ✅ Klare Commit-Nachricht
 - ✅ Coverage ≥ 80%

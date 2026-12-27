@@ -1,11 +1,11 @@
-# Principios KISS, DRY, YAGNI
+# Princípios KISS, DRY, YAGNI
 
-## Visao Geral
+## Visão Geral
 
-Os principios **KISS** (Keep It Simple, Stupid), **DRY** (Don't Repeat Yourself) e **YAGNI** (You Aren't Gonna Need It) sao **obrigatorios** para manter um codigo simples, mantenivel e evolutivo.
+Os princípios **KISS** (Keep It Simple, Stupid), **DRY** (Don't Repeat Yourself) e **YAGNI** (You Aren't Gonna Need It) sao **obrigatórios** para manter um código simples, mantenivel e evolutivo.
 
 > **Referencias:**
-> - `04-solid-principles.md` - Principios SOLID complementares
+> - `04-solid-principles.md` - Princípios SOLID complementares
 
 ---
 
@@ -15,38 +15,38 @@ Os principios **KISS** (Keep It Simple, Stupid), **DRY** (Don't Repeat Yourself)
 2. [DRY - Don't Repeat Yourself](#dry---dont-repeat-yourself)
 3. [YAGNI - You Aren't Gonna Need It](#yagni---you-arent-gonna-need-it)
 4. [Anti-patterns comuns](#anti-patterns-comuns)
-5. [Checklist de validacao](#checklist-de-validacao)
+5. [Checklist de validação](#checklist-de-validação)
 
 ---
 
 ## KISS - Keep It Simple, Stupid
 
-### Definicao
+### Definição
 
 **A simplicidade deve ser um objetivo-chave do design. A complexidade deve ser evitada.**
 
-O codigo mais simples e frequentemente o melhor codigo.
+O código mais simples e frequentemente o melhor código.
 
 ### Regras KISS
 
-1. **Metodos curtos:** Meta < 10 linhas, limite maximo 20 linhas por metodo
-2. **Complexidade ciclomatica:** Maximo 10 por metodo (complexidade cognitiva: meta < 7, limite 10)
-3. **Profundidade de indentacao:** Maximo 3 niveis
-4. **Parametros:** Maximo 4 parametros por metodo
-5. **Classes:** Maximo 200 linhas por classe
+1. **Métodos curtos:** Meta < 10 linhas, limite máximo 20 linhas por método
+2. **Complexidade ciclomática:** Máximo 10 por método (complexidade cognitiva: meta < 7, limite 10)
+3. **Profundidade de indentação:** Máximo 3 níveis
+4. **Parâmetros:** Máximo 4 parâmetros por método
+5. **Classes:** Máximo 200 linhas por classe
 
-### Sinais de violacao
+### Sinais de violação
 
-- Metodos com mais de 20 linhas
-- Niveis de aninhamento profundos (> 3)
-- Comentarios explicando o que o codigo faz
-- Dificuldade em nomear uma funcao (faz muitas coisas)
+- Métodos com mais de 20 linhas
+- Níveis de aninhamento profundos (> 3)
+- Comentários explicando o que o código faz
+- Dificuldade em nomear uma função (faz muitas coisas)
 - Testes complexos com muito setup
 
-### Aplicacao
+### Aplicação
 
 ```
-RUIM - Codigo complexo
+RUIM - Código complexo
 +---------------------------------------------+
 | calculatePrice(order):                      |
 |   total = 0                                 |
@@ -60,11 +60,11 @@ RUIM - Codigo complexo
 |           price = price * 0.95              |
 |       else:                                 |
 |         // ... 50 linhas a mais             |
-|     // ... ainda mais condicoes             |
+|     // ... ainda mais condições             |
 |   return total                              |
 +---------------------------------------------+
 
-BOM - Codigo decomposto e simples
+BOM - Código decomposto e simples
 +---------------------------------------------+
 | PricingService:                             |
 |   calculateTotal(order):                    |
@@ -85,11 +85,11 @@ BOM - Codigo decomposto e simples
 
 ### Regras de simplicidade
 
-1. **Um unico return por metodo** (exceto early returns para validacao)
-2. **Sem else** quando possivel (early returns, guard clauses)
-3. **Nomenclatura explicita** (sem necessidade de comentarios)
-4. **Composicao > Heranca**
-5. **Imutabilidade por padrao**
+1. **Um único return por método** (exceto early returns para validação)
+2. **Sem else** quando possível (early returns, guard clauses)
+3. **Nomenclatura explicita** (sem necessidade de comentários)
+4. **Composição > Herança**
+5. **Imutabilidade por padrão**
 
 ### Early Returns (Guard Clauses)
 
@@ -118,32 +118,32 @@ function process(user):
   if not user.hasPermission:
     throw NoPermission
 
-  // logica de negocio (sem indentacao)
+  // logica de negocio (sem indentação)
 ```
 
 ---
 
 ## DRY - Don't Repeat Yourself
 
-### Definicao
+### Definição
 
-**Cada conhecimento deve ter uma representacao unica, nao ambigua e com autoridade no sistema.**
+**Cada conhecimento deve ter uma representação única, nao ambígua e com autoridade no sistema.**
 
-Nao duplique a logica de negocio, as regras de validacao ou os algoritmos.
+Nao duplique a logica de negocio, as regras de validação ou os algoritmos.
 
-### Tipos de duplicacao a evitar
+### Tipos de duplicação a evitar
 
-| Tipo | Descricao | Solucao |
+| Tipo | Descrição | Solução |
 |------|-----------|---------|
-| **Logica** | Mesmo codigo em varios lugares | Extrair em uma funcao/classe |
+| **Logica** | Mesmo código em vários lugares | Extrair em uma funcao/classe |
 | **Conhecimento** | Mesmas regras de negocio redefinidas | Value Objects, Domain Services |
-| **Estrutural** | Mesmos patterns repetidos | Abstracoes, Templates |
-| **Documentacao** | Mesmas informacoes em varios formatos | Single Source of Truth |
+| **Estrutural** | Mesmos patterns repetidos | Abstrações, Templates |
+| **Documentação** | Mesmas informações em vários formatos | Single Source of Truth |
 
-### Aplicacao
+### Aplicação
 
 ```
-RUIM - Validacao duplicada
+RUIM - Validação duplicada
 +---------------------------------------------+
 | // No Controller                            |
 | if not isValidEmail(email):                 |
@@ -159,7 +159,7 @@ RUIM - Validacao duplicada
 | // 3 lugares com a mesma regra!             |
 +---------------------------------------------+
 
-BOM - Validacao centralizada (Value Object)
+BOM - Validação centralizada (Value Object)
 +---------------------------------------------+
 | class Email:                                |
 |   constructor(value):                       |
@@ -172,7 +172,7 @@ BOM - Validacao centralizada (Value Object)
 | // - Form: transforma em Email              |
 | // - Controller: recebe Email               |
 |                                             |
-| // UMA UNICA fonte de verdade!              |
+| // UMA ÚNICA fonte de verdade!              |
 +---------------------------------------------+
 ```
 
@@ -188,36 +188,36 @@ BOM - Validacao centralizada (Value Object)
 
 ### DRY vs WET (Write Everything Twice)
 
-**Duplicacao aceitavel:**
+**Duplicação aceitável:**
 - Estrutura similar mas tipos diferentes (type safety)
-- Codigo de teste (clareza > DRY)
-- Configuracao por ambiente
+- Código de teste (clareza > DRY)
+- Configuração por ambiente
 
-**Duplicacao a evitar:**
+**Duplicação a evitar:**
 - Regras de negocio
-- Validacao
+- Validação
 - Algoritmos
-- Calculos
+- Cálculos
 
 ---
 
 ## YAGNI - You Aren't Gonna Need It
 
-### Definicao
+### Definição
 
-**Nao implemente uma funcionalidade enquanto ela nao for necessaria.**
+**Nao implemente uma funcionalidade enquanto ela nao for necessária.**
 
-Nao codifique para necessidades hipoteticas futuras.
+Nao codifique para necessidades hipotéticas futuras.
 
-### Sinais de violacao
+### Sinais de violação
 
-- Codigo "por precaucao"
-- Abstracoes prematuras
+- Código "por precaução"
+- Abstrações prematuras
 - Funcionalidades nao solicitadas
 - Suporte a casos que ainda nao existem
 - Over-engineering
 
-### Aplicacao
+### Aplicação
 
 ```
 RUIM - Over-engineering
@@ -235,15 +235,15 @@ RUIM - Over-engineering
 |     if format == "xlsx":                    |
 |       // implementado (nao solicitado)      |
 |                                             |
-| // Apenas CSV e necessario!                 |
+| // Apenas CSV e necessário!                 |
 +---------------------------------------------+
 
-BOM - Apenas o necessario
+BOM - Apenas o necessário
 +---------------------------------------------+
 | CsvExporter:                                |
 |   export(data, filename):                   |
 |     // Implementa APENAS CSV               |
-|     // (o unico formato necessario)         |
+|     // (o único formato necessário)         |
 |                                             |
 | // Se necessidade futura: nova classe       |
 | // Sem modificar o existente (OCP)          |
@@ -254,7 +254,7 @@ BOM - Apenas o necessario
 
 Antes de adicionar uma funcionalidade, pergunte-se:
 
-- [ ] **E necessario AGORA?** (no ticket atual)
+- [ ] **E necessário AGORA?** (no ticket atual)
 - [ ] **E testado?** (teste existente que falha)
 - [ ] **Esta no MVP?** (escopo definido)
 - [ ] **O cliente solicitou explicitamente?**
@@ -263,7 +263,7 @@ Se **NAO** a alguma dessas perguntas -> **YAGNI: Nao implementar**
 
 ### YAGNI vs Extensibilidade
 
-**Bom equilibrio:** Codigo simples MAS extensivel
+**Bom equilíbrio:** Código simples MAS extensível
 
 ```
 BOM - Classe concreta primeiro
@@ -294,10 +294,10 @@ class Repository:
   find(id):
     if id in cache and not expired(id):
       return cache[id]
-    // ... complexidade desnecessaria
+    // ... complexidade desnecessária
 
 BOM
-// Implementacao simples primeiro
+// Implementação simples primeiro
 class Repository:
   find(id):
     return database.find(id)
@@ -310,27 +310,27 @@ class Repository:
 ```
 RUIM - Funcionalidades nao solicitadas
 class Notifier:
-  sendEmail()      // Necessario
+  sendEmail()      // Necessário
   sendSms()        // Nao solicitado
   sendPush()       // Nao solicitado
   sendWhatsApp()   // Nao solicitado
 
-BOM - Apenas o necessario
+BOM - Apenas o necessário
 class EmailNotifier:
-  send()  // Apenas email (necessario)
+  send()  // Apenas email (necessário)
 ```
 
 ### 3. Speculative Generality
 
 ```
-RUIM - Framework interno generico
+RUIM - Framework interno genérico
 abstract class AbstractEntityManager
   abstract getEntityClass()
   findAll()
   findById()
   save()
   delete()
-  // ... 50 metodos genericos
+  // ... 50 métodos genéricos
 
 class UserManager extends AbstractEntityManager
   // ... para UM caso de uso
@@ -361,45 +361,45 @@ class ConcreteRepository         // Infrastructure
 
 ---
 
-## Checklist de validacao
+## Checklist de validação
 
 ### Antes de cada commit
 
 #### KISS
-- [ ] Metodos < 10 linhas (limite 20)
+- [ ] Métodos < 10 linhas (limite 20)
 - [ ] Complexidade cognitiva < 10 (métrica principal)
-- [ ] Complexidade ciclomatica < 10
-- [ ] Indentacao max 3 niveis
-- [ ] Parametros max 4 por metodo
+- [ ] Complexidade ciclomática < 10
+- [ ] Indentação max 3 níveis
+- [ ] Parâmetros max 4 por método
 - [ ] Sem else aninhados (early returns)
-- [ ] Nomenclatura explicita (sem comentarios necessarios)
+- [ ] Nomenclatura explicita (sem comentários necessários)
 
 #### DRY
 - [ ] Sem código duplicado 3 vezes ou mais (regra dos 3)
-- [ ] Validacao centralizada (Value Objects)
-- [ ] Regras de negocio em um unico lugar
-- [ ] Sem duplicacao de conhecimento
+- [ ] Validação centralizada (Value Objects)
+- [ ] Regras de negocio em um único lugar
+- [ ] Sem duplicação de conhecimento
 
 #### YAGNI
 - [ ] Funcionalidade solicitada explicitamente
 - [ ] Teste que falha existe
 - [ ] No escopo do ticket atual
-- [ ] Sem codigo "por precaucao"
-- [ ] Sem abstracao prematura
+- [ ] Sem código "por precaução"
+- [ ] Sem abstração prematura
 
-### Metricas-alvo
+### Métricas-alvo
 
-| Metrica | Alvo | Limite |
+| Métrica | Alvo | Limite |
 |---------|------|--------|
-| Linhas por metodo | < 10 | < 20 |
-| Complexidade ciclomatica | < 5 | < 10 |
+| Linhas por método | < 10 | < 20 |
+| Complexidade ciclomática | < 5 | < 10 |
 | Complexidade cognitiva | < 7 | < 10 |
 | Linhas por classe | < 150 | < 200 |
-| Duplicacao | 0% | < 3% |
+| Duplicação | 0% | < 3% |
 | Cobertura de testes | > 80% | ≥ 80% |
-| Dependencias por classe | < 5 | < 7 |
+| Dependências por classe | < 5 | < 7 |
 
-> Os limites de Cognitive Complexity (SonarQube S3776) < 7 / < 10 sao uma escolha interna, deliberadamente mais estrita que o padrao do Sonar (15 por funcao); relaxe-os se o contexto da equipe exigir. Para C, C++ e Objective-C, o padrão do Sonar é 25 ([fonte](https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103)).
+> Os limites de Cognitive Complexity (SonarQube S3776) < 7 / < 10 sao uma escolha interna, deliberadamente mais estrita que o padrão do Sonar (15 por função); relaxe-os se o contexto da equipe exigir. Para C, C++ e Objective-C, o padrão do Sonar é 25 ([fonte](https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103)).
 
 ---
 
@@ -413,6 +413,6 @@ class ConcreteRepository         // Infrastructure
 
 ---
 
-**Data da ultima atualizacao:** 2026-12
-**Versao:** 1.1.0
+**Data da ultima atualização:** 2026-12
+**Versão:** 1.1.0
 **Autor:** The Bearded Bear

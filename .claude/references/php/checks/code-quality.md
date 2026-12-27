@@ -7,13 +7,13 @@ Run comprehensive code quality analysis on PHP project.
 1. **Static Analysis**
    - PHPStan level 10 analysis
    - Psalm strict mode check
-   - Type coverage verification
+   - Type coverage vérification
    - Dead code detection
 
 2. **Code Style**
    - PER-CS 3.0 compliance
    - PHP-CS-Fixer rules
-   - Naming convention verification
+   - Naming convention vérification
    - Import organization
 
 3. **Complexity Metrics**

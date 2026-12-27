@@ -11,8 +11,8 @@
 ### Estrutura do projeto
 ```
 src/app/
-├── core/             # Servicos singleton, guards, interceptors
-├── shared/           # Componentes, pipes, diretivas reutilizaveis
+├── core/             # Serviços singleton, guards, interceptors
+├── shared/           # Componentes, pipes, diretivas reutilizáveis
 ├── features/         # Features de negocio (domain-driven)
 │   └── [feature]/
 │       ├── components/
@@ -22,24 +22,24 @@ src/app/
 └── app.routes.ts     # Rotas raiz
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: Feature-Based + Standalone
-- **Standalone Components**: Sem NgModules, imports explicitos
+- **Standalone Components**: Sem NgModules, imports explícitos
 - **Signals First**: Estado reativo com Angular Signals
 - **OnPush**: Padrão desde o Angular 22.0.0 (omitir `changeDetection`; `ChangeDetectionStrategy.Eager` apenas para desativar)
 - **Signal I/O**: `input()`, `output()`, `model()` em vez de `@Input`/`@Output`/`EventEmitter`; sem `standalone: true` (padrão)
 - **Control Flow**: @if, @for, @switch (nao *ngIf, *ngFor)
 
-Ver `.claude/references/angular/architecture.md` para padroes.
+Ver `.claude/references/angular/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
 | Standalone | Todos componentes devem ser standalone |
-| TypeScript | Strict mode obrigatorio |
-| Analise | OBRIGATORIA antes de qualquer codigo |
+| TypeScript | Strict mode obrigatório |
+| Análise | OBRIGATÓRIA antes de qualquer código |
 | Testes | 80% cobertura minima |
 
 ## Como (Comandos & Workflows)
@@ -48,19 +48,19 @@ Ver `.claude/references/angular/architecture.md` para padroes.
 ```bash
 ng serve                           # Servidor de desenvolvimento
 ng generate component features/... # Gerar componente
-ng build --configuration=production # Build producao
+ng build --configuration=production # Build produção
 ```
 
 ### Pipeline de qualidade
 ```bash
 ng lint                            # ESLint
 ng test --coverage                 # Testes com cobertura
-npm run type-check                 # Verificacao TypeScript
+npm run type-check                 # Verificação TypeScript
 ```
 
 ### Workflow de desenvolvimento
 1. **Analisar** - `rules/01-workflow-analysis.md`
-2. **TDD** - Testes antes do codigo
+2. **TDD** - Testes antes do código
 3. **Qualidade** - Lint + Testes + Type check
 4. **Commit** - Conventional Commits
 
@@ -73,7 +73,7 @@ npm run type-check                 # Verificacao TypeScript
 | Standards | `.claude/references/angular/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
-| Seguranca | `rules/11-security.md` |
+| Segurança | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

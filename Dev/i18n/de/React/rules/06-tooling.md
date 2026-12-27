@@ -1,13 +1,13 @@
-# React Tooling - Configuration and Optimization
+# React-Tooling - Konfiguration und Optimierung
 
-## Build Tools
+## Build-Werkzeuge
 
-### Vite - Recommended for New Projects
+### Vite - Empfohlen für neue Projekte
 
-#### Installation and Configuration
+#### Installation und Konfiguration
 
 ```bash
-# Create a new project
+# Neues Projekt erstellen
 npm create vite@latest my-app -- --template react-ts
 cd my-app
 npm install
@@ -23,7 +23,7 @@ import path from 'path';
 export default defineConfig({
   plugins: [react()],
 
-  // Path aliases
+  // Pfad-Aliasse
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
@@ -35,7 +35,7 @@ export default defineConfig({
     }
   },
 
-  // Development server configuration
+  // Konfiguration des Entwicklungsservers
   server: {
     port: 3000,
     open: true,
@@ -48,7 +48,7 @@ export default defineConfig({
     }
   },
 
-  // Build optimization
+  // Build-Optimierung
   build: {
     outDir: 'dist',
     sourcemap: true,
@@ -63,16 +63,16 @@ export default defineConfig({
         }
       }
     },
-    // Increase size limit if necessary
+    // Größenlimit bei Bedarf erhöhen
     chunkSizeWarningLimit: 1000
   },
 
-  // Environment variables
+  // Umgebungsvariablen
   define: {
     __APP_VERSION__: JSON.stringify(process.env.npm_package_version)
   },
 
-  // CSS configuration
+  // CSS-Konfiguration
   dev: { sourcemap: { css: true } },
   css: {
     modules: {
@@ -82,7 +82,7 @@ export default defineConfig({
 });
 ```
 
-#### .env Files
+#### .env-Dateien
 
 ```bash
 # .env.development
@@ -93,11 +93,11 @@ VITE_FEATURE_NEW_DASHBOARD=true
 VITE_API_BASE_URL=https://api.production.com
 VITE_FEATURE_NEW_DASHBOARD=false
 
-# .env.local (gitignored; VITE_* values are still public in the bundle)
+# .env.local (von Git ignoriert; VITE_*-Werte sind im Bundle trotzdem öffentlich)
 VITE_API_KEY=public-key-here
 ```
 
-#### Environment Variables Usage
+#### Verwendung der Umgebungsvariablen
 
 ```typescript
 // src/config/env.ts
@@ -109,7 +109,7 @@ export const env = {
   mode: import.meta.env.MODE
 } as const;
 
-// Environment variables validation
+// Validierung der Umgebungsvariablen
 const requiredEnvVars = ['VITE_API_BASE_URL'] as const;
 
 requiredEnvVars.forEach((envVar) => {
@@ -119,7 +119,7 @@ requiredEnvVars.forEach((envVar) => {
 });
 ```
 
-### Next.js - Full-Stack Framework
+### Next.js - Full-Stack-Framework
 
 #### Installation
 
@@ -133,10 +133,10 @@ cd my-app
 ```javascript
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // React strict mode
+  // React Strict Mode
   reactStrictMode: true,
 
-  // Image optimization
+  // Bildoptimierung
   images: {
     domains: ['example.com', 'cdn.example.com'],
     formats: ['image/avif', 'image/webp']
@@ -153,7 +153,7 @@ const nextConfig = {
     ];
   },
 
-  // Custom headers
+  // Eigene Header
   async headers() {
     return [
       {
@@ -172,12 +172,12 @@ const nextConfig = {
     ];
   },
 
-  // Exposed environment variables
+  // Öffentlich gemachte Umgebungsvariablen
   env: {
     CUSTOM_KEY: process.env.CUSTOM_KEY
   },
 
-  // Custom webpack config
+  // Eigene Webpack-Konfiguration
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback = {
@@ -193,7 +193,7 @@ const nextConfig = {
 export default nextConfig;
 ```
 
-## Package Managers
+## Paketmanager
 
 ### NPM
 
@@ -201,44 +201,44 @@ export default nextConfig;
 # Installation
 npm install
 
-# Add a dependency
+# Abhängigkeit hinzufügen
 npm install react-query
 
-# Add a dev dependency
+# Entwicklungsabhängigkeit hinzufügen
 npm install -D @types/node
 
-# Update dependencies
+# Abhängigkeiten aktualisieren
 npm update
 
-# Audit vulnerabilities
+# Schwachstellen prüfen
 npm audit
 npm audit fix
 
-# Clean cache
+# Cache leeren
 npm cache clean --force
 ```
 
-### PNPM - Recommended
+### PNPM - Empfohlen
 
 **Advantages**:
-- Faster than npm
-- Uses less disk space (symlinks)
-- Strict dependency management
+- Schneller als npm
+- Benötigt weniger Speicherplatz (Symlinks)
+- Strikte Verwaltung der Abhängigkeiten
 
 ```bash
-# Global installation
+# Globale Installation
 npm install -g pnpm
 
-# Initialize a project
+# Projekt initialisieren
 pnpm create vite my-app -- --template react-ts
 
 # Installation
 pnpm install
 
-# Add a dependency
+# Abhängigkeit hinzufügen
 pnpm add react-query
 
-# Add a dev dependency
+# Entwicklungsabhängigkeit hinzufügen
 pnpm add -D @types/node
 
 # Scripts
@@ -247,7 +247,7 @@ pnpm build
 pnpm test
 ```
 
-#### .npmrc (PNPM Configuration)
+#### .npmrc (PNPM-Konfiguration)
 
 ```
 # .npmrc
@@ -262,10 +262,10 @@ auto-install-peers=true
 # Installation
 yarn install
 
-# Add a dependency
+# Abhängigkeit hinzufügen
 yarn add react-query
 
-# Add a dev dependency
+# Entwicklungsabhängigkeit hinzufügen
 yarn add -D @types/node
 
 # Scripts
@@ -274,56 +274,56 @@ yarn build
 yarn test
 ```
 
-## Docker Configuration
+## Docker-Konfiguration
 
-### Dockerfile (Multi-stage Build)
+### Dockerfile (Multi-Stage-Build)
 
 ```dockerfile
 # Dockerfile
-# Stage 1: Dependencies
+# Stage 1: Abhängigkeiten
 FROM node:22-alpine AS deps
 WORKDIR /app
 
-# Copy dependency files
+# Abhängigkeitsdateien kopieren
 COPY package.json pnpm-lock.yaml ./
 
-# Install pnpm and dependencies
+# pnpm und Abhängigkeiten installieren
 RUN npm install -g pnpm@latest
 RUN pnpm install --frozen-lockfile
 
-# Stage 2: Builder
+# Stage 2: Build
 FROM node:22-alpine AS builder
 WORKDIR /app
 
-# Copy dependencies
+# Abhängigkeiten kopieren
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Build arguments
+# Build-Argumente
 ARG VITE_API_BASE_URL
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 
-# Build the application
+# Anwendung bauen
 RUN npm install -g pnpm@latest
 RUN pnpm build
 
-# Stage 3: Runner (Production)
+# Stage 3: Laufzeit (Produktion)
 FROM nginx:alpine AS runner
 
-# Copy nginx config
+# nginx-Konfiguration kopieren
 COPY nginx.conf /etc/nginx/nginx.conf
 
-# Copy built files
+# Gebaute Dateien kopieren
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Expose port
+# Port freigeben
 EXPOSE 80
 
 # Healthcheck
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider http://localhost/ || exit 1
 
-# Start nginx
+# nginx starten
 CMD ["nginx", "-g", "daemon off;"]
 ```
 
@@ -346,7 +346,7 @@ http {
                application/x-javascript application/xml+rss
                application/json application/javascript;
 
-    # Cache headers
+    # Cache-Header
     map $sent_http_content_type $expires {
         default                    off;
         text/html                  epoch;
@@ -372,18 +372,18 @@ http {
         gzip on;
         gzip_vary on;
 
-        # SPA routing
+        # SPA-Routing
         location / {
             try_files $uri $uri/ /index.html;
         }
 
-        # Cache static assets
+        # Statische Assets cachen
         location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
             expires 1y;
             add_header Cache-Control "public, immutable";
         }
 
-        # API proxy (optional)
+        # API-Proxy (optional)
         location /api {
             proxy_pass http://backend:8000;
             proxy_http_version 1.1;
@@ -400,7 +400,7 @@ http {
 
 ```yaml
 services:
-  # React Frontend
+  # React-Frontend
   frontend:
     build:
       context: .
@@ -420,7 +420,7 @@ services:
       timeout: 10s
       retries: 3
 
-  # Backend API (example)
+  # Backend-API (Beispiel)
   backend:
     image: backend-api:latest
     ports:
@@ -458,9 +458,9 @@ coverage
 .husky
 ```
 
-## Makefile for Automation
+## Makefile zur Automatisierung
 
-### Complete Makefile
+### Vollständiges Makefile
 
 ```makefile
 # Variables
@@ -468,11 +468,11 @@ DOCKER_COMPOSE = docker-compose
 DOCKER_EXEC = $(DOCKER_COMPOSE) exec frontend
 NPM = pnpm
 
-# Colors for output
+# Farben für die Ausgabe
 BLUE = \033[0;34m
 GREEN = \033[0;32m
 YELLOW = \033[0;33m
-NC = \033[0m # No Color
+NC = \033[0m # Keine Farbe
 
 .PHONY: help
 help: ## Display help
@@ -513,7 +513,7 @@ test: ## Run tests
 	$(NPM) run test
 
 .PHONY: test-watch
-test-watch: ## Run tests in watch mode
+test-watch: ## Tests im Watch-Modus ausführen
 	@echo "$(BLUE)Running tests (watch)...$(NC)"
 	$(NPM) run test:watch
 
@@ -527,7 +527,7 @@ test-e2e: ## Run E2E tests
 	@echo "$(BLUE)Running E2E tests...$(NC)"
 	$(NPM) run test:e2e
 
-# Code quality
+# Codequalität
 .PHONY: lint
 lint: ## Run linter
 	@echo "$(BLUE)Running linter...$(NC)"
@@ -623,12 +623,12 @@ ci: install-ci quality build ## Complete CI pipeline
 .PHONY: deploy-staging
 deploy-staging: ## Deploy to staging
 	@echo "$(BLUE)Deploying to staging...$(NC)"
-	# Deployment commands
+	# Deployment-Befehle
 
 .PHONY: deploy-prod
 deploy-prod: ## Deploy to production
 	@echo "$(YELLOW)Deploying to production...$(NC)"
-	# Deployment commands
+	# Deployment-Befehle
 
 # Monitoring
 .PHONY: analyze-bundle
@@ -637,40 +637,40 @@ analyze-bundle: ## Analyze bundle
 	$(NPM) run build -- --analyze
 ```
 
-### Makefile Usage
+### Verwendung des Makefiles
 
 ```bash
-# Display help
+# Hilfe anzeigen
 make help
 
 # Development
-make install      # Install dependencies
-make dev          # Start dev server
-make build        # Build application
+make install      # Abhängigkeiten installieren
+make dev          # Dev-Server starten
+make build        # Anwendung bauen
 
-# Tests and quality
-make test         # Unit tests
+# Tests und Qualität
+make test         # Unit-Tests
 make test-e2e     # E2E tests
 make lint         # Linter
 make format       # Format
-make quality      # Check everything
+make quality      # Alles prüfen
 
 # Docker
-make docker-build # Build image
+make docker-build # Image bauen
 make docker-up    # Start
 make docker-down  # Stop
-make docker-logs  # View logs
+make docker-logs  # Logs anzeigen
 
 # CI
-make ci           # Complete pipeline
+make ci           # Vollständige Pipeline
 ```
 
-## Build Optimization
+## Build-Optimierung
 
 ### Code Splitting
 
 ```typescript
-// Lazy loading routes
+// Routen per Lazy Loading laden
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router';
 
@@ -693,13 +693,13 @@ export const App = () => {
 };
 ```
 
-### Bundle Analysis
+### Bundle-Analyse
 
 ```bash
-# Install plugin
+# Plugin installieren
 npm install -D rollup-plugin-visualizer
 
-# Add to vite.config.ts
+# In vite.config.ts ergänzen
 import { visualizer } from 'rollup-plugin-visualizer';
 
 export default defineConfig({
@@ -714,24 +714,24 @@ export default defineConfig({
   ]
 });
 
-# Build and analyze
+# Bauen und analysieren
 npm run build
-# Automatically opens stats.html
+# Öffnet stats.html automatisch
 ```
 
 ### Tree Shaking
 
 ```typescript
-// ✅ Good - Specific import
+// ✅ Gut - Gezielter Import
 import { useState, useEffect } from 'react';
 import { formatDate } from '@/utils/date';
 
-// ❌ Bad - Global import
+// ❌ Schlecht - Globaler Import
 import * as React from 'react';
 import * as utils from '@/utils';
 ```
 
-## Complete NPM Scripts
+## Vollständige NPM-Skripte
 
 ```json
 {
@@ -765,12 +765,12 @@ import * as utils from '@/utils';
 
 ## Conclusion
 
-Good tooling enables:
+Gutes Tooling ermöglicht:
 
-1. ✅ **Fast development**: HMR, TypeScript, ESLint
-2. ✅ **Optimized build**: Code splitting, tree shaking, compression
-3. ✅ **Quality**: Automatic tests, linting, formatting
-4. ✅ **Deployment**: Docker, CI/CD, multiple environments
-5. ✅ **Maintenance**: Makefile, NPM scripts, documentation
+1. ✅ **Schnelle Entwicklung**: HMR, TypeScript, ESLint
+2. ✅ **Optimierter Build**: Code Splitting, Tree Shaking, Komprimierung
+3. ✅ **Qualität**: Automatische Tests, Linting, Formatierung
+4. ✅ **Deployment**: Docker, CI/CD, mehrere Umgebungen
+5. ✅ **Wartung**: Makefile, NPM-Skripte, Dokumentation
 
-**Golden rule**: Invest time in tooling configuration at the start of the project to save tremendous time later.
+**Goldene Regel**: Investieren Sie zu Projektbeginn Zeit in die Tooling-Konfiguration, um später enorm viel Zeit zu sparen.

@@ -1,8 +1,8 @@
-# Testing TDD & BDD - Atoll Tourisme
+# Testing TDD & BDD
 
 ## Vue d'ensemble
 
-Le développement **TDD (Test-Driven Development)** est **OBLIGATOIRE** pour tout le projet Atoll Tourisme. Le cycle RED → GREEN → REFACTOR doit être strictement respecté.
+Le développement **TDD (Test-Driven Development)** est **OBLIGATOIRE** pour tout le projet. Le cycle RED → GREEN → REFACTOR doit être strictement respecté.
 
 **Objectifs:**
 - ✅ Couverture de code: **80% minimum**
@@ -879,7 +879,7 @@ final class ReservationContext implements Context
     {
         // Création des fixtures
         foreach ($table->getHash() as $row) {
-            // Create Sejour fixtures...
+            // Create Séjour fixtures...
         }
     }
 
@@ -956,12 +956,12 @@ make behat ARGS="--name='Créer une réservation avec 2 participants'"
 
 # Output attendu:
 # Feature: Créer une réservation
-#   Scenario: Créer une réservation avec 2 participants
+#   Scénario: Créer une réservation avec 2 participants
 #     ✓ When je crée une réservation...
 #     ✓ Then la réservation est créée
 #     ✓ And le montant total est de "1000€"
 #
-# 1 scenario (1 passed)
+# 1 scénario (1 passed)
 # 3 steps (3 passed)
 ```
 

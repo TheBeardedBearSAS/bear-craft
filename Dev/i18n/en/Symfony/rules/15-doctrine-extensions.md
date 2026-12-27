@@ -2,7 +2,7 @@
 
 > Version: stof/doctrine-extensions-bundle v1.15.3
 > Gedmo: doctrine-extensions v3.22.2
-> Compatibilite: Symfony ^7.4 || ^8.0, PHP ^8.4 (gedmo 3.22.2 : PHP ^7.4 || ^8.0, symfony/cache et symfony/string ^5.4 || ^6.4 || ^7.3 || ^8.0)
+> Compatibility: Symfony ^7.4 || ^8.0, PHP ^8.4 (gedmo 3.22.2: PHP ^7.4 || ^8.0, symfony/cache and symfony/string ^5.4 || ^6.4 || ^7.3 || ^8.0)
 
 ## Installation
 
@@ -10,7 +10,7 @@
 make composer CMD="require stof/doctrine-extensions-bundle"
 ```
 
-**Dependances installees :**
+**Installed dependencies:**
 - `stof/doctrine-extensions-bundle` v1.15.3
 - `gedmo/doctrine-extensions` v3.22.2
 
@@ -24,14 +24,14 @@ stof_doctrine_extensions:
     translation_fallback: true
     orm:
         default:
-            timestampable: true    # createdAt, updatedAt automatiques
-            sluggable: true        # Slugs pour URLs
-            blameable: true        # createdBy, updatedBy automatiques
-            softdeleteable: true   # Suppression logique (deletedAt)
-            translatable: true     # Contenu multilingue
-            loggable: true         # Historique modifications
-            tree: false            # Structures arborescentes (desactive)
-            sortable: false        # Tri automatique (desactive)
+            timestampable: true    # automatic createdAt, updatedAt
+            sluggable: true        # Slugs for URLs
+            blameable: true        # automatic createdBy, updatedBy
+            softdeleteable: true   # Soft deletion (deletedAt)
+            translatable: true     # Multilingual content
+            loggable: true         # Change history
+            tree: false            # Tree structures (disabled)
+            sortable: false        # Automatic sorting (disabled)
 ```
 
 ### config/packages/doctrine.yaml
@@ -45,13 +45,13 @@ doctrine:
                 enabled: true
 ```
 
-## Behaviors OBLIGATOIRES
+## MANDATORY Behaviors
 
-### Timestampable (OBLIGATOIRE sur toutes les entites)
+### Timestampable (MANDATORY on all entities)
 
-Gestion automatique des dates de creation et modification.
+Automatic management of creation and modification dates.
 
-#### ✅ Methode 1 : Trait (RECOMMANDE)
+#### ✅ Method 1: Trait (RECOMMENDED)
 
 ```php
 <?php
@@ -67,9 +67,9 @@ use Gedmo\Timestampable\Traits\TimestampableEntity;
 #[ORM\HasLifecycleCallbacks]
 class Sejour
 {
-    use TimestampableEntity; // Ajoute createdAt et updatedAt
+    use TimestampableEntity; // Adds createdAt and updatedAt
 
-    // Le trait ajoute automatiquement :
+    // The trait automatically adds:
     // - createdAt: \DateTimeInterface
     // - updatedAt: \DateTimeInterface
     // - getCreatedAt(): \DateTimeInterface
@@ -79,7 +79,7 @@ class Sejour
 }
 ```
 
-#### ✅ Methode 2 : Annotations manuelles
+#### ✅ Method 2: Manual Attributes
 
 ```php
 <?php
@@ -115,31 +115,31 @@ class Sejour
 }
 ```
 
-**Options avancees :**
+**Advanced options:**
 
 ```php
 <?php
 
-// Timestampable conditionnel (seulement si champ specifique change)
+// Conditional Timestampable (only when a specific field changes)
 #[Gedmo\Timestampable(on: 'change', field: 'status')]
 #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
 private ?\DateTimeImmutable $statusChangedAt = null;
 
-// Timestampable sur valeur specifique
+// Timestampable on a specific value
 #[Gedmo\Timestampable(on: 'change', field: 'status', value: 'published')]
 #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
 private ?\DateTimeImmutable $publishedAt = null;
 ```
 
-**Regle :** TOUTE entite metier DOIT avoir `createdAt` et `updatedAt`.
+**Rule:** EVERY business entity MUST have `createdAt` and `updatedAt`.
 
 ---
 
-### Blameable (OBLIGATOIRE pour audit)
+### Blameable (MANDATORY for auditing)
 
-Tracabilite de qui a cree/modifie l'entite.
+Traceability of who created/modified the entity.
 
-#### ✅ Methode 1 : Trait (RECOMMANDE)
+#### ✅ Method 1: Trait (RECOMMENDED)
 
 ```php
 <?php
@@ -154,9 +154,9 @@ use Gedmo\Blameable\Traits\BlameableEntity;
 #[ORM\Entity]
 class Reservation
 {
-    use BlameableEntity; // Ajoute createdBy et updatedBy
+    use BlameableEntity; // Adds createdBy and updatedBy
 
-    // Le trait ajoute automatiquement :
+    // The trait automatically adds:
     // - createdBy: ?string
     // - updatedBy: ?string
     // - getCreatedBy(): ?string
@@ -166,7 +166,7 @@ class Reservation
 }
 ```
 
-#### ✅ Methode 2 : Relation User (RECOMMANDE pour Atoll Tourisme)
+#### ✅ Method 2: User Relation (RECOMMENDED for Acme Travel)
 
 ```php
 <?php
@@ -204,13 +204,13 @@ class Reservation
 }
 ```
 
-**Configuration utilisateur :**
+**User configuration:**
 
 ```php
 <?php
 
-// Dans un EventListener ou Security Voter
-use Symfony\Component\Security\Core\Security;
+// In an EventListener or a Security Voter
+use Symfony\Bundle\SecurityBundle\Security;
 use Gedmo\Blameable\BlameableListener;
 
 class BlameableUserListener
@@ -225,25 +225,25 @@ class BlameableUserListener
     {
         $user = $this->security->getUser();
         if ($user) {
-            // Pour trait string
+            // For the string trait
             $this->blameableListener->setUserValue($user->getUserIdentifier());
 
-            // OU pour relation User
+            // OR for a User relation
             // $this->blameableListener->setUserValue($user);
         }
     }
 }
 ```
 
-**Regle :** TOUTE entite modifiable par un utilisateur DOIT avoir `createdBy` et `updatedBy`.
+**Rule:** EVERY entity that a user can modify MUST have `createdBy` and `updatedBy`.
 
 ---
 
-### SoftDeleteable (RECOMMANDE pour donnees critiques)
+### SoftDeleteable (RECOMMENDED for critical data)
 
-Suppression logique au lieu de physique.
+Soft deletion instead of physical deletion.
 
-#### ✅ Methode 1 : Trait (RECOMMANDE)
+#### ✅ Method 1: Trait (RECOMMENDED)
 
 ```php
 <?php
@@ -260,17 +260,17 @@ use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false, hardDelete: false)]
 class Participant
 {
-    use SoftDeleteableEntity; // Ajoute deletedAt
+    use SoftDeleteableEntity; // Adds deletedAt
 
-    // Le trait ajoute automatiquement :
+    // The trait automatically adds:
     // - deletedAt: ?\DateTimeInterface
     // - getDeletedAt(): ?\DateTimeInterface
     // - setDeletedAt(?\DateTimeInterface): void
-    // - isDeleted(): bool (method custom)
+    // - isDeleted(): bool (custom method)
 }
 ```
 
-#### ✅ Methode 2 : Manuel
+#### ✅ Method 2: Manual
 
 ```php
 <?php
@@ -307,45 +307,45 @@ class Participant
 }
 ```
 
-**Options avancees :**
+**Advanced options:**
 
-- `timeAware: false` - Ne tient pas compte de l'heure dans les comparaisons
-- `hardDelete: false` - Interdit la suppression physique (lance exception)
-- `hardDelete: true` - Permet suppression physique si `deletedAt` deja set
+- `timeAware: false` - Ignores the time in comparisons
+- `hardDelete: false` - Forbids physical deletion (throws an exception)
+- `hardDelete: true` - Allows physical deletion if `deletedAt` is already set
 
-**Utilisation :**
+**Usage:**
 
 ```php
 <?php
 
-// Suppression logique (standard)
+// Soft deletion (standard)
 $entityManager->remove($participant);
 $entityManager->flush();
-// → deletedAt est set a maintenant
+// → deletedAt is set to now
 
-// Restauration
+// Restore
 $participant->setDeletedAt(null);
 $entityManager->flush();
 
-// Voir entites supprimees
+// See deleted entities
 $em->getFilters()->disable('softdeleteable');
-$allParticipants = $participantRepository->findAll(); // Inclut supprimes
+$allParticipants = $participantRepository->findAll(); // Includes deleted ones
 $em->getFilters()->enable('softdeleteable');
 
-// Suppression physique (hard delete)
+// Physical deletion (hard delete)
 $em->getFilters()->disable('softdeleteable');
 $participant = $participantRepository->find($id);
 $em->remove($participant);
 $em->flush();
 ```
 
-**Regle :** Entites critiques (Reservation, Participant, Sejour) → SoftDeleteable OBLIGATOIRE.
+**Rule:** Critical entities (Reservation, Participant, Sejour) → SoftDeleteable MANDATORY.
 
 ---
 
-### Sluggable (OBLIGATOIRE pour URLs)
+### Sluggable (MANDATORY for URLs)
 
-Generation automatique de slugs.
+Automatic slug generation.
 
 ```php
 <?php
@@ -385,39 +385,39 @@ class Sejour
 }
 ```
 
-**Options avancees :**
+**Advanced options:**
 
 ```php
 <?php
 
-// Slug base sur plusieurs champs
+// Slug based on several fields
 #[Gedmo\Slug(fields: ['titre', 'destination'], separator: '-')]
 private string $slug;
 
-// Slug mis a jour si titre change
+// Slug updated when the title changes
 #[Gedmo\Slug(fields: ['titre'], updatable: true)]
 private string $slug;
 
-// Slug avec prefixe/suffixe
+// Slug with a prefix/suffix
 #[Gedmo\Slug(fields: ['titre'], prefix: 'sejour-', suffix: '-2025')]
 private string $slug;
 
-// Style de slug
+// Slug style
 #[Gedmo\Slug(fields: ['titre'], style: 'camel')] // camelCase
 #[Gedmo\Slug(fields: ['titre'], style: 'lower')] // lowercase (default)
 #[Gedmo\Slug(fields: ['titre'], style: 'upper')] // UPPERCASE
 ```
 
-**Regles :**
-- `unique: true` → TOUJOURS pour eviter les collisions
-- `updatable: false` → RECOMMANDE pour SEO (URLs stables)
-- Utiliser pour toute entite exposee via URL (Sejour, etc.)
+**Rules:**
+- `unique: true` → ALWAYS, to avoid collisions
+- `updatable: false` → RECOMMENDED for SEO (stable URLs)
+- Use for every entity exposed through a URL (Sejour, etc.)
 
 ---
 
-### Translatable (pour entites i18n)
+### Translatable (for i18n entities)
 
-Traduction des champs d'entites.
+Translation of entity fields.
 
 ```php
 <?php
@@ -467,30 +467,30 @@ class Sejour implements Translatable
 }
 ```
 
-**Utilisation :**
+**Usage:**
 
 ```php
 <?php
 
-// Creer traductions
+// Create translations
 $sejour = new Sejour();
 $sejour->setTitre('Séjour en Corse');
 $sejour->setDescription('Découvrez la Corse...');
 $em->persist($sejour);
 $em->flush();
 
-// Ajouter traduction anglaise
+// Add the English translation
 $sejour->setTranslatableLocale('en');
 $sejour->setTitre('Trip in Corsica');
 $sejour->setDescription('Discover Corsica...');
 $em->flush();
 
-// Recuperer traduction
+// Retrieve a translation
 $sejour->setTranslatableLocale('en');
 $em->refresh($sejour);
 echo $sejour->getTitre(); // "Trip in Corsica"
 
-// Repository avec locale
+// Repository with a locale
 $query = $em->createQuery('SELECT s FROM App\Entity\Sejour s');
 $query->setHint(
     \Gedmo\Translatable\TranslatableListener::HINT_TRANSLATABLE_LOCALE,
@@ -499,22 +499,22 @@ $query->setHint(
 $sejours = $query->getResult();
 ```
 
-**Configuration :**
+**Configuration:**
 
 ```yaml
 # config/packages/stof_doctrine_extensions.yaml
 stof_doctrine_extensions:
     default_locale: fr
-    translation_fallback: true  # Fallback vers locale par defaut
+    translation_fallback: true  # Fallback to the default locale
 ```
 
-**Regle :** Utiliser pour les entites avec contenu multilingue (Sejour, Page, etc.).
+**Rule:** Use for entities with multilingual content (Sejour, Page, etc.).
 
 ---
 
-### Loggable (pour historique)
+### Loggable (for history)
 
-Historique des modifications.
+Change history.
 
 ```php
 <?php
@@ -552,7 +552,7 @@ class Reservation implements Loggable
 }
 ```
 
-**Voir l'historique :**
+**View the history:**
 
 ```php
 <?php
@@ -564,26 +564,26 @@ $logs = $logRepo->getLogEntries($reservation);
 
 foreach ($logs as $log) {
     echo sprintf(
-        "Version %d: %s a %s (par %s)\n",
+        "Version %d: %s at %s (by %s)\n",
         $log->getVersion(),
         $log->getAction(),
         $log->getLoggedAt()->format('Y-m-d H:i:s'),
         $log->getUsername()
     );
 
-    print_r($log->getData()); // Donnees modifiees
+    print_r($log->getData()); // Modified data
 }
 
-// Revenir a une version precedente
+// Revert to a previous version
 $logRepo->revert($reservation, 3); // Version 3
 $em->flush();
 ```
 
-**Regle :** Utiliser pour les entites necessitant un audit trail (Reservation, etc.).
+**Rule:** Use for entities that require an audit trail (Reservation, etc.).
 
 ---
 
-## Trait combine recommande (AuditableEntity)
+## Recommended Combined Trait (AuditableEntity)
 
 ```php
 <?php
@@ -620,7 +620,7 @@ trait AuditableEntity
 }
 ```
 
-**Usage :**
+**Usage:**
 
 ```php
 <?php
@@ -639,22 +639,22 @@ class Reservation
 {
     use AuditableEntity;
 
-    // Ajoute automatiquement :
+    // Automatically adds:
     // - createdAt: \DateTimeInterface
     // - updatedAt: \DateTimeInterface
     // - createdBy: ?string
     // - updatedBy: ?string
     // - deletedAt: ?\DateTimeInterface
 
-    // + Getters/Setters associes
+    // + Related getters/setters
 }
 ```
 
 ---
 
-## Tests avec Doctrine Extensions
+## Testing with Doctrine Extensions
 
-### Tests Timestampable
+### Timestampable Tests
 
 ```php
 <?php
@@ -706,7 +706,7 @@ final class SejourTest extends KernelTestCase
 }
 ```
 
-### Tests SoftDeleteable
+### SoftDeleteable Tests
 
 ```php
 <?php
@@ -783,7 +783,7 @@ final class ParticipantSoftDeleteTest extends KernelTestCase
 }
 ```
 
-### Tests Sluggable
+### Sluggable Tests
 
 ```php
 <?php
@@ -808,12 +808,12 @@ final class SejourSlugTest extends KernelTestCase
     public function test_should_generate_slug_from_titre(): void
     {
         $sejour = new Sejour();
-        $sejour->setTitre('Séjour en Corse du Sud');
+        $sejour->setTitre('Holiday in South Corsica');
 
         $this->entityManager->persist($sejour);
         $this->entityManager->flush();
 
-        $this->assertEquals('sejour-en-corse-du-sud', $sejour->getSlug());
+        $this->assertEquals('holiday-in-south-corsica', $sejour->getSlug());
     }
 
     public function test_should_make_slug_unique_on_conflict(): void
@@ -836,32 +836,32 @@ final class SejourSlugTest extends KernelTestCase
 
 ---
 
-## Checklist nouvelle entite
+## New Entity Checklist
 
-- [ ] `TimestampableEntity` trait ajoute (ou champs manuels createdAt/updatedAt)
-- [ ] `BlameableEntity` trait ajoute si modifiable par utilisateur
-- [ ] `SoftDeleteable` configure si donnees critiques
-- [ ] `Sluggable` configure si exposee via URL
-- [ ] `Translatable` configure si contenu multilingue
-- [ ] `Loggable` configure si audit trail requis
-- [ ] Tests des behaviors inclus (timestampable, soft delete, slug)
-- [ ] `make quality` passe sans erreur
+- [ ] `TimestampableEntity` trait added (or manual createdAt/updatedAt fields)
+- [ ] `BlameableEntity` trait added if modifiable by a user
+- [ ] `SoftDeleteable` configured for critical data
+- [ ] `Sluggable` configured if exposed through a URL
+- [ ] `Translatable` configured for multilingual content
+- [ ] `Loggable` configured if an audit trail is required
+- [ ] Behavior tests included (timestampable, soft delete, slug)
+- [ ] `make quality` passes without errors
 
 ---
 
-## Commands utiles
+## Useful Commands
 
 ```bash
-# Voir configuration
+# View the configuration
 make console CMD="debug:config stof_doctrine_extensions"
 
-# Lister les filtres Doctrine
+# List the Doctrine filters
 make console CMD="doctrine:mapping:info"
 
-# Generer migration
+# Generate the migration
 make console CMD="doctrine:migrations:diff"
 
-# Executer migration
+# Run the migration
 make db-migrate
 
 # Tests
@@ -873,43 +873,43 @@ make test-coverage
 
 ## Troubleshooting
 
-### Probleme : Slug non genere
+### Problem: Slug not generated
 
-**Cause :** Listener Sluggable non configure ou champ source vide
+**Cause:** Sluggable listener not configured or source field empty
 
-**Solution :**
+**Solution:**
 ```php
-// Verifier que le champ source est rempli
-$sejour->setTitre('Mon titre'); // AVANT persist
+// Check that the source field is filled in
+$sejour->setTitre('My title'); // BEFORE persist
 
-// Verifier annotation
+// Check the attribute
 #[Gedmo\Slug(fields: ['titre'])]
 ```
 
-### Probleme : SoftDeleteable ne filtre pas
+### Problem: SoftDeleteable does not filter
 
-**Cause :** Filtre desactive
+**Cause:** Filter disabled
 
-**Solution :**
+**Solution:**
 ```php
-// Verifier doctrine.yaml
+// Check doctrine.yaml
 doctrine:
     orm:
         filters:
             softdeleteable:
                 enabled: true  # IMPORTANT
 
-// Ou activer manuellement
+// Or enable it manually
 $em->getFilters()->enable('softdeleteable');
 ```
 
-### Probleme : Blameable ne set pas l'utilisateur
+### Problem: Blameable does not set the user
 
-**Cause :** User value non configure
+**Cause:** User value not configured
 
-**Solution :**
+**Solution:**
 ```php
-// Dans un EventListener
+// In an EventListener
 $blameableListener->setUserValue($user->getUserIdentifier());
 ```
 

@@ -1,4 +1,4 @@
-# Performance & Optimisation - Atoll Tourisme
+# Performance & Optimisation
 
 ## Vue d'ensemble
 
@@ -473,7 +473,7 @@ foreach ($reservations as $reservation) {
 // ✅ RAPIDE: Fetch JOIN (1 seule query)
 $reservations = $this->createQueryBuilder('r')
     ->leftJoin('r.sejour', 's')
-    ->addSelect('s') // ✅ Charge sejour en même temps
+    ->addSelect('s') // ✅ Charge séjour en même temps
     ->leftJoin('r.participants', 'p')
     ->addSelect('p') // ✅ Charge participants en même temps
     ->getQuery()
@@ -603,7 +603,7 @@ final class ReservationPerformanceTest extends KernelTestCase
             }
         }
 
-        // Then: ✅ Maximum 3 queries (reservation + sejour + participants)
+        // Then: ✅ Maximum 3 queries (reservation + séjour + participants)
         $queryCount = $this->getQueryCount();
         self::assertLessThanOrEqual(
             3,
@@ -860,7 +860,7 @@ make test-integration
 docker-compose exec redis redis-cli info stats | grep keyspace
 
 # Slow query log
-docker-compose exec postgres psql -U atoll -c "SELECT * FROM pg_stat_statements ORDER BY total_time DESC LIMIT 10"
+docker-compose exec postgres psql -U acme -c "SELECT * FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10"
 ```
 
 ---

@@ -5,8 +5,8 @@ model: sonnet
 maxTurns: 6
 effort: medium
 memory: user
-tools: [Read, Glob, Grep, WebFetch, WebSearch]
-disallowedTools: [Write, Edit, NotebookEdit]
+tools: [Read, Glob, Grep, WebFetch, WebSearch, mcp__context7__*]
+disallowedTools: [Write, Edit, Bash, NotebookEdit]
 permissionMode: default
 ---
 
@@ -158,7 +158,7 @@ Je combine les sources pour fournir :
 
 ### Structure Type
 
-```markdown
+````markdown
 ## 🔍 Recherche : [Sujet]
 
 ### 📚 Documentation Officielle
@@ -188,7 +188,7 @@ Je combine les sources pour fournir :
 
 - [Source 1](url)
 - [Source 2](url)
-```
+````
 
 ## Règles d'Or
 

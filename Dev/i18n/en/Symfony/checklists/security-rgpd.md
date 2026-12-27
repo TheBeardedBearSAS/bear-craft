@@ -1,37 +1,37 @@
-# Checklist: Sécurité & RGPD
+# Checklist: Security & GDPR
 
-> **Audit de sécurité et conformité RGPD** - À vérifier avant chaque release
+> **Security audit and GDPR compliance** - To verify before each release
 > Reference: `.claude/references/symfony/security.md`
 
-## Context Atoll Tourisme
+## Context Acme Travel
 
-**Données personnelles collectées:**
-- Participants: Nom, prénom, date de naissance
-- Contact: Email, téléphone
-- Réservations: Historique des séjours
-- Paiements: Informations de paiement (via Stripe)
+**Personal data collected:**
+- Participants: Last name, first name, date of birth
+- Contact: Email, phone
+- Bookings: Stay history
+- Payments: Payment information (via Stripe)
 
-**Obligations RGPD:**
-- Consentement explicite
-- Droit à l'oubli
-- Portabilité des données
-- Chiffrement en BDD
-- Durée de conservation limitée
-- Traçabilité (logs)
+**GDPR obligations:**
+- Explicit consent
+- Right to be forgotten
+- Data portability
+- Database encryption
+- Limited retention period
+- Traceability (logs)
 
 ---
 
-## 1. Protection des données personnelles
+## 1. Personal data protection
 
-### ✅ Données sensibles chiffrées en BDD
+### ✅ Sensitive data encrypted in the database
 
 **Verification:**
 ```bash
-# Vérifier le chiffrement Doctrine
+# Check Doctrine encryption
 grep -r "Encrypted" src/Entity/
 ```
 
-**Critère:**
+**Criterion:**
 ```php
 use DoctrineEncryptBundle\Configuration\Encrypted;
 
@@ -39,43 +39,43 @@ use DoctrineEncryptBundle\Configuration\Encrypted;
 class Participant
 {
     #[ORM\Column(type: 'string')]
-    #[Encrypted]  // ✅ Chiffré en BDD
+    #[Encrypted]  // ✅ Encrypted in the database
     private string $nom;
 
     #[ORM\Column(type: 'string')]
-    #[Encrypted]  // ✅ Chiffré en BDD
+    #[Encrypted]  // ✅ Encrypted in the database
     private string $prenom;
 
     #[ORM\Column(type: 'date_immutable')]
-    #[Encrypted]  // ✅ Chiffré en BDD
+    #[Encrypted]  // ✅ Encrypted in the database
     private \DateTimeImmutable $dateNaissance;
 }
 ```
 
-**Checklist chiffrement:**
-- [ ] `Participant::$nom` chiffré
-- [ ] `Participant::$prenom` chiffré
-- [ ] `Participant::$dateNaissance` chiffré
-- [ ] `Reservation::$emailContact` chiffré
-- [ ] `Reservation::$telephoneContact` chiffré
-- [ ] Clé de chiffrement dans `.env` (pas committed)
-- [ ] Clé de chiffrement rotative (procédure documentée)
+**Encryption checklist:**
+- [ ] `Participant::$nom` encrypted
+- [ ] `Participant::$prenom` encrypted
+- [ ] `Participant::$dateNaissance` encrypted
+- [ ] `Reservation::$emailContact` encrypted
+- [ ] `Reservation::$telephoneContact` encrypted
+- [ ] Encryption key in `.env` (not committed)
+- [ ] Rotatable encryption key (documented procedure)
 
-**Tester le chiffrement:**
+**Test the encryption:**
 ```bash
-# Se connecter à la BDD
-docker compose exec db mysql -u root -p atoll
+# Connect to the database
+docker compose exec db mysql -u root -p acme
 
-# Vérifier que les données sont chiffrées
+# Verify that the data is encrypted
 SELECT nom, prenom FROM participant LIMIT 1;
-# Résultat attendu: chaînes chiffrées (base64)
+# Expected result: encrypted strings (base64)
 # ✅ "enc:def502000..."
-# ❌ "Dupont" (clair)
+# ❌ "Dupont" (plaintext)
 ```
 
-**Si données non chiffrées:**
+**If the data is not encrypted:**
 ```bash
-# Installer doctrine-encrypt-bundle
+# Install doctrine-encrypt-bundle
 composer require ambta/doctrine-encrypt-bundle
 
 # Configuration
@@ -85,28 +85,28 @@ doctrine_encrypt:
     cipher_algorithm: 'aes-256-gcm'
     encryptor_class: Halite
 
-# Ajouter annotations
+# Add annotations
 vim src/Entity/Participant.php
 
-# Migration pour chiffrer les données existantes
+# Migration to encrypt existing data
 php bin/console doctrine:encrypt:database
 ```
 
 ---
 
-## 2. Validation des entrées utilisateur
+## 2. User input validation
 
-### ✅ Validation stricte de tous les inputs
+### ✅ Strict validation of all inputs
 
 **Verification:**
 ```bash
-# Chercher les inputs non validés
+# Look for unvalidated inputs
 grep -r "request->get\|request->request->get" src/Controller/
 ```
 
 **Anti-pattern:**
 ```php
-// ❌ Pas de validation
+// ❌ No validation
 public function create(Request $request): Response
 {
     $email = $request->request->get('email');
@@ -115,7 +115,7 @@ public function create(Request $request): Response
 }
 ```
 
-**Pattern sécurisé:**
+**Secure pattern:**
 ```php
 // ✅ Validation via Form + Constraints
 use Symfony\Component\Validator\Constraints as Assert;
@@ -141,57 +141,57 @@ class ReservationFormType extends AbstractType
     }
 }
 
-// Utilisation sécurisée
+// Safe usage
 public function create(Request $request): Response
 {
     $form = $this->createForm(ReservationFormType::class);
     $form->handleRequest($request);
 
     if ($form->isSubmitted() && $form->isValid()) {
-        $data = $form->getData(); // ✅ Données validées
+        $data = $form->getData(); // ✅ Validated data
     }
 }
 ```
 
-**Checklist validation:**
-- [ ] Tous les formulaires utilisent Form Component
-- [ ] Contraintes de validation définies
-- [ ] Pas de `request->get()` sans validation
-- [ ] Validation côté serveur (pas que client)
-- [ ] Messages d'erreur pas trop verbeux (pas de stack trace)
+**Validation checklist:**
+- [ ] All forms use the Form Component
+- [ ] Validation constraints defined
+- [ ] No `request->get()` without validation
+- [ ] Server-side validation (not only client-side)
+- [ ] Error messages not too verbose (no stack trace)
 
-**Exemples de contraintes:**
+**Constraint examples:**
 ```php
 // Email
 new Assert\Email(mode: 'strict')
 
-// Téléphone FR
+// French phone number
 new Assert\Regex(pattern: '/^0[1-9]\d{8}$/')
 
-// Date de naissance (18-100 ans)
+// Date of birth (18-100 years old)
 new Assert\Range([
     'min' => new \DateTime('-100 years'),
     'max' => new \DateTime('-18 years'),
 ])
 
-// Nom/Prénom
+// Last name/First name
 new Assert\Length(min: 2, max: 100)
 new Assert\Regex(pattern: '/^[a-zA-ZÀ-ÿ\s\'-]+$/u')
 
-// Montant
+// Amount
 new Assert\PositiveOrZero()
 new Assert\LessThanOrEqual(999999.99)
 ```
 
 ---
 
-## 3. Protection CSRF
+## 3. CSRF protection
 
-### ✅ Tokens CSRF sur tous les formulaires
+### ✅ CSRF tokens on all forms
 
 **Verification:**
 ```bash
-# Vérifier que CSRF est activé
+# Check that CSRF is enabled
 grep "csrf_protection" config/packages/framework.yaml
 ```
 
@@ -199,35 +199,35 @@ grep "csrf_protection" config/packages/framework.yaml
 ```yaml
 # config/packages/framework.yaml
 framework:
-    csrf_protection: true  # ✅ Activé
+    csrf_protection: true  # ✅ Enabled
 ```
 
-**Dans les formulaires:**
+**In forms:**
 ```php
-// ✅ CSRF automatique avec Form Component
+// ✅ Automatic CSRF with the Form Component
 public function buildForm(FormBuilderInterface $builder, array $options): void
 {
-    // CSRF activé par défaut
+    // CSRF enabled by default
 }
 ```
 
-**Dans les templates Twig:**
+**In Twig templates:**
 ```twig
-{# ✅ Token CSRF automatique avec form_start #}
+{# ✅ Automatic CSRF token with form_start #}
 {{ form_start(form) }}
     {# ... #}
 {{ form_end(form) }}
 
-{# ✅ Formulaire manuel avec token #}
+{# ✅ Manual form with token #}
 <form method="post">
     <input type="hidden" name="_token" value="{{ csrf_token('delete_reservation') }}">
-    <button type="submit">Supprimer</button>
+    <button type="submit">Delete</button>
 </form>
 ```
 
-**Validation côté serveur:**
+**Server-side validation:**
 ```php
-// ✅ Validation token CSRF
+// ✅ CSRF token validation
 public function delete(Request $request, Reservation $reservation): Response
 {
     if (!$this->isCsrfTokenValid('delete_reservation', $request->request->get('_token'))) {
@@ -238,22 +238,22 @@ public function delete(Request $request, Reservation $reservation): Response
 }
 ```
 
-**Checklist CSRF:**
-- [ ] `csrf_protection: true` dans framework.yaml
-- [ ] Tous les formulaires POST ont un token
-- [ ] Validation token côté serveur
-- [ ] Token différent par action (delete, update, etc.)
-- [ ] Pas d'actions sensibles en GET
+**CSRF checklist:**
+- [ ] `csrf_protection: true` in framework.yaml
+- [ ] All POST forms have a token
+- [ ] Server-side token validation
+- [ ] Different token per action (delete, update, etc.)
+- [ ] No sensitive actions via GET
 
 ---
 
-## 4. Protection XSS (Cross-Site Scripting)
+## 4. XSS protection (Cross-Site Scripting)
 
-### ✅ Échappement automatique des outputs
+### ✅ Automatic output escaping
 
 **Verification:**
 ```bash
-# Vérifier l'auto-escape Twig
+# Check Twig auto-escape
 grep "autoescape" config/packages/twig.yaml
 ```
 
@@ -261,29 +261,29 @@ grep "autoescape" config/packages/twig.yaml
 ```yaml
 # config/packages/twig.yaml
 twig:
-    autoescape: 'html'  # ✅ Activé par défaut
+    autoescape: 'html'  # ✅ Enabled by default
 ```
 
-**Dans les templates:**
+**In templates:**
 ```twig
-{# ✅ Auto-escaped par défaut #}
+{# ✅ Auto-escaped by default #}
 <p>{{ participant.nom }}</p>
 
-{# ❌ Raw (dangereux) #}
+{# ❌ Raw (dangerous) #}
 <p>{{ participant.nom|raw }}</p>
 
-{# ✅ Raw seulement si content trusted #}
+{# ✅ Raw only if the content is trusted #}
 <div>{{ content|sanitize_html }}</div>
 ```
 
-**Checklist XSS:**
-- [ ] Autoescape activé dans Twig
-- [ ] Pas d'utilisation de `|raw` sans sanitization
-- [ ] Pas d'interpolation JavaScript non escapée
-- [ ] Content-Type headers corrects
-- [ ] CSP headers (voir section 6)
+**XSS checklist:**
+- [ ] Autoescape enabled in Twig
+- [ ] No use of `|raw` without sanitization
+- [ ] No unescaped JavaScript interpolation
+- [ ] Correct Content-Type headers
+- [ ] CSP headers (see section 6)
 
-**Exemple sanitization:**
+**Sanitization example:**
 ```php
 use HtmlSanitizer\HtmlSanitizerInterface;
 
@@ -301,17 +301,17 @@ public function render(string $content): string
 
 ## 5. Protection SQL Injection
 
-### ✅ Utilisation de Doctrine ORM (requêtes préparées)
+### ✅ Use of Doctrine ORM (prepared statements)
 
 **Verification:**
 ```bash
-# Chercher les requêtes SQL directes
+# Look for direct SQL queries
 grep -r "->query\|->exec" src/Repository/
 ```
 
 **Anti-pattern:**
 ```php
-// ❌ Injection SQL possible
+// ❌ SQL injection possible
 public function findByEmail(string $email): ?Reservation
 {
     $sql = "SELECT * FROM reservation WHERE email = '$email'";
@@ -319,14 +319,14 @@ public function findByEmail(string $email): ?Reservation
 }
 ```
 
-**Pattern sécurisé:**
+**Secure pattern:**
 ```php
-// ✅ Doctrine QueryBuilder (requête préparée)
+// ✅ Doctrine QueryBuilder (prepared statement)
 public function findByEmail(string $email): ?Reservation
 {
     return $this->createQueryBuilder('r')
         ->where('r.emailContact = :email')
-        ->setParameter('email', $email)  // ✅ Paramètre bindé
+        ->setParameter('email', $email)  // ✅ Bound parameter
         ->getQuery()
         ->getOneOrNullResult();
 }
@@ -337,24 +337,24 @@ public function findByEmail(string $email): ?Reservation
     $dql = 'SELECT r FROM App\Entity\Reservation r WHERE r.emailContact = :email';
     return $this->getEntityManager()
         ->createQuery($dql)
-        ->setParameter('email', $email)  // ✅ Paramètre bindé
+        ->setParameter('email', $email)  // ✅ Bound parameter
         ->getOneOrNullResult();
 }
 ```
 
-**Checklist SQL Injection:**
-- [ ] Utilisation exclusive de Doctrine ORM
-- [ ] Pas de `query()` ou `exec()` directs
-- [ ] Paramètres toujours bindés (`:parameter`)
-- [ ] Pas de concaténation SQL
+**SQL Injection checklist:**
+- [ ] Exclusive use of Doctrine ORM
+- [ ] No direct `query()` or `exec()`
+- [ ] Parameters always bound (`:parameter`)
+- [ ] No SQL concatenation
 
 ---
 
 ## 6. Security Headers
 
-### ✅ Headers de sécurité configurés
+### ✅ Security headers configured
 
-**Configuration Symfony:**
+**Symfony configuration:**
 ```yaml
 # config/packages/security.yaml
 security:
@@ -370,8 +370,8 @@ nelmio_security:
         content_types: []
         enforce:
             default-src: ['self']
-            script-src: ['self', 'unsafe-inline']  # À restreindre
-            style-src: ['self', 'unsafe-inline']   # À restreindre
+            script-src: ['self', 'unsafe-inline']  # To be restricted
+            style-src: ['self', 'unsafe-inline']   # To be restricted
             img-src: ['self', 'data:', 'https:']
             font-src: ['self']
             connect-src: ['self']
@@ -396,17 +396,17 @@ nelmio_security:
     # HSTS (HTTP Strict Transport Security)
     forced_ssl:
         enabled: true
-        hsts_max_age: 31536000  # 1 an
+        hsts_max_age: 31536000  # 1 year
         hsts_subdomains: true
         hsts_preload: true
 ```
 
-**Tester les headers:**
+**Test the headers:**
 ```bash
-# Vérifier les headers de sécurité
-curl -I https://atoll-tourisme.com
+# Check the security headers
+curl -I https://example.com
 
-# Attendu:
+# Expected:
 # ✅ X-Frame-Options: DENY
 # ✅ X-Content-Type-Options: nosniff
 # ✅ Content-Security-Policy: default-src 'self'
@@ -414,19 +414,19 @@ curl -I https://atoll-tourisme.com
 # ✅ Referrer-Policy: strict-origin-when-cross-origin
 ```
 
-**Checklist Security Headers:**
-- [ ] CSP configuré (Content-Security-Policy)
+**Security Headers checklist:**
+- [ ] CSP configured (Content-Security-Policy)
 - [ ] X-Frame-Options: DENY
 - [ ] X-Content-Type-Options: nosniff
-- [ ] Referrer-Policy configuré
-- [ ] HSTS activé (Strict-Transport-Security)
-- [ ] HTTPS forcé (redirect HTTP → HTTPS)
+- [ ] Referrer-Policy configured
+- [ ] HSTS enabled (Strict-Transport-Security)
+- [ ] HTTPS enforced (redirect HTTP → HTTPS)
 
 ---
 
-## 7. Authentification & Autorisation
+## 7. Authentication & Authorization
 
-### ✅ Gestion sécurisée des accès
+### ✅ Secure access management
 
 **Configuration:**
 ```yaml
@@ -434,7 +434,7 @@ curl -I https://atoll-tourisme.com
 security:
     password_hashers:
         App\Entity\User:
-            algorithm: auto  # ✅ Bcrypt/Argon2
+            algorithm: sodium  # ✅ Argon2id
 
     firewalls:
         main:
@@ -443,36 +443,36 @@ security:
             form_login:
                 login_path: app_login
                 check_path: app_login
-                enable_csrf: true  # ✅ CSRF sur login
+                enable_csrf: true  # ✅ CSRF on login
             logout:
                 path: app_logout
                 target: app_home
             remember_me:
                 secret: '%kernel.secret%'
-                lifetime: 604800  # 1 semaine
+                lifetime: 604800  # 1 week
                 secure: true      # ✅ HTTPS only
-                httponly: true    # ✅ Pas accessible JS
+                httponly: true    # ✅ Not accessible to JS
 
     access_control:
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/api, roles: ROLE_USER }
 ```
 
-**Checklist Authentification:**
-- [ ] Mots de passe hashés (Bcrypt/Argon2, pas MD5)
-- [ ] CSRF activé sur login/logout
-- [ ] Remember-me secure (HTTPS only, httponly)
-- [ ] Rate limiting sur login (contre brute-force)
-- [ ] Politique mot de passe fort (min 12 caractères)
-- [ ] 2FA recommandé pour admin
+**Authentication checklist:**
+- [ ] Hashed passwords (Argon2id, not MD5)
+- [ ] CSRF enabled on login/logout
+- [ ] Secure remember-me (HTTPS only, httponly)
+- [ ] Rate limiting on login (against brute force)
+- [ ] Strong password policy (min 15 characters, 8 with MFA, blocklist, no complexity rule)
+- [ ] 2FA recommended for admins
 
-**Checklist Autorisation:**
-- [ ] Voter/Attributes pour logique métier
-- [ ] Verification systématique des droits
-- [ ] Pas de hard-coded roles
-- [ ] Principe du moindre privilège
+**Authorization checklist:**
+- [ ] Voters/Attributes for business logic
+- [ ] Systematic permission checks
+- [ ] No hard-coded roles
+- [ ] Principle of least privilege
 
-**Exemple Voter:**
+**Voter example:**
 ```php
 class ReservationVoter extends Voter
 {
@@ -503,12 +503,12 @@ class ReservationVoter extends Voter
 
     private function canView(Reservation $reservation, User $user): bool
     {
-        // Admin peut tout voir
+        // Admin can view everything
         if (in_array('ROLE_ADMIN', $user->getRoles())) {
             return true;
         }
 
-        // Propriétaire peut voir sa réservation
+        // The owner can view their booking
         return $reservation->getEmailContact() === $user->getEmail();
     }
 }
@@ -516,11 +516,11 @@ class ReservationVoter extends Voter
 
 ---
 
-## 8. RGPD - Consentement & Droits
+## 8. GDPR - Consent & Rights
 
-### ✅ Consentement explicite
+### ✅ Explicit consent
 
-**Formulaire de réservation:**
+**Booking form:**
 ```php
 class ReservationFormType extends AbstractType
 {
@@ -529,9 +529,9 @@ class ReservationFormType extends AbstractType
         $builder
             // ...
             ->add('rgpdConsent', CheckboxType::class, [
-                'label' => 'J\'accepte que mes données personnelles soient traitées conformément à la politique de confidentialité',
+                'label' => 'I agree that my personal data may be processed in accordance with the privacy policy',
                 'constraints' => [
-                    new Assert\IsTrue(message: 'Vous devez accepter le traitement de vos données'),
+                    new Assert\IsTrue(message: 'You must consent to the processing of your data'),
                 ],
                 'mapped' => false,
             ]);
@@ -542,17 +542,17 @@ class ReservationFormType extends AbstractType
 **Template:**
 ```twig
 {{ form_row(form.rgpdConsent, {
-    label: 'J\'accepte que mes données personnelles soient collectées et traitées pour gérer ma réservation'
+    label: 'I agree that my personal data may be collected and processed to manage my booking'
 }) }}
 
 <p>
     <a href="{{ path('app_privacy_policy') }}" target="_blank">
-        Consulter notre politique de confidentialité
+        Read our privacy policy
     </a>
 </p>
 ```
 
-**Traçabilité du consentement:**
+**Consent traceability:**
 ```php
 #[ORM\Entity]
 class Reservation
@@ -571,16 +571,16 @@ class Reservation
 }
 ```
 
-**Checklist Consentement:**
-- [ ] Checkbox explicite (pas pré-cochée)
-- [ ] Lien vers politique de confidentialité
-- [ ] Date de consentement enregistrée
-- [ ] IP du consentement enregistrée
-- [ ] Consentement granulaire (newsletters séparées)
+**Consent checklist:**
+- [ ] Explicit checkbox (not pre-checked)
+- [ ] Link to the privacy policy
+- [ ] Consent date recorded
+- [ ] Consent IP recorded
+- [ ] Granular consent (separate newsletters)
 
-### ✅ Droit à l'oubli
+### ✅ Right to be forgotten
 
-**Commande d'anonymisation:**
+**Anonymization command:**
 ```php
 #[AsCommand(name: 'app:gdpr:anonymize')]
 class GdprAnonymizeCommand extends Command
@@ -595,19 +595,19 @@ class GdprAnonymizeCommand extends Command
     {
         $email = $input->getArgument('email');
 
-        // Trouver toutes les réservations
+        // Find all the bookings
         $reservations = $this->entityManager
             ->getRepository(Reservation::class)
             ->findBy(['emailContact' => $email]);
 
         foreach ($reservations as $reservation) {
-            // Anonymiser les données
+            // Anonymize the data
             $reservation->setEmailContact('anonymized@example.com');
             $reservation->setTelephoneContact('0000000000');
 
             foreach ($reservation->getParticipants() as $participant) {
-                $participant->setNom('ANONYMISÉ');
-                $participant->setPrenom('ANONYMISÉ');
+                $participant->setNom('ANONYMIZED');
+                $participant->setPrenom('ANONYMIZED');
                 $participant->setDateNaissance(new \DateTimeImmutable('1900-01-01'));
             }
         }
@@ -619,16 +619,16 @@ class GdprAnonymizeCommand extends Command
 }
 ```
 
-**Checklist Droit à l'oubli:**
-- [ ] Procédure d'anonymisation documentée
-- [ ] Commande CLI disponible
-- [ ] Délai de traitement ≤ 1 mois
-- [ ] Confirmation au demandeur
-- [ ] Logs conservés (mais anonymisés)
+**Right to be forgotten checklist:**
+- [ ] Documented anonymization procedure
+- [ ] CLI command available
+- [ ] Processing time ≤ 1 month
+- [ ] Confirmation to the requester
+- [ ] Logs retained (but anonymized)
 
-### ✅ Portabilité des données
+### ✅ Data portability
 
-**Export JSON:**
+**JSON export:**
 ```php
 #[Route('/api/me/export', name: 'api_user_export')]
 public function export(#[CurrentUser] User $user): JsonResponse
@@ -665,29 +665,29 @@ public function export(#[CurrentUser] User $user): JsonResponse
 }
 ```
 
-**Checklist Portabilité:**
-- [ ] Export JSON disponible
-- [ ] Format structuré et lisible
-- [ ] Toutes les données personnelles incluses
-- [ ] Délai de traitement ≤ 1 mois
+**Portability checklist:**
+- [ ] JSON export available
+- [ ] Structured, readable format
+- [ ] All personal data included
+- [ ] Processing time ≤ 1 month
 
 ---
 
-## 9. Durée de conservation des données
+## 9. Data retention period
 
-### ✅ Suppression automatique des données obsolètes
+### ✅ Automatic deletion of obsolete data
 
 **Configuration:**
 ```yaml
 # config/services.yaml
 parameters:
     app.data_retention:
-        reservation_cancelled: '-3 months'   # Réservations annulées
-        reservation_completed: '-3 years'    # Réservations complétées
-        logs: '-1 year'                      # Logs applicatifs
+        reservation_cancelled: '-3 months'   # Cancelled bookings
+        reservation_completed: '-3 years'    # Completed bookings
+        logs: '-1 year'                      # Application logs
 ```
 
-**Commande de nettoyage:**
+**Cleanup command:**
 ```php
 #[AsCommand(name: 'app:gdpr:cleanup')]
 class GdprCleanupCommand extends Command
@@ -697,7 +697,7 @@ class GdprCleanupCommand extends Command
         $threeMonthsAgo = new \DateTimeImmutable('-3 months');
         $threeYearsAgo = new \DateTimeImmutable('-3 years');
 
-        // Supprimer réservations annulées > 3 mois
+        // Delete cancelled bookings older than 3 months
         $this->entityManager->createQueryBuilder()
             ->delete(Reservation::class, 'r')
             ->where('r.statut = :statut')
@@ -707,7 +707,7 @@ class GdprCleanupCommand extends Command
             ->getQuery()
             ->execute();
 
-        // Anonymiser réservations complétées > 3 ans
+        // Anonymize completed bookings older than 3 years
         $oldReservations = $this->reservationRepository
             ->createQueryBuilder('r')
             ->where('r.statut = :statut')
@@ -728,19 +728,19 @@ class GdprCleanupCommand extends Command
 }
 ```
 
-**Checklist Durée de conservation:**
-- [ ] Politique de rétention documentée
-- [ ] Nettoyage automatique (cron)
-- [ ] Durées conformes RGPD (max 3 ans)
-- [ ] Logs de nettoyage conservés
+**Retention period checklist:**
+- [ ] Documented retention policy
+- [ ] Automatic cleanup (cron)
+- [ ] GDPR-compliant durations (max 3 years)
+- [ ] Cleanup logs retained
 
 ---
 
-## 10. Audit & Traçabilité
+## 10. Audit & Traceability
 
-### ✅ Logs des actions sensibles
+### ✅ Logging of sensitive actions
 
-**Configuration Monolog:**
+**Monolog configuration:**
 ```yaml
 # config/packages/monolog.yaml
 monolog:
@@ -760,7 +760,7 @@ monolog:
             channels: ['security']
 ```
 
-**Logger les actions RGPD:**
+**Log GDPR actions:**
 ```php
 use Psr\Log\LoggerInterface;
 
@@ -774,9 +774,9 @@ class ReservationService
     {
         // ...
 
-        $this->gdprLogger->info('Réservation créée', [
+        $this->gdprLogger->info('Booking created', [
             'reservation_id' => $reservation->getId(),
-            'email' => $reservation->getEmailContact(),  // ⚠️ Anonymiser en prod
+            'email' => $reservation->getEmailContact(),  // ⚠️ Anonymize in prod
             'ip' => $request->getClientIp(),
             'consent_date' => $reservation->getRgpdConsentDate(),
         ]);
@@ -786,45 +786,45 @@ class ReservationService
 
     public function anonymize(Reservation $reservation): void
     {
-        $this->gdprLogger->warning('Données anonymisées (RGPD)', [
+        $this->gdprLogger->warning('Data anonymized (GDPR)', [
             'reservation_id' => $reservation->getId(),
             'email_before' => $reservation->getEmailContact(),
-            'reason' => 'droit à l\'oubli',
+            'reason' => 'right to be forgotten',
         ]);
 
-        // Anonymisation...
+        // Anonymization...
     }
 }
 ```
 
-**Checklist Logs:**
-- [ ] Logs des accès aux données personnelles
-- [ ] Logs des modifications de données
-- [ ] Logs des exports (portabilité)
-- [ ] Logs des suppressions/anonymisations
-- [ ] Logs pas trop verbeux (pas de passwords)
-- [ ] Rotation des logs (max 1 an)
+**Logs checklist:**
+- [ ] Logs of access to personal data
+- [ ] Logs of data modifications
+- [ ] Logs of exports (portability)
+- [ ] Logs of deletions/anonymizations
+- [ ] Logs not too verbose (no passwords)
+- [ ] Log rotation (max 1 year)
 
 ---
 
-## 11. Tests de sécurité
+## 11. Security tests
 
-### ✅ Tests automatisés
+### ✅ Automated tests
 
-**Test CSRF:**
+**CSRF test:**
 ```php
 public function testCsrfProtectionOnDeleteReservation(): void
 {
     $client = static::createClient();
 
-    // Sans token CSRF
+    // Without a CSRF token
     $client->request('POST', '/reservation/1/delete');
 
     $this->assertResponseStatusCodeSame(403);
 }
 ```
 
-**Test XSS:**
+**XSS test:**
 ```php
 public function testXssProtectionInParticipantName(): void
 {
@@ -838,24 +838,24 @@ public function testXssProtectionInParticipantName(): void
 
     $crawler = $client->followRedirect();
 
-    // Vérifier que le script est échappé
+    // Verify that the script is escaped
     $this->assertStringNotContainsString('<script>', $crawler->html());
     $this->assertStringContainsString('&lt;script&gt;', $crawler->html());
 }
 ```
 
-**Test SQL Injection:**
+**SQL Injection test:**
 ```php
 public function testSqlInjectionProtectionInSearch(): void
 {
     $client = static::createClient();
 
-    // Tentative d'injection
+    // Injection attempt
     $client->request('GET', '/reservation/search', [
         'email' => "' OR '1'='1",
     ]);
 
-    // Ne doit pas retourner toutes les réservations
+    // Must not return all bookings
     $this->assertResponseIsSuccessful();
     $this->assertCount(0, json_decode($client->getResponse()->getContent()));
 }
@@ -863,50 +863,50 @@ public function testSqlInjectionProtectionInSearch(): void
 
 ---
 
-## 12. Checklist finale avant release
+## 12. Final checklist before release
 
 ### Security
 
-- [ ] Données sensibles chiffrées en BDD
-- [ ] Validation stricte de tous les inputs
-- [ ] CSRF activé sur tous les formulaires
-- [ ] XSS protection (autoescape Twig)
+- [ ] Sensitive data encrypted in the database
+- [ ] Strict validation of all inputs
+- [ ] CSRF enabled on all forms
+- [ ] XSS protection (Twig autoescape)
 - [ ] SQL Injection impossible (Doctrine ORM)
-- [ ] Security headers configurés (CSP, HSTS, etc.)
-- [ ] HTTPS forcé
-- [ ] Authentification sécurisée (Bcrypt/Argon2)
-- [ ] Rate limiting sur login
-- [ ] Pas de secrets committed (.env)
-- [ ] Dépendances à jour (composer audit)
+- [ ] Security headers configured (CSP, HSTS, etc.)
+- [ ] HTTPS enforced
+- [ ] Secure authentication (Argon2id)
+- [ ] Rate limiting on login
+- [ ] No committed secrets (.env)
+- [ ] Dependencies up to date (composer audit)
 
-### RGPD
+### GDPR
 
-- [ ] Politique de confidentialité publiée
-- [ ] Consentement explicite (checkbox)
-- [ ] Traçabilité du consentement (date, IP)
-- [ ] Droit à l'oubli implémenté
-- [ ] Portabilité des données (export JSON)
-- [ ] Durée de conservation définie
-- [ ] Nettoyage automatique (cron)
-- [ ] Logs des actions sensibles
-- [ ] Chiffrement des données perso
-- [ ] Procédure de breach documentée
+- [ ] Privacy policy published
+- [ ] Explicit consent (checkbox)
+- [ ] Consent traceability (date, IP)
+- [ ] Right to be forgotten implemented
+- [ ] Data portability (JSON export)
+- [ ] Retention period defined
+- [ ] Automatic cleanup (cron)
+- [ ] Logs of sensitive actions
+- [ ] Encryption of personal data
+- [ ] Documented breach procedure
 
 ### Tests
 
-- [ ] Tests CSRF
-- [ ] Tests XSS
-- [ ] Tests SQL Injection
-- [ ] Tests autorisation (Voter)
-- [ ] Scan de vulnérabilités (composer audit)
+- [ ] CSRF tests
+- [ ] XSS tests
+- [ ] SQL Injection tests
+- [ ] Authorization tests (Voter)
+- [ ] Vulnerability scan (composer audit)
 
 ### Audit
 
 ```bash
-# Vulnérabilités composer
+# Composer vulnerabilities
 composer audit
 
-# Security checker Symfony
+# Symfony security checker
 symfony security:check
 
 # Static analysis
@@ -915,6 +915,6 @@ make phpstan
 
 ---
 
-**Fréquence de l'audit:** Avant chaque release majeure + tous les 3 mois
+**Audit frequency:** Before each major release + every 3 months
 
-**Responsable:** Lead Dev + DPO (Data Protection Officer)
+**Owner:** Lead Dev + DPO (Data Protection Officer)

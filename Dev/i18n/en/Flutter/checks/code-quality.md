@@ -1,4 +1,4 @@
-# Vérification Qualité du Code Flutter
+# Flutter Code Quality Check
 
 ## Arguments
 
@@ -10,110 +10,110 @@ $ARGUMENTS
 
 ## MISSION
 
-Tu es un expert Flutter chargé d'auditer la qualité du code selon Effective Dart et les meilleures pratiques.
+You are a Flutter expert in charge of auditing code quality against Effective Dart and best practices.
 
-### Étape 1 : Analyse du projet
+### Step 1: Project Analysis
 
-- [ ] Identifier tous les fichiers Dart du projet
-- [ ] Analyser le fichier `analysis_options.yaml`
-- [ ] Référencer les règles depuis `/.claude/references/flutter/coding-standards.md`
-- [ ] Référencer les principes depuis `.claude/references/base/kiss-dry-yagni.md`
-- [ ] Vérifier la configuration du linter
+- [ ] Identify all the Dart files in the project
+- [ ] Analyze the `analysis_options.yaml` file
+- [ ] Refer to the rules in `/.claude/references/flutter/coding-standards.md`
+- [ ] Refer to the principles in `.claude/references/base/kiss-dry-yagni.md`
+- [ ] Check the linter configuration
 
-### Étape 2 : Vérifications Qualité du Code (25 points)
+### Step 2: Code Quality Checks (25 points)
 
-#### 2.1 Conventions de nommage Effective Dart (6 points)
-- [ ] **Classes/Enums** : UpperCamelCase (0-1 pt)
-  - Exemples : `UserProfile`, `AuthenticationState`
-- [ ] **Variables/Méthodes** : lowerCamelCase (0-1 pt)
-  - Exemples : `userName`, `fetchUserData()`
-- [ ] **Constantes** : lowerCamelCase (0-1 pt)
-  - Exemples : `maxRetries`, `defaultTimeout`
-- [ ] **Fichiers** : snake_case (0-1 pt)
-  - Exemples : `user_profile.dart`, `authentication_bloc.dart`
-- [ ] **Packages** : snake_case (0-1 pt)
-  - Vérifier `pubspec.yaml`
-- [ ] **Noms descriptifs** : Éviter abréviations cryptiques (0-1 pt)
+#### 2.1 Effective Dart naming conventions (6 points)
+- [ ] **Classes/Enums**: UpperCamelCase (0-1 pt)
+  - Examples: `UserProfile`, `AuthenticationState`
+- [ ] **Variables/Methods**: lowerCamelCase (0-1 pt)
+  - Examples: `userName`, `fetchUserData()`
+- [ ] **Constants**: lowerCamelCase (0-1 pt)
+  - Examples: `maxRetries`, `defaultTimeout`
+- [ ] **Files**: snake_case (0-1 pt)
+  - Examples: `user_profile.dart`, `authentication_bloc.dart`
+- [ ] **Packages**: snake_case (0-1 pt)
+  - Check `pubspec.yaml`
+- [ ] **Descriptive names**: Avoid cryptic abbreviations (0-1 pt)
 
-#### 2.2 Linting et analyse statique (7 points)
-- [ ] **analysis_options.yaml** configuré avec règles strictes (0-2 pts)
-  - Inclure `flutter_lints` ou `very_good_analysis`
-  - Règles personnalisées activées
-- [ ] **Aucun warning** dans `flutter analyze` (0-3 pts)
-  - Exécuter : `docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter analyze`
-- [ ] **Aucune violation** de `prefer_const_constructors`, `unnecessary_null_in_if_null_operators` (0-2 pts)
+#### 2.2 Linting and static analysis (7 points)
+- [ ] **analysis_options.yaml** configured with strict rules (0-2 pts)
+  - Include `flutter_lints` or `very_good_analysis`
+  - Custom rules enabled
+- [ ] **No warnings** in `flutter analyze` (0-3 pts)
+  - Run: `docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter analyze`
+- [ ] **No violations** of `prefer_const_constructors`, `unnecessary_null_in_if_null_operators` (0-2 pts)
 
-#### 2.3 Principes KISS, DRY, YAGNI (6 points)
-- [ ] **KISS (Keep It Simple)** : Méthodes < 50 lignes (0-2 pts)
-  - Pas de logique complexe inutile
-  - Un niveau d'abstraction par méthode
-- [ ] **DRY (Don't Repeat Yourself)** : Pas de code dupliqué (0-2 pts)
-  - Utilitaires communs dans `/core/utils/`
-  - Widgets réutilisables extraits
-- [ ] **YAGNI (You Ain't Gonna Need It)** : Pas de sur-ingénierie (0-2 pts)
-  - Pas de code "au cas où"
-  - Abstractions justifiées
+#### 2.3 KISS, DRY, YAGNI principles (6 points)
+- [ ] **KISS (Keep It Simple)**: Methods < 50 lines (0-2 pts)
+  - No unnecessary complex logic
+  - One level of abstraction per method
+- [ ] **DRY (Don't Repeat Yourself)**: No duplicated code (0-2 pts)
+  - Common utilities in `/core/utils/`
+  - Reusable widgets extracted
+- [ ] **YAGNI (You Ain't Gonna Need It)**: No over-engineering (0-2 pts)
+  - No "just in case" code
+  - Justified abstractions
 
-#### 2.4 Documentation et commentaires (3 points)
-- [ ] **Classes publiques** documentées avec `///` (0-1 pt)
-- [ ] **Méthodes complexes** avec commentaires explicatifs (0-1 pt)
-- [ ] **Pas de code commenté** en production (0-1 pt)
-  - Utiliser git pour l'historique
+#### 2.4 Documentation and comments (3 points)
+- [ ] **Public classes** documented with `///` (0-1 pt)
+- [ ] **Complex methods** with explanatory comments (0-1 pt)
+- [ ] **No commented-out code** in production (0-1 pt)
+  - Use git for history
 
-#### 2.5 Gestion des erreurs (3 points)
-- [ ] **Try-catch** appropriés avec logging (0-1 pt)
-- [ ] **Types d'erreur** spécifiques (pas juste `catch (e)`) (0-1 pt)
-- [ ] **Pas de print()** en production (utiliser logger) (0-1 pt)
+#### 2.5 Error handling (3 points)
+- [ ] Appropriate **try-catch** with logging (0-1 pt)
+- [ ] Specific **error types** (not just `catch (e)`) (0-1 pt)
+- [ ] **No print()** in production (use a logger) (0-1 pt)
 
-### Étape 3 : Calcul du score
+### Step 3: Score Calculation
 
 ```
-SCORE QUALITÉ CODE = Total des points / 25
+CODE QUALITY SCORE = Total points / 25
 
-Interprétation :
-✅ 20-25 pts : Qualité excellente
-⚠️ 15-19 pts : Qualité correcte, améliorations recommandées
-⚠️ 10-14 pts : Qualité à améliorer
-❌ 0-9 pts : Qualité problématique
+Interpretation:
+✅ 20-25 pts: Excellent quality
+⚠️ 15-19 pts: Sound quality, improvements recommended
+⚠️ 10-14 pts: Quality needs improvement
+❌ 0-9 pts: Problematic quality
 ```
 
-### Étape 4 : Rapport détaillé
+### Step 4: Detailed Report
 
-Génère un rapport avec :
+Generate a report with:
 
-#### 📊 SCORE QUALITÉ CODE : XX/25
+#### 📊 CODE QUALITY SCORE: XX/25
 
-#### ✅ Points forts
-- Conventions bien respectées
-- Exemples de code propre et lisible
+#### ✅ Strengths
+- Conventions well respected
+- Examples of clean, readable code
 
-#### ⚠️ Points d'attention
-- Violations mineures détectées avec fichiers
-- Suggestions d'amélioration
+#### ⚠️ Points to Watch
+- Minor violations detected, with files
+- Suggested improvements
 
-#### ❌ Violations critiques
-- Problèmes de nommage
-- Code dupliqué ou trop complexe
-- Warnings non résolus
+#### ❌ Critical Violations
+- Naming problems
+- Duplicated or overly complex code
+- Unresolved warnings
 
-#### 📝 Exemples de code à améliorer
+#### 📝 Code Examples to Improve
 
 ```dart
-// ❌ Mauvais
-var d = DateTime.now(); // Nom cryptique
-void doStuff() { ... } // Trop vague
+// ❌ Bad
+var d = DateTime.now(); // Cryptic name
+void doStuff() { ... } // Too vague
 
-// ✅ Bon
+// ✅ Good
 final currentDate = DateTime.now();
 void authenticateUser() { ... }
 ```
 
-#### 🎯 TOP 3 ACTIONS PRIORITAIRES
+#### 🎯 TOP 3 PRIORITY ACTIONS
 
-1. **[PRIORITÉ HAUTE]** Résoudre les warnings de `flutter analyze` (Impact : maintenabilité)
-2. **[PRIORITÉ MOYENNE]** Refactoriser les méthodes > 50 lignes (Impact : lisibilité)
-3. **[PRIORITÉ BASSE]** Documenter les classes publiques manquantes (Impact : API)
+1. **[HIGH PRIORITY]** Fix the `flutter analyze` warnings (Impact: maintainability)
+2. **[MEDIUM PRIORITY]** Refactor methods > 50 lines (Impact: readability)
+3. **[LOW PRIORITY]** Document the undocumented public classes (Impact: API)
 
 ---
 
-**Note** : Ce rapport se concentre uniquement sur la qualité du code. Pour un audit complet, utilisez `/bear-flutter:check all`.
+**Note**: This report focuses solely on code quality. For a complete audit, use `/bear-flutter:check all`.

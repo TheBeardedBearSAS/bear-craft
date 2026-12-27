@@ -1,6 +1,6 @@
 # Performance Flutter
 
-## const Widgets
+## Widgets const
 
 ```dart
 // ✅ BON - const
@@ -36,7 +36,7 @@ class MyWidget extends StatelessWidget {
 
 ---
 
-## ListView Optimization
+## Optimisation des ListView
 
 ```dart
 // ✅ BON - ListView.builder (lazy loading)
@@ -70,7 +70,7 @@ class _ProductListPageState extends State<ProductListPage> {
   void _onScroll() {
     if (_scrollController.position.pixels >= 
         _scrollController.position.maxScrollExtent * 0.9) {
-      // Load more
+      // Charger la suite
       context.read<ProductBloc>().add(LoadMore());
     }
   }
@@ -111,7 +111,7 @@ VisibilityDetector(
   key: Key('image-$index'),
   onVisibilityChanged: (info) {
     if (info.visibleFraction > 0.1) {
-      // Load image
+      // Charger l'image
     }
   },
   child: CachedNetworkImage(imageUrl: url),
@@ -120,7 +120,7 @@ VisibilityDetector(
 
 ---
 
-## Avoid Rebuilds
+## Éviter les rebuilds
 
 ```dart
 // ✅ BON - Séparer widgets
@@ -162,7 +162,7 @@ class _MyTabState extends State<MyTab>
 
 ---
 
-## DevTools Profiling
+## Profiling avec DevTools
 
 ```bash
 # 1. Lancer app en profile mode
@@ -171,24 +171,24 @@ flutter run --profile
 # 2. Ouvrir DevTools
 # Presser 'v' dans le terminal
 
-# 3. Performance tab
-# - Frame rendering chart
+# 3. Onglet Performance
+# - Graphique du rendu des frames
 # - Timeline
-# - CPU profiler
-# - Memory profiler
+# - Profileur CPU
+# - Profileur mémoire
 ```
 
 ### Analyser les performances
 
 ```dart
-// Timeline events
+// Événements de timeline
 import 'dart:developer';
 
 Timeline.startSync('expensive_operation');
 expensiveOperation();
 Timeline.finishSync();
 
-// Performance overlay
+// Overlay de performance
 MaterialApp(
   showPerformanceOverlay: true,
   // ...
@@ -197,13 +197,13 @@ MaterialApp(
 
 ---
 
-## Lazy Loading & Code Splitting
+## Lazy loading et code splitting
 
 ```dart
-// Deferred loading
+// Chargement différé
 import 'package:myapp/heavy_feature.dart' deferred as heavy;
 
-// Load when needed
+// Charger à la demande
 await heavy.loadLibrary();
 heavy.showFeature();
 ```

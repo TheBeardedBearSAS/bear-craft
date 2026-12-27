@@ -1,10 +1,10 @@
 ---
 name: aggregates
-description: "Règle 05 : Aggregates et Aggregate Roots. Use when implementing DDD patterns."
+description: "Regra 05: Aggregates e Aggregate Roots. Use when implementing DDD patterns."
 ---
 
-# Règle 05 : Aggregates et Aggregate Roots
+# Regra 05: Aggregates e Aggregate Roots
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/aggregates.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/symfony/aggregates.md para a documentação detalhada.

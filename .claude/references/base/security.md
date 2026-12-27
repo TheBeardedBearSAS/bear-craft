@@ -1,29 +1,29 @@
-# Securite
+# Sécurité
 
 ## Vue d'ensemble
 
-La securite est une **priorite absolue**. Ce document presente les principes generaux de securite applicables a tout projet.
+La sécurité est une **priorité absolue**. Ce document présente les principes généraux de sécurité applicables a tout projet.
 
-> **Note:** Consultez les regles specifiques a votre technologie pour les implementations concretes.
+> **Note:** Consultez les règles spécifiques a votre technologie pour les implementations concretes.
 
-**References:**
+**Références:**
 - **OWASP Top 10:2025** (publie novembre 2025)
 - CWE Top 25
 - SLSA 1.2
 
 ---
 
-## Table des matieres
+## Table des matières
 
 1. [OWASP Top 10:2025](#owasp-top-102025)
 2. [Validation des entrees](#validation-des-entrees)
 3. [Authentification](#authentification)
 4. [Autorisation](#autorisation)
-5. [Donnees sensibles](#donnees-sensibles)
-6. [Headers de securite](#headers-de-securite)
+5. [Données sensibles](#données-sensibles)
+6. [Headers de sécurité](#headers-de-sécurité)
 7. [Supply Chain](#supply-chain)
 8. [Logging et monitoring](#logging-et-monitoring)
-9. [Securite MCP & Plugins](#securite-mcp--plugins)
+9. [Sécurité MCP & Plugins](#sécurité-mcp--plugins)
 10. [Checklist](#checklist)
 
 ---
@@ -39,32 +39,32 @@ La securite est une **priorite absolue**. Ce document presente les principes gen
 
 ```
 RISQUE
-- Acces a des ressources sans verification
-- URLs predictibles (/admin, /user/123/edit)
+- Accès a des ressources sans vérification
+- URLs prédictibles (/admin, /user/123/edit)
 - Manipulation d'IDs dans les URLs
-- SSRF : URLs fournies par l'utilisateur non validees, acces a des ressources internes
+- SSRF : URLs fournies par l'utilisateur non validées, accès a des ressources internes
 
 PROTECTION
-- Verifier les permissions a CHAQUE requete
-- Utiliser des identifiants non predictibles (UUID)
+- Vérifier les permissions a CHAQUE requête
+- Utiliser des identifiants non prédictibles (UUID)
 - Deny by default
-- SSRF : Whitelist des destinations autorisees, validation stricte des URLs
-- Pas d'acces reseau interne depuis les inputs utilisateur
+- SSRF : Whitelist des destinations autorisées, validation stricte des URLs
+- Pas d'accès réseau interne depuis les inputs utilisateur
 ```
 
 ### A02. Security Misconfiguration
 
 ```
 RISQUE
-- Configs par defaut non modifiees
-- Fonctionnalites inutiles activees
+- Configs par défaut non modifiées
+- Fonctionnalités inutiles activées
 - Messages d'erreur verbeux
 - Permissions trop larges
 
 PROTECTION
 - Hardening des configurations
-- Desactiver le non necessaire
-- Messages d'erreur generiques en prod
+- Désactiver le non nécessaire
+- Messages d'erreur génériques en prod
 - Principe du moindre privilege
 ```
 
@@ -72,9 +72,9 @@ PROTECTION
 
 ```
 RISQUE
-- Dependances avec vulnerabilites connues
+- Dépendances avec vulnérabilités connues
 - Composants sans provenance verifiable
-- CI/CD non securise
+- CI/CD non sécurisé
 - Artefacts non signes
 
 PROTECTION
@@ -82,7 +82,7 @@ PROTECTION
 - SBOM automatique (SPDX 3 ou CycloneDX 1.7) a chaque build
 - Sigstore keyless signing (cosign) pour artefacts et images
 - Dependabot / Renovate avec scan CVE (Trivy, Grype)
-- Version pinee sur toutes les dependances (pas de "latest")
+- Version pinée sur toutes les dépendances (pas de "latest")
 - Composants vulnérables ou obsolètes (ex-A06:2021) : inventaire, mises à jour régulières, `npm audit --omit=dev --audit-level=moderate`
 ```
 
@@ -90,13 +90,13 @@ PROTECTION
 
 ```
 RISQUE
-- Donnees sensibles en clair
+- Données sensibles en clair
 - Algorithmes obsoletes (MD5, SHA1, bcrypt en nouveau code)
-- Cles dans le code source
+- Clés dans le code source
 - JWT sans algorithme fixé côté vérifieur (`alg` lu dans le token) ou HS256 avec secret faible
 
 PROTECTION
-- Chiffrer les donnees sensibles au repos
+- Chiffrer les données sensibles au repos
 - Utiliser TLS 1.3 en transit
 - Hachage mots de passe : Argon2id (minimum OWASP 19 MiB RAM, t=2, p=1; recommandation interne 128 MiB RAM, t≥3, p=1) — JAMAIS MD5/SHA1 ; bcrypt uniquement en repli legacy si Argon2id/scrypt sont indisponibles (work factor OWASP ≥ 10 ; ≥ 12 ici)
 - JWT : EdDSA (Ed25519) prioritaire > ES256 > RS256
@@ -112,7 +112,7 @@ RISQUE
 - LDAP Injection
 
 PROTECTION
-- Requetes parametrees (prepared statements)
+- Requêtes paramétrées (prepared statements)
 - Validation et sanitization des entrees
 - Principe du moindre privilege (DB)
 - Escape des outputs
@@ -123,7 +123,7 @@ PROTECTION
 ```
 RISQUE
 - Pas de threat modeling
-- Fonctionnalites sensibles non protegees
+- Fonctionnalités sensibles non protegees
 - Rate limiting absent
 
 PROTECTION
@@ -143,24 +143,24 @@ RISQUE
 - Credential stuffing possible
 
 PROTECTION
-- Politique de mots de passe forts (min 15 caracteres en facteur unique, 8 avec MFA, sans regles de composition — NIST SP 800-63B-4)
-- MFA pour acces sensibles
+- Politique de mots de passe forts (min 15 caractères en facteur unique, 8 avec MFA, sans règles de composition — NIST SP 800-63B-4)
+- MFA pour accès sensibles
 - Expiration des sessions
 - Rate limiting sur login
-- Detection de brute force
+- Détection de brute force
 ```
 
 ### A08. Software or Data Integrity Failures
 
 ```
 RISQUE
-- Dependances non verifiees
-- CI/CD non securise
+- Dépendances non vérifiées
+- CI/CD non sécurisé
 - Updates non signes
 
 PROTECTION
-- Verification des signatures
-- CI/CD securise
+- Vérification des signatures
+- CI/CD sécurisé
 - Integrity checks (checksums)
 ```
 
@@ -168,39 +168,39 @@ PROTECTION
 
 ```
 RISQUE
-- Pas de logs des evenements securite
+- Pas de logs des événements sécurité
 - Logs non proteges
 - Pas d'alerting
 
 PROTECTION
-- Logger les evenements de securite
-- Proteger les logs (acces restreint)
+- Logger les événements de sécurité
+- Protéger les logs (accès restreint)
 - Alerting sur anomalies
-- Retention appropriee
+- Retention appropriée
 ```
 
 ### A10. Mishandling of Exceptional Conditions (nouveau 2025)
 
 ```
 RISQUE
-- Stack traces exposees en production
-- Exceptions non gerees qui leakent des donnees internes
+- Stack traces exposées en production
+- Exceptions non gérées qui leakent des données internes
 - Comportement undefined sur inputs mal formes
 
 PROTECTION
 - Logger les erreurs, ne jamais exposer la stack trace en prod
 - Gestionnaires d'exceptions globaux (error boundaries)
-- Messages d'erreur generiques cote client
-- Fail fast avec des erreurs metier claires
+- Messages d'erreur génériques cote client
+- Fail fast avec des erreurs métier claires
 ```
 
 ---
 
 ## Validation des entrees
 
-### Regle d'or
+### Règle d'or
 
-> **Ne jamais faire confiance aux donnees utilisateur.**
+> **Ne jamais faire confiance aux données utilisateur.**
 > Valider cote serveur, TOUJOURS.
 
 ### Types de validation
@@ -208,10 +208,10 @@ PROTECTION
 | Type | Description | Exemple |
 |------|-------------|---------|
 | **Whitelist** | Accepter uniquement ce qui est attendu | `status in ["pending", "done"]` |
-| **Type checking** | Verifier le type | `typeof id === "number"` |
-| **Format** | Verifier le format | `email.matches(EMAIL_REGEX)` |
-| **Range** | Verifier les bornes | `1 <= page <= 100` |
-| **Length** | Verifier la longueur | `name.length <= 255` |
+| **Type checking** | Vérifier le type | `typeof id === "number"` |
+| **Format** | Vérifier le format | `email.matches(EMAIL_REGEX)` |
+| **Range** | Vérifier les bornes | `1 <= page <= 100` |
+| **Length** | Vérifier la longueur | `name.length <= 255` |
 
 ### Exemples
 
@@ -220,7 +220,7 @@ PROTECTION
 function getUser(id):
   return db.query("SELECT * FROM users WHERE id = " + id)
 
-// BON - Validation + requete parametree
+// BON - Validation + requête paramétrée
 function getUser(id):
   if not isValidUUID(id):
     throw InvalidInput("Invalid user ID")
@@ -234,13 +234,13 @@ function getUser(id):
 ### Sanitization vs Validation
 
 ```
-Validation: Rejeter les donnees invalides
-  -> "abc" comme ID numerique -> ERREUR
+Validation: Rejeter les données invalides
+  -> "abc" comme ID numérique -> ERREUR
 
-Sanitization: Nettoyer les donnees
+Sanitization: Nettoyer les données
   -> "<script>" dans un nom -> "script"
 
-Preferer VALIDATION (rejeter) a SANITIZATION (transformer)
+Préférer VALIDATION (rejeter) a SANITIZATION (transformer)
 ```
 
 ---
@@ -250,13 +250,13 @@ Preferer VALIDATION (rejeter) a SANITIZATION (transformer)
 ### Mots de passe
 
 ```
-Regles NIST SP 800-63B-4 (2025) + OWASP Authentication Cheat Sheet:
-- Minimum 15 caracteres si mot de passe seul facteur (NIST SP 800-63B-4 SHALL) ; 8 s'il n'est utilise qu'au sein d'un MFA ; accepter au moins 64 caracteres (SHOULD)
-- PAS de regles de complexite obligatoires — NIST 800-63B-4 les interdit (SHALL NOT ; elles produisent 'P@ssw0rd!' plutot que des phrases fortes)
-- Autoriser tous les caracteres imprimables (ASCII + Unicode), encourager les passphrases
+Règles NIST SP 800-63B-4 (2025) + OWASP Authentication Cheat Sheet:
+- Minimum 15 caractères si mot de passe seul facteur (NIST SP 800-63B-4 SHALL) ; 8 s'il n'est utilise qu'au sein d'un MFA ; accepter au moins 64 caractères (SHOULD)
+- PAS de règles de complexité obligatoires — NIST 800-63B-4 les interdit (SHALL NOT ; elles produisent 'P@ssw0rd!' plutôt que des phrases fortes)
+- Autoriser tous les caractères imprimables (ASCII + Unicode), encourager les passphrases
 - Pas de rotation periodique sauf compromission suspectee (NIST SHALL NOT)
 - Comparer le mot de passe a une blocklist de mots de passe courants/compromis (NIST SHALL ; ex. Have I Been Pwned k-anonymity)
-- Hash avec Argon2id (minimum OWASP 19 MiB RAM, t=2, p=1; recommandation interne 128 MiB RAM, t≥3, p=1 ; t=4 en haute securite = choix interne)
+- Hash avec Argon2id (minimum OWASP 19 MiB RAM, t=2, p=1; recommandation interne 128 MiB RAM, t≥3, p=1 ; t=4 en haute sécurité = choix interne)
 - Salt unique par utilisateur (gere par Argon2id)
 
 // BON
@@ -275,12 +275,12 @@ Sources : [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), [
 ### Sessions
 
 ```
-Regles:
-- Token aleatoire cryptographiquement sur
+Règles:
+- Token aléatoire cryptographiquement sur
 - Stockage cote serveur (pas dans cookies)
-- Expiration: 15-30 min d'inactivite
-- Renouvellement apres login
-- Invalidation apres logout
+- Expiration: 15-30 min d'inactivité
+- Renouvellement après login
+- Invalidation après logout
 
 Session config:
   cookie:
@@ -292,19 +292,19 @@ Session config:
 ### JWT (si utilise)
 
 ```
-Regles OWASP 2026:
+Règles OWASP 2026:
 - Algorithme : EdDSA (Ed25519) prioritaire > ES256 > RS256
 - JAMAIS HS256 avec secret faible
 - Expiration courte (15 min)
-- Refresh token long (7 jours) stocke securise
+- Refresh token long (7 jours) stocke sécurisé
 - DPoP (RFC 9449) pour tokens sensibles
-- Verifier signature et claims
-- Ne pas stocker de donnees sensibles dans le payload
+- Vérifier signature et claims
+- Ne pas stocker de données sensibles dans le payload
 
 // MAUVAIS (secret faible, HS256 partage)
 jwt.sign(payload, "secret123", { algorithm: "HS256" })
 
-// ACCEPTABLE si l'IdP l'impose (Entra ID, Google, Auth0) — non deprecie, mais preferer EdDSA/ES256
+// ACCEPTABLE si l'IdP l'impose (Entra ID, Google, Auth0) — non deprecie, mais préférer EdDSA/ES256
 jwt.sign(payload, privateKey, { algorithm: "RS256" })
 
 // BON (jose; jsonwebtoken ne gère pas EdDSA/Ed25519)
@@ -323,12 +323,12 @@ Sources : [RFC 8725 JWT BCP](https://www.rfc-editor.org/rfc/rfc8725), [RFC 9449 
 
 ```
 Quand activer MFA:
-- Acces admin
+- Accès admin
 - Operations sensibles (paiement, suppression)
 - Changement de mot de passe
 - Connexion depuis nouvel appareil
 
-Methodes (ordre de securite):
+Méthodes (ordre de sécurité):
 - Hardware keys (FIDO2/WebAuthn) — le plus sur
 - TOTP (Google Authenticator, Authy)
 - SMS/PSTN : authentificateur « restricted » (NIST SP 800-63B-4), proposer une alternative
@@ -343,10 +343,10 @@ Passkeys synchronisables : résistantes au phishing, mais limitées à AAL2 (int
 ### Principe du moindre privilege
 
 ```
-Regle: Accorder uniquement les permissions NECESSAIRES.
+Règle: Accorder uniquement les permissions NÉCESSAIRES.
 
 MAUVAIS
-user.role = "admin"  # Acces a tout
+user.role = "admin"  # Accès a tout
 
 BON
 user.permissions = ["read:users", "write:orders"]
@@ -358,9 +358,9 @@ user.permissions = ["read:users", "write:orders"]
 Roles:
 - admin: Toutes permissions
 - manager: Gestion utilisateurs, lecture rapports
-- user: Acces a ses propres donnees
+- user: Accès a ses propres données
 
-Verification:
+Vérification:
 function deleteUser(userId, currentUser):
   if not currentUser.hasPermission("delete:users"):
     throw Forbidden("Permission denied")
@@ -371,7 +371,7 @@ function deleteUser(userId, currentUser):
 ### Row-Level Security
 
 ```
-Regle: Verifier que l'utilisateur a acces a LA ressource specifique.
+Règle: Vérifier que l'utilisateur a accès a LA ressource spécifique.
 
 // MAUVAIS - Verifie seulement l'authentification
 function getOrder(orderId):
@@ -389,16 +389,16 @@ function getOrder(orderId, currentUser):
 
 ---
 
-## Donnees sensibles
+## Données sensibles
 
 ### Classification
 
-| Categorie | Exemples | Protection |
+| Catégorie | Exemples | Protection |
 |-----------|----------|------------|
 | **Public** | Nom produit | Aucune |
-| **Interne** | Emails | Acces restreint |
-| **Confidentiel** | Donnees client | Chiffrement |
-| **Secret** | Mots de passe, cles | Vault, hash Argon2id |
+| **Interne** | Emails | Accès restreint |
+| **Confidentiel** | Données client | Chiffrement |
+| **Secret** | Mots de passe, clés | Vault, hash Argon2id |
 
 ### Stockage
 
@@ -408,10 +408,10 @@ Mots de passe:
   -> JAMAIS en clair
   -> JAMAIS MD5/SHA1 ; bcrypt uniquement en repli legacy si Argon2id/scrypt sont indisponibles (work factor OWASP ≥ 10 ; ≥ 12 ici)
 
-Donnees personnelles (RGPD):
+Données personnelles (RGPD):
   -> Chiffrement au repos (AES-256-GCM)
   -> Pseudonymisation si possible
-  -> Retention limitee
+  -> Retention limitée
 
 Secrets (API keys, etc.):
   -> Variables d'environnement
@@ -422,11 +422,11 @@ Secrets (API keys, etc.):
 ### Transmission
 
 ```
-Regles:
+Règles:
 - HTTPS obligatoire (TLS 1.3)
 - Certificats valides
 - HSTS active
-- Pas de donnees sensibles dans URLs
+- Pas de données sensibles dans URLs
 
 // MAUVAIS
 GET /api/users?password=secret123
@@ -438,7 +438,7 @@ Body: { "password": "..." }
 
 ---
 
-## Headers de securite
+## Headers de sécurité
 
 ### Headers obligatoires 2026
 
@@ -484,35 +484,35 @@ Content-Security-Policy:
 
 ### Cross-Origin Headers (nouveaux en 2026)
 
-| Header | Valeur recommandee | Protection |
+| Header | Valeur recommandée | Protection |
 |--------|-------------------|------------|
 | **COOP** | `same-origin` | Isole le contexte de navigation (Spectre) |
 | **COEP** | `require-corp` | Active Cross-Origin Isolation |
 | **CORP** | `same-origin` | Protege les ressources contre les inclusions cross-origin |
-| **Permissions-Policy** | Granulaire par feature | Controle l'acces aux APIs du navigateur |
+| **Permissions-Policy** | Granulaire par feature | Controle l'accès aux APIs du navigateur |
 
 ---
 
 ## Supply Chain
 
-> **Reference :** [SLSA 1.2](https://slsa.dev/spec/v1.2/), [CycloneDX](https://cyclonedx.org/specification/overview/)
+> **Référence :** [SLSA 1.2](https://slsa.dev/spec/v1.2/), [CycloneDX](https://cyclonedx.org/specification/overview/)
 
 ### SLSA 1.2 (Supply-chain Levels for Software Artifacts)
 
 | Niveau | Exigences | Impact |
 |--------|-----------|--------|
-| **Niveau 1** | Provenance documentee du build | Tracabilite basique |
+| **Niveau 1** | Provenance documentée du build | Traçabilité basique |
 | **Niveau 2** | Plateforme de build hébergée, provenance signée | Résistance aux altérations après le build |
 | **Niveau 3** | Builds isolés, clés de signature inaccessibles aux étapes de build | Résistance aux altérations pendant le build |
 
-**Source Track (SLSA 1.2, statut Approved) :** la 1.2 ajoute au Build Track un Source Track (https://slsa.dev/spec/v1.2/source-requirements) avec 4 niveaux : L1 versionné, L2 historique et provenance, L3 contrôles techniques continus, L4 revue à deux personnes ; il s'accompagne de Source Verification Summary Attestations.
+**Source Track (SLSA 1.2, statut Approved) :** la 1.2 ajoute au Build Track un Source Track (https://slsa.dev/spec/v1.2/source-requirements) avec 4 niveaux : L1 versionné, L2 historique et provenance, L3 contrôles techniques continus, L4 revue à deux personnes ; il s'accompagne de Source Vérification Summary Attestations.
 
 ### SBOM (Software Bill of Materials)
 
 ```
-Generer automatiquement a chaque build :
+Générer automatiquement a chaque build :
 - Format SPDX 3 ou CycloneDX 1.7
-- Liste toutes les dependances directes et transitives
+- Liste toutes les dépendances directes et transitives
 - Inclure les versions, licences, CVE connus
 - Publier dans le registre artefact
 
@@ -538,32 +538,32 @@ cosign verify ghcr.io/org/image@sha256:<digest> \
 
 - [ ] SBOM genere automatiquement (SPDX 3 ou CycloneDX 1.7)
 - [ ] Artefacts signes avec Sigstore/cosign
-- [ ] Provenance SLSA 1+ documentee
-- [ ] Dependances avec versions pinnes (hash ou version exacte)
+- [ ] Provenance SLSA 1+ documentée
+- [ ] Dépendances avec versions pinnes (hash ou version exacte)
 - [ ] Scan CVE automatise (Trivy, Grype) sur chaque build
 - [ ] Dependabot / Renovate configure
-- [ ] Revue des dependances avant merge
+- [ ] Revue des dépendances avant merge
 
 ---
 
 ## Logging et monitoring
 
-### Evenements a logger
+### Événements a logger
 
 ```
 A LOGGER:
 - Tentatives de connexion (succes/echec)
 - Changements de permissions
-- Acces a donnees sensibles
+- Accès a données sensibles
 - Erreurs d'autorisation
 - Modifications de configuration
-- Exports de donnees
+- Exports de données
 
 A NE PAS LOGGER:
 - Mots de passe
 - Tokens
-- Donnees personnelles completes
-- Numeros de carte bancaire
+- Données personnelles completes
+- Numéros de carte bancaire
 - Stack traces completes en prod
 ```
 
@@ -588,16 +588,16 @@ A NE PAS LOGGER:
 
 ```
 Alertes critiques:
-- 5+ echecs de login sur meme compte
-- Acces admin depuis nouvelle IP
+- 5+ échecs de login sur même compte
+- Accès admin depuis nouvelle IP
 - Modification de permissions
-- Erreurs 500 en serie
-- Volume anormal de requetes
+- Erreurs 500 en série
+- Volume anormal de requêtes
 ```
 
 ---
 
-## Securite MCP & Plugins
+## Sécurité MCP & Plugins
 
 ### Risques des serveurs MCP tiers
 
@@ -606,12 +606,12 @@ Alertes critiques:
 ```
 RISQUES:
 - Injection de commandes via les parametres MCP
-- Exfiltration de donnees (fichiers, secrets, contexte)
-- Execution de code arbitraire sur la machine hote
+- Exfiltration de données (fichiers, secrets, contexte)
+- Execution de code arbitraire sur la machine hôte
 - Escalade de privileges via les outils exposes
 
 PROTECTION:
-- Preferer ecrire ses propres serveurs MCP
+- Préférer écrire ses propres serveurs MCP
 - Auditer le code source avant d'installer un serveur tiers
 - Limiter les permissions (tools allowlist)
 - Utiliser le hook PreToolUse pour bloquer les patterns dangereux
@@ -622,14 +622,14 @@ PROTECTION:
 Avant d'installer un serveur MCP tiers:
 
 - [ ] Code source disponible et auditable
-- [ ] Auteur/organisation verifiee
-- [ ] Pas d'acces reseau non justifie
+- [ ] Auteur/organisation vérifiée
+- [ ] Pas d'accès réseau non justifie
 - [ ] Pas de lecture de fichiers sensibles (.env, secrets)
 - [ ] Permissions minimales (principle of least privilege)
-- [ ] Version pinee (pas de `latest`)
-- [ ] Changelog et historique de securite
+- [ ] Version pinée (pas de `latest`)
+- [ ] Changelog et historique de sécurité
 
-### Hook PreToolUse pour la securite
+### Hook PreToolUse pour la sécurité
 
 Utiliser les hooks Claude Code pour bloquer les patterns dangereux:
 
@@ -653,59 +653,59 @@ Utiliser les hooks Claude Code pour bloquer les patterns dangereux:
 
 > **Anti-pattern à éviter :** `echo '$TOOL_INPUT' | jq ...` — `$TOOL_INPUT` n'est PAS une variable d'environnement shell. Claude Code passe le payload du hook sur **stdin** en JSON. Lire avec `jq` depuis stdin (sans argument de fichier). Voir `Dev/i18n/base/Common/hooks/templates/examples/` pour des exemples corrects.
 
-### Vulnerabilites connues (CVE)
+### Vulnérabilités connues (CVE)
 
 > Cette liste ne couvre que Claude Code. Pour les CVE de frameworks (ex. React2Shell, CVE-2025-55182), voir `skills/security-react`.
 
-| CVE | Severite | Version corrigee | Impact |
+| CVE | Sévérité | Version corrigée | Impact |
 |-----|----------|-----------------|--------|
-| CVE-2025-59536 | 8.7/10 CVSS | v1.0.111 | Execution de commandes avant le dialogue de confiance au demarrage (GHSA-4fgq-fpq9-mr3g) |
-| CVE-2026-21852 | 5.3/10 CVSS | v2.0.65 | Fuite de donnees via la configuration d'environnement du depot lue avant confirmation de confiance (GHSA-jh7p-qr78-84p7) |
+| CVE-2025-59536 | 8.7/10 CVSS | v1.0.111 | Execution de commandes avant le dialogue de confiance au démarrage (GHSA-4fgq-fpq9-mr3g) |
+| CVE-2026-21852 | 5.3/10 CVSS | v2.0.65 | Fuite de données via la configuration d'environnement du dépôt lue avant confirmation de confiance (GHSA-jh7p-qr78-84p7) |
 | N/A | High | v2.1.101 | Command injection via POSIX `which` fallback |
 | CVE-2026-40068 | High | v2.1.84 | Contournement du dialogue de confiance via usurpation de git worktree (GHSA-q5hj-mxqh-vv77) |
 | CVE-2026-46406 | Medium | v2.1.128 | Fichier temporaire non sécurisé de `/copy` : divulgation de réponses et écriture de fichier via symlink (GHSA-4vp2-6q8c-pvq2) |
-| CVE-2026-103435 | High | v2.1.129 | Ecriture arbitraire de fichier via suivi de symlink, TOCTOU (GHSA-5j29-h97v-84ch) |
+| CVE-2026-103435 | High | v2.1.129 | Écriture arbitraire de fichier via suivi de symlink, TOCTOU (GHSA-5j29-h97v-84ch) |
 | CVE-2026-55607 | High | v2.1.163 | Evasion du sandbox via confusion de chemin git worktree (GHSA-7835-87q9-rgvv) |
 | CVE-2026-54316 | Medium | v2.1.163 | Exfiltration de données hors bande via un domaine HuggingFace pré-approuvé dans WebFetch (GHSA-fg94-h982-f3mm) |
 | CVE-2026-86063 | High | v2.1.179 | Contournement du pin SHA des plugins → installation de code attaquant (GHSA-pq7j-f95f-qfcv) |
 | CVE-2026-88968 | High | v2.1.251 | TOCTOU de l'outil Edit (GHSA-5xjx-9qx6-jcrv) |
-| CVE-2026-103012 | Low | v2.1.260 | Managed settings non appliques avec une cle API stockee (GHSA-gfvf-j8jh-jxxw) |
+| CVE-2026-103012 | Low | v2.1.260 | Managed settings non appliques avec une cle API stockée (GHSA-gfvf-j8jh-jxxw) |
 
-> **Recommandation:** Toujours utiliser Claude Code v2.1.353+ (plancher securite, voir `.claude/COMPATIBILITY.md`) lorsque des serveurs MCP ou plugins sont utilises avec des hooks.
+> **Recommandation:** Toujours utiliser Claude Code v2.1.352+ (plancher sécurité, voir `.claude/COMPATIBILITY.md`) lorsque des serveurs MCP ou plugins sont utilises avec des hooks.
 
 ### CLAUDE.md vs Hooks
 
-| Mecanisme | Force | Usage |
+| Mécanisme | Force | Usage |
 |-----------|-------|-------|
 | **CLAUDE.md** | Suggestion | Guidelines, conventions |
-| **Rules** | Suggestion forte | Regles detaillees |
+| **Rules** | Suggestion forte | Règles détaillées |
 | **Hooks** | Enforcement | Blocage effectif, validation automatique |
 
-> **Regle:** CLAUDE.md = suggestions. Hooks = requirements.
-> Pour les contraintes de securite critiques, utiliser des hooks, pas des instructions textuelles.
+> **Règle:** CLAUDE.md = suggestions. Hooks = requirements.
+> Pour les contraintes de sécurité critiques, utiliser des hooks, pas des instructions textuelles.
 
 ---
 
 ## Checklist
 
-### Developpement
+### Développement
 
 - [ ] Validation des entrees cote serveur
-- [ ] Requetes parametrees (pas de concatenation SQL)
+- [ ] Requêtes paramétrées (pas de concatenation SQL)
 - [ ] Escape des outputs (prevention XSS)
 - [ ] Mots de passe hashes avec **Argon2id** (minimum OWASP 19 MiB, t=2, p=1; recommandation interne 128 MiB, t≥3, p=1)
-- [ ] Sessions securisees (httpOnly, secure, sameSite)
-- [ ] Verification des permissions a chaque requete
+- [ ] Sessions sécurisées (httpOnly, secure, sameSite)
+- [ ] Vérification des permissions a chaque requête
 - [ ] Secrets dans variables d'environnement ou Vault
-- [ ] Dependances auditees (scan CVE)
+- [ ] Dépendances auditées (scan CVE)
 - [ ] JWT avec EdDSA ou ES256 (jamais HS256)
 - [ ] DPoP (RFC 9449) pour tokens sensibles
 
 ### Configuration
 
 - [ ] HTTPS active (TLS 1.3)
-- [ ] Headers de securite 2026 (CSP L3, HSTS, COOP, COEP, CORP, Permissions-Policy)
-- [ ] Messages d'erreur generiques en prod
+- [ ] Headers de sécurité 2026 (CSP L3, HSTS, COOP, COEP, CORP, Permissions-Policy)
+- [ ] Messages d'erreur génériques en prod
 - [ ] Debug mode desactive en prod
 - [ ] Rate limiting active
 - [ ] CORS configure strictement
@@ -714,22 +714,22 @@ Utiliser les hooks Claude Code pour bloquer les patterns dangereux:
 
 - [ ] SBOM genere (SPDX 3 ou CycloneDX 1.7)
 - [ ] Artefacts signes (Sigstore/cosign)
-- [ ] Provenance SLSA 1+ documentee
-- [ ] Dependances pinnes sur version exacte
+- [ ] Provenance SLSA 1+ documentée
+- [ ] Dépendances pinnes sur version exacte
 
 ### Monitoring
 
-- [ ] Logging des evenements de securite
+- [ ] Logging des événements de sécurité
 - [ ] Alerting sur anomalies
-- [ ] Audit regulier des acces
-- [ ] Scan de vulnerabilites periodique
+- [ ] Audit régulier des accès
+- [ ] Scan de vulnérabilités periodique
 
 ### Compliance (si applicable)
 
 - [ ] RGPD: Consentement, droit a l'oubli
-- [ ] PCI-DSS: Donnees de paiement
-- [ ] HIPAA: Donnees de sante
-- [ ] SOC2: Controles de securite
+- [ ] PCI-DSS: Données de paiement
+- [ ] HIPAA: Données de santé
+- [ ] SOC2: Contrôles de sécurité
 
 ---
 
@@ -747,6 +747,6 @@ Utiliser les hooks Claude Code pour bloquer les patterns dangereux:
 
 ---
 
-**Date de derniere mise a jour:** 2026-06
+**Date de dernière mise a jour:** 2026-06
 **Version:** 1.3.0
 **Auteur:** The Bearded Bear

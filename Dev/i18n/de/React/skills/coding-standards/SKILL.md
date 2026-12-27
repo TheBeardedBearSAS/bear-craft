@@ -5,6 +5,6 @@ description: Coding-Standards für React. Use when reviewing code style or forma
 
 # Coding-Standards für React
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ../../references/react/coding-standards.md for detailed documentation.
+Ausführliche Dokumentation siehe ../../references/react/coding-standards.md.

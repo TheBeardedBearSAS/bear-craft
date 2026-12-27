@@ -611,6 +611,8 @@ cd ios && pod install
 // navigation/AppNavigator.tsx
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { HomeScreen } from '../screens/HomeScreen';
+import { DetailScreen } from '../screens/DetailScreen';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -645,6 +647,10 @@ export function AppNavigator() {
 ### Navegar a partir de uma tela
 
 ```typescript
+// screens/HomeScreen.tsx
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../navigation/AppNavigator';
+
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: Props) {
@@ -664,7 +670,15 @@ export function HomeScreen({ navigation }: Props) {
 ### Bottom Tab Navigator
 
 ```typescript
+// navigation/TabNavigator.tsx
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import Ionicons from '@react-native-vector-icons/ionicons';
+
+export type TabParamList = {
+  Home: undefined;
+  Search: undefined;
+  Profile: undefined;
+};
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
@@ -674,11 +688,14 @@ export function TabNavigator() {
       screenOptions={({ route }) => ({
         tabBarIcon: ({ color, size }) => {
           const icons: Record<string, React.ComponentProps<typeof Ionicons>['name']> = {
-            Home: 'home', Search: 'search', Profile: 'person',
+            Home: 'home',
+            Search: 'search',
+            Profile: 'person',
           };
           return <Ionicons name={icons[route.name]} size={size} color={color as string} />;
         },
         tabBarActiveTintColor: '#007AFF',
+        tabBarInactiveTintColor: 'gray',
         headerShown: false,
       })}
     >
@@ -693,6 +710,7 @@ export function TabNavigator() {
 ### Drawer Navigator
 
 ```typescript
+// navigation/DrawerNavigator.tsx
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -702,7 +720,13 @@ export function DrawerNavigator() {
   return (
     // GestureHandlerRootView é obrigatório para o Drawer
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <Drawer.Navigator initialRouteName="Home">
+      <Drawer.Navigator
+        initialRouteName="Home"
+        screenOptions={{
+          drawerStyle: { backgroundColor: '#f9f9f9', width: 240 },
+          drawerActiveTintColor: '#007AFF',
+        }}
+      >
         <Drawer.Screen name="Home" component={HomeScreen} options={{ title: 'Início' }} />
         <Drawer.Screen name="Settings" component={SettingsScreen} options={{ title: 'Configurações' }} />
       </Drawer.Navigator>

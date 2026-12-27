@@ -2,7 +2,7 @@
 
 > Versión: stof/doctrine-extensions-bundle v1.15.3
 > Gedmo: doctrine-extensions v3.22.2
-> Compatibilidad: Symfony ^7.4 || ^8.0, PHP ^8.4 (gedmo 3.22.2 : PHP ^7.4 || ^8.0, symfony/cache et symfony/string ^5.4 || ^6.4 || ^7.3 || ^8.0)
+> Compatibilidad: Symfony ^7.4 || ^8.0, PHP ^8.4 (gedmo 3.22.2: PHP ^7.4 || ^8.0, symfony/cache y symfony/string ^5.4 || ^6.4 || ^7.3 || ^8.0)
 
 ## Instalación
 
@@ -166,7 +166,7 @@ class Reservation
 }
 ```
 
-#### ✅ Método 2: Relación User (RECOMENDADO para Atoll Tourisme)
+#### ✅ Método 2: Relación User (RECOMENDADO para Acme Travel)
 
 ```php
 <?php
@@ -210,7 +210,7 @@ class Reservation
 <?php
 
 // En un EventListener o Security Voter
-use Symfony\Component\Security\Core\Security;
+use Symfony\Bundle\SecurityBundle\Security;
 use Gedmo\Blameable\BlameableListener;
 
 class BlameableUserListener
@@ -808,12 +808,12 @@ final class SejourSlugTest extends KernelTestCase
     public function test_should_generate_slug_from_titre(): void
     {
         $sejour = new Sejour();
-        $sejour->setTitre('Séjour en Corse du Sud');
+        $sejour->setTitre('Vacaciones en Córcega del Sur');
 
         $this->entityManager->persist($sejour);
         $this->entityManager->flush();
 
-        $this->assertEquals('sejour-en-corse-du-sud', $sejour->getSlug());
+        $this->assertEquals('vacaciones-en-corcega-del-sur', $sejour->getSlug());
     }
 
     public function test_should_make_slug_unique_on_conflict(): void
@@ -880,7 +880,7 @@ make test-coverage
 **Solución:**
 ```php
 // Verificar que el campo fuente está relleno
-$sejour->setTitre('Mon titre'); // ANTES del persist
+$sejour->setTitre('Mi título'); // ANTES del persist
 
 // Verificar anotación
 #[Gedmo\Slug(fields: ['titre'])]

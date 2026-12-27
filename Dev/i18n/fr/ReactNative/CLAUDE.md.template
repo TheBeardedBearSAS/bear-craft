@@ -12,8 +12,8 @@
 ```
 src/
 ├── app/                    # Expo Router (file-based routing)
-├── components/             # Composants reutilisables
-├── features/               # Features par domaine metier
+├── components/             # Composants réutilisables
+├── features/               # Features par domaine métier
 │   └── [feature]/
 │       ├── components/
 │       ├── hooks/
@@ -36,29 +36,29 @@ src/
 
 Voir `.claude/references/reactnative/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Analyse avant code | Consulter `rules/01-workflow-analysis.md` |
 | TypeScript strict | Mode strict, 0 erreurs |
-| ESLint 0 errors | Qualite code obligatoire |
+| ESLint 0 errors | Qualité code obligatoire |
 | Coverage 80%+ | Tests obligatoires |
 | 60 FPS | Performance target |
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
-npx expo start             # Demarrer dev server
+npx expo start             # Démarrer dev server
 npx expo start --ios       # Run iOS
 npx expo start --android   # Run Android
 npx expo start --clear     # Clear cache
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
-npm run type-check         # Verification types
+npm run type-check         # Vérification types
 npm run lint               # ESLint
 npm run lint:fix           # Fix lint
 npm run format             # Prettier
@@ -74,20 +74,20 @@ eas submit --platform ios                        # Submit iOS
 eas update --branch production                   # OTA Update
 ```
 
-### Decision state management
+### Décision state management
 - Data serveur? -> React Query
-- Etat global? -> Zustand
+- État global? -> Zustand
 - Persistance? -> MMKV
 - URL state? -> Expo Router params
 - Local state? -> useState
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
 2. **TDD** - Test first (Jest + RNTL)
-3. **Qualite** - Lint + Type-check + Tests
+3. **Qualité** - Lint + Type-check + Tests
 4. **Commit** - Conventional Commits
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -98,11 +98,11 @@ eas update --branch production                   # OTA Update
 | Tests | `rules/07-testing.md` |
 | State | `.claude/references/reactnative/state-management.md` |
 | Navigation | `.claude/references/reactnative/navigation.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 | Performance | `.claude/references/reactnative/performance.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Cette section est preservee lors des mises a jour -->
 

@@ -1,15 +1,39 @@
 ---
-description: "Comando: Analizar Bundle"
+description: Análisis del tamaño del bundle
 ---
 
-# Comando: Analizar Bundle
+# Análisis del tamaño del bundle
 
-Analiza el tamaño del bundle de producción e identifica oportunidades de optimización.
+Analizar el bundle de producción para identificar oportunidades de optimización.
 
-## Ejecución
+## Qué hace este comando
+
+1. **Análisis del bundle**
+   - Visualizar la composición del bundle
+   - Identificar dependencias grandes
+   - Detectar código duplicado
+   - Revisar el code splitting
+   - Analizar el tamaño de los chunks
+
+2. **Herramientas utilizadas**
+   - rollup-plugin-visualizer (Vite)
+   - webpack-bundle-analyzer (Webpack)
+   - source-map-explorer
+
+3. **Informe generado**
+   - Treemap interactivo
+   - Desglose de tamaño por módulo
+   - Tamaños comprimidos (gzip)
+   - Recomendaciones de optimización
+
+## Cómo usar
 
 ```bash
-npm run bundle-analyze
+# Analizar el bundle
+npm run build:analyze
+
+# O con pnpm
+pnpm build:analyze
 ```
 
 ## Modo Plan
@@ -18,30 +42,22 @@ npm run bundle-analyze
 
 ## Configuración
 
-### Instalar webpack-bundle-analyzer
-
-```bash
-npm install -D webpack-bundle-analyzer
-# o para Vite
-npm install -D rollup-plugin-visualizer
-```
-
-### Configuración para Vite
+### Vite (rollup-plugin-visualizer)
 
 ```typescript
 // vite.config.ts
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
 
 export default defineConfig({
   plugins: [
     react(),
     visualizer({
+      filename: './dist/stats.html',
       open: true,
       gzipSize: true,
       brotliSize: true,
-      filename: './dist/stats.html'
+      template: 'treemap' // o 'sunburst', 'network'
     })
   ],
   build: {
@@ -50,8 +66,8 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/, priority: 3 },
-            { name: 'ui-vendor', test: /node_modules[\\/]@radix-ui[\\/]/, priority: 2 },
-            { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 1 }
+            { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 2 },
+            { name: 'form-vendor', test: /node_modules[\\/](react-hook-form|zod)[\\/]/, priority: 1 }
           ]
         }
       }
@@ -60,173 +76,167 @@ export default defineConfig({
 });
 ```
 
-## Análisis
+### Webpack (webpack-bundle-analyzer)
 
-### 1. Generar y Visualizar Bundle
+```typescript
+// webpack.config.js
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 
-```bash
-# Build con análisis
-npm run build
-
-# Ver reporte visual
-open dist/stats.html
-```
-
-### 2. Analizar Dependencias
-
-```bash
-# Ver tamaños de dependencias
-npx vite-bundle-visualizer
-
-# Analizar con source-map-explorer
-npx source-map-explorer 'dist/**/*.js'
-```
-
-### 3. Verificar Tamaños
-
-```bash
-# Listar archivos del build
-ls -lh dist/assets/
-
-# Ver tamaño total
-du -sh dist/
-```
-
-## Métricas Objetivo
-
-### Tamaños Recomendados
-- **Bundle inicial**: < 200 KB (gzipped)
-- **Bundle total**: < 500 KB (gzipped)
-- **JavaScript por chunk**: < 150 KB (gzipped)
-- **CSS**: < 50 KB (gzipped)
-
-### Lighthouse Budget
-
-```json
-// budget.json
-{
-  "resourceSizes": [
-    {
-      "resourceType": "script",
-      "budget": 200
-    },
-    {
-      "resourceType": "stylesheet",
-      "budget": 50
-    },
-    {
-      "resourceType": "image",
-      "budget": 300
-    },
-    {
-      "resourceType": "total",
-      "budget": 500
-    }
-  ],
-  "resourceCounts": [
-    {
-      "resourceType": "script",
-      "budget": 10
-    },
-    {
-      "resourceType": "third-party",
-      "budget": 5
-    }
+module.exports = {
+  plugins: [
+    new BundleAnalyzerPlugin({
+      analyzerMode: 'static',
+      reportFilename: 'bundle-report.html',
+      openAnalyzer: true
+    })
   ]
+};
+```
+
+## Qué verificar
+
+### 1. Dependencias grandes
+
+```typescript
+// ❌ Mal - Importar la biblioteca entera
+import _ from 'lodash';
+import moment from 'moment';
+
+// ✅ Bien - Importar solo lo necesario
+import debounce from 'lodash/debounce';
+import { format } from 'date-fns';
+```
+
+### 2. Código duplicado
+
+```typescript
+// ❌ Mal - Duplicado en varios chunks
+// Comprobar si el mismo código aparece en varios bundles
+
+// ✅ Bien - Extraer a un chunk compartido
+// vite.config.ts
+build: {
+  rolldownOptions: {
+    output: {
+      codeSplitting: {
+        groups: [
+          { name: 'shared', test: /src[\\/]utils[\\/]common/, priority: 1 }
+        ]
+      }
+    }
+  }
 }
 ```
 
-## Optimizaciones
+### 3. Code splitting
 
-### 1. Code Splitting por Rutas
+```typescript
+// ❌ Mal - Cargar todo a la vez
+import { HeavyComponent } from './HeavyComponent';
+
+// ✅ Bien - Carga diferida
+const HeavyComponent = lazy(() => import('./HeavyComponent'));
+
+<Suspense fallback={<Loading />}>
+  <HeavyComponent />
+</Suspense>
+```
+
+### 4. Tree shaking
+
+```typescript
+// ❌ Mal - Impide el tree shaking
+import * as Utils from './utils';
+
+// ✅ Bien - Permite el tree shaking
+import { formatDate, validateEmail } from './utils';
+```
+
+## Estrategias de optimización
+
+### 1. Carga diferida de rutas
 
 ```typescript
 // App.tsx
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router';
 
-// Lazy load de páginas
-const HomePage = lazy(() => import('@/pages/HomePage'));
-const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
-const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
+const HomePage = lazy(() => import('./pages/HomePage'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Settings = lazy(() => import('./pages/Settings'));
 
-const App = () => (
-  <BrowserRouter>
+function App() {
+  return (
     <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/settings" element={<Settings />} />
       </Routes>
     </Suspense>
-  </BrowserRouter>
-);
-```
-
-### 2. Dynamic Imports
-
-```typescript
-// Cargar componentes bajo demanda
-const handleOpenModal = async () => {
-  const { Modal } = await import('@/components/Modal');
-  setModalComponent(<Modal />);
-};
-
-// Cargar utilidades bajo demanda
-const handleExport = async () => {
-  const { exportToCSV } = await import('@/utils/export');
-  exportToCSV(data);
-};
-```
-
-### 3. Optimizar Dependencias
-
-```typescript
-// ❌ Mal - Importa toda la librería
-import _ from 'lodash';
-import moment from 'moment';
-
-// ✅ Bien - Importa solo lo necesario
-import debounce from 'lodash/debounce';
-import isEqual from 'lodash/isEqual';
-import dayjs from 'dayjs';  // Alternativa más ligera
-```
-
-### 4. Tree Shaking
-
-```typescript
-// Asegurar que el código es tree-shakeable
-// package.json
-{
-  "sideEffects": [
-    "*.css",
-    "*.scss"
-  ]
+  );
 }
-
-// Usar imports nombrados
-// ❌ Mal
-import utils from './utils';
-
-// ✅ Bien
-import { formatDate, parseDate } from './utils';
 ```
 
-### 5. Manual Chunks
+### 2. Imports dinámicos
+
+```typescript
+// Cargar la biblioteca pesada solo cuando haga falta
+const loadChart = async () => {
+  const Chart = await import('chart.js');
+  return Chart;
+};
+
+function ChartComponent() {
+  useEffect(() => {
+    loadChart().then((Chart) => {
+      // Usar Chart.js
+    });
+  }, []);
+}
+```
+
+### 3. Sustituir bibliotecas pesadas
+
+```bash
+# Sustituir moment.js (290KB) por date-fns (13KB)
+npm uninstall moment
+npm install date-fns
+
+# Sustituir lodash (71KB) por lodash-es (compatible con tree shaking)
+npm uninstall lodash
+npm install lodash-es
+```
+
+### 4. Eliminar código sin usar
+
+```bash
+# Buscar exports sin usar
+npx ts-prune
+
+# Eliminar dependencias sin usar
+npx depcheck
+```
+
+## Objetivos de tamaño
+
+### Tamaños de bundle recomendados
+
+- **Bundle inicial**: < 200KB (gzip)
+- **JavaScript total**: < 500KB (gzip)
+- **Chunks individuales**: < 100KB cada uno
+- **Chunk más grande**: < 200KB
+
+### Configuración de presupuestos
 
 ```typescript
 // vite.config.ts
 export default defineConfig({
   build: {
+    chunkSizeWarningLimit: 500, // KB
     rolldownOptions: {
       output: {
         codeSplitting: {
           groups: [
-            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 6 },
-            { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 5 },
-            { name: 'validation-vendor', test: /node_modules[\\/]zod[\\/]/, priority: 4 },
-            { name: 'auth-feature', test: /[\\/]features[\\/]auth[\\/]/, priority: 3 },
-            { name: 'dashboard-feature', test: /[\\/]features[\\/]dashboard[\\/]/, priority: 2 },
             { name: 'vendor', test: /node_modules/, priority: 1 }
           ]
         }
@@ -236,44 +246,29 @@ export default defineConfig({
 });
 ```
 
-## Análisis de Problemas Comunes
+## Presupuesto de rendimiento (Lighthouse)
 
-### 1. Dependencias Grandes
-
-```bash
-# Identificar dependencias grandes
-npx webpack-bundle-analyzer dist/stats.json
-
-# Alternativas ligeras:
-# - moment → dayjs (97% más pequeño)
-# - lodash → lodash-es o imports individuales
-# - axios → fetch API nativo
-# - material-ui → headless UI + tailwind
+```json
+// budget.json
+[
+  {
+    "resourceSizes": [
+      {
+        "resourceType": "script",
+        "budget": 200
+      },
+      {
+        "resourceType": "total",
+        "budget": 500
+      }
+    ]
+  }
+]
 ```
 
-### 2. Código Duplicado
+## Monitorización continua
 
-```bash
-# Encontrar duplicación
-npx jscpd --pattern "src/**/*.{ts,tsx}"
-
-# Refactorizar código duplicado en:
-# - Hooks compartidos
-# - Utilidades comunes
-# - Componentes reutilizables
-```
-
-### 3. Imports No Usados
-
-```bash
-# Detectar imports no usados
-npx unimported
-
-# Remover con ESLint
-npx eslint --fix src/
-```
-
-## Performance Budget en CI
+### Integración CI/CD
 
 ```yaml
 # .github/workflows/bundle-size.yml
@@ -289,146 +284,58 @@ jobs:
       - uses: actions/setup-node@v7
       - run: npm ci
       - run: npm run build
-
-      - name: Check bundle size
-        uses: andresz1/size-limit-action@v1
+      - uses: andresz1/size-limit-action@v1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-### size-limit Configuration
+## Problemas comunes
 
-```json
-// .size-limit.json
-[
-  {
-    "name": "Initial JS",
-    "path": "dist/assets/index-*.js",
-    "limit": "200 KB"
-  },
-  {
-    "name": "Initial CSS",
-    "path": "dist/assets/index-*.css",
-    "limit": "50 KB"
-  },
-  {
-    "name": "Total",
-    "path": "dist/**/*.{js,css}",
-    "limit": "500 KB"
-  }
-]
+### Problema 1: bundle vendor grande
+
+**Solución**: separar el código vendor
+```typescript
+// vite.config.ts: build.rolldownOptions.output
+codeSplitting: {
+  groups: [
+    { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 3 },
+    { name: 'router-vendor', test: /node_modules[\\/](react-router)[\\/]/, priority: 2 },
+    { name: 'query-vendor', test: /node_modules[\\/]@tanstack[\\/]/, priority: 1 }
+  ]
+}
 ```
 
-## Informe de Análisis
+### Problema 2: dependencias duplicadas
 
-```markdown
-# Informe de Análisis de Bundle
-
-## Resumen
-- **Fecha**: [fecha]
-- **Branch**: [branch]
-- **Tamaño Total**: [tamaño] KB (gzipped)
-- **Chunks**: [número]
-
-## Métricas
-
-### JavaScript
-- Bundle inicial: XXX KB
-- Lazy chunks: XXX KB
-- Vendor chunks: XXX KB
-
-### CSS
-- Estilos iniciales: XXX KB
-- Lazy styles: XXX KB
-
-## Dependencias Principales
-
-| Librería | Tamaño | % del Total |
-|----------|--------|-------------|
-| react | XX KB | XX% |
-| react-dom | XX KB | XX% |
-| @tanstack/react-query | XX KB | XX% |
-
-## Problemas Identificados
-
-1. ❌ [Problema 1]
-   - Impacto: XX KB
-   - Solución propuesta: [solución]
-
-2. ❌ [Problema 2]
-   - Impacto: XX KB
-   - Solución propuesta: [solución]
-
-## Recomendaciones
-
-1. [ ] Implementar code splitting para rutas
-2. [ ] Lazy load de componentes pesados
-3. [ ] Reemplazar [dependencia] por alternativa más ligera
-4. [ ] Optimizar imports de [librería]
-
-## Comparación con Main
-
-- Diferencia: +/- XX KB
-- Nuevas dependencias: [lista]
-- Dependencias removidas: [lista]
-```
-
-## Comandos Útiles
-
+**Solución**: comprobar y deduplicar
 ```bash
-# Analizar bundle
-npm run build && npx vite-bundle-visualizer
-
-# Ver dependencias por tamaño
-npm list --depth=0
-
-# Auditar dependencias
-npm audit
-
-# Encontrar paquetes duplicados
 npm dedupe
-
-# Ver tamaño instalado de dependencias
-npx cost-of-modules
-
-# Analizar con Lighthouse
-npx lighthouse http://localhost:3000 --view
-
-# Bundle phobia (antes de instalar)
-# Visitar: https://bundlephobia.com/package/[package-name]
+# o
+pnpm dedupe
 ```
 
-## Mejores Prácticas
+### Problema 3: CSS sin usar
 
-### DO ✅
-- Lazy load de rutas y componentes pesados
-- Code splitting estratégico
-- Tree shaking habilitado
-- Usar alternativas ligeras de librerías
-- Monitorear tamaño en CI/CD
-- Analizar antes de agregar dependencias
+**Solución**: PurgeCSS
+```bash
+npm install -D @fullhuman/postcss-purgecss
+```
 
-### DON'T ❌
-- Importar librerías completas
-- Duplicar código entre chunks
-- Incluir dev dependencies en producción
-- Ignorar warnings de bundle size
-- Cargar todo upfront
-- Agregar dependencias sin revisar tamaño
+## Herramientas
 
-## Recursos
+- [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualizer)
+- [webpack-bundle-analyzer](https://github.com/webpack-contrib/webpack-bundle-analyzer)
+- [source-map-explorer](https://github.com/danvk/source-map-explorer)
+- [bundlephobia](https://bundlephobia.com/)
+- [Package Phobia](https://packagephobia.com/)
 
-- [Webpack Bundle Analyzer](https://github.com/webpack-contrib/webpack-bundle-analyzer)
-- [Vite Bundle Visualizer](https://github.com/btd/rollup-plugin-visualizer)
-- [Bundle Phobia](https://bundlephobia.com/)
-- [Size Limit](https://github.com/ai/size-limit)
-- [Import Cost Extension](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost)
+## Mejores prácticas
 
----
-
-**Objetivo**: Mantener bundle inicial < 200 KB (gzipped)
-
-**Frecuencia**: Verificar en cada PR que agregue dependencias
-
-**Versión**: 1.0
-**Última actualización**: 2025-12-03
+1. **Analizar con regularidad** después de añadir dependencias
+2. **Fijar presupuestos de tamaño** y hacerlos cumplir en CI
+3. **Cargar en diferido** el código no crítico
+4. **Aplicar tree shaking** de forma agresiva
+5. **Monitorizar** el tamaño del bundle en el tiempo
+6. **Dividir el código** con criterio
+7. **Elegir alternativas** ligeras
+8. **Eliminar dependencias** sin usar

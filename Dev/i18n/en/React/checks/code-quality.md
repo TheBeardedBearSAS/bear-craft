@@ -212,16 +212,11 @@ export const useFetch = <T>(url: string) => {
 
 **Target**: < 10 per function
 
-```bash
-# Install complexity checker
-npm install -D eslint-plugin-complexity
-
-# Add to ESLint config
-{
-  "rules": {
-    "complexity": ["error", 10]
-  }
-}
+```javascript
+// eslint.config.mjs — `complexity` is a core ESLint rule, no plugin needed
+export default [
+  { rules: { complexity: ['error', 10] } },
+];
 ```
 
 ### Test Coverage

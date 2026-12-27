@@ -16,7 +16,7 @@ Dieses Projekt verwendet **Bear Craft** Regeln fur KI-gestutzte Entwicklung.
 │   ├── rules/       # Code-Standards (automatisch geladen)
 │   ├── agents/      # Spezialisierte KI-Agenten
 │   ├── commands/    # Slash-Befehle
-│   └── skills/      # Erweiterte Fahigkeiten
+│   └── skills/      # Erweiterte Fähigkeiten
 └── src/             # Anwendungsquellcode
 ```
 
@@ -33,17 +33,17 @@ Siehe `.claude/rules/02-architecture*.md` fur detaillierte Muster.
 
 ## Wie (Befehle & Workflow)
 
-### Verfugbare Agenten
+### Verfügbare Agenten
 {AGENTS_LIST}
 
-### Verfugbare Befehle
+### Verfügbare Befehle
 {COMMANDS_LIST}
 
 ### Wesentliche Befehle
 ```bash
 make help              # Alle Befehle anzeigen
 make test              # Tests ausfuhren
-make quality           # Qualitatsprufungen
+make quality           # Qualitätsprüfungen
 make build             # Projekt bauen
 ```
 
@@ -51,8 +51,8 @@ make build             # Projekt bauen
 1. **Analysieren** - Bestehenden Code lesen, Auswirkungen identifizieren
 2. **Test zuerst** - Fehlschlagenden Test schreiben (RED)
 3. **Implementieren** - Minimaler Code zum Bestehen (GREEN)
-4. **Refactoring** - Aufraumen wahrend Tests bestehen
-5. **Qualitat** - `make quality` vor Commit ausfuhren
+4. **Refactoring** - Aufräumen wahrend Tests bestehen
+5. **Qualität** - `make quality` vor Commit ausfuhren
 
 ## Referenzen
 

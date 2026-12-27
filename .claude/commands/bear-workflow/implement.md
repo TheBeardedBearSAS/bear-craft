@@ -114,7 +114,7 @@ Stories: 5 | Total points: 21
 [2] US-011: User login (5 pts)         deps: US-010
 [3] US-012: Profile page (5 pts)       deps: US-010
 [4] US-013: Password reset (3 pts)     deps: US-010, US-011
-[5] US-014: Email verification (3 pts) deps: US-010
+[5] US-014: Email vérification (3 pts) deps: US-010
 
 Parallelizable after US-010: US-011, US-012, US-014
 DRY RUN - no changes made. Run without --dry-run to execute.

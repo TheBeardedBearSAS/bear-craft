@@ -248,7 +248,7 @@ VITE_API_KEY=ihr-api-key-hier
 
 # .env (NICHT committen)
 VITE_API_BASE_URL=https://api.production.com
-VITE_API_KEY=<YOUR_API_KEY>
+VITE_API_KEY=ihr-oeffentlicher-client-key
 ```
 
 ## Häufige Schwachstellen

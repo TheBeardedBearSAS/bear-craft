@@ -497,6 +497,173 @@ const MyForm = () => {
 };
 ```
 
+### 4. Componentes compostos (Compound Components)
+
+```typescript
+import { createContext, useContext, useState, type ReactNode } from 'react';
+
+// Contexto para compartilhar o estado
+interface TabsContextValue {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+}
+
+const TabsContext = createContext<TabsContextValue | undefined>(undefined);
+
+const useTabs = () => {
+  const context = useContext(TabsContext);
+  if (!context) {
+    throw new Error('Tabs components must be used within Tabs');
+  }
+  return context;
+};
+
+// Subcomponentes
+const TabList = ({ children }: { children: ReactNode }) => (
+  <div role="tablist">{children}</div>
+);
+
+const Tab = ({ value, children }: { value: string; children: ReactNode }) => {
+  const { activeTab, setActiveTab } = useTabs();
+
+  return (
+    <button role="tab" aria-selected={activeTab === value} onClick={() => setActiveTab(value)}>
+      {children}
+    </button>
+  );
+};
+
+const TabPanel = ({ value, children }: { value: string; children: ReactNode }) => {
+  const { activeTab } = useTabs();
+
+  if (activeTab !== value) return null;
+
+  return <div role="tabpanel">{children}</div>;
+};
+
+// Componente pai
+const TabsRoot = ({ defaultTab, children }: { defaultTab: string; children: ReactNode }) => {
+  const [activeTab, setActiveTab] = useState(defaultTab);
+
+  return (
+    <TabsContext value={{ activeTab, setActiveTab }}>
+      {children}
+    </TabsContext>
+  );
+};
+
+// Anexar os subcomponentes
+export const Tabs = Object.assign(TabsRoot, { List: TabList, Tab, Panel: TabPanel });
+
+// Uso
+const App = () => (
+  <Tabs defaultTab="tab1">
+    <Tabs.List>
+      <Tabs.Tab value="tab1">Tab 1</Tabs.Tab>
+      <Tabs.Tab value="tab2">Tab 2</Tabs.Tab>
+    </Tabs.List>
+    <Tabs.Panel value="tab1">Content 1</Tabs.Panel>
+    <Tabs.Panel value="tab2">Content 2</Tabs.Panel>
+  </Tabs>
+);
+```
+
+### 5. Padrão Render Props
+
+```typescript
+import type { ReactNode } from 'react';
+
+interface DataRendererProps<T> {
+  data: T[];
+  isLoading: boolean;
+  render: (data: T[]) => ReactNode;
+  renderLoading?: () => ReactNode;
+}
+
+export function DataRenderer<T>({ data, isLoading, render, renderLoading }: DataRendererProps<T>) {
+  if (isLoading) {
+    return <>{renderLoading?.() ?? <Spinner />}</>;
+  }
+
+  return <>{render(data)}</>;
+}
+
+// Uso
+const App = () => {
+  const { data = [], isLoading } = useUsers();
+
+  return (
+    <DataRenderer
+      data={data}
+      isLoading={isLoading}
+      render={users => (
+        <ul>
+          {users.map(user => (
+            <li key={user.id}>{user.name}</li>
+          ))}
+        </ul>
+      )}
+      renderLoading={() => <div>Loading users...</div>}
+    />
+  );
+};
+```
+
+## Gestão de props
+
+### 1. Desestruturação de props
+
+```typescript
+// ✅ Bom - Desestruturação nos parâmetros
+export const Button = ({ variant = 'primary', size = 'md', children, ...rest }: ButtonProps) => {
+  return <button className={`btn-${variant} btn-${size}`} {...rest}>{children}</button>;
+};
+
+// ❌ Ruim - Acesso via props.
+export const LegacyButton = (props: ButtonProps) => {
+  return <button className={`btn-${props.variant}`}>{props.children}</button>;
+};
+```
+
+### 2. Rest props
+
+```typescript
+import type { ButtonHTMLAttributes } from 'react';
+
+// Estender as props HTML nativas
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary';
+}
+
+export const Button = ({ variant = 'primary', children, ...rest }: ButtonProps) => {
+  return <button className={`btn-${variant}`} {...rest}>{children}</button>;
+};
+
+// Uso - todos os atributos HTML padrão funcionam
+const SubmitButton = () => (
+  <Button variant="primary" type="submit" disabled aria-label="Submit">
+    Submit
+  </Button>
+);
+```
+
+### 3. Props obrigatórias ou opcionais
+
+```typescript
+// Props opcionais usam '?'
+interface UserProfileProps {
+  userId: string;                   // Obrigatória
+  showEmail?: boolean;              // Opcional
+  onUpdate?: (user: User) => void;  // Opcional
+  className?: string;               // Opcional
+}
+
+// Com valores padrão
+export const UserProfile = ({ userId, showEmail = false, onUpdate, className = '' }: UserProfileProps) => {
+  // ...
+};
+```
+
 ## Estrutura de Arquivo de Componente
 
 ### Componente Simples
@@ -529,6 +696,24 @@ export { Button } from './Button';
 export type { ButtonProps } from './Button';
 ```
 
+### Componente complexo
+
+```
+DataTable/
+├── DataTable.tsx              # Componente principal
+├── DataTable.test.tsx         # Testes
+├── DataTable.stories.tsx      # Storybook
+├── DataTable.types.ts         # Tipos
+├── components/                # Subcomponentes
+│   ├── TableHeader.tsx
+│   ├── TableRow.tsx
+│   └── TablePagination.tsx
+├── hooks/                     # Hooks locais
+│   ├── useTableSort.ts
+│   └── useTablePagination.ts
+└── index.ts                   # Exportações
+```
+
 ## Documentação JSDoc/TSDoc
 
 ### Documentando Componentes
@@ -557,6 +742,57 @@ export type { ButtonProps } from './Button';
 export const Button: FC<ButtonProps> = ({ variant, children, ...rest }) => {
   return <button className={`btn-${variant}`} {...rest}>{children}</button>;
 };
+```
+
+### Documentar hooks
+
+```typescript
+/**
+ * Hook personalizado para gerenciar a autenticação do usuário.
+ *
+ * @returns Objeto com o estado de autenticação e os métodos
+ *
+ * @example
+ * ```tsx
+ * const { user, login, logout, isAuthenticated } = useAuth();
+ *
+ * const handleLogin = async () => {
+ *   await login({ email, password });
+ * };
+ * ```
+ *
+ * @throws {AuthError} Se as credenciais forem inválidas
+ */
+export const useAuth = (): UseAuthReturn => {
+  // Implementação
+};
+```
+
+### Documentar tipos
+
+```typescript
+/**
+ * Representa um usuário do sistema.
+ */
+export interface User {
+  /** Identificador único do usuário */
+  id: string;
+
+  /** Nome completo do usuário */
+  name: string;
+
+  /** Endereço de e-mail (deve ser único) */
+  email: string;
+
+  /** Papel do usuário no sistema */
+  role: UserRole;
+
+  /**
+   * Data de criação da conta
+   * @format ISO 8601
+   */
+  createdAt: string;
+}
 ```
 
 ## Melhores Práticas Gerais

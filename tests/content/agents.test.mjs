@@ -11,7 +11,7 @@ const SKILLS_DIR = path.join(PROJECT_ROOT, '.claude', 'skills');
 
 const ALLOWED_MODELS = ['haiku', 'sonnet', 'opus'];
 // `Task` was renamed `Agent` in Claude Code 2.1.63 — the deprecated alias is rejected on purpose.
-const VALID_TOOLS = ['Read', 'Glob', 'Grep', 'Write', 'Edit', 'Bash', 'WebFetch', 'WebSearch', 'NotebookEdit', 'Agent'];
+const VALID_TOOLS = ['Read', 'Glob', 'Grep', 'Write', 'Edit', 'Bash', 'WebFetch', 'WebSearch', 'mcp__context7__*', 'NotebookEdit', 'Agent'];
 
 // Agents that are known to not use frontmatter (legacy format).
 // This list should shrink over time as agents are migrated.
@@ -99,6 +99,16 @@ describe('agent content validation', () => {
         const skillDir = path.join(SKILLS_DIR, skill);
         expect(fs.existsSync(skillDir), `${agent.filename} references non-existent skill: ${skill}`).toBe(true);
       }
+    }
+  });
+
+  it('agents that rely on an MCP server or on Bash can use it, in every language', () => {
+    const roots = ['.claude/agents', ...['en', 'fr', 'es', 'de', 'pt'].map((lang) => `Dev/i18n/${lang}/Common/agents`)];
+    for (const root of roots) {
+      const head = (name) =>
+        fs.readFileSync(path.join(PROJECT_ROOT, root, `${name}.md`), 'utf-8').split(/^---$/m)[1].split('disallowedTools')[0];
+      expect(head('research-assistant'), root).toContain('mcp__context7__*');
+      expect(head('uiux-orchestrator'), root).toMatch(/\bBash\b/);
     }
   });
 

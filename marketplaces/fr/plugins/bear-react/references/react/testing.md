@@ -74,7 +74,7 @@ export default defineConfig({
 });
 ```
 
-### Setup File (src/test/setup.ts)
+### Fichier de setup (src/test/setup.ts)
 
 ```typescript
 import { expect, afterEach, vi } from 'vitest';
@@ -417,14 +417,14 @@ describe('useAuth', () => {
       wrapper: createWrapper()
     });
 
-    // Login first
+    // D'abord se connecter
     result.current.login({ email: 'user@example.com', password: 'password' });
 
     await waitFor(() => {
       expect(result.current.isAuthenticated).toBe(true);
     });
 
-    // Then logout
+    // Puis se déconnecter
     result.current.logout();
 
     await waitFor(() => {
@@ -435,7 +435,7 @@ describe('useAuth', () => {
 });
 ```
 
-## MSW (Mock Service Worker) - API Mocking
+## MSW (Mock Service Worker) - Mock d'API
 
 ### Installation
 
@@ -496,14 +496,14 @@ export const handlers = [
     return new HttpResponse(null, { status: 204 });
   }),
 
-  // Error handling
+  // Gestion des erreurs
   http.get('/api/error', () => {
     return new HttpResponse(null, { status: 500 });
   })
 ];
 ```
 
-### Server Setup (src/test/mocks/server.ts)
+### Mise en place du serveur (src/test/mocks/server.ts)
 
 ```typescript
 import { setupServer } from 'msw/node';
@@ -519,13 +519,13 @@ export const server = setupServer(...handlers);
 import { beforeAll, afterEach, afterAll } from 'vitest';
 import { server } from './mocks/server';
 
-// Start server before all tests
+// Démarrer le serveur avant tous les tests
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 
-// Reset handlers after each test
+// Réinitialiser les handlers après chaque test
 afterEach(() => server.resetHandlers());
 
-// Clean up after all tests
+// Nettoyer après tous les tests
 afterAll(() => server.close());
 ```
 
@@ -569,7 +569,7 @@ describe('UserList', () => {
   });
 
   it('should display error message on fetch error', async () => {
-    // Override handler for this test
+    // Surcharger le handler pour ce test
     server.use(
       http.get('/api/users', () => {
         return new HttpResponse(null, { status: 500 });
@@ -627,22 +627,22 @@ describe('UserManagement Integration', () => {
     const user = userEvent.setup();
     render(<UserManagement />, { wrapper: createWrapper() });
 
-    // Wait for initial load
+    // Attendre le chargement initial
     await waitFor(() => {
       expect(screen.getByText('John Doe')).toBeInTheDocument();
     });
 
-    // Click add user button
+    // Cliquer sur le bouton d'ajout d'utilisateur
     await user.click(screen.getByRole('button', { name: /add user/i }));
 
-    // Fill form
+    // Remplir le formulaire
     await user.type(screen.getByLabelText(/name/i), 'New User');
     await user.type(screen.getByLabelText(/email/i), 'newuser@example.com');
 
     // Submit
     await user.click(screen.getByRole('button', { name: /save/i }));
 
-    // Verify user was added
+    // Vérifier que l'utilisateur a été ajouté
     await waitFor(() => {
       expect(screen.getByText('New User')).toBeInTheDocument();
       expect(screen.getByText('newuser@example.com')).toBeInTheDocument();
@@ -653,16 +653,16 @@ describe('UserManagement Integration', () => {
     const user = userEvent.setup();
     render(<UserManagement />, { wrapper: createWrapper() });
 
-    // Wait for initial load
+    // Attendre le chargement initial
     await waitFor(() => {
       expect(screen.getByText('John Doe')).toBeInTheDocument();
     });
 
-    // Click edit on first user
+    // Cliquer sur modifier pour le premier utilisateur
     const editButtons = screen.getAllByRole('button', { name: /edit/i });
     await user.click(editButtons[0]);
 
-    // Modify name
+    // Modifier le nom
     const nameInput = screen.getByLabelText(/name/i);
     await user.clear(nameInput);
     await user.type(nameInput, 'Updated Name');
@@ -670,7 +670,7 @@ describe('UserManagement Integration', () => {
     // Submit
     await user.click(screen.getByRole('button', { name: /save/i }));
 
-    // Verify user was updated
+    // Vérifier que l'utilisateur a été mis à jour
     await waitFor(() => {
       expect(screen.getByText('Updated Name')).toBeInTheDocument();
       expect(screen.queryByText('John Doe')).not.toBeInTheDocument();
@@ -681,19 +681,19 @@ describe('UserManagement Integration', () => {
     const user = userEvent.setup();
     render(<UserManagement />, { wrapper: createWrapper() });
 
-    // Wait for initial load
+    // Attendre le chargement initial
     await waitFor(() => {
       expect(screen.getByText('John Doe')).toBeInTheDocument();
     });
 
-    // Click delete on first user
+    // Cliquer sur supprimer pour le premier utilisateur
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i });
     await user.click(deleteButtons[0]);
 
-    // Confirm deletion
+    // Confirmer la suppression
     await user.click(screen.getByRole('button', { name: /confirm/i }));
 
-    // Verify user was deleted
+    // Vérifier que l'utilisateur a été supprimé
     await waitFor(() => {
       expect(screen.queryByText('John Doe')).not.toBeInTheDocument();
     });
@@ -770,20 +770,20 @@ test.describe('Authentication', () => {
   });
 
   test('should login successfully', async ({ page }) => {
-    // Click login button
+    // Cliquer sur le bouton de connexion
     await page.click('text=Login');
 
-    // Fill form
+    // Remplir le formulaire
     await page.fill('input[name="email"]', 'user@example.com');
     await page.fill('input[name="password"]', 'password123');
 
     // Submit
     await page.click('button[type="submit"]');
 
-    // Verify redirect to dashboard
+    // Vérifier la redirection vers le tableau de bord
     await expect(page).toHaveURL('/dashboard');
 
-    // Verify user is logged in
+    // Vérifier que l'utilisateur est connecté
     await expect(page.locator('text=Welcome back')).toBeVisible();
   });
 
@@ -795,15 +795,15 @@ test.describe('Authentication', () => {
 
     await page.click('button[type="submit"]');
 
-    // Verify error message
+    // Vérifier le message d'erreur
     await expect(page.locator('text=Invalid credentials')).toBeVisible();
 
-    // Verify still on login page
+    // Vérifier qu'on est toujours sur la page de connexion
     await expect(page).toHaveURL('/login');
   });
 
   test('should logout successfully', async ({ page }) => {
-    // Login first
+    // D'abord se connecter
     await page.click('text=Login');
     await page.fill('input[name="email"]', 'user@example.com');
     await page.fill('input[name="password"]', 'password123');
@@ -815,10 +815,10 @@ test.describe('Authentication', () => {
     await page.click('button[aria-label="User menu"]');
     await page.click('text=Logout');
 
-    // Verify redirect to home
+    // Vérifier la redirection vers l'accueil
     await expect(page).toHaveURL('/');
 
-    // Verify login button is visible
+    // Vérifier que le bouton de connexion est visible
     await expect(page.locator('text=Login')).toBeVisible();
   });
 });
@@ -826,7 +826,7 @@ test.describe('Authentication', () => {
 
 ## Test Utilities et Helpers
 
-### Custom Render
+### Rendu personnalisé
 
 ```typescript
 // src/test/utils/customRender.tsx
@@ -858,7 +858,7 @@ export * from '@testing-library/react';
 export { customRender as render };
 ```
 
-### Test Data Factories
+### Factories de données de test
 
 ```typescript
 // src/test/factories/user.factory.ts
@@ -907,12 +907,12 @@ src/
 ├── test/
 │   ├── setup.ts                    # Configuration globale
 │   ├── mocks/
-│   │   ├── handlers.ts             # MSW handlers
-│   │   └── server.ts               # MSW server
+│   │   ├── handlers.ts             # Handlers MSW
+│   │   └── server.ts               # Serveur MSW
 │   ├── utils/
 │   │   └── customRender.tsx        # Helpers de test
 │   └── factories/
-│       └── user.factory.ts         # Data factories
+│       └── user.factory.ts         # Factories de données
 │
 └── e2e/                            # Tests E2E Playwright
     ├── auth.spec.ts
@@ -939,7 +939,7 @@ src/
 
 ## Bonnes Pratiques
 
-### 1. AAA Pattern (Arrange, Act, Assert)
+### 1. Pattern AAA (Arrange, Act, Assert)
 
 ```typescript
 it('should increment counter', async () => {
@@ -955,7 +955,7 @@ it('should increment counter', async () => {
 });
 ```
 
-### 2. Test User Behavior, Not Implementation
+### 2. Tester le comportement utilisateur, pas l'implémentation
 
 ```typescript
 // ❌ Mauvais - Test l'implémentation
@@ -975,7 +975,7 @@ it('should display incremented count when button clicked', async () => {
 });
 ```
 
-### 3. Query Priority
+### 3. Priorité des requêtes (queries)
 
 ```typescript
 // 1. Accessible to everyone (meilleur)
@@ -984,7 +984,7 @@ screen.getByLabelText(/email/i);
 screen.getByPlaceholderText(/search/i);
 screen.getByText(/welcome/i);
 
-// 2. Semantic queries
+// 2. Requêtes sémantiques
 screen.getByAltText(/profile picture/i);
 screen.getByTitle(/close/i);
 

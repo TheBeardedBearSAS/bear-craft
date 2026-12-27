@@ -387,7 +387,7 @@ from starlette.responses import Response
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
-    """Sicherheits-Header zu allen Antworten hinzufuegen."""
+    """Sicherheits-Header zu allen Antworten hinzufügen."""
 
     async def dispatch(self, request: Request, call_next) -> Response:
         response = await call_next(request)
@@ -398,12 +398,12 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["Strict-Transport-Security"] = (
             "max-age=31536000; includeSubDomains; preload"
         )
-        response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
-        response.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; script-src 'self'; style-src 'self';"
             " frame-ancestors 'none'; upgrade-insecure-requests"
         )
+        response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+        response.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Permissions-Policy"] = (
             "geolocation=(), microphone=(), camera=()"
@@ -455,7 +455,7 @@ logger.addFilter(SensitiveDataFilter())
 def log_login_attempt(email: str, success: bool) -> None:
     """Anmeldeversuch ohne sensible Daten protokollieren."""
     logger.info(
-        f"Anmeldeversuch fuer {email}: {'erfolgreich' if success else 'fehlgeschlagen'}"
+        f"Anmeldeversuch für {email}: {'erfolgreich' if success else 'fehlgeschlagen'}"
     )
     # Das Passwort wird niemals protokolliert!
 ```

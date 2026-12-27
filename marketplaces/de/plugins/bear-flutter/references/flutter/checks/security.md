@@ -1,4 +1,4 @@
-# Vérification Sécurité Flutter
+# Flutter Sicherheits-Prüfung
 
 ## Argumente
 
@@ -10,170 +10,170 @@ $ARGUMENTS
 
 ## MISSION
 
-Tu es un expert Flutter chargé d'auditer la sécurité du projet selon les meilleures pratiques.
+Du bist ein Flutter-Experte, der beauftragt ist, die Sicherheit des Projekts anhand der Best Practices zu prüfen.
 
-### Étape 1 : Analyse des fichiers sensibles
+### Schritt 1: Analyse der sensiblen Dateien
 
-- [ ] Examiner `pubspec.yaml` pour les dépendances de sécurité
-- [ ] Rechercher les fichiers de configuration (`.env`, `config.dart`)
-- [ ] Référencer les règles depuis `${CLAUDE_PLUGIN_ROOT}/references/base/security.md`
-- [ ] Vérifier `.gitignore` pour les secrets
-- [ ] Scanner les fichiers Dart pour credentials hardcodés
+- [ ] `pubspec.yaml` auf Sicherheitsabhängigkeiten untersuchen
+- [ ] Konfigurationsdateien suchen (`.env`, `config.dart`)
+- [ ] Regeln aus `${CLAUDE_PLUGIN_ROOT}/references/base/security.md` referenzieren
+- [ ] `.gitignore` auf Secrets prüfen
+- [ ] Dart-Dateien auf fest codierte Zugangsdaten scannen
 
-### Étape 2 : Vérifications Sécurité (25 points)
+### Schritt 2: Sicherheits-Prüfungen (25 Punkte)
 
-#### 2.1 Gestion des secrets (8 points)
-- [ ] **Pas de secrets hardcodés** dans le code (0-4 pts)
-  - Rechercher : API keys, tokens, passwords, URLs sensibles
-  - Commande : `grep -r -E "(api[_-]?key|token|password|secret)" lib/ --include="*.dart"`
-  - Exemples à éviter :
+#### 2.1 Verwaltung von Secrets (8 Punkte)
+- [ ] **Keine fest codierten Secrets** im Code (0-4 Pkt)
+  - Suchen nach: API-Keys, Tokens, Passwörtern, sensiblen URLs
+  - Befehl: `grep -r -E "(api[_-]?key|token|password|secret)" lib/ --include="*.dart"`
+  - Zu vermeidende Beispiele:
     ```dart
     ❌ const apiKey = "sk_live_<REDACTED>";
     ❌ final password = "admin123";
     ```
-- [ ] **Variables d'environnement** utilisées (0-2 pts)
-  - Package `flutter_dotenv` ou `envied`
-  - Fichier `.env` dans `.gitignore`
-  - Fichier `.env.example` committé
-- [ ] **Stockage sécurisé** avec flutter_secure_storage (0-2 pts)
-  - Pour tokens, credentials utilisateur
-  - Pas de SharedPreferences pour données sensibles
+- [ ] **Umgebungsvariablen** verwendet (0-2 Pkt)
+  - Paket `flutter_dotenv` oder `envied`
+  - Datei `.env` in `.gitignore`
+  - Datei `.env.example` committet
+- [ ] **Sichere Speicherung** mit flutter_secure_storage (0-2 Pkt)
+  - Für Tokens und Benutzerzugangsdaten
+  - Keine SharedPreferences für sensible Daten
 
-#### 2.2 Communication réseau (6 points)
-- [ ] **HTTPS obligatoire** pour toutes les API (0-3 pts)
-  - Pas de `http://` en production
-  - Certificate pinning pour APIs critiques
-  - Vérifier les appels Dio/http
-- [ ] **Validation des certificats** SSL/TLS (0-2 pts)
-  - Pas de `badCertificateCallback` qui accepte tout
-  - Trust anchor correctement configuré
-- [ ] **Timeout configurés** pour éviter DoS (0-1 pt)
+#### 2.2 Netzwerkkommunikation (6 Punkte)
+- [ ] **HTTPS verpflichtend** für alle APIs (0-3 Pkt)
+  - Kein `http://` in Produktion
+  - Certificate Pinning für kritische APIs
+  - Dio-/http-Aufrufe prüfen
+- [ ] **Validierung der SSL/TLS-Zertifikate** (0-2 Pkt)
+  - Kein `badCertificateCallback`, der alles akzeptiert
+  - Trust Anchor korrekt konfiguriert
+- [ ] **Timeouts konfiguriert**, um DoS zu vermeiden (0-1 Pkt)
 
-#### 2.3 Données sensibles (5 points)
-- [ ] **Chiffrement des données locales** (0-2 pts)
-  - flutter_secure_storage pour credentials
-  - Hive/SQLite avec encryption pour PII
-- [ ] **Pas de logs sensibles** (0-2 pts)
-  - Pas de `print()` avec tokens, emails, passwords
-  - Logger configuré pour filtrer données sensibles
-  - Exemples à éviter :
+#### 2.3 Sensible Daten (5 Punkte)
+- [ ] **Verschlüsselung lokaler Daten** (0-2 Pkt)
+  - flutter_secure_storage für Zugangsdaten
+  - Hive/SQLite mit Verschlüsselung für personenbezogene Daten
+- [ ] **Keine sensiblen Logs** (0-2 Pkt)
+  - Kein `print()` mit Tokens, E-Mails, Passwörtern
+  - Logger so konfiguriert, dass er sensible Daten filtert
+  - Zu vermeidende Beispiele:
     ```dart
     ❌ print('User password: $password');
     ❌ debugPrint('API Response: $token');
     ```
-- [ ] **Obfuscation du code** en release (0-1 pt)
+- [ ] **Code-Obfuskation** im Release (0-1 Pkt)
   - `flutter build --obfuscate --split-debug-info`
 
-#### 2.4 Permissions et accès (3 points)
-- [ ] **Permissions minimales** Android/iOS (0-2 pts)
-  - AndroidManifest.xml : seulement nécessaires
-  - Info.plist : justifications NSUsage*Description
-- [ ] **Validation des entrées utilisateur** (0-1 pt)
-  - Pas d'injection dans queries
-  - Sanitization des inputs
+#### 2.4 Berechtigungen und Zugriffe (3 Punkte)
+- [ ] **Minimale Berechtigungen** unter Android/iOS (0-2 Pkt)
+  - AndroidManifest.xml: nur die notwendigen
+  - Info.plist: Begründungen NSUsage*Description
+- [ ] **Validierung der Benutzereingaben** (0-1 Pkt)
+  - Keine Injection in Queries
+  - Bereinigung der Eingaben
 
-#### 2.5 Dépendances (3 points)
-- [ ] **Packages à jour** sans vulnérabilités connues (0-2 pts)
-  - Commande : `docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter pub outdated`
-  - Vérifier sur pub.dev les security advisories
-- [ ] **Audit des dépendances** tierces (0-1 pt)
-  - Pas de packages abandonnés
-  - Sources fiables (pub.dev vérifié)
+#### 2.5 Abhängigkeiten (3 Punkte)
+- [ ] **Aktuelle Pakete** ohne bekannte Schwachstellen (0-2 Pkt)
+  - Befehl: `docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter pub outdated`
+  - Security Advisories auf pub.dev prüfen
+- [ ] **Audit der Abhängigkeiten** von Drittanbietern (0-1 Pkt)
+  - Keine aufgegebenen Pakete
+  - Vertrauenswürdige Quellen (auf pub.dev verifiziert)
 
-### Étape 3 : Scans automatisés
+### Schritt 3: Automatisierte Scans
 
 ```bash
-# Scanner les secrets hardcodés
+# Fest codierte Secrets suchen
 docker run --rm -v $(pwd):/app -w /app alpine/git sh -c "
-  grep -r -n -E '(api[_-]?key|token|password|secret|credential).*[=:]\s*[\"'\''][^\"'\'']+[\"'\'']' lib/ || echo 'Aucun secret trouvé'
+  grep -r -n -E '(api[_-]?key|token|password|secret|credential).*[=:]\s*[\"'\''][^\"'\'']+[\"'\'']' lib/ || echo 'Kein Secret gefunden'
 "
 
-# Vérifier HTTPS
+# HTTPS prüfen
 docker run --rm -v $(pwd):/app -w /app alpine/git sh -c "
-  grep -r -n 'http://' lib/ --include='*.dart' || echo 'Pas de HTTP trouvé'
+  grep -r -n 'http://' lib/ --include='*.dart' || echo 'Kein HTTP gefunden'
 "
 
-# Lister les packages sensibles
+# Sensible Pakete auflisten
 docker run --rm -v $(pwd):/app -w /app cirrusci/flutter:stable flutter pub deps --style=compact
 ```
 
-### Étape 4 : Calcul du score
+### Schritt 4: Berechnung der Bewertung
 
 ```
-SCORE SÉCURITÉ = Total des points / 25
+SICHERHEITSBEWERTUNG = Summe der Punkte / 25
 
-Interprétation :
-✅ 20-25 pts : Sécurité excellente
-⚠️ 15-19 pts : Sécurité correcte, vigilance requise
-⚠️ 10-14 pts : Sécurité à renforcer
-❌ 0-9 pts : Vulnérabilités critiques
+Interpretation:
+✅ 20-25 Pkt: Ausgezeichnete Sicherheit
+⚠️ 15-19 Pkt: Ordentliche Sicherheit, Wachsamkeit erforderlich
+⚠️ 10-14 Pkt: Sicherheit muss verstärkt werden
+❌ 0-9 Pkt: Kritische Schwachstellen
 ```
 
-### Étape 5 : Rapport détaillé
+### Schritt 5: Detaillierter Bericht
 
-Génère un rapport avec :
+Erstelle einen Bericht mit:
 
-#### 📊 SCORE SÉCURITÉ : XX/25
+#### 📊 SICHERHEITSBEWERTUNG: XX/25
 
-#### ✅ Points forts
-- Bonnes pratiques de sécurité détectées
-- flutter_secure_storage utilisé
-- HTTPS configuré
+#### ✅ Stärken
+- Erkannte gute Sicherheitspraktiken
+- flutter_secure_storage wird verwendet
+- HTTPS konfiguriert
 
-#### ⚠️ Points d'attention
-- Packages à mettre à jour
-- Permissions trop larges
-- Logs potentiellement sensibles
+#### ⚠️ Zu beachtende Punkte
+- Zu aktualisierende Pakete
+- Zu weit gefasste Berechtigungen
+- Potenziell sensible Logs
 
-#### ❌ Vulnérabilités critiques
+#### ❌ Kritische Schwachstellen
 
-**SECRETS HARDCODÉS DÉTECTÉS :**
+**ERKANNTE FEST CODIERTE SECRETS:**
 ```
 ❌ lib/config/api_config.dart:5
   const apiKey = "sk_live_<REDACTED>";
 
 ❌ lib/services/auth_service.dart:12
-  final baseUrl = "http://api.example.com"; // HTTP au lieu de HTTPS
+  final baseUrl = "http://api.example.com"; // HTTP statt HTTPS
 ```
 
-**STOCKAGE NON SÉCURISÉ :**
+**UNSICHERE SPEICHERUNG:**
 ```
 ❌ lib/repositories/auth_repository.dart:23
-  await prefs.setString('auth_token', token); // SharedPreferences pour token
+  await prefs.setString('auth_token', token); // SharedPreferences für ein Token
 ```
 
-#### 🔒 Recommandations de sécurité
+#### 🔒 Sicherheitsempfehlungen
 
-1. **Migrer les secrets vers .env**
+1. **Secrets nach .env verschieben**
    ```dart
-   // ✅ Bon
+   // ✅ Gut
    final apiKey = dotenv.env['API_KEY'];
    ```
 
-2. **Utiliser flutter_secure_storage**
+2. **flutter_secure_storage verwenden**
    ```dart
-   // ✅ Bon
+   // ✅ Gut
    final storage = FlutterSecureStorage();
    await storage.write(key: 'token', value: token);
    ```
 
-3. **Forcer HTTPS**
+3. **HTTPS erzwingen**
    ```dart
-   // ✅ Bon
+   // ✅ Gut
    final dio = Dio(BaseOptions(
      baseUrl: 'https://api.example.com',
      validateStatus: (status) => status! < 500,
    ));
    ```
 
-#### 🎯 TOP 3 ACTIONS PRIORITAIRES
+#### 🎯 TOP 3 PRIORITÄRE MASSNAHMEN
 
-1. **[PRIORITÉ CRITIQUE]** Supprimer tous les secrets hardcodés et migrer vers .env (Impact : sécurité données)
-2. **[PRIORITÉ HAUTE]** Remplacer SharedPreferences par flutter_secure_storage pour tokens (Impact : vol de credentials)
-3. **[PRIORITÉ MOYENNE]** Activer certificate pinning pour APIs de production (Impact : MITM attacks)
+1. **[KRITISCHE PRIORITÄT]** Alle fest codierten Secrets entfernen und nach .env verschieben (Auswirkung: Datensicherheit)
+2. **[HOHE PRIORITÄT]** SharedPreferences für Tokens durch flutter_secure_storage ersetzen (Auswirkung: Diebstahl von Zugangsdaten)
+3. **[MITTLERE PRIORITÄT]** Certificate Pinning für Produktions-APIs aktivieren (Auswirkung: MITM-Angriffe)
 
 ---
 
-**⚠️ ATTENTION** : Ne jamais commiter de secrets ! Vérifier `.gitignore` et utiliser `git-secrets` ou `truffleHog`.
+**⚠️ ACHTUNG**: Niemals Secrets committen! `.gitignore` prüfen und `git-secrets` oder `truffleHog` verwenden.
 
-**Note** : Ce rapport se concentre uniquement sur la sécurité. Pour un audit complet, utilisez `/bear-flutter:check all`.
+**Hinweis**: Dieser Bericht konzentriert sich ausschließlich auf die Sicherheit. Für ein vollständiges Audit `/bear-flutter:check all` verwenden.

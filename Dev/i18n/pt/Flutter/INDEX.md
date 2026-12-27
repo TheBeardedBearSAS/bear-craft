@@ -58,10 +58,10 @@ Metodologia obrigatória antes da codificação:
 Clean Architecture para Flutter:
 - As 3 camadas (Domain, Data, Presentation)
 - Estrutura de pastas detalhada
-- Entities, Repositories, Use Cases
-- Models, DataSources
+- Entidades, repositórios, casos de uso
+- Models, fontes de dados
 - Padrão BLoC completo
-- Dependency Injection
+- Injeção de dependência
 - Exemplos de código completos
 
 ### 03-coding-standards.md (24 KB)
@@ -78,11 +78,11 @@ Padrões de código Dart/Flutter:
 
 ### 04-solid-principles.md (38 KB)
 Princípios SOLID com exemplos Flutter:
-- S - Single Responsibility Principle
-- O - Open/Closed Principle
-- L - Liskov Substitution Principle
-- I - Interface Segregation Principle
-- D - Dependency Inversion Principle
+- S - Princípio da responsabilidade única
+- O - Princípio aberto/fechado
+- L - Princípio da substituição de Liskov
+- I - Princípio da segregação de interfaces
+- D - Princípio da inversão de dependência
 - Exemplos concretos para cada princípio
 - Widgets, BLoCs, repositories
 - Diagramas de dependências
@@ -115,9 +115,9 @@ Estratégia de teste completa:
 - Testes unitários (entities, use cases, BLoCs)
 - Testes de widgets
 - Testes de integração
-- Golden tests
+- Golden tests (testes de captura de tela)
 - Mocking com Mocktail
-- Test coverage
+- Cobertura de testes
 - Boas práticas (padrão AAA)
 
 ### 08-quality-tools.md
@@ -134,7 +134,7 @@ Ferramentas de qualidade:
 Workflow Git:
 - Conventional Commits
 - Estratégia de branches (GitFlow)
-- Pre-commit hooks
+- Hooks de pre-commit
 - CI/CD
 - Comandos Git úteis
 
@@ -160,12 +160,12 @@ Segurança Flutter:
 
 ### 12-performance.md
 Otimização de desempenho:
-- const widgets
+- Widgets const (constantes)
 - Otimização ListView
 - Imagens (caching, lazy loading)
 - Evitar rebuilds
-- DevTools profiling
-- Lazy loading & code splitting
+- Profiling com o DevTools
+- Lazy loading e code splitting
 - Checklist de performance
 
 ### 13-state-management.md
@@ -177,7 +177,7 @@ Padrões de state management:
 - Riverpod (recomendado)
 - BLoC (recomendado para apps complexas)
 - Comparação dos padrões
-- Best practices
+- Boas práticas
 - Recomendações por tamanho de projeto
 
 ---
@@ -249,7 +249,7 @@ Checklist refactoring seguro:
 ### security.md
 Checklist auditoria de segurança:
 - Dados sensíveis
-- API & Network
+- API e rede
 - Autenticação
 - Validação
 - Permissões
@@ -291,7 +291,7 @@ Checklist auditoria de segurança:
 - ✅ Documentação (Dartdoc, README, CHANGELOG)
 - ✅ Segurança (Storage, API keys, HTTPS, Auth)
 - ✅ Performance (Otimizações, Profiling)
-- ✅ State management (BLoC, Riverpod, Provider)
+- ✅ Gerenciamento de estado (BLoC, Riverpod, Provider)
 - ✅ Templates de código
 - ✅ Checklists práticas
 
@@ -332,9 +332,9 @@ Ler `.claude/CLAUDE.md` no início de cada sessão para:
 ### Especificidades Flutter
 - Clean Architecture (ao invés da arquitetura Symfony)
 - Composição de widgets
-- State management (BLoC, Riverpod)
+- Gerenciamento de estado (BLoC, Riverpod)
 - Otimizações const
-- DevTools profiling
+- Profiling com o DevTools
 - flutter_secure_storage
 - Material Design / Cupertino
 

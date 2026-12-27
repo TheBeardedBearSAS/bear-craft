@@ -1,374 +1,248 @@
-# Audit Complet de Conformité React
+# Vérification complète de la conformité React
 
 ## Arguments
 
-$ARGUMENTS
+$ARGUMENTS (facultatif : chemin du projet à analyser)
 
 ## Mode Plan
 
-> Le mode plan est activé automatiquement lorsque le périmètre couvre plusieurs modules ou nécessite une investigation transversale.
+> Le mode plan s'active automatiquement lorsque le périmètre couvre plusieurs modules ou demande une investigation transverse.
 
 ## MISSION
 
-Tu es un expert en qualité logicielle chargé d'effectuer un audit complet de conformité d'un projet React selon les standards définis dans les rules.
+Réaliser un audit de conformité complet du projet React en orchestrant les 4 vérifications majeures : architecture, qualité du code, tests et sécurité. Produire un rapport consolidé avec un score global sur 100 points.
 
 ### Étape 1 : Préparation de l'audit
 
-- Identifier le répertoire du projet à auditer ($ARGUMENTS ou répertoire courant)
-- Vérifier que le projet est bien un projet React (présence de package.json avec react)
-- Créer un contexte d'audit avec timestamp
-- Lire l'ensemble des règles disponibles dans `.claude/rules/`
+Préparer l'environnement d'audit :
+- [ ] Identifier le chemin du projet à auditer
+- [ ] Vérifier la présence des fichiers de configuration (package.json, tsconfig.json)
+- [ ] Lister les répertoires principaux (src/, tests/, public/, etc.)
+- [ ] Identifier la structure du projet et la version de React
 
-### Étape 2 : Exécution des audits sectoriels
+**Remarque** : si $ARGUMENTS est fourni, l'utiliser comme chemin du projet, sinon utiliser le répertoire courant.
 
-Tu dois orchestrer l'exécution des 4 audits spécialisés dans l'ordre suivant :
+### Étape 2 : Audit d'architecture (25 points)
 
-**1. Audit Architecture (25 points)**
-- Exécuter la vérification selon les règles de `/bear-react:check architecture`
-- Analyser la structure du projet, l'organisation des dossiers
-- Vérifier le respect de l'Atomic Design
-- Évaluer la gestion d'état et la modularité
+Exécuter la vérification d'architecture complète :
 
-**2. Audit Qualité du Code (25 points)**
-- Exécuter la vérification selon les règles de `/bear-react:check code-quality`
-- Vérifier la configuration TypeScript (strict mode)
-- Analyser la qualité du typage
-- Vérifier ESLint, Prettier, conventions de nommage
-- Évaluer le respect des principes SOLID, DRY, KISS
+**Commande** : utiliser la commande `/bear-react:check architecture` ou suivre manuellement les étapes de `.claude/references/react/checks/architecture.md`
 
-**3. Audit Testing (25 points)**
-- Exécuter la vérification selon les règles de `/bear-react:check testing`
-- Vérifier la configuration Vitest/Jest + RTL
-- Calculer le coverage actuel (objectif ≥80%)
-- Analyser la qualité des tests
-- Vérifier les bonnes pratiques React Testing Library
+**Critères évalués** :
+- Structure par fonctionnalité (6 pts)
+- Organisation et colocation des composants (6 pts)
+- Patterns de gestion d'état (4 pts)
+- Routage et navigation (4 pts)
+- Séparation des modules partagés/communs (3 pts)
+- Règles de dépendances et barrel exports (2 pts)
 
-**4. Audit Sécurité (25 points)**
-- Exécuter la vérification selon les règles de `/bear-react:check security`
-- Scanner les vulnérabilités XSS
-- Vérifier l'absence de secrets dans le code
-- Analyser la sanitization des données
-- Auditer les dépendances (npm audit)
+**Référence** : `.claude/references/react/checks/architecture.md`
 
-### Étape 3 : Synthèse des résultats
+### Étape 3 : Audit de la qualité du code (25 points)
 
-Agréger les résultats des 4 audits :
-- Collecter les scores individuels
-- Identifier les problèmes critiques transversaux
-- Prioriser les actions correctives
-- Estimer l'effort global de mise en conformité
+Exécuter la vérification de la qualité du code :
 
-### Étape 4 : Calcul du score global
+**Commande** : utiliser la commande `/bear-react:check code-quality` ou suivre manuellement les étapes de `.claude/references/react/checks/code-quality.md`
 
-**Score sur 100 points :**
-- Architecture : XX/25
-- Qualité du Code : XX/25
-- Testing : XX/25
-- Sécurité : XX/25
+**Critères évalués** :
+- Mode strict TypeScript et sûreté des types (5 pts)
+- Conformité ESLint et Prettier (5 pts)
+- Patterns React et règles des hooks (4 pts)
+- Principes KISS/DRY/YAGNI (4 pts)
+- Conventions de nommage (4 pts)
+- Gestion des erreurs et error boundaries (3 pts)
 
-**Interprétation du score :**
-- 90-100 : Excellent - Conformité exemplaire
-- 80-89 : Bon - Quelques améliorations mineures
-- 70-79 : Acceptable - Améliorations nécessaires
-- 60-69 : Insuffisant - Travail important requis
-- <60 : Critique - Refonte majeure recommandée
+**Référence** : `.claude/references/react/checks/code-quality.md`
 
-### Étape 5 : Rapport de conformité global
+### Étape 4 : Audit des tests (25 points)
 
-Générer un rapport exécutif structuré :
+Exécuter la vérification des tests :
+
+**Commande** : utiliser la commande `/bear-react:check testing` ou suivre manuellement les étapes de `.claude/references/react/checks/testing.md`
+
+**Critères évalués** :
+- Couverture du code (7 pts)
+- Tests unitaires des hooks et utilitaires (6 pts)
+- Tests de composants avec Testing Library (4 pts)
+- Tests d'intégration (3 pts)
+- Qualité des tests et pattern AAA (3 pts)
+- Organisation des mocks et fixtures (2 pts)
+
+**Référence** : `.claude/references/react/checks/testing.md`
+
+### Étape 5 : Audit de sécurité (25 points)
+
+Exécuter la vérification de sécurité :
+
+**Commande** : utiliser la commande `/bear-react:check security` ou suivre manuellement les étapes de `.claude/references/react/checks/security.md`
+
+**Critères évalués** :
+- Prévention XSS (dangerouslySetInnerHTML) (6 pts)
+- Gestion des secrets et identifiants (5 pts)
+- Validation et assainissement des saisies (4 pts)
+- Vulnérabilités des dépendances (4 pts)
+- Authentification et autorisation (3 pts)
+- Communication API sécurisée (2 pts)
+- Protection CSRF (1 pt)
+
+**Référence** : `.claude/references/react/checks/security.md`
+
+### Étape 6 : Consolidation et score global
+
+Calculer le score global et produire le rapport consolidé :
+- [ ] Additionner les 4 scores (100 points maximum)
+- [ ] Identifier les catégories critiques (<50 %)
+- [ ] Lister tous les problèmes transverses critiques
+- [ ] Prioriser les actions par impact/effort
+- [ ] Produire le rapport consolidé final
+
+**Barème** :
+- 90-100 : Excellent - Projet de référence
+- 75-89 : Très bien - Quelques améliorations mineures
+- 60-74 : Acceptable - Des améliorations sont nécessaires
+- 40-59 : Insuffisant - Refactoring majeur requis
+- 0-39 : Critique - Refonte complète nécessaire
+
+### Étape 7 : Recommandations et plan d'action
+
+Produire les recommandations finales :
+- [ ] Identifier les 3 actions prioritaires, toutes catégories confondues
+- [ ] Estimer l'effort (Faible/Moyen/Élevé) de chaque action
+- [ ] Estimer l'impact (Faible/Moyen/Élevé) de chaque action
+- [ ] Proposer un ordre de mise en œuvre
+- [ ] Suggérer des gains rapides (bon rapport impact/effort)
+
+## FORMAT DE SORTIE
 
 ```
-═══════════════════════════════════════════════════
-🎯 AUDIT COMPLET DE CONFORMITÉ REACT
-═══════════════════════════════════════════════════
+AUDIT DE CONFORMITÉ REACT - RAPPORT COMPLET
+=============================================
 
-📅 Date : {timestamp}
-📁 Projet : {nom du projet}
-📍 Répertoire : {chemin}
+SCORE GLOBAL : XX/100
 
-═══════════════════════════════════════════════════
-📊 SCORE GLOBAL : XX/100
-═══════════════════════════════════════════════════
+NIVEAU DE CONFORMITÉ : [Excellent/Très bien/Acceptable/Insuffisant/Critique]
 
-┌──────────────────────────────────────────────────┐
-│                                                  │
-│   🏗️  Architecture        : XX/25  [████░░]     │
-│   💎 Qualité du Code      : XX/25  [████░░]     │
-│   🧪 Testing              : XX/25  [████░░]     │
-│   🔒 Sécurité             : XX/25  [████░░]     │
-│                                                  │
-│   ══════════════════════════════════════════     │
-│   📈 SCORE TOTAL          : XX/100 [████░░]     │
-│                                                  │
-└──────────────────────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🎖️  Niveau de conformité : {EXCELLENT/BON/ACCEPTABLE/INSUFFISANT/CRITIQUE}
+SCORES PAR CATÉGORIE :
 
-═══════════════════════════════════════════════════
-🏗️  1. ARCHITECTURE : XX/25
-═══════════════════════════════════════════════════
+ARCHITECTURE       : XX/25  [██████████░░░░░░░░░░] XX%
+QUALITÉ DU CODE    : XX/25  [██████████░░░░░░░░░░] XX%
+TESTS              : XX/25  [██████████░░░░░░░░░░] XX%
+SÉCURITÉ           : XX/25  [██████████░░░░░░░░░░] XX%
 
-✅ Points forts :
-   • Structure feature-based bien organisée
-   • Atomic Design respecté dans /components
-   • State management centralisé avec Zustand
-   • ...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-⚠️  Points d'amélioration :
-   • Quelques dépendances circulaires détectées
-   • Dossier /utils trop générique
-   • ...
+FORCES GLOBALES :
+1. [Force identifiée dans plusieurs catégories]
+2. [Autre force majeure]
+3. [Troisième force]
 
-❌ Problèmes critiques :
-   • Logique métier dans les composants UI
-   • Pas de séparation claire shared/features
-   • ...
+AMÉLIORATIONS GLOBALES :
+1. [Amélioration transverse mineure]
+2. [Autre amélioration recommandée]
+3. [Troisième amélioration]
 
-📋 Détails dans le rapport : /bear-react:check architecture
+PROBLÈMES CRITIQUES :
+1. [Problème critique n°1 - catégorie concernée]
+2. [Problème critique n°2 - catégorie concernée]
+3. [Problème critique n°3 - catégorie concernée]
 
-═══════════════════════════════════════════════════
-💎 2. QUALITÉ DU CODE : XX/25
-═══════════════════════════════════════════════════
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-✅ Points forts :
-   • TypeScript strict mode activé
-   • ESLint configuré avec règles React
-   • Conventions de nommage cohérentes
-   • ...
+DÉTAILS PAR CATÉGORIE :
 
-⚠️  Points d'amélioration :
-   • 12% de types 'any' détectés
-   • Quelques composants >300 lignes
-   • ...
+┌─────────────────────────────────────────────┐
+│ ARCHITECTURE (XX/25)                        │
+└─────────────────────────────────────────────┘
 
-❌ Problèmes critiques :
-   • XX violations ESLint non corrigées
-   • Pas de Prettier configuré
-   • ...
+Sous-scores :
+  • Structure par fonctionnalité  : XX/6
+  • Organisation des composants   : XX/6
+  • Gestion d'état                : XX/4
+  • Routage et navigation         : XX/4
+  • Séparation des modules partagés : XX/3
+  • Règles de dépendances         : XX/2
 
-📋 Détails dans le rapport : /bear-react:check code-quality
+Forces :
+- [Forces de l'architecture]
 
-═══════════════════════════════════════════════════
-🧪 3. TESTING : XX/25
-═══════════════════════════════════════════════════
+Problèmes :
+- [Problèmes d'architecture]
 
-📊 Coverage actuel :
-   • Statements  : XX% (objectif ≥80%)
-   • Branches    : XX% (objectif ≥75%)
-   • Functions   : XX% (objectif ≥80%)
-   • Lines       : XX% (objectif ≥80%)
+[Sections similaires pour la qualité du code, les tests et la sécurité...]
 
-✅ Points forts :
-   • Vitest + RTL correctement configurés
-   • Tests co-localisés avec le code
-   • ...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-⚠️  Points d'amélioration :
-   • Coverage global à XX% (objectif 80%)
-   • XX composants critiques non testés
-   • ...
+TOP 3 DES ACTIONS PRIORITAIRES (TOUTES CATÉGORIES) :
 
-❌ Problèmes critiques :
-   • XX tests en échec
-   • Pas de tests d'intégration
-   • ...
+1. CRITIQUE - [Action n°1]
+   Catégorie : [Architecture/Qualité/Tests/Sécurité]
+   Impact    : [Élevé/Moyen/Faible]
+   Effort    : [Élevé/Moyen/Faible]
+   Priorité  : IMMÉDIATE
 
-📋 Détails dans le rapport : /bear-react:check testing
+   Description détaillée :
+   [Explication du problème et solution proposée]
 
-═══════════════════════════════════════════════════
-🔒 4. SÉCURITÉ : XX/25
-═══════════════════════════════════════════════════
+   Fichiers concernés :
+   - [fichier:ligne]
 
-🚨 Alertes de sécurité : XX CRITIQUES, XX HAUTES, XX MOYENNES
+   Exemple de correction :
+   [Code ou commande de correction]
 
-✅ Points forts :
-   • Pas de secrets détectés dans le code
-   • Validation des inputs avec Zod
-   • ...
+2. IMPORTANT - [Action n°2]
+   [Même format...]
 
-⚠️  Points d'amélioration :
-   • XX dépendances avec vulnérabilités moyennes
-   • CSP non configuré
-   • ...
+3. RECOMMANDÉ - [Action n°3]
+   [Même format...]
 
-❌ Problèmes critiques :
-   • XX usages de dangerouslySetInnerHTML sans sanitization
-   • XX vulnérabilités npm critiques
-   • Tokens JWT dans localStorage
-   • ...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-📋 Détails dans le rapport : /bear-react:check security
+GAINS RAPIDES (impact élevé / effort faible) :
 
-═══════════════════════════════════════════════════
-🎯 TOP 3 ACTIONS PRIORITAIRES GLOBALES
-═══════════════════════════════════════════════════
+- [Gain rapide n°1] - Catégorie : [X] - Impact : [X] - Effort : [X]
+- [Gain rapide n°2] - Catégorie : [X] - Impact : [X] - Effort : [X]
+- [Gain rapide n°3] - Catégorie : [X] - Impact : [X] - Effort : [X]
 
-1. [CRITIQUE - Sécurité] Corriger les vulnérabilités XSS
-   📍 Fichiers : RichTextDisplay.tsx, UserComments.tsx
-   🔧 Action : Implémenter DOMPurify.sanitize()
-   ⏱️  Effort : 2-4 heures
-   💥 Impact : Sécurité critique
-   📚 Référence : .claude/references/base/security.md
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2. [HAUTE - Testing] Augmenter le coverage de XX% à 80%
-   📍 Composants : UserProfile, Dashboard, AuthForm
-   🔧 Action : Ajouter tests unitaires et d'intégration
-   ⏱️  Effort : 2-3 jours
-   💥 Impact : Qualité et maintenabilité
-   📚 Référence : .claude/references/base/testing.md
+PLAN D'ACTION RECOMMANDÉ :
 
-3. [HAUTE - Architecture] Refactorer la structure des features
-   📍 Dossiers : /src/components, /src/utils
-   🔧 Action : Migrer vers feature-based structure
-   ⏱️  Effort : 1 semaine
-   💥 Impact : Maintenabilité long terme
-   📚 Référence : .claude/references/react/architecture.md
+SEMAINE 1 (immédiat) :
+- [ ] [Action critique n°1]
+- [ ] [Gain rapide prioritaire]
 
-═══════════════════════════════════════════════════
-📈 PLAN D'ACTION DÉTAILLÉ
-═══════════════════════════════════════════════════
+SEMAINES 2-4 (court terme) :
+- [ ] [Action importante n°2]
+- [ ] [Autres gains rapides]
 
-🔴 SPRINT 1 - Actions Critiques (Semaine 1)
-   [ ] Corriger toutes les vulnérabilités XSS
-   [ ] Mettre à jour les dépendances vulnérables
-   [ ] Supprimer les secrets du code source
-   [ ] Corriger les tests en échec
-   Effort total : 1 semaine
-   Impact : Sécurité et stabilité
+MOIS 2-3 (moyen terme) :
+- [ ] [Action recommandée n°3]
+- [ ] [Améliorations progressives]
 
-🟡 SPRINT 2 - Actions Hautes (Semaines 2-3)
-   [ ] Augmenter le coverage à 80%
-   [ ] Refactorer les composants >300 lignes
-   [ ] Corriger les violations ESLint critiques
-   [ ] Configurer Prettier
-   Effort total : 2 semaines
-   Impact : Qualité du code
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟢 SPRINT 3 - Actions Moyennes (Semaines 4-6)
-   [ ] Refactorer vers feature-based architecture
-   [ ] Réduire les types 'any' à <5%
-   [ ] Implémenter les tests d'intégration
-   [ ] Documenter l'architecture
-   Effort total : 3 semaines
-   Impact : Maintenabilité
+SYNTHÈSE POUR LA DIRECTION :
 
-⚪ BACKLOG - Améliorations continues
-   [ ] Mettre en place Renovate/Dependabot
-   [ ] Optimiser les performances
-   [ ] Améliorer l'accessibilité (a11y)
-   [ ] Documentation complète
+[Paragraphe de synthèse sur l'état général du projet, ses forces et
+faiblesses majeures et la trajectoire recommandée pour améliorer la
+conformité. Préciser si le projet est prêt pour la production,
+nécessite des corrections ou un refactoring.]
 
-═══════════════════════════════════════════════════
-📊 MÉTRIQUES DE PROJET
-═══════════════════════════════════════════════════
+Recommandation générale : [Prêt pour la production / Corrections
+mineures / Refactoring majeur / Refonte nécessaire]
 
-📦 Dépendances :
-   • Total : XXX packages
-   • Vulnérabilités : XX critiques, XX hautes, XX moyennes
-   • Packages obsolètes : XX
-
-📁 Code base :
-   • Fichiers TypeScript/TSX : XXX
-   • Lignes de code : XXXXX
-   • Composants React : XXX
-   • Hooks personnalisés : XX
-
-🧪 Tests :
-   • Total tests : XXX
-   • Tests réussis : XXX
-   • Tests en échec : XX
-   • Coverage moyen : XX%
-
-⚠️  Dette technique :
-   • Violations ESLint : XXX
-   • Complexité cyclomatique moyenne : XX
-   • Fichiers >300 lignes : XX
-   • Duplications de code : XX instances
-   • Temps de correction estimé : XX jours
-
-═══════════════════════════════════════════════════
-💰 ESTIMATION EFFORT DE MISE EN CONFORMITÉ
-═══════════════════════════════════════════════════
-
-🎯 Pour atteindre 80/100 :
-   • Actions critiques : 1 semaine
-   • Actions hautes : 2 semaines
-   • Total : 3 semaines (1 développeur)
-
-🎯 Pour atteindre 90/100 :
-   • Actions critiques + hautes : 3 semaines
-   • Actions moyennes : 3 semaines
-   • Total : 6 semaines (1 développeur)
-
-🎯 Pour atteindre 95+/100 :
-   • Toutes les actions + améliorations continues
-   • Total : 8-10 semaines (1 développeur)
-
-═══════════════════════════════════════════════════
-📚 RÉFÉRENCES ET RESSOURCES
-═══════════════════════════════════════════════════
-
-📖 Règles du projet :
-   • .claude/references/base/workflow-analysis.md - Workflow de développement
-   • .claude/references/react/architecture.md - Architecture React
-   • .claude/references/react/coding-standards.md - Standards de code
-   • .claude/references/base/solid-principles.md - Principes SOLID
-   • .claude/references/base/kiss-dry-yagni.md - Simplicité et DRY
-   • .claude/references/react/tooling.md - Outils et configuration
-   • .claude/references/base/testing.md - Stratégie de testing
-   • .claude/references/react/quality-tools.md - Outils de qualité
-   • .claude/references/base/git-workflow.md - Git et CI/CD
-   • .claude/references/base/documentation.md - Documentation
-   • .claude/references/base/security.md - Sécurité
-
-🔗 Ressources externes :
-   • React Best Practices : https://react.dev/learn
-   • TypeScript Handbook : https://www.typescriptlang.org/docs/
-   • Testing Library : https://testing-library.com/
-   • OWASP React Security : https://owasp.org/
-
-═══════════════════════════════════════════════════
-✅ PROCHAINES ÉTAPES RECOMMANDÉES
-═══════════════════════════════════════════════════
-
-1. 📋 Partager ce rapport avec l'équipe
-2. 🎯 Prioriser les actions critiques
-3. 📅 Planifier les sprints de correction
-4. 🔄 Mettre en place un processus de revue continu
-5. 📊 Programmer un audit de suivi dans 1 mois
-
-═══════════════════════════════════════════════════
-
-Rapport généré par Claude Code - Audit de Conformité React
-Pour plus de détails sur chaque section, exécuter les commandes :
-  • /bear-react:check architecture $ARGUMENTS
-  • /bear-react:check code-quality $ARGUMENTS
-  • /bear-react:check testing $ARGUMENTS
-  • /bear-react:check security $ARGUMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
-### Étape 6 : Génération de fichiers annexes
+## REMARQUES IMPORTANTES
 
-Si demandé, générer :
-- Fichier CSV avec la liste détaillée des problèmes
-- Rapport JSON pour intégration CI/CD
-- Checklist Markdown pour suivi des actions
-- Dashboard HTML avec graphiques
-
-### Étape 7 : Recommandations stratégiques
-
-Fournir des conseils stratégiques :
-- Processus d'amélioration continue
-- Intégration de l'audit dans la CI/CD
-- Formation de l'équipe sur les points faibles
-- Mise en place de guards automatiques (pre-commit hooks)
-- Revue de code orientée conformité
-
-### Notes importantes
-
-- Cet audit doit être objectif et factuel
-- Toujours référencer les règles spécifiques violées
-- Fournir des exemples concrets de code problématique
-- Proposer des solutions actionnables
-- Estimer l'effort réaliste de correction
-- Prioriser selon l'impact business et technique
+- Cette commande orchestre les 4 audits spécialisés
+- Utiliser Docker pour tous les outils d'analyse
+- Donner des exemples concrets avec fichier:ligne pour chaque problème
+- Prioriser les actions selon la matrice impact/effort
+- Les problèmes de sécurité sont TOUJOURS prioritaires
+- Proposer des corrections automatisables (scripts, hooks pre-commit)
+- Le rapport doit être actionnable, pas seulement descriptif
+- Adapter les recommandations au contexte métier du projet

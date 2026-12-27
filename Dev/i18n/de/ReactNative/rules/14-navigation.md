@@ -2,13 +2,13 @@
 
 ## Introduction
 
-Expo Router est le système de navigation recommandé pour Expo, basé sur le routing fichier (comme Next.js).
+Expo Router ist das empfohlene Navigationssystem für Expo und basiert auf dateibasiertem Routing (wie Next.js).
 
 > **Expo SDK 58:** Der Kern von Expo Router wurde überarbeitet. Bei eigenen Navigatoren oder Imports aus `expo-router/react-navigation` wurden einige APIs verschoben oder entfernt (Migrationsleitfaden SDK 57 auf 58); `withLayoutContext` ist zugunsten von `integrateWithRouter` veraltet. Quelle: [Expo SDK 58](https://expo.dev/changelog/sdk-58).
 
 ---
 
-## Installation & Setup
+## Installation und Einrichtung
 
 ### Installation
 
@@ -39,21 +39,21 @@ npx expo install expo-router react-native-safe-area-context react-native-screens
 
 ---
 
-## File-based Routing
+## Dateibasiertes Routing
 
-### Basic Structure
+### Grundstruktur
 
 ```
 app/
-├── _layout.tsx              # Root layout
-├── index.tsx                # Home screen (/)
-├── about.tsx                # About screen (/about)
-├── profile.tsx              # Profile screen (/profile)
+├── _layout.tsx              # Root-Layout
+├── index.tsx                # Startbildschirm (/)
+├── about.tsx                # Info-Bildschirm (/about)
+├── profile.tsx              # Profilbildschirm (/profile)
 └── article/
-    └── [id].tsx            # Dynamic route (/article/123)
+    └── [id].tsx            # Dynamische Route (/article/123)
 ```
 
-### Root Layout
+### Root-Layout
 
 ```typescript
 // app/_layout.tsx
@@ -86,18 +86,18 @@ export default function RootLayout() {
 
 ---
 
-## Route Groups
+## Routengruppen
 
-### Tab Navigation
+### Tab-Navigation
 
 ```
 app/
 ├── _layout.tsx
 └── (tabs)/
-    ├── _layout.tsx          # Tabs layout
-    ├── index.tsx            # Home tab
-    ├── explore.tsx          # Explore tab
-    └── profile.tsx          # Profile tab
+    ├── _layout.tsx          # Tabs-Layout
+    ├── index.tsx            # Home-Tab
+    ├── explore.tsx          # Entdecken-Tab
+    └── profile.tsx          # Profil-Tab
 ```
 
 ```typescript
@@ -145,14 +145,14 @@ export default function TabsLayout() {
 }
 ```
 
-### Auth Group
+### Auth-Gruppe
 
 ```
 app/
 ├── _layout.tsx
 ├── (tabs)/
 └── (auth)/
-    ├── _layout.tsx          # Auth layout
+    ├── _layout.tsx          # Auth-Layout
     ├── login.tsx            # /login
     └── register.tsx         # /register
 ```
@@ -184,9 +184,9 @@ export default function AuthLayout() {
 
 ---
 
-## Dynamic Routes
+## Dynamische Routen
 
-### Single Parameter
+### Ein einzelner Parameter
 
 ```typescript
 // app/article/[id].tsx
@@ -204,11 +204,11 @@ export default function ArticleScreen() {
   );
 }
 
-// Navigate: router.push('/article/123')
+// Navigieren: router.push('/article/123')
 // URL: /article/123
 ```
 
-### Multiple Parameters
+### Mehrere Parameter
 
 ```typescript
 // app/user/[userId]/post/[postId].tsx
@@ -223,11 +223,11 @@ export default function PostScreen() {
   return <Text>User {userId}, Post {postId}</Text>;
 }
 
-// Navigate: router.push('/user/42/post/100')
+// Navigieren: router.push('/user/42/post/100')
 // URL: /user/42/post/100
 ```
 
-### Catch-all Routes
+### Catch-all-Routen
 
 ```typescript
 // app/blog/[...slug].tsx
@@ -242,36 +242,36 @@ export default function BlogScreen() {
   return <Text>{path}</Text>;
 }
 
-// Navigate: router.push('/blog/2024/01/my-article')
+// Navigieren: router.push('/blog/2024/01/my-article')
 // URL: /blog/2024/01/my-article
 ```
 
 ---
 
-## Navigation API
+## Navigations-API
 
-### Programmatic Navigation
+### Programmatische Navigation
 
 ```typescript
 import { router } from 'expo-router';
 
-// Push (add to stack)
+// Push (auf den Stack legen)
 router.push('/article/123');
 
-// Replace (replace current screen)
+// Replace (aktuellen Screen ersetzen)
 router.replace('/login');
 
-// Go back
+// Zurückgehen
 router.back();
 
-// Can go back?
+// Kann man zurückgehen?
 if (router.canGoBack()) {
   router.back();
 } else {
   router.replace('/');
 }
 
-// Navigate with params
+// Mit Parametern navigieren
 router.push({
   pathname: '/article/[id]',
   params: { id: '123', source: 'home' },
@@ -281,7 +281,7 @@ router.push({
 router.push('/search?q=react&category=tech');
 ```
 
-### useRouter Hook
+### useRouter-Hook
 
 ```typescript
 import { useRouter } from 'expo-router';
@@ -297,7 +297,7 @@ const MyComponent = () => {
 };
 ```
 
-### useNavigation Hook
+### useNavigation-Hook
 
 ```typescript
 import { useNavigation } from 'expo-router';
@@ -351,7 +351,7 @@ const MyComponent = () => {
 }
 ```
 
-### Handling Deep Links
+### Deep Links verarbeiten
 
 ```typescript
 // app/article/[id].tsx
@@ -361,7 +361,7 @@ export default function ArticleScreen() {
   const params = useLocalSearchParams<{ id: string }>();
   const globalParams = useGlobalSearchParams();
 
-  // Both work:
+  // Beides funktioniert:
   // myapp://article/123
   // https://myapp.com/article/123
 
@@ -371,7 +371,7 @@ export default function ArticleScreen() {
 
 ---
 
-## Modal Screens
+## Modale Screens
 
 ```typescript
 // app/_layout.tsx
@@ -398,13 +398,13 @@ export default function ModalScreen() {
   );
 }
 
-// Open modal
+// Modal öffnen
 router.push('/modal');
 ```
 
 ---
 
-## Protected Routes
+## Geschützte Routen
 
 ```typescript
 // app/_layout.tsx
@@ -414,7 +414,7 @@ import { useAuthStore } from '@/stores/auth.store';
 export default function RootLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  // Redirect to login if not authenticated
+  // Zum Login weiterleiten, falls nicht angemeldet
   if (!isAuthenticated) {
     return <Redirect href="/(auth)/login" />;
   }
@@ -426,7 +426,7 @@ export default function RootLayout() {
   );
 }
 
-// Or per-screen protection
+// Oder Schutz pro Screen
 // app/profile.tsx
 export default function ProfileScreen() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -441,7 +441,7 @@ export default function ProfileScreen() {
 
 ---
 
-## Type-safe Navigation
+## Typsichere Navigation
 
 ```typescript
 // types/navigation.types.ts
@@ -456,7 +456,7 @@ export type RootStackParamList = {
 // Usage
 import { router } from 'expo-router';
 
-// Type-safe navigation
+// Typsichere Navigation
 const navigateToArticle = (id: string) => {
   router.push({
     pathname: '/article/[id]',
@@ -467,9 +467,9 @@ const navigateToArticle = (id: string) => {
 
 ---
 
-## Navigation Patterns
+## Navigationsmuster
 
-### 1. Bottom Tabs with Stack
+### 1. Bottom Tabs mit Stack
 
 ```
 app/
@@ -478,18 +478,18 @@ app/
     ├── _layout.tsx
     ├── home/
     │   ├── _layout.tsx
-    │   ├── index.tsx        # Home list
-    │   └── [id].tsx         # Home detail
+    │   ├── index.tsx        # Home-Liste
+    │   └── [id].tsx         # Home-Detail
     └── profile/
         ├── _layout.tsx
         ├── index.tsx        # Profile
         └── settings.tsx     # Settings
 ```
 
-### 2. Drawer Navigation
+### 2. Drawer-Navigation
 
 ```typescript
-// Use expo-router with react-navigation drawer
+// expo-router mit dem Drawer von react-navigation verwenden
 import { Drawer } from 'expo-router/drawer';
 
 export default function DrawerLayout() {
@@ -502,7 +502,7 @@ export default function DrawerLayout() {
 }
 ```
 
-### 3. Onboarding Flow
+### 3. Onboarding-Ablauf
 
 ```
 app/
@@ -516,15 +516,15 @@ app/
 
 ---
 
-## Screen Options
+## Screen-Optionen
 
 ```typescript
-// Per-screen options
+// Optionen pro Screen
 export default function ArticleScreen() {
   return <View />;
 }
 
-// Export options
+// Optionen exportieren
 export const options = {
   title: 'Article',
   headerShown: true,
@@ -532,7 +532,7 @@ export const options = {
   headerBackTitle: 'Back',
 };
 
-// Or use useNavigation
+// Oder useNavigation verwenden
 const ArticleScreen = () => {
   const navigation = useNavigation();
 
@@ -552,7 +552,7 @@ const ArticleScreen = () => {
 
 ## Best Practices
 
-### 1. Organize by Feature
+### 1. Nach Feature organisieren
 
 ```
 app/
@@ -568,16 +568,16 @@ app/
 │       └── settings.tsx
 ```
 
-### 2. Use Route Groups
+### 2. Routengruppen verwenden
 
 ```
 app/
-├── (public)/        # Public routes
-├── (protected)/     # Protected routes
-└── (modal)/         # Modal screens
+├── (public)/        # Öffentliche Routen
+├── (protected)/     # Geschützte Routen
+└── (modal)/         # Modale Screens
 ```
 
-### 3. Type All Params
+### 3. Alle Parameter typisieren
 
 ```typescript
 const { id } = useLocalSearchParams<{ id: string }>();
@@ -611,6 +611,8 @@ cd ios && pod install
 // navigation/AppNavigator.tsx
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { HomeScreen } from '../screens/HomeScreen';
+import { DetailScreen } from '../screens/DetailScreen';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -645,6 +647,10 @@ export function AppNavigator() {
 ### Von einem Screen navigieren
 
 ```typescript
+// screens/HomeScreen.tsx
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../navigation/AppNavigator';
+
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: Props) {
@@ -664,7 +670,15 @@ export function HomeScreen({ navigation }: Props) {
 ### Bottom Tab Navigator
 
 ```typescript
+// navigation/TabNavigator.tsx
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import Ionicons from '@react-native-vector-icons/ionicons';
+
+export type TabParamList = {
+  Home: undefined;
+  Search: undefined;
+  Profile: undefined;
+};
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
@@ -674,11 +688,14 @@ export function TabNavigator() {
       screenOptions={({ route }) => ({
         tabBarIcon: ({ color, size }) => {
           const icons: Record<string, React.ComponentProps<typeof Ionicons>['name']> = {
-            Home: 'home', Search: 'search', Profile: 'person',
+            Home: 'home',
+            Search: 'search',
+            Profile: 'person',
           };
           return <Ionicons name={icons[route.name]} size={size} color={color as string} />;
         },
         tabBarActiveTintColor: '#007AFF',
+        tabBarInactiveTintColor: 'gray',
         headerShown: false,
       })}
     >
@@ -693,6 +710,7 @@ export function TabNavigator() {
 ### Drawer Navigator
 
 ```typescript
+// navigation/DrawerNavigator.tsx
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -702,7 +720,13 @@ export function DrawerNavigator() {
   return (
     // GestureHandlerRootView ist für den Drawer erforderlich
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <Drawer.Navigator initialRouteName="Home">
+      <Drawer.Navigator
+        initialRouteName="Home"
+        screenOptions={{
+          drawerStyle: { backgroundColor: '#f9f9f9', width: 240 },
+          drawerActiveTintColor: '#007AFF',
+        }}
+      >
         <Drawer.Screen name="Home" component={HomeScreen} options={{ title: 'Startseite' }} />
         <Drawer.Screen name="Settings" component={SettingsScreen} options={{ title: 'Einstellungen' }} />
       </Drawer.Navigator>

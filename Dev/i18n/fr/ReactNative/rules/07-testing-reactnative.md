@@ -1,4 +1,4 @@
-# Testing React Native
+# Tests React Native
 
 ## Introduction
 
@@ -6,32 +6,31 @@ Les tests garantissent la qualité et la stabilité de l'application React Nativ
 
 ---
 
-## Types de Tests
+## Types de tests
 
-### 1. Unit Tests (Jest)
-### 2. Component Tests (React Native Testing Library)
-### 3. Integration Tests
-### 4. E2E Tests (Detox)
+### 1. Tests unitaires (Jest)
+### 2. Tests de composants (React Native Testing Library)
+### 3. Tests d'intégration
+### 4. Tests E2E (Detox)
 
 ---
 
-## Jest Configuration
+## Configuration de Jest
 
-Installer `jest-expo` avec `@react-native/jest-preset` (peer dependency de `jest-expo`) :
+### Preset par défaut : `@react-native/jest-preset`
+
+Depuis React Native 0.85, le preset Jest officiel est fourni par le paquet dédié `@react-native/jest-preset` (extrait de `react-native`). Il gère nativement la New Architecture et Hermes.
 
 ```bash
-npx expo install jest-expo jest @react-native/jest-preset -- --save-dev
+# Installation (React Native 0.85+)
+npm install --save-dev @react-native/jest-preset
 ```
 
-### jest.config.js
-
 ```javascript
+// jest.config.js — React Native 0.85+ (bare ou Expo bare workflow)
 module.exports = {
-  preset: 'jest-expo',
+  preset: '@react-native/jest-preset',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
-  transformIgnorePatterns: [
-    'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)',
-  ],
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
     '!src/**/*.d.ts',
@@ -49,21 +48,36 @@ module.exports = {
 };
 ```
 
+> **Projets Expo (managed workflow) :** utiliser `jest-expo` à la place de `@react-native/jest-preset`. `jest-expo` gère les transformations Expo et reste le preset recommandé pour Expo SDK 52+.
+>
+> L'installer avec `@react-native/jest-preset` (peer dependency de `jest-expo`) : `npx expo install jest-expo jest @react-native/jest-preset -- --save-dev`.
+>
+> ```javascript
+> // jest.config.js — Expo managed workflow
+> module.exports = {
+>   preset: 'jest-expo',
+>   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
+>   transformIgnorePatterns: [
+>     'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)',
+>   ],
+> };
+> ```
+
 ### jest.setup.js
 
 ```javascript
-// Les matchers Jest sont intégrés à @testing-library/react-native (v12.4+) : aucun import.
-// @testing-library/jest-native est déprécié.
+// Les matchers Jest sont intégrés à @testing-library/react-native (v12.4+) : aucun import supplémentaire.
+// @testing-library/jest-native est obsolète.
 
-// Mock expo modules
+// Mock des modules Expo
 jest.mock('expo-font');
 ```
 
 ---
 
-## Unit Tests
+## Tests unitaires
 
-### Testing Utilities
+### Utilitaires de test
 
 ```typescript
 // utils/formatDate.test.ts
@@ -81,7 +95,7 @@ describe('formatDate', () => {
 });
 ```
 
-### Testing Services
+### Tests des services
 
 ```typescript
 // services/api/users.service.test.ts
@@ -115,9 +129,9 @@ describe('UsersService', () => {
 
 ---
 
-## Component Tests
+## Tests de composants
 
-### Testing Library Setup
+### Mise en place de Testing Library
 
 ```bash
 npm install --save-dev @testing-library/react-native test-renderer
@@ -125,7 +139,7 @@ npm install --save-dev @testing-library/react-native test-renderer
 
 > **RNTL 14 :** `render`, `renderHook`, `fireEvent` et `act` sont asynchrones, toujours les `await`. `react-test-renderer` est remplacé par la peer dependency `test-renderer` (React 19+).
 
-### Testing Presentational Components
+### Tests des composants de présentation
 
 ```typescript
 // components/Button/Button.test.tsx
@@ -162,7 +176,7 @@ describe('Button', () => {
 });
 ```
 
-### Testing Hooks
+### Tests des hooks
 
 ```typescript
 // hooks/useCounter.test.ts
@@ -197,7 +211,7 @@ describe('useCounter', () => {
 });
 ```
 
-### Testing with React Query
+### Tests avec React Query
 
 ```typescript
 // hooks/useUsers.test.tsx
@@ -238,7 +252,7 @@ describe('useUsers', () => {
 
 ---
 
-## E2E Tests (Detox)
+## Tests E2E (Detox)
 
 ### Installation
 
@@ -292,7 +306,7 @@ module.exports = {
 };
 ```
 
-### E2E Test Example
+### Exemple de test E2E
 
 ```typescript
 // e2e/login.test.ts
@@ -329,7 +343,7 @@ describe('Login Flow', () => {
 
 ---
 
-## Test Organization
+## Organisation des tests
 
 ```
 __tests__/
@@ -356,33 +370,33 @@ e2e/
 ## Coverage
 
 ```bash
-# Run tests with coverage
+# Lancer les tests avec la couverture
 npm test -- --coverage
 
-# View coverage report
+# Consulter le rapport de couverture
 open coverage/lcov-report/index.html
 ```
 
 ---
 
-## Best Practices
+## Bonnes pratiques
 
-1. **Test behavior, not implementation**
-2. **Use data-testid for E2E**
-3. **Mock external dependencies**
-4. **Keep tests isolated**
-5. **Use descriptive test names**
+1. **Tester le comportement, pas l'implémentation**
+2. **Utiliser data-testid pour l'E2E**
+3. **Mocker les dépendances externes**
+4. **Garder les tests isolés**
+5. **Donner des noms descriptifs aux tests**
 
 ---
 
-## Checklist Testing
+## Checklist des tests
 
 - [ ] Jest configuré
 - [ ] Testing Library installé
 - [ ] Tests unitaires pour utils
 - [ ] Tests composants UI
-- [ ] Tests hooks customs
-- [ ] Tests integration (React Query)
+- [ ] Tests des hooks personnalisés
+- [ ] Tests d'intégration (React Query)
 - [ ] E2E Detox configuré
 - [ ] Coverage > 80%
 

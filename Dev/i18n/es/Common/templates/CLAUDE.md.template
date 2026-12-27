@@ -6,25 +6,25 @@
 
 Este proyecto utiliza las reglas de **Bear Craft** para el desarrollo asistido por IA.
 
-### Tecnologias
+### Tecnologías
 {TECH_LIST}
 
 ### Estructura del proyecto
 ```
 {{PROJECT_ROOT}}/
 ├── .claude/
-│   ├── rules/       # Estandares de codigo (auto-cargados)
+│   ├── rules/       # Estándares de código (auto-cargados)
 │   ├── agents/      # Agentes IA especializados
 │   ├── commands/    # Comandos slash
 │   └── skills/      # Capacidades extendidas
-└── src/             # Codigo fuente de la aplicacion
+└── src/             # Código fuente de la aplicación
 ```
 
-## Por que (Objetivo & Organizacion)
+## Por que (Objetivo & Organización)
 
 ### Principios fundamentales
-- **Analisis antes de accion**: Siempre entender el codigo antes de modificar (ver `rules/01-workflow-analysis.md`)
-- **SOLID + KISS**: Codigo limpio y mantenible (ver `rules/04-solid-principles.md`)
+- **Análisis antes de acción**: Siempre entender el código antes de modificar (ver `rules/01-workflow-analysis.md`)
+- **SOLID + KISS**: Código limpio y mantenible (ver `rules/04-solid-principles.md`)
 - **TDD/BDD**: Desarrollo guiado por pruebas (ver `rules/07-testing.md`)
 - **Seguridad primero**: Conformidad OWASP (ver `rules/11-security.md`)
 
@@ -48,9 +48,9 @@ make build             # Build del proyecto
 ```
 
 ### Flujo de desarrollo
-1. **Analizar** - Leer codigo existente, identificar impactos
+1. **Analizar** - Leer código existente, identificar impactos
 2. **Prueba primero** - Escribir prueba que falla (RED)
-3. **Implementar** - Codigo minimo para pasar (GREEN)
+3. **Implementar** - Código mínimo para pasar (GREEN)
 4. **Refactorizar** - Limpiar mientras las pruebas pasan
 5. **Calidad** - Ejecutar `make quality` antes de commit
 
@@ -60,7 +60,7 @@ make build             # Build del proyecto
 |------|---------|
 | Workflow | `rules/01-workflow-analysis.md` |
 | Arquitectura | `rules/02-architecture*.md` |
-| Estandares de codigo | `rules/03-coding-standards.md` |
+| Estándares de código | `rules/03-coding-standards.md` |
 | Principios SOLID | `rules/04-solid-principles.md` |
 | KISS/DRY/YAGNI | `rules/05-kiss-dry-yagni.md` |
 | Pruebas | `rules/07-testing.md` |

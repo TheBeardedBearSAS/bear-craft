@@ -12,9 +12,9 @@ arguments:
 
 # /bear-workflow:init
 
-## Missao
+## Missão
 
-Analisar o contexto atual do projeto e recomendar o track de desenvolvimento ideal. Inicializar o acompanhamento do workflow e guiar o usuario pelas fases adequadas.
+Analisar o contexto atual do projeto e recomendar o track de desenvolvimento ideal. Inicializar o acompanhamento do workflow e guiar o usuário pelas fases adequadas.
 
 ## Workflow
 
@@ -22,7 +22,7 @@ Analisar o contexto atual do projeto e recomendar o track de desenvolvimento ide
 
 ```
 +==============================================================+
-|             INICIALIZACAO DO WORKFLOW                            |
+|             INICIALIZAÇÃO DO WORKFLOW                            |
 +================================================================+
 | Analisando contexto do projeto...                               |
 +================================================================+
@@ -31,15 +31,15 @@ Analisar o contexto atual do projeto e recomendar o track de desenvolvimento ide
 **Analisar:**
 
 1. **Estrutura do Projeto**
-   - Verificar existencia do diretorio `.claude/`
-   - Detectar stack tecnologico a partir dos arquivos
+   - Verificar existência do diretório `.claude/`
+   - Detectar stack tecnológico a partir dos arquivos
    - Identificar framework (Symfony, Flutter, React, etc.)
 
-2. **Documentacao Existente**
+2. **Documentação Existente**
    - `project-management/prd.md` - PRD existe?
    - `project-management/tech-spec.md` - Tech Spec existe?
    - `project-management/backlog/` - Backlog existe?
-   - `README.md` - Descricao do projeto
+   - `README.md` - Descrição do projeto
 
 3. **Tamanho do Codebase**
    - Contar arquivos fonte
@@ -49,44 +49,44 @@ Analisar o contexto atual do projeto e recomendar o track de desenvolvimento ide
 4. **Contexto Git**
    - Branch atual
    - Commits recentes
-   - Mudancas em aberto
+   - Mudanças em aberto
 
-### Etapa 2: Avaliacao de Complexidade
+### Etapa 2: Avaliação de Complexidade
 
-**Matriz de Pontuacao:**
+**Matriz de Pontuação:**
 
 | Fator | Quick (1) | Standard (2) | Enterprise (3) |
 |-------|-----------|--------------|----------------|
 | Arquivos a modificar | 1-5 | 5-50 | 50+ |
 | Novas entidades/tabelas | 0 | 1-3 | 4+ |
-| Integracoes externas | 0 | 1 | 2+ |
+| Integrações externas | 0 | 1 | 2+ |
 | User stories estimadas | 1-3 | 3-15 | 15+ |
 | Equipes envolvidas | 1 | 1 | 2+ |
-| Implicacoes de seguranca | Baixa | Media | Alta |
+| Implicações de segurança | Baixa | Media | Alta |
 
-**Calcular Pontuacao:**
-- Pontuacao 6-8: Quick Flow
-- Pontuacao 9-14: Standard
-- Pontuacao 15+: Enterprise
+**Calcular Pontuação:**
+- Pontuação 6-8: Quick Flow
+- Pontuação 9-14: Standard
+- Pontuação 15+: Enterprise
 
-### Etapa 3: Recomendacao de Track
+### Etapa 3: Recomendação de Track
 
 ```
 +==============================================================+
-|               ANALISE DO PROJETO CONCLUIDA                      |
+|               ANÁLISE DO PROJETO CONCLUÍDA                      |
 +================================================================+
 | Projeto: my-awesome-app                                         |
 | Stack: Symfony 7.x + React 18                                   |
 | Status: Projeto existente com backlog                           |
 +================================================================+
 |                                                                 |
-| AVALIACAO DE COMPLEXIDADE:                                      |
+| AVALIAÇÃO DE COMPLEXIDADE:                                      |
 | +-- Arquivos impactados:    ~25        [Standard]               |
 | +-- Novas entidades:        2          [Standard]               |
-| +-- Integracoes:            1 (Stripe) [Standard]               |
+| +-- Integrações:            1 (Stripe) [Standard]               |
 | +-- Stories estimadas:      8          [Standard]               |
 | +-- Equipes:                1          [Quick]                  |
-| +-- Seguranca:              Alta       [Enterprise]             |
+| +-- Segurança:              Alta       [Enterprise]             |
 |                                                                 |
 | =============================================================  |
 | TRACK RECOMENDADO: STANDARD                                     |
@@ -94,9 +94,9 @@ Analisar o contexto atual do projeto e recomendar o track de desenvolvimento ide
 |                                                                 |
 | Justificativa:                                                  |
 | - Escopo da feature requer planejamento (8 stories)             |
-| - Integracao externa precisa de design tecnico                  |
-| - Implicacoes de seguranca requerem arquitetura cuidadosa       |
-| - Equipe unica pode lidar sem processo enterprise completo      |
+| - Integração externa precisa de design técnico                  |
+| - Implicações de segurança requerem arquitetura cuidadosa       |
+| - Equipe única pode lidar sem processo enterprise completo      |
 |                                                                 |
 +================================================================+
 ```
@@ -112,10 +112,10 @@ Com base no track, mostrar o workflow:
 +================================================================+
 |                                                                 |
 |  +------------------+                                           |
-|  |  IMPLEMENTACAO   | <- Comece aqui                            |
+|  |  IMPLEMENTAÇÃO   | <- Comece aqui                            |
 |  +------------------+                                           |
 |                                                                 |
-| Sem documentacao necessaria. Direto para a codificacao.         |
+| Sem documentação necessária. Direto para a codificação.         |
 |                                                                 |
 | Comandos:                                                       |
 | - /bear-qa:tdd    - Corrigir com TDD                    |
@@ -131,7 +131,7 @@ Com base no track, mostrar o workflow:
 +================================================================+
 |                                                                 |
 |  +------------+    +----------+    +--------------+             |
-|  | PLANEJAM.  | -> |  DESIGN  | -> |IMPLEMENTACAO |             |
+|  | PLANEJAM.  | -> |  DESIGN  | -> |IMPLEMENTAÇÃO |             |
 |  +------------+    +----------+    +--------------+             |
 |       ^                                                         |
 |   Comece aqui                                                   |
@@ -141,9 +141,9 @@ Com base no track, mostrar o workflow:
 | - /bear-workflow:plan --only=backlog - Criar user stories                |
 |                                                                 |
 | Fase 2 - Design:                                                |
-| - /bear-workflow:design - Design tecnico                  |
+| - /bear-workflow:design - Design técnico                  |
 |                                                                 |
-| Fase 3 - Implementacao:                                         |
+| Fase 3 - Implementação:                                         |
 | - /bear-workflow:start N       - Preparação do sprint                |
 | - /bear-workflow:implement     - Desenvolvimento TDD/BDD             |
 | - /bear-workflow:auto-sprint N - Sprint de ponta a ponta             |
@@ -158,13 +158,13 @@ Com base no track, mostrar o workflow:
 +================================================================+
 |                                                                 |
 |  +----------+  +----------+  +--------+  +--------------+      |
-|  | ANALISE  |->| PLANEJ.  |->| DESIGN |->|IMPLEMENTACAO |      |
+|  | ANÁLISE  |->| PLANEJ.  |->| DESIGN |->|IMPLEMENTAÇÃO |      |
 |  +----------+  +----------+  +--------+  +--------------+      |
 |       ^                                                         |
 |   Comece aqui                                                   |
 |                                                                 |
-| Fase 1 - Analise:                                               |
-| - /bear-workflow:plan --research        - Pesquisa e exploracao              |
+| Fase 1 - Análise:                                               |
+| - /bear-workflow:plan --research        - Pesquisa e exploração              |
 |                                                                 |
 | Fase 2 - Planejamento:                                          |
 | - /bear-workflow:plan --only=prd    - PRD completo                       |
@@ -174,7 +174,7 @@ Com base no track, mostrar o workflow:
 | - /bear-workflow:design - Tech spec completo              |
 | - /bear-common:architecture-decision - ADRs                          |
 |                                                                 |
-| Fase 4 - Implementacao:                                         |
+| Fase 4 - Implementação:                                         |
 | - /bear-workflow:start N       - Preparação do sprint                |
 | - /bear-workflow:implement     - Desenvolvimento TDD/BDD             |
 | - /bear-workflow:auto-sprint N - Sprint de ponta a ponta             |
@@ -235,18 +235,18 @@ routing:
     rules: []
 ```
 
-### Etapa 6: Indicar Proxima Acao
+### Etapa 6: Indicar Próxima Ação
 
 ```
 +==============================================================+
-|                    PRONTO PARA COMECAR                          |
+|                    PRONTO PARA COMEÇAR                          |
 +================================================================+
 | Workflow inicializado: track STANDARD                           |
 | Arquivo de status: project-management/workflow-status.yaml      |
 | Status do sprint: .bmad/sprint-status.yaml                      |
 |                                                                 |
 | ------------------------------------------------------------- |
-| PROXIMO PASSO: Fase de Planejamento                             |
+| PRÓXIMO PASSO: Fase de Planejamento                             |
 | ------------------------------------------------------------- |
 |                                                                 |
 | Comece com: /bear-workflow:plan                                      |
@@ -259,7 +259,7 @@ routing:
 +================================================================+
 ```
 
-## Opcoes de Override
+## Opções de Override
 
 ```bash
 # Forcar track especifico
@@ -268,7 +268,7 @@ routing:
 /bear-workflow:init --enterprise     # Forcar Enterprise
 
 # Fornecer dica de escopo
-/bear-workflow:init bug              # Dica: correcao de bug
+/bear-workflow:init bug              # Dica: correção de bug
 /bear-workflow:init feature          # Dica: nova funcionalidade
 /bear-workflow:init platform         # Dica: trabalho de plataforma
 ```
@@ -278,8 +278,8 @@ routing:
 - `/bear-workflow:status` - Verificar progresso atual do workflow
 - `/bear-workflow:plan` - Iniciar fase de planejamento
 - `/bear-workflow:design` - Iniciar fase de design
-- `/bear-workflow:implement` - Iniciar fase de implementacao
+- `/bear-workflow:implement` - Iniciar fase de implementação
 - `/bear-workflow:auto-sprint` - Executar um sprint inteiro de ponta a ponta (início → merge)
-- `/bear-workflow:plan --research` - Iniciar fase de analise (somente Enterprise)
+- `/bear-workflow:plan --research` - Iniciar fase de análise (somente Enterprise)
 
 > Não sabe qual caminho seguir? Veja a página de decisão: https://github.com/TheBeardedBearSAS/bear-craft/blob/main/docs/guides/pt/11-which-path.md

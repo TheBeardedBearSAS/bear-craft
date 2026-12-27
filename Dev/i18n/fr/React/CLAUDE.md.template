@@ -10,13 +10,13 @@
 ### Structure du projet
 ```
 src/
-├── components/           # Composants reutilisables (Atomic Design)
+├── components/           # Composants réutilisables (Atomic Design)
 │   ├── atoms/           # Boutons, inputs
 │   ├── molecules/       # FormField, Card
 │   └── organisms/       # Header, DataTable
-├── features/            # Fonctionnalites metier
+├── features/            # Fonctionnalités métier
 │   └── [feature-name]/
-│       ├── components/  # Composants specifiques
+│       ├── components/  # Composants spécifiques
 │       ├── hooks/       # Hooks custom
 │       ├── services/    # Services API
 │       └── types/       # Types TypeScript
@@ -29,46 +29,46 @@ src/
 ## Pourquoi (Objectif & Organisation)
 
 ### Architecture: Feature-Based + Atomic Design
-- **Components**: UI reutilisable (atoms -> organisms)
-- **Features**: Logique metier par domaine
-- **Services**: Acces aux APIs et donnees externes
+- **Components**: UI réutilisable (atoms -> organisms)
+- **Features**: Logique métier par domaine
+- **Services**: Accès aux APIs et données externes
 
 Voir `.claude/references/react/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Analyse avant code | Consulter `rules/01-workflow-analysis.md` |
 | TypeScript strict | `strict: true` dans tsconfig |
 | Coverage 80%+ | Tous composants/hooks testes |
-| ESLint 0 warnings | Qualite code obligatoire |
+| ESLint 0 warnings | Qualité code obligatoire |
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
 {{PACKAGE_MANAGER}} install    # Installation
 {{PACKAGE_MANAGER}} run dev    # Serveur dev
 {{PACKAGE_MANAGER}} run build  # Build production
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
 {{PACKAGE_MANAGER}} run lint       # Linter
-{{PACKAGE_MANAGER}} run type-check # Verification types
+{{PACKAGE_MANAGER}} run type-check # Vérification types
 {{PACKAGE_MANAGER}} run test       # Tests unitaires
 {{PACKAGE_MANAGER}} run test:e2e   # Tests E2E
-{{PACKAGE_MANAGER}} run quality    # Tout verifier
+{{PACKAGE_MANAGER}} run quality    # Tout vérifier
 ```
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
-2. **TDD** - Test first, puis implementation
-3. **Qualite** - `{{PACKAGE_MANAGER}} run quality`
+2. **TDD** - Test first, puis implémentation
+3. **Qualité** - `{{PACKAGE_MANAGER}} run quality`
 4. **Commit** - Conventional Commits
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -77,10 +77,10 @@ Voir `.claude/references/react/architecture.md` pour les patterns.
 | Standards | `.claude/references/react/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Cette section est preservee lors des mises a jour -->
 

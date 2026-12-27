@@ -5,6 +5,6 @@ description: Stratégie de tests Flutter. Use when writing tests, reviewing test
 
 # Testing Flutter - Stratégie Complète
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ../../references/flutter/testing.md for detailed documentation.
+Voir ../../references/flutter/testing.md pour la documentation détaillée.

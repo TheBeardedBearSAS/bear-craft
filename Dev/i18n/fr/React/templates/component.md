@@ -153,7 +153,7 @@ export const ComponentName = ({
 ## Pattern Container/Presenter
 
 ```typescript
-// ComponentNameContainer.tsx (Smart Component)
+// ComponentNameContainer.tsx (composant conteneur)
 import { FC } from 'react';
 import { useCustomLogic } from './hooks/useCustomLogic';
 import { ComponentNamePresenter } from './ComponentNamePresenter';
@@ -177,7 +177,7 @@ export const ComponentNameContainer: FC = () => {
   );
 };
 
-// ComponentNamePresenter.tsx (Dumb Component)
+// ComponentNamePresenter.tsx (composant de présentation)
 import { FC } from 'react';
 import type { Data } from './types';
 
@@ -262,7 +262,7 @@ export const WithAction: Story = {
 };
 ```
 
-## Index File
+## Fichier d'index
 
 ```typescript
 // index.ts

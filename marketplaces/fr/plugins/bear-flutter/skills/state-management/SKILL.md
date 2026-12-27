@@ -5,6 +5,6 @@ description: State Management Flutter. Use when managing application state.
 
 # State Management Flutter
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/flutter/state-management.md for detailed documentation.
+Voir ${CLAUDE_PLUGIN_ROOT}/references/flutter/state-management.md pour la documentation détaillée.

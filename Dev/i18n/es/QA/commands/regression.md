@@ -1,34 +1,34 @@
 ---
-description: "Ver y gestionar el registro de tests de regresion QA Recette"
+description: "Ver y gestionar el registro de tests de regresión QA Recette"
 argument-hint: "[--list|--stats|--check] [--status=<active|verified|obsolete>] [--source=<story-id>]"
 ---
 
-# QA Recette Regression - Registro de Tests de Regresion
+# QA Recette Regression - Registro de Tests de Regresión
 
-Ver y gestionar el registro de tests de regresion. Navegar por los tests registrados, verificar puntuaciones de estabilidad y detectar violaciones de la Regla de Oro. Implementa la **Regla de Oro**: Un bug corregido NUNCA debe reaparecer.
+Ver y gestionar el registro de tests de regresión. Navegar por los tests registrados, verificar puntuaciones de estabilidad y detectar violaciones de la Regla de Oro. Implementa la **Regla de Oro**: Un bug corregido NUNCA debe reaparecer.
 
 ## Argumentos
 
 **$ARGUMENTS**
 
-- `--list` : Listar todos los tests de regresion del registro
-- `--stats` : Mostrar puntuacion de estabilidad y analisis de tendencia
-- `--check` : Ejecutar tests de regresion y detectar violaciones
+- `--list` : Listar todos los tests de regresión del registro
+- `--stats` : Mostrar puntuación de estabilidad y análisis de tendencia
+- `--check` : Ejecutar tests de regresión y detectar violaciones
 - `--status=<status>` : Filtrar por estado (active, verified, obsolete)
 - `--source=<id>` : Filtrar por story/sprint de origen (ej: US-001)
-- `--trend` : Mostrar datos de tendencia historica
+- `--trend` : Mostrar datos de tendencia histórica
 - `--format=<type>` : Formato de salida (table, yaml, json) — defecto: table
 
-## Caracteristicas Principales
+## Características Principales
 
-| Caracteristica | Descripcion |
+| Característica | Descripción |
 |----------------|-------------|
-| **Navegacion del Registro** | Listar todos los tests de regresion con metadatos |
-| **Puntuacion de Estabilidad** | Puntuacion de 0-100 basada en tasa de exito de tests |
-| **Analisis de Tendencia** | Tendencia historica de estabilidad de regresion |
-| **Verificacion Regla de Oro** | Alerta sobre fallos de tests de regresion |
+| **Navegación del Registro** | Listar todos los tests de regresión con metadatos |
+| **Puntuación de Estabilidad** | Puntuación de 0-100 basada en tasa de éxito de tests |
+| **Análisis de Tendencia** | Tendencia histórica de estabilidad de regresión |
+| **Verificación Regla de Oro** | Alerta sobre fallos de tests de regresión |
 | **Filtrado por Origen** | Filtrar tests por story o sprint de origen |
-| **Gestion de Estados** | Seguir tests activos, verificados y obsoletos |
+| **Gestión de Estados** | Seguir tests activos, verificados y obsoletos |
 
 ## Proceso
 
@@ -50,16 +50,16 @@ Ver y gestionar el registro de tests de regresion. Navegar por los tests registr
 ┌──────────┬─────────────────────────────────┬──────────┬──────────────────────────────┬──────────┐
 │ ID       │ Error                           │ Origen   │ Ruta del Test                │ Estado   │
 ├──────────┼─────────────────────────────────┼──────────┼──────────────────────────────┼──────────┤
-│ REG-001  │ Validacion login no mostrada    │ US-001   │ tests/Unit/Auth/LoginTest.php │ verified │
+│ REG-001  │ Validación login no mostrada    │ US-001   │ tests/Unit/Auth/LoginTest.php │ verified │
 │ REG-002  │ Timeout API en /api/users       │ US-001   │ tests/Func/Api/UsersTest.php  │ active   │
 │ REG-003  │ Error calculo total carrito     │ US-015   │ tests/Unit/Cart/TotalTest.php │ active   │
 └──────────┴─────────────────────────────────┴──────────┴──────────────────────────────┴──────────┘
 ```
 
-### 3. Puntuacion de Estabilidad (--stats)
+### 3. Puntuación de Estabilidad (--stats)
 
 ```
-Puntuacion de Estabilidad de Regresion: 94/100
+Puntuación de Estabilidad de Regresión: 94/100
 
   Desglose:
     Tests activos:     12
@@ -77,18 +77,18 @@ Puntuacion de Estabilidad de Regresion: 94/100
   Tendencia: ↑ Mejorando (+6 pts en 5 ejecuciones)
 ```
 
-### 4. Verificacion Regla de Oro (--check)
+### 4. Verificación Regla de Oro (--check)
 
 ```
-Verificacion Regla de Oro: 1 VIOLACION DETECTADA
+Verificación Regla de Oro: 1 VIOLACIÓN DETECTADA
 
   ⚠ REG-002: Timeout API en /api/users
     Origen:  US-001
     Test:    tests/Functional/Api/UsersTest.php
     Estado:  FALLANDO (pasaba el 2026-01-30)
-    Accion:  Bug reaparecido — correccion inmediata requerida
+    Acción:  Bug reaparecido — corrección inmediata requerida
 
-  ✓ REG-001: Validacion login — EXITOSO
+  ✓ REG-001: Validación login — EXITOSO
   ✓ REG-003: Total carrito — EXITOSO
   ...
 
@@ -97,22 +97,22 @@ Verificacion Regla de Oro: 1 VIOLACION DETECTADA
 
 ## Fuentes de Datos
 
-| Fuente | Ruta | Descripcion |
+| Fuente | Ruta | Descripción |
 |--------|------|-------------|
-| Registro | `.recette/regression/registry.yaml` | Todos los tests de regresion registrados |
+| Registro | `.recette/regression/registry.yaml` | Todos los tests de regresión registrados |
 | Tests | `.recette/regression/tests/` | Archivos de tests generados |
-| Historico | `.recette/metrics/history.jsonl` | Datos historicos de ejecucion |
+| Histórico | `.recette/metrics/history.jsonl` | Datos históricos de ejecución |
 
 ## Ejemplos
 
 ```bash
-# Listar todos los tests de regresion
+# Listar todos los tests de regresión
 /bear-qa:regression --list
 
-# Mostrar puntuacion de estabilidad
+# Mostrar puntuación de estabilidad
 /bear-qa:regression --stats
 
-# Ejecutar verificacion de regresion (detectar violaciones)
+# Ejecutar verificación de regresión (detectar violaciones)
 /bear-qa:regression --check
 
 # Filtrar por story de origen
@@ -132,41 +132,41 @@ Verificacion Regla de Oro: 1 VIOLACION DETECTADA
 
 ```
 .recette/regression/
-├── registry.yaml          # Registro de tests de regresion
+├── registry.yaml          # Registro de tests de regresión
 └── tests/
-    ├── Unit/              # Tests de regresion unitarios
-    ├── Functional/        # Tests de regresion funcionales
-    └── Behat/             # Features de regresion Behat
+    ├── Unit/              # Tests de regresión unitarios
+    ├── Functional/        # Tests de regresión funcionales
+    └── Behat/             # Features de regresión Behat
 
 .recette/metrics/
-└── history.jsonl          # Datos historicos para analisis de tendencia
+└── history.jsonl          # Datos historicos para análisis de tendencia
 ```
 
 ## Comandos Relacionados
 
-| Comando | Descripcion |
+| Comando | Descripción |
 |---------|-------------|
-| `/bear-qa:recette` | Ejecutar pruebas de aceptacion |
-| `/bear-qa:fix` | Corregir bugs de una sesion |
-| `/bear-qa:status` | Mostrar estado de sesion |
+| `/bear-qa:recette` | Ejecutar pruebas de aceptación |
+| `/bear-qa:fix` | Corregir bugs de una sesión |
+| `/bear-qa:status` | Mostrar estado de sesión |
 | `/bear-qa:status --report` | Generar informe |
 
 ## Mensajes de Error
 
-| Error | Solucion |
+| Error | Solución |
 |-------|----------|
 | "Registro no encontrado" | Ejecute `/bear-qa:recette` primero para generar un registro |
-| "Sin tests de regresion" | No se detectaron errores en ejecuciones anteriores |
-| "Violacion de la Regla de Oro" | Un bug reaparecio — ejecute `/bear-qa:fix` |
-| "Archivo historico faltante" | Ejecute al menos 2 sesiones recette para tendencias |
+| "Sin tests de regresión" | No se detectaron errores en ejecuciones anteriores |
+| "Violación de la Regla de Oro" | Un bug reapareció — ejecute `/bear-qa:fix` |
+| "Archivo histórico faltante" | Ejecute al menos 2 sesiones recette para tendencias |
 
-## Mejores Practicas
+## Mejores Prácticas
 
 1. **Verifique regularmente** : Ejecute `--check` antes de cada despliegue
 2. **Monitoree tendencias** : Use `--stats --trend` para seguir la estabilidad
 3. **Corrija violaciones inmediatamente** : Las violaciones indican bugs reintroducidos
 4. **Limpie tests obsoletos** : Marque como obsoletos los tests de funcionalidades eliminadas
-5. **Filtre por origen** : Examine los tests de regresion por story para analisis dirigido
+5. **Filtre por origen** : Examine los tests de regresión por story para análisis dirigido
 
 ## Siguiente paso
 

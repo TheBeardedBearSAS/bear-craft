@@ -304,7 +304,7 @@ npx expo start
 ### Formation Continue
 
 - **Weekly**: Review d'une règle en équipe (15 min)
-- **Sprint**: Retrospective sur application des règles
+- **Sprint**: Rétrospective sur application des règles
 - **Monthly**: Update des règles si nécessaire
 
 ---
@@ -396,7 +396,7 @@ Après avoir suivi ce guide, vous devriez avoir:
 ✅ Règles copiées (si option complète)
 ✅ Environment configuré (TypeScript, ESLint, etc.)
 ✅ Dependencies installées
-✅ Verification tests passed
+✅ Vérification tests passed
 ✅ Équipe formée
 
 **Prêt à développer avec qualité!** 🚀

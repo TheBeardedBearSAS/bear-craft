@@ -1,9 +1,9 @@
 ---
 name: docker-hadolint
-description: Docker & Hadolint - Atoll Tourisme. Use when working with Docker or containers.
+description: Docker & Hadolint. Use when working with Docker or containers.
 ---
 
-# Docker & Hadolint - Atoll Tourisme
+# Docker & Hadolint
 
 This skill provides guidelines and best practices.
 

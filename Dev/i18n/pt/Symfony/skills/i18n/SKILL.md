@@ -1,10 +1,10 @@
 ---
 name: i18n
-description: "Règle 09 : Internationalisation (i18n). Use when implementing internationalization."
+description: "Regra 09: Internacionalização (i18n). Use when implementing internationalization."
 ---
 
-# Règle 09 : Internationalisation (i18n)
+# Regra 09: Internacionalização (i18n)
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/symfony/i18n.md for detailed documentation.
+Consulte ../../references/symfony/i18n.md para a documentação detalhada.

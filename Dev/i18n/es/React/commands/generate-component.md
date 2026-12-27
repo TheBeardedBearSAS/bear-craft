@@ -1,219 +1,307 @@
 ---
-description: Generar Componente
+description: Generar un componente React
 ---
 
-# Generar Componente
+# Generar un componente React
 
-Genera un componente React funcional con TypeScript, incluyendo tests y storybook.
+Generar un nuevo componente React con TypeScript, tests y base de estilos.
 
-## Uso
+## Qué hace este comando
+
+1. **Generación del componente**
+   - Crear el archivo del componente
+   - Generar las interfaces TypeScript
+   - Crear el archivo de test
+   - Crear el archivo de estilos (CSS Module o styled-components)
+   - Crear la story de Storybook (opcional)
+   - Crear el barrel export index.ts
+
+2. **Plantillas utilizadas**
+   - Componente funcional con TypeScript
+   - Interfaz de props
+   - Estructura básica de tests
+   - Base de estilos
+
+3. **Archivos generados**
+   ```
+   src/components/ComponentName/
+   ├── ComponentName.tsx
+   ├── ComponentName.test.tsx
+   ├── ComponentName.module.css
+   ├── ComponentName.stories.tsx (optional)
+   └── index.ts
+   ```
+
+## Cómo usar
 
 ```bash
-# Generar componente basico
-generate-component Button
+# Generar un componente
+npm run generate:component ComponentName
 
-# Generar en ubicacion especifica
-generate-component Button --path src/components/ui
+# Con una ruta personalizada
+npm run generate:component features/users/components/UserCard
 
-# Con variantes
-generate-component Button --variants
-
-# Con tests y storybook
-generate-component Button --with-tests --with-storybook
+# Con opciones
+npm run generate:component ComponentName --story --styled
 ```
 
 ## Modo Plan
 
-> **El modo plan es obligatorio.** Antes de ejecutar, Claude activa el modo plan para analizar el código impactado, proponer un plan de implementación y esperar tu validación antes de realizar cualquier cambio.
+> **El modo plan es obligatorio.** Antes de ejecutar, Claude activa el modo plan para analizar el código afectado, proponer un plan de implementación y esperar tu validación antes de hacer cambios.
 
-## Estructura del Componente Generado
+## Plantillas de componentes
 
-```
-Button/
-├── Button.tsx              # Componente principal
-├── Button.test.tsx         # Tests unitarios
-├── Button.stories.tsx      # Historias de Storybook
-├── Button.module.css       # Estilos (si se usa CSS modules)
-├── types.ts                # Definiciones de tipos
-└── index.ts                # Exportaciones
-```
-
-## Template: Componente Basico
+### 1. Componente básico
 
 ```typescript
-// Button.tsx
-import { FC, ButtonHTMLAttributes } from 'react';
-import { cn } from '@/utils/cn';
-import styles from './Button.module.css';
+// ComponentName.tsx
+import { FC } from 'react';
+import styles from './ComponentName.module.css';
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ComponentNameProps {
   /**
-   * Variante visual del boton
-   * @default 'primary'
+   * Descripción de la prop
    */
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
-
-  /**
-   * Tamano del boton
-   * @default 'md'
-   */
-  size?: 'sm' | 'md' | 'lg';
-
-  /**
-   * Mostrar estado de carga
-   */
-  isLoading?: boolean;
+  children?: React.ReactNode;
+  className?: string;
 }
 
 /**
- * Componente Button con multiples variantes y tamanos
+ * Descripción del componente ComponentName
  *
  * @component
  * @example
- * ```tsx
- * <Button variant="primary" size="md" onClick={handleClick}>
- *   Click me
- * </Button>
- * ```
+ * <ComponentName>Content</ComponentName>
  */
-export const Button: FC<ButtonProps> = ({
-  variant = 'primary',
-  size = 'md',
-  isLoading = false,
-  disabled,
+export const ComponentName: FC<ComponentNameProps> = ({
   children,
-  className,
-  ...props
+  className
 }) => {
   return (
-    <button
-      className={cn(
-        styles.button,
-        styles[variant],
-        styles[size],
-        isLoading && styles.loading,
-        className
-      )}
-      disabled={disabled || isLoading}
-      {...props}
-    >
-      {isLoading ? <Spinner /> : children}
-    </button>
+    <div className={`${styles.container} ${className || ''}`}>
+      {children}
+    </div>
   );
 };
 ```
 
-## Template: Con Variantes (CVA)
+### 2. Con estado
 
 ```typescript
-// Button.tsx
-import { FC, ButtonHTMLAttributes } from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
+// ComponentName.tsx
+import { FC, useState } from 'react';
+import styles from './ComponentName.module.css';
 
-const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none',
-  {
-    variants: {
-      variant: {
-        primary: 'bg-blue-600 text-white hover:bg-blue-700',
-        secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300',
-        outline: 'border border-gray-300 hover:bg-gray-100',
-        ghost: 'hover:bg-gray-100'
-      },
-      size: {
-        sm: 'h-8 px-3 text-sm',
-        md: 'h-10 px-4',
-        lg: 'h-12 px-6 text-lg'
-      }
-    },
-    defaultVariants: {
-      variant: 'primary',
-      size: 'md'
-    }
-  }
-);
-
-export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  isLoading?: boolean;
+export interface ComponentNameProps {
+  initialValue?: string;
+  onChange?: (value: string) => void;
 }
 
-export const Button: FC<ButtonProps> = ({
-  variant,
-  size,
-  isLoading,
-  disabled,
-  children,
-  className,
-  ...props
+export const ComponentName: FC<ComponentNameProps> = ({
+  initialValue = '',
+  onChange
 }) => {
+  const [value, setValue] = useState(initialValue);
+
+  const handleChange = (newValue: string) => {
+    setValue(newValue);
+    onChange?.(newValue);
+  };
+
   return (
-    <button
-      className={buttonVariants({ variant, size, className })}
-      disabled={disabled || isLoading}
-      {...props}
-    >
-      {isLoading ? <Spinner size={size} /> : children}
-    </button>
+    <div className={styles.container}>
+      <input
+        value={value}
+        onChange={(e) => handleChange(e.target.value)}
+      />
+    </div>
   );
 };
 ```
 
-## Template: Tests
+### 3. Compound component
 
 ```typescript
-// Button.test.tsx
+// Card.tsx
+import { FC, ReactNode } from 'react';
+import styles from './Card.module.css';
+
+interface CardProps {
+  children: ReactNode;
+  className?: string;
+}
+
+interface CardHeaderProps {
+  children: ReactNode;
+  className?: string;
+}
+
+interface CardBodyProps {
+  children: ReactNode;
+  className?: string;
+}
+
+interface CardFooterProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export const Card: FC<CardProps> & {
+  Header: FC<CardHeaderProps>;
+  Body: FC<CardBodyProps>;
+  Footer: FC<CardFooterProps>;
+} = ({ children, className }) => {
+  return (
+    <div className={`${styles.card} ${className || ''}`}>
+      {children}
+    </div>
+  );
+};
+
+Card.Header = ({ children, className }) => {
+  return (
+    <div className={`${styles.header} ${className || ''}`}>
+      {children}
+    </div>
+  );
+};
+
+Card.Body = ({ children, className }) => {
+  return (
+    <div className={`${styles.body} ${className || ''}`}>
+      {children}
+    </div>
+  );
+};
+
+Card.Footer = ({ children, className }) => {
+  return (
+    <div className={`${styles.footer} ${className || ''}`}>
+      {children}
+    </div>
+  );
+};
+
+// Uso
+<Card>
+  <Card.Header>Title</Card.Header>
+  <Card.Body>Content</Card.Body>
+  <Card.Footer>Actions</Card.Footer>
+</Card>
+```
+
+## Plantilla de test
+
+```typescript
+// ComponentName.test.tsx
 import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
-import { Button } from './Button';
+import { ComponentName } from './ComponentName';
 
-describe('Button', () => {
-  it('should render with children', () => {
-    render(<Button>Click me</Button>);
-    expect(screen.getByRole('button', { name: /click me/i })).toBeInTheDocument();
+describe('ComponentName', () => {
+  it('should render children', () => {
+    render(<ComponentName>Test Content</ComponentName>);
+
+    expect(screen.getByText('Test Content')).toBeInTheDocument();
   });
 
-  it('should call onClick when clicked', async () => {
+  it('should apply custom className', () => {
+    const { container } = render(
+      <ComponentName className="custom">Content</ComponentName>
+    );
+
+    expect(container.firstChild).toHaveClass('custom');
+  });
+
+  it('should handle interactions', async () => {
     const handleClick = vi.fn();
     const user = userEvent.setup();
 
-    render(<Button onClick={handleClick}>Click me</Button>);
-    await user.click(screen.getByRole('button'));
+    render(<ComponentName onClick={handleClick}>Click me</ComponentName>);
+
+    await user.click(screen.getByText('Click me'));
 
     expect(handleClick).toHaveBeenCalledTimes(1);
-  });
-
-  it('should be disabled when disabled prop is true', () => {
-    render(<Button disabled>Click me</Button>);
-    expect(screen.getByRole('button')).toBeDisabled();
-  });
-
-  it('should render correct variant', () => {
-    render(<Button variant="primary">Click me</Button>);
-    const button = screen.getByRole('button');
-    expect(button).toHaveClass('primary');
-  });
-
-  it('should show loading state', () => {
-    render(<Button isLoading>Click me</Button>);
-    expect(screen.getByRole('button')).toBeDisabled();
-    expect(screen.getByTestId('spinner')).toBeInTheDocument();
   });
 });
 ```
 
-## Template: Storybook
+## Plantillas de estilos
+
+### CSS Modules
+
+```css
+/* ComponentName.module.css */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.header {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.body {
+  flex: 1;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+```
+
+### Tailwind CSS
 
 ```typescript
-// Button.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from './Button';
+// ComponentName.tsx
+import { FC } from 'react';
+import { cn } from '@/utils/cn';
 
-const meta = {
-  title: 'Components/Button',
-  component: Button,
+export interface ComponentNameProps {
+  children?: React.ReactNode;
+  variant?: 'default' | 'primary' | 'secondary';
+  className?: string;
+}
+
+export const ComponentName: FC<ComponentNameProps> = ({
+  children,
+  variant = 'default',
+  className
+}) => {
+  return (
+    <div
+      className={cn(
+        'flex flex-col gap-4 p-4 rounded-lg',
+        {
+          'bg-white': variant === 'default',
+          'bg-blue-500 text-white': variant === 'primary',
+          'bg-gray-200': variant === 'secondary'
+        },
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+```
+
+## Plantilla de Storybook
+
+```typescript
+// ComponentName.stories.tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ComponentName } from './ComponentName';
+
+const meta: Meta<typeof ComponentName> = {
+  title: 'Components/ComponentName',
+  component: ComponentName,
   parameters: {
     layout: 'centered'
   },
@@ -221,186 +309,212 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'outline', 'ghost']
-    },
-    size: {
-      control: 'select',
-      options: ['sm', 'md', 'lg']
+      options: ['default', 'primary', 'secondary']
     }
   }
-} satisfies Meta<typeof Button>;
+};
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof ComponentName>;
+
+export const Default: Story = {
+  args: {
+    children: 'Component Content'
+  }
+};
 
 export const Primary: Story = {
   args: {
     variant: 'primary',
-    children: 'Primary Button'
+    children: 'Primary Component'
   }
 };
 
 export const Secondary: Story = {
   args: {
     variant: 'secondary',
-    children: 'Secondary Button'
-  }
-};
-
-export const Sizes: Story = {
-  render: () => (
-    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-      <Button size="sm">Small</Button>
-      <Button size="md">Medium</Button>
-      <Button size="lg">Large</Button>
-    </div>
-  )
-};
-
-export const Loading: Story = {
-  args: {
-    isLoading: true,
-    children: 'Loading...'
+    children: 'Secondary Component'
   }
 };
 ```
 
-## Tipos de Componentes
-
-### Atom (Atomico)
-
-```typescript
-// Componente basico, reutilizable, sin logica de negocio
-export const Badge: FC<BadgeProps> = ({ children, variant }) => {
-  return <span className={cn('badge', variant)}>{children}</span>;
-};
-```
-
-### Molecule (Molecula)
-
-```typescript
-// Combina multiples atomos
-export const SearchInput: FC<SearchInputProps> = ({ onSearch }) => {
-  return (
-    <div className="search-input">
-      <Input placeholder="Search..." />
-      <Button onClick={onSearch}>
-        <SearchIcon />
-      </Button>
-    </div>
-  );
-};
-```
-
-### Organism (Organismo)
-
-```typescript
-// Componente complejo con logica de negocio
-export const UserCard: FC<UserCardProps> = ({ user }) => {
-  const { updateUser, deleteUser } = useUserActions();
-
-  return (
-    <Card>
-      <Avatar src={user.avatar} />
-      <UserInfo user={user} />
-      <UserActions onEdit={updateUser} onDelete={deleteUser} />
-    </Card>
-  );
-};
-```
-
-## Index File
+## Barrel export (index)
 
 ```typescript
 // index.ts
-export { Button } from './Button';
-export type { ButtonProps } from './Button';
+export { ComponentName } from './ComponentName';
+export type { ComponentNameProps } from './ComponentName';
 ```
 
-## Mejores Practicas
-
-### 1. Props Tipadas
-
-```typescript
-// ✅ BIEN - Props explicitas
-interface ButtonProps {
-  variant?: 'primary' | 'secondary';
-  size?: 'sm' | 'md' | 'lg';
-  children: ReactNode;
-}
-
-// ❌ MAL - Props sin tipo
-const Button = (props: any) => {};
-```
-
-### 2. Valores Predeterminados
-
-```typescript
-// ✅ BIEN - Valores predeterminados claros
-export const Button: FC<ButtonProps> = ({
-  variant = 'primary',
-  size = 'md',
-  ...props
-}) => {
-  // ...
-};
-```
-
-### 3. Documentacion
-
-```typescript
-/**
- * Componente Button con soporte para multiples variantes
- *
- * @param variant - Estilo visual ('primary' | 'secondary')
- * @param size - Tamano del boton ('sm' | 'md' | 'lg')
- * @param isLoading - Mostrar estado de carga
- */
-```
-
-### 4. Accesibilidad
-
-```typescript
-<button
-  aria-label="Close dialog"
-  aria-disabled={isLoading}
-  role="button"
->
-  {children}
-</button>
-```
-
-## Comando CLI Personalizado
+## Script generador
 
 ```typescript
 // scripts/generate-component.ts
-import fs from 'fs';
+import fs from 'fs/promises';
 import path from 'path';
 
-const componentName = process.argv[2];
-const componentPath = process.argv[3] || 'src/components';
+interface GenerateComponentOptions {
+  name: string;
+  path?: string;
+  withStory?: boolean;
+  withStyled?: boolean;
+}
 
-const templates = {
-  component: `...`,
-  test: `...`,
-  stories: `...`
+async function generateComponent(options: GenerateComponentOptions) {
+  const { name, path: componentPath = 'src/components' } = options;
+  const dir = path.join(componentPath, name);
+
+  // Crear el directorio
+  await fs.mkdir(dir, { recursive: true });
+
+  // Generar el archivo del componente
+  await fs.writeFile(
+    path.join(dir, `${name}.tsx`),
+    getComponentTemplate(name)
+  );
+
+  // Generar el archivo de test
+  await fs.writeFile(
+    path.join(dir, `${name}.test.tsx`),
+    getTestTemplate(name)
+  );
+
+  // Generar el archivo de estilos
+  await fs.writeFile(
+    path.join(dir, `${name}.module.css`),
+    getStyleTemplate()
+  );
+
+  // Generar el archivo index
+  await fs.writeFile(
+    path.join(dir, 'index.ts'),
+    getIndexTemplate(name)
+  );
+
+  // Generar la story si se pide
+  if (options.withStory) {
+    await fs.writeFile(
+      path.join(dir, `${name}.stories.tsx`),
+      getStoryTemplate(name)
+    );
+  }
+
+  console.log(`✅ Component ${name} created at ${dir}`);
+}
+
+// Ejecutar
+const [,, name, ...args] = process.argv;
+const options = {
+  name,
+  withStory: args.includes('--story'),
+  withStyled: args.includes('--styled')
 };
 
-// Crear directorio
-const dir = path.join(componentPath, componentName);
-fs.mkdirSync(dir, { recursive: true });
-
-// Generar archivos
-Object.entries(templates).forEach(([type, template]) => {
-  const fileName = `${componentName}.${type === 'component' ? 'tsx' : `${type}.tsx`}`;
-  fs.writeFileSync(path.join(dir, fileName), template);
-});
-
-console.log(`✅ Componente ${componentName} generado en ${dir}`);
+generateComponent(options);
 ```
+
+## Ejemplos de uso
+
+### Componente simple
+
+```bash
+npm run generate:component Button
+```
+
+Genera:
+```
+src/components/Button/
+├── Button.tsx
+├── Button.test.tsx
+├── Button.module.css
+└── index.ts
+```
+
+### Componente de feature con story
+
+```bash
+npm run generate:component features/users/components/UserCard --story
+```
+
+Genera:
+```
+src/features/users/components/UserCard/
+├── UserCard.tsx
+├── UserCard.test.tsx
+├── UserCard.module.css
+├── UserCard.stories.tsx
+└── index.ts
+```
+
+## Mejores prácticas
+
+1. **PascalCase** para los nombres de componentes
+2. **Colocación** de los archivos relacionados
+3. Interfaces **TypeScript** para las props
+4. Comentarios **JSDoc** para la documentación
+5. **Evitar exportaciones por defecto** (usar exportaciones con nombre)
+6. **Interfaz de props** exportada por separado
+7. **Archivo de test** junto al componente
+8. **Barrel exports** para imports limpios
+
+## Patrones de componentes
+
+### Componente de presentación
+
+```typescript
+// UI pura, sin lógica
+export const UserCard: FC<UserCardProps> = ({ user }) => {
+  return (
+    <div>
+      <h3>{user.name}</h3>
+      <p>{user.email}</p>
+    </div>
+  );
+};
+```
+
+### Componente contenedor
+
+```typescript
+// Lógica y obtención de datos
+export const UserCardContainer: FC<{ userId: string }> = ({ userId }) => {
+  const { data: user, isLoading } = useUser(userId);
+
+  if (isLoading) return <Spinner />;
+  if (!user) return <NotFound />;
+
+  return <UserCard user={user} />;
+};
+```
+
+### Higher-Order Component (HOC)
+
+```typescript
+// Patrón envoltorio
+export const withAuth = <P extends object>(
+  Component: ComponentType<P>
+) => {
+  return (props: P) => {
+    const { isAuthenticated } = useAuth();
+
+    if (!isAuthenticated) {
+      return <Navigate to="/login" />;
+    }
+
+    return <Component {...props} />;
+  };
+};
+```
+
+## Herramientas
+
+- Plop.js para generadores avanzados
+- Yeoman para scaffolding
+- Scripts Node.js propios
+- Snippets de VS Code
 
 ## Recursos
 
-- [React Component Patterns](https://www.patterns.dev/posts/react-component-patterns)
-- [Atomic Design](https://bradfrost.com/blog/post/atomic-web-design/)
-- [Storybook Documentation](https://storybook.js.org/docs/react/get-started/introduction)
+- [Patrones de componentes React](https://react.dev/learn/your-first-component)
+- [TypeScript con React](https://react-typescript-cheatsheet.netlify.app/)
+- [Testing Library](https://testing-library.com/docs/react-testing-library/intro/)

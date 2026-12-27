@@ -650,11 +650,11 @@ time make test
 **Für kritisches Refactoring:**
 ```bash
 # Vor dem Refactoring
-ab -n 1000 -c 10 https://atoll.local/api/reservation
+ab -n 1000 -c 10 https://acme.localhost/api/reservation
 # Requests per second: 150
 
 # Nach dem Refactoring
-ab -n 1000 -c 10 https://atoll.local/api/reservation
+ab -n 1000 -c 10 https://acme.localhost/api/reservation
 # Requests per second: 148  (OK, -1.3%)
 ```
 
@@ -696,7 +696,7 @@ docker compose exec php vendor/bin/phpmetrics src/
 ```bash
 # PHPStan
 make phpstan
-# ✅ Level 8, 0 Fehler (oder weniger als vorher)
+# ✅ Level 10, 0 Fehler (oder weniger als vorher)
 
 # CS-Fixer
 make cs-fix
@@ -896,7 +896,7 @@ Vor dem Merge des Refactorings:
 - [ ] Komplexität reduziert (Metrik gemessen)
 - [ ] Code einfacher (KISS)
 - [ ] SOLID eingehalten
-- [ ] PHPStan Level 8 OK
+- [ ] PHPStan Level 10 OK
 - [ ] Code formatiert (PER-CS 3.0)
 - [ ] Atomare Commits (1 Änderung = 1 Commit)
 - [ ] Klare Commit-Nachricht

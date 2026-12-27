@@ -565,10 +565,10 @@ Fuentes: [GHSA-xqc2-xf4c-x3h3](https://github.com/facebook/react/security/adviso
 
 ### React Server Components — React2Shell (CVE-2025-55182)
 
-- **CVSS 10.0**: ejecucion remota de codigo sin autenticacion mediante una peticion HTTP manipulada a un endpoint de Server Function; las apps que soportan React Server Components estan afectadas incluso sin Server Functions.
+- **CVSS 10.0**: ejecución remota de código sin autenticación mediante una petición HTTP manipulada a un endpoint de Server Function; las apps que soportan React Server Components están afectadas incluso sin Server Functions.
 - Afectados: `react-server-dom-webpack`, `-parcel`, `-turbopack` 19.0, 19.1.0, 19.1.1, 19.2.0. Corregido en: 19.0.1, 19.1.2, 19.2.1.
-- Fallos posteriores (CVE-2025-55183, CVE-2025-55184, CVE-2025-67779, CVE-2026-23864: DoS / exposicion de codigo fuente): usar siempre la ultima version de parche.
-- Actualizar tambien los frameworks que incluyen estos paquetes (Next.js, React Router, Waku, `@parcel/rsc`, `@vitejs/plugin-rsc`, rwsdk).
+- Fallos posteriores (CVE-2025-55183, CVE-2025-55184, CVE-2025-67779, CVE-2026-23864: DoS / exposición de código fuente): usar siempre la ultima versión de parche.
+- Actualizar también los frameworks que incluyen estos paquetes (Next.js, React Router, Waku, `@parcel/rsc`, `@vitejs/plugin-rsc`, rwsdk).
 
 Fuente: [React advisory](https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components)
 

@@ -1,35 +1,35 @@
 ---
-description: Correction automatisee des bugs identifies par la QA Recette
+description: Correction automatisée des bugs identifies par la QA Recette
 argument-hint: --session=<session-id> [--dry-run|--skip-fix|--severity=<level>|--auto-commit]
 ---
 
-# QA Recette Fix - Correction Automatisee des Bugs
+# QA Recette Fix - Correction Automatisée des Bugs
 
-Complement de `/bear-qa:recette`. Lit un rapport/session de recette, affine chaque erreur pour la rendre exploitable, genere les documents de project management (stories BMAD, backlog, sprint), puis lance la correction TDD pour chaque bug. Implemente la **Regle d'Or** : Un bug corrige ne doit JAMAIS reapparaitre.
+Complement de `/bear-qa:recette`. Lit un rapport/session de recette, affine chaque erreur pour la rendre exploitable, génère les documents de project management (stories BMAD, backlog, sprint), puis lance la correction TDD pour chaque bug. Implemente la **Règle d'Or** : Un bug corrige ne doit JAMAIS réapparaître.
 
 ## Arguments
 
 **$ARGUMENTS**
 
 - `--session=<id>` : ID de session recette (ex: REC-20260130-143022) **[requis]**
-- `--dry-run` : Affiner les erreurs et generer les documents BMAD sans corriger
-- `--severity=<level>` : Filtrer par severite minimum (critical, high, medium, low)
-- `--skip-fix` : Generer uniquement les documents, pas de correction TDD
-- `--auto-commit` : Commit automatique apres chaque bug corrige
+- `--dry-run` : Affiner les erreurs et générer les documents BMAD sans corriger
+- `--severity=<level>` : Filtrer par sévérité minimum (critical, high, medium, low)
+- `--skip-fix` : Générer uniquement les documents, pas de correction TDD
+- `--auto-commit` : Commit automatique après chaque bug corrige
 
 ## Mode Plan
 
 > **Le mode plan est obligatoire.** Avant l'exécution, Claude active le mode plan pour analyser le code impacté, proposer un plan d'implémentation et attendre votre validation avant toute modification.
 
-## Fonctionnalites Cles
+## Fonctionnalités Clés
 
-| Fonctionnalite | Description |
+| Fonctionnalité | Description |
 |----------------|-------------|
 | **Affinage des Erreurs** | Analyse la cause racine, reproduit via Chrome si disponible |
 | **Groupement Intelligent** | Deduplique les erreurs par cause racine commune |
-| **Documents BMAD** | Genere des bug stories, met a jour backlog et sprint |
+| **Documents BMAD** | Génère des bug stories, met a jour backlog et sprint |
 | **Correction TDD** | Workflow RED → GREEN → REFACTOR pour chaque bug |
-| **Tests de Regression** | Generation automatique et mise a jour du registre |
+| **Tests de Régression** | Generation automatique et mise a jour du registre |
 | **Suivi de Progression** | fix-state.yaml pour reprise et monitoring |
 
 ## Processus en 7 Phases
@@ -44,15 +44,15 @@ Session recette (.recette/sessions/{id}/)
   Phase 2: Affiner les descriptions d'erreurs
         |     - Reproduire via Chrome si besoin
         |     - Identifier la cause racine
-        |     - Classifier severite
+        |     - Classifier sévérité
         |
         v
   Phase 3: Grouper par cause racine
-        |     - Deduplication
+        |     - Déduplication
         |     - Priorisation
         |
         v
-  Phase 4: Generer les documents BMAD
+  Phase 4: Générer les documents BMAD
         |     - Bug stories (US-XXX-bug-YYY)
         |     - Mise a jour backlog
         |     - Mise a jour sprint-status.yaml
@@ -61,16 +61,16 @@ Session recette (.recette/sessions/{id}/)
   Phase 5: Correction TDD par bug
         |     - RED: test qui reproduit le bug
         |     - GREEN: correction minimale
-        |     - REFACTOR: amelioration
+        |     - REFACTOR: amélioration
         |
         v
-  Phase 6: Verification
+  Phase 6: Vérification
         |     - Tous les tests passent
-        |     - Tests de regression generes
-        |     - Registre regression mis a jour
+        |     - Tests de régression générés
+        |     - Registre régression mis a jour
         |
         v
-  Phase 7: Rapport de synthese
+  Phase 7: Rapport de synthèse
 ```
 
 ### Phase 1 : Chargement de la Session
@@ -87,16 +87,16 @@ Session recette (.recette/sessions/{id}/)
 
 ### Phase 2 : Affinage des Erreurs
 
-Pour chaque erreur detectee :
+Pour chaque erreur détectée :
 
 1. Relire le screenshot/log de l'erreur dans la session
 2. Si le Chrome MCP est disponible : reproduire l'erreur pour confirmer
 3. Analyser le code source pour identifier la cause racine
-4. Reformuler la description avec : comportement actuel, comportement attendu, fichiers concernes, cause racine supposee
+4. Reformuler la description avec : comportement actuel, comportement attendu, fichiers concernés, cause racine supposée
 
-**Matrice de severite :**
+**Matrice de sévérité :**
 
-| Type erreur | Impact utilisateur | Frequence | Severite |
+| Type erreur | Impact utilisateur | Fréquence | Sévérité |
 |-------------|-------------------|-----------|----------|
 | security | Tout | Toute | critical |
 | logic | Bloquant | Toute | critical |
@@ -111,10 +111,10 @@ Pour chaque erreur detectee :
 
 ### Phase 3 : Groupement par Cause Racine
 
-Plusieurs erreurs de recette peuvent avoir la meme cause racine :
+Plusieurs erreurs de recette peuvent avoir la même cause racine :
 
-- Erreur de validation formulaire + erreur d'affichage message = meme composant de validation
-- Erreur API sur 3 endpoints = meme middleware d'authentification
+- Erreur de validation formulaire + erreur d'affichage message = même composant de validation
+- Erreur API sur 3 endpoints = même middleware d'authentification
 
 Le groupement cree **une seule bug story** par cause racine au lieu d'une par erreur.
 
@@ -122,28 +122,28 @@ Le groupement cree **une seule bug story** par cause racine au lieu d'une par er
 
 Pour chaque bug groupe :
 
-1. Generer la bug story depuis le template `bug-story.md`
+1. Générer la bug story depuis le template `bug-story.md`
 2. Ajouter au `.bmad/sprint-status.yaml` avec status `ready-for-dev`
 3. Si un sprint est actif : ajouter au sprint courant
 4. Sinon : ajouter au backlog
 
 ### Phase 5 : Correction TDD
 
-Pour chaque bug story (par ordre de severite) :
+Pour chaque bug story (par ordre de sévérité) :
 
 ```
 ┌──────────────────────────────────────────────┐
 │  BUG-001 (critical)                          │
 │                                              │
-│  1. RED   : Ecrire test reproduisant le bug  │
-│             → Executer → DOIT echouer        │
+│  1. RED   : Écrire test reproduisant le bug  │
+│             → Executer → DOIT échouer        │
 │                                              │
 │  2. GREEN : Correction minimale du code      │
 │             → Executer → DOIT passer         │
 │             → Tous les tests → non-regression│
 │                                              │
-│  3. REFACTOR : Ameliorer si necessaire       │
-│             → Generer test de regression     │
+│  3. REFACTOR : Améliorer si nécessaire       │
+│             → Générer test de régression     │
 │             → Mettre a jour registre         │
 │             → Mettre a jour fix-state.yaml   │
 │                                              │
@@ -152,7 +152,7 @@ Pour chaque bug story (par ordre de severite) :
 └──────────────────────────────────────────────┘
 ```
 
-**Types de tests generes selon la classification :**
+**Types de tests générés selon la classification :**
 
 | Type erreur | Test unitaire | Test fonctionnel | Feature Behat |
 |-------------|:---:|:---:|:---:|
@@ -163,24 +163,24 @@ Pour chaque bug story (par ordre de severite) :
 | visual | | | X |
 | security | X | X | |
 
-### Phase 6 : Verification
+### Phase 6 : Vérification
 
 1. Executer tous les tests du projet
-2. Verifier que les tests de regression generes sont dans `.recette/regression/tests/`
-3. Verifier que le registre `.recette/regression/registry.yaml` est a jour
-4. Verifier que le fix-state.yaml reflete l'etat correct
+2. Vérifier que les tests de régression générés sont dans `.recette/regression/tests/`
+3. Vérifier que le registre `.recette/regression/registry.yaml` est a jour
+4. Vérifier que le fix-state.yaml reflète l'état correct
 
-### Phase 7 : Rapport de Synthese
+### Phase 7 : Rapport de Synthèse
 
-Genere un rapport recapitulatif avec :
+Génère un rapport récapitulatif avec :
 
-- Nombre total d'erreurs traitees
-- Nombre de bugs groupes (apres deduplication)
-- Corrections reussies / echouees / ignorees
-- Tests de regression generes
+- Nombre total d'erreurs traitées
+- Nombre de bugs groupes (après déduplication)
+- Corrections réussies / échouées / ignorées
+- Tests de régression générés
 - Commits effectues (si `--auto-commit`)
 
-## Etat de Progression (fix-state.yaml)
+## État de Progression (fix-state.yaml)
 
 ```yaml
 # .recette/sessions/{id}/fix-state.yaml
@@ -235,7 +235,7 @@ resume_from:
 # Corriger uniquement les bugs critiques et hauts
 /bear-qa:fix --session=REC-20260130-143022 --severity=high
 
-# Generer les documents BMAD sans lancer le TDD
+# Générer les documents BMAD sans lancer le TDD
 /bear-qa:fix --session=REC-20260130-143022 --skip-fix
 
 # Corriger avec commit automatique
@@ -246,10 +246,10 @@ resume_from:
 
 ```
 .recette/sessions/{session-id}/
-├── state.yaml              # Etat de la session recette
-├── fix-state.yaml          # Etat de progression des corrections
-├── screenshots/            # Captures d'ecran des erreurs
-└── logs/                   # Logs detailles
+├── state.yaml              # État de la session recette
+├── fix-state.yaml          # État de progression des corrections
+├── screenshots/            # Captures d'écran des erreurs
+└── logs/                   # Logs détaillés
 
 .bmad/stories/
 ├── US-042-bug-001.md       # Bug story BMAD
@@ -264,30 +264,30 @@ resume_from:
     └── Behat/
 ```
 
-## Commandes Associees
+## Commandes Associées
 
 | Commande | Description |
 |----------|-------------|
 | `/bear-qa:recette` | Executer les tests d'acceptance |
 | `/bear-qa:status` | Afficher le statut de session |
-| `/bear-qa:regression` | Voir les tests de regression |
-| `/bear-qa:status --report` | Generer un rapport |
+| `/bear-qa:regression` | Voir les tests de régression |
+| `/bear-qa:status --report` | Générer un rapport |
 
 ## Messages d'Erreur
 
 | Erreur | Solution |
 |--------|----------|
-| "Session introuvable" | Verifiez l'ID de session dans `.recette/sessions/` |
+| "Session introuvable" | Vérifiez l'ID de session dans `.recette/sessions/` |
 | "Aucune erreur dans la session" | La session n'a pas d'erreurs a corriger |
 | "Sprint-status.yaml introuvable" | Initialisez BMAD avec `/bear-workflow:init` |
-| "Test RED n'echoue pas" | Le bug n'est peut-etre plus present, verifier manuellement |
+| "Test RED n'echoue pas" | Le bug n'est peut-etre plus present, vérifier manuellement |
 
 ## Bonnes Pratiques
 
-1. **Commencez par dry-run** : Verifiez les erreurs affinee et les documents avant correction
-2. **Priorisez par severite** : Commencez par les bugs critiques
-3. **Validez les groupements** : Verifiez que les erreurs groupees partagent bien la meme cause
-4. **Revoyez les stories** : Verifiez les bug stories generees avant de lancer le TDD
+1. **Commencez par dry-run** : Vérifiez les erreurs affinée et les documents avant correction
+2. **Priorisez par sévérité** : Commencez par les bugs critiques
+3. **Validez les groupements** : Vérifiez que les erreurs groupées partagent bien la même cause
+4. **Revoyez les stories** : Vérifiez les bug stories générées avant de lancer le TDD
 5. **Utilisez auto-commit** : Pour garder un historique propre des corrections
 
 ## Prochaine étape
@@ -301,7 +301,7 @@ resume_from:
 ║    Re-tester après les corrections                       ║
 ║                                                          ║
 ║  Voir aussi :                                            ║
-║  • /bear-qa:regression — Vérifier les tests de régression     ║
+║  • /bear-qa:régression — Vérifier les tests de régression     ║
 ║                                                          ║
 ╚══════════════════════════════════════════════════════════╝
 ```

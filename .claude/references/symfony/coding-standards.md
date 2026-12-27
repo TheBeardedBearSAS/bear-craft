@@ -1,13 +1,13 @@
 # Standards de Code - PHP 8.5 (8.4+ min) / Symfony 8.2
 
-## Principes Generaux
+## Principes Généraux
 
 ### PER-CS 3.0 + Symfony Coding Standards
 
 Le projet suit strictement :
 1. **PER-CS 3.0** : Standard PHP officiel
 2. **@Symfony** : Conventions Symfony
-3. **@Symfony:risky** : Regles strictes Symfony
+3. **@Symfony:risky** : Règles strictes Symfony
 4. **@PHP8x5Migration** : Modernisation PHP 8.4+ / 8.5+
 
 Configuration : `.php-cs-fixer.dist.php`
@@ -133,10 +133,10 @@ public function save(): Result { ... }
 $this->save(); // Warning : valeur de retour ignorée
 ```
 
-### Verification Automatique
+### Vérification Automatique
 
 ```bash
-# Verifier conformite
+# Vérifier conformité
 make cs-check
 
 # Corriger automatiquement
@@ -145,14 +145,14 @@ make cs-fix
 
 ## Langues OBLIGATOIRES
 
-### Regle Absolue
+### Règle Absolue
 
 | Element | Langue | Justification |
 |---------|--------|---------------|
-| **Code** (classes, methodes, variables, constantes) | 🇬🇧 **ANGLAIS** | Standard international, interoperabilite |
+| **Code** (classes, méthodes, variables, constantes) | 🇬🇧 **ANGLAIS** | Standard international, interopérabilité |
 | **Commits** | 🇬🇧 **ANGLAIS** | Historique Git lisible internationalement |
 | **Commentaires code** | 🇬🇧 **ANGLAIS** | Code partageable, maintenable |
-| **Documentation** (.md, README, guides) | 🇫🇷 **FRANÇAIS** | Equipe et clients francophones |
+| **Documentation** (.md, README, guides) | 🇫🇷 **FRANÇAIS** | Équipe et clients francophones |
 | **Messages UI** (labels, erreurs, emails) | 🇫🇷 **FRANÇAIS** | Utilisateurs finaux francophones |
 | **Logs applicatifs** | 🇫🇷 **FRANÇAIS** | Debug et support client |
 
@@ -234,10 +234,10 @@ $this->logger->error('Echec envoi email de confirmation', [
 ```php
 <?php
 
-// MAUVAIS : Code en francais
-class GestionReservation { // ❌ Francais
-    public function creerReservation() { // ❌ Francais
-        $sejour = $this->trouverSejour($id); // ❌ Francais
+// MAUVAIS : Code en français
+class GestionReservation { // ❌ Français
+    public function creerReservation() { // ❌ Français
+        $sejour = $this->trouverSejour($id); // ❌ Français
     }
 }
 
@@ -265,7 +265,7 @@ class Reservations { } // Pluriel
 class Reservation_Repository { } // Snake_case
 ```
 
-### Methodes et Variables
+### Méthodes et Variables
 
 ```php
 <?php
@@ -307,9 +307,9 @@ const StatusPending = 'pending'; // Pas le bon format
 
 ## Documentation PHPDoc
 
-### Regles
+### Règles
 
-1. **Obligatoire** sur methodes publiques et proprietes
+1. **Obligatoire** sur méthodes publiques et propriétés
 2. **Types stricts** avec generics PHPStan
 3. **Anglais** uniquement
 4. **Descriptions utiles** (pas de paraphrase)
@@ -369,11 +369,11 @@ class Reservation
 private Collection $participants; // ❌ Type incomplet
 
 // MAUVAIS : Paraphrase inutile
-/** Adds a participant */ // ❌ Repete le nom de methode
+/** Adds a participant */ // ❌ Repete le nom de méthode
 public function addParticipant(Participant $participant): void { }
 
-// MAUVAIS : Francais
-/** Verifie si la reservation est pleine */ // ❌ Francais
+// MAUVAIS : Français
+/** Verifie si la reservation est pleine */ // ❌ Français
 public function isFull(): bool { }
 ```
 
@@ -396,7 +396,7 @@ Configuration PHP-CS-Fixer :
 
 ## Imports
 
-### Ordre Alphabetique + Groupes
+### Ordre Alphabétique + Groupes
 
 ```php
 <?php
@@ -430,7 +430,7 @@ Configuration PHP-CS-Fixer :
 
 ## Indentation et Formatage
 
-### Regles PER-CS 3.0
+### Règles PER-CS 3.0
 
 ```php
 <?php
@@ -458,7 +458,7 @@ class Reservation
     }
 }
 
-// ✅ Accolades sur meme ligne pour structures de controle
+// ✅ Accolades sur même ligne pour structures de controle
 if ($reservation->isConfirmed()) {
     $this->sendEmail($reservation);
 }
@@ -482,7 +482,7 @@ $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 // TODO: Remove this workaround once the upstream fix is released
 $query->setHint('knp_paginator.count', $countQuery);
 
-// ✅ Commenter la logique metier complexe
+// ✅ Commenter la logique métier complexe
 // RGPD: Data must be encrypted before storage and automatically
 // deleted 3 years after trip completion (Article 5 GDPR)
 $this->encryptSensitiveData($participant);
@@ -492,12 +492,12 @@ $this->encryptSensitiveData($participant);
 $reservation->setStatus('confirmed'); // ❌ Evidence
 ```
 
-## Outils de Verification
+## Outils de Vérification
 
 ### PHP-CS-Fixer (Automatique)
 
 ```bash
-# Verifier sans modifier
+# Vérifier sans modifier
 make cs-check
 
 # Corriger automatiquement
@@ -507,15 +507,15 @@ make cs-fix
 ### PHPStan (Analysis Statique)
 
 ```bash
-# Verifier types et standards
+# Vérifier types et standards
 make phpstan
 ```
 
-### Integration Pre-Commit
+### Intégration Pre-Commit
 
 Voir `.claude/checklists/pre-commit.md` pour checklist complete.
 
-## References
+## Références
 
 - **PER-CS 3.0** : https://www.php-fig.org/per/coding-style/
 - **Symfony Coding Standards** : https://symfony.com/doc/current/contributing/code/standards.html

@@ -1,8 +1,8 @@
-# Structure Clean Architecture + DDD - Atoll Tourisme
+# Structure Clean Architecture + DDD
 
 ## Vue d'ensemble
 
-Ce document présente la structure **complète** des répertoires pour une migration vers Clean Architecture + DDD du projet Atoll Tourisme.
+Ce document présente la structure **complète** des répertoires pour une migration vers Clean Architecture + DDD du projet Acme Travel.
 
 > **Références:**
 > - `.claude/references/symfony/architecture.md` - Architecture globale
@@ -61,7 +61,7 @@ src/
 │   │   ├── ValueObject/
 │   │   │   ├── ReservationId.php
 │   │   │   ├── ParticipantId.php
-│   │   │   ├── ReservationStatus.php         # Enum: EN_ATTENTE, CONFIRMEE, ANNULEE
+│   │   │   ├── ReservationStatus.php         # Enum: EN_ATTENTE, CONFIRMÉE, ANNULÉE
 │   │   │   ├── Money.php
 │   │   │   ├── PersonName.php
 │   │   │   ├── Gender.php                    # Enum: MALE, FEMALE, OTHER
@@ -351,7 +351,7 @@ src/
 **Ubiquitous Language:**
 - **Réservation** : Demande de participation à un séjour
 - **Participant** : Personne inscrite (identité, infos médicales)
-- **Statut** : EN_ATTENTE, CONFIRMEE, ANNULEE, TERMINEE
+- **Statut** : EN_ATTENTE, CONFIRMÉE, ANNULÉE, TERMINÉE
 - **Montant** : Prix total calculé avec remises
 - **Remise** : Réduction (famille nombreuse, anticipée, enfant)
 
@@ -433,8 +433,8 @@ Presentation (dépend de Application + Infrastructure)
 | Couche | Type de test | Isolement |
 |--------|-------------|-----------|
 | **Domain** | Unit (PHPUnit) | Complet (0 dépendance) |
-| **Application** | Integration (mocks) | Use Cases avec repo mocks |
-| **Infrastructure** | Integration (DB) | Avec base de données test |
+| **Application** | Intégration (mocks) | Use Cases avec repo mocks |
+| **Infrastructure** | Intégration (DB) | Avec base de données test |
 | **Presentation** | Functional (Behat) | E2E avec navigateur |
 
 ### 3. Nommage strict

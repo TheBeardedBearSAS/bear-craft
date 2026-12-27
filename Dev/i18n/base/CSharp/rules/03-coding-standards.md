@@ -100,12 +100,12 @@ public class OrderFilter
 // Switch expressions
 public string GetOrderStatusDisplay(OrderStatus status) => status switch
 {
-    OrderStatus.Draft => "Brouillon",
-    OrderStatus.Submitted => "Soumise",
-    OrderStatus.Confirmed => "Confirmée",
-    OrderStatus.Shipped => "Expédiée",
-    OrderStatus.Delivered => "Livrée",
-    OrderStatus.Cancelled => "Annulée",
+    OrderStatus.Draft => "Draft",
+    OrderStatus.Submitted => "Submitted",
+    OrderStatus.Confirmed => "Confirmed",
+    OrderStatus.Shipped => "Shipped",
+    OrderStatus.Delivered => "Delivered",
+    OrderStatus.Cancelled => "Cancelled",
     _ => throw new ArgumentOutOfRangeException(nameof(status))
 };
 

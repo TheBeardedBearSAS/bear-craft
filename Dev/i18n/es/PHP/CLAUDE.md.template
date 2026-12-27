@@ -10,7 +10,7 @@
 ### Estructura del proyecto
 ```
 src/
-├── Domain/           # Logica de negocio (sin dependencias externas)
+├── Domain/           # Lógica de negocio (sin dependencias externas)
 │   ├── Entity/       # Entidades con comportamiento
 │   ├── ValueObject/  # Tipos de valor inmutables
 │   ├── Event/        # Domain events
@@ -26,36 +26,36 @@ src/
 └── Presentation/     # Capa UI (Controllers, API)
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: Clean Architecture + CQRS
-- **Domain**: Logica de negocio sin dependencias externas
+- **Domain**: Lógica de negocio sin dependencias externas
 - **Application**: Casos de uso separados en Commands/Queries
-- **Infrastructure**: Implementaciones tecnicas
+- **Infrastructure**: Implementaciones técnicas
 
 Ver `.claude/references/php/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | `declare(strict_types=1)` | En todos los archivos |
 | PHPStan nivel 10 | 0 errores |
-| Cobertura | Minimo 80%, Domain 90%+ |
+| Cobertura | Mínimo 80%, Domain 90%+ |
 
 ## Como (Comandos y Flujos de trabajo)
 
 ### Comandos de desarrollo
 ```bash
-composer install              # Instalacion
+composer install              # Instalación
 {{CACHE_CLEAR_COMMAND}}       # Limpiar cache
 {{MIGRATION_RUN_COMMAND}}     # Ejecutar migraciones
 ```
 
 ### Pipeline de calidad
 ```bash
-vendor/bin/phpstan analyse           # Analisis estatico
+vendor/bin/phpstan analyse           # Análisis estático
 vendor/bin/php-cs-fixer fix --dry-run# Verificar estilo
 vendor/bin/phpunit                   # Tests
 composer quality                     # Todas las verificaciones
@@ -64,7 +64,7 @@ composer quality                     # Todas las verificaciones
 ### Flujo de desarrollo
 1. **Analizar** - `rules/01-workflow-analysis.md`
 2. **TDD** - Escribir test ANTES de implementar
-3. **Calidad** - `composer quality` despues de cada cambio
+3. **Calidad** - `composer quality` después de cada cambio
 4. **Commit** - Conventional Commits
 
 ## Referencias
@@ -73,7 +73,7 @@ composer quality                     # Todas las verificaciones
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/php/architecture.md` |
-| Estandares codigo | `.claude/references/php/coding-standards.md` |
+| Estándares código | `.claude/references/php/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

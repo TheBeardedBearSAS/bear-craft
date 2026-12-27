@@ -190,7 +190,7 @@ export const isArray = <T,>(value: unknown): value is T[] => {
   return Array.isArray(value);
 };
 
-// Discriminated unions
+// Uniones discriminadas
 type Success<T> = { status: 'success'; data: T };
 type Failure = { status: 'error'; error: Error };
 type ApiResponse<T> = Success<T> | Failure;
@@ -206,10 +206,10 @@ const handleResponse = <T,>(response: ApiResponse<T>) => {
 };
 ```
 
-### 6. Utility Types
+### 6. Tipos utilitarios
 
 ```typescript
-// Built-in utility types
+// Tipos utilitarios integrados
 type UserKeys = keyof User; // 'id' | 'name' | 'email'
 type PartialUser = Partial<User>; // Todos los campos opcionales
 type RequiredUser = Required<User>; // Todos los campos requeridos
@@ -217,7 +217,7 @@ type ReadonlyUser = Readonly<User>; // Todos los campos readonly
 type UserName = Pick<User, 'name'>; // { name: string }
 type UserWithoutId = Omit<User, 'id'>; // { name: string; email: string }
 
-// Custom utility types
+// Tipos utilitarios personalizados
 export type DeepPartial<T> = {
   [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P];
 };
@@ -295,18 +295,18 @@ export const Counter: FC<CounterProps> = ({
   initialValue = 0,
   onValueChange,
 }) => {
-  // 4.1. Hooks - State
+  // 4.1. Hooks - Estado
   const [count, setCount] = useState(initialValue);
 
-  // 4.2. Hooks - Custom hooks
+  // 4.2. Hooks - Hooks personalizados
   const { data } = useQuery({ queryKey: ['count'], queryFn: fetchCount });
 
-  // 4.3. Hooks - Effects
+  // 4.3. Hooks - Efectos
   useEffect(() => {
     onValueChange?.(count);
   }, [count, onValueChange]);
 
-  // 4.4. Event handlers
+  // 4.4. Manejadores de eventos
   const handleIncrement = () => {
     if (count < MAX_COUNT) {
       setCount((prev) => prev + 1);
@@ -322,12 +322,12 @@ export const Counter: FC<CounterProps> = ({
   // 4.5. Render helpers (opcional)
   const renderValue = () => <Text style={styles.value}>{count}</Text>;
 
-  // 4.6. Early returns
+  // 4.6. Retornos anticipados
   if (data === undefined) {
     return <LoadingSpinner />;
   }
 
-  // 4.7. Main render
+  // 4.7. Renderizado principal
   return (
     <View style={styles.container}>
       <Pressable onPress={handleDecrement} style={styles.button}>
@@ -410,7 +410,7 @@ const content = (() => {
 return <View>{content}</View>;
 ```
 
-### 5. Event Handlers
+### 5. Manejadores de eventos
 
 ```typescript
 // ✅ BUENO: Funciones handler nombradas
@@ -470,7 +470,7 @@ export const articles = () => { ... };
 ### 2. Estructura de Hook
 
 ```typescript
-// Template de hook custom
+// Plantilla de hook personalizado
 export const useFeature = (param: string) => {
   // 1. State
   const [state, setState] = useState<State>(initialState);
@@ -901,7 +901,7 @@ export const Button = () => { ... };
 export default Button; // Confuso
 ```
 
-### 3. Type Imports
+### 3. Importaciones de tipos
 
 ```typescript
 // ✅ BUENO: Type imports explícitos
@@ -1182,7 +1182,7 @@ export const fetchUser = async (userId: string): Promise<User> => {
  * @example
  * ```tsx
  * <Button variant="primary" onPress={() => console.log('Pressed')}>
- *   Click me
+ *   Haz clic
  * </Button>
  * ```
  */

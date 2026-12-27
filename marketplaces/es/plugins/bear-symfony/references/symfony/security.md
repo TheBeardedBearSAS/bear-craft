@@ -1,8 +1,8 @@
-# Seguridad & RGPD - Atoll Tourisme
+# Seguridad & RGPD
 
 ## Descripción General
 
-La **seguridad** y el **respeto del RGPD** son **OBLIGATORIOS** y críticos para Atoll Tourisme.
+La **seguridad** y el **respeto del RGPD** son **OBLIGATORIOS** y críticos para este proyecto.
 
 **Objetivos:**
 - ✅ Protección OWASP Top 10
@@ -182,21 +182,21 @@ $this->logger->info('User login attempt', [
 ```php
 <?php
 
-// ✅ SÛR: libxml 2.9+ (défaut depuis PHP 7/2013) désactive les entités externes par défaut.
-// Ne PAS passer LIBXML_NOENT ni LIBXML_DTDLOAD avec de la saisie utilisateur.
-$xml = simplexml_load_string($userInput);  // safe — aucun flag supplémentaire
+// ✅ SEGURO: libxml 2.9+ (por defecto desde PHP 7/2013) desactiva las entidades externas por defecto.
+// NO pasar LIBXML_NOENT ni LIBXML_DTDLOAD con entradas del usuario.
+$xml = simplexml_load_string($userInput);  // safe — ningún flag adicional
 
-// ✅ SÛR (défense en profondeur, si libxml >= 2.13.0) : LIBXML_NO_XXE explicite
-// Disponible seulement si libxml >= 2.13.0 (vérifier : LIBXML_DOTTED_VERSION >= '2.13.0')
+// ✅ SEGURO (defensa en profundidad, si libxml >= 2.13.0): LIBXML_NO_XXE explícito
+// Disponible solo si libxml >= 2.13.0 (comprobar: LIBXML_DOTTED_VERSION >= '2.13.0')
 if (defined('LIBXML_NO_XXE')) {
     $xml = simplexml_load_string($userInput, null, LIBXML_NO_XXE);
 }
 
-// ❌ DANGEREUX: LIBXML_NOENT active la substitution d'entités ;
-//               LIBXML_DTDLOAD charge les DTD externes — combinaison XXE classique
+// ❌ PELIGROSO: LIBXML_NOENT activa la sustitución de entidades;
+//               LIBXML_DTDLOAD carga las DTD externas — combinación XXE clásica
 $xml = simplexml_load_string($userInput, 'SimpleXMLElement', LIBXML_NOENT | LIBXML_DTDLOAD);
 
-// ❌ DÉPRÉCIÉ depuis PHP 8.0 + DANGEREUX: la función deprecated n'annule pas les flags ci-dessous
+// ❌ OBSOLETO desde PHP 8.0 + PELIGROSO: la función obsoleta no anula los flags siguientes
 libxml_disable_entity_loader(true);
 $xml = simplexml_load_string($userInput, 'SimpleXMLElement', LIBXML_NOENT | LIBXML_DTDLOAD);
 ```
@@ -452,11 +452,13 @@ namespace App\Application\RGPD\UseCase;
 
 use App\Domain\Client\Repository\ClientRepositoryInterface;
 use App\Domain\Client\ValueObject\ClientId;
+use App\Infrastructure\Encryption\EncryptionService;
 
 final readonly class ExportClientDataUseCase
 {
     public function __construct(
         private ClientRepositoryInterface $clientRepository,
+        private EncryptionService $encryptionService,
     ) {}
 
     /**
@@ -509,8 +511,8 @@ final readonly class ExportClientDataUseCase
                 'nom' => $p->getNom(),
                 'age' => $p->getAge(),
                 // ✅ Datos sensibles descifrados para exportación del usuario
-                'allergies' => $p->getAllergies()?->getDecrypted(),
-                'traitements_medicaux' => $p->getTraitementsMedicaux()?->getDecrypted(),
+                'allergies' => $p->getAllergies()?->getDecrypted($this->encryptionService),
+                'traitements_medicaux' => $p->getTraitementsMedicaux()?->getDecrypted($this->encryptionService),
             ],
             $reservation->getParticipants()->toArray()
         );

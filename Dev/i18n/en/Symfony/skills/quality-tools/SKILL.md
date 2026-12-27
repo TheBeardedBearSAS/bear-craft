@@ -1,9 +1,9 @@
 ---
 name: quality-tools
-description: Outils de qualité - Atoll Tourisme. Use when setting up quality tools or CI.
+description: Quality Tools. Use when setting up quality tools or CI.
 ---
 
-# Outils de qualité - Atoll Tourisme
+# Quality Tools
 
 This skill provides guidelines and best practices.
 

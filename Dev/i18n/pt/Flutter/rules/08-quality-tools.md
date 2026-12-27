@@ -1,6 +1,6 @@
 # Ferramentas de Qualidade Flutter
 
-## Dart Analyze
+## Análise do Dart (dart analyze)
 
 ### Configurar analysis_options.yaml
 
@@ -193,7 +193,7 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   @override
   void visitSimpleStringLiteral(SimpleStringLiteral node) {
-    // Logic to detect hardcoded strings in Text widgets
+    // Lógica para detectar strings fixas em widgets Text
     rule.reportAtNode(node);
   }
 }

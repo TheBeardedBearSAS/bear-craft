@@ -5,6 +5,6 @@ description: Standards de Codage React TypeScript. Use when reviewing code style
 
 # Standards de Codage React TypeScript
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/react/coding-standards.md for detailed documentation.
+Voir ${CLAUDE_PLUGIN_ROOT}/references/react/coding-standards.md pour la documentation détaillée.

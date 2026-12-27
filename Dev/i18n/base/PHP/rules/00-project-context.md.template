@@ -2,13 +2,13 @@
 
 ## General Information
 
-**Project name** : {{PROJECT_NAME}}
+**Project name**: {{PROJECT_NAME}}
 
-**Tech stack** : {{TECH_STACK}}
+**Tech stack**: {{TECH_STACK}}
 
-**PHP version** : {{PHP_VERSION}}
+**PHP version**: {{PHP_VERSION}}
 
-**Framework** : {{PHP_FRAMEWORK}}
+**Framework**: {{PHP_FRAMEWORK}}
 
 ## Project Description
 
@@ -21,22 +21,22 @@
 ## Technical Architecture
 
 ### Backend
-- **Language** : PHP {{PHP_VERSION}}
-- **Framework** : {{PHP_FRAMEWORK}}
-- **ORM** : {{ORM_NAME}}
-- **Database** : {{DATABASE_TYPE}}
-- **Cache** : {{CACHE_SYSTEM}}
-- **Queue** : {{QUEUE_SYSTEM}}
+- **Language**: PHP {{PHP_VERSION}}
+- **Framework**: {{PHP_FRAMEWORK}}
+- **ORM**: {{ORM_NAME}}
+- **Database**: {{DATABASE_TYPE}}
+- **Cache**: {{CACHE_SYSTEM}}
+- **Queue**: {{QUEUE_SYSTEM}}
 
 ### API
-- **API Type** : {{API_TYPE}}
-- **Base URL** : {{API_BASE_URL}}
-- **Authentication** : {{AUTH_METHOD}}
+- **API Type**: {{API_TYPE}}
+- **Base URL**: {{API_BASE_URL}}
+- **Authentication**: {{AUTH_METHOD}}
 
 ### Infrastructure
-- **Hosting** : {{HOSTING_PLATFORM}}
-- **CI/CD** : {{CICD_PLATFORM}}
-- **Containerization** : {{CONTAINERIZATION}}
+- **Hosting**: {{HOSTING_PLATFORM}}
+- **CI/CD**: {{CICD_PLATFORM}}
+- **Containerization**: {{CONTAINERIZATION}}
 
 ## Project Structure
 
@@ -115,19 +115,19 @@
 ## Environments
 
 ### Local Development
-- **URL** : {{DEV_URL}}
-- **API** : {{DEV_API_URL}}
-- **Database** : {{DEV_DATABASE}}
+- **URL**: {{DEV_URL}}
+- **API**: {{DEV_API_URL}}
+- **Database**: {{DEV_DATABASE}}
 
 ### Staging
-- **URL** : {{STAGING_URL}}
-- **API** : {{STAGING_API_URL}}
-- **Database** : {{STAGING_DATABASE}}
+- **URL**: {{STAGING_URL}}
+- **API**: {{STAGING_API_URL}}
+- **Database**: {{STAGING_DATABASE}}
 
 ### Production
-- **URL** : {{PRODUCTION_URL}}
-- **API** : {{PRODUCTION_API_URL}}
-- **Database** : {{PRODUCTION_DATABASE}}
+- **URL**: {{PRODUCTION_URL}}
+- **API**: {{PRODUCTION_API_URL}}
+- **Database**: {{PRODUCTION_DATABASE}}
 
 ## Main Commands
 
@@ -202,18 +202,18 @@ MESSENGER_TRANSPORT_DSN={{MESSENGER_DSN}}
 ## Naming Conventions
 
 ### Files
-- **Entities** : PascalCase (ex: `Order.php`)
-- **Value Objects** : PascalCase (ex: `Money.php`)
-- **Repositories** : PascalCase + Interface (ex: `OrderRepositoryInterface.php`)
-- **Handlers** : PascalCase + Handler (ex: `CreateOrderHandler.php`)
-- **Commands** : PascalCase + Command (ex: `CreateOrderCommand.php`)
+- **Entities**: PascalCase (ex: `Order.php`)
+- **Value Objects**: PascalCase (ex: `Money.php`)
+- **Repositories**: PascalCase + Interface (ex: `OrderRepositoryInterface.php`)
+- **Handlers**: PascalCase + Handler (ex: `CreateOrderHandler.php`)
+- **Commands**: PascalCase + Command (ex: `CreateOrderCommand.php`)
 
 ### Code
-- **Classes** : PascalCase
-- **Methods** : camelCase
-- **Properties** : camelCase
-- **Constants** : UPPER_SNAKE_CASE
-- **Interfaces** : PascalCase + Interface suffix
+- **Classes**: PascalCase
+- **Methods**: camelCase
+- **Properties**: camelCase
+- **Constants**: UPPER_SNAKE_CASE
+- **Interfaces**: PascalCase + Interface suffix
 
 ## Project-Specific Rules
 
@@ -243,13 +243,13 @@ MESSENGER_TRANSPORT_DSN={{MESSENGER_DSN}}
 ## Resources and Documentation
 
 ### Internal Documentation
-- **Architecture** : `docs/architecture.md`
-- **API Reference** : `docs/api-reference.md`
-- **Database Schema** : `docs/database-schema.md`
+- **Architecture**: `docs/architecture.md`
+- **API Reference**: `docs/api-reference.md`
+- **Database Schema**: `docs/database-schema.md`
 
 ### External Documentation
-- **PHP** : https://www.php.net/docs.php
-- **Framework** : {{FRAMEWORK_DOCS_URL}}
+- **PHP**: https://www.php.net/docs.php
+- **Framework**: {{FRAMEWORK_DOCS_URL}}
 - {{EXTERNAL_DOCS}}
 
 ## Important Notes
@@ -262,5 +262,5 @@ MESSENGER_TRANSPORT_DSN={{MESSENGER_DSN}}
 
 ---
 
-**Last update** : {{LAST_UPDATE_DATE}}
-**Maintainer** : {{MAINTAINER_NAME}}
+**Last update**: {{LAST_UPDATE_DATE}}
+**Maintainer**: {{MAINTAINER_NAME}}

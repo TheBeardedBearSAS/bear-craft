@@ -23,7 +23,7 @@
 
 ---
 
-## Unit Tests
+## Tests unitaires
 
 ### Test d'entités
 
@@ -36,7 +36,7 @@ import 'package:myapp/features/user/domain/entities/user.dart';
 void main() {
   group('User Entity', () {
     test('should create user with valid data', () {
-      // Arrange & Act
+      // Arrange et Act
       final user = User(
         id: '123',
         name: 'John Doe',
@@ -254,7 +254,7 @@ void main() {
 
 ---
 
-## Widget Tests
+## Tests de widgets
 
 ### Test de widgets simples
 
@@ -284,7 +284,7 @@ void main() {
 
   group('UserCard Widget', () {
     testWidgets('displays user name', (tester) async {
-      // Arrange & Act
+      // Arrange et Act
       await tester.pumpWidget(createWidgetUnderTest());
 
       // Assert
@@ -435,7 +435,7 @@ void main() {
 
 ---
 
-## Integration Tests
+## Tests d'intégration
 
 ```dart
 // integration_test/app_test.dart
@@ -450,17 +450,17 @@ void main() {
 
   group('end-to-end test', () {
     testWidgets('login flow', (tester) async {
-      // Start app
+      // Démarrer l'application
       app.main();
       await tester.pumpAndSettle();
 
-      // Navigate to login
+      // Naviguer vers la connexion
       final loginButton = find.text('Login');
       expect(loginButton, findsOneWidget);
       await tester.tap(loginButton);
       await tester.pumpAndSettle();
 
-      // Enter credentials
+      // Saisir les identifiants
       final emailField = find.byKey(const Key('email_field'));
       final passwordField = find.byKey(const Key('password_field'));
 
@@ -473,40 +473,40 @@ void main() {
       await tester.tap(submitButton);
       await tester.pumpAndSettle(const Duration(seconds: 3));
 
-      // Verify navigation to home
+      // Vérifier la navigation vers l'accueil
       expect(find.text('Welcome'), findsOneWidget);
     });
 
     testWidgets('complete product purchase flow', (tester) async {
-      // 1. Start app
+      // 1. Démarrer l'application
       app.main();
       await tester.pumpAndSettle();
 
-      // 2. Browse products
+      // 2. Parcourir les produits
       expect(find.text('Products'), findsOneWidget);
       await tester.pumpAndSettle();
 
-      // 3. Select a product
+      // 3. Sélectionner un produit
       final productCard = find.byKey(const Key('product_1'));
       await tester.tap(productCard);
       await tester.pumpAndSettle();
 
-      // 4. Add to cart
+      // 4. Ajouter au panier
       final addToCartButton = find.text('Add to Cart');
       await tester.tap(addToCartButton);
       await tester.pumpAndSettle();
 
-      // 5. Go to cart
+      // 5. Aller au panier
       final cartIcon = find.byIcon(Icons.shopping_cart);
       await tester.tap(cartIcon);
       await tester.pumpAndSettle();
 
-      // 6. Proceed to checkout
+      // 6. Passer à la commande
       final checkoutButton = find.text('Checkout');
       await tester.tap(checkoutButton);
       await tester.pumpAndSettle();
 
-      // 7. Verify checkout page
+      // 7. Vérifier la page de paiement
       expect(find.text('Order Summary'), findsOneWidget);
     });
   });
@@ -515,7 +515,7 @@ void main() {
 
 ---
 
-## Golden Tests (Screenshot Tests)
+## Golden Tests (tests par capture d'écran)
 
 ```dart
 // test/golden/widgets/user_card_golden_test.dart
@@ -588,7 +588,7 @@ import 'package:myapp/features/user/domain/repositories/user_repository.dart';
 class MockAuthRepository extends Mock implements AuthRepository {}
 class MockUserRepository extends Mock implements UserRepository {}
 
-// Use Cases
+// Cas d'usage
 class MockLogin extends Mock implements Login {}
 class MockLogout extends Mock implements Logout {}
 
@@ -596,7 +596,7 @@ class MockLogout extends Mock implements Logout {}
 class MockAuthBloc extends Mock implements AuthBloc {}
 class MockUserBloc extends Mock implements UserBloc {}
 
-// Register fallback values for complex types
+// Enregistrer les valeurs de repli pour les types complexes
 void registerFallbackValues() {
   registerFallbackValue(const User(id: '123', name: 'Test', email: 'test@test.com'));
   registerFallbackValue(FakeAuthEvent());
@@ -607,7 +607,7 @@ class FakeAuthEvent extends Fake implements AuthEvent {}
 
 ---
 
-## Test Coverage
+## Couverture de tests
 
 ### Configuration
 
@@ -641,7 +641,7 @@ genhtml coverage/lcov.info -o coverage/html
 open coverage/html/index.html
 ```
 
-### Makefile targets
+### Cibles du Makefile
 
 ```makefile
 test-coverage: ## Tests avec coverage

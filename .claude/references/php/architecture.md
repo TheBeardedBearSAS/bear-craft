@@ -170,7 +170,7 @@ final class User
 
 ### Value Objects
 
-> **Patterns 2026:** Property hooks (PHP 8.4) pour validation inline, asymmetric visibility pour immutabilite.
+> **Patterns 2026:** Property hooks (PHP 8.4) pour validation inline, asymmetric visibility pour immutabilité.
 
 ```php
 <?php
@@ -214,7 +214,7 @@ final class Email
     }
 }
 
-// Approche 2: Asymmetric visibility (PHP 8.4+) pour immutabilite stricte
+// Approche 2: Asymmetric visibility (PHP 8.4+) pour immutabilité stricte
 final class Money
 {
     public private(set) int $amount;      // Public read, private write
@@ -251,9 +251,9 @@ final class Money
 }
 ```
 
-**Benefices PHP 8.4 :**
-- Property hooks : validation centralisee, moins de boilerplate
-- Asymmetric visibility : immutabilite enforced au niveau du type system (pas juste readonly)
+**Bénéfices PHP 8.4 :**
+- Property hooks : validation centralisée, moins de boilerplate
+- Asymmetric visibility : immutabilité enforced au niveau du type system (pas juste readonly)
 - Sources : [PHP 8.4 Property Hooks](https://www.php.net/manual/en/language.oop5.property-hooks.php), [Asymmetric Visibility](https://wiki.php.net/rfc/asymmetric-visibility)
 
 ```php

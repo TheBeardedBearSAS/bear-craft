@@ -1,9 +1,9 @@
 ---
 name: security-symfony
-description: Sécurité & RGPD - Atoll Tourisme. Use when reviewing security, implementing auth, or hardening code.
+description: Security & GDPR. Use when reviewing security, implementing auth, or hardening code.
 ---
 
-# Sécurité & RGPD - Atoll Tourisme
+# Security & GDPR
 
 This skill provides guidelines and best practices.
 

@@ -21,7 +21,7 @@ These aliases reduce typing and improve productivity by providing short mnemonic
 | `/ca` | `/bear-common:audit-freshness` | Stack freshness audit (maintainer) |
 | `/caa` | `/bear-common:audit-claude-alignment` | Weekly Claude ecosystem alignment audit |
 | `/ci` | `/bear-common:init` | Initialize Bear Craft |
-| `/cr` | `/bear-gate:check release` | Pre-release verification checklist |
+| `/cr` | `/bear-gate:check release` | Pre-release vérification checklist |
 | `/cs` | `/bear-common:init --context` | Setup project context for Claude |
 
 ### Technology Checks (`/<tech>:check all`)

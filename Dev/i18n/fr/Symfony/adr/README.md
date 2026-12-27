@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADR)
 
-> Documentation des décisions architecturales majeures du projet Atoll Tourisme
+> Documentation des décisions architecturales majeures du projet
 
 ## 📖 Qu'est-ce qu'une ADR ?
 
@@ -127,17 +127,6 @@ git push origin adr/0011-titre-decision
 - ✅ Références vers règles/code existantes présentes
 - ✅ Exemples de code concrets (pas génériques)
 
-**Merge** :
-```bash
-# 7. Merger la PR dans main
-git checkout main
-git merge adr/0011-titre-decision
-
-# 8. Mettre à jour le statut dans README.md (ce fichier)
-# 9. Push
-git push origin main
-```
-
 L'ADR devient alors la **référence officielle** pour cette décision.
 
 ### 4️⃣ Implémentation
@@ -216,11 +205,6 @@ Avant de soumettre une ADR en PR, vérifiez :
 - [ADR Tools](https://github.com/npryce/adr-tools) - CLI pour gérer ADRs
 - [Architecture Decision Records (Michael Nygard)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) - Article fondateur
 
-### Exemples Projets Open Source
-
-- [Symfony ADRs](https://github.com/symfony/symfony-docs/tree/master/adr)
-- [adr/adr-examples](https://github.com/adr/adr-examples)
-
 ---
 
 ## 🎯 Bonnes Pratiques
@@ -243,36 +227,6 @@ Avant de soumettre une ADR en PR, vérifiez :
 - **N'oubliez pas** les conséquences négatives (c'est crucial)
 - **Ne tardez pas** : Créez l'ADR AVANT l'implémentation si possible
 - **Ne négligez pas** les reviews (2+ reviewers obligatoires)
-
----
-
-## 📞 Contact et Support
-
-**Questions sur les ADRs ?**
-- Lead Dev : [Nom Lead Dev]
-- Architecture Team : [Équipe]
-- Slack : #architecture-decisions
-
-**Proposer une modification de ce README** :
-```bash
-git checkout -b docs/update-adr-readme
-# Modifier .claude/adr/README.md
-git commit -m "docs: update ADR README with [description]"
-# Ouvrir PR avec tag [Documentation]
-```
-
----
-
-## 📊 Statistiques
-
-**Dernière mise à jour** : 2025-11-26
-
-- **Total ADRs** : 10
-- **Acceptées** : 9
-- **Proposées** : 1
-- **Refactoring** : 1
-- **Deprecated** : 0
-- **Superseded** : 0
 
 ---
 

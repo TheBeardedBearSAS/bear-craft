@@ -132,7 +132,7 @@ PreToolUse (Agent|Task) → pre-tool-context.sh → Recordar la tarea de sprint 
      ↓
 Claude trabaja...
      ↓
-Stop → stop-dod-gate.sh → Bloquear si DoD no satisfecho (decision: block)
+Stop → stop-dod-gate.sh → Bloquear si DoD no satisfecho (decisión: block)
 ```
 
 ## ¿/goal (interactivo) o Ralph (autónomo/CI)?

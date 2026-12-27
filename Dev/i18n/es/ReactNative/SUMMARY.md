@@ -1,4 +1,4 @@
-# Summary - React Native Development Rules
+# Resumen - Reglas de desarrollo React Native
 
 Resumen completo de todos los archivos creados para el desarrollo React Native con Claude Code.
 
@@ -91,7 +91,7 @@ Plantilla con placeholders para:
 - APIs y servicios
 - Funcionalidades
 - Restricciones técnicas
-- Build & deployment
+- Compilación y despliegue
 - Equipo
 - Convenciones
 
@@ -125,9 +125,9 @@ Arquitectura React Native completa:
 Estándares TypeScript/React Native:
 - Configuración TypeScript strict mode
 - Anotaciones de tipos
-- Interface vs Type
+- Interface vs. Type
 - Generics y Type Guards
-- Utility types
+- Tipos utilitarios
 - Estándares de componentes (Funcional, Estructura)
 - Desestructuración de Props
 - Renderizado condicional
@@ -199,12 +199,12 @@ Testing completo:
 Herramientas de calidad:
 - Configuración ESLint
 - Configuración Prettier
-- TypeScript strict mode
-- Pre-commit hooks (Husky)
+- Modo estricto de TypeScript
+- Hooks de pre-commit (Husky)
 - lint-staged
 
 #### 09-git-workflow.md (4.5 KB)
-Git & Conventional Commits:
+Git y Conventional Commits:
 - Estrategia de branching
 - Nomenclatura de ramas
 - Conventional Commits (tipos, formato)
@@ -221,7 +221,7 @@ Estándares de documentación:
 - Documentación de componentes
 - Estructura README
 - Comentarios inline (cuándo/cómo)
-- ADR (Architecture Decision Records)
+- ADR (Architecture Decisión Records)
 - Documentación API
 - Changelog
 
@@ -231,51 +231,51 @@ Seguridad móvil completa:
 - **API Security**: Gestión de tokens, Interceptors, Certificate pinning
 - **Input Validation**: Esquemas Zod, Sanitización
 - **Biometric Authentication**: Setup, Implementación
-- **Code Obfuscation**: R8 (Android)
-- **Environment Variables**: .env, EAS Secrets
-- **Network Security**: HTTPS, Timeout
+- **Ofuscación del código**: R8 (Android)
+- **Variables de entorno**: .env, EAS Secrets
+- **Seguridad de red**: HTTPS, timeout
 - **Screen Security**: Prevención de capturas de pantalla
 - **Deep Link Security**: Validación
-- **Security Checklist** (Development, Pre-Production, Post-Production)
-- **Common Vulnerabilities** (XSS, SQL Injection, MITM)
+- **Checklist de seguridad** (desarrollo, preproducción, posproducción)
+- **Vulnerabilidades comunes** (XSS, inyección SQL, MITM)
 
 #### 12-performance.md (15 KB)
 Optimizaciones de rendimiento:
 - **Hermes Engine**: Configuración, Beneficios
 - **FlatList Optimization**: Props, Memoización, getItemLayout
 - **Image Optimization**: expo-image, Redimensionamiento, Lazy loading
-- **Memoization**: React.memo, useMemo, useCallback
-- **Animations Performance**: Native driver, Reanimated, LayoutAnimation
+- **Memoización**: React.memo, useMemo, useCallback
+- **Rendimiento de las animaciones**: native driver, Reanimated, LayoutAnimation
 - **Bundle Size**: Analizar, Code splitting, Eliminar no usados
 - **Network Performance**: Batching, Caching, Paginación
 - **JavaScript Performance**: Evitar inline, Debounce
 - **Memory Management**: Cleanup, Cancelar async
-- **Profiling Tools**: React DevTools, Performance Monitor
-- **Performance Checklist**
-- **Metrics** (Target: 60 FPS, < 3s startup, etc.)
+- **Herramientas de profiling**: React DevTools, Performance Monitor
+- **Checklist de rendimiento**
+- **Métricas** (objetivo: 60 FPS, arranque < 3 s, etc.)
 
 #### 13-state-management.md (13 KB)
 Gestión de estado multinivel:
 - **React Query**: Setup, Queries, Mutations, Actualizaciones optimistas, Infinite queries
 - **Zustand**: Store básico, Persistente (MMKV), Selectors, Slices
 - **MMKV**: Almacenamiento rápido, Almacenamiento encriptado
-- **Decision Tree**: Qué herramienta para qué necesidad
+- **Decisión Tree**: Qué herramienta para qué necesidad
 - **Best Practices**: No mezclar concerns, Usar selectors, Normalizar datos
-- **Offline Support**: useOfflineQuery
+- **Soporte sin conexión**: useOfflineQuery
 - **Checklist**
 
 #### 14-navigation.md (12 KB)
 Expo Router (Navegación):
 - Instalación y Setup
 - **File-based Routing**: Estructura básica, Root layout
-- **Route Groups**: Tabs, Auth groups
+- **Grupos de rutas**: pestañas, grupos de autenticación
 - **Dynamic Routes**: Parámetro único, Múltiples parámetros, Catch-all
-- **Navigation API**: router.push/replace/back, useRouter, useNavigation
+- **API de navegación**: router.push/replace/back, useRouter, useNavigation
 - **Deep Linking**: Configuración, Manejo
 - **Modal Screens**: Configuración
 - **Protected Routes**: Verificación de autenticación
 - **Type-safe Navigation**: Tipos TypeScript
-- **Navigation Patterns**: Tabs+Stack, Drawer, Onboarding
+- **Patrones de navegación**: pestañas + pila, drawer, onboarding
 - **Screen Options**: Configuración por pantalla
 - **Best Practices**: Organizar por feature, Usar route groups, Tipar parámetros
 
@@ -324,7 +324,7 @@ Plantilla de test completa:
 #### pre-commit.md (2.4 KB)
 Validación antes del commit:
 - Calidad de código (lint, format, type-check)
-- Tests (unit, component, coverage)
+- Tests (unitarios, componentes, cobertura)
 - Estándares de código (nombres, imports, DRY, JSDoc)
 - Rendimiento (memoización, imágenes, FlatList)
 - Seguridad (secretos, validación, almacenamiento)
@@ -338,7 +338,7 @@ Flujo de trabajo completo de feature (10 fases):
 1. **Analysis** (obligatorio): Requisitos, user stories, casos de uso
 2. **Design**: Arquitectura, modelado de datos, decisiones técnicas
 3. **Setup**: Rama, ticket, dependencias
-4. **Implementation** (bottom-up): Data → Logic → UI → Screens → Integration
+4. **Implementación** (de abajo arriba): datos → lógica → UI → pantallas → integración
 5. **Quality Assurance**: Calidad de código, testing, rendimiento, seguridad, accesibilidad
 6. **Documentation**: JSDoc, comentarios, README, ADR
 7. **Manual Testing**: Funcional, plataformas, UX
@@ -353,29 +353,29 @@ Refactorización segura (5 fases):
 2. **Planning**: Estrategia, evaluación de riesgos
 3. **Refactoring**: Cambios incrementales, calidad de código, tests
 4. **Validation**: Testing automatizado, testing manual, revisión de código
-5. **Deployment**: Pre-deploy, deploy, post-deploy
-+ **Refactoring Patterns**: Extract method, Extract component, Introduce hook
+5. **Despliegue**: antes, durante y después
++ **Patrones de refactoring**: extraer método, extraer componente, introducir hook
 + **Common Pitfalls**: Listas de evitar/hacer
 
 #### security.md (7.0 KB)
 Auditoría de seguridad completa (16 secciones):
-1. Sensitive Data Storage
-2. API Security
-3. Input Validation
-4. Authentication & Authorization
-5. Code Security
-6. Platform Security (iOS/Android)
-7. Network Security
-8. Offline Security
-9. Error Handling
-10. Third-Party Security
-11. WebView Security
-12. Biometric Security
-13. Code Obfuscation
-14. Compliance (GDPR, CCPA, HIPAA)
-15. Monitoring & Response
+1. Almacenamiento de datos sensibles
+2. Seguridad de las API
+3. Validación de entradas
+4. Autenticación y autorización
+5. Seguridad del código
+6. Seguridad de la plataforma (iOS/Android)
+7. Seguridad de red
+8. Seguridad sin conexión
+9. Gestión de errores
+10. Seguridad de terceros
+11. Seguridad de WebView
+12. Seguridad biométrica
+13. Ofuscación del código
+14. Cumplimiento (RGPD, CCPA, HIPAA)
+15. Monitorización y respuesta
 16. Testing
-+ **Security Score**: Critical/High/Medium/Low
++ **Puntuación de seguridad**: crítica/alta/media/baja
 
 ---
 
@@ -399,7 +399,7 @@ Aplicar SOLID + KISS + DRY + YAGNI.
 
 ### REGLA #5: TESTS OBLIGATORIOS
 Cobertura > 80%, todos los tipos de tests.
-**Testing**: Unit + Component + Integration + E2E.
+**Testing**: unitarios + componentes + integración + E2E.
 
 ### REGLA #6: SEGURIDAD
 Seguridad por diseño, SecureStore, validación.
@@ -414,41 +414,41 @@ Objetivo 60 FPS, Hermes, optimizaciones.
 ## 📦 Stack Técnico Recomendado
 
 ### Core
-- **React Native** (latest)
-- **Expo SDK** (latest)
-- **TypeScript** (strict mode)
+- **React Native** (última versión)
+- **Expo SDK** (última versión)
+- **TypeScript** (modo estricto)
 - **Node.js** (22.13+)
 
 ### Navigation
-- **Expo Router** (file-based routing)
+- **Expo Router** (enrutado basado en archivos)
 
-### State Management
-- **React Query** (server state, cache)
-- **Zustand** (global client state)
-- **MMKV** (fast persistence)
+### Gestión del estado
+- **React Query** (estado del servidor, caché)
+- **Zustand** (estado global del cliente)
+- **MMKV** (persistencia rápida)
 
-### UI & Styling
-- **StyleSheet** (native styling)
-- **Theme** (centralized)
-- **Reanimated** (animations)
-- **Gesture Handler** (gestures)
+### UI y estilos
+- **StyleSheet** (estilos nativos)
+- **Tema** (centralizado)
+- **Reanimated** (animaciones)
+- **Gesture Handler** (gestos)
 
-### Forms & Validation
-- **React Hook Form** (forms management)
-- **Zod** (validation schemas)
+### Formularios y validación
+- **React Hook Form** (gestión de formularios)
+- **Zod** (esquemas de validación)
 
 ### Testing
-- **Jest** (unit tests)
-- **React Native Testing Library** (component tests)
-- **Detox** (E2E tests)
+- **Jest** (tests unitarios)
+- **React Native Testing Library** (tests de componentes)
+- **Detox** (tests E2E)
 
-### Quality Tools
-- **ESLint** (linting)
-- **Prettier** (formatting)
-- **Husky** (git hooks)
-- **TypeScript** (type checking)
+### Herramientas de calidad
+- **ESLint** (análisis estático)
+- **Prettier** (formateo)
+- **Husky** (hooks de Git)
+- **TypeScript** (comprobación de tipos)
 
-### Build & Deploy
+### Compilación y despliegue
 - **EAS CLI** (Expo Application Services)
 - **Metro** (bundler)
 
@@ -488,18 +488,18 @@ cp CLAUDE.md.template /existing-project/.claude/CLAUDE.md
 ### Documentación Completa
 - **~8,000+ líneas** de documentación detallada
 - **50+ ejemplos** de código concreto
-- **100+ code snippets** React Native/TypeScript
+- **Más de 100 fragmentos de código** React Native/TypeScript
 - Francés para explicaciones, inglés para código
 
 ### Cobertura Completa
-- **Architecture**: Clean Architecture, Feature-based
-- **Code Standards**: TypeScript strict, ESLint, Prettier
-- **Patterns**: SOLID, KISS, DRY, YAGNI
-- **Testing**: Unit, Component, Integration, E2E
-- **Security**: SecureStore, validation, HTTPS, audit
-- **Performance**: Hermes, memoization, FlatList, animations
-- **State**: React Query, Zustand, MMKV
-- **Navigation**: Expo Router, deep links, types
+- **Arquitectura**: Clean Architecture, por funcionalidades
+- **Estándares de código**: TypeScript estricto, ESLint, Prettier
+- **Patrones**: SOLID, KISS, DRY, YAGNI
+- **Testing**: unitarios, componentes, integración, E2E
+- **Seguridad**: SecureStore, validación, HTTPS, auditoría
+- **Rendimiento**: Hermes, memoización, FlatList, animaciones
+- **Estado**: React Query, Zustand, MMKV
+- **Navegación**: Expo Router, deep links, tipos
 
 ### Práctico
 - **4 Templates** código listo para usar
@@ -511,32 +511,32 @@ cp CLAUDE.md.template /existing-project/.claude/CLAUDE.md
 
 ## 📈 Objetivos de Métricas de Calidad
 
-- **Code Coverage**: > 80%
+- **Cobertura de código**: > 80 %
 - **ESLint**: 0 errores, 0 warnings
 - **TypeScript**: 0 errores (strict mode)
 - **npm audit**: 0 vulnerabilidades
-- **Bundle Size**: < 10MB
-- **Startup Time**: < 3s
+- **Tamaño del bundle**: < 10 MB
+- **Tiempo de arranque**: < 3 s
 - **FPS**: 60 constante
-- **Memory**: < 200MB
+- **Memoria**: < 200 MB
 
 ---
 
 ## 🎓 Filosofía
 
-### Think First, Code Later
+### Pensar primero, programar después
 Análisis obligatorio antes de cualquier código.
 
-### Architecture Matters
+### La arquitectura importa
 Estructura clara = Código mantenible.
 
-### Quality Over Speed
+### Calidad antes que velocidad
 Código de calidad ahorra tiempo.
 
-### Security by Design
+### Seguridad desde el diseño
 Seguridad desde el inicio, no después.
 
-### Performance First
+### El rendimiento primero
 Objetivo 60 FPS, optimizaciones nativas.
 
 ---
@@ -549,12 +549,12 @@ Objetivo 60 FPS, optimizaciones nativas.
 - Ejemplos concretos en todas partes
 
 ### Templates: 4/4 ✅
-- Screen, Component, Hook, Test
+- Pantalla, componente, hook, test
 - Listos para copiar-pegar
 - Con tipos, estilos, tests
 
 ### Checklists: 4/4 ✅
-- Pre-commit, Feature, Refactoring, Security
+- Pre-commit, funcionalidad, refactoring, seguridad
 - Validación completa
 - Proceso claro
 
@@ -569,11 +569,11 @@ Objetivo 60 FPS, optimizaciones nativas.
 
 ### Extensiones Posibles
 - [ ] Ejemplos de código completos (carpeta examples/)
-- [ ] Video tutorials
-- [ ] Interactive checklists
-- [ ] VS Code snippets
+- [ ] Tutoriales en vídeo
+- [ ] Checklists interactivas
+- [ ] Snippets de VS Code
 - [ ] CLI tool para setup
-- [ ] More templates (service, store, etc.)
+- [ ] Más plantillas (service, store, etc.)
 
 ---
 

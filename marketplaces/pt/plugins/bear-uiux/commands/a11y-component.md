@@ -81,27 +81,27 @@ Data: {data}
 
 | Atributo | Valor | Quando | Descrição |
 |----------|-------|--------|-----------|
-| role | {role} | Sempre (se customizado) | Define o tipo |
-| aria-label | "{texto}" | Se sem rótulo visível | Rótulo acessível |
-| aria-labelledby | "{id}" | Se rótulo visível | Referência ao rótulo |
+| role | {role} | Sempre (quando customizado) | Define o tipo |
+| aria-label | "{texto}" | Sem rótulo visível | Rótulo acessível |
+| aria-labelledby | "{id}" | Com rótulo visível | Referência ao rótulo |
 
 ### Atributos condicionais
 
 | Atributo | Valor | Quando | Descrição |
 |----------|-------|--------|-----------|
-| aria-describedby | "{id}" | Se há descrição | Referência à descrição |
-| aria-expanded | "true"/"false" | Se expansível | Estado aberto/fechado |
-| aria-controls | "{id}" | Se controla outro | ID do elemento controlado |
-| aria-owns | "{id}" | Se DOM separado | Relação pai |
-| aria-haspopup | "dialog"/"menu"/"listbox" | Se popup | Tipo de popup |
-| aria-pressed | "true"/"false" | Se toggle | Estado pressionado |
-| aria-selected | "true"/"false" | Se seleção | Estado selecionado |
-| aria-checked | "true"/"false"/"mixed" | Se caixa de seleção | Estado marcado |
-| aria-disabled | "true" | Se desabilitado | Estado desabilitado |
-| aria-invalid | "true" | Se erro | Estado inválido |
-| aria-required | "true" | Se obrigatório | Campo obrigatório |
-| aria-busy | "true" | Se carregando | Em progresso |
-| aria-live | "polite"/"assertive" | Se dinâmico | Anunciar alteração |
+| aria-describedby | "{id}" | Há descrição | Referência à descrição |
+| aria-expanded | "true"/"false" | Elemento expansível | Estado aberto/fechado |
+| aria-controls | "{id}" | Controla outro elemento | ID do elemento controlado |
+| aria-owns | "{id}" | DOM separado | Relação pai |
+| aria-haspopup | "dialog"/"menu"/"listbox" | Abre um popup | Tipo de popup |
+| aria-pressed | "true"/"false" | Botão de alternância | Estado pressionado |
+| aria-selected | "true"/"false" | Item selecionável | Estado selecionado |
+| aria-checked | "true"/"false"/"mixed" | Caixa de seleção | Estado marcado |
+| aria-disabled | "true" | Elemento desabilitado | Estado desabilitado |
+| aria-invalid | "true" | Há erro | Estado inválido |
+| aria-required | "true" | Campo de preenchimento obrigatório | Campo obrigatório |
+| aria-busy | "true" | Durante o carregamento | Em progresso |
+| aria-live | "polite"/"assertive" | Conteúdo dinâmico | Anunciar alteração |
 | aria-atomic | "true" | Com aria-live | Anunciar tudo |
 
 ### Estados por interação

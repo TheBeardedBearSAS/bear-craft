@@ -1,354 +1,354 @@
-# Checklist: Avant chaque commit
+# Checklist: Antes de cada commit
 
-> **Obligatoire avant git commit** - Garantir la qualité du code
-> Reference: `.claude/references/symfony/testing.md`, `.claude/references/symfony/coding-standards.md`
+> **Obrigatório antes do git commit** - Garantir a qualidade do código
+> Referência: `.claude/references/symfony/testing.md`, `.claude/references/symfony/coding-standards.md`
 
-## Quick command
+## Comando rápido
 
 ```bash
-# Tout valider en une commande
+# Validar tudo com um único comando
 make quality && make test
 
-# Ou si Makefile non disponible:
+# Ou se não houver Makefile:
 composer phpstan && composer cs-fix && docker compose exec php bin/phpunit
 ```
 
 ---
 
-## 1. Tests automatisés
+## 1. Testes automatizados
 
-### ✅ Tous les tests passent
+### ✅ Todos os testes passam
 
 ```bash
-# Tests unitaires
+# Testes unitários
 make test-unit
 # ou: docker compose exec php bin/phpunit --testsuite=unit
 
-# Tests d'intégration
+# Testes de integração
 make test-integration
 # ou: docker compose exec php bin/phpunit --testsuite=integration
 
-# Tests Behat (BDD)
+# Testes Behat (BDD)
 make test-behat
 # ou: docker compose exec php vendor/bin/behat
 
-# TOUS les tests
+# TODOS os testes
 make test
 ```
 
-**Critère de succès:**
-- ✅ Tous les tests passent (0 failed)
-- ✅ Pas de tests skipped (sauf raison valable)
-- ✅ Pas de warnings
+**Critérios de sucesso:**
+- ✅ Todos os testes passam (0 failed)
+- ✅ Sem testes ignorados (salvo motivo válido)
+- ✅ Sem warnings
 
-**If failure:**
-- ❌ Ne PAS commit
-- 🔧 Corriger les tests ou le code
-- 🔁 Relancer les tests
+**Em caso de falha:**
+- ❌ NÃO fazer commit
+- 🔧 Corrigir os testes ou o código
+- 🔁 Executar os testes novamente
 
 ---
 
-## 2. Analysis statique (PHPStan)
+## 2. Análise estática (PHPStan)
 
-### ✅ Niveau 8 PHPStan sans erreurs
+### ✅ PHPStan nível 10 sem erros
 
 ```bash
 make phpstan
 # ou: docker compose exec php vendor/bin/phpstan analyse
 ```
 
-**Critère de succès:**
-- ✅ 0 erreur PHPStan niveau 8
-- ✅ Types corrects partout
-- ✅ Pas de code mort détecté
+**Critérios de sucesso:**
+- ✅ 0 erro no PHPStan nível 10
+- ✅ Tipos corretos em todo o código
+- ✅ Nenhum código morto detectado
 
-**Erreurs fréquentes à vérifier:**
+**Erros frequentes a verificar:**
 ```php
-// ❌ Type manquant
+// ❌ Tipo ausente
 public function calculate($amount) { }
 
-// ✅ Type explicite
+// ✅ Tipo explícito
 public function calculate(Money $amount): Money { }
 
-// ❌ Array sans type
+// ❌ Array sem tipo
 /** @var array */
 private $items;
 
-// ✅ Array typé
+// ✅ Array tipado
 /** @var array<int, Participant> */
 private array $participants;
 ```
 
-**If failure:**
-- 🔧 Ajouter les types manquants
-- 🔧 Corriger les incohérences de types
-- 📖 Reference: `.claude/references/symfony/coding-standards.md`
+**Em caso de falha:**
+- 🔧 Adicionar os tipos ausentes
+- 🔧 Corrigir as inconsistências de tipos
+- 📖 Referência: `.claude/references/symfony/coding-standards.md`
 
 ---
 
-## 3. Coding Standards (PHP CS Fixer)
+## 3. Padrões de código (PHP CS Fixer)
 
-### ✅ Code formaté selon PER-CS 3.0
+### ✅ Código formatado segundo PER-CS 3.0
 
 ```bash
 make cs-fix
 # ou: docker compose exec php vendor/bin/php-cs-fixer fix
 ```
 
-**Critère de succès:**
-- ✅ Code formaté automatiquement
-- ✅ PER-CS 3.0 respecté
-- ✅ Pas de trailing whitespace
-- ✅ Indentation cohérente (4 espaces)
+**Critérios de sucesso:**
+- ✅ Código formatado automaticamente
+- ✅ PER-CS 3.0 respeitado
+- ✅ Sem espaços no fim das linhas
+- ✅ Indentação consistente (4 espaços)
 
-**Verifications automatiques:**
-- Déclaration de types stricte (`declare(strict_types=1);`)
-- Imports triés alphabétiquement
-- Ligne vide avant `return`
-- Pas de `else` inutiles
-- `final` sur toutes les classes
+**Verificações automáticas:**
+- Declaração de tipos estrita (`declare(strict_types=1);`)
+- Imports ordenados alfabeticamente
+- Linha em branco antes de `return`
+- Sem `else` desnecessários
+- `final` em todas as classes
 
-**If failure:**
-- ✅ Le fixer corrige automatiquement
-- ✅ Check les changements avec `git diff`
-- ✅ Committer les corrections de style
+**Em caso de falha:**
+- ✅ O fixer corrige automaticamente
+- ✅ Verificar as alterações com `git diff`
+- ✅ Fazer commit das correções de estilo
 
 ---
 
 ## 4. Docker (Hadolint)
 
-### ✅ Dockerfile valide (si modifié)
+### ✅ Dockerfile válido (se modificado)
 
 ```bash
 make hadolint
 # ou: docker run --rm -i hadolint/hadolint < Dockerfile
 ```
 
-**Critère de succès:**
-- ✅ Pas d'erreurs Hadolint
-- ✅ Bonnes pratiques Docker respectées
-- ✅ Images avec version fixe (pas `:latest`)
+**Critérios de sucesso:**
+- ✅ Sem erros do Hadolint
+- ✅ Boas práticas do Docker respeitadas
+- ✅ Imagens com versão fixa (sem `:latest`)
 
-**Verifications clés:**
+**Verificações principais:**
 ```dockerfile
-# ❌ Version non fixée
+# ❌ Versão não fixada
 FROM php:fpm
 
-# ✅ Version explicite
+# ✅ Versão explícita
 FROM php:8.5-fpm-alpine
 
-# ❌ apt-get sans cleanup
+# ❌ apt-get sem limpeza
 RUN apt-get install -y curl
 
-# ✅ Cleanup dans la même layer
+# ✅ Limpeza na mesma layer
 RUN apt-get update && apt-get install -y curl \
     && rm -rf /var/lib/apt/lists/*
 ```
 
-**If failure:**
-- 🔧 Corriger le Dockerfile
-- 📖 Reference: `.claude/references/symfony/coding-standards.md` (section Docker)
+**Em caso de falha:**
+- 🔧 Corrigir o Dockerfile
+- 📖 Referência: `.claude/references/symfony/coding-standards.md` (seção Docker)
 
 ---
 
-## 5. Coverage de tests
+## 5. Cobertura de testes
 
-### ✅ Coverage minimum 80%
+### ✅ Cobertura mínima de 80%
 
 ```bash
 make test-coverage
 # ou: docker compose exec php bin/phpunit --coverage-html build/coverage
 
-# Ouvrir le rapport
+# Abrir o relatório
 open build/coverage/index.html
 ```
 
-**Critère de succès:**
-- ✅ Coverage global ≥ 80%
-- ✅ Nouvelles classes/méthodes testées
-- ✅ Branches principales couvertes
+**Critérios de sucesso:**
+- ✅ Cobertura global ≥ 80%
+- ✅ Novas classes/métodos testados
+- ✅ Ramos principais cobertos
 
-**Si coverage < 80%:**
-- ⚠️ Acceptable si:
-  - Code legacy non touché
+**Se a cobertura for < 80%:**
+- ⚠️ Aceitável se:
+  - Código legado não alterado
   - Getters/setters simples
-  - Configuration/bootstrap
-- ❌ Non acceptable si:
-  - Nouvelle logique métier non testée
-  - Nouvelles méthodes publiques non testées
+  - Configuração/bootstrap
+- ❌ Não aceitável se:
+  - Nova lógica de negócio não testada
+  - Novos métodos públicos não testados
 
-**Actions:**
-- 🔧 Ajouter tests unitaires manquants
-- 🔧 Ajouter tests d'intégration si nécessaire
-- 📖 Reference: `.claude/references/symfony/testing.md`
+**Ações:**
+- 🔧 Adicionar os testes unitários ausentes
+- 🔧 Adicionar testes de integração se necessário
+- 📖 Referência: `.claude/references/symfony/testing.md`
 
 ---
 
-## 6. Message de commit (Conventional Commits)
+## 6. Mensagem de commit (Conventional Commits)
 
-### ✅ Message conforme à la convention
+### ✅ Mensagem em conformidade com a convenção
 
 ```bash
-# Format:
+# Formato:
 <type>(<scope>): <description>
 
-[corps optionnel]
+[corpo opcional]
 
-[footer optionnel]
+[rodapé opcional]
 ```
 
-**Types autorisés:**
-- `feat`: Nouvelle fonctionnalité
-- `fix`: Correction de bug
-- `refactor`: Refactoring (pas de changement fonctionnel)
-- `test`: Ajout/modification de tests
-- `docs`: Documentation uniquement
-- `style`: Formatage (pas de changement de code)
-- `perf`: Amélioration de performance
-- `chore`: Tâches techniques (deps, config, etc.)
+**Tipos permitidos:**
+- `feat`: Nova funcionalidade
+- `fix`: Correção de bug
+- `refactor`: Refactoring (sem mudança funcional)
+- `test`: Adição/alteração de testes
+- `docs`: Apenas documentação
+- `style`: Formatação (sem mudança de código)
+- `perf`: Melhoria de desempenho
+- `chore`: Tarefas técnicas (deps, config, etc.)
 
-**Exemples VALIDES:**
+**Exemplos VÁLIDOS:**
 
 ```bash
-feat(reservation): ajoute supplément single pour 1 participant
+feat(reservation): adiciona suplemento single para 1 participante
 
-Implémente la règle métier de +30% sur le prix si un seul participant.
+Implementa a regra de negócio de +30% no preço quando há um único participante.
 
 Closes #42
 ```
 
 ```bash
-fix(participant): corrige validation âge minimum
+fix(participant): corrige a validação de idade mínima
 
-Ajout de la vérification que le participant soit majeur (≥18 ans).
+Adiciona a verificação de que o participante é maior de idade (≥18 anos).
 
-BREAKING CHANGE: Les participants mineurs ne sont plus acceptés.
+BREAKING CHANGE: Participantes menores de idade não são mais aceitos.
 ```
 
 ```bash
-test(reservation): ajoute tests calcul prix total
+test(reservation): adiciona testes do cálculo do preço total
 
-Couvre les cas:
-- 1 participant (avec supplément)
-- 2+ participants (sans supplément)
-- Avec options payantes
+Cobre os casos:
+- 1 participante (com suplemento)
+- 2+ participantes (sem suplemento)
+- Com opções pagas
 ```
 
 ```bash
-refactor(value-object): extrait Money dans un VO
+refactor(value-object): extrai Money para um VO
 
-Remplace les int/float par l'objet Money pour éviter les erreurs
-de calcul avec les montants.
+Substitui int/float pelo objeto Money para evitar erros
+de cálculo com valores monetários.
 ```
 
-**Exemples INVALIDES:**
+**Exemplos INVÁLIDOS:**
 
 ```bash
-❌ "update code"  (trop vague)
-❌ "fix bug"      (quel bug ?)
-❌ "WIP"          (ne pas commit du WIP)
-❌ "mise à jour"  (en français, type manquant)
+❌ "update code"  (muito vago)
+❌ "fix bug"      (qual bug?)
+❌ "WIP"          (não fazer commit de WIP)
+❌ "update"       (tipo ausente)
 ```
 
-**Règles:**
-- Description en français (code en anglais)
-- Impératif présent ("ajoute" pas "ajouté")
-- Première lettre minuscule
-- Pas de point final
-- Max 72 caractères pour la première ligne
-- Corps détaillé si nécessaire (après ligne vide)
+**Regras:**
+- Descrição em português (código em inglês)
+- Imperativo presente ("adiciona", não "adicionado")
+- Primeira letra minúscula
+- Sem ponto final
+- Máximo de 72 caracteres na primeira linha
+- Corpo detalhado se necessário (após linha em branco)
 
-**Si non conforme:**
-- 🔧 Reformuler le message
-- 📖 Reference: https://www.conventionalcommits.org/
+**Se não estiver em conformidade:**
+- 🔧 Reformular a mensagem
+- 📖 Referência: https://www.conventionalcommits.org/
 
 ---
 
-## 7. Documentation (si applicable)
+## 7. Documentação (se aplicável)
 
-### ✅ Documentation mise à jour
+### ✅ Documentação atualizada
 
-**Check si nécessaire:**
-- [ ] README.md mis à jour (nouvelle feature, changement d'API)
-- [ ] PHPDoc complète sur méthodes publiques
-- [ ] ADR (Architecture Decision Record) si décision importante
-- [ ] CHANGELOG.md mis à jour (si versioning)
+**Verificar se é necessário:**
+- [ ] README.md atualizado (nova funcionalidade, mudança de API)
+- [ ] PHPDoc completo nos métodos públicos
+- [ ] ADR (Architecture Decision Record) se for uma decisão importante
+- [ ] CHANGELOG.md atualizado (se houver versionamento)
 
-**Exemples nécessitant doc:**
-- Nouvelle route API
-- Nouvelle commande CLI
-- Changement de config (env vars, services.yaml)
+**Exemplos que exigem documentação:**
+- Nova rota de API
+- Novo comando CLI
+- Mudança de configuração (env vars, services.yaml)
 - Breaking change
 
-**Si documentation manquante:**
-- 🔧 Ajouter la documentation nécessaire
-- 📖 Reference: `.claude/references/symfony/coding-standards.md`
+**Se faltar documentação:**
+- 🔧 Adicionar a documentação necessária
+- 📖 Referência: `.claude/references/symfony/coding-standards.md`
 
 ---
 
-## 8. Sécurité & RGPD (si données personnelles)
+## 8. Segurança e RGPD (se houver dados pessoais)
 
-### ✅ Conformité sécurité/RGPD
+### ✅ Conformidade de segurança/RGPD
 
-**Si le commit touche des données personnelles:**
-- [ ] Données chiffrées en BDD (`doctrine-encrypt-bundle`)
-- [ ] Validation stricte des inputs
-- [ ] Pas de données sensibles en logs
-- [ ] Consentement RGPD si nouvelle collecte
-- [ ] Pas de secrets en clair (`.env`, pas de commit)
+**Se o commit envolver dados pessoais:**
+- [ ] Dados criptografados no banco (`doctrine-encrypt-bundle`)
+- [ ] Validação estrita das entradas
+- [ ] Sem dados sensíveis nos logs
+- [ ] Consentimento RGPD em caso de nova coleta
+- [ ] Sem segredos em texto claro (`.env`, sem commit)
 
-**Check:**
+**Verificar:**
 ```bash
-# Chercher des secrets potentiels
+# Procurar possíveis segredos
 git diff --cached | grep -i 'password\|secret\|api_key'
 
-# Pas de .env commité
+# Nenhum .env commitado
 git diff --cached --name-only | grep '.env$'
 ```
 
-**Si violation détectée:**
-- ❌ Ne PAS commit
-- 🔧 Retirer les secrets
-- 🔧 Utiliser variables d'environnement
-- 📖 Reference: `.claude/references/symfony/security.md`
+**Se for detectada uma violação:**
+- ❌ NÃO fazer commit
+- 🔧 Remover os segredos
+- 🔧 Usar variáveis de ambiente
+- 📖 Referência: `.claude/references/symfony/security.md`
 
 ---
 
-## Checklist finale avant commit
+## Checklist final antes do commit
 
 ```bash
-# 1. Statut propre
+# 1. Status limpo
 git status
 
-# 2. Diff review
+# 2. Revisão do diff
 git diff --cached
 
-# 3. Qualité OK
+# 3. Qualidade OK
 make quality
-✅ PHPStan: 0 erreurs
-✅ CS-Fixer: Code formaté
+✅ PHPStan: 0 erros
+✅ CS-Fixer: Código formatado
 
 # 4. Tests OK
 make test
-✅ Tests unitaires: PASSED
-✅ Tests intégration: PASSED
-✅ Tests Behat: PASSED
+✅ Testes unitários: PASSED
+✅ Testes de integração: PASSED
+✅ Testes Behat: PASSED
 
 # 5. Coverage OK
 make test-coverage
-✅ Coverage: ≥ 80%
+✅ Cobertura: ≥ 80%
 
-# 6. Message commit préparé
-✅ Format: <type>(<scope>): <description>
-✅ Description claire et concise
+# 6. Mensagem de commit preparada
+✅ Formato: <type>(<scope>): <description>
+✅ Descrição clara e concisa
 
-# 7. Si tout OK → COMMIT
+# 7. Se tudo estiver OK → COMMIT
 git add .
-git commit -m "feat(reservation): ajoute supplément single pour 1 participant
+git commit -m "feat(reservation): adiciona suplemento single para 1 participante
 
-Implémente la règle métier de +30% sur le prix si un seul participant.
-Tests unitaires et d'intégration ajoutés.
-Coverage: 85%
+Implementa a regra de negócio de +30% no preço quando há um único participante.
+Testes unitários e de integração adicionados.
+Cobertura: 85%
 
 Closes #42
 "
@@ -356,63 +356,63 @@ Closes #42
 
 ---
 
-## Examples de workflow complet
+## Exemplos de workflow completo
 
-### Workflow 1: Nouvelle feature
+### Workflow 1: Nova funcionalidade
 
 ```bash
-# 1. Développement TDD
+# 1. Desenvolvimento TDD
 vim tests/Unit/Service/ReservationServiceTest.php  # RED
 vim src/Service/ReservationService.php             # GREEN
 make test-unit                                     # ✅
 
-# 2. Qualité
+# 2. Qualidade
 make cs-fix                                        # Auto-format
-make phpstan                                       # ✅ Niveau 8
+make phpstan                                       # ✅ Nível 10
 
-# 3. Tests complets
-make test                                          # ✅ Tous passent
+# 3. Testes completos
+make test                                          # ✅ Todos passam
 
-# 4. Coverage
+# 4. Cobertura
 make test-coverage                                 # ✅ 85%
 
 # 5. Commit
 git add .
-git commit -m "feat(reservation): ajoute calcul prix avec options
+git commit -m "feat(reservation): adiciona cálculo de preço com opções
 
-Implémente le calcul du prix total incluant:
-- Prix de base × nb participants
-- Supplément single si 1 participant
-- Options payantes (assurance, etc.)
+Implementa o cálculo do preço total incluindo:
+- Preço base × nº de participantes
+- Suplemento single se 1 participante
+- Opções pagas (seguro, etc.)
 
-Tests: 12 tests ajoutés (85% coverage)
-PHPStan: niveau 8 OK
+Testes: 12 testes adicionados (85% de cobertura)
+PHPStan: nível 10 OK
 
 Closes #45
 "
 ```
 
-### Workflow 2: Fix de bug
+### Workflow 2: Correção de bug
 
 ```bash
-# 1. Test de non-régression (RED)
+# 1. Teste de não regressão (RED)
 vim tests/Unit/ValueObject/MoneyTest.php
-make test-unit                                     # ❌ Failed (attendu)
+make test-unit                                     # ❌ Failed (esperado)
 
 # 2. Fix (GREEN)
 vim src/ValueObject/Money.php
 make test-unit                                     # ✅ Passed
 
-# 3. Qualité
+# 3. Qualidade
 make quality                                       # ✅ OK
 
 # 4. Commit
-git commit -m "fix(value-object): corrige arrondi dans Money::multiply
+git commit -m "fix(value-object): corrige o arredondamento em Money::multiply
 
-Le calcul multiply() arrondissait incorrectement les centimes,
-causant des écarts de prix de 0.01€.
+O cálculo multiply() arredondava os centavos incorretamente,
+causando diferenças de preço de 0,01 €.
 
-Ajout de round() avec PHP_ROUND_HALF_UP.
+Adição de round() com PHP_ROUND_HALF_UP.
 
 Fixes #67
 "
@@ -420,61 +420,61 @@ Fixes #67
 
 ---
 
-## En cas de problème
+## Em caso de problema
 
-### Tests échouent
+### Os testes falham
 
 ```bash
-# Identifier le test qui échoue
+# Identificar o teste que falha
 make test-unit --verbose
 
-# Debug
+# Depurar
 docker compose exec php bin/phpunit --filter=testMethodName --debug
 
-# Vérifier les fixtures
+# Verificar as fixtures
 docker compose exec php bin/console doctrine:fixtures:load --env=test
 ```
 
-### PHPStan échoue
+### PHPStan falha
 
 ```bash
-# Voir les erreurs détaillées
+# Ver os erros detalhados
 make phpstan --verbose
 
-# Analyser un fichier spécifique
+# Analisar um arquivo específico
 docker compose exec php vendor/bin/phpstan analyse src/Service/ReservationService.php -l 8
 ```
 
-### Coverage trop bas
+### Cobertura muito baixa
 
 ```bash
-# Voir les fichiers non couverts
+# Ver os arquivos não cobertos
 make test-coverage
 
-# Ajouter tests manquants
+# Adicionar os testes ausentes
 vim tests/Unit/[ClassToTest]Test.php
 ```
 
 ---
 
-## Commande all-in-one
+## Comando tudo em um
 
 ```bash
-# Script qui fait tout (à ajouter au Makefile)
+# Script que faz tudo (adicionar ao Makefile)
 make pre-commit
 ```
 
 ```makefile
 # Makefile
 .PHONY: pre-commit
-pre-commit: ## Validation complète avant commit
+pre-commit: ## Validação completa antes do commit
 	@echo "🔍 PHPStan..."
 	@$(MAKE) phpstan
 	@echo "✅ PHPStan OK"
 	@echo ""
 	@echo "🎨 CS-Fixer..."
 	@$(MAKE) cs-fix
-	@echo "✅ Code formaté"
+	@echo "✅ Código formatado"
 	@echo ""
 	@echo "🧪 Tests..."
 	@$(MAKE) test
@@ -487,41 +487,41 @@ pre-commit: ## Validation complète avant commit
 	@echo "🐳 Hadolint..."
 	@$(MAKE) hadolint || true
 	@echo ""
-	@echo "🎉 Prêt à commit!"
+	@echo "🎉 Pronto para o commit!"
 ```
 
-Utilisation:
+Uso:
 ```bash
 make pre-commit && git commit
 ```
 
 ---
 
-## Rappels importants
+## Lembretes importantes
 
-### ⚠️ Ne JAMAIS commit
+### ⚠️ NUNCA fazer commit de
 
-- ❌ Tests qui échouent
-- ❌ Code qui ne compile pas
-- ❌ Erreurs PHPStan niveau 8
-- ❌ Secrets/mots de passe en clair
-- ❌ Fichiers `.env` (sauf `.env.dist`)
-- ❌ Code commenté (supprimer, pas commenter)
+- ❌ Testes que falham
+- ❌ Código que não compila
+- ❌ Erros do PHPStan nível 10
+- ❌ Segredos/senhas em texto claro
+- ❌ Arquivos `.env` (exceto `.env.dist`)
+- ❌ Código comentado (excluir, não comentar)
 - ❌ `var_dump()`, `dd()`, `console.log()`
-- ❌ `//TODO` sans ticket associé
-- ❌ Code non formaté (CS-Fixer)
+- ❌ `//TODO` sem ticket associado
+- ❌ Código não formatado (CS-Fixer)
 
-### ✅ Toujours commit
+### ✅ Sempre fazer commit de
 
-- ✅ Tests qui passent
-- ✅ Code formaté (PER-CS 3.0)
-- ✅ PHPStan niveau 8 OK
-- ✅ Documentation à jour
-- ✅ Message de commit clair
-- ✅ Coverage ≥ 80%
+- ✅ Testes que passam
+- ✅ Código formatado (PER-CS 3.0)
+- ✅ PHPStan nível 10 OK
+- ✅ Documentação atualizada
+- ✅ Mensagem de commit clara
+- ✅ Cobertura ≥ 80%
 
 ---
 
-**Estimated time pour cette checklist:** 2-5 minutes
+**Tempo estimado para este checklist:** 2-5 minutos
 
-**Si ça prend plus de 5 minutes:** Il y a probablement un problème à corriger avant de commit.
+**Se levar mais de 5 minutos:** provavelmente há um problema a corrigir antes do commit.

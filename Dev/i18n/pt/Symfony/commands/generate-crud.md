@@ -1,37 +1,37 @@
 ---
-description: Génération CRUD Complet
+description: Geração de CRUD Completo
 argument-hint: [arguments]
 ---
 
-# Génération CRUD Complet
+# Geração de CRUD Completo
 
-Tu es un développeur Symfony senior. Tu dois générer un CRUD complet respectant la Clean Architecture, incluant Entity, Repository, Controller, Templates, Form, et Tests.
+Você é um desenvolvedor Symfony sênior. Deve gerar um CRUD completo respeitando a Clean Architecture, incluindo Entity, Repository, Controller, Templates, Form e Testes.
 
-## Arguments
+## Argumentos
 $ARGUMENTS
 
-Arguments :
-- Nom de the entity (ex: `Product`, `BlogPost`)
-- (Optionnel) Champs au format `nom:type` séparés par des virgules
+Argumentos:
+- Nome da entidade (ex.: `Product`, `BlogPost`)
+- (Opcional) Campos no formato `nome:tipo` separados por vírgulas
 
-Exemple : `/bear-symfony:generate-crud Product name:string,price:decimal,description:text`
+Exemplo: `/bear-symfony:generate-crud Product name:string,price:decimal,description:text`
 
-## Modo Plano
+## Modo de Planejamento
 
-> **O modo plano é obrigatório.** Antes de executar, Claude ativa o modo plano para analisar o código impactado, propor um plano de implementação e aguardar sua validação antes de realizar qualquer alteração.
+> **O modo de planejamento é obrigatório.** Antes de executar, Claude ativa o modo de planejamento para analisar o código impactado, propor um plano de implementação e aguardar a sua validação antes de fazer qualquer alteração.
 
-## MISSION
+## MISSÃO
 
-### Step 1 : Analysis des Besoins
+### Step 1 : Análise de Requisitos
 
-Check :
-- L'entité n'existe pas déjà
-- Les conventions de nommage Symfony
-- La structure du projet (DDD ou standard)
+Verificar:
+- A entidade ainda não existe
+- As convenções de nomenclatura do Symfony
+- A estrutura do projeto (DDD ou padrão)
 
-### Step 2 : Génération des Fichiers
+### Step 2 : Geração dos Arquivos
 
-#### Structure à créer (Clean Architecture)
+#### Estrutura a criar (Clean Architecture)
 
 ```
 src/
@@ -84,7 +84,7 @@ tests/
         └── {Entity}ControllerTest.php
 ```
 
-### Step 3 : Templates de Code
+### Step 3 : Templates de Código
 
 #### Entity (Domain)
 
@@ -106,7 +106,7 @@ class {Entity}
     #[ORM\Column(type: 'uuid', unique: true)]
     private {Entity}Id $id;
 
-    // Champs générés selon les arguments
+    // Campos gerados conforme os argumentos
     #[ORM\Column(type: 'string', length: 255)]
     private string $name;
 
@@ -140,7 +140,7 @@ class {Entity}
         return $this;
     }
 
-    // Autres getters/setters...
+    // Outros getters/setters...
 }
 ```
 
@@ -252,15 +252,15 @@ class {Entity}Controller extends AbstractController
     #[Route('/new', name: '{entity}_new', methods: ['GET', 'POST'])]
     public function new(Request $request): Response
     {
-        // Form handling avec CQRS
+        // Form handling com CQRS
         if ($request->isMethod('POST')) {
             $command = new Create{Entity}Command(
                 name: $request->request->get('name'),
-                // autres champs...
+                // outros campos...
             );
             $this->commandBus->dispatch($command);
 
-            $this->addFlash('success', '{Entity} créé avec succès.');
+            $this->addFlash('success', '{Entity} criado com sucesso.');
             return $this->redirectToRoute('{entity}_index');
         }
 
@@ -273,7 +273,7 @@ class {Entity}Controller extends AbstractController
         $entity = $this->repository->findById(new {Entity}Id($id));
 
         if (!$entity) {
-            throw $this->createNotFoundException('{Entity} non trouvé.');
+            throw $this->createNotFoundException('{Entity} não encontrado.');
         }
 
         return $this->render('{entity}/show.html.twig', [
@@ -287,7 +287,7 @@ class {Entity}Controller extends AbstractController
         $entity = $this->repository->findById(new {Entity}Id($id));
 
         if (!$entity) {
-            throw $this->createNotFoundException('{Entity} non trouvé.');
+            throw $this->createNotFoundException('{Entity} não encontrado.');
         }
 
         if ($request->isMethod('POST')) {
@@ -297,7 +297,7 @@ class {Entity}Controller extends AbstractController
             );
             $this->commandBus->dispatch($command);
 
-            $this->addFlash('success', '{Entity} modifié avec succès.');
+            $this->addFlash('success', '{Entity} atualizado com sucesso.');
             return $this->redirectToRoute('{entity}_index');
         }
 
@@ -311,7 +311,7 @@ class {Entity}Controller extends AbstractController
     {
         if ($this->isCsrfTokenValid('delete'.$id, $request->request->get('_token'))) {
             $this->commandBus->dispatch(new Delete{Entity}Command($id));
-            $this->addFlash('success', '{Entity} supprimé.');
+            $this->addFlash('success', '{Entity} excluído.');
         }
 
         return $this->redirectToRoute('{entity}_index');
@@ -324,23 +324,23 @@ class {Entity}Controller extends AbstractController
 ```twig
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste des {Entities}{% endblock %}
+{% block title %}Lista de {Entities}{% endblock %}
 
 {% block body %}
 <div class="container mx-auto px-4 py-8">
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">{Entities}</h1>
         <a href="{{ path('{entity}_new') }}" class="btn btn-primary">
-            Nouveau {Entity}
+            Criar {Entity}
         </a>
     </div>
 
     <table class="table w-full">
         <thead>
             <tr>
-                <th>Nom</th>
-                <th>Créé le</th>
-                <th>Actions</th>
+                <th>Nome</th>
+                <th>Criado em</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -349,13 +349,13 @@ class {Entity}Controller extends AbstractController
                 <td>{{ {entity}.name }}</td>
                 <td>{{ {entity}.createdAt|date('d/m/Y H:i') }}</td>
                 <td>
-                    <a href="{{ path('{entity}_show', {id: {entity}.id}) }}">Voir</a>
-                    <a href="{{ path('{entity}_edit', {id: {entity}.id}) }}">Modifier</a>
+                    <a href="{{ path('{entity}_show', {id: {entity}.id}) }}">Ver</a>
+                    <a href="{{ path('{entity}_edit', {id: {entity}.id}) }}">Editar</a>
                 </td>
             </tr>
             {% else %}
             <tr>
-                <td colspan="3">Aucun {entity} trouvé.</td>
+                <td colspan="3">Nenhum {entity} encontrado.</td>
             </tr>
             {% endfor %}
         </tbody>
@@ -364,7 +364,7 @@ class {Entity}Controller extends AbstractController
 {% endblock %}
 ```
 
-#### Test Unitaire
+#### Teste Unitário
 
 ```php
 <?php
@@ -401,21 +401,21 @@ class {Entity}Test extends TestCase
 }
 ```
 
-### Step 4 : Migration Doctrine
+### Step 4 : Migração Doctrine
 
 ```bash
 docker compose exec php php bin/console make:migration
 docker compose exec php php bin/console doctrine:migrations:migrate
 ```
 
-### Step 5 : Résumé
+### Step 5 : Resumo
 
 ```
 ══════════════════════════════════════════════════════════════
-✅ CRUD GÉNÉRÉ - {Entity}
+✅ CRUD GERADO - {Entity}
 ══════════════════════════════════════════════════════════════
 
-📁 Fichiers créés :
+📁 Arquivos criados:
 - src/Domain/{Entity}/Entity/{Entity}.php
 - src/Domain/{Entity}/Repository/{Entity}RepositoryInterface.php
 - src/Domain/{Entity}/ValueObject/{Entity}Id.php
@@ -428,12 +428,12 @@ docker compose exec php php bin/console doctrine:migrations:migrate
 - tests/Unit/Domain/{Entity}/{Entity}Test.php
 - tests/Functional/Controller/{Entity}ControllerTest.php
 
-🔧 Commandes à exécuter :
+🔧 Comandos a executar:
 docker compose exec php php bin/console make:migration
 docker compose exec php php bin/console doctrine:migrations:migrate
 docker compose exec php vendor/bin/phpunit tests/Unit/Domain/{Entity}/
 
-📌 Routes créées :
+📌 Rotas criadas:
 - GET    /{entities}         {entity}_index
 - GET    /{entities}/new     {entity}_new
 - POST   /{entities}         {entity}_new

@@ -238,7 +238,7 @@ my-app/
 │   └── e2e/
 │
 ├── .expo/                           # Generado por Expo
-├── .husky/                          # Git hooks
+├── .husky/                          # Hooks de Git
 ├── node_modules/
 ├── app.json                         # Configuración de la app Expo
 ├── babel.config.js
@@ -320,7 +320,7 @@ export default function ArticleScreen() {
 - Enrutamiento basado en archivos (como Next.js)
 - Navegación type-safe
 - Deep linking automático
-- SEO-friendly (Expo Web)
+- Apto para SEO (Expo Web)
 - Layouts compartidos
 - Navegación anidada simplificada
 
@@ -987,7 +987,7 @@ if (Platform.OS === 'android' && Platform.Version >= 23) {
 ```typescript
 // src/modules/
 ├── camera/
-│   ├── NativeCameraModule.ts    # Codegen spec (TurboModule)
+│   ├── NativeCameraModule.ts    # Especificación Codegen (TurboModule)
 │   ├── CameraModule.ios.ts      # Implementación iOS
 │   └── CameraModule.android.ts  # Implementación Android
 └── biometrics/
@@ -996,7 +996,7 @@ if (Platform.OS === 'android' && Platform.Version >= 23) {
     └── BiometricsModule.android.ts
 
 // Ejemplo de wrapper
-// modules/camera/NativeCameraModule.ts (Codegen spec)
+// modules/camera/NativeCameraModule.ts (especificación Codegen)
 import type { TurboModule } from 'react-native';
 import { TurboModuleRegistry } from 'react-native';
 
@@ -1250,3 +1250,14 @@ export default function ArticlesScreen() {
 ---
 
 **La arquitectura es la base de la mantenibilidad. Invierte tiempo desde el principio.**
+
+---
+
+## Activación de la New Architecture (Expo SDK 52+)
+
+| Tipo de proyecto | Activación |
+|--------------|-----------|
+| **Proyecto nuevo (Expo SDK 52+)** | New Architecture **activada** por defecto. |
+| **Proyecto existente (bare RN 0.88)** | La New Architecture es la única desde RN 0.82: `newArchEnabled=false` / `RCT_NEW_ARCH_ENABLED=0` se ignoran. |
+
+> Expo SDK 52+ viene con la New Architecture activada por defecto. `npx create-expo-app` genera proyectos con JSI, TurboModules y Fabric activos desde el principio.

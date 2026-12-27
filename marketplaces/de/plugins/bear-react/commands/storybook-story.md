@@ -391,11 +391,12 @@ const preview: Preview = {
     },
     backgrounds: {
       options: {
-        hell: { name: 'hell', value: '#ffffff' },
-        dunkel: { name: 'dunkel', value: '#1a1a1a' }
+        light: { name: 'light', value: '#ffffff' },
+        dark: { name: 'dark', value: '#1a1a1a' }
       }
     },
   },
+  initialGlobals: { backgrounds: { value: 'light' } }
 };
 
 export default preview;
@@ -503,7 +504,7 @@ const meta: Meta<typeof Component> = {
 
 ### MDX-Dokumentation
 
-```mdx
+````mdx
 <!-- Button.mdx -->
 import { Canvas, Meta, Story } from '@storybook/addon-docs/blocks';
 import * as ButtonStories from './Button.stories';
@@ -534,7 +535,7 @@ import { Button } from '@/components/Button';
 
 <Canvas of={ButtonStories.Small} />
 <Canvas of={ButtonStories.Large} />
-```
+````
 
 ## Best Practices
 

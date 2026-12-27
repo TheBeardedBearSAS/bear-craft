@@ -1,37 +1,37 @@
-# React Native Architecture - Principles and Organization
+# React Native Architektur – Prinzipien und Aufbau
 
-## Introduction
+## Einleitung
 
-This document defines the recommended architecture for React Native applications with TypeScript and Expo, based on industry best practices.
+Dieses Dokument beschreibt die empfohlene Architektur für React-Native-Anwendungen mit TypeScript und Expo, gestützt auf die Best Practices der Branche.
 
 ---
 
-## Architectural Principles
+## Architekturprinzipien
 
 ### 1. Clean Architecture
 
-The application is organized in **layers** with clear responsibilities:
+Die Anwendung ist in **Schichten** mit klaren Verantwortlichkeiten organisiert:
 
 ```
 ┌─────────────────────────────────────┐
-│      PRESENTATION LAYER             │  <- UI Components, Screens
+│      PRESENTATION LAYER             │  <- UI-Komponenten, Screens
 ├─────────────────────────────────────┤
 │      APPLICATION LAYER              │  <- Hooks, State Management
 ├─────────────────────────────────────┤
-│      DOMAIN LAYER                   │  <- Business Logic, Types
+│      DOMAIN LAYER                   │  <- Geschäftslogik, Typen
 ├─────────────────────────────────────┤
 │      DATA LAYER                     │  <- API, Storage, Services
 └─────────────────────────────────────┘
 ```
 
-**Dependency rules**:
-- Upper layers can depend on lower layers
-- Lower layers MUST NOT depend on upper layers
-- Each layer has a single, well-defined responsibility
+**Abhängigkeitsregeln**:
+- Obere Schichten dürfen von unteren Schichten abhängen
+- Untere Schichten DÜRFEN NICHT von oberen Schichten abhängen
+- Jede Schicht hat eine einzige, klar umrissene Verantwortlichkeit
 
-### 2. Feature-Based Organization
+### 2. Feature-basierte Organisation
 
-Organization by **business feature** rather than technical type:
+Organisation nach **fachlichem Feature** statt nach technischem Typ:
 
 ```typescript
 // ✅ GUT: Feature-based
@@ -54,30 +54,30 @@ hooks/
 types/
 ```
 
-### 3. Separation of Concerns
+### 3. Trennung der Verantwortlichkeiten
 
-Each file, function, component has **ONE responsibility**:
+Jede Datei, Funktion und Komponente hat **EINE Verantwortlichkeit**:
 
 ```typescript
-// ✅ GUT: Clear separation
-// Button.tsx - Presentation
+// ✅ GUT: Klare Trennung
+// Button.tsx - Darstellung
 export const Button = ({ onPress, children }) => (
   <Pressable onPress={onPress}>{children}</Pressable>
 );
 
-// useLogin.ts - Logic
+// useLogin.ts - Logik
 export const useLogin = () => {
   const login = (credentials) => { /* logic */ };
   return { login };
 };
 
-// ❌ SCHLECHT: Everything mixed
+// ❌ SCHLECHT: Alles vermischt
 export const LoginButton = () => {
   const [loading, setLoading] = useState(false);
   const handleLogin = async () => {
     setLoading(true);
     const response = await fetch('/api/login');
-    // Logic + UI mixed
+    // Logik und UI vermischt
   };
   return <Pressable onPress={handleLogin}>Login</Pressable>;
 };
@@ -85,31 +85,31 @@ export const LoginButton = () => {
 
 ---
 
-## Folder Structure
+## Ordnerstruktur
 
-### Complete Overview
+### Gesamtübersicht
 
 ```
 my-app/
 ├── src/
 │   ├── app/                         # Expo Router (App Router)
-│   │   ├── (auth)/                  # Auth group (shared layout)
+│   │   ├── (auth)/                  # Auth-Gruppe (gemeinsames Layout)
 │   │   │   ├── login.tsx
 │   │   │   ├── register.tsx
 │   │   │   └── _layout.tsx
-│   │   ├── (tabs)/                  # Tabs group (navigation tabs)
-│   │   │   ├── index.tsx            # Home tab
-│   │   │   ├── profile.tsx          # Profile tab
-│   │   │   ├── settings.tsx         # Settings tab
-│   │   │   └── _layout.tsx          # Tabs layout
+│   │   ├── (tabs)/                  # Tabs-Gruppe (Tab-Navigation)
+│   │   │   ├── index.tsx            # Home-Tab
+│   │   │   ├── profile.tsx          # Profil-Tab
+│   │   │   ├── settings.tsx         # Einstellungs-Tab
+│   │   │   └── _layout.tsx          # Tabs-Layout
 │   │   ├── article/
-│   │   │   └── [id].tsx             # Dynamic route
-│   │   ├── modal.tsx                # Modal screen
-│   │   ├── _layout.tsx              # Root layout
-│   │   └── +not-found.tsx           # 404 screen
+│   │   │   └── [id].tsx             # Dynamische Route
+│   │   ├── modal.tsx                # Modaler Screen
+│   │   ├── _layout.tsx              # Root-Layout
+│   │   └── +not-found.tsx           # 404-Screen
 │   │
-│   ├── components/                  # Reusable components
-│   │   ├── ui/                      # Base UI components
+│   ├── components/                  # Wiederverwendbare Komponenten
+│   │   ├── ui/                      # UI-Basiskomponenten
 │   │   │   ├── Button/
 │   │   │   │   ├── Button.tsx
 │   │   │   │   ├── Button.styles.ts
@@ -118,36 +118,36 @@ my-app/
 │   │   │   ├── Input/
 │   │   │   ├── Card/
 │   │   │   └── index.ts
-│   │   ├── forms/                   # Form components
+│   │   ├── forms/                   # Formularkomponenten
 │   │   │   ├── LoginForm/
 │   │   │   ├── ProfileForm/
 │   │   │   └── index.ts
-│   │   ├── layout/                  # Layout components
+│   │   ├── layout/                  # Layout-Komponenten
 │   │   │   ├── Container/
 │   │   │   ├── SafeArea/
 │   │   │   └── index.ts
-│   │   └── shared/                  # Shared components
+│   │   └── shared/                  # Gemeinsam genutzte Komponenten
 │   │       ├── Header/
 │   │       ├── Footer/
 │   │       └── index.ts
 │   │
-│   ├── features/                    # Features by business domain
+│   ├── features/                    # Features nach Fachbereich
 │   │   ├── auth/
-│   │   │   ├── components/          # Auth-specific components
+│   │   │   ├── components/          # Auth-spezifische Komponenten
 │   │   │   │   ├── SocialLoginButtons/
 │   │   │   │   └── PasswordStrength/
-│   │   │   ├── hooks/               # Auth hooks
+│   │   │   ├── hooks/               # Auth-Hooks
 │   │   │   │   ├── useAuth.ts
 │   │   │   │   ├── useLogin.ts
 │   │   │   │   └── useRegister.ts
-│   │   │   ├── services/            # Auth services
+│   │   │   ├── services/            # Auth-Services
 │   │   │   │   ├── auth.service.ts
 │   │   │   │   └── token.service.ts
-│   │   │   ├── stores/              # Auth state management
+│   │   │   ├── stores/              # Verwaltung des Auth-States
 │   │   │   │   └── auth.store.ts
-│   │   │   ├── types/               # Auth types
+│   │   │   ├── types/               # Auth-Typen
 │   │   │   │   └── Auth.types.ts
-│   │   │   └── utils/               # Auth utils
+│   │   │   └── utils/               # Auth-Utilities
 │   │   │       └── validation.ts
 │   │   ├── profile/
 │   │   │   ├── components/
@@ -160,63 +160,63 @@ my-app/
 │   │       ├── services/
 │   │       └── types/
 │   │
-│   ├── hooks/                       # Global/shared hooks
-│   │   ├── useAppState.ts           # App state (foreground/background)
-│   │   ├── useKeyboard.ts           # Keyboard status
-│   │   ├── useOrientation.ts        # Device orientation
-│   │   ├── useNetworkStatus.ts      # Network connectivity
+│   ├── hooks/                       # Globale/gemeinsame Hooks
+│   │   ├── useAppState.ts           # App-Status (Vordergrund/Hintergrund)
+│   │   ├── useKeyboard.ts           # Tastaturstatus
+│   │   ├── useOrientation.ts        # Geräteausrichtung
+│   │   ├── useNetworkStatus.ts      # Netzwerkverbindung
 │   │   └── index.ts
 │   │
-│   ├── services/                    # Global services
-│   │   ├── api/                     # API services
-│   │   │   ├── client.ts            # API client (Axios)
-│   │   │   ├── interceptors.ts      # Request/Response interceptors
-│   │   │   ├── endpoints.ts         # API endpoints constants
+│   ├── services/                    # Globale Services
+│   │   ├── api/                     # API-Services
+│   │   │   ├── client.ts            # API-Client (Axios)
+│   │   │   ├── interceptors.ts      # Request-/Response-Interceptors
+│   │   │   ├── endpoints.ts         # Konstanten der API-Endpunkte
 │   │   │   └── index.ts
-│   │   ├── storage/                 # Storage services
-│   │   │   ├── mmkv.storage.ts      # MMKV storage
-│   │   │   ├── secure.storage.ts    # Secure storage
+│   │   ├── storage/                 # Storage-Services
+│   │   │   ├── mmkv.storage.ts      # MMKV-Speicher
+│   │   │   ├── secure.storage.ts    # Sicherer Speicher
 │   │   │   └── index.ts
-│   │   ├── analytics/               # Analytics service
+│   │   ├── analytics/               # Analytics-Service
 │   │   │   ├── analytics.service.ts
 │   │   │   └── events.ts
-│   │   ├── notifications/           # Notifications service
+│   │   ├── notifications/           # Benachrichtigungs-Service
 │   │   │   └── push.service.ts
-│   │   └── location/                # Location service
+│   │   └── location/                # Standort-Service
 │   │       └── location.service.ts
 │   │
-│   ├── stores/                      # Global state management
-│   │   ├── app.store.ts             # Global app state
-│   │   ├── theme.store.ts           # Theme state
+│   ├── stores/                      # Globales State Management
+│   │   ├── app.store.ts             # Globaler App-State
+│   │   ├── theme.store.ts           # Theme-State
 │   │   └── index.ts
 │   │
-│   ├── navigation/                  # Navigation configuration
-│   │   ├── types.ts                 # Navigation types
-│   │   ├── linking.ts               # Deep linking config
+│   ├── navigation/                  # Navigationskonfiguration
+│   │   ├── types.ts                 # Navigationstypen
+│   │   ├── linking.ts               # Deep-Linking-Konfiguration
 │   │   └── index.ts
 │   │
-│   ├── utils/                       # Utilities
+│   ├── utils/                       # Hilfsfunktionen
 │   │   ├── date.utils.ts
 │   │   ├── string.utils.ts
 │   │   ├── number.utils.ts
 │   │   ├── validation.utils.ts
 │   │   └── index.ts
 │   │
-│   ├── constants/                   # Constants
+│   ├── constants/                   # Konstanten
 │   │   ├── app.constants.ts
 │   │   ├── api.constants.ts
 │   │   ├── storage.constants.ts
 │   │   └── index.ts
 │   │
-│   ├── types/                       # Global types
+│   ├── types/                       # Globale Typen
 │   │   ├── global.types.ts
 │   │   ├── api.types.ts
 │   │   ├── navigation.types.ts
 │   │   └── index.ts
 │   │
-│   ├── config/                      # Configuration
-│   │   ├── env.ts                   # Environment variables
-│   │   ├── app.config.ts            # App configuration
+│   ├── config/                      # Konfiguration
+│   │   ├── env.ts                   # Umgebungsvariablen
+│   │   ├── app.config.ts            # App-Konfiguration
 │   │   └── index.ts
 │   │
 │   ├── theme/                       # Theme
@@ -237,10 +237,10 @@ my-app/
 │   ├── integration/
 │   └── e2e/
 │
-├── .expo/                           # Expo generated
-├── .husky/                          # Git hooks
+├── .expo/                           # Von Expo generiert
+├── .husky/                          # Git-Hooks
 ├── node_modules/
-├── app.json                         # Expo app config
+├── app.json                         # Expo-App-Konfiguration
 ├── babel.config.js
 ├── tsconfig.json
 ├── package.json
@@ -253,16 +253,16 @@ my-app/
 
 ---
 
-## Layer Details
+## Details zu den Schichten
 
-### 1. Presentation Layer (UI)
+### 1. Präsentationsschicht (UI)
 
 #### A. App Router (Expo Router)
 
-**New file-based routing architecture**:
+**Neue dateibasierte Routing-Architektur**:
 
 ```typescript
-// src/app/_layout.tsx - Root layout
+// src/app/_layout.tsx - Root-Layout
 import { Stack } from 'expo-router';
 import { QueryClientProvider } from '@tanstack/react-query';
 
@@ -278,7 +278,7 @@ export default function RootLayout() {
   );
 }
 
-// src/app/(tabs)/_layout.tsx - Tabs layout
+// src/app/(tabs)/_layout.tsx - Tabs-Layout
 import { Tabs } from 'expo-router';
 
 export default function TabsLayout() {
@@ -302,12 +302,12 @@ export default function TabsLayout() {
   );
 }
 
-// src/app/(tabs)/index.tsx - Home screen
+// src/app/(tabs)/index.tsx - Home-Screen
 export default function HomeScreen() {
   return <HomeView />;
 }
 
-// src/app/article/[id].tsx - Dynamic route
+// src/app/article/[id].tsx - Dynamische Route
 import { useLocalSearchParams } from 'expo-router';
 
 export default function ArticleScreen() {
@@ -316,17 +316,17 @@ export default function ArticleScreen() {
 }
 ```
 
-**Expo Router Advantages**:
-- File-based routing (like Next.js)
-- Type-safe navigation
-- Automatic deep linking
-- SEO-friendly (Expo Web)
-- Shared layouts
-- Simplified nested navigation
+**Vorteile von Expo Router**:
+- Dateibasiertes Routing (wie Next.js)
+- Typsichere Navigation
+- Automatisches Deep Linking
+- SEO-freundlich (Expo Web)
+- Gemeinsame Layouts
+- Vereinfachte verschachtelte Navigation
 
-#### B. Components
+#### B. Komponenten
 
-**Hierarchical organization**:
+**Hierarchische Organisation**:
 
 ```typescript
 // components/ui/Button/Button.tsx
@@ -392,13 +392,13 @@ export { Button } from './Button';
 export type { ButtonProps } from './Button.types';
 ```
 
-**Component types**:
+**Komponententypen**:
 
-1. **UI Components** (dumb/presentational):
-   - No business logic
-   - Props-driven
-   - Highly reusable
-   - Easily testable
+1. **UI-Komponenten** (einfach/präsentational):
+   - Keine Geschäftslogik
+   - Über Props gesteuert
+   - Hochgradig wiederverwendbar
+   - Leicht testbar
 
 ```typescript
 // components/ui/Card/Card.tsx
@@ -414,10 +414,10 @@ export const Card = ({ children, onPress }: CardProps) => (
 );
 ```
 
-2. **Smart Components** (containers):
-   - Connected to state
-   - Handle business logic
-   - Use hooks
+2. **Smart Components** (Container):
+   - Mit dem State verbunden
+   - Enthalten die Geschäftslogik
+   - Verwenden Hooks
 
 ```typescript
 // features/articles/components/ArticleList/ArticleList.tsx
@@ -437,7 +437,7 @@ export const ArticleList = () => {
 ```
 
 3. **Compound Components**:
-   - Composed components
+   - Zusammengesetzte Komponenten
    - Intuitive API
 
 ```typescript
@@ -457,7 +457,7 @@ Form.Submit = ({ children, ...props }: SubmitProps) => (
   <Button {...props}>{children}</Button>
 );
 
-// Usage:
+// Verwendung:
 <Form onSubmit={handleSubmit}>
   <Form.Field label="Email">
     <Input name="email" />
@@ -468,11 +468,11 @@ Form.Submit = ({ children, ...props }: SubmitProps) => (
 
 ---
 
-### 2. Application Layer (Logic)
+### 2. Anwendungsschicht (Logik)
 
 #### A. Custom Hooks
 
-**Encapsulate reusable logic**:
+**Wiederverwendbare Logik kapseln**:
 
 ```typescript
 // hooks/useAuth.ts
@@ -503,7 +503,7 @@ export const useAuth = () => {
   };
 };
 
-// Usage in component:
+// Verwendung in der Komponente:
 const LoginScreen = () => {
   const { login, isAuthenticated } = useAuth();
   const { mutate, isLoading } = useMutation({
@@ -518,10 +518,10 @@ const LoginScreen = () => {
 };
 ```
 
-**Common hook patterns**:
+**Gängige Hook-Muster**:
 
 ```typescript
-// 1. Data fetching hook
+// 1. Hook zum Laden von Daten
 export const useArticles = (filters?: ArticleFilters) => {
   return useQuery({
     queryKey: ['articles', filters],
@@ -529,7 +529,7 @@ export const useArticles = (filters?: ArticleFilters) => {
   });
 };
 
-// 2. Mutation hook
+// 2. Mutations-Hook
 export const useCreateArticle = () => {
   const queryClient = useQueryClient();
 
@@ -541,7 +541,7 @@ export const useCreateArticle = () => {
   });
 };
 
-// 3. Platform-specific hook
+// 3. Plattformspezifischer Hook
 export const usePlatform = () => {
   const isIOS = Platform.OS === 'ios';
   const isAndroid = Platform.OS === 'android';
@@ -550,7 +550,7 @@ export const usePlatform = () => {
   return { isIOS, isAndroid, isWeb };
 };
 
-// 4. Device info hook
+// 4. Hook für Geräteinformationen
 export const useDeviceInfo = () => {
   const { width, height } = useWindowDimensions();
   const isTablet = width > 768;
@@ -559,7 +559,7 @@ export const useDeviceInfo = () => {
   return { width, height, isTablet, isLandscape };
 };
 
-// 5. Keyboard hook
+// 5. Tastatur-Hook
 export const useKeyboard = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
@@ -587,26 +587,26 @@ export const useKeyboard = () => {
 
 #### B. State Management
 
-**Multi-level architecture**:
+**Mehrstufige Architektur**:
 
 ```typescript
-// 1. Local State (useState, useReducer)
-// For state isolated to a component
+// 1. Lokaler State (useState, useReducer)
+// Für State, der auf eine Komponente beschränkt ist
 const [count, setCount] = useState(0);
 
-// 2. URL State (Expo Router)
-// For state synchronized with URL
+// 2. URL-State (Expo Router)
+// Für State, der mit der URL synchronisiert ist
 const { id, filter } = useLocalSearchParams<{ id: string; filter: string }>();
 
 // 3. Server State (React Query)
-// For server data with cache
+// Für Serverdaten mit Cache
 const { data } = useQuery({
   queryKey: ['user', userId],
   queryFn: () => fetchUser(userId),
 });
 
-// 4. Global State (Zustand)
-// For global client-side state
+// 4. Globaler State (Zustand)
+// Für globalen clientseitigen State
 // stores/theme.store.ts
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
@@ -630,8 +630,8 @@ export const useThemeStore = create<ThemeState>()(
   )
 );
 
-// 5. Persistent State (MMKV)
-// For performant storage
+// 5. Persistenter State (MMKV)
+// Für performante Speicherung
 // services/storage/mmkv.storage.ts
 import { createMMKV } from 'react-native-mmkv';
 
@@ -665,11 +665,11 @@ export const createMMKVStorage = () => ({
 
 ---
 
-### 3. Domain Layer (Business Logic)
+### 3. Domänenschicht (Geschäftslogik)
 
-#### Types & Interfaces
+#### Typen und Interfaces
 
-**Type organization**:
+**Organisation der Typen**:
 
 ```typescript
 // types/User.types.ts
@@ -738,11 +738,11 @@ export interface ApiError {
 
 ---
 
-### 4. Data Layer
+### 4. Datenschicht
 
-#### A. API Services
+#### A. API-Services
 
-**API service organization**:
+**Organisation der API-Services**:
 
 ```typescript
 // services/api/client.ts
@@ -768,7 +768,7 @@ import { router } from 'expo-router';
 import { tokenService } from '@/features/auth/services/token.service';
 
 export const setupInterceptors = (instance: AxiosInstance) => {
-  // Request interceptor
+  // Request-Interceptor
   instance.interceptors.request.use(
     async (config) => {
       const token = await tokenService.getAccessToken();
@@ -780,13 +780,13 @@ export const setupInterceptors = (instance: AxiosInstance) => {
     (error) => Promise.reject(error)
   );
 
-  // Response interceptor
+  // Response-Interceptor
   instance.interceptors.response.use(
     (response) => response,
     async (error) => {
       const originalRequest = error.config;
 
-      // Token refresh logic
+      // Logik zur Token-Erneuerung
       if (error.response?.status === 401 && !originalRequest._retry) {
         originalRequest._retry = true;
 
@@ -795,7 +795,7 @@ export const setupInterceptors = (instance: AxiosInstance) => {
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
           return instance(originalRequest);
         } catch (refreshError) {
-          // Redirect to login
+          // Weiterleitung zum Login
           router.replace('/(auth)/login');
           return Promise.reject(refreshError);
         }
@@ -842,7 +842,7 @@ class ArticlesService {
 export const articlesService = new ArticlesService();
 ```
 
-#### B. Storage Services
+#### B. Storage-Services
 
 ```typescript
 // services/storage/secure.storage.ts
@@ -852,7 +852,7 @@ import { Platform } from 'react-native';
 class SecureStorage {
   async setItem(key: string, value: string): Promise<void> {
     if (Platform.OS === 'web') {
-      // Fallback for web
+      // Fallback für Web
       localStorage.setItem(key, value);
       return;
     }
@@ -880,38 +880,38 @@ export const secureStorage = new SecureStorage();
 
 ---
 
-## Navigation Architecture
+## Navigationsarchitektur
 
-### Expo Router Patterns
+### Muster für Expo Router
 
 ```typescript
-// 1. Group Routes (Shared Layouts)
+// 1. Gruppenrouten (gemeinsame Layouts)
 app/
 ├── (auth)/
-│   ├── _layout.tsx          # Auth layout
+│   ├── _layout.tsx          # Auth-Layout
 │   ├── login.tsx
 │   └── register.tsx
 └── (tabs)/
-    ├── _layout.tsx          # Tabs layout
+    ├── _layout.tsx          # Tabs-Layout
     ├── index.tsx
     └── profile.tsx
 
-// 2. Dynamic Routes
+// 2. Dynamische Routen
 app/
 └── article/
     └── [id].tsx             # /article/123
 
-// 3. Catch-all Routes
+// 3. Catch-all-Routen
 app/
 └── blog/
     └── [...slug].tsx        # /blog/2024/01/article
 
-// 4. Modal Routes
+// 4. Modale Routen
 app/
 ├── _layout.tsx
-└── modal.tsx                # Presented as modal
+└── modal.tsx                # Wird als Modal dargestellt
 
-// Navigation types
+// Navigationstypen
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 type RootStackParamList = {
@@ -923,7 +923,7 @@ type RootStackParamList = {
 
 type ArticleScreenProps = NativeStackScreenProps<RootStackParamList, 'article/[id]'>;
 
-// Type-safe navigation
+// Typsichere Navigation
 import { router } from 'expo-router';
 
 router.push({ pathname: '/article/[id]', params: { id: '123' } });
@@ -933,12 +933,12 @@ router.replace('/login');
 
 ---
 
-## Platform-Specific Code
+## Plattformspezifischer Code
 
-### Platform-Specific Code Organization
+### Organisation des plattformspezifischen Codes
 
 ```typescript
-// Method 1: Platform.select
+// Methode 1: Platform.select
 import { Platform, StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
@@ -957,7 +957,7 @@ const styles = StyleSheet.create({
   },
 });
 
-// Method 2: File extensions
+// Methode 2: Dateiendungen
 // Button.ios.tsx
 export const Button = () => <IOSButton />;
 
@@ -967,14 +967,14 @@ export const Button = () => <AndroidButton />;
 // Button.tsx (fallback)
 export const Button = () => <DefaultButton />;
 
-// Method 3: Platform check
+// Methode 3: Plattformprüfung
 if (Platform.OS === 'ios') {
-  // iOS specific
+  // iOS-spezifisch
 } else if (Platform.OS === 'android') {
-  // Android specific
+  // Android-spezifisch
 }
 
-// Method 4: Platform version
+// Methode 4: Plattformversion
 if (Platform.OS === 'android' && Platform.Version >= 23) {
   // Android API 23+
 }
@@ -982,21 +982,21 @@ if (Platform.OS === 'android' && Platform.Version >= 23) {
 
 ---
 
-## Native Modules Organization
+## Organisation nativer Module
 
 ```typescript
 // src/modules/
 ├── camera/
-│   ├── NativeCameraModule.ts    # Codegen spec (TurboModule)
-│   ├── CameraModule.ios.ts      # iOS implementation
-│   └── CameraModule.android.ts  # Android implementation
+│   ├── NativeCameraModule.ts    # Codegen-Spec (TurboModule)
+│   ├── CameraModule.ios.ts      # iOS-Implementierung
+│   └── CameraModule.android.ts  # Android-Implementierung
 └── biometrics/
     ├── BiometricsModule.ts
     ├── BiometricsModule.ios.ts
     └── BiometricsModule.android.ts
 
-// Example wrapper
-// modules/camera/NativeCameraModule.ts (Codegen spec)
+// Beispiel-Wrapper
+// modules/camera/NativeCameraModule.ts (Codegen-Spec)
 import type { TurboModule } from 'react-native';
 import { TurboModuleRegistry } from 'react-native';
 
@@ -1008,7 +1008,7 @@ export interface Spec extends TurboModule {
 
 export default TurboModuleRegistry.getEnforcing<Spec>('CameraModule');
 
-// Usage
+// Verwendung
 import CameraModule from '@/modules/camera/NativeCameraModule';
 
 const takePicture = async () => {
@@ -1024,12 +1024,12 @@ const takePicture = async () => {
 
 ---
 
-## Architecture Best Practices
+## Best Practices der Architektur
 
 ### 1. Dependency Injection
 
 ```typescript
-// ✅ GUT: Dependency injection
+// ✅ GUT: Dependency Injection
 interface StorageService {
   get(key: string): Promise<string | null>;
   set(key: string, value: string): Promise<void>;
@@ -1044,19 +1044,19 @@ class UserRepository {
   }
 }
 
-// Usage
+// Verwendung
 const repository = new UserRepository(mmkvStorage);
 
-// ❌ SCHLECHT: Hard-coded dependency
+// ❌ SCHLECHT: Fest verdrahtete Abhängigkeit
 class UserRepository {
   async getUser() {
-    const data = await mmkvStorage.get('user'); // Tight coupling
+    const data = await mmkvStorage.get('user'); // Enge Kopplung
     return data ? JSON.parse(data) : null;
   }
 }
 ```
 
-### 2. Repository Pattern
+### 2. Repository-Muster
 
 ```typescript
 // features/articles/repositories/articles.repository.ts
@@ -1066,23 +1066,23 @@ import { articlesStorage } from '../services/articles.storage';
 class ArticlesRepository {
   async getArticles(filters?: ArticleFilters): Promise<Article[]> {
     try {
-      // Try API first
+      // Zuerst die API versuchen
       const articles = await articlesService.getAll(filters);
-      // Cache locally
+      // Lokal zwischenspeichern
       await articlesStorage.saveArticles(articles.data);
       return articles.data;
     } catch (error) {
-      // Fallback to local storage
+      // Fallback auf den lokalen Speicher
       return await articlesStorage.getArticles();
     }
   }
 
   async getArticleById(id: string): Promise<Article | null> {
-    // Try cache first
+    // Zuerst den Cache versuchen
     const cached = await articlesStorage.getArticleById(id);
     if (cached) return cached;
 
-    // Fetch from API
+    // Von der API laden
     const article = await articlesService.getById(id);
     await articlesStorage.saveArticle(article);
     return article;
@@ -1092,10 +1092,10 @@ class ArticlesRepository {
 export const articlesRepository = new ArticlesRepository();
 ```
 
-### 3. Adapter Pattern
+### 3. Adapter-Muster
 
 ```typescript
-// For adapting external APIs
+// Zum Anpassen externer APIs
 interface ArticleDTO {
   id: number;
   post_title: string;
@@ -1133,12 +1133,12 @@ class ArticleAdapter {
 
 ---
 
-## Complete Examples
+## Vollständige Beispiele
 
-### Complete Feature Beispiel: Articles
+### Vollständiges Feature-Beispiel: Artikel
 
 ```typescript
-// 1. Types
+// 1. Typen
 // features/articles/types/Article.types.ts
 export interface Article {
   id: string;
@@ -1149,7 +1149,7 @@ export interface Article {
   publishedAt: Date;
 }
 
-// 2. API Service
+// 2. API-Service
 // features/articles/services/articles.service.ts
 class ArticlesService {
   async getAll(): Promise<Article[]> {
@@ -1159,7 +1159,7 @@ class ArticlesService {
 }
 export const articlesService = new ArticlesService();
 
-// 3. Storage Service
+// 3. Storage-Service
 // features/articles/services/articles.storage.ts
 class ArticlesStorage {
   async saveArticles(articles: Article[]): Promise<void> {
@@ -1197,7 +1197,7 @@ export const useArticles = () => {
   });
 };
 
-// 6. Component
+// 6. Komponente
 // features/articles/components/ArticleCard/ArticleCard.tsx
 interface ArticleCardProps {
   article: Article;
@@ -1231,22 +1231,33 @@ export default function ArticlesScreen() {
 
 ---
 
-## Architecture Checklist
+## Architektur-Checkliste
 
-**Before implementing a feature**:
+**Vor der Umsetzung eines Features**:
 
-- [ ] Feature folder created in features/
-- [ ] Types defined in types/
-- [ ] API service created in services/
-- [ ] Storage service if needed
-- [ ] Repository if complex logic
-- [ ] Custom hook created in hooks/
-- [ ] UI components in components/
+- [ ] Feature-Ordner in features/ angelegt
+- [ ] Typen in types/ definiert
+- [ ] API-Service in services/ erstellt
+- [ ] Storage-Service bei Bedarf
+- [ ] Repository bei komplexer Logik
+- [ ] Custom Hook in hooks/ erstellt
+- [ ] UI-Komponenten in components/
 - [ ] Screen in app/
-- [ ] Navigation configured
-- [ ] Unit tests
-- [ ] Documentation
+- [ ] Navigation konfiguriert
+- [ ] Unit-Tests
+- [ ] Dokumentation
 
 ---
 
-**Architecture is the foundation of maintainability. Invest time from the beginning.**
+**Die Architektur ist das Fundament der Wartbarkeit. Investieren Sie von Anfang an Zeit.**
+
+---
+
+## Aktivierung der New Architecture (Expo SDK 52+)
+
+| Projekttyp | Aktivierung |
+|--------------|-----------|
+| **Neues Projekt (Expo SDK 52+)** | New Architecture standardmäßig **aktiviert**. |
+| **Bestehendes Projekt (bare RN 0.88)** | Seit RN 0.82 gibt es nur noch die New Architecture: `newArchEnabled=false` / `RCT_NEW_ARCH_ENABLED=0` werden ignoriert. |
+
+> Expo SDK 52+ wird mit standardmäßig aktivierter New Architecture ausgeliefert. `npx create-expo-app` erzeugt Projekte, in denen JSI, TurboModules und Fabric von Haus aus aktiv sind.

@@ -1,10 +1,10 @@
-# Principios SOLID
+# Princípios SOLID
 
-## Visao Geral
+## Visão Geral
 
-Os principios SOLID sao **obrigatorios** para todo o codigo do projeto. Esses principios garantem um codigo mantenivel, testavel e evolutivo.
+Os princípios SOLID sao **obrigatórios** para todo o código do projeto. Esses princípios garantem um código mantenivel, testável e evolutivo.
 
-> **Nota:** Este documento apresenta os principios gerais. Consulte as regras especificas da sua tecnologia para exemplos concretos.
+> **Nota:** Este documento apresenta os princípios gerais. Consulte as regras especificas da sua tecnologia para exemplos concretos.
 
 ---
 
@@ -15,29 +15,29 @@ Os principios SOLID sao **obrigatorios** para todo o codigo do projeto. Esses pr
 3. [LSP - Liskov Substitution Principle](#lsp---liskov-substitution-principle)
 4. [ISP - Interface Segregation Principle](#isp---interface-segregation-principle)
 5. [DIP - Dependency Inversion Principle](#dip---dependency-inversion-principle)
-6. [Checklist de validacao](#checklist-de-validacao)
+6. [Checklist de validação](#checklist-de-validação)
 
 ---
 
 ## SRP - Single Responsibility Principle
 
-### Definicao
+### Definição
 
-**Uma classe deve ter apenas uma unica razao para mudar.**
+**Uma classe deve ter apenas uma única razão para mudar.**
 
-Cada classe, metodo ou modulo deve ter uma responsabilidade unica e bem definida.
+Cada classe, método ou modulo deve ter uma responsabilidade única e bem definida.
 
-### Sinais de violacao
+### Sinais de violação
 
 - Classe com "and" ou "or" no nome
-- Metodo que faz varias coisas nao relacionadas
-- Classe dificil de nomear claramente
+- Método que faz varias coisas nao relacionadas
+- Classe difícil de nomear claramente
 - Testes complexos necessitando muitos mocks
 
-### Aplicacao
+### Aplicação
 
 ```
-RUIM - Multiplas responsabilidades
+RUIM - Múltiplas responsabilidades
 +-------------------------------------+
 | OrderService                        |
 +-------------------------------------+
@@ -65,30 +65,30 @@ BOM - Responsabilidades separadas
 ### Vantagens
 
 - **Testabilidade:** Cada classe pode ser testada isoladamente
-- **Manutencao:** As mudancas sao localizadas
-- **Reutilizacao:** Os componentes sao independentes
+- **Manutenção:** As mudanças sao localizadas
+- **Reutilização:** Os componentes sao independentes
 - **Legibilidade:** Cada classe tem um objetivo claro
 
 ---
 
 ## OCP - Open/Closed Principle
 
-### Definicao
+### Definição
 
-**As entidades de software devem ser abertas para extensao mas fechadas para modificacao.**
+**As entidades de software devem ser abertas para extensão mas fechadas para modificação.**
 
-Deve ser possivel adicionar novas funcionalidades sem modificar o codigo existente.
+Deve ser possível adicionar novas funcionalidades sem modificar o código existente.
 
-### Sinais de violacao
+### Sinais de violação
 
 - Switch/case sobre tipos para determinar o comportamento
-- Modificacoes frequentes de uma mesma classe
-- Adicao de funcionalidade = modificacao de codigo existente
+- Modificações frequentes de uma mesma classe
+- Adição de funcionalidade = modificação de código existente
 
-### Aplicacao
+### Aplicação
 
 ```
-RUIM - Modificacao do codigo existente
+RUIM - Modificação do código existente
 +-------------------------------------+
 | DiscountCalculator                  |
 +-------------------------------------+
@@ -101,7 +101,7 @@ RUIM - Modificacao do codigo existente
 |   // modificar esta classe          |
 +-------------------------------------+
 
-BOM - Extensao via interfaces
+BOM - Extensão via interfaces
 +-------------------------------------+
 | <<interface>>                       |
 | DiscountPolicy                      |
@@ -121,47 +121,47 @@ BOM - Extensao via interfaces
 
 ### Pattern Strategy
 
-Utilize o pattern Strategy para permitir a extensao:
+Utilize o pattern Strategy para permitir a extensão:
 
-1. Definir uma interface para o comportamento variavel
+1. Definir uma interface para o comportamento variável
 2. Implementar cada variante em uma classe separada
-3. Injetar as implementacoes via configuracao
+3. Injetar as implementações via configuração
 
 ### Vantagens
 
-- **Extensao facil:** Novas funcionalidades = novas classes
-- **Estabilidade:** O codigo existente nao e modificado
-- **Testes:** Sem regressao no codigo existente
-- **Evolucao:** Adicao de funcionalidades sem risco
+- **Extensão fácil:** Novas funcionalidades = novas classes
+- **Estabilidade:** O código existente nao e modificado
+- **Testes:** Sem regressão no código existente
+- **Evolução:** Adição de funcionalidades sem risco
 
 ---
 
 ## LSP - Liskov Substitution Principle
 
-### Definicao
+### Definição
 
-**Os objetos de uma classe derivada devem poder substituir os objetos da classe base sem alterar a coerencia do programa.**
+**Os objetos de uma classe derivada devem poder substituir os objetos da classe base sem alterar a coerência do programa.**
 
-Os subtipos devem ser substituiveis pelos seus tipos base.
+Os subtipos devem ser substituíveis pelos seus tipos base.
 
-### Sinais de violacao
+### Sinais de violação
 
-- Subclasse que lanca excecoes nao documentadas
-- Metodo que verifica o tipo concreto antes de agir
+- Subclasse que lança exceções nao documentadas
+- Método que verifica o tipo concreto antes de agir
 - Override que muda o comportamento esperado
-- Precondicoes reforcadas ou poscondicoes enfraquecidas
+- Precondições reforçadas ou poscondicoes enfraquecidas
 
 ### Regras
 
-1. **Precondicoes:** Nao reforcar (aceitar ao menos o mesmo)
+1. **Precondições:** Nao reforçar (aceitar ao menos o mesmo)
 2. **Poscondicoes:** Nao enfraquecer (garantir ao menos o mesmo)
 3. **Invariantes:** Manter os invariantes do pai
-4. **Restricao historica:** Nao modificar o estado de maneira incompativel
+4. **Restrição histórica:** Nao modificar o estado de maneira incompatível
 
-### Aplicacao
+### Aplicação
 
 ```
-RUIM - Violacao do contrato
+RUIM - Violação do contrato
 +-------------------------------------+
 | class Rectangle                     |
 +-------------------------------------+
@@ -197,7 +197,7 @@ BOM - Contratos respeitados
 
 ### Vantagens
 
-- **Polimorfismo seguro:** As substituicoes sempre funcionam
+- **Polimorfismo seguro:** As substituições sempre funcionam
 - **Contratos claros:** Interfaces bem documentadas
 - **Previsibilidade:** Sem surpresas com os subtipos
 - **Testabilidade:** Os mocks respeitam os contratos
@@ -206,20 +206,20 @@ BOM - Contratos respeitados
 
 ## ISP - Interface Segregation Principle
 
-### Definicao
+### Definição
 
 **Os clientes nao devem depender de interfaces que nao utilizam.**
 
 E melhor ter varias interfaces especificas do que uma interface geral.
 
-### Sinais de violacao
+### Sinais de violação
 
-- Interface com muitos metodos (> 5)
-- Classes que implementam metodos vazios
-- Metodos que lancam `NotImplementedException`
+- Interface com muitos métodos (> 5)
+- Classes que implementam métodos vazios
+- Métodos que lançam `NotImplementedException`
 - Clientes que utilizam apenas parte da interface
 
-### Aplicacao
+### Aplicação
 
 ```
 RUIM - Interface muito ampla
@@ -257,32 +257,32 @@ BOM - Interfaces segregadas
 
 ### Vantagens
 
-- **Acoplamento fraco:** Os clientes dependem do minimo necessario
-- **Flexibilidade:** Implementacoes parciais possiveis
-- **Testabilidade:** Mocks mais simples (menos metodos)
-- **Evolucao:** Adicao de interfaces sem impactar o existente
+- **Acoplamento fraco:** Os clientes dependem do mínimo necessário
+- **Flexibilidade:** Implementações parciais possíveis
+- **Testabilidade:** Mocks mais simples (menos métodos)
+- **Evolução:** Adição de interfaces sem impactar o existente
 
 ---
 
 ## DIP - Dependency Inversion Principle
 
-### Definicao
+### Definição
 
-**Os modulos de alto nivel nao devem depender dos modulos de baixo nivel. Ambos devem depender de abstracoes.**
+**Os módulos de alto nível nao devem depender dos módulos de baixo nível. Ambos devem depender de abstrações.**
 
-**As abstracoes nao devem depender dos detalhes. Os detalhes devem depender das abstracoes.**
+**As abstrações nao devem depender dos detalhes. Os detalhes devem depender das abstrações.**
 
-### Sinais de violacao
+### Sinais de violação
 
-- Instanciacao direta de dependencias (`new ConcreteClass()`)
+- Instanciação direta de dependências (`new ConcreteClass()`)
 - Import de classes de infraestrutura na camada de negocio
 - Acoplamento forte com um framework ou uma biblioteca
-- Testes dificeis de escrever sem banco de dados real
+- Testes difíceis de escrever sem banco de dados real
 
-### Aplicacao
+### Aplicação
 
 ```
-RUIM - Dependencia das implementacoes
+RUIM - Dependência das implementações
 +-------------------------------------+
 | OrderService                        |
 +-------------------------------------+
@@ -296,7 +296,7 @@ RUIM - Dependencia das implementacoes
 | Infraestrutura concreta             |
 +-------------------------------------+
 
-BOM - Dependencia das abstracoes
+BOM - Dependência das abstrações
 +-------------------------------------+
 | OrderService (Application Layer)    |
 +-------------------------------------+
@@ -320,34 +320,34 @@ BOM - Dependencia das abstracoes
 
 ```
 +---------------------------------------------+
-|         APRESENTACAO (UI/API)               |
+|         APRESENTAÇÃO (UI/API)               |
 |   Controllers, Commands, Forms              |
 +---------------------------------------------+
-|         APLICACAO (Use Cases)               |
-|   Servicos que orquestram a logica          |
+|         APLICAÇÃO (Use Cases)               |
+|   Serviços que orquestram a logica          |
 |               |                             |
 |       Depende de (Interfaces)               |
 +---------------------------------------------+
-|            DOMINIO (Business)               |
+|            DOMÍNIO (Business)               |
 |   Entidades, Value Objects, Interfaces      |
 |               ^                             |
-|       Implementado por (Inversao)           |
+|       Implementado por (Inversão)           |
 +---------------------------------------------+
-|       INFRAESTRUTURA (Tecnica)              |
+|       INFRAESTRUTURA (Técnica)              |
 |   Repositories, Mailers, Gateways           |
 +---------------------------------------------+
 
-As camadas superiores dependem de abstracoes
-As camadas inferiores implementam essas abstracoes
-A logica de negocio e isolada dos detalhes tecnicos
+As camadas superiores dependem de abstrações
+As camadas inferiores implementam essas abstrações
+A logica de negocio e isolada dos detalhes técnicos
 ```
 
 ### Vantagens
 
-- **Testabilidade:** Mocks e stubs faceis de criar
-- **Flexibilidade:** Mudanca de implementacao sem impacto
+- **Testabilidade:** Mocks e stubs fáceis de criar
+- **Flexibilidade:** Mudança de implementação sem impacto
 - **Isolamento:** A logica de negocio nao depende da infraestrutura
-- **Reutilizacao:** As abstracoes sao reutilizaveis
+- **Reutilização:** As abstrações sao reutilizáveis
 
 ---
 
@@ -357,35 +357,35 @@ A Clean Architecture estrita continua válida, mas um **Modular Monolith** (uma 
 
 ---
 
-## Checklist de validacao
+## Checklist de validação
 
 ### Antes de cada commit
 
 #### SRP
-- [ ] Cada classe tem uma unica responsabilidade claramente definida
-- [ ] Os metodos fazem uma unica coisa (meta < 10, max 20 linhas)
-- [ ] Sem metodos com "e" ou "ou" no nome
+- [ ] Cada classe tem uma única responsabilidade claramente definida
+- [ ] Os métodos fazem uma única coisa (meta < 10, max 20 linhas)
+- [ ] Sem métodos com "e" ou "ou" no nome
 
 #### OCP
-- [ ] Novas funcionalidades adicionadas por extensao, nao modificacao
-- [ ] Utilizacao de interfaces e patterns Strategy
+- [ ] Novas funcionalidades adicionadas por extensão, nao modificação
+- [ ] Utilização de interfaces e patterns Strategy
 - [ ] Sem switch/if sobre tipos para determinar o comportamento
 
 #### LSP
 - [ ] Os subtipos respeitam os contratos dos seus pais
-- [ ] Sem precondicoes reforcadas nas subclasses
+- [ ] Sem precondições reforçadas nas subclasses
 - [ ] Sem poscondicoes enfraquecidas nas subclasses
-- [ ] Sem excecoes novas nao documentadas
+- [ ] Sem exceções novas nao documentadas
 
 #### ISP
-- [ ] As interfaces sao pequenas e focadas (heuristica interna: < 5 metodos)
-- [ ] Os clientes dependem apenas dos metodos que utilizam
-- [ ] Sem metodos `throw NotImplementedException()`
+- [ ] As interfaces sao pequenas e focadas (heurística interna: < 5 métodos)
+- [ ] Os clientes dependem apenas dos métodos que utilizam
+- [ ] Sem métodos `throw NotImplementedException()`
 
 #### DIP
-- [ ] Os use cases dependem de interfaces, nao de implementacoes
-- [ ] As interfaces estao no dominio, nao na infraestrutura
-- [ ] Injecao de dependencias via construtor
+- [ ] Os use cases dependem de interfaces, nao de implementações
+- [ ] As interfaces estão no domínio, nao na infraestrutura
+- [ ] Injeção de dependências via construtor
 
 ---
 
@@ -396,6 +396,6 @@ A Clean Architecture estrita continua válida, mas um **Modular Monolith** (uma 
 
 ---
 
-**Data da ultima atualizacao:** 2026-12
-**Versao:** 1.1.0
+**Data da ultima atualização:** 2026-12
+**Versão:** 1.1.0
 **Autor:** The Bearded Bear

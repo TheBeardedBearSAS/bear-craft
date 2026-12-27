@@ -5,6 +5,6 @@ description: Seguridad React. Use when reviewing security, implementing auth, or
 
 # Seguridad React
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/react/security.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/react/security.md para la documentación detallada.

@@ -5,6 +5,6 @@ description: Gestión de Estado - React Query, Zustand, MMKV. Use when managing 
 
 # Gestión de Estado - React Query, Zustand, MMKV
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/reactnative/state-management.md for detailed documentation.
+Consulte ../../references/reactnative/state-management.md para la documentación detallada.

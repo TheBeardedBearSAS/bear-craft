@@ -1,9 +1,9 @@
 ---
 name: domain-events
-description: "Règle 06 : Domain Events. Use when implementing DDD patterns."
+description: "Rule 06: Domain Events. Use when implementing DDD patterns."
 ---
 
-# Règle 06 : Domain Events
+# Rule 06: Domain Events
 
 This skill provides guidelines and best practices.
 

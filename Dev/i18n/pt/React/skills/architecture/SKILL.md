@@ -5,6 +5,6 @@ description: Arquitetura React - princípios e organização. Use when designing
 
 # Arquitetura React - Princípios e Organização
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/react/architecture.md for detailed documentation.
+Consulte ../../references/react/architecture.md para a documentação detalhada.

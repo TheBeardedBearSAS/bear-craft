@@ -8,7 +8,7 @@
 
 ## Structure du Repo
 - `Dev/` — Contenu i18n, scripts d'installation
-- `.claude/` — Agents, commandes, skills, regles, templates
+- `.claude/` — Agents, commandes, skills, règles, templates
 - `cli/` — CLI NPX (install, update, list)
 - `tests/` — Tests Vitest (content, CLI, i18n)
 - `docs/` — Documentation utilisateur
@@ -17,12 +17,12 @@
 - `npm test` — Suite complete (619+ tests)
 - `npm run test:content` — Validation contenu (agents, commandes, skills)
 - `npm run lint` — Linting (ESLint + shell)
-- `npm run lint:i18n` — Parite i18n
+- `npm run lint:i18n` — Parité i18n
 
 ## Conventions
 - **Docker obligatoire** pour les commandes (pas d'env local)
 - **Conventional commits** : feat/fix/docs/chore(scope): description
-- **Agents en francais** (ASCII-safe, pas d'accents)
+- **Agents en français** (ASCII-safe, pas d'accents)
 - **Ne pas stocker dans /tmp** — utiliser ./test-output/
 - **Publish NPM par la CI** (pas manuellement)
 

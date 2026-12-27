@@ -1,6 +1,6 @@
-# Template: Component Test
+# Template: Komponententest
 
-## Test Structure
+## Aufbau des Tests
 
 ```typescript
 // components/{{CATEGORY}}/{{COMPONENT_NAME}}/{{COMPONENT_NAME}}.test.tsx
@@ -9,7 +9,7 @@ import { render, fireEvent, waitFor } from '@testing-library/react-native';
 import { {{COMPONENT_NAME}} } from './{{COMPONENT_NAME}}';
 import type { {{COMPONENT_NAME}}Props } from './{{COMPONENT_NAME}}.types';
 
-// Mock dependencies if needed
+// Abhängigkeiten bei Bedarf mocken
 jest.mock('@/services/api', () => ({
   api: {
     getData: jest.fn(),
@@ -17,13 +17,13 @@ jest.mock('@/services/api', () => ({
 }));
 
 describe('{{COMPONENT_NAME}}', () => {
-  // Default props
+  // Standard-Props
   const defaultProps: {{COMPONENT_NAME}}Props = {
     prop1: 'test value',
     onAction: jest.fn(),
   };
 
-  // Helper function to render component
+  // Hilfsfunktion zum Rendern der Komponente
   const renderComponent = (props: Partial<{{COMPONENT_NAME}}Props> = {}) => {
     return render(<{{COMPONENT_NAME}} {...defaultProps} {...props} />);
   };
@@ -95,20 +95,20 @@ describe('{{COMPONENT_NAME}}', () => {
     it('loads data asynchronously', async () => {
       const { getByText, queryByTestId } = await renderComponent();
 
-      // Initially loading
+      // Zu Beginn wird geladen
       expect(queryByTestId('loading-spinner')).toBeTruthy();
 
-      // Wait for data to load
+      // Auf das Laden der Daten warten
       await waitFor(() => {
         expect(getByText('Loaded data')).toBeTruthy();
       });
 
-      // Loading spinner should be gone
+      // Der Ladeindikator muss verschwunden sein
       expect(queryByTestId('loading-spinner')).toBeNull();
     });
 
     it('handles async errors', async () => {
-      // Mock API to throw error
+      // API so mocken, dass sie einen Fehler wirft
       const { getByText } = await renderComponent();
 
       await waitFor(() => {
@@ -159,7 +159,7 @@ describe('{{COMPONENT_NAME}}', () => {
 });
 ```
 
-## Snapshot Test
+## Snapshot-Test
 
 ```typescript
 // components/{{CATEGORY}}/{{COMPONENT_NAME}}/{{COMPONENT_NAME}}.snapshot.test.tsx
@@ -186,7 +186,7 @@ describe('{{COMPONENT_NAME}} Snapshots', () => {
 });
 ```
 
-## Integration Test
+## Integrationstest
 
 ```typescript
 // __tests__/integration/{{COMPONENT_NAME}}.integration.test.tsx

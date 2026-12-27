@@ -224,7 +224,7 @@ class ReservationControllerTest extends WebTestCase
         $this->assertEmailHeaderSame($clientEmail, 'subject', 'Confirmation de réservation');
 
         $adminEmail = $this->getMailerMessage(1);
-        $this->assertEmailAddressContains($adminEmail, 'to', 'admin@atoll-tourisme.com');
+        $this->assertEmailAddressContains($adminEmail, 'to', 'admin@example.com');
     }
 
     #[Test]

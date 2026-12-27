@@ -1,12 +1,12 @@
-# Performance Optimization - React Native
+# Performance-Optimierung - React Native
 
 ## Introduction
 
-Les performances sont critiques pour l'expérience utilisateur mobile. Target: **60 FPS** sur toutes les interactions.
+Performance ist für das mobile Nutzererlebnis entscheidend. Ziel: **60 FPS** bei allen Interaktionen.
 
 ---
 
-## Hermes Engine
+## Hermes-Engine
 
 > **Hermes ist die STANDARDMÄSSIGE JavaScript-Engine seit RN 0.70.** Es muss nichts aktiviert werden. Seit RN 0.84 wird Hermes V1 (neu geschriebene Engine) standardmäßig mitgeliefert. Jede veraltete `enableHermes`- oder `jsEngine: "hermes"`-Konfiguration entfernen — sie ist obsolet.
 
@@ -79,22 +79,22 @@ Hermes V1 ist eine vollständig neu geschriebene Engine im Vergleich zur klassis
 
 ---
 
-## FlatList Optimization
+## FlatList-Optimierung
 
-### 1. Configuration Optimale
+### 1. Optimale Konfiguration
 
 ```typescript
 <FlatList
   data={items}
   renderItem={renderItem}
   keyExtractor={(item) => item.id}
-  // Performance props
-  initialNumToRender={10} // Render 10 items initially
-  maxToRenderPerBatch={10} // Render 10 items per scroll batch
-  updateCellsBatchingPeriod={50} // Update every 50ms
-  windowSize={5} // Render 5 screens worth of items
-  removeClippedSubviews={true} // Unmount off-screen views (Android)
-  // Optional: getItemLayout for known item heights
+  // Performance-Props
+  initialNumToRender={10} // Anfangs 10 Elemente rendern
+  maxToRenderPerBatch={10} // 10 Elemente pro Scroll-Batch rendern
+  updateCellsBatchingPeriod={50} // Alle 50 ms aktualisieren
+  windowSize={5} // Elemente im Umfang von 5 Bildschirmen rendern
+  removeClippedSubviews={true} // Nicht sichtbare Views aushängen (Android)
+  // Optional: getItemLayout bei bekannter Elementhöhe
   getItemLayout={(data, index) => ({
     length: ITEM_HEIGHT,
     offset: ITEM_HEIGHT * index,
@@ -103,7 +103,7 @@ Hermes V1 ist eine vollständig neu geschriebene Engine im Vergleich zur klassis
 />
 ```
 
-### 2. Memoized RenderItem
+### 2. Memoisiertes RenderItem
 
 ```typescript
 // ❌ SCHLECHT: Re-renders on every change
@@ -160,7 +160,7 @@ const ArticlesList = () => {
 };
 ```
 
-### 3. getItemLayout for Fixed Heights
+### 3. getItemLayout bei festen Höhen
 
 ```typescript
 const ITEM_HEIGHT = 100;
@@ -175,15 +175,15 @@ const getItemLayout = (data: any, index: number) => ({
   data={items}
   renderItem={renderItem}
   getItemLayout={getItemLayout}
-  // Enables instant scroll to any position
+  // Ermöglicht sofortiges Scrollen an jede Position
 />
 ```
 
 ---
 
-## Image Optimization
+## Bildoptimierung
 
-### 1. expo-image (Recommandé)
+### 1. expo-image (empfohlen)
 
 ```bash
 npx expo install expo-image
@@ -204,7 +204,7 @@ export const OptimizedImage: FC<OptimizedImageProps> = ({
   source,
   width,
   height,
-  blurhash = 'L6PZfSi_.AyE_3t7t7R**0o#DgR4', // Default blurhash
+  blurhash = 'L6PZfSi_.AyE_3t7t7R**0o#DgR4', // Standard-Blurhash
 }) => {
   return (
     <Image
@@ -213,16 +213,16 @@ export const OptimizedImage: FC<OptimizedImageProps> = ({
       placeholder={blurhash}
       contentFit="cover"
       transition={200}
-      cachePolicy="memory-disk" // Cache in memory and disk
+      cachePolicy="memory-disk" // Cache im Speicher und auf der Festplatte
     />
   );
 };
 ```
 
-### 2. Image Resizing
+### 2. Bildgrößen anpassen
 
 ```typescript
-// Resize images before upload
+// Bilder vor dem Upload verkleinern
 import * as ImageManipulator from 'expo-image-manipulator';
 
 const resizeImage = async (uri: string, maxWidth: number = 1024) => {
@@ -245,7 +245,7 @@ const handleImagePick = async () => {
 };
 ```
 
-### 3. Lazy Loading Images
+### 3. Bilder per Lazy Loading laden
 
 ```typescript
 const ArticleCard = ({ article }: ArticleCardProps) => {
@@ -254,7 +254,7 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
   return (
     <View
       onLayout={(e) => {
-        // Load image when component becomes visible
+        // Bild laden, sobald die Komponente sichtbar wird
         setIsVisible(true);
       }}
     >
@@ -275,13 +275,13 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
 ### 1. React.memo
 
 ```typescript
-// Prevent unnecessary re-renders
+// Unnötige Re-Renders vermeiden
 export const ExpensiveComponent = React.memo(
   ({ data }: Props) => {
     return <View>{/* Expensive render */}</View>;
   },
   (prevProps, nextProps) => {
-    // Custom comparison
+    // Eigener Vergleich
     return prevProps.data.id === nextProps.data.id;
   }
 );
@@ -290,7 +290,7 @@ export const ExpensiveComponent = React.memo(
 ### 2. useMemo
 
 ```typescript
-// Memoize expensive calculations
+// Aufwendige Berechnungen memoisieren
 const FilteredArticles = ({ articles, filter }: Props) => {
   const filteredArticles = useMemo(() => {
     return articles.filter((article) =>
@@ -305,7 +305,7 @@ const FilteredArticles = ({ articles, filter }: Props) => {
 ### 3. useCallback
 
 ```typescript
-// Memoize callback functions
+// Callback-Funktionen memoisieren
 const ArticlesList = ({ articles }: Props) => {
   const navigation = useNavigation();
 
@@ -329,7 +329,7 @@ const ArticlesList = ({ articles }: Props) => {
 
 ---
 
-## Animations Performance
+## Animations-Performance
 
 ### 1. Native Driver
 
@@ -338,14 +338,14 @@ const ArticlesList = ({ articles }: Props) => {
 Animated.timing(fadeAnim, {
   toValue: 1,
   duration: 300,
-  useNativeDriver: true, // Runs on native thread
+  useNativeDriver: true, // Läuft auf dem nativen Thread
 }).start();
 
 // ❌ SCHLECHT: Sans native driver
 Animated.timing(fadeAnim, {
   toValue: 1,
   duration: 300,
-  useNativeDriver: false, // Runs on JS thread (laggy)
+  useNativeDriver: false, // Läuft auf dem JS-Thread (ruckelt)
 }).start();
 ```
 
@@ -354,12 +354,13 @@ Animated.timing(fadeAnim, {
 ### 2. React Native Reanimated
 
 ```bash
-npx expo install react-native-reanimated
+npx expo install react-native-reanimated react-native-worklets
 ```
 
 ```typescript
-// hooks/useAnimatedValue.ts
-import { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+// components/AnimatedBox.tsx
+import { Button, StyleSheet, View } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 
 export const AnimatedBox = () => {
   const offset = useSharedValue(0);
@@ -377,10 +378,14 @@ export const AnimatedBox = () => {
   return (
     <View>
       <Animated.View style={[styles.box, animatedStyles]} />
-      <Button onPress={handlePress}>Move</Button>
+      <Button title="Move" onPress={handlePress} />
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  box: { width: 100, height: 100, backgroundColor: 'tomato' },
+});
 ```
 
 ### 3. LayoutAnimation
@@ -388,7 +393,7 @@ export const AnimatedBox = () => {
 ```typescript
 import { LayoutAnimation, Platform, UIManager } from 'react-native';
 
-// Enable on Android
+// Unter Android aktivieren
 if (Platform.OS === 'android') {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
     UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -416,22 +421,22 @@ const MyComponent = () => {
 
 ---
 
-## Bundle Size Optimization
+## Optimierung der Bundle-Größe
 
-### 1. Analyze Bundle
+### 1. Bundle analysieren
 
 ```bash
-# Analyze bundle size
+# Bundle-Größe analysieren
 npx react-native-bundle-visualizer
 
-# Or with Expo
+# Oder mit Expo
 npx expo export --clear
 ```
 
 ### 2. Code Splitting
 
 ```typescript
-// Lazy load screens
+// Screens per Lazy Loading laden
 import { lazy, Suspense } from 'react';
 
 const ArticleDetailScreen = lazy(() => import('./screens/ArticleDetailScreen'));
@@ -443,10 +448,10 @@ const App = () => (
 );
 ```
 
-### 3. Remove Unused Dependencies
+### 3. Ungenutzte Abhängigkeiten entfernen
 
 ```bash
-# Find unused dependencies
+# Ungenutzte Abhängigkeiten finden
 npx depcheck
 
 # Remove
@@ -455,12 +460,12 @@ npm uninstall unused-package
 
 ---
 
-## Network Performance
+## Netzwerk-Performance
 
-### 1. Request Batching
+### 1. Request-Batching
 
 ```typescript
-// Batch multiple requests
+// Mehrere Anfragen bündeln
 const fetchUserData = async (userId: string) => {
   const [user, posts, followers] = await Promise.all([
     api.getUser(userId),
@@ -472,10 +477,10 @@ const fetchUserData = async (userId: string) => {
 };
 ```
 
-### 2. Request Caching (React Query)
+### 2. Request-Caching (React Query)
 
 ```typescript
-// Cache API responses
+// API-Antworten cachen
 export const useArticles = () => {
   return useQuery({
     queryKey: ['articles'],
@@ -489,7 +494,7 @@ export const useArticles = () => {
 ### 3. Pagination
 
 ```typescript
-// Infinite scroll with pagination
+// Endloses Scrollen mit Paginierung
 export const useInfiniteArticles = () => {
   return useInfiniteQuery({
     queryKey: ['articles'],
@@ -523,12 +528,12 @@ const ArticlesList = () => {
 
 ---
 
-## JavaScript Performance
+## JavaScript-Performance
 
-### 1. Avoid Inline Functions
+### 1. Inline-Funktionen vermeiden
 
 ```typescript
-// ❌ SCHLECHT: Creates new function on every render
+// ❌ SCHLECHT: Erzeugt bei jedem Rendern eine neue Funktion
 <Button onPress={() => console.log('Pressed')}>Press</Button>
 
 // ✅ GUT: Function reference
@@ -542,10 +547,10 @@ const handlePress = useCallback(() => {
 <Button onPress={handlePress}>Press</Button>
 ```
 
-### 2. Avoid Inline Styles
+### 2. Inline-Styles vermeiden
 
 ```typescript
-// ❌ SCHLECHT: Creates new object on every render
+// ❌ SCHLECHT: Erzeugt bei jedem Rendern ein neues Objekt
 <View style={{ flex: 1, padding: 16 }}>
 
 // ✅ GUT: StyleSheet
@@ -558,7 +563,7 @@ const styles = StyleSheet.create({
 <View style={styles.container}>
 ```
 
-### 3. Debounce Heavy Operations
+### 3. Aufwendige Operationen entprellen (Debounce)
 
 ```typescript
 // hooks/useDebounce.ts
@@ -580,7 +585,7 @@ export const useDebounce = <T,>(value: T, delay: number = 500): T => {
   return debouncedValue;
 };
 
-// Usage: Search with debounce
+// Verwendung: Suche mit Debounce
 const SearchScreen = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedQuery = useDebounce(searchQuery, 500);
@@ -606,22 +611,22 @@ const SearchScreen = () => {
 
 ---
 
-## Memory Management
+## Speicherverwaltung
 
-### 1. Cleanup Effects
+### 1. Effects aufräumen
 
 ```typescript
 useEffect(() => {
   const subscription = api.subscribe();
 
-  // Cleanup on unmount
+  // Aufräumen beim Unmount
   return () => {
     subscription.unsubscribe();
   };
 }, []);
 ```
 
-### 2. Cancel Async Operations
+### 2. Asynchrone Operationen abbrechen
 
 ```typescript
 useEffect(() => {
@@ -637,12 +642,12 @@ useEffect(() => {
   fetchData();
 
   return () => {
-    cancelled = true; // Prevent state update on unmounted component
+    cancelled = true; // State-Update einer ausgehängten Komponente verhindern
   };
 }, []);
 ```
 
-### 3. Avoid Memory Leaks
+### 3. Speicherlecks vermeiden
 
 ```typescript
 // ❌ SCHLECHT: Memory leak
@@ -650,7 +655,7 @@ useEffect(() => {
   setInterval(() => {
     console.log('Running');
   }, 1000);
-}, []); // Never cleaned up!
+}, []); // Wird nie aufgeräumt!
 
 // ✅ GUT: Cleanup interval
 useEffect(() => {
@@ -666,12 +671,12 @@ useEffect(() => {
 
 ---
 
-## Profiling Tools
+## Profiling-Werkzeuge
 
 ### 1. React DevTools Profiler
 
 ```typescript
-// Wrap component in Profiler
+// Komponente in Profiler einschließen
 import { Profiler } from 'react';
 
 const onRenderCallback = (
@@ -690,50 +695,50 @@ const onRenderCallback = (
 ### 2. Performance Monitor
 
 ```typescript
-// Enable performance monitor in dev
+// Performance Monitor in der Entwicklung aktivieren
 import { Platform } from 'react-native';
 
 if (__DEV__ && Platform.OS !== 'web') {
   const DevMenu = require('react-native-dev-menu');
   DevMenu.addItem('Toggle Perf Monitor', () => {
-    // Show FPS, RAM, CPU usage
+    // FPS, RAM und CPU-Auslastung anzeigen
   });
 }
 ```
 
 ---
 
-## Performance Checklist
+## Performance-Checkliste
 
 ### Images
-- [ ] expo-image utilisé
-- [ ] Images redimensionnées
-- [ ] Blurhash placeholders
-- [ ] Lazy loading implémenté
+- [ ] expo-image verwendet
+- [ ] Bilder auf die passende Größe skaliert
+- [ ] Blurhash-Platzhalter
+- [ ] Lazy Loading implementiert
 
 ### Lists
-- [ ] FlatList optimisé (windowSize, etc.)
-- [ ] getItemLayout si hauteur fixe
-- [ ] renderItem memoized
-- [ ] Pagination pour grandes listes
+- [ ] FlatList optimiert (windowSize usw.)
+- [ ] getItemLayout bei fester Höhe
+- [ ] renderItem memoisiert
+- [ ] Paginierung bei großen Listen
 
 ### Animations
 - [ ] useNativeDriver: true
 - [ ] Reanimated für komplexe Animationen
-- [ ] LayoutAnimation pour layout changes
+- [ ] LayoutAnimation für Layout-Änderungen
 
 ### Code
-- [ ] React.memo pour composants coûteux
-- [ ] useMemo pour calculs coûteux
-- [ ] useCallback pour fonctions
-- [ ] Pas de inline functions/styles
-- [ ] Debounce pour inputs
+- [ ] React.memo für aufwendige Komponenten
+- [ ] useMemo für aufwendige Berechnungen
+- [ ] useCallback für Funktionen
+- [ ] Keine Inline-Funktionen/-Styles
+- [ ] Debounce für Eingaben
 
 ### Network
-- [ ] React Query avec cache
-- [ ] Request batching
+- [ ] React Query mit Cache
+- [ ] Request-Batching
 - [ ] Pagination
-- [ ] Retry logic
+- [ ] Retry-Logik
 
 ### Bundle
 - [ ] Hermes V1 standardmäßig aktiv (RN 0.84+) — keine Konfiguration erforderlich
@@ -744,12 +749,12 @@ if (__DEV__ && Platform.OS !== 'web') {
 
 ---
 
-## Performance Metrics
+## Performance-Metriken
 
-### Target Metrics
+### Zielwerte
 
 - **Startup time**: < 3s
-- **FPS**: 60 FPS constant
+- **FPS**: konstant 60 FPS
 - **Memory**: < 200MB
 - **Bundle size**: < 10MB (JS)
 - **API response**: < 500ms
@@ -757,7 +762,7 @@ if (__DEV__ && Platform.OS !== 'web') {
 ### Monitoring
 
 ```typescript
-// Track screen load time
+// Ladezeit der Screens messen
 const StartupTime = () => {
   useEffect(() => {
     const startTime = performance.now();
@@ -772,4 +777,4 @@ const StartupTime = () => {
 
 ---
 
-**Performance is a feature. Optimize early, optimize often.**
+**Performance ist ein Feature. Früh optimieren, oft optimieren.**

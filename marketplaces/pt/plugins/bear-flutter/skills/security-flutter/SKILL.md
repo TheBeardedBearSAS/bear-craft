@@ -5,8 +5,8 @@ description: Segurança Flutter. Use when reviewing security, implementing auth,
 
 # Segurança Flutter
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/flutter/security.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/flutter/security.md para a documentação detalhada.
 
 **Padrões móveis:** OWASP MASVS e MASTG ([mas.owasp.org](https://mas.owasp.org/)).

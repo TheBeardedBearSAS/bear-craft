@@ -58,8 +58,8 @@ Metodología obligatoria antes de codificar:
 Clean Architecture para Flutter:
 - Las 3 capas (Domain, Data, Presentation)
 - Estructura detallada de carpetas
-- Entities, Repositories, Use Cases
-- Models, DataSources
+- Entidades, repositorios, casos de uso
+- Modelos, fuentes de datos
 - Patrón BLoC completo
 - Inyección de Dependencias
 - Ejemplos de código completos
@@ -134,7 +134,7 @@ Herramientas de calidad:
 Flujo de trabajo Git:
 - Conventional Commits
 - Estrategia de ramas (GitFlow)
-- Pre-commit hooks
+- Hooks de pre-commit
 - CI/CD
 - Comandos Git útiles
 
@@ -165,7 +165,7 @@ Optimización de rendimiento:
 - Imágenes (caching, lazy loading)
 - Evitar rebuilds
 - Profiling con DevTools
-- Lazy loading & code splitting
+- Lazy loading y code splitting
 - Lista de verificación de rendimiento
 
 ### 13-state-management.md

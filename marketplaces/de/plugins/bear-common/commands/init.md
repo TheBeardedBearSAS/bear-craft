@@ -5,53 +5,53 @@ argument-hint: "[--context [--auto|--full]]"
 
 # /init - Bootstrap Bear-Craft Structure
 
-Initialise la structure Bear-Craft pour un nouveau projet.
+Initializes the Bear-Craft structure for a new project.
 
 **$ARGUMENTS**
 
 ## Usage
 
-| Mode / option | Ce que cela fait | Remplace |
+| Mode / option | What it does | Replaces |
 |---------------|------------------|----------|
-| `/bear-common:init` | Amorce la structure Bear-Craft (technologie, `.claude/`, `project-context.md`) | — |
-| `/bear-common:init --context` | Analyse la codebase et configure `.claude/rules/00-project-context.md` de façon interactive | `/bear-common:init --context` |
-| `/bear-common:init --context --auto` | Détection maximale, questions ignorées quand un défaut raisonnable existe | `/bear-common:init --context --auto` |
-| `/bear-common:init --context --full` | Questionnaire complet (objectifs, dette technique, glossaire) | `/bear-common:init --context --full` |
+| `/bear-common:init` | Bootstraps the Bear-Craft structure (technology, `.claude/`, `project-context.md`) | — |
+| `/bear-common:init --context` | Analyzes the codebase and configures `.claude/rules/00-project-context.md` interactively | `/bear-common:init --context` |
+| `/bear-common:init --context --auto` | Maximum detection, skips questions when a sensible default exists | `/bear-common:init --context --auto` |
+| `/bear-common:init --context --full` | Full questionnaire (goals, technical debt, glossary) | `/bear-common:init --context --full` |
 
-Sans `--context`, suivre les étapes ci-dessous. Avec `--context`, suivre la section « Mode `--context` » en fin de document.
+Without `--context`, follow the steps below. With `--context`, follow the "`--context` mode" section at the end of this document.
 
-## Étapes
+## Steps
 
-### 1. Identifier la Technologie
+### 1. Identify the Technology
 
-Demander à l'utilisateur quelle technologie utiliser:
+Ask the user which technology to use:
 - **C# / .NET** - Clean Architecture, CQRS, MediatR
 - **Symfony / PHP** - Clean Architecture, DDD, Hexagonal
 - **Flutter / Dart** - Clean Architecture, BLoC/Riverpod
 
-### 2. Créer la Structure
+### 2. Create the Structure
 
-Selon la technologie choisie, créer:
+Depending on the chosen technology, create:
 
 ```
 .claude/
-├── CLAUDE.md               # Quick reference (copie depuis template)
-├── INDEX.md                # Index complet
+├── CLAUDE.md               # Quick reference (copied from the template)
+├── INDEX.md                # Full index
 └── references/
-    └── [technology]/       # Références spécifiques
-        └── project-context.md  # Personnalisé pour le projet
+    └── [technology]/       # Technology-specific references
+        └── project-context.md  # Customized for the project
 ```
 
-### 3. Personnaliser project-context.md
+### 3. Customize project-context.md
 
-Demander les informations du projet:
-- Nom du projet
-- Description brève
-- Entités principales
-- Services externes
-- Contraintes particulières
+Ask for the project information:
+- Project name
+- Short description
+- Main entities
+- External services
+- Specific constraints
 
-### 4. Templates par Technologie
+### 4. Templates by Technology
 
 #### C# / .NET
 
@@ -135,109 +135,109 @@ For detailed rules: `@.claude/references/flutter/`
 Use Docker for CI/CD. Local dev with flutter CLI.
 ```
 
-### 5. Vérification
+### 5. Verification
 
-Après création, afficher:
-- Fichiers créés
-- Prochaines étapes recommandées
-- Commandes disponibles
+After creation, display:
+- Files created
+- Recommended next steps
+- Available commands
 
-## Exemple d'Utilisation
+## Usage Example
 
 ```
 User: /init
 
-Claude: Quelle technologie souhaitez-vous configurer?
+Claude: Which technology do you want to set up?
 - C# / .NET (Clean Architecture, CQRS)
 - Symfony / PHP (DDD, Hexagonal)
 - Flutter / Dart (BLoC/Riverpod)
 
 User: Symfony
 
-Claude: Parfait! Quelques questions:
-1. Nom du projet?
-2. Description brève?
-3. Entités métier principales?
+Claude: Great! A few questions:
+1. Project name?
+2. Short description?
+3. Main business entities?
 
-[... création des fichiers ...]
+[... file creation ...]
 
-Structure créée avec succès!
+Structure created successfully!
 - .claude/CLAUDE.md
 - .claude/references/symfony/project-context.md
 
-Prochaines étapes:
-1. Personnaliser project-context.md avec vos entités
-2. Consulter symfony/CLAUDE.md pour les patterns
-3. Utiliser make quality pour vérifier le code
+Next steps:
+1. Customize project-context.md with your entities
+2. Read symfony/CLAUDE.md for the patterns
+3. Run make quality to check the code
 ```
 
-## Mode `--context` — Contexte projet
+## `--context` mode — Project context
 
-Configure `.claude/rules/00-project-context.md` en analysant la codebase puis en posant des questions ciblées.
+Configures `.claude/rules/00-project-context.md` by analyzing the codebase, then asking targeted questions.
 
-### Phase 1 : Détection automatique
+### Phase 1: Automatic detection
 
-Analyser :
+Analyze:
 
-- **Configuration** : `package.json`, `composer.json`, `pubspec.yaml`, `requirements.txt` / `pyproject.toml`, `Cargo.toml`, `go.mod` (nom, dépendances, framework)
-- **Environnement** : `.env`, `.env.example`, `config/`, `docker-compose.yml` (base de données, services, Redis…)
-- **Structure** : `src/`, `lib/`, `app/`, `tests/`, `spec/`, `docs/`, `specifications/`, `.github/`, `.gitlab-ci.yml`
-- **Domaine** : `src/Entity/`, `src/Domain/`, `lib/models/`, `lib/domain/`, `models/`, `schemas/`, `migrations/`
+- **Configuration**: `package.json`, `composer.json`, `pubspec.yaml`, `requirements.txt` / `pyproject.toml`, `Cargo.toml`, `go.mod` (name, dependencies, framework)
+- **Environment**: `.env`, `.env.example`, `config/`, `docker-compose.yml` (database, services, Redis…)
+- **Structure**: `src/`, `lib/`, `app/`, `tests/`, `spec/`, `docs/`, `specifications/`, `.github/`, `.gitlab-ci.yml`
+- **Domain**: `src/Entity/`, `src/Domain/`, `lib/models/`, `lib/domain/`, `models/`, `schemas/`, `migrations/`
 
-Afficher un tableau récapitulatif (nom du projet, langage, framework, base de données, tests, CI/CD), la structure détectée, la documentation trouvée et la liste de ce qui n'a pas été détecté (qui sera demandé).
+Display a summary table (project name, language, framework, database, tests, CI/CD), the detected structure, the documentation found, and the list of what was not detected (which will be asked).
 
-### Phase 2 : Questions interactives
+### Phase 2: Interactive questions
 
-Ne poser que les informations NON détectées en phase 1. En mode `--auto`, ignorer les questions pour lesquelles un défaut raisonnable existe.
+Ask only for the information NOT detected in phase 1. In `--auto` mode, skip the questions for which a sensible default exists.
 
-**Questions essentielles :**
+**Essential questions:**
 
-1. **Type d'application** (si non détecté) : REST API, Web Application, Mobile App, CLI Tool, Library/Package, Monorepo
-2. **Domaine métier** : E-commerce, SaaS Platform, FinTech, HealthTech, EdTech, Social/Community, Media/Content, IoT, autre
-3. **Utilisateurs cibles** (2-3 personas) : rôle et objectif principal de l'utilisateur primaire, puis secondaire (optionnel)
-4. **Conformité** : GDPR, HIPAA, PCI-DSS, SOC2, aucune
+1. **Application type** (if not detected): REST API, Web Application, Mobile App, CLI Tool, Library/Package, Monorepo
+2. **Business domain**: E-commerce, SaaS Platform, FinTech, HealthTech, EdTech, Social/Community, Media/Content, IoT, other
+3. **Target users** (2-3 personas): role and main goal of the primary user, then of the secondary one (optional)
+4. **Compliance**: GDPR, HIPAA, PCI-DSS, SOC2, none
 
-**Questions étendues** (mode `--full` uniquement) :
+**Extended questions** (`--full` mode only):
 
-5. **Objectifs** : court terme (3-6 mois) et moyen terme (6-12 mois)
-6. **Problèmes connus / dette technique** à documenter
-7. **Glossaire** : termes métier clés à définir
+5. **Goals**: short term (3-6 months) and medium term (6-12 months)
+6. **Known issues / technical debt** to document
+7. **Glossary**: key business terms to define
 
-### Phase 3 : Générer le fichier de contexte
+### Phase 3: Generate the context file
 
-Créer `.claude/rules/00-project-context.md` avec les sections suivantes (en-tête : « Auto-generated by `/bear-common:init --context` on {DATE} ») :
+Create `.claude/rules/00-project-context.md` with the following sections (header: "Auto-generated by `/bear-common:init --context` on {DATE}"):
 
-| Section | Contenu |
+| Section | Content |
 |---------|---------|
-| Plan Mode | Recommandation d'activer le plan mode avant de générer des artefacts |
-| Overview | `{PROJECT_NAME}` est une application {TYPE} du domaine {DOMAIN}, description issue du README ou de l'utilisateur |
-| Technical Stack | Langage, framework, base de données, cache, tests, CI/CD |
-| Project Structure | Arborescence détectée |
-| Business Domain | Concepts clés (entités détectées), bounded contexts si DDD |
-| Users & Personas | Objectif, points de douleur et workflows clés par persona |
-| Constraints | Conformité, cibles de performance (page < 3 s, API < 200 ms, disponibilité 99,9 %), exigences de sécurité (OWASP Top 10, validation des entrées, authentification) |
-| Goals | Court et moyen terme (ou placeholder) |
-| Known Issues / Technical Debt | Problèmes connus (ou placeholder) |
-| Glossary | Termes métier (ou exemples) |
+| Plan Mode | Recommendation to enable plan mode before generating artifacts |
+| Overview | `{PROJECT_NAME}` is a {TYPE} application in the {DOMAIN} domain, description taken from the README or from the user |
+| Technical Stack | Language, framework, database, cache, tests, CI/CD |
+| Project Structure | Detected directory tree |
+| Business Domain | Key concepts (detected entities), bounded contexts if DDD |
+| Users & Personas | Goal, pain points and key workflows per persona |
+| Constraints | Compliance, performance targets (page < 3 s, API < 200 ms, 99.9% availability), security requirements (OWASP Top 10, input validation, authentication) |
+| Goals | Short and medium term (or placeholder) |
+| Known Issues / Technical Debt | Known issues (or placeholder) |
+| Glossary | Business terms (or examples) |
 
-### Phase 4 : Validation et prochaines étapes
+### Phase 4: Validation and next steps
 
-Afficher un résumé (fichier créé, projet, type, stack, domaine, conformité, nombre de personas) puis recommander :
+Display a summary (file created, project, type, stack, domain, compliance, number of personas), then recommend:
 
-1. Relire le fichier généré et compléter les sections placeholder
-2. Ajouter les bounded contexts détaillés si DDD
-3. Documenter les workflows métier clés
-4. Lancer les agents spécialisés : `@database-architect` (schéma), `@api-designer` (endpoints)
+1. Review the generated file and fill in the placeholder sections
+2. Add detailed bounded contexts if DDD
+3. Document the key business workflows
+4. Run the specialized agents: `@database-architect` (schema), `@api-designer` (endpoints)
 
-Proposer d'ouvrir le fichier pour relecture.
+Offer to open the file for review.
 
 ### Modes
 
-| Mode | Comportement |
+| Mode | Behavior |
 |------|--------------|
-| `--context` | Détection + questions essentielles (type, domaine, utilisateurs, conformité) |
-| `--context --auto` | Auto-détection maximale, questions ignorées si défaut raisonnable |
-| `--context --full` | Toutes les questions, y compris objectifs, problèmes et glossaire |
+| `--context` | Detection + essential questions (type, domain, users, compliance) |
+| `--context --auto` | Maximum auto-detection, questions skipped if there is a sensible default |
+| `--context --full` | All questions, including goals, issues and glossary |
 
 ```bash
 /bear-common:init --context

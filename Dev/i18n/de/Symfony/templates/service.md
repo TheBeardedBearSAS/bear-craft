@@ -1,20 +1,20 @@
 # Template: Service (Application/Domain)
 
-> **Pattern DDD** - Service contenant la logique métier ou orchestration
-> Reference: `.claude/references/symfony/architecture.md`
+> **DDD-Pattern** - Service mit Fachlogik oder Orchestrierung
+> Referenz: `.claude/references/symfony/architecture.md`
 
-## Types de services
+## Arten von Services
 
 ### Domain Service
-- Logique métier qui ne relève pas d'une entité spécifique
-- Opérations sur plusieurs aggregates
-- Pur domaine (pas de dépendances infra)
+- Fachlogik, die zu keiner bestimmten Entität gehört
+- Operationen über mehrere Aggregates
+- Reine Domäne (keine Infrastruktur-Abhängigkeiten)
 
 ### Application Service
-- Orchestration de use cases
-- Transaction management
-- Appel de domain services
-- Interaction avec repositories
+- Orchestrierung von Use Cases
+- Transaktionsverwaltung
+- Aufruf von Domain Services
+- Zusammenspiel mit Repositories
 
 ---
 
@@ -33,17 +33,17 @@ use App\Domain\Exception\[DomainException];
 use Psr\Log\LoggerInterface;
 
 /**
- * Service: [NomService]
+ * Service: [NameService]
  *
- * Responsabilité: [Description de la responsabilité unique]
+ * Verantwortlichkeit: [Beschreibung der einzigen Verantwortlichkeit]
  *
  * Use cases:
  * - [Use case 1]
  * - [Use case 2]
  *
- * @see [Lien vers documentation métier si applicable]
+ * @see [Link zur Fachdokumentation, falls zutreffend]
  */
-final readonly class [NomService]
+final readonly class [ServiceName]
 {
     /**
      * Constructor injection (Symfony autowiring)
@@ -51,57 +51,57 @@ final readonly class [NomService]
     public function __construct(
         private [Entity]RepositoryInterface $[entity]Repository,
         private LoggerInterface $logger,
-        // Autres dépendances...
+        // Weitere Abhängigkeiten...
     ) {
     }
 
     /**
-     * [Description de la méthode]
+     * [Beschreibung der Methode]
      *
-     * @param array<string, mixed> $data Données d'entrée
-     * @return [Entity] Entité créée/modifiée
-     * @throws [DomainException] Si [condition d'erreur]
+     * @param array<string, mixed> $data Eingabedaten
+     * @return [Entity] Erstellte/geänderte Entität
+     * @throws [DomainException] Wenn [Fehlerbedingung]
      */
     public function [nomMethode](array $data): [Entity]
     {
-        // 1. Validation des données d'entrée
+        // 1. Validierung der Eingabedaten
         $this->validateData($data);
 
-        // 2. Logique métier
+        // 2. Fachlogik
         $entity = $this->buildEntity($data);
 
-        // 3. Persistance
+        // 3. Persistierung
         $this->[entity]Repository->save($entity, true);
 
         // 4. Logging
-        $this->logger->info('[Action effectuée]', [
+        $this->logger->info('[Ausgeführte Aktion]', [
             'entity_id' => $entity->getId(),
             'context' => 'additional_info',
         ]);
 
-        // 5. Retour
+        // 5. Rückgabe
         return $entity;
     }
 
     /**
-     * Validation des données métier
+     * Validierung der Fachdaten
      *
      * @throws [DomainException]
      */
     private function validateData(array $data): void
     {
         if (/* condition invalide */) {
-            throw new [DomainException]('Message d\'erreur métier');
+            throw new [DomainException]('Fachliche Fehlermeldung');
         }
     }
 
     /**
-     * Construction de l'entité
+     * Aufbau der Entität
      */
     private function buildEntity(array $data): [Entity]
     {
         $entity = new [Entity]();
-        // Hydratation...
+        // Hydrierung...
         return $entity;
     }
 }
@@ -109,7 +109,7 @@ final readonly class [NomService]
 
 ---
 
-## Example 1: ReservationService (Application Service)
+## Beispiel 1: ReservationService (Application Service)
 
 ```php
 <?php
@@ -130,15 +130,15 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 
 /**
- * Service: Gestion des réservations
+ * Service: Verwaltung der Buchungen
  *
- * Responsabilité: Orchestrer la création/modification de réservations
+ * Verantwortlichkeit: Anlegen/Ändern von Buchungen orchestrieren
  *
- * Use cases:
- * - Créer une réservation avec participants
- * - Valider la disponibilité du séjour
- * - Envoyer les emails de confirmation
- * - Calculer le prix total
+ * Use Cases:
+ * - Eine Buchung mit Teilnehmern anlegen
+ * - Die Verfügbarkeit der Reise prüfen
+ * - Die Bestätigungs-E-Mails versenden
+ * - Den Gesamtpreis berechnen
  */
 final readonly class ReservationService
 {
@@ -152,7 +152,7 @@ final readonly class ReservationService
     }
 
     /**
-     * Crée une nouvelle réservation
+     * Legt eine neue Buchung an
      *
      * @param array{
      *     sejour_id: int,
@@ -161,61 +161,61 @@ final readonly class ReservationService
      *     participants: array<array{nom: string, prenom: string, date_naissance: string}>
      * } $data
      *
-     * @throws SejourCompletException Si pas assez de places
-     * @throws ParticipantInvalideException Si participant invalide
+     * @throws SejourCompletException Wenn nicht genügend Plätze vorhanden sind
+     * @throws ParticipantInvalideException Wenn ein Teilnehmer ungültig ist
      */
     public function createReservation(array $data): Reservation
     {
-        // 1. Récupérer le séjour
+        // 1. Die Reise laden
         $sejour = $this->sejourRepository->find($data['sejour_id']);
         if (!$sejour) {
-            throw new \InvalidArgumentException('Séjour non trouvé');
+            throw new \InvalidArgumentException('Reise nicht gefunden');
         }
 
-        // 2. Vérifier la disponibilité
+        // 2. Verfügbarkeit prüfen
         $nbParticipants = count($data['participants']);
         if (!$sejour->hasAvailablePlaces($nbParticipants)) {
             throw new SejourCompletException(
                 sprintf(
-                    'Séjour complet: %d places demandées, %d disponibles',
+                    'Reise ausgebucht: %d Plätze angefragt, %d verfügbar',
                     $nbParticipants,
                     $sejour->getPlacesRestantes()
                 )
             );
         }
 
-        // 3. Transaction pour garantir la cohérence
+        // 3. Transaktion zur Sicherstellung der Konsistenz
         $this->entityManager->beginTransaction();
 
         try {
-            // 4. Créer la réservation
+            // 4. Die Buchung anlegen
             $reservation = new Reservation();
             $reservation->setSejour($sejour);
             $reservation->setEmailContact($data['email_contact']);
             $reservation->setTelephoneContact($data['telephone_contact']);
             $reservation->setStatut('en_attente');
 
-            // 5. Ajouter les participants
+            // 5. Die Teilnehmer hinzufügen
             foreach ($data['participants'] as $participantData) {
                 $participant = $this->createParticipant($participantData);
                 $reservation->addParticipant($participant);
             }
 
-            // 6. Calculer le prix total
+            // 6. Den Gesamtpreis berechnen
             $reservation->calculerMontantTotal();
 
-            // 7. Sauvegarder
+            // 7. Speichern
             $this->reservationRepository->save($reservation, true);
 
-            // 8. Commit transaction
+            // 8. Transaktion committen
             $this->entityManager->commit();
 
-            // 9. Envoyer emails (hors transaction)
+            // 9. E-Mails versenden (außerhalb der Transaktion)
             $this->mailer->sendConfirmationClient($reservation);
             $this->mailer->sendNotificationAdmin($reservation);
 
             // 10. Log
-            $this->logger->info('Réservation créée avec succès', [
+            $this->logger->info('Buchung erfolgreich angelegt', [
                 'reservation_id' => $reservation->getId(),
                 'sejour_id' => $sejour->getId(),
                 'nb_participants' => $nbParticipants,
@@ -225,7 +225,7 @@ final readonly class ReservationService
 
         } catch (\Exception $e) {
             $this->entityManager->rollback();
-            $this->logger->error('Erreur création réservation', [
+            $this->logger->error('Fehler beim Anlegen der Buchung', [
                 'error' => $e->getMessage(),
                 'sejour_id' => $data['sejour_id'],
             ]);
@@ -234,7 +234,7 @@ final readonly class ReservationService
     }
 
     /**
-     * Confirme une réservation (paiement reçu)
+     * Bestätigt eine Buchung (Zahlung eingegangen)
      */
     public function confirmReservation(Reservation $reservation): void
     {
@@ -245,21 +245,21 @@ final readonly class ReservationService
 
         $this->mailer->sendReservationConfirmee($reservation);
 
-        $this->logger->info('Réservation confirmée', [
+        $this->logger->info('Buchung bestätigt', [
             'reservation_id' => $reservation->getId(),
         ]);
     }
 
     /**
-     * Annule une réservation
+     * Storniert eine Buchung
      */
     public function cancelReservation(Reservation $reservation, string $motif): void
     {
-        // Libérer les places
+        // Die Plätze freigeben
         $sejour = $reservation->getSejour();
         $sejour->libererPlaces($reservation->getNbParticipants());
 
-        // Marquer comme annulée
+        // Als storniert markieren
         $reservation->setStatut('annulee');
         $reservation->setMotifAnnulation($motif);
         $reservation->setDateAnnulation(new \DateTimeImmutable());
@@ -268,30 +268,30 @@ final readonly class ReservationService
 
         $this->mailer->sendReservationAnnulee($reservation);
 
-        $this->logger->warning('Réservation annulée', [
+        $this->logger->warning('Buchung storniert', [
             'reservation_id' => $reservation->getId(),
             'motif' => $motif,
         ]);
     }
 
     /**
-     * Crée un participant à partir des données
+     * Erzeugt einen Teilnehmer aus den Daten
      *
      * @throws ParticipantInvalideException
      */
     private function createParticipant(array $data): Participant
     {
-        // Validation
+        // Validierung
         if (empty($data['nom']) || empty($data['prenom'])) {
-            throw new ParticipantInvalideException('Nom et prénom obligatoires');
+            throw new ParticipantInvalideException('Nachname und Vorname sind Pflichtfelder');
         }
 
-        // Validation âge (exemple: majeur uniquement)
+        // Altersprüfung (Beispiel: nur Volljährige)
         $dateNaissance = new \DateTimeImmutable($data['date_naissance']);
         $age = $dateNaissance->diff(new \DateTimeImmutable())->y;
 
         if ($age < 18) {
-            throw new ParticipantInvalideException('Participant doit être majeur');
+            throw new ParticipantInvalideException('Der Teilnehmer muss volljährig sein');
         }
 
         $participant = new Participant();
@@ -347,7 +347,7 @@ class ReservationServiceTest extends KernelTestCase
     public function it_throws_exception_when_sejour_full(): void
     {
         // ARRANGE
-        $sejour = $this->createSejour('Martinique', 1); // 1 seule place
+        $sejour = $this->createSejour('Martinique', 1); // nur 1 Platz
         $data = [
             'sejour_id' => $sejour->getId(),
             'email_contact' => 'client@example.com',
@@ -360,7 +360,7 @@ class ReservationServiceTest extends KernelTestCase
 
         // ASSERT
         $this->expectException(SejourCompletException::class);
-        $this->expectExceptionMessage('Séjour complet: 2 places demandées, 1 disponibles');
+        $this->expectExceptionMessage('Reise ausgebucht: 2 Plätze angefragt, 1 verfügbar');
 
         // ACT
         $this->service->createReservation($data);
@@ -379,14 +379,14 @@ class ReservationServiceTest extends KernelTestCase
         // ASSERT
         $this->assertEmailCount(2); // Client + Admin
         $this->assertEmailAddressContains($emails[0], 'to', 'client@example.com');
-        $this->assertEmailAddressContains($emails[1], 'to', 'admin@atoll-tourisme.com');
+        $this->assertEmailAddressContains($emails[1], 'to', 'admin@example.com');
     }
 }
 ```
 
 ---
 
-## Example 2: PrixCalculatorService (Domain Service)
+## Beispiel 2: PrixCalculatorService (Domain Service)
 
 ```php
 <?php
@@ -399,19 +399,19 @@ use App\Domain\Entity\Reservation;
 use App\Domain\ValueObject\Money;
 
 /**
- * Service: Calcul du prix des réservations
+ * Service: Preisberechnung für Buchungen
  *
- * Responsabilité: Calculer le prix total selon les règles métier
+ * Verantwortlichkeit: Den Gesamtpreis nach den Geschäftsregeln berechnen
  *
- * Règles:
- * - Prix de base × nombre de participants
- * - + Supplément single si 1 participant
- * - + Options (assurance, etc.)
- * - - Réduction code promo
+ * Regeln:
+ * - Grundpreis × Anzahl der Teilnehmer
+ * - + Einzelzuschlag bei 1 Teilnehmer
+ * - + Optionen (Versicherung usw.)
+ * - - Rabatt durch Aktionscode
  */
 final readonly class PrixCalculatorService
 {
-    private const SUPPLEMENT_SINGLE_PERCENT = 30; // +30% si 1 participant
+    private const SUPPLEMENT_SINGLE_PERCENT = 30; // +30 % bei 1 Teilnehmer
 
     public function calculate(Reservation $reservation): Money
     {
@@ -466,13 +466,13 @@ final readonly class PrixCalculatorService
 
 ---
 
-## Principes SOLID
+## SOLID-Prinzipien
 
 ### Single Responsibility Principle (SRP)
-✅ Un service = une responsabilité métier
+✅ Ein Service = eine fachliche Verantwortlichkeit
 
 ```php
-// ❌ MAUVAIS: Service fourre-tout
+// ❌ SCHLECHT: Sammelbecken-Service
 class ReservationManager {
     public function create() {}
     public function sendEmail() {}
@@ -480,15 +480,15 @@ class ReservationManager {
     public function calculatePrice() {}
 }
 
-// ✅ BON: Services séparés
-class ReservationService {} // Gestion réservations
-class ReservationMailer {} // Envoi emails
-class PdfGenerator {} // Génération PDF
-class PrixCalculator {} // Calcul prix
+// ✅ GUT: Getrennte Services
+class ReservationService {} // Buchungsverwaltung
+class ReservationMailer {} // E-Mail-Versand
+class PdfGenerator {} // PDF-Erzeugung
+class PrixCalculator {} // Preisberechnung
 ```
 
 ### Dependency Inversion Principle (DIP)
-✅ Dépendre d'interfaces, pas d'implémentations
+✅ Von Interfaces abhängen, nicht von Implementierungen
 
 ```php
 // Interface (domain)
@@ -496,14 +496,14 @@ interface ReservationRepositoryInterface {
     public function save(Reservation $reservation): void;
 }
 
-// Service dépend de l'interface
+// Der Service hängt vom Interface ab
 class ReservationService {
     public function __construct(
-        private ReservationRepositoryInterface $repository // Interface, pas implémentation
+        private ReservationRepositoryInterface $repository // Interface, keine Implementierung
     ) {}
 }
 
-// Implémentation (infrastructure)
+// Implementierung (infrastructure)
 class DoctrineReservationRepository implements ReservationRepositoryInterface {
     public function save(Reservation $reservation): void {
         // Doctrine ORM
@@ -513,15 +513,15 @@ class DoctrineReservationRepository implements ReservationRepositoryInterface {
 
 ---
 
-## Checklist Service
+## Checkliste Service
 
-- [ ] Classe `final readonly`
-- [ ] Constructor injection uniquement
-- [ ] Une seule responsabilité (SRP)
-- [ ] Pas de logique métier dans le constructeur
-- [ ] Méthodes publiques documentées (PHPDoc)
-- [ ] Gestion des exceptions métier
-- [ ] Logging des opérations importantes
-- [ ] Transactions pour garantir la cohérence
-- [ ] Tests unitaires + intégration (>80% coverage)
-- [ ] Dépendances injectées via interfaces (DIP)
+- [ ] Klasse `final readonly`
+- [ ] Ausschließlich Constructor Injection
+- [ ] Nur eine Verantwortlichkeit (SRP)
+- [ ] Keine Fachlogik im Konstruktor
+- [ ] Öffentliche Methoden dokumentiert (PHPDoc)
+- [ ] Behandlung fachlicher Exceptions
+- [ ] Logging wichtiger Operationen
+- [ ] Transaktionen zur Sicherstellung der Konsistenz
+- [ ] Unit- und Integrationstests (>80 % Coverage)
+- [ ] Abhängigkeiten über Interfaces injiziert (DIP)

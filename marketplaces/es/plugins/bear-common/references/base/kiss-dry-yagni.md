@@ -1,8 +1,8 @@
 # Principios KISS, DRY, YAGNI
 
-## Vision general
+## Visión general
 
-Los principios **KISS** (Keep It Simple, Stupid), **DRY** (Don't Repeat Yourself) y **YAGNI** (You Aren't Gonna Need It) son **obligatorios** para mantener un codigo simple, mantenible y evolutivo.
+Los principios **KISS** (Keep It Simple, Stupid), **DRY** (Don't Repeat Yourself) y **YAGNI** (You Aren't Gonna Need It) son **obligatorios** para mantener un código simple, mantenible y evolutivo.
 
 > **Referencias:**
 > - `04-solid-principles.md` - Principios SOLID complementarios
@@ -15,38 +15,38 @@ Los principios **KISS** (Keep It Simple, Stupid), **DRY** (Don't Repeat Yourself
 2. [DRY - Don't Repeat Yourself](#dry---dont-repeat-yourself)
 3. [YAGNI - You Aren't Gonna Need It](#yagni---you-arent-gonna-need-it)
 4. [Anti-patterns comunes](#anti-patterns-comunes)
-5. [Checklist de validacion](#checklist-de-validacion)
+5. [Checklist de validación](#checklist-de-validación)
 
 ---
 
 ## KISS - Keep It Simple, Stupid
 
-### Definicion
+### Definición
 
-**La simplicidad debe ser un objetivo clave del diseno. La complejidad debe evitarse.**
+**La simplicidad debe ser un objetivo clave del diseño. La complejidad debe evitarse.**
 
-El codigo mas simple es a menudo el mejor codigo.
+El código mas simple es a menudo el mejor código.
 
 ### Reglas KISS
 
-1. **Metodos cortos:** Objetivo < 10 lineas, limite maximo 20 lineas por metodo
-2. **Complejidad ciclomatica:** Maximo 10 por metodo (complejidad cognitiva: objetivo < 7, límite 10)
-3. **Profundidad de indentacion:** Maximo 3 niveles
-4. **Parametros:** Maximo 4 parametros por metodo
-5. **Clases:** Maximo 200 lineas por clase
+1. **Métodos cortos:** Objetivo < 10 lineas, limite máximo 20 lineas por método
+2. **Complejidad ciclomática:** Máximo 10 por método (complejidad cognitiva: objetivo < 7, límite 10)
+3. **Profundidad de indentacion:** Máximo 3 niveles
+4. **Parámetros:** Máximo 4 parámetros por método
+5. **Clases:** Máximo 200 lineas por clase
 
-### Signos de violacion
+### Signos de violación
 
-- Metodos de mas de 20 lineas
+- Métodos de mas de 20 lineas
 - Niveles de anidamiento profundos (> 3)
-- Comentarios explicando lo que hace el codigo
-- Dificultad para nombrar una funcion (hace demasiadas cosas)
+- Comentarios explicando lo que hace el código
+- Dificultad para nombrar una función (hace demasiadas cosas)
 - Tests complejos con mucho setup
 
-### Aplicacion
+### Aplicación
 
 ```
-❌ MALO - Codigo complejo
+❌ MALO - Código complejo
 ┌─────────────────────────────────────────────┐
 │ calculatePrice(order):                      │
 │   total = 0                                 │
@@ -64,7 +64,7 @@ El codigo mas simple es a menudo el mejor codigo.
 │   return total                              │
 └─────────────────────────────────────────────┘
 
-✅ BUENO - Codigo descompuesto y simple
+✅ BUENO - Código descompuesto y simple
 ┌─────────────────────────────────────────────┐
 │ PricingService:                             │
 │   calculateTotal(order):                    │
@@ -85,10 +85,10 @@ El codigo mas simple es a menudo el mejor codigo.
 
 ### Reglas de simplicidad
 
-1. **Un solo return por metodo** (excepto early returns para validacion)
+1. **Un solo return por método** (excepto early returns para validación)
 2. **Sin else** cuando sea posible (early returns, guard clauses)
 3. **Nombrado explicito** (sin necesidad de comentarios)
-4. **Composicion > Herencia**
+4. **Composición > Herencia**
 5. **Inmutabilidad por defecto**
 
 ### Early Returns (Guard Clauses)
@@ -99,7 +99,7 @@ function process(user):
   if user != null:
     if user.isActive:
       if user.hasPermission:
-        // logica de negocio
+        // lógica de negocio
       else:
         throw NoPermission
     else:
@@ -118,32 +118,32 @@ function process(user):
   if not user.hasPermission:
     throw NoPermission
 
-  // logica de negocio (sin indentacion)
+  // lógica de negocio (sin indentacion)
 ```
 
 ---
 
 ## DRY - Don't Repeat Yourself
 
-### Definicion
+### Definición
 
-**Cada conocimiento debe tener una representacion unica, no ambigua y con autoridad en el sistema.**
+**Cada conocimiento debe tener una representación única, no ambigua y con autoridad en el sistema.**
 
-No dupliques la logica de negocio, las reglas de validacion ni los algoritmos.
+No dupliques la lógica de negocio, las reglas de validación ni los algoritmos.
 
-### Tipos de duplicacion a evitar
+### Tipos de duplicación a evitar
 
-| Tipo | Descripcion | Solucion |
+| Tipo | Descripción | Solución |
 |------|-------------|----------|
-| **Logica** | Mismo codigo en varios lugares | Extraer en una funcion/clase |
+| **Lógica** | Mismo código en varios lugares | Extraer en una funcion/clase |
 | **Conocimiento** | Mismas reglas de negocio redefinidas | Value Objects, Domain Services |
 | **Estructural** | Mismos patrones repetidos | Abstracciones, Templates |
-| **Documentacion** | Misma info en varios formatos | Single Source of Truth |
+| **Documentación** | Misma info en varios formatos | Single Source of Truth |
 
-### Aplicacion
+### Aplicación
 
 ```
-❌ MALO - Validacion duplicada
+❌ MALO - Validación duplicada
 ┌─────────────────────────────────────────────┐
 │ // En el Controller                         │
 │ if not isValidEmail(email):                 │
@@ -159,7 +159,7 @@ No dupliques la logica de negocio, las reglas de validacion ni los algoritmos.
 │ // 3 lugares con la misma regla!            │
 └─────────────────────────────────────────────┘
 
-✅ BUENO - Validacion centralizada (Value Object)
+✅ BUENO - Validación centralizada (Value Object)
 ┌─────────────────────────────────────────────┐
 │ class Email:                                │
 │   constructor(value):                       │
@@ -178,7 +178,7 @@ No dupliques la logica de negocio, las reglas de validacion ni los algoritmos.
 
 ### Regla de 3
 
-> **No abstraer antes de haber visto el patron 3 veces.**
+> **No abstraer antes de haber visto el patrón 3 veces.**
 
 ```
 // Visto 1 vez → copiar
@@ -188,36 +188,36 @@ No dupliques la logica de negocio, las reglas de validacion ni los algoritmos.
 
 ### DRY vs WET (Write Everything Twice)
 
-**Duplicacion aceptable:**
+**Duplicación aceptable:**
 - Estructura similar pero tipos diferentes (type safety)
-- Codigo de test (claridad > DRY)
-- Configuracion por entorno
+- Código de test (claridad > DRY)
+- Configuración por entorno
 
-**Duplicacion a evitar:**
+**Duplicación a evitar:**
 - Reglas de negocio
-- Validacion
+- Validación
 - Algoritmos
-- Calculos
+- Cálculos
 
 ---
 
 ## YAGNI - You Aren't Gonna Need It
 
-### Definicion
+### Definición
 
 **No implementes una funcionalidad hasta que sea necesaria.**
 
-No codifiques para necesidades hipoteticas futuras.
+No codifiques para necesidades hipotéticas futuras.
 
-### Signos de violacion
+### Signos de violación
 
-- Codigo "por si acaso"
+- Código "por si acaso"
 - Abstracciones prematuras
 - Funcionalidades no solicitadas
 - Soporte de casos que aun no existen
 - Over-engineering
 
-### Aplicacion
+### Aplicación
 
 ```
 ❌ MALO - Over-engineering
@@ -243,7 +243,7 @@ No codifiques para necesidades hipoteticas futuras.
 │ CsvExporter:                                │
 │   export(data, filename):                   │
 │     // Implementa UNICAMENTE CSV            │
-│     // (el unico formato requerido)         │
+│     // (el único formato requerido)         │
 │                                             │
 │ // Si se necesita en el futuro: nueva clase │
 │ // Sin modificar lo existente (OCP)         │
@@ -252,18 +252,18 @@ No codifiques para necesidades hipoteticas futuras.
 
 ### Checklist YAGNI
 
-Antes de agregar una funcionalidad, preguntate:
+Antes de agregar una funcionalidad, pregúntate:
 
 - [ ] **Es requerido AHORA?** (en el ticket actual)
 - [ ] **Tiene test?** (test existente que falla)
 - [ ] **Esta en el MVP?** (scope definido)
-- [ ] **El cliente lo ha solicitado explicitamente?**
+- [ ] **El cliente lo ha solicitado explícitamente?**
 
 Si **NO** a alguna de estas preguntas → **YAGNI: No implementar**
 
 ### YAGNI vs Extensibilidad
 
-**Buen equilibrio:** Codigo simple PERO extensible
+**Buen equilibrio:** Código simple PERO extensible
 
 ```
 ✅ Primero una clase concreta
@@ -297,7 +297,7 @@ class Repository:
     // ... complejidad innecesaria
 
 ✅ BUENO
-// Implementacion simple primero
+// Implementación simple primero
 class Repository:
   find(id):
     return database.find(id)
@@ -323,14 +323,14 @@ class EmailNotifier:
 ### 3. Speculative Generality
 
 ```
-❌ MALO - Framework interno generico
+❌ MALO - Framework interno genérico
 abstract class AbstractEntityManager
   abstract getEntityClass()
   findAll()
   findById()
   save()
   delete()
-  // ... 50 metodos genericos
+  // ... 50 métodos genéricos
 
 class UserManager extends AbstractEntityManager
   // ... para UN caso de uso
@@ -361,45 +361,45 @@ class ConcreteRepository         // Infrastructure
 
 ---
 
-## Checklist de validacion
+## Checklist de validación
 
 ### Antes de cada commit
 
 #### KISS
-- [ ] Metodos < 10 lineas (limite 20)
+- [ ] Métodos < 10 lineas (limite 20)
 - [ ] Complejidad cognitiva < 10 (métrica principal)
-- [ ] Complejidad ciclomatica < 10
+- [ ] Complejidad ciclomática < 10
 - [ ] Indentacion max 3 niveles
-- [ ] Parametros max 4 por metodo
+- [ ] Parámetros max 4 por método
 - [ ] Sin else anidados (early returns)
 - [ ] Nombrado explicito (sin comentarios necesarios)
 
 #### DRY
 - [ ] Sin código duplicado 3 veces o más (regla de 3)
-- [ ] Validacion centralizada (Value Objects)
+- [ ] Validación centralizada (Value Objects)
 - [ ] Reglas de negocio en un solo lugar
-- [ ] Sin duplicacion de conocimiento
+- [ ] Sin duplicación de conocimiento
 
 #### YAGNI
-- [ ] Funcionalidad solicitada explicitamente
+- [ ] Funcionalidad solicitada explícitamente
 - [ ] Test que falla existe
 - [ ] Dentro del scope del ticket actual
-- [ ] Sin codigo "por si acaso"
-- [ ] Sin abstraccion prematura
+- [ ] Sin código "por si acaso"
+- [ ] Sin abstracción prematura
 
-### Metricas objetivo
+### Métricas objetivo
 
-| Metrica | Objetivo | Limite |
+| Métrica | Objetivo | Limite |
 |---------|----------|--------|
-| Lineas por metodo | < 10 | < 20 |
-| Complejidad ciclomatica | < 5 | < 10 |
+| Lineas por método | < 10 | < 20 |
+| Complejidad ciclomática | < 5 | < 10 |
 | Complejidad cognitiva | < 7 | < 10 |
 | Lineas por clase | < 150 | < 200 |
-| Duplicacion | 0% | < 3% |
+| Duplicación | 0% | < 3% |
 | Cobertura de tests | > 80% | ≥ 80% |
 | Dependencias por clase | < 5 | < 7 |
 
-> Los umbrales de Cognitive Complexity (SonarQube S3776) < 7 / < 10 son una eleccion interna, deliberadamente mas estricta que el valor por defecto de Sonar (15 por funcion); relajarlos si el contexto del equipo lo requiere. Para C, C++ y Objective-C, el valor por defecto de Sonar es 25 ([fuente](https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103)).
+> Los umbrales de Cognitive Complexity (SonarQube S3776) < 7 / < 10 son una elección interna, deliberadamente mas estricta que el valor por defecto de Sonar (15 por función); relajarlos si el contexto del equipo lo requiere. Para C, C++ y Objective-C, el valor por defecto de Sonar es 25 ([fuente](https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103)).
 
 ---
 
@@ -413,6 +413,6 @@ class ConcreteRepository         // Infrastructure
 
 ---
 
-**Fecha de ultima actualizacion:** 2026-12
-**Version:** 1.1.0
+**Fecha de ultima actualización:** 2026-12
+**Versión:** 1.1.0
 **Autor:** The Bearded Bear

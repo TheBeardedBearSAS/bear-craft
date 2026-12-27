@@ -12,9 +12,9 @@ arguments:
 
 # /bear-workflow:init
 
-## Mision
+## Misión
 
-Analizar el contexto actual del proyecto y recomendar el flujo de trabajo de desarrollo optimo. Inicializar el seguimiento del flujo de trabajo y guiar al usuario a traves de las fases apropiadas.
+Analizar el contexto actual del proyecto y recomendar el flujo de trabajo de desarrollo optimo. Inicializar el seguimiento del flujo de trabajo y guiar al usuario a través de las fases apropiadas.
 
 ## Flujo de trabajo
 
@@ -32,16 +32,16 @@ Analizar el contexto actual del proyecto y recomendar el flujo de trabajo de des
 
 1. **Estructura del proyecto**
    - Verificar directorio `.claude/`
-   - Detectar stack tecnologico desde archivos
+   - Detectar stack tecnológico desde archivos
    - Identificar framework (Symfony, Flutter, React, etc.)
 
-2. **Documentacion existente**
+2. **Documentación existente**
    - `project-management/prd.md` - Existe PRD?
    - `project-management/tech-spec.md` - Existe Tech Spec?
    - `project-management/backlog/` - Existe Backlog?
-   - `README.md` - Descripcion del proyecto
+   - `README.md` - Descripción del proyecto
 
-3. **Tamano del codebase**
+3. **Tamaño del codebase**
    - Contar archivos fuente
    - Estimar complejidad
    - Identificar componentes/modulos
@@ -51,9 +51,9 @@ Analizar el contexto actual del proyecto y recomendar el flujo de trabajo de des
    - Commits recientes
    - Cambios pendientes
 
-### Paso 2: Evaluacion de complejidad
+### Paso 2: Evaluación de complejidad
 
-**Matriz de puntuacion:**
+**Matriz de puntuación:**
 
 | Factor | Quick (1) | Standard (2) | Enterprise (3) |
 |--------|-----------|--------------|----------------|
@@ -64,23 +64,23 @@ Analizar el contexto actual del proyecto y recomendar el flujo de trabajo de des
 | Equipos involucrados | 1 | 1 | 2+ |
 | Implicaciones de seguridad | Bajo | Medio | Alto |
 
-**Calcular puntuacion:**
-- Puntuacion 6-8: Quick Flow
-- Puntuacion 9-14: Standard
-- Puntuacion 15+: Enterprise
+**Calcular puntuación:**
+- Puntuación 6-8: Quick Flow
+- Puntuación 9-14: Standard
+- Puntuación 15+: Enterprise
 
-### Paso 3: Recomendacion de track
+### Paso 3: Recomendación de track
 
 ```
 ╔══════════════════════════════════════════════════════════╗
-║               ANALISIS DEL PROYECTO COMPLETADO            ║
+║               ANÁLISIS DEL PROYECTO COMPLETADO            ║
 ╠══════════════════════════════════════════════════════════╣
 ║ Proyecto: mi-aplicacion                                   ║
 ║ Stack: Symfony 7.x + React 18                             ║
 ║ Estado: Proyecto existente con backlog                    ║
 ╠══════════════════════════════════════════════════════════╣
 ║                                                           ║
-║ EVALUACION DE COMPLEJIDAD:                                ║
+║ EVALUACIÓN DE COMPLEJIDAD:                                ║
 ║ ├── Archivos impactados:    ~25        [Standard]         ║
 ║ ├── Nuevas entidades:       2          [Standard]         ║
 ║ ├── Integraciones:          1 (Stripe) [Standard]         ║
@@ -92,9 +92,9 @@ Analizar el contexto actual del proyecto y recomendar el flujo de trabajo de des
 ║ TRACK RECOMENDADO: STANDARD                               ║
 ║ ═══════════════════════════════════════════════════════  ║
 ║                                                           ║
-║ Justificacion:                                            ║
-║ • Alcance de la feature requiere planificacion (8 stories)║
-║ • Integracion externa necesita diseno tecnico             ║
+║ Justificación:                                            ║
+║ • Alcance de la feature requiere planificación (8 stories)║
+║ • Integración externa necesita diseño técnico             ║
 ║ • Implicaciones de seguridad requieren arquitectura       ║
 ║   cuidadosa                                               ║
 ║ • Un solo equipo puede gestionar sin proceso enterprise   ║
@@ -103,9 +103,9 @@ Analizar el contexto actual del proyecto y recomendar el flujo de trabajo de des
 ╚══════════════════════════════════════════════════════════╝
 ```
 
-### Paso 4: Planificacion de fases
+### Paso 4: Planificación de fases
 
-Segun el track, mostrar el flujo de trabajo:
+Según el track, mostrar el flujo de trabajo:
 
 **Quick Flow:**
 ```
@@ -114,10 +114,10 @@ Segun el track, mostrar el flujo de trabajo:
 ╠══════════════════════════════════════════════════════════╣
 ║                                                           ║
 ║  ┌──────────────────┐                                     ║
-║  │  IMPLEMENTACION  │ ← Comenzar aqui                     ║
+║  │  IMPLEMENTACIÓN  │ ← Comenzar aquí                     ║
 ║  └──────────────────┘                                     ║
 ║                                                           ║
-║ No requiere documentacion. Directo a programar.           ║
+║ No requiere documentación. Directo a programar.           ║
 ║                                                           ║
 ║ Comandos:                                                 ║
 ║ • /bear-qa:tdd    - Corregir con TDD               ║
@@ -133,19 +133,19 @@ Segun el track, mostrar el flujo de trabajo:
 ╠══════════════════════════════════════════════════════════╣
 ║                                                           ║
 ║  ┌──────────────┐  ┌──────────┐  ┌──────────────┐        ║
-║  │PLANIFICACION │→ │  DISENO  │→ │IMPLEMENTACION│        ║
+║  │PLANIFICACIÓN │→ │  DISEÑO  │→ │IMPLEMENTACIÓN│        ║
 ║  └──────────────┘  └──────────┘  └──────────────┘        ║
 ║       ↑                                                   ║
-║   Comenzar aqui                                           ║
+║   Comenzar aquí                                           ║
 ║                                                           ║
-║ Fase 1 - Planificacion:                                   ║
+║ Fase 1 - Planificación:                                   ║
 ║ • /bear-workflow:plan --only=prd    - Crear/actualizar PRD         ║
 ║ • /bear-workflow:plan --only=backlog - Crear user stories          ║
 ║                                                           ║
-║ Fase 2 - Diseno:                                          ║
-║ • /bear-workflow:design - Diseno tecnico            ║
+║ Fase 2 - Diseño:                                          ║
+║ • /bear-workflow:design - Diseño técnico            ║
 ║                                                           ║
-║ Fase 3 - Implementacion:                                  ║
+║ Fase 3 - Implementación:                                  ║
 ║ • /bear-workflow:start N      - Preparar sprint        ║
 ║ • /bear-workflow:implement    - Desarrollo TDD/BDD     ║
 ║ • /bear-workflow:auto-sprint N - Sprint completo       ║
@@ -160,23 +160,23 @@ Segun el track, mostrar el flujo de trabajo:
 ╠══════════════════════════════════════════════════════════╣
 ║                                                           ║
 ║  ┌──────────┐ ┌──────────────┐ ┌────────┐ ┌────────────┐ ║
-║  │ ANALISIS │→│PLANIFICACION │→│ DISENO │→│IMPLEMENTAC.│ ║
+║  │ ANÁLISIS │→│PLANIFICACIÓN │→│ DISEÑO │→│IMPLEMENTAC.│ ║
 ║  └──────────┘ └──────────────┘ └────────┘ └────────────┘ ║
 ║       ↑                                                   ║
-║   Comenzar aqui                                           ║
+║   Comenzar aquí                                           ║
 ║                                                           ║
-║ Fase 1 - Analisis:                                        ║
-║ • /bear-workflow:plan --research        - Investigacion y exploracion  ║
+║ Fase 1 - Análisis:                                        ║
+║ • /bear-workflow:plan --research        - Investigación y exploración  ║
 ║                                                           ║
-║ Fase 2 - Planificacion:                                   ║
+║ Fase 2 - Planificación:                                   ║
 ║ • /bear-workflow:plan --only=prd    - PRD completo                 ║
 ║ • /bear-workflow:plan --only=backlog - Backlog completo            ║
 ║                                                           ║
-║ Fase 3 - Diseno:                                          ║
+║ Fase 3 - Diseño:                                          ║
 ║ • /bear-workflow:design - Tech spec completo        ║
 ║ • /bear-common:architecture-decision - ADRs                    ║
 ║                                                           ║
-║ Fase 4 - Implementacion:                                  ║
+║ Fase 4 - Implementación:                                  ║
 ║ • /bear-workflow:start N      - Preparar sprint        ║
 ║ • /bear-workflow:implement    - Desarrollo TDD/BDD     ║
 ║ • /bear-workflow:auto-sprint N - Sprint completo       ║
@@ -237,7 +237,7 @@ routing:
     rules: []
 ```
 
-### Paso 6: Indicar siguiente accion
+### Paso 6: Indicar siguiente acción
 
 ```
 ╔══════════════════════════════════════════════════════════╗
@@ -248,7 +248,7 @@ routing:
 ║ Estado del sprint: .bmad/sprint-status.yaml               ║
 ║                                                           ║
 ║ ─────────────────────────────────────────────────────────║
-║ SIGUIENTE PASO: Fase de planificacion                     ║
+║ SIGUIENTE PASO: Fase de planificación                     ║
 ║ ─────────────────────────────────────────────────────────║
 ║                                                           ║
 ║ Comenzar con: /bear-workflow:plan                              ║
@@ -271,7 +271,7 @@ routing:
 /bear-workflow:init --enterprise     # Forzar Enterprise
 
 # Proporcionar indicacion de alcance
-/bear-workflow:init bug              # Indicacion: es una correccion de bug
+/bear-workflow:init bug              # Indicacion: es una corrección de bug
 /bear-workflow:init feature          # Indicacion: nueva funcionalidad
 /bear-workflow:init platform         # Indicacion: trabajo de plataforma
 ```
@@ -279,10 +279,10 @@ routing:
 ## Comandos relacionados
 
 - `/bear-workflow:status` - Verificar progreso actual del flujo de trabajo
-- `/bear-workflow:plan` - Iniciar fase de planificacion
-- `/bear-workflow:design` - Iniciar fase de diseno
-- `/bear-workflow:implement` - Iniciar fase de implementacion
+- `/bear-workflow:plan` - Iniciar fase de planificación
+- `/bear-workflow:design` - Iniciar fase de diseño
+- `/bear-workflow:implement` - Iniciar fase de implementación
 - `/bear-workflow:auto-sprint` - Ejecutar un sprint completo de extremo a extremo (inicio → merge)
-- `/bear-workflow:plan --research` - Iniciar fase de analisis (solo Enterprise)
+- `/bear-workflow:plan --research` - Iniciar fase de análisis (solo Enterprise)
 
 > ¿No sabes qué camino seguir? Consulta la página de decisión: https://github.com/TheBeardedBearSAS/bear-craft/blob/main/docs/guides/es/11-which-path.md

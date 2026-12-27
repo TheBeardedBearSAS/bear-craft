@@ -1,20 +1,20 @@
-# Securite Python
+# Sécurité Python
 
-## Principes fondamentaux de securite
+## Principes fondamentaux de sécurité
 
 ### Defense en profondeur
 
-Appliquez plusieurs couches de securite :
+Appliquez plusieurs couches de sécurité :
 1. Validez cote client ET cote serveur
-2. Assainissez les donnees utilisateur
+2. Assainissez les données utilisateur
 3. Utilisez HTTPS partout
-4. Implementez la limitation de debit
+4. Implémentez la limitation de debit
 5. Appliquez le principe du moindre privilege
-6. Journalisez les evenements de securite
+6. Journalisez les événements de sécurité
 
 ## Validation des entrees
 
-### Pydantic pour la validation des donnees
+### Pydantic pour la validation des données
 
 ```python
 from pydantic import BaseModel, Field, EmailStr, SecretStr, field_validator
@@ -56,7 +56,7 @@ class SearchQuery(BaseModel):
     @field_validator("query")
     @classmethod
     def sanitize_query(cls, v: str) -> str:
-        # Supprimer les caracteres potentiellement dangereux
+        # Supprimer les caractères potentiellement dangereux
         return re.sub(r"[<>\"';]", "", v).strip()
 ```
 
@@ -71,7 +71,7 @@ app = FastAPI()
 @app.post("/users/", status_code=status.HTTP_201_CREATED)
 async def create_user(user: UserCreate) -> dict:
     """Creer un utilisateur avec des donnees validees."""
-    # Pydantic valide automatiquement l'entree
+    # Pydantic valide automatiquement l'entrée
     # Si la validation echoue, FastAPI retourne 422 Unprocessable Entity
 
     # Hacher le mot de passe avant stockage
@@ -83,14 +83,14 @@ async def create_user(user: UserCreate) -> dict:
 @app.get("/search/")
 async def search(query: SearchQuery = Depends()) -> dict:
     """Recherche avec requete validee et assainie."""
-    # query est deja validee et assainie
+    # query est déjà validée et assainie
     results = await perform_search(query.query, query.page, query.limit)
     return {"results": results}
 ```
 
 ## Prevention des injections SQL
 
-### Utiliser des requetes parametrees
+### Utiliser des requêtes paramétrées
 
 ```python
 # MAUVAIS - Vulnerable aux injections SQL
@@ -98,7 +98,7 @@ async def get_user_unsafe(user_id: str) -> dict:
     query = f"SELECT * FROM users WHERE id = '{user_id}'"  # DANGER !
     return await database.fetch_one(query)
 
-# BON - Utiliser des requetes parametrees
+# BON - Utiliser des requêtes paramétrées
 async def get_user_safe(user_id: str) -> dict:
     query = "SELECT * FROM users WHERE id = :user_id"
     return await database.fetch_one(query, {"user_id": user_id})
@@ -116,7 +116,7 @@ async def get_user_by_email(
     email: str
 ) -> User | None:
     """Requete securisee d'utilisateur par email avec ORM."""
-    # SQLAlchemy gere automatiquement le parametrage
+    # SQLAlchemy gere automatiquement le paramétrage
     stmt = select(User).where(User.email == email)
     result = await session.execute(stmt)
     return result.scalar_one_or_none()
@@ -128,7 +128,7 @@ async def search_users(
     limit: int = 20
 ) -> list[User]:
     """Recherche securisee avec ORM."""
-    # Securise : ilike gere l'echappement
+    # Sécurisé : ilike gere l'échappement
     stmt = (
         select(User)
         .where(User.username.ilike(f"%{search_term}%"))
@@ -217,7 +217,7 @@ def decode_token(token: str) -> TokenPayload:
         raise ValueError("Token invalide")
 ```
 
-### Dependance FastAPI pour l'authentification
+### Dépendance FastAPI pour l'authentification
 
 ```python
 from fastapi import Depends, HTTPException, status
@@ -276,7 +276,7 @@ from pydantic import SecretStr
 class Settings(BaseSettings):
     """Parametres d'application avec des valeurs par defaut securisees."""
 
-    # Base de donnees
+    # Base de données
     database_url: SecretStr
     database_pool_size: int = 5
 
@@ -285,7 +285,7 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
 
-    # Cles API
+    # Clés API
     api_key: SecretStr
 
     # Services externes
@@ -300,7 +300,7 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
-# Acceder aux secrets en toute securite
+# Accéder aux secrets en toute sécurité
 db_url = settings.database_url.get_secret_value()
 ```
 
@@ -350,7 +350,7 @@ async def login(request: Request, credentials: LoginCredentials) -> dict:
 
 
 @app.get("/api/search/")
-@limiter.limit("100/minute")  # 100 requetes par minute
+@limiter.limit("100/minute")  # 100 requêtes par minute
 async def search(request: Request, q: str) -> dict:
     """Recherche avec limitation de debit."""
     return await perform_search(q)
@@ -378,7 +378,7 @@ app.add_middleware(
 )
 ```
 
-## En-tetes de securite
+## En-tetes de sécurité
 
 ```python
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -392,7 +392,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next) -> Response:
         response = await call_next(request)
 
-        # En-tetes de securite — X-XSS-Protection est deprecie, s'appuyer sur CSP Level 3
+        # En-tetes de sécurité — X-XSS-Protection est deprecie, s'appuyer sur CSP Level 3
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Strict-Transport-Security"] = (
@@ -415,7 +415,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 app.add_middleware(SecurityHeadersMiddleware)
 ```
 
-## Journalisation securisee
+## Journalisation sécurisée
 
 ```python
 import logging
@@ -460,13 +460,13 @@ def log_login_attempt(email: str, success: bool) -> None:
     # Le mot de passe n'est jamais journalise !
 ```
 
-## Securite des telechargements de fichiers
+## Sécurité des téléchargements de fichiers
 
 ```python
 from fastapi import UploadFile, HTTPException
 from pathlib import Path
 import hashlib
-import magic  # Bibliotheque python-magic
+import magic  # Bibliothèque python-magic
 
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".pdf"}
 ALLOWED_MIME_TYPES = {
@@ -481,7 +481,7 @@ MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 Mo
 async def validate_upload(file: UploadFile) -> bytes:
     """Valider le fichier telecharge pour la securite."""
 
-    # Verifier l'extension du fichier
+    # Vérifier l'extension du fichier
     ext = Path(file.filename or "").suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
         raise HTTPException(
@@ -492,7 +492,7 @@ async def validate_upload(file: UploadFile) -> bytes:
     # Lire le contenu du fichier
     content = await file.read()
 
-    # Verifier la taille du fichier
+    # Vérifier la taille du fichier
     if len(content) > MAX_FILE_SIZE:
         raise HTTPException(
             status_code=400,
@@ -517,9 +517,9 @@ def generate_safe_filename(original_filename: str, content: bytes) -> str:
     return f"{content_hash}{ext}"
 ```
 
-## Securite des dependances
+## Sécurité des dépendances
 
-### Audits reguliers
+### Audits réguliers
 
 ```bash
 # Audit avec pip-audit
@@ -530,14 +530,14 @@ pip-audit
 pip install safety
 safety scan  # compte requis
 
-# Mettre a jour les paquets vulnerables
+# Mettre a jour les paquets vulnérables
 pip-audit --fix
 ```
 
-### Epinglage des versions
+### Épinglage des versions
 
 ```toml
-# pyproject.toml - Epingler les versions pour la securite
+# pyproject.toml - Épingler les versions pour la sécurité
 [project]
 dependencies = [
     "fastapi>=0.168.0,<1.0.0",
@@ -566,20 +566,20 @@ updates:
       - "security"
 ```
 
-## Liste de verification de securite
+## Liste de vérification de sécurité
 
 ### Avant chaque release
 
-- [ ] Auditer les dependances (`pip-audit`, `safety scan`)
+- [ ] Auditer les dépendances (`pip-audit`, `safety scan`)
 - [ ] Pas de secrets codes en dur dans le code
-- [ ] Tous les endpoints ont une authentification appropriee
-- [ ] Validation des entrees sur toutes les donnees utilisateur
-- [ ] Protection contre les injections SQL (ORM ou requetes parametrees)
+- [ ] Tous les endpoints ont une authentification appropriée
+- [ ] Validation des entrees sur toutes les données utilisateur
+- [ ] Protection contre les injections SQL (ORM ou requêtes paramétrées)
 - [ ] Limitation de debit sur les endpoints sensibles
 - [ ] CORS correctement configure
-- [ ] En-tetes de securite definis
-- [ ] Journalisation securisee (pas de donnees sensibles)
-- [ ] Telechargements de fichiers valides
+- [ ] En-tetes de sécurité définis
+- [ ] Journalisation sécurisée (pas de données sensibles)
+- [ ] Téléchargements de fichiers valides
 - [ ] HTTPS impose
 - [ ] Secrets dans les variables d'environnement
 
@@ -587,25 +587,25 @@ updates:
 
 > Liste faisant autorité : voir `.claude/rules/11-security.md`.
 
-1. **Controle d'acces defaillant** (incl. SSRF) : refus par defaut, verifier les permissions a chaque requete
-2. **Defaillances cryptographiques** : TLS 1.3, Argon2id pour les mots de passe, secrets dans vault
-3. **Injection** : Utiliser les ORMs, requetes parametrees, valider toutes les entrees
-4. **Conception non securisee** : modelisation des menaces, defense en profondeur, rate limiting
-5. **Mauvaise configuration de securite** : valeurs par defaut securisees, en-tetes de securite
-6. **Defaillances de la chaine d'approvisionnement logiciel** *(nouveau 2025)* : SLSA 1.0, SBOM, Sigstore, `pip-audit`
+1. **Controle d'accès défaillant** (incl. SSRF) : refus par défaut, vérifier les permissions a chaque requête
+2. **Défaillances cryptographiques** : TLS 1.3, Argon2id pour les mots de passe, secrets dans vault
+3. **Injection** : Utiliser les ORMs, requêtes paramétrées, valider toutes les entrees
+4. **Conception non sécurisée** : modélisation des menaces, defense en profondeur, rate limiting
+5. **Mauvaise configuration de sécurité** : valeurs par défaut sécurisées, en-tetes de sécurité
+6. **Défaillances de la chaîne d'approvisionnement logiciel** *(nouveau 2025)* : SLSA 1.0, SBOM, Sigstore, `pip-audit`
 7. **Mauvaise gestion des conditions exceptionnelles** *(nouveau 2025)* : journaliser les erreurs, ne jamais exposer la stack trace en prod
-8. **Defaillances d'authentification** : MFA, protection brute-force, invalider les sessions a la deconnexion
-9. **Defaillances de journalisation et de surveillance** : centraliser les logs, alertes sur anomalies, retention >= 1 an
-10. **Composants vulnerables et obsoletes** : Dependabot/Renovate, `pip-audit`, Trivy
+8. **Défaillances d'authentification** : MFA, protection brute-force, invalider les sessions a la déconnexion
+9. **Défaillances de journalisation et de surveillance** : centraliser les logs, alertes sur anomalies, retention >= 1 an
+10. **Composants vulnérables et obsoletes** : Dependabot/Renovate, `pip-audit`, Trivy
 
 ## Conclusion
 
-La securite en Python necessite :
+La sécurité en Python nécessite :
 
 1. **Validation** : Validation stricte des entrees avec Pydantic
-2. **Authentification** : Hachage securise des mots de passe, gestion JWT
-3. **Autorisation** : Controle d'acces base sur les roles
+2. **Authentification** : Hachage sécurisé des mots de passe, gestion JWT
+3. **Autorisation** : Controle d'accès base sur les roles
 4. **Protection** : Prevention des injections SQL, XSS
-5. **Surveillance** : Journalisation securisee, audits reguliers
+5. **Surveillance** : Journalisation sécurisée, audits réguliers
 
-**Regle d'or** : NE JAMAIS faire confiance aux entrees utilisateur. Toujours valider, assainir et securiser.
+**Règle d'or** : NE JAMAIS faire confiance aux entrees utilisateur. Toujours valider, assainir et sécuriser.

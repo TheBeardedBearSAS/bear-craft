@@ -4,9 +4,9 @@
 
 The Repository pattern:
 - Abstracts data access
-- Separates domain from infrastructure
-- Allows changing DB without affecting domain
-- Facilitates testing (mocks)
+- Separates the domain from the infrastructure
+- Allows changing the DB without affecting the domain
+- Makes testing easier (mocks)
 
 ## Structure
 
@@ -18,7 +18,7 @@ The Repository pattern:
 
 ```python
 # src/myproject/domain/repositories/[entity]_repository.py
-"""Interface for [Entity] repository."""
+"""Repository interface for [Entity]."""
 
 from typing import Protocol
 from uuid import UUID
@@ -28,47 +28,47 @@ from myproject.domain.entities.[entity] import [Entity]
 
 class [Entity]Repository(Protocol):
     """
-    Port (interface) for [Entity] repository.
+    Port (interface) for the [Entity] repository.
 
-    The domain defines the contract, infrastructure provides implementation.
+    The domain defines the contract, the infrastructure provides the implementation.
     Uses Protocol (PEP 544) for structural subtyping.
 
-    This interface defines all persistence operations
-    for [Entity] entity.
+    This interface defines all the persistence operations
+    for the [Entity] entity.
     """
 
     def save(self, entity: [Entity]) -> [Entity]:
         """
-        Save a [entity].
+        Saves a [entity].
 
-        Creates new [entity] or updates existing one.
+        Creates a new [entity] or updates an existing one.
 
         Args:
             entity: The [entity] to save
 
         Returns:
-            Saved [entity] (with generated ID if new)
+            The saved [entity] (with a generated ID if new)
 
         Raises:
-            RepositoryError: If save fails
+            RepositoryError: If saving fails
         """
         ...
 
     def find_by_id(self, entity_id: UUID) -> [Entity] | None:
         """
-        Find [entity] by ID.
+        Finds a [entity] by ID.
 
         Args:
             entity_id: The [entity] ID
 
         Returns:
-            Found [entity] or None if not found
+            The [entity] found, or None
         """
         ...
 
     def find_all(self) -> list[[Entity]]:
         """
-        Retrieve all [entities].
+        Retrieves all [entities].
 
         Returns:
             List of all [entities]
@@ -77,44 +77,452 @@ class [Entity]Repository(Protocol):
 
     def delete(self, entity_id: UUID) -> None:
         """
-        Delete [entity].
+        Deletes a [entity].
 
         Args:
-            entity_id: The [entity] ID to delete
+            entity_id: The ID of the [entity] to delete
 
         Raises:
             RepositoryError: If deletion fails
-            [Entity]NotFoundError: If [entity] doesn't exist
+            [Entity]NotFoundError: If the [entity] does not exist
+        """
+        ...
+
+    # Specific lookup methods
+    def find_by_[attribute](self, [attribute]: Type) -> [Entity] | None:
+        """
+        Finds a [entity] by [attribute].
+
+        Args:
+            [attribute]: The value of [attribute]
+
+        Returns:
+            The [entity] found, or None
+        """
+        ...
+
+    def find_all_by_[criteria](self, [criteria]: Type) -> list[[Entity]]:
+        """
+        Finds all [entities] matching [criteria].
+
+        Args:
+            [criteria]: The search criterion
+
+        Returns:
+            List of the [entities] found
+        """
+        ...
+
+    def exists_with_[attribute](self, [attribute]: Type) -> bool:
+        """
+        Checks whether a [entity] exists with [attribute].
+
+        Args:
+            [attribute]: The value of [attribute]
+
+        Returns:
+            True if a [entity] exists
+        """
+        ...
+
+    def count(self) -> int:
+        """
+        Counts the total number of [entities].
+
+        Returns:
+            The number of [entities]
         """
         ...
 ```
 
 ## Template: Implementation (Infrastructure)
 
-[Complete repository implementation with SQLAlchemy]
+```python
+# src/myproject/infrastructure/database/repositories/[entity]_repository_impl.py
+"""[Entity] repository implementation with SQLAlchemy."""
+
+from uuid import UUID
+
+from sqlalchemy.orm import Session
+from sqlalchemy.exc import SQLAlchemyError
+
+from myproject.domain.entities.[entity] import [Entity]
+from myproject.domain.repositories.[entity]_repository import [Entity]Repository
+from myproject.infrastructure.database.models.[entity]_model import [Entity]Model
+from myproject.infrastructure.database.exceptions import (
+    RepositoryError,
+    [Entity]NotFoundError
+)
+
+
+class [Entity]RepositoryImpl:
+    """
+    SQLAlchemy implementation of [Entity]Repository.
+
+    This class adapts the domain interface to the SQLAlchemy ORM model.
+    It handles:
+    - Entity <-> ORM Model conversion
+    - DB transactions
+    - Error handling
+    """
+
+    def __init__(self, session: Session) -> None:
+        """
+        Initializes the repository.
+
+        Args:
+            session: SQLAlchemy session
+        """
+        self._session = session
+
+    def save(self, entity: [Entity]) -> [Entity]:
+        """
+        Saves a [entity].
+
+        Args:
+            entity: The [entity] to save
+
+        Returns:
+            The saved [entity]
+
+        Raises:
+            RepositoryError: If saving fails
+        """
+        try:
+            # Convert domain entity -> ORM model
+            model = self._to_model(entity)
+
+            # Merge (insert or update depending on whether the ID exists)
+            self._session.merge(model)
+            self._session.commit()
+
+            # Refresh to get the values generated by the DB
+            self._session.refresh(model)
+
+            # Convert ORM model -> domain entity
+            return self._to_entity(model)
+
+        except SQLAlchemyError as e:
+            self._session.rollback()
+            raise RepositoryError(f"Failed to save [entity]: {e}") from e
+
+    def find_by_id(self, entity_id: UUID) -> [Entity] | None:
+        """
+        Finds a [entity] by ID.
+
+        Args:
+            entity_id: The [entity] ID
+
+        Returns:
+            The [entity], or None
+        """
+        model = (
+            self._session.query([Entity]Model)
+            .filter([Entity]Model.id == entity_id)
+            .first()
+        )
+
+        return self._to_entity(model) if model else None
+
+    def find_all(self) -> list[[Entity]]:
+        """
+        Retrieves all [entities].
+
+        Returns:
+            List of [entities]
+        """
+        models = self._session.query([Entity]Model).all()
+        return [self._to_entity(model) for model in models]
+
+    def delete(self, entity_id: UUID) -> None:
+        """
+        Deletes a [entity].
+
+        Args:
+            entity_id: The [entity] ID
+
+        Raises:
+            RepositoryError: If deletion fails
+            [Entity]NotFoundError: If not found
+        """
+        try:
+            model = (
+                self._session.query([Entity]Model)
+                .filter([Entity]Model.id == entity_id)
+                .first()
+            )
+
+            if not model:
+                raise [Entity]NotFoundError(f"[Entity] {entity_id} not found")
+
+            self._session.delete(model)
+            self._session.commit()
+
+        except SQLAlchemyError as e:
+            self._session.rollback()
+            raise RepositoryError(f"Failed to delete [entity]: {e}") from e
+
+    def find_by_[attribute](self, [attribute]: Type) -> [Entity] | None:
+        """Finds by [attribute]."""
+        model = (
+            self._session.query([Entity]Model)
+            .filter([Entity]Model.[attribute] == [attribute])
+            .first()
+        )
+
+        return self._to_entity(model) if model else None
+
+    def find_all_by_[criteria](self, [criteria]: Type) -> list[[Entity]]:
+        """Finds all by [criteria]."""
+        models = (
+            self._session.query([Entity]Model)
+            .filter([Entity]Model.[criteria] == [criteria])
+            .all()
+        )
+
+        return [self._to_entity(model) for model in models]
+
+    def exists_with_[attribute](self, [attribute]: Type) -> bool:
+        """Checks existence by [attribute]."""
+        count = (
+            self._session.query([Entity]Model)
+            .filter([Entity]Model.[attribute] == [attribute])
+            .count()
+        )
+
+        return count > 0
+
+    def count(self) -> int:
+        """Counts the [entities]."""
+        return self._session.query([Entity]Model).count()
+
+    # Private conversion methods
+
+    def _to_entity(self, model: [Entity]Model) -> [Entity]:
+        """
+        Converts ORM model -> domain entity.
+
+        Args:
+            model: The ORM model
+
+        Returns:
+            The domain entity
+        """
+        return [Entity](
+            id=model.id,
+            [attribute]=model.[attribute],
+            # ... other attributes
+            created_at=model.created_at,
+            updated_at=model.updated_at
+        )
+
+    def _to_model(self, entity: [Entity]) -> [Entity]Model:
+        """
+        Converts domain entity -> ORM model.
+
+        Args:
+            entity: The domain entity
+
+        Returns:
+            The ORM model
+        """
+        return [Entity]Model(
+            id=entity.id,
+            [attribute]=entity.[attribute],
+            # ... other attributes
+            created_at=entity.created_at,
+            updated_at=entity.updated_at
+        )
+```
 
 ## Template: ORM Model
 
-[SQLAlchemy model with proper columns, indexes, timestamps]
+```python
+# src/myproject/infrastructure/database/models/[entity]_model.py
+"""ORM model for [Entity]."""
+
+from datetime import datetime, timezone
+from uuid import uuid4
+
+from sqlalchemy import Boolean, Column, DateTime, String, Integer, Text
+from sqlalchemy.dialects.postgresql import UUID
+
+from myproject.infrastructure.database.base import Base
+
+
+class [Entity]Model(Base):
+    """
+    SQLAlchemy ORM model for [Entity].
+
+    This model is kept separate from the domain entity to:
+    - Keep the ORM from polluting the domain
+    - Allow DB schemas that differ from the entity
+    - Make DB changes easier
+
+    Attributes:
+        id: Unique identifier
+        [attribute]: Description
+        created_at: Creation date
+        updated_at: Last update date
+    """
+
+    __tablename__ = "[entities]"  # Table name (plural)
+
+    # Primary Key
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid4)
+
+    # Attributes
+    [attribute] = Column(String(255), nullable=False)
+    [another_attribute] = Column(Integer, nullable=True)
+    [text_attribute] = Column(Text)
+    [boolean_attribute] = Column(Boolean, default=True, nullable=False)
+
+    # Timestamps
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at = Column(DateTime(timezone=True), onupdate=lambda: datetime.now(timezone.utc))
+
+    # Index for optimization
+    # __table_args__ = (
+    #     Index('ix_[entity]_[attribute]', '[attribute]'),
+    # )
+
+    def __repr__(self) -> str:
+        """String representation."""
+        return f"<[Entity]Model(id={self.id}, [attribute]={self.[attribute]})>"
+```
 
 ## Concrete Example: UserRepository
 
-[Complete working example with User entity]
+```python
+# domain/repositories/user_repository.py
+from typing import Protocol
+from uuid import UUID
+
+from myproject.domain.entities.user import User
+from myproject.domain.value_objects.email import Email
+
+
+class UserRepository(Protocol):
+    """Repository for User."""
+
+    def save(self, user: User) -> User: ...
+    def find_by_id(self, user_id: UUID) -> User | None: ...
+    def find_by_email(self, email: Email) -> User | None: ...
+    def exists_with_email(self, email: Email) -> bool: ...
+    def find_active_users(self) -> list[User]: ...
+    def delete(self, user_id: UUID) -> None: ...
+
+
+# infrastructure/database/repositories/user_repository_impl.py
+class UserRepositoryImpl:
+    """SQLAlchemy implementation of UserRepository."""
+
+    def __init__(self, session: Session):
+        self._session = session
+
+    def save(self, user: User) -> User:
+        model = UserModel(
+            id=user.id,
+            email=str(user.email),
+            name=user.name,
+            is_active=user.is_active,
+            created_at=user.created_at,
+            updated_at=user.updated_at
+        )
+        self._session.merge(model)
+        self._session.commit()
+        self._session.refresh(model)
+        return self._to_entity(model)
+
+    def find_by_email(self, email: Email) -> User | None:
+        model = (
+            self._session.query(UserModel)
+            .filter(UserModel.email == str(email))
+            .first()
+        )
+        return self._to_entity(model) if model else None
+
+    def find_active_users(self) -> list[User]:
+        models = (
+            self._session.query(UserModel)
+            .filter(UserModel.is_active == True)
+            .all()
+        )
+        return [self._to_entity(m) for m in models]
+
+    def _to_entity(self, model: UserModel) -> User:
+        return User(
+            id=model.id,
+            email=Email(model.email),
+            name=model.name,
+            is_active=model.is_active,
+            created_at=model.created_at,
+            updated_at=model.updated_at
+        )
+```
 
 ## Tests
 
-[Unit and integration test examples]
+```python
+# tests/unit/infrastructure/database/repositories/test_[entity]_repository.py
+import pytest
+from unittest.mock import Mock
+
+from myproject.infrastructure.database.repositories.[entity]_repository_impl import (
+    [Entity]RepositoryImpl
+)
+
+
+class Test[Entity]RepositoryImpl:
+    """Unit tests for [Entity]RepositoryImpl."""
+
+    @pytest.fixture
+    def mock_session(self):
+        """Mock of the SQLAlchemy session."""
+        return Mock()
+
+    @pytest.fixture
+    def repository(self, mock_session):
+        """Repository fixture."""
+        return [Entity]RepositoryImpl(mock_session)
+
+    # Unit tests with mocks
+
+
+# tests/integration/database/test_[entity]_repository.py
+class Test[Entity]RepositoryIntegration:
+    """Integration tests for [Entity]Repository with a real DB."""
+
+    def test_save_persists_to_database(self, repository, db_session):
+        """Test that save persists to the DB."""
+        # Arrange
+        entity = [Entity](...)
+
+        # Act
+        saved = repository.save(entity)
+
+        # Assert
+        db_session.commit()
+        found = repository.find_by_id(saved.id)
+        assert found is not None
+        assert found.[attribute] == entity.[attribute]
+
+    def test_find_by_attribute_returns_entity(self, repository):
+        """Test find_by_[attribute]."""
+        # Test with a real DB
+        pass
+```
 
 ## Checklist
 
 - [ ] Interface (Protocol) in domain/repositories/
 - [ ] Implementation in infrastructure/database/repositories/
 - [ ] ORM Model in infrastructure/database/models/
-- [ ] Base CRUD methods (save, find_by_id, find_all, delete)
-- [ ] Entity-specific search methods
+- [ ] Basic CRUD methods (save, find_by_id, find_all, delete)
+- [ ] Entity-specific lookup methods
 - [ ] Entity <-> model conversion in private methods
-- [ ] Error handling with try/catch
+- [ ] Error handling with try/except
 - [ ] Rollback on error
 - [ ] Unit tests with mocks
-- [ ] Integration tests with real DB
+- [ ] Integration tests with a real DB
 - [ ] Complete docstrings

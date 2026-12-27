@@ -2,12 +2,12 @@
 
 ## Introduction
 
-Stratégie multi-niveau pour gérer l'état dans React Native:
+Mehrstufige Strategie zur Zustandsverwaltung in React Native:
 1. **Server State**: React Query
-2. **Global Client State**: Zustand
-3. **Persistent Storage**: MMKV
+2. **Globaler Client State**: Zustand
+3. **Persistenter Speicher**: MMKV
 4. **URL State**: Expo Router
-5. **Local State**: useState
+5. **Lokaler State**: useState
 
 ---
 
@@ -73,7 +73,7 @@ export const useArticle = (id: string) => {
   return useQuery({
     queryKey: ['article', id],
     queryFn: () => articlesService.getById(id),
-    enabled: !!id, // Only run if id exists
+    enabled: !!id, // Nur ausführen, wenn id existiert
   });
 };
 
@@ -110,18 +110,18 @@ export const useCreateArticle = () => {
   return useMutation({
     mutationFn: (data: CreateArticleDTO) => articlesService.create(data),
     onSuccess: (newArticle) => {
-      // Invalidate and refetch articles list
+      // Artikelliste invalidieren und neu laden
       queryClient.invalidateQueries({ queryKey: ['articles'] });
       
-      // Optionally: Add to cache directly (optimistic update)
+      // Optional: direkt in den Cache schreiben (optimistisches Update)
       queryClient.setQueryData(['article', newArticle.id], newArticle);
 
-      // Navigate to new article
+      // Zum neuen Artikel navigieren
       router.push(`/article/${newArticle.id}`);
     },
     onError: (error) => {
       console.error('Failed to create article:', error);
-      // Show toast or error message
+      // Toast oder Fehlermeldung anzeigen
     },
   });
 };
@@ -143,7 +143,7 @@ const CreateArticleScreen = () => {
 };
 ```
 
-### Optimistic Updates
+### Optimistische Updates
 
 ```typescript
 // hooks/useToggleFavorite.ts
@@ -153,15 +153,15 @@ export const useToggleFavorite = () => {
   return useMutation({
     mutationFn: (articleId: string) => favoritesService.toggle(articleId),
     
-    // Optimistic update
+    // Optimistisches Update
     onMutate: async (articleId) => {
-      // Cancel outgoing refetches
+      // Laufende Refetches abbrechen
       await queryClient.cancelQueries({ queryKey: ['favorites'] });
 
-      // Snapshot previous value
+      // Vorherigen Wert sichern
       const previousFavorites = queryClient.getQueryData(['favorites']);
 
-      // Optimistically update cache
+      // Cache optimistisch aktualisieren
       queryClient.setQueryData(['favorites'], (old: string[]) => {
         if (old?.includes(articleId)) {
           return old.filter((id) => id !== articleId);
@@ -172,12 +172,12 @@ export const useToggleFavorite = () => {
       return { previousFavorites };
     },
 
-    // Rollback on error
+    // Bei Fehler zurückrollen
     onError: (err, articleId, context) => {
       queryClient.setQueryData(['favorites'], context?.previousFavorites);
     },
 
-    // Refetch on success
+    // Bei Erfolg neu laden
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['favorites'] });
     },
@@ -185,7 +185,7 @@ export const useToggleFavorite = () => {
 };
 ```
 
-### Infinite Queries (Pagination)
+### Infinite Queries (Paginierung)
 
 ```typescript
 // hooks/useInfiniteArticles.ts
@@ -232,7 +232,7 @@ const ArticlesListScreen = () => {
 
 ---
 
-## Zustand (Global State)
+## Zustand (globaler State)
 
 ### Installation
 
@@ -240,7 +240,7 @@ const ArticlesListScreen = () => {
 npm install zustand
 ```
 
-### Basic Store
+### Einfacher Store
 
 ```typescript
 // stores/theme.store.ts
@@ -269,7 +269,7 @@ const SettingsScreen = () => {
 };
 ```
 
-### Persistent Store (MMKV)
+### Persistenter Store (MMKV)
 
 ```typescript
 // stores/auth.store.ts
@@ -279,7 +279,7 @@ import { createMMKV } from 'react-native-mmkv';
 
 const storage = createMMKV();
 
-// MMKV adapter for Zustand
+// MMKV-Adapter für Zustand
 const mmkvStorage = {
   getItem: (name: string) => {
     const value = storage.getString(name);
@@ -316,7 +316,7 @@ export const useAuthStore = create<AuthState>()(
 );
 ```
 
-### Computed Values (Selectors)
+### Berechnete Werte (Selektoren)
 
 ```typescript
 // stores/cart.store.ts
@@ -383,13 +383,13 @@ const nuts = useBearStore((state) => state.nuts);
 const honey = useBearStore((state) => state.honey);
 ```
 
-### Slices Pattern
+### Slices-Muster
 
 ```typescript
 // stores/app.store.ts
 import { create } from 'zustand';
 
-// User slice
+// Benutzer-Slice
 interface UserSlice {
   user: User | null;
   setUser: (user: User | null) => void;
@@ -400,7 +400,7 @@ const createUserSlice = (set: any): UserSlice => ({
   setUser: (user) => set({ user }),
 });
 
-// Settings slice
+// Einstellungs-Slice
 interface SettingsSlice {
   isDark: boolean;
   language: string;
@@ -415,7 +415,7 @@ const createSettingsSlice = (set: any): SettingsSlice => ({
   setLanguage: (lang) => set({ language: lang }),
 });
 
-// Combined store
+// Kombinierter Store
 type AppState = UserSlice & SettingsSlice;
 
 export const useAppStore = create<AppState>((set) => ({
@@ -426,7 +426,7 @@ export const useAppStore = create<AppState>((set) => ({
 
 ---
 
-## MMKV (Fast Storage)
+## MMKV (schneller Speicher)
 
 ### Installation
 
@@ -434,7 +434,7 @@ export const useAppStore = create<AppState>((set) => ({
 npm install react-native-mmkv react-native-nitro-modules
 ```
 
-### Basic Usage
+### Grundlegende Verwendung
 
 ```typescript
 // services/storage/mmkv.storage.ts
@@ -454,40 +454,40 @@ const age = storage.getNumber('age');
 storage.set('isDark', true);
 const isDark = storage.getBoolean('isDark');
 
-// Object (JSON)
+// Objekt (JSON)
 storage.set('user', JSON.stringify({ name: 'John', age: 30 }));
 const user = JSON.parse(storage.getString('user') || '{}');
 
 // Delete
 storage.remove('username');
 
-// Clear all
+// Alles löschen
 storage.clearAll();
 
-// Check if key exists
+// Prüfen, ob der Schlüssel existiert
 const exists = storage.contains('username');
 
-// Get all keys
+// Alle Schlüssel lesen
 const keys = storage.getAllKeys();
 ```
 
-### Encrypted Storage
+### Verschlüsselter Speicher
 
 ```typescript
 import { createMMKV } from 'react-native-mmkv';
 
 export const secureStorage = createMMKV({
   id: 'secure-storage',
-  encryptionKey: 'your-encryption-key', // Store key in Keychain/Keystore
+  encryptionKey: 'your-encryption-key', // Schlüssel in Keychain/Keystore aufbewahren
 });
 
-// Use like regular MMKV
+// Verwendung wie ein normales MMKV
 secureStorage.set('token', accessToken);
 ```
 
 ---
 
-## State Management Decision Tree
+## Entscheidungsbaum für das State Management
 
 ```
 Data from server? 
@@ -511,7 +511,7 @@ Form state?
 
 ## Best Practices
 
-### 1. Don't Mix Concerns
+### 1. Zuständigkeiten nicht vermischen
 
 ```typescript
 // ❌ SCHLECHT: Server data in Zustand
@@ -532,12 +532,12 @@ export const useArticles = () => {
 };
 ```
 
-### 2. Use Selectors
+### 2. Selektoren verwenden
 
 ```typescript
 // ❌ SCHLECHT: Subscribe to entire store
 const Component = () => {
-  const store = useCartStore(); // Re-renders on ANY store change
+  const store = useCartStore(); // Rendert bei JEDER Store-Änderung neu
   return <Text>{store.items.length}</Text>;
 };
 
@@ -548,7 +548,7 @@ const Component = () => {
 };
 ```
 
-### 3. Normalize Server Data
+### 3. Serverdaten normalisieren
 
 ```typescript
 // ❌ SCHLECHT: Duplicate data
@@ -575,7 +575,7 @@ const authors = {
 
 ---
 
-## Offline Support
+## Offline-Unterstützung
 
 ```typescript
 // hooks/useOfflineQuery.ts
@@ -594,11 +594,11 @@ export const useOfflineQuery = <T,>(
     queryFn: async () => {
       if (netInfo.isConnected) {
         const data = await queryFn();
-        // Cache for offline
+        // Für den Offline-Modus cachen
         await storage.set(cacheKey, JSON.stringify(data));
         return data;
       } else {
-        // Load from cache
+        // Aus dem Cache laden
         const cached = storage.getString(cacheKey);
         if (cached) {
           return JSON.parse(cached);
@@ -612,17 +612,17 @@ export const useOfflineQuery = <T,>(
 
 ---
 
-## Checklist State Management
+## Checkliste State Management
 
-- [ ] React Query pour server state
-- [ ] Zustand pour global client state
-- [ ] MMKV pour persistence rapide
-- [ ] SecureStore pour données sensibles
-- [ ] useState pour local state
-- [ ] Selectors pour optimisation
-- [ ] Offline support si nécessaire
-- [ ] DevTools configuré
+- [ ] React Query für den Server State
+- [ ] Zustand für den globalen Client State
+- [ ] MMKV für schnelle Persistenz
+- [ ] SecureStore für sensible Daten
+- [ ] useState für den lokalen State
+- [ ] Selektoren zur Optimierung
+- [ ] Offline-Unterstützung bei Bedarf
+- [ ] DevTools konfiguriert
 
 ---
 
-**Choose the right tool for the right job: Server state ≠ Client state.**
+**Für jede Aufgabe das richtige Werkzeug: Server State ≠ Client State.**

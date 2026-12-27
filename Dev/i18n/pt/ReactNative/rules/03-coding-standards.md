@@ -190,7 +190,7 @@ export const isArray = <T,>(value: unknown): value is T[] => {
   return Array.isArray(value);
 };
 
-// Discriminated unions
+// Uniões discriminadas
 type Success<T> = { status: 'success'; data: T };
 type Failure = { status: 'error'; error: Error };
 type ApiResponse<T> = Success<T> | Failure;
@@ -206,7 +206,7 @@ const handleResponse = <T,>(response: ApiResponse<T>) => {
 };
 ```
 
-### 6. Utility Types
+### 6. Tipos utilitários
 
 ```typescript
 // Utility types built-in
@@ -306,7 +306,7 @@ export const Counter: FC<CounterProps> = ({
     onValueChange?.(count);
   }, [count, onValueChange]);
 
-  // 4.4. Event handlers
+  // 4.4. Manipuladores de eventos
   const handleIncrement = () => {
     if (count < MAX_COUNT) {
       setCount((prev) => prev + 1);
@@ -322,7 +322,7 @@ export const Counter: FC<CounterProps> = ({
   // 4.5. Render helpers (opcional)
   const renderValue = () => <Text style={styles.value}>{count}</Text>;
 
-  // 4.6. Early returns
+  // 4.6. Retornos antecipados
   if (data === undefined) {
     return <LoadingSpinner />;
   }
@@ -410,7 +410,7 @@ const content = (() => {
 return <View>{content}</View>;
 ```
 
-### 5. Event Handlers
+### 5. Manipuladores de eventos
 
 ```typescript
 // ✅ BOM: Funções handler nomeadas

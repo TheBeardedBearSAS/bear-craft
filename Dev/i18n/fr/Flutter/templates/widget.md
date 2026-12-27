@@ -1,4 +1,4 @@
-# Widget Templates
+# Templates de widgets
 
 ## Stateless Widget
 
@@ -54,7 +54,7 @@ class _MyStatefulWidgetState extends State<MyStatefulWidget> {
 
   @override
   void dispose() {
-    // Clean up
+    // Libérer les ressources
     super.dispose();
   }
 

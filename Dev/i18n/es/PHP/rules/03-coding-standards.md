@@ -1,35 +1,35 @@
-# PHP Coding Standards
+# Estándares de código PHP
 
-## PSR Standards Compliance
+## Cumplimiento de los estándares PSR
 
-### PSR-1: Basic Coding Standard
+### PSR-1: estándar básico de codificación
 
 ```php
 <?php
-// Files MUST use only <?php tags
-// Files MUST use UTF-8 without BOM
-// Files should EITHER declare symbols OR execute logic, not both
+// Los archivos DEBEN usar solo las etiquetas <?php
+// Los archivos DEBEN usar UTF-8 sin BOM
+// Los archivos DEBERÍAN declarar símbolos O ejecutar lógica, no ambas cosas
 
 declare(strict_types=1);
 
 namespace App\Domain\Entity;
 
-// Class names MUST be declared in PascalCase
+// Los nombres de clase DEBEN declararse en PascalCase
 class UserAccount
 {
-    // Class constants MUST be declared in UPPER_SNAKE_CASE
+    // Las constantes de clase DEBEN declararse en UPPER_SNAKE_CASE
     public const STATUS_ACTIVE = 'active';
     public const MAX_LOGIN_ATTEMPTS = 5;
 
-    // Method names MUST be declared in camelCase
+    // Los nombres de método DEBEN declararse en camelCase
     public function getUserById(int $id): ?User
     {
-        // Implementation
+        // Implementación
     }
 }
 ```
 
-### PER-CS 3.0: Extended Coding Style
+### PER-CS 3.0: estilo de código extendido
 
 > PER Coding Style 3.0 extiende, amplía y reemplaza PSR-12 (PSR-1 sigue siendo obligatorio). Ruleset de PHP-CS-Fixer: `@PER-CS3x0` (`@PER-CS3.0` está obsoleto).
 
@@ -45,25 +45,25 @@ use App\Domain\Repository\UserRepositoryInterface;
 use App\Domain\ValueObject\Email;
 use Psr\Log\LoggerInterface;
 
-// Opening brace for class on new line
+// Llave de apertura de la clase en una línea nueva
 final class UserService
 {
-    // Constructor property promotion (PHP 8+)
+    // Promoción de propiedades del constructor (PHP 8+)
     public function __construct(
         private readonly UserRepositoryInterface $userRepository,
         private readonly LoggerInterface $logger,
     ) {}
 
-    // Opening brace for method on new line
+    // Llave de apertura del método en una línea nueva
     public function findByEmail(string $email): ?User
     {
-        // 4 spaces indentation
+        // Sangría de 4 espacios
         return $this->userRepository->findByEmail(
             Email::fromString($email)
         );
     }
 
-    // Control structure braces on same line
+    // Llaves de las estructuras de control en la misma línea
     public function processUsers(array $users): void
     {
         if (empty($users)) {
@@ -99,18 +99,18 @@ final class UserService
 }
 ```
 
-**Namespace to file path mapping:**
+**Correspondencia entre namespace y ruta de archivo:**
 - `App\Domain\Entity\User` → `src/Domain/Entity/User.php`
 - `App\Application\Service\UserService` → `src/Application/Service/UserService.php`
 - `App\Tests\Unit\Domain\Entity\UserTest` → `tests/Unit/Domain/Entity/UserTest.php`
 
-## Modern PHP Features (PHP 8.x)
+## Funcionalidades modernas de PHP (PHP 8.x)
 
-### Constructor Property Promotion
+### Promoción de propiedades del constructor
 
 ```php
 <?php
-// ❌ Old way
+// ❌ Forma antigua
 class UserService
 {
     private UserRepositoryInterface $repository;
@@ -125,7 +125,7 @@ class UserService
     }
 }
 
-// ✅ PHP 8+ way
+// ✅ Forma de PHP 8+
 class UserService
 {
     public function __construct(
@@ -135,11 +135,11 @@ class UserService
 }
 ```
 
-### Readonly Classes & Properties (PHP 8.1+)
+### Clases y propiedades readonly (PHP 8.1+)
 
 ```php
 <?php
-// Readonly properties (PHP 8.1)
+// Propiedades readonly (PHP 8.1)
 class User
 {
     public function __construct(
@@ -148,7 +148,7 @@ class User
     ) {}
 }
 
-// Readonly class (PHP 8.2)
+// Clase readonly (PHP 8.2)
 readonly class Email
 {
     public function __construct(
@@ -166,7 +166,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Enum;
 
-// Basic enum
+// Enum básico
 enum UserStatus: string
 {
     case PENDING = 'pending';
@@ -188,7 +188,7 @@ enum UserStatus: string
     }
 }
 
-// Usage
+// Uso
 $status = UserStatus::ACTIVE;
 $status->value; // 'active'
 $status->name;  // 'ACTIVE'
@@ -196,11 +196,11 @@ UserStatus::from('active'); // UserStatus::ACTIVE
 UserStatus::tryFrom('invalid'); // null
 ```
 
-### Named Arguments
+### Argumentos con nombre
 
 ```php
 <?php
-// ✅ Named arguments for clarity
+// ✅ Argumentos con nombre para mayor claridad
 $user = new User(
     id: UserId::generate(),
     email: Email::fromString('john@example.com'),
@@ -208,7 +208,7 @@ $user = new User(
     status: UserStatus::PENDING,
 );
 
-// ✅ Skip optional parameters
+// ✅ Omitir parámetros opcionales
 function createNotification(
     string $message,
     string $type = 'info',
@@ -219,17 +219,17 @@ function createNotification(
 }
 
 createNotification(
-    message: 'User created',
+    message: 'Usuario creado',
     persistent: true,
-    // type and icon use defaults
+    // type e icon usan los valores por defecto
 );
 ```
 
-### Match Expression
+### Expresión match
 
 ```php
 <?php
-// ❌ Old switch
+// ❌ switch antiguo
 function getStatusLabel(UserStatus $status): string
 {
     switch ($status) {
@@ -242,7 +242,7 @@ function getStatusLabel(UserStatus $status): string
     }
 }
 
-// ✅ Match expression (PHP 8+)
+// ✅ Expresión match (PHP 8+)
 function getStatusLabel(UserStatus $status): string
 {
     return match ($status) {
@@ -254,11 +254,11 @@ function getStatusLabel(UserStatus $status): string
 }
 ```
 
-### Null Safe Operator
+### Operador null safe
 
 ```php
 <?php
-// ❌ Old way
+// ❌ Forma antigua
 $country = null;
 if ($user !== null) {
     $address = $user->getAddress();
@@ -267,44 +267,44 @@ if ($user !== null) {
     }
 }
 
-// ✅ Null safe operator (PHP 8+)
+// ✅ Operador null safe (PHP 8+)
 $country = $user?->getAddress()?->getCountry();
 ```
 
-### Union & Intersection Types
+### Tipos unión e intersección
 
 ```php
 <?php
-// Union types (PHP 8.0)
+// Tipos unión (PHP 8.0)
 function process(string|int $value): string|null
 {
-    // Can accept string or int, returns string or null
+    // Puede aceptar string o int, devuelve string o null
 }
 
-// Intersection types (PHP 8.1)
+// Tipos intersección (PHP 8.1)
 function handleRequest(RequestInterface&LoggableInterface $request): void
 {
-    // Must implement both interfaces
+    // Debe implementar ambas interfaces
 }
 
-// DNF types (PHP 8.2)
+// Tipos DNF (PHP 8.2)
 function handle((A&B)|C $value): void
 {
-    // (A and B) or C
+    // (A y B) o C
 }
 ```
 
-### Property Hooks (PHP 8.4)
+### Property hooks (PHP 8.4)
 
 ```php
 <?php
-// PHP 8.4 property hooks
+// Property hooks de PHP 8.4
 class User
 {
     public string $email {
         set {
             if (!filter_var($value, FILTER_VALIDATE_EMAIL)) {
-                throw new InvalidArgumentException('Invalid email');
+                throw new InvalidArgumentException('Email no válido');
             }
             $this->email = strtolower($value);
         }
@@ -317,7 +317,7 @@ class User
 }
 ```
 
-## Type Declarations
+## Declaraciones de tipos
 
 ### PHP 8.5 — Novedades y deprecaciones
 
@@ -338,18 +338,18 @@ Fuente: https://www.php.net/manual/en/migration85.php
 
 Fuente: https://www.php.net/releases/8.6/en.php
 
-### Strict Types
+### Tipos estrictos
 
 ```php
 <?php
-// ALWAYS declare strict_types at the top of every file
+// Declarar SIEMPRE strict_types al principio de cada archivo
 declare(strict_types=1);
 
 namespace App\Domain\Service;
 
 class PriceCalculator
 {
-    // Full type declarations
+    // Declaraciones de tipo completas
     public function calculate(
         float $basePrice,
         int $quantity,
@@ -366,7 +366,7 @@ class PriceCalculator
 }
 ```
 
-### Return Types
+### Tipos de retorno
 
 ```php
 <?php
@@ -374,26 +374,26 @@ declare(strict_types=1);
 
 class UserRepository
 {
-    // Single type
+    // Tipo único
     public function find(string $id): ?User
     {
-        // Returns User or null
+        // Devuelve User o null
     }
 
-    // Array with PHPDoc for generics
+    // Array con PHPDoc para genéricos
     /** @return User[] */
     public function findAll(): array
     {
-        // Returns array of User
+        // Devuelve un array de User
     }
 
     // Void
     public function save(User $user): void
     {
-        // Returns nothing
+        // No devuelve nada
     }
 
-    // Never (PHP 8.1) - function never returns
+    // Never (PHP 8.1): la función nunca retorna
     public function throwException(): never
     {
         throw new RuntimeException('Error');
@@ -409,22 +409,22 @@ class UserRepository
 }
 ```
 
-## Naming Conventions
+## Convenciones de nomenclatura
 
-| Element | Convention | Example |
+| Elemento | Convención | Ejemplo |
 |---------|-----------|---------|
-| Classes | PascalCase | `UserRepository`, `OrderService` |
-| Interfaces | PascalCase + Interface suffix | `UserRepositoryInterface` |
-| Methods | camelCase | `findById`, `calculateTotal` |
+| Clases | PascalCase | `UserRepository`, `OrderService` |
+| Interfaces | PascalCase + sufijo Interface | `UserRepositoryInterface` |
+| Métodos | camelCase | `findById`, `calculateTotal` |
 | Variables | camelCase | `$userCount`, `$isActive` |
-| Constants | UPPER_SNAKE_CASE | `MAX_ATTEMPTS`, `DEFAULT_LOCALE` |
-| Properties | camelCase | `$createdAt`, `$emailAddress` |
+| Constantes | UPPER_SNAKE_CASE | `MAX_ATTEMPTS`, `DEFAULT_LOCALE` |
+| Propiedades | camelCase | `$createdAt`, `$emailAddress` |
 | Enums | PascalCase | `UserStatus`, `OrderState` |
-| Traits | PascalCase + Trait suffix | `TimestampableTrait` |
+| Traits | PascalCase + sufijo Trait | `TimestampableTrait` |
 
-## Documentation
+## Documentación
 
-### PHPDoc Standards
+### Estándares PHPDoc
 
 ```php
 <?php
@@ -437,21 +437,21 @@ use App\Domain\Entity\User;
 use App\Domain\Exception\UserNotFoundException;
 
 /**
- * Service for managing user operations.
+ * Servicio de gestión de las operaciones de usuario.
  *
- * This service handles user creation, updates, and retrieval
- * following domain business rules.
+ * Este servicio se encarga de crear, actualizar y recuperar usuarios
+ * siguiendo las reglas de negocio del dominio.
  */
 final class UserService
 {
     /**
-     * Find a user by their unique identifier.
+     * Busca un usuario por su identificador único.
      *
-     * @param string $id The user's UUID
+     * @param string $id El UUID del usuario
      *
-     * @throws UserNotFoundException When user is not found
+     * @throws UserNotFoundException Si no se encuentra el usuario
      *
-     * @return User The found user entity
+     * @return User La entidad de usuario encontrada
      */
     public function findOrFail(string $id): User
     {
@@ -465,12 +465,12 @@ final class UserService
     }
 
     /**
-     * Find all active users.
+     * Busca todos los usuarios activos.
      *
-     * @param int $limit Maximum number of users to return
-     * @param int $offset Number of users to skip
+     * @param int $limit Número máximo de usuarios a devolver
+     * @param int $offset Número de usuarios a omitir
      *
-     * @return User[] Array of active user entities
+     * @return User[] Array de entidades de usuario activas
      */
     public function findActive(int $limit = 10, int $offset = 0): array
     {
@@ -483,7 +483,7 @@ final class UserService
 }
 ```
 
-### Generic Types with PHPStan/Psalm
+### Tipos genéricos con PHPStan/Psalm
 
 ```php
 <?php
@@ -519,13 +519,13 @@ interface RepositoryInterface
  */
 final class UserRepository implements RepositoryInterface
 {
-    // Implementation
+    // Implementación
 }
 ```
 
-## Error Handling
+## Gestión de errores
 
-### Exception Hierarchy
+### Jerarquía de excepciones
 
 ```php
 <?php
@@ -534,18 +534,18 @@ declare(strict_types=1);
 
 namespace App\Domain\Exception;
 
-// Base domain exception
+// Excepción base del dominio
 abstract class DomainException extends \Exception
 {
 }
 
-// Specific exceptions
+// Excepciones específicas
 final class UserNotFoundException extends DomainException
 {
     public function __construct(string $userId)
     {
         parent::__construct(
-            sprintf('User with ID "%s" was not found', $userId)
+            sprintf('No se encontró el usuario con ID "%s"', $userId)
         );
     }
 }
@@ -555,34 +555,34 @@ final class InvalidEmailException extends DomainException
     public function __construct(string $email)
     {
         parent::__construct(
-            sprintf('Email "%s" is not valid', $email)
+            sprintf('El email "%s" no es válido', $email)
         );
     }
 }
 ```
 
-### Try-Catch Best Practices
+### Buenas prácticas de try-catch
 
 ```php
 <?php
-// ✅ Catch specific exceptions
+// ✅ Capturar excepciones específicas
 try {
     $user = $this->userService->findOrFail($id);
 } catch (UserNotFoundException $e) {
-    return new JsonResponse(['error' => 'User not found'], 404);
+    return new JsonResponse(['error' => 'Usuario no encontrado'], 404);
 } catch (DomainException $e) {
     $this->logger->error($e->getMessage());
-    return new JsonResponse(['error' => 'An error occurred'], 400);
+    return new JsonResponse(['error' => 'Se ha producido un error'], 400);
 }
 
-// ❌ Avoid catching generic Exception without re-throwing
+// ❌ Evitar capturar Exception genérica sin relanzarla
 try {
     $this->process();
 } catch (\Exception $e) {
-    // Lost the exception details
+    // Se perdieron los detalles de la excepción
 }
 
-// ✅ If catching generic, log and re-throw or handle properly
+// ✅ Si se captura la genérica, registrar y relanzar o tratarla correctamente
 try {
     $this->process();
 } catch (\Exception $e) {
@@ -591,72 +591,72 @@ try {
 }
 ```
 
-## Code Organization
+## Organización del código
 
-### File Structure
+### Estructura de archivos
 
 ```php
 <?php
-// One class per file
-// File name matches class name: UserService.php
+// Una clase por archivo
+// El nombre del archivo coincide con la clase: UserService.php
 
 declare(strict_types=1);
 
 namespace App\Application\Service;
 
-// Imports ordered:
-// 1. PHP built-in classes
+// Imports ordenados:
+// 1. Clases nativas de PHP
 use DateTimeImmutable;
 use InvalidArgumentException;
 
-// 2. Third-party packages
+// 2. Paquetes de terceros
 use Psr\Log\LoggerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
-// 3. Application classes (alphabetical)
+// 3. Clases de la aplicación (orden alfabético)
 use App\Domain\Entity\User;
 use App\Domain\Repository\UserRepositoryInterface;
 use App\Domain\ValueObject\Email;
 
 final class UserService
 {
-    // Class implementation
+    // Implementación de la clase
 }
 ```
 
-### Final Classes by Default
+### Clases final por defecto
 
 ```php
 <?php
-// ✅ Use final by default - composition over inheritance
+// ✅ Usar final por defecto: composición antes que herencia
 final class UserService
 {
-    // Cannot be extended
+    // No se puede extender
 }
 
-// ✅ Use abstract when extension is intended
+// ✅ Usar abstract cuando se prevé la extensión
 abstract class AbstractRepository
 {
-    // Meant to be extended
+    // Pensada para ser extendida
 }
 
-// ✅ Use interfaces for contracts
+// ✅ Usar interfaces para los contratos
 interface UserRepositoryInterface
 {
     public function find(string $id): ?User;
 }
 ```
 
-## Coding Standards Checklist
+## Checklist de estándares de código
 
-- [ ] `declare(strict_types=1)` at top of every file
-- [ ] PER-CS 3.0 formatting applied
-- [ ] PSR-4 autoloading configured
-- [ ] All methods have return type declarations
-- [ ] All parameters have type declarations
-- [ ] Properties use readonly where appropriate
-- [ ] Enums used instead of class constants for states
-- [ ] PHPDoc for complex methods and generics
-- [ ] Final classes by default
-- [ ] Specific exceptions for domain errors
-- [ ] Named arguments for clarity on complex calls
+- [ ] `declare(strict_types=1)` al principio de cada archivo
+- [ ] Formato PER-CS 3.0 aplicado
+- [ ] Autoloading PSR-4 configurado
+- [ ] Todos los métodos declaran su tipo de retorno
+- [ ] Todos los parámetros declaran su tipo
+- [ ] Las propiedades usan readonly cuando procede
+- [ ] Enums en lugar de constantes de clase para los estados
+- [ ] PHPDoc en métodos complejos y genéricos
+- [ ] Clases final por defecto
+- [ ] Excepciones específicas para los errores de dominio
+- [ ] Argumentos con nombre para clarificar las llamadas complejas

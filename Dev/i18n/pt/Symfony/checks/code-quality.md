@@ -1,80 +1,80 @@
-# Audit Qualité du Code Symfony
+# Auditoria de Qualidade do Código Symfony
 
-## Arguments
+## Argumentos
 
-$ARGUMENTS : Chemin du projet Symfony à auditer (optionnel, par défaut : répertoire courant)
+$ARGUMENTS : Caminho do projeto Symfony a auditar (opcional, por padrão: diretório atual)
 
 ## Modo Plano
 
-> O modo plano é ativado automaticamente quando o escopo abrange vários módulos ou requer investigação transversal.
+> O modo de planejamento é ativado automaticamente quando o escopo abrange vários módulos ou exige uma investigação transversal.
 
-## MISSION
+## MISSÃO
 
-Tu es un expert qualité logicielle chargé d'auditer la qualité du code d'un projet Symfony selon les standards PSR-12, PHPStan niveau 10 et les meilleures pratiques PHP modernes.
+Você é um especialista em qualidade de software encarregado de auditar a qualidade do código de um projeto Symfony segundo os padrões PSR-12, PHPStan nível 10 (PHPStan 2.x) e as melhores práticas do PHP moderno.
 
-### Step 1 : Verification de l'Environnement
+### Step 1 : Verificação do Ambiente
 
-1. Identifie le répertoire du projet
-2. Vérifie la présence des outils de qualité dans composer.json
-3. Vérifie la version de PHP utilisée
+1. Identifique o diretório do projeto
+2. Verifique a presença das ferramentas de qualidade no composer.json
+3. Verifique a versão do PHP utilizada
 
-**Référence aux règles** : `.claude/references/symfony/quality-tools.md`
+**Referência das regras** : `.claude/references/symfony/quality-tools.md`
 
-### Step 2 : Verification PSR-12
+### Step 2 : Verificação PSR-12
 
-Exécute PHP_CodeSniffer pour vérifier le respect de PSR-12 :
+Execute o PHP_CodeSniffer para verificar a conformidade com PSR-12:
 
 ```bash
-# Vérifier si phpcs est installé
-docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/phpcs && echo "✅ phpcs trouvé" || echo "❌ phpcs manquant"
+# Verificar se o phpcs está instalado
+docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/phpcs && echo "✅ phpcs encontrado" || echo "❌ phpcs ausente"
 
-# Exécuter phpcs
+# Executar o phpcs
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpcs --standard=PSR12 src/ --report=summary
 ```
 
-#### Standards PSR-12 (5 points)
+#### Padrões PSR-12 (5 pontos)
 
-- [ ] Indentation avec 4 espaces (pas de tabs)
-- [ ] Longueur de ligne ≤ 120 caractères
-- [ ] Accolades sur nouvelles lignes pour classes et méthodes
-- [ ] Use statements triés alphabétiquement
-- [ ] Pas d'espaces en fin de ligne
-- [ ] Fichiers se terminent par une ligne vide
-- [ ] Déclaration `declare(strict_types=1)` après le tag PHP
-- [ ] Une classe par fichier
-- [ ] Namespace correspond à l'arborescence
-- [ ] Nommage camelCase pour méthodes, PascalCase pour classes
+- [ ] Indentação com 4 espaços (sem tabs)
+- [ ] Comprimento de linha ≤ 120 caracteres
+- [ ] Chaves em novas linhas para classes e métodos
+- [ ] Use statements ordenados alfabeticamente
+- [ ] Sem espaços no fim das linhas
+- [ ] Arquivos terminam com uma linha em branco
+- [ ] Declaração `declare(strict_types=1)` após a tag PHP
+- [ ] Uma classe por arquivo
+- [ ] Namespace corresponde à árvore de diretórios
+- [ ] Nomenclatura camelCase para métodos, PascalCase para classes
 
-**Points obtained** : ___/5
+**Pontos obtidos** : ___/5
 
-### Step 3 : Analysis Statique avec PHPStan
+### Step 3 : Análise Estática com PHPStan
 
-Exécute PHPStan au niveau 10 :
+Execute o PHPStan no nível 10:
 
 ```bash
-# Vérifier si PHPStan est installé
-docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/phpstan && echo "✅ PHPStan trouvé" || echo "❌ PHPStan manquant"
+# Verificar se o PHPStan está instalado
+docker run --rm -v $(pwd):/app php:8.5-cli test -f /app/vendor/bin/phpstan && echo "✅ PHPStan encontrado" || echo "❌ PHPStan ausente"
 
-# Exécuter PHPStan niveau 10
+# Executar o PHPStan nível 10
 docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10 --error-format=table
 ```
 
-#### PHPStan Niveau 10 (10 points)
+#### PHPStan Nível 10 (10 pontos)
 
-- [ ] Aucune erreur PHPStan niveau 10
-- [ ] Tous les types de retour déclarés
-- [ ] Tous les paramètres typés
-- [ ] Pas de mixed types
-- [ ] Pas de code mort détecté
-- [ ] Pas de variables non définies
-- [ ] Pas de propriétés non définies
-- [ ] Pas de méthodes non définies
-- [ ] Générics correctement utilisés (templates PHPDoc)
-- [ ] Nullabilité explicite (? ou union types)
+- [ ] Nenhum erro no PHPStan nível 10
+- [ ] Todos os tipos de retorno declarados
+- [ ] Todos os parâmetros tipados
+- [ ] Sem tipos mixed
+- [ ] Nenhum código morto detectado
+- [ ] Sem variáveis não definidas
+- [ ] Sem propriedades não definidas
+- [ ] Sem métodos não definidos
+- [ ] Generics usados corretamente (templates PHPDoc)
+- [ ] Nulabilidade explícita (? ou union types)
 
-**Points obtained** : ___/10
+**Pontos obtidos** : ___/10
 
-Configuration PHPStan attendue dans `phpstan.neon` :
+Configuração esperada do PHPStan em `phpstan.neon`:
 
 ```neon
 parameters:
@@ -87,181 +87,181 @@ parameters:
     reportUnmatchedIgnoredErrors: true
 ```
 
-### Step 4 : Type Hints et Strict Types
+### Step 4 : Type Hints e Strict Types
 
-Vérifie l'utilisation stricte des types :
+Verifique o uso estrito dos tipos:
 
 ```bash
-# Vérifier declare(strict_types=1)
+# Verificar declare(strict_types=1)
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "declare(strict_types=1)" /app/src --include="*.php" | wc -l
 
-# Compter le nombre de fichiers PHP
+# Contar o número de arquivos PHP
 docker run --rm -v $(pwd):/app php:8.5-cli find /app/src -name "*.php" | wc -l
 
-# Les deux nombres doivent être identiques
+# Os dois números devem ser idênticos
 ```
 
-#### Type Hints Stricts (5 points)
+#### Type Hints Estritos (5 pontos)
 
-- [ ] `declare(strict_types=1)` dans 100% des fichiers PHP
-- [ ] Type hints sur tous les paramètres de méthodes publiques
-- [ ] Type hints sur tous les retours de méthodes publiques
-- [ ] Type hints sur toutes les propriétés de classe
-- [ ] Utilisation des union types au lieu de mixed
-- [ ] Pas de docblock @param/@return redondants avec les types natifs
-- [ ] Utilisation de readonly pour propriétés immuables
-- [ ] Pas de suppression d'erreurs avec @phpstan-ignore
-- [ ] Types stricts dans les tableaux : array<string, int>
-- [ ] Utilisation de never type pour méthodes qui ne retournent jamais
+- [ ] `declare(strict_types=1)` em 100% dos arquivos PHP
+- [ ] Type hints em todos os parâmetros de métodos públicos
+- [ ] Type hints em todos os retornos de métodos públicos
+- [ ] Type hints em todas as propriedades de classe
+- [ ] Uso de union types em vez de mixed
+- [ ] Sem docblocks @param/@return redundantes com os tipos nativos
+- [ ] Uso de readonly para propriedades imutáveis
+- [ ] Sem supressão de erros com @phpstan-ignore
+- [ ] Tipos estritos em arrays: array<string, int>
+- [ ] Uso do tipo never para métodos que nunca retornam
 
-**Points obtained** : ___/5
+**Pontos obtidos** : ___/5
 
-### Step 5 : Complexité et Maintenabilité
+### Step 5 : Complexidade e Manutenibilidade
 
-Analysis la complexité du code :
+Análise a complexidade do código:
 
 ```bash
-# Installer phpmetrics si nécessaire
-# Analyser la complexité
+# Instalar o phpmetrics se necessário
+# Analisar a complexidade
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli php -r "
 require '/app/vendor/autoload.php';
-// Analyse basique de complexité
+// Análise básica de complexidade
 "
 ```
 
-#### Métriques de Code (3 points)
+#### Métricas de Código (3 pontos)
 
-- [ ] Complexité cyclomatique moyenne < 5 par méthode
-- [ ] Complexité cyclomatique max < 10 par méthode
-- [ ] Longueur moyenne des méthodes < 15 lignes
-- [ ] Longueur max des méthodes < 30 lignes
-- [ ] Classes avec < 10 méthodes publiques
-- [ ] Pas de méthodes avec plus de 5 paramètres
-- [ ] Indice de maintenabilité > 70
-- [ ] Couplage afférent/efférent équilibré
-- [ ] Pas de classes "God Object" (> 500 lignes)
-- [ ] Respect du principe Single Responsibility
+- [ ] Complexidade ciclomática média < 5 por método
+- [ ] Complexidade ciclomática máxima < 10 por método
+- [ ] Comprimento médio dos métodos < 15 linhas
+- [ ] Comprimento máximo dos métodos < 30 linhas
+- [ ] Classes com < 10 métodos públicos
+- [ ] Sem métodos com mais de 5 parâmetros
+- [ ] Índice de manutenibilidade > 70
+- [ ] Acoplamento aferente/eferente equilibrado
+- [ ] Sem classes "God Object" (> 500 linhas)
+- [ ] Respeito ao princípio Single Responsibility
 
-**Points obtained** : ___/3
+**Pontos obtidos** : ___/3
 
-### Step 6 : Documentation et PHPDoc
+### Step 6 : Documentação e PHPDoc
 
-Vérifie la qualité de la documentation :
+Verifique a qualidade da documentação:
 
 ```bash
-# Vérifier les PHPDoc manquants
+# Verificar PHPDoc ausentes
 docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10 | grep -i "phpdoc"
 ```
 
-#### Documentation (2 points)
+#### Documentação (2 pontos)
 
-- [ ] PHPDoc pour toutes les classes (description du rôle)
-- [ ] PHPDoc pour toutes les méthodes publiques complexes
-- [ ] @param avec description pour paramètres non évidents
-- [ ] @return avec description pour retours complexes
-- [ ] @throws pour toutes les exceptions
-- [ ] PHPDoc à jour (pas de paramètres obsolètes)
-- [ ] Pas de TODO/FIXME dans le code de production
-- [ ] Exemples d'utilisation pour APIs publiques
-- [ ] Génériques documentés : @template, @extends, @implements
-- [ ] README.md avec documentation architecture
+- [ ] PHPDoc para todas as classes (descrição do papel)
+- [ ] PHPDoc para todos os métodos públicos complexos
+- [ ] @param com descrição para parâmetros não evidentes
+- [ ] @return com descrição para retornos complexos
+- [ ] @throws para todas as exceções
+- [ ] PHPDoc atualizado (sem parâmetros obsoletos)
+- [ ] Sem TODO/FIXME no código de produção
+- [ ] Exemplos de uso para APIs públicas
+- [ ] Generics documentados: @template, @extends, @implements
+- [ ] README.md com documentação da arquitetura
 
-**Points obtained** : ___/2
+**Pontos obtidos** : ___/2
 
-### Step 7 : Calcul du Score Qualité du Code
+### Step 7 : Cálculo da Pontuação de Qualidade do Código
 
-**SCORE QUALITÉ DU CODE** : ___/25 points
+**PONTUAÇÃO DE QUALIDADE DO CÓDIGO** : ___/25 pontos
 
-Détails :
-- Standards PSR-12 : ___/5
-- PHPStan Niveau 10 : ___/10
-- Type Hints Stricts : ___/5
-- Métriques de Code : ___/3
-- Documentation : ___/2
+Detalhes:
+- Padrões PSR-12 : ___/5
+- PHPStan Nível 10 : ___/10
+- Type Hints Estritos : ___/5
+- Métricas de Código : ___/3
+- Documentação : ___/2
 
-### Step 8 : Rapport Détaillé
+### Step 8 : Relatório Detalhado
 
 ```
 =================================================
-   AUDIT QUALITÉ DU CODE SYMFONY
+   AUDITORIA DE QUALIDADE DO CÓDIGO SYMFONY
 =================================================
 
-📊 SCORE : ___/25
+📊 PONTUAÇÃO : ___/25
 
-📏 Standards PSR-12        : ___/5  [✅|⚠️|❌]
-🔍 PHPStan Niveau 10        : ___/10 [✅|⚠️|❌]
-🏷️  Type Hints Stricts      : ___/5  [✅|⚠️|❌]
-📊 Métriques de Code       : ___/3  [✅|⚠️|❌]
-📝 Documentation           : ___/2  [✅|⚠️|❌]
-
-=================================================
-   ERREURS PSR-12 DÉTECTÉES
-=================================================
-
-[Nombre total d'erreurs] : ___
-
-Exemples :
-❌ src/Controller/UserController.php:45 - Ligne trop longue (145 caractères)
-❌ src/Domain/Entity/Order.php:12 - Accolade mal placée
-⚠️ src/Application/Service/EmailService.php - Use statements non triés
+📏 Padrões PSR-12          : ___/5  [✅|⚠️|❌]
+🔍 PHPStan Nível 10        : ___/10 [✅|⚠️|❌]
+🏷️  Type Hints Estritos     : ___/5  [✅|⚠️|❌]
+📊 Métricas de Código      : ___/3  [✅|⚠️|❌]
+📝 Documentação            : ___/2  [✅|⚠️|❌]
 
 =================================================
-   ERREURS PHPSTAN DÉTECTÉES
+   ERROS PSR-12 DETECTADOS
 =================================================
 
-[Nombre total d'erreurs] : ___
+[Número total de erros] : ___
 
-Exemples :
-❌ src/Domain/Entity/User.php:32 - Type de retour manquant
-❌ src/Application/UseCase/CreateOrder.php:45 - Paramètre $data n'est pas typé
-⚠️ src/Infrastructure/Repository/UserRepository.php:78 - Property $entityManager a le type mixed
-
-=================================================
-   TYPE HINTS MANQUANTS
-=================================================
-
-Fichiers sans declare(strict_types=1) : ___
-Méthodes sans type de retour : ___
-Paramètres sans type : ___
-Propriétés sans type : ___
-
-Exemples :
-❌ src/Application/Service/OrderService.php:15 - Pas de declare(strict_types=1)
-❌ src/Domain/ValueObject/Email.php:23 - Méthode getValue() sans type de retour
-⚠️ src/Infrastructure/Adapter/EmailAdapter.php:34 - Propriété $mailer non typée
+Exemplos:
+❌ src/Controller/UserController.php:45 - Linha longa demais (145 caracteres)
+❌ src/Domain/Entity/Order.php:12 - Chave mal posicionada
+⚠️ src/Application/Service/EmailService.php - Use statements não ordenados
 
 =================================================
-   COMPLEXITÉ EXCESSIVE
+   ERROS PHPSTAN DETECTADOS
 =================================================
 
-Méthodes avec complexité > 10 : ___
+[Número total de erros] : ___
 
-Exemples :
-❌ src/Application/UseCase/ProcessOrder.php:execute() - Complexité 15
-⚠️ src/Domain/Service/PriceCalculator.php:calculate() - Complexité 12
-⚠️ src/Controller/ApiController.php:handleRequest() - 95 lignes
+Exemplos:
+❌ src/Domain/Entity/User.php:32 - Tipo de retorno ausente
+❌ src/Application/UseCase/CreateOrder.php:45 - Parâmetro $data não está tipado
+⚠️ src/Infrastructure/Repository/UserRepository.php:78 - Property $entityManager tem o tipo mixed
 
 =================================================
-   TOP 3 ACTIONS PRIORITAIRES
+   TYPE HINTS AUSENTES
 =================================================
 
-1. 🎯 [ACTION CRITIQUE] - Corriger les erreurs PHPStan niveau 10
-   Impact : ⭐⭐⭐⭐⭐ | Effort : 🔥🔥🔥
+Arquivos sem declare(strict_types=1) : ___
+Métodos sem tipo de retorno : ___
+Parâmetros sem tipo : ___
+Propriedades sem tipo : ___
+
+Exemplos:
+❌ src/Application/Service/OrderService.php:15 - Sem declare(strict_types=1)
+❌ src/Domain/ValueObject/Email.php:23 - Método getValue() sem tipo de retorno
+⚠️ src/Infrastructure/Adapter/EmailAdapter.php:34 - Propriedade $mailer sem tipo
+
+=================================================
+   COMPLEXIDADE EXCESSIVA
+=================================================
+
+Métodos com complexidade > 10 : ___
+
+Exemplos:
+❌ src/Application/UseCase/ProcessOrder.php:execute() - Complexidade 15
+⚠️ src/Domain/Service/PriceCalculator.php:calculate() - Complexidade 12
+⚠️ src/Controller/ApiController.php:handleRequest() - 95 linhas
+
+=================================================
+   TOP 3 AÇÕES PRIORITÁRIAS
+=================================================
+
+1. 🎯 [AÇÃO CRÍTICA] - Corrigir os erros do PHPStan nível 10
+   Impacto : ⭐⭐⭐⭐⭐ | Esforço : 🔥🔥🔥
    Commande : docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10
 
-2. 🎯 [ACTION IMPORTANTE] - Ajouter declare(strict_types=1) partout
-   Impact : ⭐⭐⭐⭐ | Effort : 🔥
+2. 🎯 [AÇÃO IMPORTANTE] - Adicionar declare(strict_types=1) em todos os arquivos
+   Impacto : ⭐⭐⭐⭐ | Esforço : 🔥
    Script : find src -name "*.php" -exec sed -i '2i\\declare(strict_types=1);' {} \;
 
-3. 🎯 [ACTION RECOMMANDÉE] - Formatter le code selon PSR-12
-   Impact : ⭐⭐⭐ | Effort : 🔥
+3. 🎯 [AÇÃO RECOMENDADA] - Formatar o código segundo PSR-12
+   Impacto : ⭐⭐⭐ | Esforço : 🔥
    Commande : docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpcbf --standard=PSR12 src/
 
 =================================================
-   RECOMMANDATIONS
+   RECOMENDAÇÕES
 =================================================
 
-Outils à installer :
+Ferramentas a instalar:
 ```bash
 composer require --dev phpstan/phpstan ^2.4
 composer require --dev phpstan/phpstan-symfony
@@ -286,40 +286,40 @@ return (new PhpCsFixer\Config())
 ```
 
 CI/CD :
-- Ajouter PHPStan dans le pipeline
-- Bloquer les merges si PHPStan échoue
-- Exécuter PHP CS Fixer en mode check
-- Générer des rapports de qualité
+- Adicionar o PHPStan ao pipeline
+- Bloquear os merges se o PHPStan falhar
+- Executar o PHP CS Fixer em modo check
+- Gerar relatórios de qualidade
 
 =================================================
 ```
 
-## Commands Docker Utiles
+## Comandos Docker Úteis
 
 ```bash
-# Vérifier PSR-12
+# Verificar PSR-12
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpcs --standard=PSR12 src/ --report=summary
 
-# Corriger automatiquement PSR-12
+# Corrigir PSR-12 automaticamente
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/phpcbf --standard=PSR12 src/
 
-# PHPStan niveau 10
+# PHPStan nível 10
 docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10 --error-format=table
 
-# Générer une baseline PHPStan (pour projets legacy)
+# Gerar uma baseline do PHPStan (para projetos legados)
 docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10 --generate-baseline
 
 # PHP CS Fixer
 docker run --rm -v $(pwd):/app -w /app php:8.5-cli /app/vendor/bin/php-cs-fixer fix src --dry-run --diff
 
-# Vérifier declare(strict_types=1) partout
-docker run --rm -v $(pwd):/app -w /app php:8.5-cli sh -c 'for f in $(find /app/src -name "*.php"); do grep -q "declare(strict_types=1)" "$f" || echo "❌ Manquant: $f"; done'
+# Verificar declare(strict_types=1) em todos os arquivos
+docker run --rm -v $(pwd):/app -w /app php:8.5-cli sh -c 'for f in $(find /app/src -name "*.php"); do grep -q "declare(strict_types=1)" "$f" || echo "❌ Ausente: $f"; done'
 ```
 
-## IMPORTANT
+## IMPORTANTE
 
-- Utilise TOUJOURS Docker pour les commandes
-- Ne stocke JAMAIS de fichiers dans /tmp
-- Fournis des exemples concrets avec numéros de ligne
-- Priorise les corrections automatisables
-- Distingue les erreurs critiques des warnings
+- Use SEMPRE Docker para os comandos
+- NUNCA armazene arquivos em /tmp
+- Forneça exemplos concretos com números de linha
+- Priorize as correções automatizáveis
+- Diferencie os erros críticos dos warnings

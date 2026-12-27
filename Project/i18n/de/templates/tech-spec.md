@@ -1,71 +1,71 @@
-# Technical Specification
+# Technische Spezifikation
 
-## Document Information
+## Dokumentinformationen
 
-| Field | Value |
+| Feld | Wert |
 |-------|-------|
-| **Project** | {project_name} |
+| **Projekt** | {project_name} |
 | **Version** | {version} |
-| **Date** | {date} |
-| **Author** | {author} |
-| **Related PRD** | [PRD Link](./prd.md) |
-| **Status** | Draft / In Review / Approved |
+| **Datum** | {date} |
+| **Autor** | {author} |
+| **Zugehöriges PRD** | [Link zum PRD](./prd.md) |
+| **Status** | Entwurf / In Prüfung / Freigegeben |
 
 ---
 
-## 1. Overview
+## 1. Überblick
 
-### 1.1 Purpose
-Technical implementation details for the requirements defined in the PRD.
+### 1.1 Zweck
+Technische Umsetzungsdetails zu den im PRD definierten Anforderungen.
 
-### 1.2 Background
-Brief technical context and existing system overview.
+### 1.2 Hintergrund
+Kurzer technischer Kontext und Überblick über das bestehende System.
 
-### 1.3 Goals
-- Technical goal 1
-- Technical goal 2
+### 1.3 Ziele
+- Technisches Ziel 1
+- Technisches Ziel 2
 
-### 1.4 Non-Goals
-- What this spec explicitly does NOT cover
+### 1.4 Nicht-Ziele
+- Was diese Spezifikation ausdrücklich NICHT abdeckt
 
-### 1.5 Requirement Mapping
+### 1.5 Zuordnung der Anforderungen
 
-| PRD Requirement | Tech Spec Section | Implementation Status |
+| PRD-Anforderung | Abschnitt der Tech Spec | Umsetzungsstatus |
 |----------------|-------------------|----------------------|
-| FR-001 | 4.1 REST Endpoints | Pending |
-| FR-002 | 3.1 Data Model | Pending |
+| FR-001 | 4.1 REST-Endpunkte | Ausstehend |
+| FR-002 | 3.1 Datenmodell | Ausstehend |
 
-> This table maps PRD functional requirements (FR-xxx) to the tech spec sections that describe their implementation. Run `/bear-project:trace` to verify coverage.
+> Diese Tabelle ordnet die funktionalen Anforderungen des PRD (FR-xxx) den Abschnitten der Tech Spec zu, die ihre Umsetzung beschreiben. Führen Sie `/bear-project:trace` aus, um die Abdeckung zu prüfen.
 
 ---
 
 ## 2. Architecture Overview
 
-### 2.1 System Context Diagram (C4 Level 1)
+### 2.1 Systemkontextdiagramm (C4 Level 1)
 
 ```mermaid
 C4Context
-    title System Context Diagram
+    title Systemkontextdiagramm
 
-    Person(user, "User", "End user of the system")
-    System(system, "Our System", "The system being designed")
-    System_Ext(external, "External Service", "Third-party integration")
+    Person(user, "Benutzer", "Endbenutzer des Systems")
+    System(system, "Unser System", "Das zu entwerfende System")
+    System_Ext(external, "Externer Dienst", "Integration eines Drittanbieters")
 
-    Rel(user, system, "Uses")
-    Rel(system, external, "Integrates with")
+    Rel(user, system, "Nutzt")
+    Rel(system, external, "Integriert mit")
 ```
 
-### 2.2 Container Diagram (C4 Level 2)
+### 2.2 Containerdiagramm (C4 Level 2)
 
 ```mermaid
 C4Container
-    title Container Diagram
+    title Containerdiagramm
 
-    Container(web, "Web App", "React/Vue/Angular", "Frontend SPA")
-    Container(api, "API", "Node.js/Python/PHP", "REST/GraphQL API")
-    Container(db, "Database", "PostgreSQL/MySQL", "Data persistence")
-    Container(cache, "Cache", "Redis", "Session & data cache")
-    Container(queue, "Queue", "RabbitMQ/Redis", "Async processing")
+    Container(web, "Web-App", "React/Vue/Angular", "Frontend-SPA")
+    Container(api, "API", "Node.js/Python/PHP", "REST-/GraphQL-API")
+    Container(db, "Datenbank", "PostgreSQL/MySQL", "Datenpersistenz")
+    Container(cache, "Cache", "Redis", "Sitzungs- und Datencache")
+    Container(queue, "Queue", "RabbitMQ/Redis", "Asynchrone Verarbeitung")
 
     Rel(web, api, "HTTPS/JSON")
     Rel(api, db, "SQL")
@@ -73,22 +73,22 @@ C4Container
     Rel(api, queue, "AMQP")
 ```
 
-### 2.3 Technology Stack
+### 2.3 Technologie-Stack
 
-| Layer | Technology | Version | Justification |
+| Schicht | Technologie | Version | Begründung |
 |-------|------------|---------|---------------|
 | Frontend | {framework} | {version} | {reason} |
 | Backend | {framework} | {version} | {reason} |
-| Database | {database} | {version} | {reason} |
+| Datenbank | {database} | {version} | {reason} |
 | Cache | {cache} | {version} | {reason} |
 | Queue | {queue} | {version} | {reason} |
-| Infrastructure | {cloud} | - | {reason} |
+| Infrastruktur | {cloud} | - | {reason} |
 
 ---
 
 ## 3. Data Model
 
-### 3.1 Entity Relationship Diagram
+### 3.1 Entity-Relationship-Diagramm
 
 ```mermaid
 erDiagram
@@ -125,9 +125,9 @@ erDiagram
     }
 ```
 
-### 3.2 Database Schema
+### 3.2 Datenbankschema
 
-#### Table: users
+#### Tabelle: users
 ```sql
 CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -143,47 +143,47 @@ CREATE TABLE users (
 CREATE INDEX idx_users_email ON users(email);
 ```
 
-### 3.3 Data Migration Strategy
+### 3.3 Strategie zur Datenmigration
 
-| Phase | Action | Rollback Plan |
+| Phase | Aktion | Rollback-Plan |
 |-------|--------|---------------|
-| 1 | Add new columns | Drop columns |
-| 2 | Migrate data | Restore from backup |
-| 3 | Remove deprecated | Keep backup for 30 days |
+| 1 | Neue Spalten hinzufügen | Spalten entfernen |
+| 2 | Daten migrieren | Aus Backup wiederherstellen |
+| 3 | Veraltetes entfernen | Backup 30 Tage aufbewahren |
 
 ---
 
-## 4. API Design
+## 4. API-Design
 
-### 4.1 REST Endpoints
+### 4.1 REST-Endpunkte
 
-#### Authentication
-| Method | Endpoint | Description | Auth |
+#### Authentifizierung
+| Methode | Endpunkt | Beschreibung | Auth |
 |--------|----------|-------------|------|
-| POST | `/api/v1/auth/login` | User login | No |
-| POST | `/api/v1/auth/register` | User registration | No |
-| POST | `/api/v1/auth/refresh` | Refresh token | Yes |
-| POST | `/api/v1/auth/logout` | User logout | Yes |
+| POST | `/api/v1/auth/login` | Benutzeranmeldung | Nein |
+| POST | `/api/v1/auth/register` | Benutzerregistrierung | Nein |
+| POST | `/api/v1/auth/refresh` | Token erneuern | Ja |
+| POST | `/api/v1/auth/logout` | Benutzerabmeldung | Ja |
 
-#### Resources
-| Method | Endpoint | Description | Auth |
+#### Ressourcen
+| Methode | Endpunkt | Beschreibung | Auth |
 |--------|----------|-------------|------|
-| GET | `/api/v1/users` | List users | Admin |
-| GET | `/api/v1/users/{id}` | Get user | Yes |
-| PUT | `/api/v1/users/{id}` | Update user | Owner |
-| DELETE | `/api/v1/users/{id}` | Delete user | Admin |
+| GET | `/api/v1/users` | Benutzer auflisten | Admin |
+| GET | `/api/v1/users/{id}` | Benutzer abrufen | Ja |
+| PUT | `/api/v1/users/{id}` | Benutzer aktualisieren | Eigentümer |
+| DELETE | `/api/v1/users/{id}` | Benutzer löschen | Admin |
 
-### 4.2 Request/Response Examples
+### 4.2 Beispiele für Anfragen und Antworten
 
 #### POST /api/v1/auth/login
 ```json
-// Request
+// Anfrage
 {
     "email": "user@example.com",
     "password": "securepassword"
 }
 
-// Response 200
+// Antwort 200
 {
     "access_token": "<ACCESS_TOKEN>",
     "refresh_token": "<REFRESH_TOKEN>",
@@ -191,28 +191,28 @@ CREATE INDEX idx_users_email ON users(email);
     "token_type": "Bearer"
 }
 
-// Response 401
+// Antwort 401
 {
     "error": "invalid_credentials",
-    "message": "Email or password is incorrect"
+    "message": "E-Mail oder Passwort ist falsch"
 }
 ```
 
-### 4.3 Error Codes
-| Code | HTTP Status | Description |
+### 4.3 Fehlercodes
+| Code | HTTP-Status | Beschreibung |
 |------|-------------|-------------|
-| `invalid_credentials` | 401 | Wrong email/password |
-| `token_expired` | 401 | Access token expired |
-| `forbidden` | 403 | Insufficient permissions |
-| `not_found` | 404 | Resource not found |
-| `validation_error` | 422 | Invalid input data |
+| `invalid_credentials` | 401 | Falsche E-Mail oder falsches Passwort |
+| `token_expired` | 401 | Access Token abgelaufen |
+| `forbidden` | 403 | Unzureichende Berechtigungen |
+| `not_found` | 404 | Ressource nicht gefunden |
+| `validation_error` | 422 | Ungültige Eingabedaten |
 
 ### 4.4 Rate Limiting
-| Endpoint | Limit | Window |
+| Endpunkt | Limit | Zeitfenster |
 |----------|-------|--------|
-| `/api/v1/auth/*` | 10 | 1 minute |
-| `/api/v1/*` | 100 | 1 minute |
-| `/api/v1/export/*` | 5 | 1 hour |
+| `/api/v1/auth/*` | 10 | 1 Minute |
+| `/api/v1/*` | 100 | 1 Minute |
+| `/api/v1/export/*` | 5 | 1 Stunde |
 
 ---
 
@@ -220,33 +220,33 @@ CREATE INDEX idx_users_email ON users(email);
 
 ### 5.1 Backend Components
 
-#### Service Layer Architecture
+#### Architektur der Service-Schicht
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                    Controllers                           │
-│  (HTTP handling, validation, response formatting)        │
+│  (HTTP-Verarbeitung, Validierung, Antwortformatierung)  │
 ├─────────────────────────────────────────────────────────┤
 │                    Services                              │
-│  (Business logic, orchestration)                         │
+│  (Geschäftslogik, Orchestrierung)                       │
 ├─────────────────────────────────────────────────────────┤
 │                    Repositories                          │
-│  (Data access, queries)                                  │
+│  (Datenzugriff, Abfragen)                               │
 ├─────────────────────────────────────────────────────────┤
 │                    Models/Entities                       │
-│  (Domain objects, validation rules)                      │
+│  (Domänenobjekte, Validierungsregeln)                   │
 └─────────────────────────────────────────────────────────┘
 ```
 
-#### Key Services
-| Service | Responsibility | Dependencies |
+#### Zentrale Services
+| Service | Verantwortung | Abhängigkeiten |
 |---------|----------------|--------------|
-| `AuthService` | Authentication, tokens | UserRepository, JwtService |
-| `UserService` | User CRUD, profiles | UserRepository, CacheService |
-| `OrderService` | Order processing | OrderRepository, PaymentService |
+| `AuthService` | Authentifizierung, Tokens | UserRepository, JwtService |
+| `UserService` | Benutzer-CRUD, Profile | UserRepository, CacheService |
+| `OrderService` | Bestellabwicklung | OrderRepository, PaymentService |
 
 ### 5.2 Frontend Components
 
-#### Component Hierarchy
+#### Komponentenhierarchie
 ```
 App
 ├── Layout
@@ -265,7 +265,7 @@ App
 ```
 
 #### State Management
-| Store | State | Actions |
+| Store | Zustand | Aktionen |
 |-------|-------|---------|
 | `authStore` | user, token, isAuthenticated | login, logout, refresh |
 | `uiStore` | theme, sidebar, notifications | toggle, notify |
@@ -291,25 +291,25 @@ App
 
 ---
 
-## 6. Integration Points
+## 6. Integrationspunkte
 
-### 6.1 External Services
+### 6.1 Externe Dienste
 
-| Service | Purpose | Protocol | Auth Method |
+| Dienst | Zweck | Protokoll | Auth-Verfahren |
 |---------|---------|----------|-------------|
-| Stripe | Payments | REST | API Key |
-| SendGrid | Email | REST | API Key |
-| AWS S3 | File storage | SDK | IAM Role |
-| Twilio | SMS | REST | API Key |
+| Stripe | Zahlungen | REST | API-Schlüssel |
+| SendGrid | E-Mail | REST | API-Schlüssel |
+| AWS S3 | Dateiablage | SDK | IAM-Rolle |
+| Twilio | SMS | REST | API-Schlüssel |
 
-### 6.2 Internal Services
+### 6.2 Interne Dienste
 
-| Service | Purpose | Protocol | Discovery |
+| Dienst | Zweck | Protokoll | Discovery |
 |---------|---------|----------|-----------|
-| Auth Service | Authentication | gRPC | Consul |
-| Notification Service | Alerts | AMQP | Static |
+| Auth Service | Authentifizierung | gRPC | Consul |
+| Notification Service | Benachrichtigungen | AMQP | Statisch |
 
-### 6.3 Event-Driven Architecture
+### 6.3 Ereignisgesteuerte Architektur
 
 ```mermaid
 flowchart LR
@@ -319,8 +319,8 @@ flowchart LR
     B --> E[Analytics Service]
 ```
 
-#### Events Published
-| Event | Payload | Consumers |
+#### Veröffentlichte Ereignisse
+| Ereignis | Payload | Konsumenten |
 |-------|---------|-----------|
 | `user.created` | `{id, email, name}` | Email, Analytics |
 | `order.created` | `{id, userId, items, total}` | Email, Inventory |
@@ -330,86 +330,86 @@ flowchart LR
 
 ## 7. Security Considerations
 
-### 7.1 Authentication
-- **Method**: JWT with refresh tokens
-- **Token Lifetime**: Access (15 min), Refresh (7 days)
-- **Storage**: HttpOnly cookies (refresh), Memory (access)
+### 7.1 Authentifizierung
+- **Verfahren**: JWT mit Refresh Tokens
+- **Token-Lebensdauer**: Access (15 Min.), Refresh (7 Tage)
+- **Speicherung**: HttpOnly-Cookies (Refresh), Arbeitsspeicher (Access)
 
-### 7.2 Authorization
-- **Model**: RBAC (Role-Based Access Control)
-- **Roles**: Admin, Manager, User, Guest
-- **Implementation**: Middleware + Policy classes
+### 7.2 Autorisierung
+- **Modell**: RBAC (rollenbasierte Zugriffskontrolle)
+- **Rollen**: Admin, Manager, User, Guest
+- **Umsetzung**: Middleware + Policy-Klassen
 
-### 7.3 Data Protection
-| Data Type | At Rest | In Transit |
+### 7.3 Datenschutz
+| Datentyp | Im Ruhezustand | Bei Übertragung |
 |-----------|---------|------------|
-| Passwords | Argon2id | N/A |
-| PII | AES-256 | TLS 1.3 |
+| Passwörter | Argon2id | N/A |
+| Personenbezogene Daten | AES-256 | TLS 1.3 |
 | Tokens | N/A | TLS 1.3 |
 | Backups | AES-256 | TLS 1.3 |
 
-### 7.4 OWASP Top 10 Mitigations
-| Vulnerability | Mitigation |
+### 7.4 Maßnahmen gegen die OWASP Top 10
+| Schwachstelle | Gegenmaßnahme |
 |---------------|------------|
-| Injection | Parameterized queries, ORM |
-| Broken Auth | MFA, rate limiting, secure tokens |
-| XSS | CSP headers, output encoding |
-| CSRF | SameSite cookies, CSRF tokens |
-| Security Misconfiguration | Automated security scanning |
+| Injection | Parametrisierte Abfragen, ORM |
+| Fehlerhafte Authentifizierung | MFA, Rate Limiting, sichere Tokens |
+| XSS | CSP-Header, Ausgabekodierung |
+| CSRF | SameSite-Cookies, CSRF-Tokens |
+| Sicherheitsrelevante Fehlkonfiguration | Automatisierte Sicherheitsscans |
 
 ---
 
-## 8. Performance & Scalability
+## 8. Performance und Skalierbarkeit
 
-### 8.1 Performance Requirements
-| Metric | Target | Measurement |
+### 8.1 Performance-Anforderungen
+| Metrik | Zielwert | Messung |
 |--------|--------|-------------|
 | TTFB | < 200ms | p95 |
 | LCP | < 2.5s | p75 |
-| API Response | < 100ms | p95 |
-| DB Query | < 50ms | p95 |
+| API-Antwort | < 100ms | p95 |
+| DB-Abfrage | < 50ms | p95 |
 
-### 8.2 Caching Strategy
-| Layer | Technology | TTL | Invalidation |
+### 8.2 Caching-Strategie
+| Schicht | Technologie | TTL | Invalidierung |
 |-------|------------|-----|--------------|
-| Browser | HTTP Cache | 1h | ETag |
-| CDN | CloudFlare | 24h | Purge API |
-| Application | Redis | 5m | Event-based |
-| Database | Query Cache | 1m | Auto |
+| Browser | HTTP-Cache | 1h | ETag |
+| CDN | CloudFlare | 24h | Purge-API |
+| Anwendung | Redis | 5m | Ereignisbasiert |
+| Datenbank | Query Cache | 1m | Automatisch |
 
-### 8.3 Scaling Strategy
-| Component | Strategy | Trigger |
+### 8.3 Skalierungsstrategie
+| Komponente | Strategie | Auslöser |
 |-----------|----------|---------|
-| Web | Horizontal (Auto) | CPU > 70% |
-| API | Horizontal (Auto) | CPU > 70% |
-| Database | Read Replicas | Connections > 80% |
-| Cache | Cluster Mode | Memory > 80% |
+| Web | Horizontal (automatisch) | CPU > 70% |
+| API | Horizontal (automatisch) | CPU > 70% |
+| Datenbank | Read Replicas | Verbindungen > 80% |
+| Cache | Cluster-Modus | Speicher > 80% |
 
 ---
 
 ## 9. Testing Strategy
 
-### 9.1 Unit Tests
-- **Coverage Target**: 80%
+### 9.1 Unit-Tests
+- **Abdeckungsziel**: 80%
 - **Framework**: Jest / PHPUnit / pytest
-- **Mocking**: Service dependencies
+- **Mocking**: Service-Abhängigkeiten
 
-### 9.2 Integration Tests
-- **Scope**: API endpoints, database operations
+### 9.2 Integrationstests
+- **Umfang**: API-Endpunkte, Datenbankoperationen
 - **Framework**: Supertest / Cypress
-- **Database**: Test containers
+- **Datenbank**: Testcontainer
 
-### 9.3 E2E Tests
-- **Scope**: Critical user journeys
+### 9.3 E2E-Tests
+- **Umfang**: kritische User Journeys
 - **Framework**: Playwright / Cypress
-- **Environments**: Staging
+- **Umgebungen**: Staging
 
-### 9.4 Performance Tests
-- **Tool**: k6 / JMeter
-- **Scenarios**: Load, Stress, Spike
-- **Baseline**: 1000 concurrent users
+### 9.4 Performance-Tests
+- **Werkzeug**: k6 / JMeter
+- **Szenarien**: Last, Stress, Spitzen
+- **Baseline**: 1000 gleichzeitige Benutzer
 
-### 9.5 Test Pyramid
+### 9.5 Testpyramide
 ```
         /\
        /  \      E2E (10%)
@@ -424,105 +424,105 @@ flowchart LR
 
 ## 10. Deployment
 
-### 10.1 Environments
-| Environment | Purpose | URL | Branch |
+### 10.1 Umgebungen
+| Umgebung | Zweck | URL | Branch |
 |-------------|---------|-----|--------|
-| Development | Dev testing | dev.example.com | develop |
-| Staging | QA testing | staging.example.com | release/* |
-| Production | Live | example.com | main |
+| Entwicklung | Entwicklertests | dev.example.com | develop |
+| Staging | QA-Tests | staging.example.com | release/* |
+| Produktion | Live | example.com | main |
 
-### 10.2 CI/CD Pipeline
+### 10.2 CI/CD-Pipeline
 ```mermaid
 flowchart LR
     A[Push] --> B[Lint]
     B --> C[Test]
     C --> D[Build]
-    D --> E[Security Scan]
+    D --> E[Sicherheitsscan]
     E --> F{Branch?}
     F -->|develop| G[Deploy Dev]
     F -->|release/*| H[Deploy Staging]
     F -->|main| I[Deploy Prod]
 ```
 
-### 10.3 Rollback Strategy
-1. **Automatic**: Health check failures trigger rollback
-2. **Manual**: `kubectl rollout undo` or feature flag
-3. **Database**: Backward-compatible migrations only
-4. **Recovery Time**: < 5 minutes
+### 10.3 Rollback-Strategie
+1. **Automatisch**: fehlgeschlagene Health Checks lösen den Rollback aus
+2. **Manuell**: `kubectl rollout undo` oder Feature Flag
+3. **Datenbank**: nur abwärtskompatible Migrationen
+4. **Wiederherstellungszeit**: < 5 Minuten
 
 ---
 
-## 11. Monitoring & Observability
+## 11. Monitoring und Observability
 
 ### 11.1 Logging
-| Level | Use Case | Retention |
+| Level | Anwendungsfall | Aufbewahrung |
 |-------|----------|-----------|
-| ERROR | Exceptions, failures | 90 days |
-| WARN | Degraded performance | 30 days |
-| INFO | Business events | 14 days |
-| DEBUG | Development only | 1 day |
+| ERROR | Exceptions, Ausfälle | 90 Tage |
+| WARN | Verminderte Performance | 30 Tage |
+| INFO | Geschäftsereignisse | 14 Tage |
+| DEBUG | Nur Entwicklung | 1 Tag |
 
-### 11.2 Metrics
-| Metric | Type | Alert Threshold |
+### 11.2 Metriken
+| Metrik | Typ | Alarmschwelle |
 |--------|------|-----------------|
-| Request Rate | Counter | N/A |
-| Error Rate | Gauge | > 1% |
-| Response Time | Histogram | p99 > 1s |
-| CPU Usage | Gauge | > 80% |
-| Memory Usage | Gauge | > 85% |
+| Anfragerate | Counter | N/A |
+| Fehlerrate | Gauge | > 1% |
+| Antwortzeit | Histogram | p99 > 1s |
+| CPU-Auslastung | Gauge | > 80% |
+| Speicherauslastung | Gauge | > 85% |
 
-### 11.3 Alerting
-| Alert | Severity | Channel | Response Time |
+### 11.3 Alarmierung
+| Alarm | Schweregrad | Kanal | Reaktionszeit |
 |-------|----------|---------|---------------|
-| Service Down | Critical | PagerDuty | 5 min |
-| High Error Rate | High | Slack | 15 min |
-| Performance Degradation | Medium | Email | 1 hour |
+| Dienst ausgefallen | Kritisch | PagerDuty | 5 Min. |
+| Hohe Fehlerrate | Hoch | Slack | 15 Min. |
+| Performance-Verschlechterung | Mittel | E-Mail | 1 Stunde |
 
 ---
 
-## 12. Technical Decisions (ADRs)
+## 12. Technische Entscheidungen (ADRs)
 
-| ID | Decision | Options Considered | Chosen | Rationale |
+| ID | Entscheidung | Betrachtete Optionen | Gewählt | Begründung |
 |----|----------|-------------------|--------|-----------|
-| ADR-001 | Database | PostgreSQL, MySQL, MongoDB | PostgreSQL | ACID compliance, JSON support |
-| ADR-002 | Cache | Redis, Memcached | Redis | Persistence, data structures |
-| ADR-003 | API Style | REST, GraphQL, gRPC | REST | Simplicity, caching, team expertise |
+| ADR-001 | Datenbank | PostgreSQL, MySQL, MongoDB | PostgreSQL | ACID-Konformität, JSON-Unterstützung |
+| ADR-002 | Cache | Redis, Memcached | Redis | Persistenz, Datenstrukturen |
+| ADR-003 | API-Stil | REST, GraphQL, gRPC | REST | Einfachheit, Caching, Know-how im Team |
 
 ---
 
-## 13. Dependencies & Risks
+## 13. Abhängigkeiten und Risiken
 
-### 13.1 Technical Dependencies
-| Dependency | Version | License | Risk |
+### 13.1 Technische Abhängigkeiten
+| Abhängigkeit | Version | Lizenz | Risiko |
 |------------|---------|---------|------|
-| {library} | {version} | MIT | Low |
-| {framework} | {version} | Apache 2.0 | Low |
+| {library} | {version} | MIT | Niedrig |
+| {framework} | {version} | Apache 2.0 | Niedrig |
 
-### 13.2 Technical Risks
-| Risk | Probability | Impact | Mitigation |
+### 13.2 Technische Risiken
+| Risiko | Wahrscheinlichkeit | Auswirkung | Gegenmaßnahme |
 |------|-------------|--------|------------|
-| Third-party API downtime | Medium | High | Circuit breaker, fallback |
-| Database scaling | Low | High | Sharding strategy ready |
-| Security vulnerability | Medium | Critical | Regular audits, updates |
+| Ausfall einer Drittanbieter-API | Mittel | Hoch | Circuit Breaker, Fallback |
+| Skalierung der Datenbank | Niedrig | Hoch | Sharding-Strategie vorbereitet |
+| Sicherheitslücke | Mittel | Kritisch | Regelmäßige Audits, Updates |
 
 ---
 
-## 14. Appendix
+## 14. Anhang
 
-### 14.1 Glossary
-| Term | Definition |
+### 14.1 Glossar
+| Begriff | Definition |
 |------|------------|
 | JWT | JSON Web Token |
 | RBAC | Role-Based Access Control |
 | CDN | Content Delivery Network |
 
-### 14.2 References
-- [PRD Document](./prd.md)
-- [API Documentation](./api-docs.md)
+### 14.2 Referenzen
+- [PRD-Dokument](./prd.md)
+- [API-Dokumentation](./api-docs.md)
 - [Architecture Decision Records](./adr/)
 
-### 14.3 Revision History
-| Version | Date | Author | Changes |
+### 14.3 Änderungshistorie
+| Version | Datum | Autor | Änderungen |
 |---------|------|--------|---------|
-| 0.1 | {date} | {author} | Initial draft |
-| 1.0 | {date} | {author} | Approved version |
+| 0.1 | {date} | {author} | Erster Entwurf |
+| 1.0 | {date} | {author} | Freigegebene Version |

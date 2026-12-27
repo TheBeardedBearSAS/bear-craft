@@ -95,7 +95,7 @@ public function fetch(string $url): string
 
 ```php
 <?php
-// ✅ Secure - Security headers — X-XSS-Protection est déprécié, s'appuyer sur CSP Level 3
+// ✅ Secure - Security headers — X-XSS-Protection is deprecated, rely on CSP Level 3
 $response->headers->set('X-Content-Type-Options', 'nosniff');
 $response->headers->set('X-Frame-Options', 'DENY');
 $response->headers->set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests");

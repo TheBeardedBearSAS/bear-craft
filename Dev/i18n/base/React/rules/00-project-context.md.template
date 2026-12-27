@@ -1,120 +1,120 @@
-# Contexte du Projet - {{PROJECT_NAME}}
+# Project Context - {{PROJECT_NAME}}
 
-## Informations Générales
+## General Information
 
-**Nom du projet** : {{PROJECT_NAME}}
+**Project name**: {{PROJECT_NAME}}
 
-**Stack technique** : {{TECH_STACK}}
+**Technical stack**: {{TECH_STACK}}
 
-**Version de Node.js** : {{NODE_VERSION}}
+**Node.js version**: {{NODE_VERSION}}
 
-**Gestionnaire de paquets** : {{PACKAGE_MANAGER}}
+**Package manager**: {{PACKAGE_MANAGER}}
 
-**Framework React** : {{REACT_FRAMEWORK}}
+**React framework**: {{REACT_FRAMEWORK}}
 
-## Description du Projet
+## Project Description
 
 {{PROJECT_DESCRIPTION}}
 
-## Objectifs du Projet
+## Project Goals
 
 {{PROJECT_GOALS}}
 
-## Architecture Technique
+## Technical Architecture
 
 ### Frontend
-- **Framework** : React {{REACT_VERSION}} avec TypeScript {{TYPESCRIPT_VERSION}}
-- **Build Tool** : {{BUILD_TOOL}}
-- **Routing** : {{ROUTING_LIBRARY}}
-- **State Management** : {{STATE_MANAGEMENT}}
-- **Styling** : {{STYLING_SOLUTION}}
-- **Testing** : {{TESTING_FRAMEWORK}}
+- **Framework**: React {{REACT_VERSION}} with TypeScript {{TYPESCRIPT_VERSION}}
+- **Build Tool**: {{BUILD_TOOL}}
+- **Routing**: {{ROUTING_LIBRARY}}
+- **State Management**: {{STATE_MANAGEMENT}}
+- **Styling**: {{STYLING_SOLUTION}}
+- **Testing**: {{TESTING_FRAMEWORK}}
 
 ### Backend / API
-- **API Type** : {{API_TYPE}}
-- **Base URL** : {{API_BASE_URL}}
-- **Authentication** : {{AUTH_METHOD}}
+- **API Type**: {{API_TYPE}}
+- **Base URL**: {{API_BASE_URL}}
+- **Authentication**: {{AUTH_METHOD}}
 
 ### Infrastructure
-- **Hosting** : {{HOSTING_PLATFORM}}
-- **CI/CD** : {{CICD_PLATFORM}}
-- **Containerization** : {{CONTAINERIZATION}}
+- **Hosting**: {{HOSTING_PLATFORM}}
+- **CI/CD**: {{CICD_PLATFORM}}
+- **Containerization**: {{CONTAINERIZATION}}
 
-## Structure du Projet
+## Project Structure
 
 ```
 {{PROJECT_NAME}}/
 ├── src/
-│   ├── components/           # Composants réutilisables
-│   │   ├── atoms/           # Composants atomiques
-│   │   ├── molecules/       # Composants moléculaires
-│   │   ├── organisms/       # Composants organismes
-│   │   └── templates/       # Templates de page
-│   ├── features/            # Fonctionnalités métier
+│   ├── components/           # Reusable components
+│   │   ├── atoms/           # Atomic components
+│   │   ├── molecules/       # Molecular components
+│   │   ├── organisms/       # Organism components
+│   │   └── templates/       # Page templates
+│   ├── features/            # Business features
 │   │   └── [feature-name]/
-│   │       ├── components/  # Composants spécifiques
-│   │       ├── hooks/       # Hooks custom
-│   │       ├── services/    # Services API
-│   │       ├── types/       # Types TypeScript
-│   │       └── utils/       # Utilitaires
-│   ├── hooks/               # Hooks globaux
-│   ├── services/            # Services partagés
+│   │       ├── components/  # Feature-specific components
+│   │       ├── hooks/       # Custom hooks
+│   │       ├── services/    # API services
+│   │       ├── types/       # TypeScript types
+│   │       └── utils/       # Utilities
+│   ├── hooks/               # Global hooks
+│   ├── services/            # Shared services
 │   ├── store/               # State management
-│   ├── types/               # Types TypeScript globaux
-│   ├── utils/               # Utilitaires globaux
-│   ├── styles/              # Styles globaux
+│   ├── types/               # Global TypeScript types
+│   ├── utils/               # Global utilities
+│   ├── styles/              # Global styles
 │   ├── config/              # Configuration
-│   └── App.tsx              # Composant racine
-├── public/                  # Assets statiques
-├── tests/                   # Tests E2E
+│   └── App.tsx              # Root component
+├── public/                  # Static assets
+├── tests/                   # E2E tests
 ├── .husky/                  # Git hooks
-├── docker/                  # Configuration Docker
+├── docker/                  # Docker configuration
 └── docs/                    # Documentation
 ```
 
-## Équipe et Responsabilités
+## Team and Responsibilities
 
-### Développeurs
+### Developers
 {{TEAM_MEMBERS}}
 
 ### Code Owners
 {{CODE_OWNERS}}
 
-## Workflow de Développement
+## Development Workflow
 
 ### Branches
-- `main` : Production
-- `develop` : Développement
-- `feature/*` : Nouvelles fonctionnalités
-- `fix/*` : Corrections de bugs
-- `refactor/*` : Refactoring
-- `hotfix/*` : Corrections urgentes
+- `main`: Production
+- `develop`: Development
+- `feature/*`: New features
+- `fix/*`: Bug fixes
+- `refactor/*`: Refactoring
+- `hotfix/*`: Urgent fixes
 
-### Process de Review
+### Review Process
 {{REVIEW_PROCESS}}
 
-## Environnements
+## Environments
 
-### Développement Local
-- **URL** : {{DEV_URL}}
-- **API** : {{DEV_API_URL}}
+### Local Development
+- **URL**: {{DEV_URL}}
+- **API**: {{DEV_API_URL}}
 
 ### Staging
-- **URL** : {{STAGING_URL}}
-- **API** : {{STAGING_API_URL}}
+- **URL**: {{STAGING_URL}}
+- **API**: {{STAGING_API_URL}}
 
 ### Production
-- **URL** : {{PRODUCTION_URL}}
-- **API** : {{PRODUCTION_API_URL}}
+- **URL**: {{PRODUCTION_URL}}
+- **API**: {{PRODUCTION_API_URL}}
 
-## Commandes Principales
+## Main Commands
 
 ### Installation
 ```bash
 {{PACKAGE_MANAGER}} install
 ```
 
-### Développement
+### Development
 ```bash
 {{PACKAGE_MANAGER}} run dev
 ```
@@ -136,7 +136,7 @@
 {{PACKAGE_MANAGER}} run format
 ```
 
-## Variables d'Environnement
+## Environment Variables
 
 ```env
 # API
@@ -154,27 +154,27 @@ VITE_FEATURE_{{FEATURE_FLAG}}={{FEATURE_VALUE}}
 VITE_ANALYTICS_ID={{ANALYTICS_ID}}
 ```
 
-## Conventions de Nommage
+## Naming Conventions
 
-### Fichiers
-- **Composants** : PascalCase (ex: `UserProfile.tsx`)
-- **Hooks** : camelCase avec préfixe "use" (ex: `useAuth.ts`)
-- **Utils** : camelCase (ex: `formatDate.ts`)
-- **Constants** : UPPER_SNAKE_CASE (ex: `API_ENDPOINTS.ts`)
-- **Types** : PascalCase (ex: `User.types.ts`)
+### Files
+- **Components**: PascalCase (e.g. `UserProfile.tsx`)
+- **Hooks**: camelCase with the "use" prefix (e.g. `useAuth.ts`)
+- **Utils**: camelCase (e.g. `formatDate.ts`)
+- **Constants**: UPPER_SNAKE_CASE (e.g. `API_ENDPOINTS.ts`)
+- **Types**: PascalCase (e.g. `User.types.ts`)
 
 ### Code
-- **Components** : PascalCase
-- **Functions** : camelCase
-- **Constants** : UPPER_SNAKE_CASE
-- **Types/Interfaces** : PascalCase avec préfixe "I" pour interfaces (optionnel)
-- **Enums** : PascalCase
+- **Components**: PascalCase
+- **Functions**: camelCase
+- **Constants**: UPPER_SNAKE_CASE
+- **Types/Interfaces**: PascalCase with the "I" prefix for interfaces (optional)
+- **Enums**: PascalCase
 
-## Règles Spécifiques au Projet
+## Project-Specific Rules
 
 {{PROJECT_SPECIFIC_RULES}}
 
-## Dépendances Principales
+## Main Dependencies
 
 ### Production
 ```json
@@ -186,7 +186,7 @@ VITE_ANALYTICS_ID={{ANALYTICS_ID}}
 }
 ```
 
-### Développement
+### Development
 ```json
 {
   "vite": "{{VITE_VERSION}}",
@@ -197,27 +197,27 @@ VITE_ANALYTICS_ID={{ANALYTICS_ID}}
 }
 ```
 
-## Ressources et Documentation
+## Resources and Documentation
 
-### Documentation Interne
-- **Architecture** : `docs/architecture.md`
-- **API Reference** : `docs/api-reference.md`
-- **Components** : Storybook disponible à {{STORYBOOK_URL}}
+### Internal Documentation
+- **Architecture**: `docs/architecture.md`
+- **API Reference**: `docs/api-reference.md`
+- **Components**: Storybook available at {{STORYBOOK_URL}}
 
-### Documentation Externe
-- **React** : https://react.dev
-- **TypeScript** : https://www.typescriptlang.org/docs
+### External Documentation
+- **React**: https://react.dev
+- **TypeScript**: https://www.typescriptlang.org/docs
 - {{EXTERNAL_DOCS}}
 
-## Notes Importantes
+## Important Notes
 
 {{IMPORTANT_NOTES}}
 
-## Historique des Changements Majeurs
+## Major Changes History
 
 {{CHANGELOG_HIGHLIGHTS}}
 
 ---
 
-**Dernière mise à jour** : {{LAST_UPDATE_DATE}}
-**Mainteneur** : {{MAINTAINER_NAME}}
+**Last updated**: {{LAST_UPDATE_DATE}}
+**Maintainer**: {{MAINTAINER_NAME}}

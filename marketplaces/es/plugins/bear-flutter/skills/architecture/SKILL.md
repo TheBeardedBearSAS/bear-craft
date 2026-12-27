@@ -5,6 +5,6 @@ description: Arquitectura Flutter - Clean. Use when designing architecture or re
 
 # Arquitectura Flutter - Clean Architecture y Mejores Prácticas
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/flutter/architecture.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/flutter/architecture.md para la documentación detallada.

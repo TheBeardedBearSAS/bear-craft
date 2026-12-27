@@ -57,7 +57,7 @@ export default function App() {
 npx expo
 ```
 
-### Commandes Essentielles
+### Commandes essentielles
 
 ```bash
 # Créer nouveau projet
@@ -66,26 +66,26 @@ npx create-expo-app my-app --template blank-typescript
 
 # Démarrer dev server
 npx expo start
-npx expo start --clear  # Clear cache
-npx expo start --tunnel # Expose via tunnel (LAN)
+npx expo start --clear  # Vider le cache
+npx expo start --tunnel # Exposer via un tunnel (LAN)
 
-# Run on specific platform
+# Lancer sur une plateforme donnée
 npx expo start --ios
 npx expo start --android
 npx expo start --web
 
-# Prebuild (generate native folders)
+# Prebuild (générer les dossiers natifs)
 npx expo prebuild
 npx expo prebuild --clean
 
-# Install packages
+# Installer des paquets
 npx expo install expo-camera
-npx expo install --fix  # Fix version mismatches
+npx expo install --fix  # Corriger les versions incompatibles
 
-# Doctor (check setup)
+# Doctor (vérifier l'installation)
 npx expo-doctor
 
-# Upgrade project
+# Mettre à niveau le projet
 npx expo install expo@latest
 npx expo install --fix
 ```
@@ -115,14 +115,14 @@ eas build --platform ios --profile preview
 eas build --platform android
 eas build --platform android --profile preview
 
-# Build both
+# Construire les deux
 eas build --platform all
 
-# Local build
+# Build local
 eas build --platform ios --local
 ```
 
-### eas.json Configuration
+### Configuration d'eas.json
 
 ```json
 {
@@ -180,10 +180,10 @@ eas build --platform ios --local
 # Configure
 eas update:configure
 
-# Publish update
+# Publier une mise à jour
 eas update --branch production --message "Bug fixes"
 
-# View updates
+# Consulter les mises à jour
 eas update:list
 ```
 
@@ -194,12 +194,12 @@ eas update:list
 ### metro.config.js
 
 ```javascript
-// Learn more: https://docs.expo.dev/guides/customizing-metro
+// En savoir plus : https://docs.expo.dev/guides/customizing-metro
 const { getDefaultConfig } = require('expo/metro-config');
 
 const config = getDefaultConfig(__dirname);
 
-// Add support for additional file types
+// Prendre en charge d'autres types de fichiers
 config.resolver.assetExts.push(
   'db',
   'mp3',
@@ -209,7 +209,7 @@ config.resolver.assetExts.push(
   'jpg'
 );
 
-// Add support for .cjs files
+// Prendre en charge les fichiers .cjs
 config.resolver.sourceExts.push('cjs');
 
 module.exports = config;
@@ -299,7 +299,7 @@ npx expo start
 # Install
 brew install --cask react-native-debugger
 
-# Or download from GitHub
+# Ou télécharger depuis GitHub
 # https://github.com/jhen0409/react-native-debugger
 ```
 
@@ -331,7 +331,7 @@ npx react-native start
 
 > **Note historique :** Flipper (`brew install --cask flipper`) fonctionnait avec les versions < 0.73. Il n'est plus maintenu pour la Nouvelle Architecture et ne doit pas être utilisé sur RN 0.73+.
 
-### VS Code Extensions
+### Extensions VS Code
 
 ```json
 {
@@ -349,7 +349,7 @@ npx react-native start
 
 ---
 
-## Package Management
+## Gestion des paquets
 
 ### npm vs yarn
 
@@ -366,25 +366,25 @@ yarn add package-name
 yarn add -D package-name
 yarn script-name
 
-# Prefer npm for Expo projects (better compatibility)
+# Préférer npm pour les projets Expo (meilleure compatibilité)
 ```
 
-### Version Management
+### Gestion des versions
 
 ```bash
-# Check outdated
+# Vérifier les paquets obsolètes
 npm outdated
 
-# Update packages
+# Mettre à jour les paquets
 npx expo install --fix
 
-# Update specific package
+# Mettre à jour un paquet précis
 npx expo install expo-camera@latest
 ```
 
 ---
 
-## Checklist Tooling
+## Checklist du tooling
 
 - [ ] Node.js >= 22.13 installé
 - [ ] Expo CLI installé

@@ -3,8 +3,8 @@ name: architecture-clean-ddd
 description: Architecture Clean + DDD + Hexagonal. Use when designing architecture or reviewing code structure.
 ---
 
-# Architecture Clean + DDD + Hexagonal - Atoll Tourisme
+# Architecture Clean + DDD + Hexagonal
 
-This skill provides guidelines and best practices.
+Ce skill fournit des directives et des bonnes pratiques.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/architecture.md for detailed documentation.
+Voir ${CLAUDE_PLUGIN_ROOT}/references/symfony/architecture.md pour la documentation détaillée.

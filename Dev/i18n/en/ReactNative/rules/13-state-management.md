@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Stratégie multi-niveau pour gérer l'état dans React Native:
+Multi-level strategy for managing state in React Native:
 1. **Server State**: React Query
 2. **Global Client State**: Zustand
 3. **Persistent Storage**: MMKV
@@ -616,14 +616,14 @@ export const useOfflineQuery = <T,>(
 
 ## Checklist State Management
 
-- [ ] React Query pour server state
-- [ ] Zustand pour global client state
-- [ ] MMKV pour persistence rapide
-- [ ] SecureStore pour données sensibles
-- [ ] useState pour local state
-- [ ] Selectors pour optimisation
-- [ ] Offline support si nécessaire
-- [ ] DevTools configuré
+- [ ] React Query for server state
+- [ ] Zustand for global client state
+- [ ] MMKV for fast persistence
+- [ ] SecureStore for sensitive data
+- [ ] useState for local state
+- [ ] Selectors for optimization
+- [ ] Offline support where necessary
+- [ ] DevTools configured
 
 ---
 

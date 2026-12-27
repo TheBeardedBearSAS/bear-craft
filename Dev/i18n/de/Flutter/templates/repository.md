@@ -1,4 +1,4 @@
-# Repository Template
+# Repository-Template
 
 ## Interface (Domain Layer)
 
@@ -16,7 +16,7 @@ abstract class MyRepository {
 }
 ```
 
-## Implementation (Data Layer)
+## Implementierung (Data Layer)
 
 ```dart
 import 'package:fpdart/fpdart.dart';

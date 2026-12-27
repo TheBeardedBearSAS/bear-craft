@@ -1,80 +1,80 @@
-# Docker & Hadolint - Atoll Tourisme
+# Docker & Hadolint
 
-## Overview
+## Visão geral
 
-L'utilisation de **Docker est OBLIGATOIRE** pour tout le projet Atoll Tourisme. Aucune commande ne doit être exécutée directement sur la machine locale.
+O uso do **Docker é OBRIGATÓRIO** em todo o projeto. Nenhum comando deve ser executado diretamente na máquina local.
 
-> **Rappel utilisateur global (CLAUDE.md):**
-> - TOUJOURS utiliser docker pour les commandes afin de s'abstraire de l'env local
-> - Ne pas stocker de fichier dans /tmp
+> **Lembrete global do usuário (CLAUDE.md):**
+> - SEMPRE usar docker nos comandos para se abstrair do ambiente local
+> - Não armazenar arquivos em /tmp
 
-> **Références:**
-> - `01-symfony-best-practices.md` - Standards Symfony
-> - `08-quality-tools.md` - Validation qualité
-> - `07-testing-tdd-bdd.md` - Tests avec Docker
+> **Referências:**
+> - `01-symfony-best-practices.md` - Padrões Symfony
+> - `08-quality-tools.md` - Validação de qualidade
+> - `07-testing-tdd-bdd.md` - Testes com Docker
 
 ---
 
-## Table des matières
+## Índice
 
-1. [Règles Docker obligatoires](#règles-docker-obligatoires)
-2. [Structure Docker](#structure-docker)
-3. [Makefile obligatoire](#makefile-obligatoire)
-4. [Hadolint configuration](#hadolint-configuration)
-5. [Best practices Dockerfile](#best-practices-dockerfile)
+1. [Regras Docker obrigatórias](#regras-docker-obrigatórias)
+2. [Estrutura Docker](#estrutura-docker)
+3. [Makefile obrigatório](#makefile-obrigatório)
+4. [Configuração do Hadolint](#configuração-do-hadolint)
+5. [Boas práticas de Dockerfile](#boas-práticas-de-dockerfile)
 6. [Docker Compose](#docker-compose)
-7. [Checklist de validation](#checklist-de-validation)
+7. [Checklist de validação](#checklist-de-validação)
 
 ---
 
-## Règles Docker obligatoires
+## Regras Docker obrigatórias
 
-### 1. TOUT passe par Docker
+### 1. TUDO passa pelo Docker
 
 ```bash
-# ❌ INTERDIT: Commandes directes
+# ❌ PROIBIDO: comandos diretos
 php bin/console cache:clear
 composer install
 npm run dev
 
-# ✅ OBLIGATOIRE: Via Docker
+# ✅ OBRIGATÓRIO: via Docker
 make console CMD="cache:clear"
 make composer-install
 make npm-dev
 ```
 
-### 2. TOUT passe par Makefile
+### 2. TUDO passa pelo Makefile
 
 ```bash
-# ❌ INTERDIT: docker-compose directement
+# ❌ PROIBIDO: docker-compose diretamente
 docker-compose exec php bin/console cache:clear
 
-# ✅ OBLIGATOIRE: Via Makefile
+# ✅ OBRIGATÓRIO: via Makefile
 make console CMD="cache:clear"
 ```
 
-### 3. Pas de fichiers locaux dans /tmp
+### 3. Nenhum arquivo local em /tmp
 
 ```bash
-# ❌ INTERDIT
+# ❌ PROIBIDO
 docker-compose exec php php -r "file_put_contents('/tmp/export.csv', 'data');"
 
-# ✅ OBLIGATOIRE: Volumes montés
+# ✅ OBRIGATÓRIO: volumes montados
 docker-compose exec php php -r "file_put_contents('/app/var/export.csv', 'data');"
 ```
 
 ---
 
-## Structure Docker
+## Estrutura Docker
 
 ```
-atoll-symfony/
-├── Dockerfile                      # Production
-├── Dockerfile.dev                  # Développement
-├── docker-compose.yml              # Services
-├── compose.override.yaml           # Local overrides
-├── Makefile                        # Commandes obligatoires
-├── .hadolint.yaml                  # Configuration Hadolint
+acme-symfony/
+├── Dockerfile                      # Produção
+├── Dockerfile.dev                  # Desenvolvimento
+├── docker-compose.yml              # Serviços
+├── compose.override.yaml           # Sobrescritas locais
+├── Makefile                        # Comandos obrigatórios
+├── .hadolint.yaml                  # Configuração do Hadolint
 └── docker/
     ├── nginx/
     │   └── nginx.conf
@@ -88,212 +88,212 @@ atoll-symfony/
 
 ---
 
-## Makefile obligatoire
+## Makefile obrigatório
 
-### Makefile complet
+### Makefile completo
 
 ```makefile
-# Makefile - Atoll Tourisme
-# Toutes les commandes DOIVENT passer par ce Makefile
+# Makefile - Acme Travel
+# Todos os comandos DEVEM passar por este Makefile
 
 .DEFAULT_GOAL := help
 .PHONY: help
 
-# Couleurs pour l'aide
+# Cores para a ajuda
 CYAN := \033[36m
 RESET := \033[0m
 
 ##
-## 🚀 COMMANDES PRINCIPALES
+## 🚀 COMANDOS PRINCIPAIS
 ##
 
-help: ## Affiche l'aide
+help: ## Exibe a ajuda
 	@grep -E '(^[a-zA-Z_-]+:.*?##.*$$)|(^##)' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[32m%-30s\033[0m %s\n", $$1, $$2}' | sed -e 's/\[32m##/[33m/'
 
 ##
 ## 🐳 DOCKER
 ##
 
-build: ## Build les images Docker
+build: ## Constrói as imagens Docker
 	docker-compose build --pull
 
-up: ## Démarre les conteneurs
+up: ## Inicia os contêineres
 	docker-compose up -d
 
-down: ## Arrête les conteneurs
+down: ## Para os contêineres
 	docker-compose down
 
-restart: down up ## Redémarre les conteneurs
+restart: down up ## Reinicia os contêineres
 
-ps: ## Liste les conteneurs
+ps: ## Lista os contêineres
 	docker-compose ps
 
-logs: ## Affiche les logs
+logs: ## Exibe os logs
 	docker-compose logs -f
 
-logs-php: ## Logs PHP uniquement
+logs-php: ## Somente logs do PHP
 	docker-compose logs -f php
 
-logs-nginx: ## Logs Nginx uniquement
+logs-nginx: ## Somente logs do Nginx
 	docker-compose logs -f nginx
 
-shell: ## Shell dans le conteneur PHP
+shell: ## Shell no contêiner PHP
 	docker-compose exec php sh
 
-shell-root: ## Shell root dans le conteneur PHP
+shell-root: ## Shell root no contêiner PHP
 	docker-compose exec -u root php sh
 
 ##
 ## 📦 COMPOSER
 ##
 
-composer-install: ## Installe les dépendances Composer
+composer-install: ## Instala as dependências do Composer
 	docker-compose exec php composer install
 
-composer-update: ## Met à jour les dépendances Composer
+composer-update: ## Atualiza as dependências do Composer
 	docker-compose exec php composer update
 
-composer-require: ## Installe un package (usage: make composer-require PKG=vendor/package)
+composer-require: ## Instala um pacote (uso: make composer-require PKG=vendor/package)
 	docker-compose exec php composer require $(PKG)
 
-composer-require-dev: ## Installe un package dev
+composer-require-dev: ## Instala um pacote de dev
 	docker-compose exec php composer require --dev $(PKG)
 
 ##
 ## 📦 NPM
 ##
 
-npm-install: ## Installe les dépendances NPM
+npm-install: ## Instala as dependências do NPM
 	docker-compose exec php npm install
 
-npm-dev: ## Compile les assets (dev)
+npm-dev: ## Compila os assets (dev)
 	docker-compose exec php npm run dev
 
-npm-watch: ## Watch les assets
+npm-watch: ## Observa os assets
 	docker-compose exec php npm run watch
 
-npm-build: ## Compile les assets (prod)
+npm-build: ## Compila os assets (prod)
 	docker-compose exec php npm run build
 
 ##
 ## 🎯 SYMFONY
 ##
 
-console: ## Exécute une commande Symfony (usage: make console CMD="cache:clear")
+console: ## Executa um comando Symfony (uso: make console CMD="cache:clear")
 	docker-compose exec php bin/console $(CMD)
 
-cc: ## Clear cache
+cc: ## Limpa o cache
 	docker-compose exec php bin/console cache:clear
 
-cache-warmup: ## Warmup cache
+cache-warmup: ## Aquece o cache
 	docker-compose exec php bin/console cache:warmup
 
-fixtures: ## Charge les fixtures
+fixtures: ## Carrega as fixtures
 	docker-compose exec php bin/console doctrine:fixtures:load --no-interaction
 
-migration-diff: ## Génère une migration
+migration-diff: ## Gera uma migração
 	docker-compose exec php bin/console doctrine:migrations:diff
 
-migration-migrate: ## Exécute les migrations
+migration-migrate: ## Executa as migrações
 	docker-compose exec php bin/console doctrine:migrations:migrate --no-interaction
 
-migration-rollback: ## Rollback dernière migration
+migration-rollback: ## Reverte a última migração
 	docker-compose exec php bin/console doctrine:migrations:migrate prev --no-interaction
 
 ##
 ## 🧪 TESTS
 ##
 
-test: ## Lance tous les tests
+test: ## Executa todos os testes
 	docker-compose exec php vendor/bin/phpunit
 
-test-unit: ## Tests unitaires uniquement
+test-unit: ## Somente testes unitários
 	docker-compose exec php vendor/bin/phpunit --testsuite=unit
 
-test-integration: ## Tests d'intégration
+test-integration: ## Testes de integração
 	docker-compose exec php vendor/bin/phpunit --testsuite=integration
 
-test-functional: ## Tests fonctionnels
+test-functional: ## Testes funcionais
 	docker-compose exec php vendor/bin/phpunit --testsuite=functional
 
-test-coverage: ## Génère le coverage
+test-coverage: ## Gera a cobertura
 	docker-compose exec php vendor/bin/phpunit --coverage-html var/coverage
 
-behat: ## Lance les tests Behat
+behat: ## Executa os testes Behat
 	docker-compose exec php vendor/bin/behat
 
 infection: ## Mutation testing
 	docker-compose exec php vendor/bin/infection --min-msi=80 --min-covered-msi=90
 
 ##
-## 🔍 QUALITÉ
+## 🔍 QUALIDADE
 ##
 
-phpstan: ## Analyse PHPStan
+phpstan: ## Análise PHPStan
 	docker-compose exec php vendor/bin/phpstan analyse
 
-phpstan-baseline: ## Génère baseline PHPStan
+phpstan-baseline: ## Gera a baseline do PHPStan
 	docker-compose exec php vendor/bin/phpstan analyse --generate-baseline
 
-cs-fixer-dry: ## Vérifie le code style (dry-run)
+cs-fixer-dry: ## Verifica o estilo de código (dry-run)
 	docker-compose exec php vendor/bin/php-cs-fixer fix --dry-run --diff
 
-cs-fixer: ## Fixe le code style
+cs-fixer: ## Corrige o estilo de código
 	docker-compose exec php vendor/bin/php-cs-fixer fix
 
-rector-dry: ## Vérifie Rector (dry-run)
+rector-dry: ## Verifica o Rector (dry-run)
 	docker-compose exec php vendor/bin/rector process --dry-run
 
-rector: ## Applique Rector
+rector: ## Aplica o Rector
 	docker-compose exec php vendor/bin/rector process
 
-deptrac: ## Analyse architecture
+deptrac: ## Análise de arquitetura
 	docker-compose exec php vendor/bin/deptrac analyze
 
-phpcpd: ## Détecte la duplication de code
+phpcpd: ## Detecta duplicação de código
 	docker-compose exec php vendor/bin/phpcpd src/
 
-phpmetrics: ## Génère les métriques
+phpmetrics: ## Gera as métricas
 	docker-compose exec php vendor/bin/phpmetrics --report-html=var/phpmetrics src/
 
-hadolint: ## Valide les Dockerfiles
+hadolint: ## Valida os Dockerfiles
 	docker run --rm -i hadolint/hadolint < Dockerfile
 	docker run --rm -i hadolint/hadolint < Dockerfile.dev
 
-quality: phpstan cs-fixer-dry rector-dry deptrac phpcpd ## Lance toutes les vérifications qualité
+quality: phpstan cs-fixer-dry rector-dry deptrac phpcpd ## Executa todas as verificações de qualidade
 
-quality-fix: cs-fixer rector ## Applique les corrections automatiques
+quality-fix: cs-fixer rector ## Aplica as correções automáticas
 
 ##
 ## 🗄️ DATABASE
 ##
 
-db-create: ## Crée la base de données
+db-create: ## Cria o banco de dados
 	docker-compose exec php bin/console doctrine:database:create --if-not-exists
 
-db-drop: ## Supprime la base de données
+db-drop: ## Remove o banco de dados
 	docker-compose exec php bin/console doctrine:database:drop --force --if-exists
 
-db-reset: db-drop db-create migration-migrate fixtures ## Reset complet de la BDD
+db-reset: db-drop db-create migration-migrate fixtures ## Reinicialização completa do banco
 
-db-validate: ## Valide le mapping Doctrine
+db-validate: ## Valida o mapeamento do Doctrine
 	docker-compose exec php bin/console doctrine:schema:validate
 
 ##
-## 🔒 SÉCURITÉ
+## 🔒 SEGURANÇA
 ##
 
-security-check: ## Vérifie les vulnérabilités
+security-check: ## Verifica vulnerabilidades
 	docker-compose exec php composer audit
 
 ##
-## 🧹 NETTOYAGE
+## 🧹 LIMPEZA
 ##
 
-clean: ## Nettoie les fichiers générés
+clean: ## Limpa os arquivos gerados
 	docker-compose exec php rm -rf var/cache/* var/log/*
 
-clean-all: clean ## Nettoyage complet
+clean-all: clean ## Limpeza completa
 	docker-compose exec php rm -rf vendor/ node_modules/
 	docker-compose down -v
 
@@ -301,40 +301,40 @@ clean-all: clean ## Nettoyage complet
 ## 🚀 CI/CD
 ##
 
-ci: build up composer-install npm-install db-reset quality test ## Pipeline CI complète
+ci: build up composer-install npm-install db-reset quality test ## Pipeline de CI completo
 
-ci-fast: quality test ## Pipeline CI rapide (sans setup)
+ci-fast: quality test ## Pipeline de CI rápido (sem setup)
 
 ##
 ## 📊 MONITORING
 ##
 
-stats: ## Statistiques du projet
-	@echo "$(CYAN)Lignes de code:$(RESET)"
+stats: ## Estatísticas do projeto
+	@echo "$(CYAN)Linhas de código:$(RESET)"
 	@docker-compose exec php find src -name '*.php' | xargs wc -l | tail -1
-	@echo "$(CYAN)Nombre de tests:$(RESET)"
+	@echo "$(CYAN)Número de testes:$(RESET)"
 	@docker-compose exec php find tests -name '*Test.php' | wc -l
-	@echo "$(CYAN)Coverage actuel:$(RESET)"
+	@echo "$(CYAN)Cobertura atual:$(RESET)"
 	@docker-compose exec php vendor/bin/phpunit --coverage-text | grep "Lines:"
 ```
 
-### Usage du Makefile
+### Uso do Makefile
 
 ```bash
-# Démarrage projet
+# Inicialização do projeto
 make build
 make up
 make composer-install
 make npm-install
 make db-reset
 
-# Développement quotidien
+# Desenvolvimento diário
 make console CMD="make:entity Participant"
 make migration-diff
 make migration-migrate
 make test
 
-# Qualité code
+# Qualidade de código
 make quality
 make quality-fix
 
@@ -344,68 +344,68 @@ make ci
 
 ---
 
-## Hadolint configuration
+## Configuração do Hadolint
 
 ### .hadolint.yaml
 
 ```yaml
-# .hadolint.yaml - Configuration Hadolint pour Atoll Tourisme
+# .hadolint.yaml - Configuração do Hadolint para Acme Travel
 
-# Ignore certaines règles si nécessaire
+# Ignora certas regras se necessário
 ignored:
-  # DL3008: Pin versions apt packages - OK en dev
+  # DL3008: Fixar versões dos pacotes apt - OK em dev
   # - DL3008
 
-# Règles strictes
+# Regras estritas
 failure-threshold: warning
 
-# Trusted registries
+# Registries confiáveis
 trustedRegistries:
   - docker.io
   - ghcr.io
 
-# Labels obligatoires
+# Labels obrigatórias
 label-schema:
   author: required
   version: required
   description: required
 ```
 
-### Validation Hadolint
+### Validação com Hadolint
 
 ```bash
-# Via Makefile (OBLIGATOIRE)
+# Via Makefile (OBRIGATÓRIO)
 make hadolint
 
-# Direct (pour debug uniquement)
+# Direto (somente para depuração)
 docker run --rm -i hadolint/hadolint < Dockerfile
 ```
 
 ---
 
-## Best practices Dockerfile
+## Boas práticas de Dockerfile
 
-### Dockerfile (Production)
+### Dockerfile (Produção)
 
 ```dockerfile
-# Dockerfile - Production - Atoll Tourisme
-# Validé par Hadolint
+# Dockerfile - Produção - Acme Travel
+# Validado pelo Hadolint
 
-# Métadonnées obligatoires
+# Metadados obrigatórios
 # hadolint ignore=DL3006
 FROM php:8.5-fpm-alpine AS base
 
 LABEL author="The Bearded Bear"
 LABEL version="1.0.0"
-LABEL description="Atoll Tourisme - Application Symfony 8.2"
+LABEL description="Acme Travel - Aplicação Symfony 8.2"
 
-# ✅ Bonnes pratiques Hadolint
-# 1. Utiliser une version spécifique
-# 2. Combiner les commandes RUN
-# 3. Nettoyer le cache APK
-# 4. User non-root
+# ✅ Boas práticas do Hadolint
+# 1. Usar uma versão específica
+# 2. Combinar os comandos RUN
+# 3. Limpar o cache do APK
+# 4. Usuário não root
 
-# Installation des dépendances système
+# Instalação das dependências do sistema
 RUN apk add --no-cache \
         postgresql-dev \
         icu-dev \
@@ -415,7 +415,7 @@ RUN apk add --no-cache \
         unzip \
     && apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
-    # Extensions PHP
+    # Extensões PHP
     && docker-php-ext-install \
         pdo_pgsql \
         intl \
@@ -423,34 +423,34 @@ RUN apk add --no-cache \
     # Redis
     && pecl install redis-6.3.0 \
     && docker-php-ext-enable redis \
-    # Nettoyage
+    # Limpeza
     && apk del .build-deps \
     && rm -rf /tmp/pear
 
-# Configuration PHP (production)
+# Configuração PHP (produção)
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/custom.ini
 COPY docker/php/php-fpm.conf /usr/local/etc/php-fpm.d/zz-custom.conf
 
-# Composer (version fixe)
+# Composer (versão fixa)
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # Workdir
 WORKDIR /app
 
-# User non-root
+# Usuário não root
 RUN addgroup -g 1000 appgroup \
     && adduser -D -u 1000 -G appgroup appuser \
     && chown -R appuser:appgroup /app
 
 USER appuser
 
-# Copie des fichiers
+# Cópia dos arquivos
 COPY --chown=appuser:appgroup composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist
 
 COPY --chown=appuser:appgroup . .
 
-# Optimisations Composer production
+# Otimizações do Composer para produção
 RUN composer dump-autoload --optimize --classmap-authoritative \
     && composer check-platform-reqs
 
@@ -463,18 +463,18 @@ EXPOSE 9000
 CMD ["php-fpm"]
 ```
 
-### Dockerfile.dev (Développement)
+### Dockerfile.dev (Desenvolvimento)
 
 ```dockerfile
-# Dockerfile.dev - Développement - Atoll Tourisme
+# Dockerfile.dev - Desenvolvimento - Acme Travel
 
 FROM php:8.5-fpm-alpine
 
 LABEL author="The Bearded Bear"
 LABEL version="1.0.0-dev"
-LABEL description="Atoll Tourisme - Dev Environment"
+LABEL description="Acme Travel - Ambiente de desenvolvimento"
 
-# Installation dépendances + dev tools
+# Instalação das dependências + ferramentas de dev
 RUN apk add --no-cache \
         postgresql-dev \
         icu-dev \
@@ -487,7 +487,7 @@ RUN apk add --no-cache \
     && apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
         linux-headers \
-    # Extensions PHP
+    # Extensões PHP
     && docker-php-ext-install \
         pdo_pgsql \
         intl \
@@ -495,14 +495,14 @@ RUN apk add --no-cache \
     # Redis
     && pecl install redis-6.3.0 \
     && docker-php-ext-enable redis \
-    # Xdebug (dev uniquement)
+    # Xdebug (somente dev)
     && pecl install xdebug-3.5.0 \
     && docker-php-ext-enable xdebug \
-    # Nettoyage
+    # Limpeza
     && apk del .build-deps \
     && rm -rf /tmp/pear
 
-# Configuration PHP dev
+# Configuração PHP de dev
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/custom.ini
 COPY docker/php/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 
@@ -511,33 +511,33 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 
-# User non-root
+# Usuário não root
 RUN addgroup -g 1000 appgroup \
     && adduser -D -u 1000 -G appgroup appuser \
     && chown -R appuser:appgroup /app
 
 USER appuser
 
-# Pas de COPY en dev (volume monté)
+# Sem COPY em dev (volume montado)
 
 EXPOSE 9000
 
 CMD ["php-fpm"]
 ```
 
-### Règles Hadolint appliquées
+### Regras do Hadolint aplicadas
 
-| Règle | Description | Application |
+| Regra | Descrição | Aplicação |
 |-------|-------------|-------------|
-| **DL3006** | Always tag image version | `php:8.5-fpm-alpine` |
-| **DL3008** | Pin apt/apk packages | Extensions PHP versionnées |
-| **DL3009** | Delete apt cache | `rm -rf /tmp/pear` |
-| **DL3013** | Pin pip versions | N/A (pas Python) |
-| **DL3018** | Pin apk packages | `redis-6.3.0`, `xdebug-3.5.0` |
-| **DL3020** | Use COPY not ADD | `COPY` utilisé partout |
-| **DL3025** | Use CMD/ENTRYPOINT array | `CMD ["php-fpm"]` |
-| **DL4006** | Set SHELL option | Alpine utilise sh |
-| **SC2046** | Quote to prevent splitting | Quotes sur variables |
+| **DL3006** | Sempre marcar a versão da imagem | `php:8.5-fpm-alpine` |
+| **DL3008** | Fixar pacotes apt/apk | Extensões PHP versionadas |
+| **DL3009** | Remover o cache do apt | `rm -rf /tmp/pear` |
+| **DL3013** | Fixar versões do pip | N/A (sem Python) |
+| **DL3018** | Fixar pacotes apk | `redis-6.3.0`, `xdebug-3.5.0` |
+| **DL3020** | Usar COPY em vez de ADD | `COPY` usado em todo lugar |
+| **DL3025** | Usar array em CMD/ENTRYPOINT | `CMD ["php-fpm"]` |
+| **DL4006** | Definir a opção SHELL | Alpine usa sh |
+| **SC2046** | Usar aspas para evitar divisão | Variáveis entre aspas |
 
 ---
 
@@ -553,14 +553,14 @@ services:
       context: .
       dockerfile: Dockerfile.dev
       target: base
-    container_name: atoll_php
+    container_name: acme_php
     restart: unless-stopped
     volumes:
       - ./:/app:cached
       - php_var:/app/var
     environment:
       APP_ENV: dev
-      DATABASE_URL: postgresql://atoll:atoll@postgres:5432/atoll?serverVersion=16&charset=utf8
+      DATABASE_URL: postgresql://acme:acme@postgres:5432/acme?serverVersion=16&charset=utf8
       REDIS_URL: redis://redis:6379
     depends_on:
       postgres:
@@ -568,7 +568,7 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - atoll_network
+      - acme_network
     healthcheck:
       test: ["CMD", "php-fpm", "-t"]
       interval: 30s
@@ -579,7 +579,7 @@ services:
   # Nginx
   nginx:
     image: nginx:1.30-alpine
-    container_name: atoll_nginx
+    container_name: acme_nginx
     restart: unless-stopped
     ports:
       - "8080:80"
@@ -590,7 +590,7 @@ services:
       php:
         condition: service_healthy
     networks:
-      - atoll_network
+      - acme_network
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
       interval: 30s
@@ -600,21 +600,21 @@ services:
   # PostgreSQL
   postgres:
     image: postgres:16-alpine
-    container_name: atoll_postgres
+    container_name: acme_postgres
     restart: unless-stopped
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_DB: atoll
-      POSTGRES_USER: atoll
-      POSTGRES_PASSWORD: atoll
+      POSTGRES_DB: acme
+      POSTGRES_USER: acme
+      POSTGRES_PASSWORD: acme
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks:
-      - atoll_network
+      - acme_network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U atoll"]
+      test: ["CMD-SHELL", "pg_isready -U acme"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -622,14 +622,14 @@ services:
   # Redis
   redis:
     image: redis:7-alpine
-    container_name: atoll_redis
+    container_name: acme_redis
     restart: unless-stopped
     ports:
       - "6379:6379"
     volumes:
       - redis_data:/data
     networks:
-      - atoll_network
+      - acme_network
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -637,16 +637,16 @@ services:
       retries: 5
     command: redis-server --appendonly yes
 
-  # MailHog (dev uniquement)
+  # MailHog (somente dev)
   mailhog:
     image: mailhog/mailhog:v1.0.1
-    container_name: atoll_mailhog
+    container_name: acme_mailhog
     restart: unless-stopped
     ports:
       - "8025:8025"  # Web UI
       - "1025:1025"  # SMTP
     networks:
-      - atoll_network
+      - acme_network
 
 volumes:
   postgres_data:
@@ -657,14 +657,14 @@ volumes:
     driver: local
 
 networks:
-  atoll_network:
+  acme_network:
     driver: bridge
 ```
 
 ### compose.override.yaml (Local)
 
 ```yaml
-# Overrides locaux (gitignored)
+# Sobrescritas locais (gitignored)
 services:
   php:
     environment:
@@ -674,88 +674,88 @@ services:
       XDEBUG_CLIENT_PORT: 9003
 
   nginx:
-    # Ports personnalisés
+    # Portas personalizadas
     ports:
       - "80:80"
 ```
 
 ---
 
-## Checklist de validation
+## Checklist de validação
 
-### Before chaque commit
+### Antes de cada commit
 
-- [ ] **Makefile:** Toutes les commandes passent par `make`
-- [ ] **Hadolint:** `make hadolint` passe sans erreur
-- [ ] **Docker:** Pas de commandes directes (php, composer, npm)
-- [ ] **Volumes:** Pas de fichiers dans `/tmp`
-- [ ] **Images:** Versions fixées (pas `latest`)
-- [ ] **User:** Conteneurs non-root
-- [ ] **Healthchecks:** Configurés pour tous les services
-- [ ] **Networks:** Services isolés dans un network
+- [ ] **Makefile:** Todos os comandos passam por `make`
+- [ ] **Hadolint:** `make hadolint` passa sem erros
+- [ ] **Docker:** Nenhum comando direto (php, composer, npm)
+- [ ] **Volumes:** Nenhum arquivo em `/tmp`
+- [ ] **Imagens:** Versões fixadas (sem `latest`)
+- [ ] **User:** Contêineres não root
+- [ ] **Healthchecks:** Configurados para todos os serviços
+- [ ] **Networks:** Serviços isolados em uma network
 
-### Validation Hadolint
+### Validação com Hadolint
 
 ```bash
-# ✅ Doit passer
+# ✅ Deve passar
 make hadolint
 
-# Sortie attendue:
+# Saída esperada:
 # Validating Dockerfile...
 # ✅ No issues found
 # Validating Dockerfile.dev...
 # ✅ No issues found
 ```
 
-### Tests Docker
+### Testes Docker
 
 ```bash
-# Build et démarrage
+# Build e inicialização
 make build
 make up
 
-# Vérification services
+# Verificação dos serviços
 make ps
 
-# Doit afficher:
+# Deve exibir:
 #       Name                     State          Ports
-# atoll_php         Up (healthy)   9000/tcp
-# atoll_nginx       Up (healthy)   0.0.0.0:8080->80/tcp
-# atoll_postgres    Up (healthy)   0.0.0.0:5432->5432/tcp
-# atoll_redis       Up (healthy)   0.0.0.0:6379->6379/tcp
+# acme_php         Up (healthy)   9000/tcp
+# acme_nginx       Up (healthy)   0.0.0.0:8080->80/tcp
+# acme_postgres    Up (healthy)   0.0.0.0:5432->5432/tcp
+# acme_redis       Up (healthy)   0.0.0.0:6379->6379/tcp
 ```
 
 ---
 
-## Commands interdites
+## Comandos proibidos
 
 ```bash
-# ❌ INTERDITES (NE JAMAIS UTILISER)
+# ❌ PROIBIDOS (NUNCA USAR)
 php bin/console cache:clear
 composer install
 npm run dev
 ./vendor/bin/phpunit
-psql -U atoll
+psql -U acme
 
-# ✅ OBLIGATOIRES (TOUJOURS UTILISER)
+# ✅ OBRIGATÓRIOS (SEMPRE USAR)
 make console CMD="cache:clear"
 make composer-install
 make npm-dev
 make test
-make shell  # puis psql
+make shell  # depois psql
 ```
 
 ---
 
-## Ressources
+## Recursos
 
-- **Documentation:** [Docker Best Practices](https://docs.docker.com/develop/dev-best-practices/)
+- **Documentação:** [Boas práticas do Docker](https://docs.docker.com/develop/dev-best-practices/)
 - **Hadolint:** [GitHub](https://github.com/hadolint/hadolint)
-- **Composer Docker:** [Official Image](https://hub.docker.com/_/composer)
-- **PHP Docker:** [Official Image](https://hub.docker.com/_/php)
+- **Composer Docker:** [Imagem oficial](https://hub.docker.com/_/composer)
+- **PHP Docker:** [Imagem oficial](https://hub.docker.com/_/php)
 
 ---
 
-**Date de dernière mise à jour:** 2025-01-26
-**Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Data da última atualização:** 2025-01-26
+**Versão:** 1.0.0
+**Autor:** The Bearded Bear

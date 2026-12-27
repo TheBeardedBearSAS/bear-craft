@@ -379,7 +379,7 @@ class ReservationServiceTest extends KernelTestCase
         // ASSERT
         $this->assertEmailCount(2); // Client + Admin
         $this->assertEmailAddressContains($emails[0], 'to', 'client@example.com');
-        $this->assertEmailAddressContains($emails[1], 'to', 'admin@atoll-tourisme.com');
+        $this->assertEmailAddressContains($emails[1], 'to', 'admin@example.com');
     }
 }
 ```

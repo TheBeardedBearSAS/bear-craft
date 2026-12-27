@@ -221,16 +221,11 @@ export const useFetch = <T>(url: string) => {
 
 **Objectif** : < 10 par fonction
 
-```bash
-# Installer le vérificateur de complexité
-npm install -D eslint-plugin-complexity
-
-# Ajouter à la config ESLint
-{
-  "rules": {
-    "complexity": ["error", 10]
-  }
-}
+```javascript
+// eslint.config.mjs — `complexity` est une règle native d'ESLint, aucun plugin requis
+export default [
+  { rules: { complexity: ['error', 10] } },
+];
 ```
 
 ### Couverture de Tests
@@ -421,83 +416,6 @@ npx sonar-scanner \
   -Dsonar.login=your-token
 ```
 
-## Rapport de Conformité
-
-```
-═══════════════════════════════════════════════════
-💎 AUDIT QUALITÉ DU CODE REACT
-═══════════════════════════════════════════════════
-
-📊 SCORE GLOBAL : XX/25
-
-🔷 TYPESCRIPT CONFIGURATION : XX/6
-✅ Points forts :
-   • ...
-⚠️  Points d'amélioration :
-   • ...
-❌ Problèmes critiques :
-   • ...
-
-📝 QUALITÉ DU TYPAGE : XX/7
-✅ Points forts :
-   • ...
-⚠️  Points d'amélioration :
-   • ...
-❌ Problèmes critiques :
-   • ...
-
-Exemples de problèmes détectés :
-• Fichier : path/to/file.tsx:42
-  Problème : Utilisation de 'any' sans justification
-  Suggestion : Définir une interface explicite
-
-🔧 ESLINT & FORMATTING : XX/4
-✅ Points forts :
-   • ...
-⚠️  Points d'amélioration :
-   • ...
-❌ Problèmes critiques :
-   • ...
-
-✨ CODE STYLE : XX/4
-✅ Points forts :
-   • ...
-⚠️  Points d'amélioration :
-   • ...
-❌ Problèmes critiques :
-   • ...
-
-🏷️  CONVENTIONS DE NOMMAGE : XX/4
-✅ Points forts :
-   • ...
-⚠️  Points d'amélioration :
-   • ...
-❌ Problèmes critiques :
-   • ...
-
-Exemples de violations :
-• get_user_data() → devrait être getUserData()
-• MyComponent.tsx contient plusieurs composants
-• Constantes en camelCase au lieu de UPPER_CASE
-
-═══════════════════════════════════════════════════
-🎯 TOP 3 ACTIONS PRIORITAIRES
-═══════════════════════════════════════════════════
-
-1. [Priorité HAUTE] ...
-2. [Priorité HAUTE] ...
-3. [Priorité MOYENNE] ...
-
-═══════════════════════════════════════════════════
-📚 RÉFÉRENCES
-═══════════════════════════════════════════════════
-
-• .claude/references/react/coding-standards.md - Standards de code
-• .claude/references/base/solid-principles.md - Principes SOLID
-• .claude/references/base/kiss-dry-yagni.md - Principes de simplicité
-• .claude/references/react/quality-tools.md - Outils de qualité
-```
-
 ## Amélioration Continue
 
 ### Suivi des Métriques dans le Temps
@@ -532,16 +450,6 @@ Créer un tableau de bord pour visualiser :
 - Tendances de la complexité
 - Nombre de problèmes par sévérité
 - Estimation de la dette technique
-
-## Métriques de Qualité Calculées
-
-Calculer et afficher :
-- Pourcentage de fichiers avec strict mode TypeScript
-- Nombre de `any` détectés vs types explicites
-- Taux de conformité ESLint
-- Nombre de fichiers non formatés par Prettier
-- Complexité cyclomatique moyenne
-- Dette technique estimée (en heures de refactoring)
 
 ## Outils
 

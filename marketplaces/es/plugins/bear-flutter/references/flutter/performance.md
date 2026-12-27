@@ -1,9 +1,9 @@
 # Rendimiento Flutter
 
-## const Widgets
+## Widgets const
 
 ```dart
-// ✅ GOOD - const
+// ✅ BIEN - const
 class MyWidget extends StatelessWidget {
   const MyWidget({super.key});
 
@@ -19,7 +19,7 @@ class MyWidget extends StatelessWidget {
   }
 }
 
-// ❌ BAD - no const
+// ❌ MAL - sin const
 class MyWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -36,10 +36,10 @@ class MyWidget extends StatelessWidget {
 
 ---
 
-## ListView Optimization
+## Optimización de ListView
 
 ```dart
-// ✅ GOOD - ListView.builder (lazy loading)
+// ✅ BIEN - ListView.builder (lazy loading)
 ListView.builder(
   itemCount: items.length,
   itemBuilder: (context, index) {
@@ -47,7 +47,7 @@ ListView.builder(
   },
 )
 
-// ❌ BAD - ListView with children (all created at once)
+// ❌ MAL - ListView con children (se crean todos a la vez)
 ListView(
   children: items.map((item) => ItemWidget(item)).toList(),
 )
@@ -70,7 +70,7 @@ class _ProductListPageState extends State<ProductListPage> {
   void _onScroll() {
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent * 0.9) {
-      // Load more
+      // Cargar más
       context.read<ProductBloc>().add(LoadMore());
     }
   }
@@ -99,11 +99,11 @@ CachedNetworkImage(
   imageUrl: url,
   placeholder: (context, url) => CircularProgressIndicator(),
   errorWidget: (context, url, error) => Icon(Icons.error),
-  memCacheWidth: 400, // Resize in memory
+  memCacheWidth: 400, // Redimensionar en memoria
   maxWidthDiskCache: 400,
 )
 
-// Lazy loading with visibility detector
+// Lazy loading con detector de visibilidad
 dependencies:
   visibility_detector: ^0.4.0
 
@@ -111,7 +111,7 @@ VisibilityDetector(
   key: Key('image-$index'),
   onVisibilityChanged: (info) {
     if (info.visibleFraction > 0.1) {
-      // Load image
+      // Cargar la imagen
     }
   },
   child: CachedNetworkImage(imageUrl: url),
@@ -120,28 +120,28 @@ VisibilityDetector(
 
 ---
 
-## Avoid Rebuilds
+## Evitar reconstrucciones
 
 ```dart
-// ✅ GOOD - Separate widgets
+// ✅ BIEN - Widgets separados
 class MyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const StaticHeader(), // const - never rebuilds
-        DynamicContent(), // Rebuilds when necessary
+        const StaticHeader(), // const - nunca se reconstruye
+        DynamicContent(), // Se reconstruye cuando es necesario
       ],
     );
   }
 }
 
-// ✅ GOOD - RepaintBoundary
+// ✅ BIEN - RepaintBoundary
 RepaintBoundary(
   child: ComplexWidget(),
 )
 
-// ✅ GOOD - AutomaticKeepAliveClientMixin for TabBar
+// ✅ BIEN - AutomaticKeepAliveClientMixin para TabBar
 class MyTab extends StatefulWidget {
   @override
   State<MyTab> createState() => _MyTabState();
@@ -162,33 +162,33 @@ class _MyTabState extends State<MyTab>
 
 ---
 
-## DevTools Profiling
+## Profiling con DevTools
 
 ```bash
-# 1. Run app in profile mode
+# 1. Ejecutar la app en modo profile
 flutter run --profile
 
-# 2. Open DevTools
-# Press 'v' in terminal
+# 2. Abrir DevTools
+# Pulsar 'v' en el terminal
 
-# 3. Performance tab
-# - Frame rendering chart
+# 3. Pestaña Performance
+# - Gráfico de renderizado de frames
 # - Timeline
-# - CPU profiler
-# - Memory profiler
+# - Perfilador de CPU
+# - Perfilador de memoria
 ```
 
-### Analyze Performance
+### Analizar el rendimiento
 
 ```dart
-// Timeline events
+// Eventos de la timeline
 import 'dart:developer';
 
 Timeline.startSync('expensive_operation');
 expensiveOperation();
 Timeline.finishSync();
 
-// Performance overlay
+// Overlay de rendimiento
 MaterialApp(
   showPerformanceOverlay: true,
   // ...
@@ -197,13 +197,13 @@ MaterialApp(
 
 ---
 
-## Lazy Loading & Code Splitting
+## Lazy loading y code splitting
 
 ```dart
-// Deferred loading
+// Carga diferida
 import 'package:myapp/heavy_feature.dart' deferred as heavy;
 
-// Load when needed
+// Cargar cuando se necesite
 await heavy.loadLibrary();
 heavy.showFeature();
 ```
@@ -227,4 +227,4 @@ heavy.showFeature();
 
 ---
 
-*Optimizing performance improves user experience.*
+*Optimizar el rendimiento mejora la experiencia del usuario.*

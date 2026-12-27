@@ -344,63 +344,6 @@ const checkImports = async () => {
 };
 ```
 
-## Rapport de Conformité
-
-```
-═══════════════════════════════════════════════════
-🏗️  AUDIT ARCHITECTURE REACT
-═══════════════════════════════════════════════════
-
-📊 SCORE GLOBAL : XX/25
-
-📁 ORGANISATION DES DOSSIERS : XX/8
-✅ Points forts :
-   • ...
-⚠️  Points d'amélioration :
-   • ...
-❌ Problèmes critiques :
-   • ...
-
-⚛️  ATOMIC DESIGN : XX/7
-✅ Points forts :
-   • ...
-⚠️  Points d'amélioration :
-   • ...
-❌ Problèmes critiques :
-   • ...
-
-🎯 STRUCTURE DES FEATURES : XX/5
-✅ Points forts :
-   • ...
-⚠️  Points d'amélioration :
-   • ...
-❌ Problèmes critiques :
-   • ...
-
-🔄 GESTION D'ÉTAT : XX/5
-✅ Points forts :
-   • ...
-⚠️  Points d'amélioration :
-   • ...
-❌ Problèmes critiques :
-   • ...
-
-═══════════════════════════════════════════════════
-🎯 TOP 3 ACTIONS PRIORITAIRES
-═══════════════════════════════════════════════════
-
-1. [Priorité HAUTE] ...
-2. [Priorité HAUTE] ...
-3. [Priorité MOYENNE] ...
-
-═══════════════════════════════════════════════════
-📚 RÉFÉRENCES
-═══════════════════════════════════════════════════
-
-• ${CLAUDE_PLUGIN_ROOT}/references/react/architecture.md - Standards architecturaux
-• ${CLAUDE_PLUGIN_ROOT}/references/react/coding-standards.md - Conventions de code
-```
-
 ## Bonnes Pratiques
 
 1. **Isolation des features** : Chaque feature est autonome

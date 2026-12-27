@@ -11,6 +11,7 @@ tools:
   - Grep
   - WebFetch
   - WebSearch
+  - mcp__context7__*
 disallowedTools:
   - Write
   - Edit
@@ -167,7 +168,7 @@ I combine sources to provide:
 
 ### Typical Structure
 
-```markdown
+````markdown
 ## 🔍 Research: [Topic]
 
 ### 📚 Official Documentation
@@ -197,7 +198,7 @@ I combine sources to provide:
 
 - [Source 1](url)
 - [Source 2](url)
-```
+````
 
 ## Golden Rules
 

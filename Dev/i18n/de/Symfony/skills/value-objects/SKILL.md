@@ -5,6 +5,6 @@ description: "Regel 04: Value Objects. Use when implementing DDD patterns."
 
 # Regel 04: Value Objects
 
-This skill provides guidelines and best practices.
+Dieser Skill enthält Richtlinien und Best Practices.
 
-See ../../references/symfony/value-objects.md for detailed documentation.
+Die ausführliche Dokumentation steht in ../../references/symfony/value-objects.md.

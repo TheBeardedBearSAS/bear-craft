@@ -74,7 +74,7 @@ Pour chaque friction identifiée :
 
 | Principe | Description | Exemple |
 |----------|-------------|---------|
-| **Discoverability** | `--help` détaillé, autocompletion | `craft --help` liste toutes les commandes |
+| **Discoverability** | `--help` détaillé, autocomplétion | `craft --help` liste toutes les commandes |
 | **Idempotence** | Rejouer commande sans effet de bord | `craft setup` réentrant |
 | **Feedback** | Progress bars, spinners, confirmations | `Installing dependencies... [████████] 100%` |
 | **Defaults intelligents** | Valeurs par défaut sensées | `craft deploy` → staging par défaut |

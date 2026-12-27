@@ -1,29 +1,29 @@
-# Contexte du Projet - {{PROJECT_NAME}}
+# Project Context - {{PROJECT_NAME}}
 
-## Vue d'ensemble
+## Overview
 
-Ce document définit le contexte et les paramètres spécifiques du projet **{{PROJECT_NAME}}**.
+This document defines the context and the specific settings of the **{{PROJECT_NAME}}** project.
 
 ---
 
-## Informations Générales
+## General Information
 
-### Nom du Projet
+### Project Name
 ```
 {{PROJECT_NAME}}
 ```
 
-### Stack Technique
+### Technical Stack
 ```
 {{TECH_STACK}}
 ```
 
-### Type d'Application
-- [ ] Application mobile native (iOS + Android)
-- [ ] Application iOS uniquement
-- [ ] Application Android uniquement
-- [ ] Application avec tablet support
-- [ ] Application avec web support (Expo Web)
+### Application Type
+- [ ] Native mobile application (iOS + Android)
+- [ ] iOS-only application
+- [ ] Android-only application
+- [ ] Application with tablet support
+- [ ] Application with web support (Expo Web)
 
 ---
 
@@ -47,9 +47,9 @@ Ce document définit le contexte et les paramètres spécifiques du projet **{{P
 
 ---
 
-## Architecture du Projet
+## Project Architecture
 
-### Structure des Dossiers
+### Folder Structure
 
 ```
 {{PROJECT_NAME}}/
@@ -58,25 +58,25 @@ Ce document définit le contexte et les paramètres spécifiques du projet **{{P
 │   │   ├── (auth)/              # Auth group
 │   │   ├── (tabs)/              # Main tabs group
 │   │   └── _layout.tsx          # Root layout
-│   ├── components/              # Composants réutilisables
-│   │   ├── ui/                  # Composants UI de base
-│   │   ├── forms/               # Composants de formulaires
-│   │   └── shared/              # Composants partagés
-│   ├── screens/                 # Écrans de l'application
-│   ├── features/                # Features par domaine métier
+│   ├── components/              # Reusable components
+│   │   ├── ui/                  # Base UI components
+│   │   ├── forms/               # Form components
+│   │   └── shared/              # Shared components
+│   ├── screens/                 # Application screens
+│   ├── features/                # Features by business domain
 │   │   ├── auth/
 │   │   ├── profile/
 │   │   └── settings/
 │   ├── hooks/                   # Custom hooks
 │   ├── services/                # Services (API, storage, etc.)
 │   ├── stores/                  # State management
-│   ├── navigation/              # Configuration navigation
-│   ├── utils/                   # Utilitaires
-│   ├── constants/               # Constantes
+│   ├── navigation/              # Navigation configuration
+│   ├── utils/                   # Utilities
+│   ├── constants/               # Constants
 │   ├── types/                   # TypeScript types/interfaces
 │   ├── config/                  # Configuration app
 │   ├── assets/                  # Images, fonts, etc.
-│   └── theme/                   # Thème (colors, spacing, etc.)
+│   └── theme/                   # Theme (colors, spacing, etc.)
 ├── __tests__/                   # Tests
 ├── .expo/                       # Expo config
 ├── app.json                     # Expo app config
@@ -87,7 +87,7 @@ Ce document définit le contexte et les paramètres spécifiques du projet **{{P
 
 ---
 
-## Stack Technique Détaillé
+## Detailed Technical Stack
 
 ### Core
 
@@ -109,8 +109,8 @@ Ce document définit le contexte et les paramètres spécifiques du projet **{{P
 
 ### UI/UX
 
-- **React Native Paper**: {{PAPER_VERSION}} (optionnel)
-- **NativeWind** (Tailwind CSS): {{NATIVEWIND_VERSION}} (optionnel)
+- **React Native Paper**: {{PAPER_VERSION}} (optional)
+- **NativeWind** (Tailwind CSS): {{NATIVEWIND_VERSION}} (optional)
 - **React Native Reanimated**: {{REANIMATED_VERSION}}
 - **React Native Gesture Handler**: {{GESTURE_HANDLER_VERSION}}
 
@@ -122,13 +122,13 @@ Ce document définit le contexte et les paramètres spécifiques du projet **{{P
 ### API & Networking
 
 - **Axios**: {{AXIOS_VERSION}}
-- **React Query**: pour le caching et synchronisation
+- **React Query**: for caching and synchronization
 
 ### Storage
 
-- **Expo SecureStore**: Pour données sensibles
-- **MMKV**: Pour storage performant
-- **AsyncStorage**: Pour données simples (fallback)
+- **Expo SecureStore**: For sensitive data
+- **MMKV**: For high-performance storage
+- **AsyncStorage**: For simple data (fallback)
 
 ### Testing
 
@@ -151,7 +151,7 @@ Ce document définit le contexte et les paramètres spécifiques du projet **{{P
 
 ---
 
-## Environnements
+## Environments
 
 ### Development
 ```typescript
@@ -185,14 +185,14 @@ export const ENV = {
 
 ---
 
-## APIs et Services Externes
+## APIs and External Services
 
 ### Backend API
 - **URL**: {{API_URL}}
 - **Documentation**: {{API_DOCS_URL}}
 - **Authentication**: {{AUTH_METHOD}} (JWT, OAuth2, etc.)
 
-### Services Tiers
+### Third-Party Services
 - **Analytics**: {{ANALYTICS_SERVICE}} (Firebase, Amplitude, etc.)
 - **Crash Reporting**: {{CRASH_REPORTING}} (Sentry, Bugsnag, etc.)
 - **Push Notifications**: {{PUSH_SERVICE}} (Expo Notifications, FCM, etc.)
@@ -200,9 +200,9 @@ export const ENV = {
 
 ---
 
-## Authentification
+## Authentication
 
-### Méthode
+### Method
 ```typescript
 // {{AUTH_METHOD}}
 // Options: JWT, OAuth2, Social Login, etc.
@@ -223,7 +223,7 @@ export const ENV = {
 
 ---
 
-## Features Principales
+## Main Features
 
 ### Must Have (MVP)
 1. {{FEATURE_1}}
@@ -240,29 +240,29 @@ export const ENV = {
 
 ---
 
-## Contraintes Techniques
+## Technical Constraints
 
 ### Performance
-- Target: **60 FPS** sur les animations
-- **Hermes** engine activé
-- Lazy loading des screens
+- Target: **60 FPS** on animations
+- **Hermes** engine enabled
+- Lazy loading of screens
 - Image optimization
-- Liste virtualisées (FlatList)
+- Virtualized lists (FlatList)
 
-### Compatibilité
+### Compatibility
 - **iOS**: {{MIN_IOS_VERSION}}+
 - **Android**: {{MIN_ANDROID_VERSION}}+ (API {{MIN_API_LEVEL}})
 
 ### Offline Support
-- [ ] Oui - Full offline
-- [ ] Partiel - Lecture seule
-- [ ] Non - Online only
+- [ ] Yes - Full offline
+- [ ] Partial - Read only
+- [ ] No - Online only
 
-### Internationalisation (i18n)
-- [ ] Oui - Multilingue
-- [ ] Non - Langue unique: {{DEFAULT_LANGUAGE}}
+### Internationalization (i18n)
+- [ ] Yes - Multilingual
+- [ ] No - Single language: {{DEFAULT_LANGUAGE}}
 
-Languages supportés:
+Supported languages:
 - {{LANG_1}}
 - {{LANG_2}}
 
@@ -281,16 +281,16 @@ Languages supportés:
 ### CI/CD
 - **Service**: {{CI_CD_SERVICE}} (GitHub Actions, GitLab CI, etc.)
 - **Workflow**:
-  1. Tests automatiques
+  1. Automated tests
   2. Build preview (PR)
   3. Build staging
   4. Build production
 
 ---
 
-## Équipe
+## Team
 
-### Développeurs
+### Developers
 - {{DEV_1_NAME}} - {{DEV_1_ROLE}}
 - {{DEV_2_NAME}} - {{DEV_2_ROLE}}
 
@@ -301,35 +301,35 @@ Languages supportés:
 
 ---
 
-## Conventions de Nommage
+## Naming Conventions
 
-### Fichiers
-- **Composants**: PascalCase (e.g., `Button.tsx`, `UserProfile.tsx`)
-- **Hooks**: camelCase avec prefix `use` (e.g., `useAuth.ts`)
+### Files
+- **Components**: PascalCase (e.g., `Button.tsx`, `UserProfile.tsx`)
+- **Hooks**: camelCase with the `use` prefix (e.g., `useAuth.ts`)
 - **Utils**: camelCase (e.g., `formatDate.ts`)
 - **Constants**: UPPER_SNAKE_CASE (e.g., `API_ENDPOINTS.ts`)
 - **Types**: PascalCase (e.g., `User.types.ts`)
 
-### Variables & Fonctions
+### Variables & Functions
 - **Variables**: camelCase
-- **Constantes**: UPPER_SNAKE_CASE
-- **Fonctions**: camelCase
-- **Composants**: PascalCase
-- **Types/Interfaces**: PascalCase avec prefix `I` pour interfaces (optionnel)
+- **Constants**: UPPER_SNAKE_CASE
+- **Functions**: camelCase
+- **Components**: PascalCase
+- **Types/Interfaces**: PascalCase with the `I` prefix for interfaces (optional)
 
 ### Git
 - **Branches**: `feature/`, `bugfix/`, `hotfix/`, `release/`
-- **Commits**: Conventional Commits (voir règle 09)
+- **Commits**: Conventional Commits (see rule 09)
 
 ---
 
-## Règles Spécifiques au Projet
+## Project-Specific Rules
 
 ### Code Style
-- **Indentation**: 2 espaces
-- **Quotes**: Simple quotes pour strings
-- **Semicolons**: Oui
-- **Trailing commas**: Oui (multiline)
+- **Indentation**: 2 spaces
+- **Quotes**: Single quotes for strings
+- **Semicolons**: Yes
+- **Trailing commas**: Yes (multiline)
 
 ### Imports Order
 ```typescript
@@ -381,10 +381,10 @@ import logo from '@/assets/logo.png';
 
 ---
 
-## Métriques de Qualité
+## Quality Metrics
 
 ### Code Coverage
-- **Target**: {{CODE_COVERAGE_TARGET}}% (recommandé: 80%+)
+- **Target**: {{CODE_COVERAGE_TARGET}}% (recommended: 80%+)
 
 ### Performance
 - **JS Bundle Size**: < {{MAX_BUNDLE_SIZE}}MB
@@ -398,7 +398,7 @@ import logo from '@/assets/logo.png';
 
 ---
 
-## Ressources
+## Resources
 
 ### Documentation
 - **Confluence/Notion**: {{DOCS_URL}}
@@ -415,11 +415,11 @@ import logo from '@/assets/logo.png';
 
 ---
 
-## Notes Importantes
+## Important Notes
 
 {{ADDITIONAL_NOTES}}
 
 ---
 
-**Dernière mise à jour**: {{LAST_UPDATE_DATE}}
-**Version du document**: {{DOC_VERSION}}
+**Last updated**: {{LAST_UPDATE_DATE}}
+**Document version**: {{DOC_VERSION}}

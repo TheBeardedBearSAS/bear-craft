@@ -1,10 +1,10 @@
 ---
 name: quality-tools
-description: Ferramentas de Qualidade de Codigo. Use when setting up quality tools or CI.
+description: Ferramentas de Qualidade de Código. Use when setting up quality tools or CI.
 ---
 
-# Ferramentas de Qualidade de Codigo
+# Ferramentas de Qualidade de Código
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ../../references/react/quality-tools.md for detailed documentation.
+Consulte ../../references/react/quality-tools.md para a documentação detalhada.

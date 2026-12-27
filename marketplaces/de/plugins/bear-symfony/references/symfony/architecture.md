@@ -1,8 +1,8 @@
-# Clean Architecture + DDD + Hexagonal - Atoll Tourisme
+# Clean Architecture + DDD + Hexagonal
 
 ## Überblick
 
-Dieses Dokument definiert die **obligatorische** Architektur des Atoll Tourisme Projekts, basierend auf:
+Dieses Dokument definiert die **obligatorische** Architektur des Projekts, basierend auf:
 - **Clean Architecture** (Uncle Bob)
 - **Domain-Driven Design** (Eric Evans)
 - **Hexagonal Architecture / Ports & Adapters** (Alistair Cockburn)
@@ -76,7 +76,7 @@ Jede Schicht muss **unabhängig** testbar sein:
 
 ## Verzeichnisstruktur
 
-### Aktuelle Atoll Tourisme Struktur
+### Aktuelle Struktur
 
 ```
 src/
@@ -263,7 +263,7 @@ src/
 
 ## Bounded Contexts
 
-Das Atoll Tourisme System ist in 3 Haupt-**Bounded Contexts** unterteilt:
+Das System ist in 3 Haupt-**Bounded Contexts** unterteilt:
 
 ### 1. Catalog (Katalog)
 
@@ -295,7 +295,7 @@ Das Atoll Tourisme System ist in 3 Haupt-**Bounded Contexts** unterteilt:
 - **Participant (Teilnehmer):** Angemeldete Person (Kind/Erwachsener)
 - **Statut (Status):** Zustand der Reservierung (ausstehend, bestätigt, storniert)
 - **Montant (Betrag):** Gesamtpreis der Reservierung
-- **Remise (Rabatt):** Angewendete Ermäßigung (Großfamilie, Frühbucher)
+- **Remise (Rabatt):** Angewendete Ermäßigung (Großfamilie, Frühbücher)
 
 **Haupt-Entities:**
 - `Reservation` (Aggregate Root)
@@ -696,6 +696,124 @@ final class ReservationController extends AbstractController
        └─> StatisticsService::update()     (Infrastructure)
 ```
 
+### Vollständiger Code des Ablaufs
+
+```php
+<?php
+
+// 1. PRESENTATION - Controller
+namespace App\Presentation\Controller\Web;
+
+final class ReservationController extends AbstractController
+{
+    public function __construct(
+        private readonly CreateReservationUseCase $createReservation,
+    ) {}
+
+    #[Route('/reservations/create', methods: ['POST'])]
+    public function create(Request $request): Response
+    {
+        $form = $this->createForm(ReservationFormType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $data = $form->getData();
+
+            // ✅ Erstellt ein Command aus dem Formular
+            $command = new CreateReservationCommand(
+                sejourId: $data['sejourId'],
+                clientEmail: $data['email'],
+                participants: $data['participants'],
+            );
+
+            // ✅ Delegiert an den Use Case
+            $reservationId = $this->createReservation->execute($command);
+
+            return $this->redirectToRoute('reservation_confirmation', [
+                'id' => (string) $reservationId,
+            ]);
+        }
+
+        return $this->render('reservation/create.html.twig', [
+            'form' => $form,
+        ]);
+    }
+}
+
+// 2. APPLICATION - Use Case
+namespace App\Application\Reservation\UseCase\CreateReservation;
+
+final readonly class CreateReservationUseCase
+{
+    public function __construct(
+        private ReservationRepositoryInterface $reservationRepository,
+        private SejourRepositoryInterface $sejourRepository,
+        private ReservationPricingService $pricingService,
+        private MessageBusInterface $eventBus,
+    ) {}
+
+    public function execute(CreateReservationCommand $command): ReservationId
+    {
+        // ✅ Lädt die Reise (Catalog BC)
+        $sejour = $this->sejourRepository->findById(
+            SejourId::fromString($command->sejourId)
+        );
+
+        // ✅ Erstellt die Reservierung (Domain)
+        $reservation = Reservation::create(
+            ReservationId::generate(),
+            $sejour,
+            Email::fromString($command->clientEmail)
+        );
+
+        // Fügt die Teilnehmer hinzu
+        foreach ($command->participants as $participantData) {
+            $reservation->addParticipant(
+                Participant::create(
+                    PersonName::fromString($participantData['nom']),
+                    $participantData['age']
+                )
+            );
+        }
+
+        // ✅ Berechnet den Preis (Domain Service)
+        $montant = $this->pricingService->calculateTotalPrice($reservation);
+        $reservation->setMontantTotal($montant);
+
+        // ✅ Speichern
+        $this->reservationRepository->save($reservation);
+
+        // ✅ Versendet die Domain Events
+        foreach ($reservation->pullDomainEvents() as $event) {
+            $this->eventBus->dispatch($event);
+        }
+
+        return $reservation->getId();
+    }
+}
+
+// 3. INFRASTRUCTURE - Event Handler
+namespace App\Application\Reservation\EventHandler;
+
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+
+#[AsMessageHandler]
+final readonly class SendConfirmationEmailOnReservationCreated
+{
+    public function __construct(
+        private NotificationServiceInterface $notificationService,
+    ) {}
+
+    public function __invoke(ReservationCreatedEvent $event): void
+    {
+        // ✅ Sendet die Bestätigungs-E-Mail
+        $this->notificationService->sendReservationConfirmation(
+            $event->reservationId
+        );
+    }
+}
+```
+
 ---
 
 ## Abhängigkeitsregeln
@@ -756,6 +874,54 @@ deptrac:
 vendor/bin/deptrac analyze
 
 # Sollte anzeigen: ✅ All rules validated successfully
+```
+
+### Häufige Verstöße
+
+#### ❌ VERSTOSS: Domain hängt von Symfony ab
+
+```php
+<?php
+
+namespace App\Domain\Reservation\Entity;
+
+use Doctrine\ORM\Mapping as ORM; // ❌ VIOLATION
+
+#[ORM\Entity] // ❌ Doctrine in der Domain
+class Reservation
+{
+    // ...
+}
+```
+
+#### ✅ KORREKTUR: separates XML-Mapping
+
+```php
+<?php
+
+namespace App\Domain\Reservation\Entity;
+
+// ✅ Reine Entity
+final class Reservation
+{
+    private ReservationId $id;
+    private Money $montantTotal;
+    // ...
+}
+```
+
+```xml
+<!-- Infrastructure/Persistence/Doctrine/Mapping/Reservation.orm.xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping>
+    <entity name="App\Domain\Reservation\Entity\Reservation"
+            table="reservation">
+        <id name="id" type="reservation_id">
+            <generator strategy="NONE"/>
+        </id>
+        <embedded name="montantTotal" class="App\Domain\Reservation\ValueObject\Money"/>
+    </entity>
+</doctrine-mapping>
 ```
 
 ---

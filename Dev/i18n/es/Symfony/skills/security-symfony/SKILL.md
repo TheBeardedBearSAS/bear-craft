@@ -3,8 +3,8 @@ name: security-symfony
 description: Seguridad y RGPD Symfony. Use when reviewing security, implementing auth, or hardening code.
 ---
 
-# Seguridad & RGPD - Atoll Tourisme
+# Seguridad & RGPD
 
-This skill provides guidelines and best practices.
+Este skill ofrece directrices y buenas prácticas.
 
-See ../../references/symfony/security.md for detailed documentation.
+Consulte ../../references/symfony/security.md para la documentación detallada.

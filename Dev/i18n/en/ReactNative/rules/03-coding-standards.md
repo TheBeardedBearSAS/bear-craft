@@ -10,7 +10,7 @@ This document defines coding standards for React Native with TypeScript, ESLint,
 
 ### 1. Configuration Strict Mode
 
-**tsconfig.json recommandé**:
+**Recommended tsconfig.json**:
 
 ```json
 {
@@ -57,13 +57,13 @@ This document defines coding standards for React Native with TypeScript, ESLint,
 ### 2. Type Annotations
 
 **Rules**:
-- **ALWAYS** typer les props de composants
-- **ALWAYS** typer les retours de fonctions publiques
-- **ALWAYS** typer les paramètres de fonctions
-- **AVOID** `any` (utiliser `unknown` si nécessaire)
+- **ALWAYS** type component props
+- **ALWAYS** type the return values of public functions
+- **ALWAYS** type function parameters
+- **AVOID** `any` (use `unknown` if necessary)
 
 ```typescript
-// ✅ GOOD: Types explicites
+// ✅ GOOD: Explicit types
 interface ButtonProps {
   title: string;
   onPress: () => void;
@@ -84,7 +84,7 @@ export const Button = ({
   );
 };
 
-// ❌ BAD: Pas de types
+// ❌ BAD: No types
 export const Button = ({ title, onPress, disabled, variant }) => {
   return (
     <Pressable onPress={onPress} disabled={disabled}>
@@ -97,11 +97,11 @@ export const Button = ({ title, onPress, disabled, variant }) => {
 ### 3. Interface vs Type
 
 **Rules**:
-- **Interface** pour objects et props de composants
-- **Type** pour unions, intersections, primitives
+- **Interface** for objects and component props
+- **Type** for unions, intersections, primitives
 
 ```typescript
-// ✅ GOOD: Interface pour objects
+// ✅ GOOD: Interface for objects
 interface User {
   id: string;
   name: string;
@@ -113,12 +113,12 @@ interface UserProps {
   onEdit: (user: User) => void;
 }
 
-// ✅ GOOD: Type pour unions
+// ✅ GOOD: Type for unions
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
 type Result<T> = { data: T; error: null } | { data: null; error: Error };
 
-// ✅ GOOD: Type pour intersections
+// ✅ GOOD: Type for intersections
 type WithTimestamps = {
   createdAt: Date;
   updatedAt: Date;
@@ -133,7 +133,7 @@ type Article = {
 ### 4. Generics
 
 ```typescript
-// Utility types génériques
+// Generic utility types
 export type Nullable<T> = T | null;
 export type Optional<T> = T | undefined;
 export type AsyncData<T> = {
@@ -142,7 +142,7 @@ export type AsyncData<T> = {
   error: Nullable<Error>;
 };
 
-// Hook générique
+// Generic hook
 export const useFetch = <T,>(url: string): AsyncData<T> => {
   const [data, setData] = useState<Nullable<T>>(null);
   const [loading, setLoading] = useState(true);
@@ -166,7 +166,7 @@ const { data, loading, error } = useFetch<User[]>('/api/users');
 ### 5. Type Guards
 
 ```typescript
-// Type guard pour vérifier les types
+// Type guard to check types
 export const isUser = (value: unknown): value is User => {
   return (
     typeof value === 'object' &&
@@ -185,7 +185,7 @@ const processData = (data: unknown) => {
   }
 };
 
-// Type guard pour arrays
+// Type guard for arrays
 export const isArray = <T,>(value: unknown): value is T[] => {
   return Array.isArray(value);
 };
@@ -211,9 +211,9 @@ const handleResponse = <T,>(response: ApiResponse<T>) => {
 ```typescript
 // Built-in utility types
 type UserKeys = keyof User; // 'id' | 'name' | 'email'
-type PartialUser = Partial<User>; // Tous les champs optionnels
-type RequiredUser = Required<User>; // Tous les champs requis
-type ReadonlyUser = Readonly<User>; // Tous les champs readonly
+type PartialUser = Partial<User>; // All fields optional
+type RequiredUser = Required<User>; // All fields required
+type ReadonlyUser = Readonly<User>; // All fields readonly
 type UserName = Pick<User, 'name'>; // { name: string }
 type UserWithoutId = Omit<User, 'id'>; // { name: string; email: string }
 
@@ -237,7 +237,7 @@ export type NonNullableFields<T> = {
 
 ### 1. Functional Components
 
-**ALWAYS** utiliser les functional components avec hooks:
+**ALWAYS** use functional components with hooks:
 
 ```typescript
 // ✅ GOOD: Functional component
@@ -273,7 +273,7 @@ class Greeting extends React.Component<GreetingProps> {
 
 ### 2. Component Structure
 
-**Ordre standard des éléments dans un composant**:
+**Standard order of the elements in a component**:
 
 ```typescript
 // 1. Imports
@@ -287,7 +287,7 @@ interface CounterProps {
   onValueChange?: (value: number) => void;
 }
 
-// 3. Constants (si spécifiques au composant)
+// 3. Constants (if specific to the component)
 const MAX_COUNT = 100;
 
 // 4. Component
@@ -341,7 +341,7 @@ export const Counter: FC<CounterProps> = ({
   );
 };
 
-// 5. Styles (si inline, sinon fichier séparé)
+// 5. Styles (if inline, otherwise a separate file)
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
@@ -360,7 +360,7 @@ const styles = StyleSheet.create({
 ### 3. Props Destructuring
 
 ```typescript
-// ✅ GOOD: Destructuring avec default values
+// ✅ GOOD: Destructuring with default values
 export const Button: FC<ButtonProps> = ({
   title,
   onPress,
@@ -380,18 +380,18 @@ export const Button: FC<ButtonProps> = (props) => {
 ### 4. Conditional Rendering
 
 ```typescript
-// ✅ GOOD: Ternary pour deux options
+// ✅ GOOD: Ternary for two options
 {isLoading ? <LoadingSpinner /> : <Content />}
 
-// ✅ GOOD: && pour render conditionnel
+// ✅ GOOD: && for conditional rendering
 {error && <ErrorMessage error={error} />}
 
-// ✅ GOOD: Early return pour logique complexe
+// ✅ GOOD: Early return for complex logic
 if (isLoading) return <LoadingSpinner />;
 if (error) return <ErrorMessage error={error} />;
 return <Content />;
 
-// ❌ BAD: Ternaire nested
+// ❌ BAD: Nested ternary
 {isLoading ? (
   <LoadingSpinner />
 ) : error ? (
@@ -400,7 +400,7 @@ return <Content />;
   <Content />
 )}
 
-// ✅ GOOD: Variable intermédiaire pour logique complexe
+// ✅ GOOD: Intermediate variable for complex logic
 const content = (() => {
   if (isLoading) return <LoadingSpinner />;
   if (error) return <ErrorMessage error={error} />;
@@ -427,12 +427,12 @@ const handleSubmit = (data: FormData) => {
 // ❌ BAD: Inline arrow functions (re-render)
 <Button onPress={() => console.log('Pressed')} />
 
-// ✅ GOOD: useCallback pour handlers complexes
+// ✅ GOOD: useCallback for complex handlers
 const handlePress = useCallback(() => {
   // Complex logic
 }, [dependencies]);
 
-// ✅ GOOD: Handler avec paramètres
+// ✅ GOOD: Handler with parameters
 const handleItemPress = useCallback(
   (id: string) => {
     navigation.navigate('Detail', { id });
@@ -454,7 +454,7 @@ const handleItemPress = useCallback(
 
 ### 1. Custom Hooks Naming
 
-**ALWAYS** préfixer avec `use`:
+**ALWAYS** prefix with `use`:
 
 ```typescript
 // ✅ BON
@@ -511,7 +511,7 @@ export const useFeature = (param: string) => {
 ### 3. Rules of Hooks
 
 ```typescript
-// ✅ GOOD: Hooks au top level
+// ✅ GOOD: Hooks at the top level
 export const Component = () => {
   const [count, setCount] = useState(0);
   const { data } = useQuery({ ... });
@@ -519,7 +519,7 @@ export const Component = () => {
   return <View />;
 };
 
-// ❌ BAD: Hooks conditionnels
+// ❌ BAD: Conditional hooks
 export const Component = ({ condition }) => {
   if (condition) {
     const [count, setCount] = useState(0); // ❌ Erreur!
@@ -527,7 +527,7 @@ export const Component = ({ condition }) => {
   return <View />;
 };
 
-// ✅ GOOD: Condition dans le hook
+// ✅ GOOD: Condition inside the hook
 export const Component = ({ condition }) => {
   const [count, setCount] = useState(0);
 
@@ -544,17 +544,17 @@ export const Component = ({ condition }) => {
 ### 4. Dependencies Arrays
 
 ```typescript
-// ✅ GOOD: Dependencies explicites
+// ✅ GOOD: Explicit dependencies
 useEffect(() => {
   fetchData(userId);
 }, [userId]);
 
-// ❌ BAD: Empty deps avec dépendances
+// ❌ BAD: Empty deps despite dependencies
 useEffect(() => {
-  fetchData(userId); // ❌ userId pas dans deps
+  fetchData(userId); // ❌ userId not in deps
 }, []);
 
-// ✅ GOOD: useCallback pour functions
+// ✅ GOOD: useCallback for functions
 const fetchData = useCallback(() => {
   api.get(userId);
 }, [userId]);
@@ -563,7 +563,7 @@ useEffect(() => {
   fetchData();
 }, [fetchData]);
 
-// ✅ GOOD: Exhaustive deps avec ESLint
+// ✅ GOOD: Exhaustive deps with ESLint
 // eslint.config.js
 {
   rules: {
@@ -578,7 +578,7 @@ useEffect(() => {
 
 ### 1. StyleSheet
 
-**ALWAYS** utiliser `StyleSheet.create`:
+**ALWAYS** use `StyleSheet.create`:
 
 ```typescript
 import { StyleSheet } from 'react-native';
@@ -607,7 +607,7 @@ const styles = {
 ### 2. Styles Organization
 
 ```typescript
-// Option 1: Fichier séparé
+// Option 1: Separate file
 // Button.tsx
 import { styles } from './Button.styles';
 
@@ -634,7 +634,7 @@ export const styles = StyleSheet.create({
   },
 });
 
-// Option 2: Bottom of file (composants simples)
+// Option 2: Bottom of file (simple components)
 // Button.tsx
 export const Button = () => (
   <Pressable style={styles.button}>
@@ -789,7 +789,7 @@ const styles = StyleSheet.create({
 ### 1. Platform.select
 
 ```typescript
-// ✅ GOOD: Platform.select pour styles
+// ✅ GOOD: Platform.select for styles
 const styles = StyleSheet.create({
   container: {
     ...Platform.select({
@@ -806,7 +806,7 @@ const styles = StyleSheet.create({
   },
 });
 
-// ✅ GOOD: Platform.select pour valeurs
+// ✅ GOOD: Platform.select for values
 const HEADER_HEIGHT = Platform.select({
   ios: 44,
   android: 56,
@@ -827,7 +827,7 @@ export const Button = () => <AndroidSpecificButton />;
 export const Button = () => <DefaultButton />;
 
 // Import (automatique)
-import { Button } from './Button'; // Charge le bon fichier
+import { Button } from './Button'; // Loads the right file
 ```
 
 ### 3. Platform Checks
@@ -867,7 +867,7 @@ import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
-// 3. Internal - Absolute imports (alphabétique)
+// 3. Internal - Absolute imports (alphabetical)
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
 import { theme } from '@/theme';
@@ -885,18 +885,18 @@ import logo from '@/assets/logo.png';
 ### 2. Named vs Default Exports
 
 ```typescript
-// ✅ GOOD: Named exports (préféré)
+// ✅ GOOD: Named exports (preferred)
 export const Button = () => { ... };
 export const Card = () => { ... };
 
 // Usage
 import { Button, Card } from '@/components/ui';
 
-// ✅ ACCEPTABLE: Default export pour screens/pages
+// ✅ ACCEPTABLE: Default export for screens/pages
 // app/(tabs)/index.tsx
 export default function HomeScreen() { ... }
 
-// ❌ ÉVITER: Mix des deux
+// ❌ AVOID: Mixing both
 export const Button = () => { ... };
 export default Button; // Confusing
 ```
@@ -904,11 +904,11 @@ export default Button; // Confusing
 ### 3. Type Imports
 
 ```typescript
-// ✅ GOOD: Type imports explicites
+// ✅ GOOD: Explicit type imports
 import type { User } from '@/types/User.types';
 import type { FC } from 'react';
 
-// ✅ GOOD: Import avec types
+// ✅ GOOD: Import with types
 import { type User, fetchUser } from '@/services/user.service';
 
 // Configuration TypeScript
@@ -927,7 +927,7 @@ import { type User, fetchUser } from '@/services/user.service';
 ### 1. Try-Catch
 
 ```typescript
-// ✅ GOOD: Try-catch avec error typing
+// ✅ GOOD: Try-catch with error typing
 const fetchData = async () => {
   try {
     const data = await api.getData();
@@ -1052,7 +1052,7 @@ export class ErrorBoundary extends Component<Props, State> {
 ### 1. Memoization
 
 ```typescript
-// ✅ GOOD: React.memo pour composants
+// ✅ GOOD: React.memo for components
 export const ExpensiveComponent = React.memo(
   ({ data }: Props) => {
     return <View>{/* Expensive render */}</View>;
@@ -1063,12 +1063,12 @@ export const ExpensiveComponent = React.memo(
   }
 );
 
-// ✅ GOOD: useMemo pour calculs coûteux
+// ✅ GOOD: useMemo for expensive computations
 const sortedData = useMemo(() => {
   return data.sort((a, b) => a.value - b.value);
 }, [data]);
 
-// ✅ GOOD: useCallback pour fonctions
+// ✅ GOOD: useCallback for functions
 const handlePress = useCallback(() => {
   console.log('Pressed');
 }, []);
@@ -1077,7 +1077,7 @@ const handlePress = useCallback(() => {
 ### 2. FlatList Optimization
 
 ```typescript
-// ✅ GOOD: FlatList optimisé
+// ✅ GOOD: Optimized FlatList
 <FlatList
   data={items}
   renderItem={({ item }) => <ItemCard item={item} />}
@@ -1138,17 +1138,17 @@ export const article_card = () => { ... };
 ### 4. Files
 
 ```typescript
-// ✅ GOOD: PascalCase pour composants
+// ✅ GOOD: PascalCase for components
 Button.tsx
 UserProfile.tsx
 ArticleCard.tsx
 
-// ✅ GOOD: camelCase pour utils/services
+// ✅ GOOD: camelCase for utils/services
 formatDate.ts
 apiClient.ts
 userService.ts
 
-// ✅ GOOD: kebab-case acceptable aussi
+// ✅ GOOD: kebab-case also acceptable
 format-date.ts
 api-client.ts
 user-service.ts
@@ -1194,13 +1194,13 @@ export const Button: FC<ButtonProps> = ({ variant, onPress, children }) => {
 ### 2. Inline Comments
 
 ```typescript
-// ✅ GOOD: Explique le "pourquoi"
+// ✅ GOOD: Explains the "why"
 // Workaround for Android shadow bug on API < 28
 if (Platform.OS === 'android' && Platform.Version < 28) {
   // Use elevation instead of shadow
 }
 
-// ❌ BAD: Explique le "quoi" (déjà évident)
+// ❌ BAD: Explains the "what" (already obvious)
 // Set count to 0
 setCount(0);
 ```
@@ -1209,21 +1209,21 @@ setCount(0);
 
 ## Coding Standards Checklist
 
-- [ ] TypeScript strict mode activé
-- [ ] Tous les props typés
-- [ ] Tous les retours de fonctions typés
+- [ ] TypeScript strict mode enabled
+- [ ] All props typed
+- [ ] All function return values typed
 - [ ] Pas d'utilisation de `any`
-- [ ] Functional components utilisés
+- [ ] Functional components used
 - [ ] Hooks au top level
 - [ ] Dependencies arrays correctes
-- [ ] StyleSheet.create utilisé
-- [ ] Theme intégré
-- [ ] Imports organisés
+- [ ] StyleSheet.create used
+- [ ] Theme integrated
+- [ ] Imports organized
 - [ ] Named exports (sauf screens)
 - [ ] Error handling en place
-- [ ] Memoization si nécessaire
-- [ ] JSDoc pour APIs publiques
-- [ ] Naming conventions respectées
+- [ ] Memoization where necessary
+- [ ] JSDoc for public APIs
+- [ ] Naming conventions followed
 
 ---
 

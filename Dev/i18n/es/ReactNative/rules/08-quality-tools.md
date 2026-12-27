@@ -30,7 +30,7 @@ module.exports = defineConfig([
 ]);
 ```
 
-### package.json scripts
+### Scripts de package.json
 
 ```json
 {

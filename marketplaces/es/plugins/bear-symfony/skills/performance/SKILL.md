@@ -1,10 +1,10 @@
 ---
 name: performance
-description: Rendimiento & Optimización - Atoll Tourisme. Use when optimizing performance or profiling code.
+description: Rendimiento & Optimización. Use when optimizing performance or profiling code.
 ---
 
-# Rendimiento & Optimización - Atoll Tourisme
+# Rendimiento & Optimización
 
-This skill provides guidelines and best practices.
+Este skill ofrece directrices y buenas prácticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/symfony/performance.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/symfony/performance.md para la documentación detallada.

@@ -4,7 +4,7 @@
 
 ## Quoi (Stack & Structure)
 
-Ce projet utilise les regles **Bear Craft** pour le developpement assiste par IA.
+Ce projet utilise les règles **Bear Craft** pour le développement assiste par IA.
 
 ### Technologies
 {TECH_LIST}
@@ -14,9 +14,9 @@ Ce projet utilise les regles **Bear Craft** pour le developpement assiste par IA
 {{PROJECT_ROOT}}/
 ├── .claude/
 │   ├── rules/       # Standards de code (auto-charges)
-│   ├── agents/      # Agents IA specialises
+│   ├── agents/      # Agents IA spécialisés
 │   ├── commands/    # Commandes slash
-│   └── skills/      # Capacites etendues
+│   └── skills/      # Capacités étendues
 └── src/             # Code source application
 ```
 
@@ -25,11 +25,11 @@ Ce projet utilise les regles **Bear Craft** pour le developpement assiste par IA
 ### Principes fondamentaux
 - **Analyse avant action**: Toujours comprendre le code avant modification (voir `rules/01-workflow-analysis.md`)
 - **SOLID + KISS**: Code propre et maintenable (voir `rules/04-solid-principles.md`)
-- **TDD/BDD**: Developpement guide par les tests (voir `rules/07-testing.md`)
-- **Securite d'abord**: Conformite OWASP (voir `rules/11-security.md`)
+- **TDD/BDD**: Développement guide par les tests (voir `rules/07-testing.md`)
+- **Sécurité d'abord**: Conformité OWASP (voir `rules/11-security.md`)
 
 ### Architecture
-Consulter `.claude/rules/02-architecture*.md` pour les patterns detailles.
+Consulter `.claude/rules/02-architecture*.md` pour les patterns détaillés.
 
 ## Comment (Commandes & Workflow)
 
@@ -43,18 +43,18 @@ Consulter `.claude/rules/02-architecture*.md` pour les patterns detailles.
 ```bash
 make help              # Afficher toutes les commandes
 make test              # Lancer les tests
-make quality           # Verifications qualite
+make quality           # Vérifications qualité
 make build             # Build du projet
 ```
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - Lire le code existant, identifier les impacts
-2. **Test d'abord** - Ecrire un test qui echoue (RED)
+2. **Test d'abord** - Écrire un test qui echoue (RED)
 3. **Implementer** - Code minimal pour passer (GREEN)
 4. **Refactorer** - Nettoyer tant que les tests passent
-5. **Qualite** - Lancer `make quality` avant commit
+5. **Qualité** - Lancer `make quality` avant commit
 
-## References
+## Références
 
 | Sujet | Fichier |
 |-------|---------|
@@ -64,10 +64,10 @@ make build             # Build du projet
 | Principes SOLID | `rules/04-solid-principles.md` |
 | KISS/DRY/YAGNI | `rules/05-kiss-dry-yagni.md` |
 | Tests | `rules/07-testing.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Ajoutez vos instructions specifiques ci-dessous -->
 <!-- Cette section est preservee lors des mises a jour -->

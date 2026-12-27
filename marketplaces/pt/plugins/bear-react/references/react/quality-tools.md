@@ -1,8 +1,8 @@
-# Ferramentas de Qualidade de Codigo
+# Ferramentas de Qualidade de Código
 
 ## ESLint - Linting JavaScript/TypeScript
 
-### Instalacao Completa
+### Instalação Completa
 
 ```bash
 npm install -D eslint @eslint/js typescript@~6.0 typescript-eslint
@@ -18,7 +18,7 @@ npm install -D eslint-config-prettier @tanstack/eslint-plugin-query
 ### eslint.config.mjs — Configuração Flat Config
 
 ```javascript
-// eslint.config.mjs (flat config, ESLint 10)
+// eslint.config.mjs (configuração «flat», ESLint 10)
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
@@ -82,15 +82,15 @@ export default defineConfig(
 );
 ```
 
-## Prettier - Formatacao de Codigo
+## Prettier - Formatação de Código
 
-### Instalacao
+### Instalação
 
 ```bash
 npm install -D prettier prettier-plugin-tailwindcss
 ```
 
-### Configuracao .prettierrc
+### Configuração .prettierrc
 
 ```json
 {
@@ -128,7 +128,7 @@ yarn.lock
 public
 ```
 
-## Configuracao Rigorosa do TypeScript
+## Configuração Rigorosa do TypeScript
 
 ### tsconfig.json
 
@@ -203,27 +203,27 @@ public
 
 ## Husky - Git Hooks
 
-### Instalacao
+### Instalação
 
 ```bash
 npm install -D husky lint-staged
 npx husky init
 ```
 
-### Configuracao .husky/pre-commit
+### Configuração .husky/pre-commit
 
 ```bash
 npx lint-staged
 ```
 
-### Configuracao .husky/pre-push
+### Configuração .husky/pre-push
 
 ```bash
 npm run type-check
 npm run test:run
 ```
 
-### Configuracao .husky/commit-msg
+### Configuração .husky/commit-msg
 
 ```bash
 npx --no -- commitlint --edit "$1"
@@ -231,14 +231,14 @@ npx --no -- commitlint --edit "$1"
 
 ## Lint-Staged
 
-### Configuracao .lintstagedrc.cjs
+### Configuração .lintstagedrc.cjs
 
 ```javascript
 module.exports = {
   '*.{ts,tsx}': [
     'eslint --fix',
     'prettier --write',
-    () => 'tsc --noEmit' // Verificacao de tipos
+    () => 'tsc --noEmit' // Verificação de tipos
   ],
   '*.{json,css,md}': ['prettier --write'],
   '*.{test,spec}.{ts,tsx}': ['vitest run --related']
@@ -247,13 +247,13 @@ module.exports = {
 
 ## Commitlint - Conventional Commits
 
-### Instalacao
+### Instalação
 
 ```bash
 npm install -D @commitlint/cli @commitlint/config-conventional
 ```
 
-### Configuracao commitlint.config.cjs
+### Configuração commitlint.config.cjs
 
 ```javascript
 module.exports = {
@@ -264,15 +264,15 @@ module.exports = {
       'always',
       [
         'feat', // Nova funcionalidade
-        'fix', // Correcao de bug
-        'docs', // Documentacao
-        'style', // Formatacao, ponto e virgula faltando, etc
-        'refactor', // Refatoracao de codigo
+        'fix', // Correção de bug
+        'docs', // Documentação
+        'style', // Formatação, ponto e virgula faltando, etc
+        'refactor', // Refatoração de código
         'perf', // Melhoria de performance
-        'test', // Adicao de testes
-        'build', // Mudancas no build
-        'ci', // Mudancas no CI
-        'chore', // Outras mudancas
+        'test', // Adição de testes
+        'build', // Mudanças no build
+        'ci', // Mudanças no CI
+        'chore', // Outras mudanças
         'revert' // Reverter commit anterior
       ]
     ],
@@ -309,15 +309,15 @@ revert: reverter "feat: adicionar autenticacao de usuario"
 
 ## SonarQube / SonarLint
 
-### Configuracao sonar-project.properties
+### Configuração sonar-project.properties
 
 ```properties
-# Informacoes do Projeto
+# Informações do Projeto
 sonar.projectKey=meu-app-react
 sonar.projectName=Meu App React
 sonar.projectVersion=1.0
 
-# Codigo Fonte
+# Código Fonte
 sonar.sources=src
 sonar.tests=src
 sonar.test.inclusions=**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx
@@ -326,17 +326,17 @@ sonar.exclusions=**/node_modules/**,**/dist/**,**/build/**,**/coverage/**
 # TypeScript
 sonar.typescript.lcov.reportPaths=coverage/lcov.info
 
-# Cobertura de Codigo
+# Cobertura de Código
 sonar.coverage.exclusions=**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx,**/*.config.ts,**/test/**
 
-# Duplicacao de Codigo
+# Duplicação de Código
 sonar.cpd.exclusions=**/*.test.ts,**/*.test.tsx
 
-# Codificacao
+# Codificação
 sonar.sourceEncoding=UTF-8
 ```
 
-## EditorConfig - Consistencia entre IDEs
+## EditorConfig - Consistência entre IDEs
 
 ### .editorconfig
 
@@ -363,7 +363,7 @@ trim_trailing_whitespace = false
 indent_style = tab
 ```
 
-## Configuracao do VS Code
+## Configuração do VS Code
 
 ### .vscode/settings.json
 
@@ -550,7 +550,7 @@ jobs:
 
 ### Antes de Cada Commit
 
-- [ ] Codigo formatado com Prettier
+- [ ] Código formatado com Prettier
 - [ ] Sem erros de ESLint
 - [ ] Sem erros de TypeScript
 - [ ] Testes passando
@@ -565,30 +565,30 @@ jobs:
 
 ### Antes de Merge de Pull Request
 
-- [ ] Codigo revisado
+- [ ] Código revisado
 - [ ] Testes E2E passando
-- [ ] Documentacao atualizada
-- [ ] Sem codigo morto
+- [ ] Documentação atualizada
+- [ ] Sem código morto
 - [ ] Performance verificada
 
-## Metricas de Qualidade
+## Métricas de Qualidade
 
 ### Objetivos
 
 - **Cobertura de Testes**: > 80%
-- **TypeScript Strict**: 100%
+- **TypeScript estrito**: 100%
 - **Warnings de ESLint**: 0
 - **Tamanho do Build**: < 500kb (inicial)
-- **Performance**: Lighthouse > 90
+- **Desempenho**: Lighthouse > 90
 
-## Conclusao
+## Conclusão
 
 As ferramentas de qualidade permitem:
 
-1. ✅ **Consistencia**: Codigo uniforme em toda a equipe
-2. ✅ **Qualidade**: Deteccao precoce de erros
-3. ✅ **Manutencao**: Codigo facil de manter
-4. ✅ **Produtividade**: Automacao de tarefas repetitivas
-5. ✅ **Confianca**: Deploy com confianca
+1. ✅ **Consistência**: Código uniforme em toda a equipe
+2. ✅ **Qualidade**: Detecção precoce de erros
+3. ✅ **Manutenção**: Código fácil de manter
+4. ✅ **Produtividade**: Automação de tarefas repetitivas
+5. ✅ **Confiança**: Deploy com confiança
 
-**Regra de ouro**: A qualidade do codigo deve ser automatizada e inegociavel.
+**Regra de ouro**: A qualidade do código deve ser automatizada e inegociável.

@@ -13,11 +13,11 @@
 ### Structure du projet
 ```
 app/
-├── Domain/           # Logique metier pure
+├── Domain/           # Logique métier pure
 │   ├── Models/       # Eloquent models avec comportement
 │   └── ValueObjects/ # Types immuables
 ├── Application/      # Use cases, Actions, DTOs
-│   ├── Actions/      # Actions metier
+│   ├── Actions/      # Actions métier
 │   └── DTOs/         # Data Transfer Objects
 ├── Infrastructure/   # Services externes, Repositories
 └── Http/             # Controllers, Requests, Resources
@@ -29,33 +29,33 @@ app/
 ## Pourquoi (Objectif & Organisation)
 
 ### Architecture: {{ARCHITECTURE_PATTERN}}
-- **Domain**: Modeles Eloquent avec logique metier
+- **Domain**: Modèles Eloquent avec logique métier
 - **Application**: Actions pour orchestration
 - **Infrastructure**: Services et repositories
 - **Http**: Adaptateur HTTP (thin controllers)
 
 Voir `.claude/references/laravel/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Analyse avant code | Consulter `rules/01-workflow-analysis.md` |
 | strict_types | Obligatoire dans tous les fichiers |
 | PHPStan level 10 | 0 erreurs |
-| Controllers thin | Deleguer aux Actions |
+| Controllers thin | Déléguer aux Actions |
 | Validation | Toujours via Form Requests |
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
 php artisan serve          # Serveur dev
 php artisan queue:work     # Queue worker
 sail up                    # Docker via Sail
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
 ./vendor/bin/pint                      # Format code
 ./vendor/bin/phpstan analyse           # Analyse statique
@@ -64,20 +64,20 @@ php artisan test --coverage            # Coverage
 ./vendor/bin/pint && ./vendor/bin/phpstan analyse && php artisan test
 ```
 
-### Base de donnees
+### Base de données
 ```bash
 php artisan migrate                    # Migrations
 php artisan migrate:fresh --seed       # Reset + seed
 php artisan migrate:rollback           # Rollback
 ```
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
 2. **TDD** - Test first (Pest PHP)
-3. **Qualite** - Pint + PHPStan + Tests
+3. **Qualité** - Pint + PHPStan + Tests
 4. **Commit** - Conventional Commits
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -86,10 +86,10 @@ php artisan migrate:rollback           # Rollback
 | Standards | `.claude/references/laravel/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Cette section est preservee lors des mises a jour -->
 

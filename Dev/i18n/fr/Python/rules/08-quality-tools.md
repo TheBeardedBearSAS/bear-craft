@@ -22,7 +22,7 @@ target-version = "py314"
 # Longueur de ligne
 line-length = 88
 
-# Repertoires exclus
+# Répertoires exclus
 exclude = [
     ".git",
     "__pycache__",
@@ -36,7 +36,7 @@ exclude = [
 ]
 
 [tool.ruff.lint]
-# Regles activees
+# Règles activées
 select = [
     "E",      # Erreurs pycodestyle
     "W",      # Avertissements pycodestyle
@@ -49,8 +49,8 @@ select = [
     "SIM",    # flake8-simplify
     "PTH",    # flake8-use-pathlib
     "ERA",    # eradicate (code commente)
-    "RUF",    # Regles specifiques a Ruff
-    "S",      # flake8-bandit (securite)
+    "RUF",    # Règles spécifiques a Ruff
+    "S",      # flake8-bandit (sécurité)
     "T20",    # flake8-print
     "PL",     # Pylint
     "TRY",    # tryceratops
@@ -58,10 +58,10 @@ select = [
     "ASYNC",  # flake8-async
 ]
 
-# Regles ignorees
+# Règles ignorées
 ignore = [
-    "E501",   # Ligne trop longue (geree par le formateur)
-    "S101",   # Utilisation de assert (necessaire pour les tests)
+    "E501",   # Ligne trop longue (gérée par le formateur)
+    "S101",   # Utilisation de assert (nécessaire pour les tests)
     "PLR0913", # Trop d'arguments
 ]
 
@@ -94,23 +94,23 @@ line-ending = "auto"
 ### Commandes CLI
 
 ```bash
-# Verifier les problemes
+# Vérifier les problèmes
 ruff check .
 
-# Corriger les problemes auto-corrigeables
+# Corriger les problèmes auto-corrigeables
 ruff check --fix .
 
 # Formater le code
 ruff format .
 
-# Verifier le formatage sans modifier
+# Vérifier le formatage sans modifier
 ruff format --check .
 
-# Mode surveillance pour le developpement
+# Mode surveillance pour le développement
 ruff check --watch .
 ```
 
-## mypy - Verification statique des types
+## mypy - Vérification statique des types
 
 ### Installation
 
@@ -159,13 +159,13 @@ ignore_errors = true
 ### Commandes CLI
 
 ```bash
-# Executer la verification des types
+# Executer la vérification des types
 mypy src/
 
-# Generer un rapport
+# Générer un rapport
 mypy src/ --html-report mypy-report
 
-# Verifier un fichier specifique
+# Vérifier un fichier spécifique
 mypy src/main.py
 
 # Mode strict
@@ -221,19 +221,19 @@ pytest
 # Executer avec couverture
 pytest --cov=src --cov-report=html
 
-# Executer un fichier de test specifique
+# Executer un fichier de test spécifique
 pytest tests/test_user.py
 
 # Executer les tests correspondant a un motif
 pytest -k "test_user"
 
-# Executer en parallele
+# Executer en parallèle
 pytest -n auto
 
-# Executer uniquement les tests echoues
+# Executer uniquement les tests échoués
 pytest --lf
 
-# Sortie detaillee
+# Sortie détaillée
 pytest -vv
 ```
 
@@ -312,7 +312,7 @@ pre-commit autoupdate
 git commit --no-verify -m "message"
 ```
 
-## Bandit - Linter de securite
+## Bandit - Linter de sécurité
 
 ### Installation
 
@@ -334,14 +334,14 @@ skips = ["*_test.py", "test_*.py"]
 ### Commandes CLI
 
 ```bash
-# Executer l'analyse de securite
+# Executer l'analyse de sécurité
 bandit -c pyproject.toml -r src/
 
 # Sortie vers un fichier
 bandit -c pyproject.toml -r src/ -f json -o bandit-report.json
 
-# Filtre par severite
-bandit -c pyproject.toml -r src/ -ll  # Uniquement moyen et eleve
+# Filtre par sévérité
+bandit -c pyproject.toml -r src/ -ll  # Uniquement moyen et élevé
 ```
 
 ## Coverage.py - Couverture de code
@@ -536,7 +536,7 @@ quality: format lint test security
 	@echo "Toutes les verifications de qualite sont passees !"
 ```
 
-## Liste de verification de la qualite
+## Liste de vérification de la qualité
 
 ### Avant chaque commit
 
@@ -544,7 +544,7 @@ quality: format lint test security
 - [ ] Aucune erreur de linting
 - [ ] Aucune erreur de type (mypy)
 - [ ] Les tests passent
-- [ ] Aucun probleme de securite (bandit)
+- [ ] Aucun problème de sécurité (bandit)
 - [ ] Le message de commit suit les Conventional Commits
 
 ### Avant chaque push
@@ -554,22 +554,22 @@ quality: format lint test security
 - [ ] Pas de TODO/FIXME dans le code commite
 - [ ] Documentation mise a jour
 
-### Objectifs des metriques de qualite
+### Objectifs des métriques de qualité
 
 - **Couverture de tests** : >= 80%
 - **Couverture des types** : 100%
 - **Erreurs de linting** : 0
-- **Problemes de securite** : 0
-- **Complexite cyclomatique** : < 10 par fonction
+- **Problèmes de sécurité** : 0
+- **Complexité cyclomatique** : < 10 par fonction
 
 ## Conclusion
 
-Les outils de qualite permettent :
+Les outils de qualité permettent :
 
-1. **Coherence** : Code uniforme dans toute l'equipe
-2. **Qualite** : Detection precoce des erreurs
-3. **Securite** : Detection des vulnerabilites
-4. **Maintenabilite** : Code facile a maintenir
-5. **Confiance** : Deploiement en toute confiance
+1. **Cohérence** : Code uniforme dans toute l'équipe
+2. **Qualité** : Détection précoce des erreurs
+3. **Sécurité** : Détection des vulnérabilités
+4. **Maintenabilité** : Code facile a maintenir
+5. **Confiance** : Déploiement en toute confiance
 
-**Regle d'or** : La qualite du code doit etre automatisee et non negociable.
+**Règle d'or** : La qualité du code doit être automatisée et non négociable.

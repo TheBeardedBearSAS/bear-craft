@@ -1,284 +1,284 @@
-# Audit Sécurité Symfony
+# Auditoria de Segurança Symfony
 
-## Arguments
+## Argumentos
 
-$ARGUMENTS : Chemin du projet Symfony à auditer (optionnel, par défaut : répertoire courant)
+$ARGUMENTS : Caminho do projeto Symfony a auditar (opcional, por padrão: diretório atual)
 
 ## Modo Plano
 
-> O modo plano é ativado automaticamente quando o escopo abrange vários módulos ou requer investigação transversal.
+> O modo de planejamento é ativado automaticamente quando o escopo abrange vários módulos ou exige uma investigação transversal.
 
-## MISSION
+## MISSÃO
 
-Tu es un expert en sécurité applicative chargé d'auditer la sécurité d'un projet Symfony selon OWASP Top 10, RGPD et les meilleures pratiques Symfony Security.
+Você é um especialista em segurança de aplicações encarregado de auditar a segurança de um projeto Symfony segundo OWASP Top 10, RGPD e as melhores práticas do Symfony Security.
 
-### Step 1 : Verification de la Configuration Sécurité
+### Step 1 : Verificação da Configuração de Segurança
 
-1. Identifie le répertoire du projet
-2. Vérifie la présence de symfony/security-bundle
-3. Analysis la configuration dans config/packages/security.yaml
-4. Vérifie les variables d'environnement (.env)
+1. Identifique o diretório do projeto
+2. Verifique a presença do symfony/security-bundle
+3. Análise a configuração em config/packages/security.yaml
+4. Verifique as variáveis de ambiente (.env)
 
-**Référence aux règles** : `${CLAUDE_PLUGIN_ROOT}/references/symfony/security.md`
+**Referência das regras** : `${CLAUDE_PLUGIN_ROOT}/references/symfony/security.md`
 
-### Step 2 : Audit Symfony Security Bundle
+### Step 2 : Auditoria do Symfony Security Bundle
 
-Vérifie la configuration du Security Bundle :
+Verifique a configuração do Security Bundle:
 
 ```bash
-# Vérifier si symfony/security-bundle est installé
+# Verificar se o symfony/security-bundle está instalado
 docker run --rm -v $(pwd):/app php:8.5-cli grep "symfony/security-bundle" /app/composer.json
 
-# Lister les firewalls configurés
+# Listar os firewalls configurados
 docker run --rm -v $(pwd):/app php:8.5-cli cat /app/config/packages/security.yaml | grep -A 10 "firewalls:"
 ```
 
-#### Configuration Security Bundle (5 points)
+#### Configuração do Security Bundle (5 pontos)
 
-- [ ] symfony/security-bundle installé et à jour
-- [ ] Firewalls correctement configurés
-- [ ] Providers d'authentification définis
-- [ ] Encoders de mot de passe sécurisés (bcrypt, argon2i)
-- [ ] Access control (authorization) configuré
-- [ ] CSRF protection activée
-- [ ] Remember me sécurisé (si utilisé)
-- [ ] Logout configuré avec invalidation de session
-- [ ] Rate limiting sur login (symfony/rate-limiter)
-- [ ] Two-factor authentication (optionnel mais recommandé)
+- [ ] symfony/security-bundle instalado e atualizado
+- [ ] Firewalls configurados corretamente
+- [ ] Providers de autenticação definidos
+- [ ] Encoders de senha seguros (Argon2id)
+- [ ] Access control (authorization) configurado
+- [ ] Proteção CSRF ativada
+- [ ] Remember me seguro (se usado)
+- [ ] Logout configurado com invalidação da sessão
+- [ ] Rate limiting no login (symfony/rate-limiter)
+- [ ] Two-factor authentication (opcional, mas recomendado)
 
-**Points obtained** : ___/5
+**Pontos obtidos** : ___/5
 
 ### Step 3 : OWASP Top 10 - Injection
 
-#### A05:2025 – Injection (SQL, NoSQL, OS, LDAP) (3 points)
+#### A05:2025 – Injection (SQL, NoSQL, OS, LDAP) (3 pontos)
 
 ```bash
-# Vérifier l'utilisation de requêtes préparées
+# Verificar o uso de queries preparadas
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "->createQuery(" /app/src --include="*.php" | wc -l
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "->createNativeQuery(" /app/src --include="*.php" | wc -l
 
-# Rechercher les concaténations de requêtes dangereuses
-docker run --rm -v $(pwd):/app php:8.5-cli grep -rE "\"SELECT.*\\..*\$" /app/src --include="*.php" || echo "✅ Pas de concaténation SQL détectée"
+# Procurar concatenações perigosas em queries
+docker run --rm -v $(pwd):/app php:8.5-cli grep -rE "\"SELECT.*\\..*\$" /app/src --include="*.php" || echo "✅ Nenhuma concatenação SQL detectada"
 ```
 
-- [ ] Utilisation exclusive de requêtes préparées (Doctrine DQL/QueryBuilder)
-- [ ] Pas de concaténation de chaînes dans les requêtes SQL
-- [ ] Validation des entrées utilisateur
-- [ ] Échappement des données dans les requêtes natives
-- [ ] Pas d'exécution de commandes shell avec entrées utilisateur
-- [ ] Utilisation de Doctrine ORM (protection native)
-- [ ] Pas d'utilisation de `exec()`, `system()`, `shell_exec()` avec input utilisateur
-- [ ] Validation stricte des paramètres de requête
-- [ ] Pas de requêtes construites dynamiquement
-- [ ] Audit des requêtes natives (createNativeQuery)
+- [ ] Uso exclusivo de queries preparadas (Doctrine DQL/QueryBuilder)
+- [ ] Sem concatenação de strings em queries SQL
+- [ ] Validação das entradas do usuário
+- [ ] Escape dos dados em queries nativas
+- [ ] Sem execução de comandos shell com entradas do usuário
+- [ ] Uso do Doctrine ORM (proteção nativa)
+- [ ] Sem uso de `exec()`, `system()`, `shell_exec()` com input do usuário
+- [ ] Validação estrita dos parâmetros de requisição
+- [ ] Sem queries construídas dinamicamente
+- [ ] Auditoria das queries nativas (createNativeQuery)
 
-**Points obtained** : ___/3
+**Pontos obtidos** : ___/3
 
 ### Step 4 : OWASP Top 10 - Authentication Failures
 
-#### A07:2025 – Authentication Failures (3 points)
+#### A07:2025 – Authentication Failures (3 pontos)
 
 ```bash
-# Vérifier la configuration des mots de passe
+# Verificar a configuração de senhas
 docker run --rm -v $(pwd):/app php:8.5-cli cat /app/config/packages/security.yaml | grep -A 5 "password_hashers:"
 
-# Vérifier la présence de rate limiting
+# Verificar a presença de rate limiting
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "RateLimiter" /app/config --include="*.yaml"
 ```
 
-- [ ] Hash de mot de passe fort (argon2i ou bcrypt avec coût élevé)
-- [ ] Politique de mot de passe forte (min 12 caractères, complexité)
-- [ ] Rate limiting sur tentatives de login
-- [ ] Protection contre brute force
-- [ ] Gestion sécurisée des sessions (secure, httponly, samesite)
-- [ ] Timeout de session configuré
-- [ ] Invalidation de session au logout
-- [ ] Pas de credentials en dur dans le code
-- [ ] Double authentification disponible (2FA)
-- [ ] Logs des tentatives de connexion échouées
+- [ ] Hash de senha forte (Argon2id)
+- [ ] Política de senha forte (mín. 15 caracteres, 8 com MFA, lista de bloqueio, sem regra de complexidade)
+- [ ] Rate limiting nas tentativas de login
+- [ ] Proteção contra brute force
+- [ ] Gestão segura de sessões (secure, httponly, samesite)
+- [ ] Timeout de sessão configurado
+- [ ] Invalidação da sessão no logout
+- [ ] Sem credenciais fixas no código
+- [ ] Autenticação em dois fatores disponível (2FA)
+- [ ] Logs das tentativas de conexão falhas
 
-**Points obtained** : ___/3
+**Pontos obtidos** : ___/3
 
 ### Step 5 : OWASP Top 10 - Cryptographic Failures
 
-#### A04:2025 – Cryptographic Failures (3 points)
+#### A04:2025 – Cryptographic Failures (3 pontos)
 
 ```bash
-# Vérifier les secrets dans le code
-docker run --rm -v $(pwd):/app php:8.5-cli grep -rE "(password|secret|api_key|token).*=.*['\"]" /app/src --include="*.php" | grep -v "//.*password" || echo "✅ Pas de secrets en dur"
+# Verificar segredos no código
+docker run --rm -v $(pwd):/app php:8.5-cli grep -rE "(password|secret|api_key|token).*=.*['\"]" /app/src --include="*.php" | grep -v "//.*password" || echo "✅ Nenhum segredo fixo no código"
 
-# Vérifier HTTPS
-docker run --rm -v $(pwd):/app php:8.5-cli grep -r "SECURE_SCHEME" /app/.env.example || echo "⚠️ Configuration HTTPS non trouvée"
+# Verificar HTTPS
+docker run --rm -v $(pwd):/app php:8.5-cli grep -r "SECURE_SCHEME" /app/.env.example || echo "⚠️ Configuração HTTPS não encontrada"
 ```
 
-- [ ] Secrets externalisés (.env, vault)
-- [ ] HTTPS forcé en production
-- [ ] Cookies sécurisés (secure, httponly, samesite)
-- [ ] Pas de données sensibles dans les logs
-- [ ] Chiffrement des données sensibles en base
-- [ ] Pas de credentials dans le code source
-- [ ] Variables d'environnement pour secrets
-- [ ] Rotation des secrets
-- [ ] Pas de .env dans Git
-- [ ] Utilisation de Symfony Secrets pour production
+- [ ] Segredos externalizados (.env, vault)
+- [ ] HTTPS forçado em produção
+- [ ] Cookies seguros (secure, httponly, samesite)
+- [ ] Sem dados sensíveis nos logs
+- [ ] Criptografia dos dados sensíveis no banco
+- [ ] Sem credenciais no código-fonte
+- [ ] Variáveis de ambiente para os segredos
+- [ ] Rotação dos segredos
+- [ ] Sem .env no Git
+- [ ] Uso do Symfony Secrets em produção
 
-**Points obtained** : ___/3
+**Pontos obtidos** : ___/3
 
 ### Step 6 : OWASP Top 10 - Broken Access Control
 
-#### A01:2025 – Broken Access Control (3 points)
+#### A01:2025 – Broken Access Control (3 pontos)
 
 ```bash
-# Vérifier les Voters
+# Verificar os Voters
 docker run --rm -v $(pwd):/app php:8.5-cli find /app/src -name "*Voter.php" | wc -l
 
-# Vérifier les annotations @IsGranted
+# Verificar as anotações @IsGranted
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "@IsGranted" /app/src --include="*.php" | wc -l
 ```
 
-- [ ] Voters Symfony pour autorisations complexes
-- [ ] Access control dans security.yaml
-- [ ] Annotations @IsGranted sur controllers/méthodes
-- [ ] Verification des permissions à chaque action sensible
-- [ ] Pas d'exposition d'IDs prévisibles (UUID recommandé)
-- [ ] Verification ownership (user peut accéder seulement ses ressources)
-- [ ] Roles hiérarchiques correctement définis
-- [ ] Deny by default (refus par défaut)
-- [ ] Tests des autorisations
-- [ ] Pas de bypass possible des contrôles d'accès
+- [ ] Voters do Symfony para autorizações complexas
+- [ ] Access control em security.yaml
+- [ ] Anotações @IsGranted em controllers/métodos
+- [ ] Verificação de permissões em cada ação sensível
+- [ ] Sem exposição de IDs previsíveis (UUID recomendado)
+- [ ] Verificação de ownership (o usuário acessa apenas os seus recursos)
+- [ ] Roles hierárquicas corretamente definidas
+- [ ] Deny by default (negar por padrão)
+- [ ] Testes das autorizações
+- [ ] Sem possibilidade de contornar os controles de acesso
 
-**Points obtained** : ___/3
+**Pontos obtidos** : ___/3
 
-### Step 7 : OWASP Top 10 - XSS et CSRF
+### Step 7 : OWASP Top 10 - XSS e CSRF
 
-#### A05:2025 – Injection : XSS (Cross-Site Scripting) (2 points)
+#### A05:2025 – Injection : XSS (Cross-Site Scripting) (2 pontos)
 
 ```bash
-# Vérifier l'auto-échappement Twig
+# Verificar o auto-escape do Twig
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "autoescape" /app/config/packages/twig.yaml
 
-# Vérifier les |raw non sécurisés
-docker run --rm -v $(pwd):/app php:8.5-cli grep -r "|raw" /app/templates --include="*.twig" || echo "✅ Pas de |raw détecté"
+# Verificar |raw inseguros
+docker run --rm -v $(pwd):/app php:8.5-cli grep -r "|raw" /app/templates --include="*.twig" || echo "✅ Nenhum |raw detectado"
 ```
 
-- [ ] Auto-escape activé dans Twig
-- [ ] Utilisation minimale de `|raw` filter
-- [ ] Validation et sanitization des entrées
-- [ ] Content Security Policy (CSP) headers
-- [ ] Échappement contextualisé (HTML, JS, CSS, URL)
-- [ ] Pas d'insertion directe de HTML depuis input utilisateur
-- [ ] Validation côté serveur de tous les inputs
-- [ ] Encodage des outputs
-- [ ] Protection contre DOM-based XSS
-- [ ] Tests XSS dans la suite de tests
+- [ ] Auto-escape ativado no Twig
+- [ ] Uso mínimo do filtro `|raw`
+- [ ] Validação e sanitização das entradas
+- [ ] Headers Content Security Policy (CSP)
+- [ ] Escape contextual (HTML, JS, CSS, URL)
+- [ ] Sem inserção direta de HTML vindo do input do usuário
+- [ ] Validação no servidor de todas as entradas
+- [ ] Codificação das saídas
+- [ ] Proteção contra DOM-based XSS
+- [ ] Testes de XSS na suíte de testes
 
-**Points obtained** : ___/2
+**Pontos obtidos** : ___/2
 
-#### A01:2025 – Broken Access Control : CSRF (Cross-Site Request Forgery) (2 points)
+#### A01:2025 – Broken Access Control : CSRF (Cross-Site Request Forgery) (2 pontos)
 
 ```bash
-# Vérifier CSRF protection
+# Verificar a proteção CSRF
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "csrf_protection" /app/config/packages/framework.yaml
 ```
 
-- [ ] CSRF protection activée globalement
-- [ ] Tokens CSRF sur tous les formulaires
-- [ ] Validation CSRF côté serveur
-- [ ] CSRF tokens sur APIs (si sessions utilisées)
-- [ ] SameSite cookie attribute configuré
-- [ ] Double-submit cookie pattern (optionnel)
-- [ ] Verification Origin/Referer headers
-- [ ] Pas de GET pour actions modifiant l'état
-- [ ] Tokens CSRF régénérés après login
-- [ ] Tests CSRF dans la suite de tests
+- [ ] Proteção CSRF ativada globalmente
+- [ ] Tokens CSRF em todos os formulários
+- [ ] Validação CSRF no servidor
+- [ ] Tokens CSRF nas APIs (se houver sessões)
+- [ ] Atributo de cookie SameSite configurado
+- [ ] Padrão double-submit cookie (opcional)
+- [ ] Verificação dos headers Origin/Referer
+- [ ] Sem GET para ações que alteram o estado
+- [ ] Tokens CSRF regenerados após o login
+- [ ] Testes de CSRF na suíte de testes
 
-**Points obtained** : ___/2
+**Pontos obtidos** : ___/2
 
-### Step 8 : OWASP Top 10 - Autres Vulnérabilités
+### Step 8 : OWASP Top 10 - Outras Vulnerabilidades
 
-#### A02:2025 – Security Misconfiguration (2 points)
+#### A02:2025 – Security Misconfiguration (2 pontos)
 
 ```bash
-# Vérifier le mode debug
+# Verificar o modo debug
 docker run --rm -v $(pwd):/app php:8.5-cli grep "APP_ENV" /app/.env.example
 
-# Vérifier les dépendances vulnérables
+# Verificar dependências vulneráveis
 docker run --rm -v $(pwd):/app composer:2 composer audit
 ```
 
-- [ ] APP_ENV=prod en production
-- [ ] APP_DEBUG=false en production
-- [ ] Pas de stack traces exposées en production
-- [ ] Headers de sécurité configurés (X-Frame-Options, etc.)
-- [ ] Dépendances à jour (composer audit)
-- [ ] Pas de dossiers/fichiers sensibles accessibles
-- [ ] .htaccess ou nginx config sécurisés
-- [ ] Désactivation des fonctions PHP dangereuses
-- [ ] Error reporting configuré pour production
-- [ ] Logs sécurisés (pas de données sensibles)
+- [ ] APP_ENV=prod em produção
+- [ ] APP_DEBUG=false em produção
+- [ ] Sem stack traces expostas em produção
+- [ ] Headers de segurança configurados (X-Frame-Options, etc.)
+- [ ] Dependências atualizadas (composer audit)
+- [ ] Sem pastas/arquivos sensíveis acessíveis
+- [ ] .htaccess ou configuração do nginx protegidos
+- [ ] Desativação das funções PHP perigosas
+- [ ] Error reporting configurado para produção
+- [ ] Logs seguros (sem dados sensíveis)
 
-**Points obtained** : ___/2
+**Pontos obtidos** : ___/2
 
-#### A03:2025 – Software Supply Chain Failures (1 point)
+#### A03:2025 – Software Supply Chain Failures (1 ponto)
 
 ```bash
-# Audit de sécurité Composer
+# Auditoria de segurança do Composer
 docker run --rm -v $(pwd):/app composer:2 composer audit
 
-# Vérifier les versions Symfony
+# Verificar as versões do Symfony
 docker run --rm -v $(pwd):/app composer:2 composer show "symfony/*" | grep "versions"
 ```
 
-- [ ] Symfony à jour (dernière version LTS ou stable)
-- [ ] Composer audit sans vulnérabilités
-- [ ] Dépendances critiques à jour
-- [ ] Monitoring des CVE
-- [ ] Process de mise à jour régulier
-- [ ] Pas de dépendances abandonnées
-- [ ] Verification automatique dans CI/CD
-- [ ] Alertes automatiques pour nouvelles vulnérabilités
-- [ ] Documentation des versions utilisées
-- [ ] Plan de migration pour dépendances obsolètes
+- [ ] Symfony atualizado (última versão LTS ou estável)
+- [ ] Composer audit sem vulnerabilidades
+- [ ] Dependências críticas atualizadas
+- [ ] Monitoramento de CVE
+- [ ] Processo de atualização regular
+- [ ] Sem dependências abandonadas
+- [ ] Verificação automática no CI/CD
+- [ ] Alertas automáticos para novas vulnerabilidades
+- [ ] Documentação das versões utilizadas
+- [ ] Plano de migração para dependências obsoletas
 
-**Points obtained** : ___/1
+**Pontos obtidos** : ___/1
 
-### Step 9 : Conformité RGPD
+### Step 9 : Conformidade RGPD
 
-#### RGPD - Protection des Données Personnelles (3 points)
+#### RGPD - Proteção de Dados Pessoais (3 pontos)
 
 ```bash
-# Rechercher le traitement des données personnelles
+# Procurar o tratamento de dados pessoais
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "email\|phone\|address" /app/src/Domain/Entity --include="*.php"
 
-# Vérifier les mécanismes de consentement
+# Verificar os mecanismos de consentimento
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "consent\|gdpr" /app/src --include="*.php" -i
 ```
 
-- [ ] Consentement utilisateur pour collecte de données
-- [ ] Politique de confidentialité accessible
-- [ ] Droit à l'oubli implémenté (suppression compte)
-- [ ] Droit d'accès (export des données)
-- [ ] Droit de rectification
-- [ ] Minimisation des données collectées
-- [ ] Durée de conservation définie
-- [ ] Chiffrement des données sensibles
-- [ ] Journalisation des accès aux données
-- [ ] DPO identifié (si applicable)
+- [ ] Consentimento do usuário para a coleta de dados
+- [ ] Política de privacidade acessível
+- [ ] Direito ao esquecimento implementado (exclusão de conta)
+- [ ] Direito de acesso (exportação dos dados)
+- [ ] Direito de retificação
+- [ ] Minimização dos dados coletados
+- [ ] Prazo de retenção definido
+- [ ] Criptografia dos dados sensíveis
+- [ ] Registro dos acessos aos dados
+- [ ] DPO identificado (se aplicável)
 
-**Points obtained** : ___/3
+**Pontos obtidos** : ___/3
 
-### Step 10 : Headers de Sécurité
+### Step 10 : Headers de Segurança
 
-#### Security Headers (3 points)
+#### Security Headers (3 pontos)
 
 ```bash
-# Vérifier la configuration des headers
+# Verificar a configuração dos headers
 docker run --rm -v $(pwd):/app php:8.5-cli cat /app/config/packages/framework.yaml | grep -A 10 "headers:"
 ```
 
 - [ ] X-Content-Type-Options: nosniff
 - [ ] X-Frame-Options: DENY ou SAMEORIGIN
-- [ ] ~~X-XSS-Protection~~ — **obsoleto**, não usar; basear-se em CSP Level 3
+- [ ] ~~X-XSS-Protection~~ — **obsoleto**, não usar; confiar no CSP Level 3
 - [ ] Content-Security-Policy (CSP Level 3) com `frame-ancestors 'none'` e `upgrade-insecure-requests`
 - [ ] Strict-Transport-Security (HSTS) com `preload`
 - [ ] Referrer-Policy: no-referrer ou strict-origin
@@ -286,11 +286,11 @@ docker run --rm -v $(pwd):/app php:8.5-cli cat /app/config/packages/framework.ya
 - [ ] Cross-Origin-Opener-Policy: same-origin
 - [ ] Cross-Origin-Embedder-Policy: require-corp
 - [ ] Cross-Origin-Resource-Policy: same-origin
-- [ ] Cache-Control pour données sensibles
-- [ ] SameSite cookies
-- [ ] Removal de headers révélant la stack technique
+- [ ] Cache-Control para dados sensíveis
+- [ ] Cookies SameSite
+- [ ] Remoção dos headers que revelam a stack técnica
 
-Configuration recommandée :
+Configuração recomendada:
 
 ```yaml
 # config/packages/framework.yaml
@@ -301,85 +301,85 @@ framework:
         log: true
 ```
 
-**Points obtained** : ___/3
+**Pontos obtidos** : ___/3
 
-### Step 11 : Calcul du Score Sécurité
+### Step 11 : Cálculo da Pontuação de Segurança
 
-**SCORE SÉCURITÉ** : ___/25 points
+**PONTUAÇÃO DE SEGURANÇA** : ___/25 pontos
 
-Détails :
-- Configuration Security Bundle : ___/5
-- Protection Injection : ___/3
-- Authentification : ___/3
-- Données Sensibles : ___/3
-- Contrôle d'Accès : ___/3
-- Protection XSS : ___/2
-- Protection CSRF : ___/2
-- Configuration Sécurité : ___/2
-- Composants Vulnérables : ___/1
+Detalhes:
+- Configuração do Security Bundle : ___/5
+- Proteção contra Injeção : ___/3
+- Autenticação : ___/3
+- Dados Sensíveis : ___/3
+- Controle de Acesso : ___/3
+- Proteção XSS : ___/2
+- Proteção CSRF : ___/2
+- Configuração de Segurança : ___/2
+- Componentes Vulneráveis : ___/1
 - RGPD : ___/3
-- Headers de Sécurité : ___/3
+- Headers de Segurança : ___/3
 
-### Step 12 : Rapport Détaillé
+### Step 12 : Relatório Detalhado
 
 ```
 =================================================
-   AUDIT SÉCURITÉ SYMFONY
+   AUDITORIA DE SEGURANÇA SYMFONY
 =================================================
 
-📊 SCORE : ___/25
+📊 PONTUAÇÃO : ___/25
 
-🔐 Configuration Security Bundle  : ___/5 [✅|⚠️|❌]
-💉 Protection Injection           : ___/3 [✅|⚠️|❌]
-🔑 Authentification               : ___/3 [✅|⚠️|❌]
-🔒 Données Sensibles              : ___/3 [✅|⚠️|❌]
-🚪 Contrôle d'Accès               : ___/3 [✅|⚠️|❌]
-🛡️  Protection XSS                 : ___/2 [✅|⚠️|❌]
-🔰 Protection CSRF                : ___/2 [✅|⚠️|❌]
-⚙️  Configuration Sécurité         : ___/2 [✅|⚠️|❌]
-📦 Composants Vulnérables         : ___/1 [✅|⚠️|❌]
-🇪🇺 RGPD                          : ___/3 [✅|⚠️|❌]
-📋 Headers de Sécurité            : ___/3 [✅|⚠️|❌]
-
-=================================================
-   VULNÉRABILITÉS CRITIQUES DÉTECTÉES
-=================================================
-
-🔴 CRITIQUE - Sévérité Haute :
-[Liste des vulnérabilités critiques]
-
-Exemples :
-❌ SQL Injection possible dans src/Repository/UserRepository.php:45
-❌ Secrets en dur dans src/Service/PaymentService.php:23
-❌ Pas de rate limiting sur /login
-❌ APP_DEBUG=true détecté dans .env
-
-🟠 IMPORTANTE - Sévérité Moyenne :
-[Liste des vulnérabilités importantes]
-
-Exemples :
-⚠️ Pas de 2FA implémenté
-⚠️ Cookies non sécurisés (secure flag manquant)
-⚠️ Headers de sécurité manquants
-⚠️ Dépendances obsolètes détectées (composer audit)
-
-🟡 ATTENTION - Sévérité Basse :
-[Liste des améliorations recommandées]
-
-Exemples :
-⚠️ CSP non configuré
-⚠️ Logs contiennent des données sensibles
-⚠️ Pas de monitoring des tentatives de login échouées
+🔐 Configuração do Security Bundle : ___/5 [✅|⚠️|❌]
+💉 Proteção contra Injeção        : ___/3 [✅|⚠️|❌]
+🔑 Autenticação                   : ___/3 [✅|⚠️|❌]
+🔒 Dados Sensíveis                : ___/3 [✅|⚠️|❌]
+🚪 Controle de Acesso             : ___/3 [✅|⚠️|❌]
+🛡️  Proteção XSS                   : ___/2 [✅|⚠️|❌]
+🔰 Proteção CSRF                  : ___/2 [✅|⚠️|❌]
+⚙️  Configuração de Segurança      : ___/2 [✅|⚠️|❌]
+📦 Componentes Vulneráveis        : ___/1 [✅|⚠️|❌]
+🇪🇺 RGPD                           : ___/3 [✅|⚠️|❌]
+📋 Headers de Segurança           : ___/3 [✅|⚠️|❌]
 
 =================================================
-   COMPOSER AUDIT (Dépendances Vulnérables)
+   VULNERABILIDADES CRÍTICAS DETECTADAS
 =================================================
 
-Vulnérabilités détectées : ___
+🔴 CRÍTICA - Severidade Alta:
+[Lista das vulnerabilidades críticas]
 
-[Sortie de composer audit]
+Exemplos:
+❌ SQL Injection possível em src/Repository/UserRepository.php:45
+❌ Segredos fixos no código em src/Service/PaymentService.php:23
+❌ Sem rate limiting em /login
+❌ APP_DEBUG=true detectado em .env
 
-Exemple :
+🟠 IMPORTANTE - Severidade Média:
+[Lista das vulnerabilidades importantes]
+
+Exemplos:
+⚠️ Nenhum 2FA implementado
+⚠️ Cookies inseguros (flag secure ausente)
+⚠️ Headers de segurança ausentes
+⚠️ Dependências obsoletas detectadas (composer audit)
+
+🟡 ATENÇÃO - Severidade Baixa:
+[Lista das melhorias recomendadas]
+
+Exemplos:
+⚠️ CSP não configurado
+⚠️ Os logs contêm dados sensíveis
+⚠️ Sem monitoramento das tentativas de login falhas
+
+=================================================
+   COMPOSER AUDIT (Dependências Vulneráveis)
+=================================================
+
+Vulnerabilidades detectadas : ___
+
+[Saída do composer audit]
+
+Exemplo:
 Package: symfony/http-kernel
 CVE: CVE-2023-1234
 Severity: High
@@ -387,10 +387,10 @@ Installed: 5.4.10
 Fixed in: 5.4.25
 ```
 
-❌ Mettre à jour immédiatement
+❌ Atualizar imediatamente
 
 =================================================
-   OWASP TOP 10 - RÉSUMÉ
+   OWASP TOP 10 - RESUMO
 =================================================
 
 A01:2025 - Broken Access Control                 : [✅|⚠️|❌]
@@ -405,46 +405,46 @@ A09:2025 - Logging & Alerting Failures           : [✅|⚠️|❌]
 A10:2025 - Mishandling of Exceptional Conditions : [✅|⚠️|❌]
 
 =================================================
-   CONFORMITÉ RGPD
+   CONFORMIDADE RGPD
 =================================================
 
-Consentement utilisateur              : [✅|⚠️|❌]
-Droit à l'oubli                       : [✅|⚠️|❌]
-Droit d'accès (export données)        : [✅|⚠️|❌]
-Droit de rectification                : [✅|⚠️|❌]
-Minimisation des données              : [✅|⚠️|❌]
-Chiffrement données sensibles         : [✅|⚠️|❌]
-Durée de conservation définie         : [✅|⚠️|❌]
-Journalisation accès                  : [✅|⚠️|❌]
+Consentimento do usuário              : [✅|⚠️|❌]
+Direito ao esquecimento               : [✅|⚠️|❌]
+Direito de acesso (exportação)        : [✅|⚠️|❌]
+Direito de retificação                : [✅|⚠️|❌]
+Minimização dos dados                 : [✅|⚠️|❌]
+Criptografia de dados sensíveis       : [✅|⚠️|❌]
+Prazo de retenção definido            : [✅|⚠️|❌]
+Registro dos acessos                  : [✅|⚠️|❌]
 
-Niveau de conformité : ___/8
-
-=================================================
-   TOP 3 ACTIONS PRIORITAIRES
-=================================================
-
-1. 🔴 [CRITIQUE] - Corriger les injections SQL
-   Impact : ⭐⭐⭐⭐⭐ | Urgence : 🔥🔥🔥🔥🔥
-   - Remplacer les requêtes concaténées par QueryBuilder
-   - Valider tous les inputs utilisateur
-   - Audit complet des repositories
-
-2. 🔴 [CRITIQUE] - Externaliser les secrets et credentials
-   Impact : ⭐⭐⭐⭐⭐ | Urgence : 🔥🔥🔥🔥🔥
-   - Déplacer tous les secrets vers .env
-   - Utiliser Symfony Secrets pour production
-   - Rotation des secrets exposés
-
-3. 🟠 [IMPORTANTE] - Mettre à jour les dépendances vulnérables
-   Impact : ⭐⭐⭐⭐ | Urgence : 🔥🔥🔥🔥
-   Commande : composer update symfony/*
-   Check : composer audit
+Nível de conformidade : ___/8
 
 =================================================
-   RECOMMANDATIONS DE SÉCURITÉ
+   TOP 3 AÇÕES PRIORITÁRIAS
 =================================================
 
-Configuration security.yaml :
+1. 🔴 [CRÍTICA] - Corrigir as injeções SQL
+   Impacto : ⭐⭐⭐⭐⭐ | Urgência : 🔥🔥🔥🔥🔥
+   - Substituir queries concatenadas por QueryBuilder
+   - Validar todas as entradas do usuário
+   - Auditoria completa dos repositories
+
+2. 🔴 [CRÍTICA] - Externalizar segredos e credenciais
+   Impacto : ⭐⭐⭐⭐⭐ | Urgência : 🔥🔥🔥🔥🔥
+   - Mover todos os segredos para .env
+   - Usar Symfony Secrets em produção
+   - Rotação dos segredos expostos
+
+3. 🟠 [IMPORTANTE] - Atualizar as dependências vulneráveis
+   Impacto : ⭐⭐⭐⭐ | Urgência : 🔥🔥🔥🔥
+   Comando : composer update symfony/*
+   Verificar : composer audit
+
+=================================================
+   RECOMENDAÇÕES DE SEGURANÇA
+=================================================
+
+Configuração security.yaml:
 ```yaml
 security:
     password_hashers:
@@ -484,7 +484,7 @@ security:
         - { path: ^/profile, roles: ROLE_USER }
 ```
 
-Installation d'outils de sécurité :
+Instalação de ferramentas de segurança:
 ```bash
 composer require --dev roave/security-advisories:dev-latest
 composer require symfony/rate-limiter
@@ -492,7 +492,7 @@ composer require nelmio/security-bundle
 composer require scheb/2fa-bundle
 ```
 
-Headers de sécurité (nelmio/security-bundle) :
+Headers de segurança (nelmio/security-bundle):
 ```yaml
 nelmio_security:
     clickjacking:
@@ -500,9 +500,6 @@ nelmio_security:
             '^/.*': DENY
     content_type:
         nosniff: true
-    xss_protection:
-        enabled: true
-        mode_block: true
     csp:
         enabled: true
         report_uri: /csp-report
@@ -521,56 +518,56 @@ framework:
 ```
 
 =================================================
-   OUTILS DE SCAN DE SÉCURITÉ
+   FERRAMENTAS DE SCAN DE SEGURANÇA
 =================================================
 
 ```bash
-# Audit Composer
+# Auditoria do Composer
 docker run --rm -v $(pwd):/app composer:2 composer audit
 
-# PHPStan pour détecter problèmes de sécurité
+# PHPStan para detectar problemas de segurança
 docker run --rm -v $(pwd):/app ghcr.io/phpstan/phpstan analyse src --level=10
 
-# Psalm (alternative à PHPStan)
+# Psalm (alternativa ao PHPStan)
 docker run --rm -v $(pwd):/app ghcr.io/danog/psalm --show-info=true
 
 # OWASP Dependency Check
 docker run --rm -v $(pwd):/app owasp/dependency-check --project "MyApp" --scan /app
 
-# SonarQube (analyse complète)
+# SonarQube (análise completa)
 docker run --rm -v $(pwd):/usr/src sonarsource/sonar-scanner-cli
 ```
 
 =================================================
 ```
 
-## Commandes Docker Utiles
+## Comandos Docker Úteis
 
 ```bash
-# Audit des dépendances
+# Auditoria das dependências
 docker run --rm -v $(pwd):/app composer:2 composer audit
 
-# Check les secrets dans le code
+# Verificar segredos no código
 docker run --rm -v $(pwd):/app php:8.5-cli grep -rE "(password|secret|api_key|token).*=.*['\"]" /app/src --include="*.php"
 
-# Check CSRF protection
+# Verificar a proteção CSRF
 docker run --rm -v $(pwd):/app php:8.5-cli cat /app/config/packages/framework.yaml | grep csrf
 
-# Check les Voters
+# Verificar os Voters
 docker run --rm -v $(pwd):/app php:8.5-cli find /app/src -name "*Voter.php"
 
-# Check mode debug
+# Verificar o modo debug
 docker run --rm -v $(pwd):/app php:8.5-cli grep "APP_DEBUG" /app/.env
 
-# Check les requêtes SQL
+# Verificar as queries SQL
 docker run --rm -v $(pwd):/app php:8.5-cli grep -r "createNativeQuery\|createQuery" /app/src --include="*.php"
 ```
 
-## IMPORTANT
+## IMPORTANTE
 
-- Utilise TOUJOURS Docker pour les commandes
-- Ne stocke JAMAIS de fichiers dans /tmp
-- Priorise les vulnérabilités critiques
-- Fournis des exemples concrets et exploitables
-- Suggère des correctifs immédiats
-- Vérifie la conformité OWASP Top 10 et RGPD
+- Use SEMPRE Docker para os comandos
+- NUNCA armazene arquivos em /tmp
+- Priorize as vulnerabilidades críticas
+- Forneça exemplos concretos e acionáveis
+- Sugira correções imediatas
+- Verifique a conformidade com OWASP Top 10 e RGPD

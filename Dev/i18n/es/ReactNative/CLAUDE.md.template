@@ -23,7 +23,7 @@ src/
 └── constants/        # Constantes
 ```
 
-## Por que (Proposito y Organizacion)
+## Por que (Propósito y Organización)
 
 ### Arquitectura: Feature-Based + Clean Layers
 - **Presentation**: app/, components/
@@ -33,14 +33,14 @@ src/
 
 Ver `.claude/references/reactnative/architecture.md` para patrones detallados.
 
-### Reglas criticas
+### Reglas críticas
 
-| Regla | Descripcion |
+| Regla | Descripción |
 |-------|-------------|
-| Analisis primero | OBLIGATORIO antes de cualquier codigo |
+| Análisis primero | OBLIGATORIO antes de cualquier código |
 | TypeScript strict | 0 errores |
 | Performance | Target 60 FPS |
-| Cobertura | Minimo 80% |
+| Cobertura | Mínimo 80% |
 
 ### State Management
 ```
@@ -81,7 +81,7 @@ eas update --branch production --message "Bug fixes"
 
 ### Flujo de desarrollo
 1. **Analizar** - `rules/01-workflow-analysis.md`
-2. **TDD** - Tests en paralelo con codigo
+2. **TDD** - Tests en paralelo con código
 3. **Calidad** - Lint + type-check + tests
 4. **Commit** - Conventional Commits
 
@@ -91,7 +91,7 @@ eas update --branch production --message "Bug fixes"
 |----------|---------|
 | Antes de modificar | `rules/01-workflow-analysis.md` |
 | Arquitectura | `.claude/references/reactnative/architecture.md` |
-| Estandares codigo | `.claude/references/reactnative/coding-standards.md` |
+| Estándares código | `.claude/references/reactnative/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | Seguridad | `rules/11-security.md` |

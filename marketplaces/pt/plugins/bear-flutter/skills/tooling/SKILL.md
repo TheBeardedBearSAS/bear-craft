@@ -5,6 +5,6 @@ description: Ferramentas Flutter - Ferramentas e Comandos. Use when working with
 
 # Ferramentas Flutter - Ferramentas e Comandos
 
-This skill provides guidelines and best practices.
+Esta skill fornece diretrizes e boas práticas.
 
-See ${CLAUDE_PLUGIN_ROOT}/references/flutter/tooling.md for detailed documentation.
+Consulte ${CLAUDE_PLUGIN_ROOT}/references/flutter/tooling.md para a documentação detalhada.

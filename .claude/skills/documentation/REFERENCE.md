@@ -31,7 +31,7 @@ Une bonne documentation est **essentielle** pour la maintenabilité du projet. E
 |------|----------|---------|--------|
 | README | Nouveaux devs | Démarrage rapide | Markdown |
 | Code comments | Développeurs | Pourquoi, pas quoi | Inline |
-| API docs | Consommateurs | Endpoints, schemas | OpenAPI |
+| API docs | Consommateurs | Endpoints, schémas | OpenAPI |
 | ADR | Équipe | Décisions arch. | Markdown |
 | Changelog | Tous | Historique changes | Markdown |
 | User docs | Utilisateurs | Guides, tutoriels | Markdown/HTML |

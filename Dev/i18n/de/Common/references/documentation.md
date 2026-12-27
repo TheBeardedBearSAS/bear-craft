@@ -42,7 +42,7 @@ Eine gute Dokumentation ist **essenziell** für die Wartbarkeit des Projekts. Si
 
 ### Empfohlene Struktur
 
-```markdown
+````markdown
 # Projektname
 
 Kurze Beschreibung (1-2 Sätze).
@@ -54,15 +54,15 @@ Kurze Beschreibung (1-2 Sätze).
 
 ## Installation
 
-\`\`\`bash
+```bash
 # Installationsbefehle
-\`\`\`
+```
 
 ## Schnellstart
 
-\`\`\`bash
+```bash
 # Befehle zum Starten des Projekts
-\`\`\`
+```
 
 ## Konfiguration
 
@@ -75,10 +75,10 @@ Erforderliche Umgebungsvariablen:
 
 ## Tests
 
-\`\`\`bash
+```bash
 # Wie Tests ausgeführt werden
 make test
-\`\`\`
+```
 
 ## Deployment
 
@@ -97,32 +97,32 @@ Link zu CONTRIBUTING.md.
 ## Lizenz
 
 MIT License
-```
+````
 
 ### Beispiele
 
 #### GUT
 
-```markdown
+````markdown
 # E-Commerce API
 
 REST-API für die Verwaltung von E-Commerce-Bestellungen.
 
 ## Installation
 
-\`\`\`bash
+```bash
 git clone https://github.com/company/ecommerce-api
 cd ecommerce-api
 make install
-\`\`\`
+```
 
 ## Start
 
-\`\`\`bash
+```bash
 make dev
 # API verfügbar unter http://localhost:8080
-\`\`\`
 ```
+````
 
 #### SCHLECHT
 

@@ -8,7 +8,7 @@ Expo Router est le système de navigation recommandé pour Expo, basé sur le ro
 
 ---
 
-## Installation & Setup
+## Installation et configuration
 
 ### Installation
 
@@ -39,21 +39,21 @@ npx expo install expo-router react-native-safe-area-context react-native-screens
 
 ---
 
-## File-based Routing
+## Routage par fichiers
 
-### Basic Structure
+### Structure de base
 
 ```
 app/
-├── _layout.tsx              # Root layout
-├── index.tsx                # Home screen (/)
-├── about.tsx                # About screen (/about)
-├── profile.tsx              # Profile screen (/profile)
+├── _layout.tsx              # Layout racine
+├── index.tsx                # Écran d'accueil (/)
+├── about.tsx                # Écran À propos (/about)
+├── profile.tsx              # Écran de profil (/profile)
 └── article/
-    └── [id].tsx            # Dynamic route (/article/123)
+    └── [id].tsx            # Route dynamique (/article/123)
 ```
 
-### Root Layout
+### Layout racine
 
 ```typescript
 // app/_layout.tsx
@@ -86,18 +86,18 @@ export default function RootLayout() {
 
 ---
 
-## Route Groups
+## Groupes de routes
 
-### Tab Navigation
+### Navigation par onglets
 
 ```
 app/
 ├── _layout.tsx
 └── (tabs)/
-    ├── _layout.tsx          # Tabs layout
-    ├── index.tsx            # Home tab
-    ├── explore.tsx          # Explore tab
-    └── profile.tsx          # Profile tab
+    ├── _layout.tsx          # Layout des onglets
+    ├── index.tsx            # Onglet Accueil
+    ├── explore.tsx          # Onglet Explorer
+    └── profile.tsx          # Onglet Profil
 ```
 
 ```typescript
@@ -145,14 +145,14 @@ export default function TabsLayout() {
 }
 ```
 
-### Auth Group
+### Groupe Auth
 
 ```
 app/
 ├── _layout.tsx
 ├── (tabs)/
 └── (auth)/
-    ├── _layout.tsx          # Auth layout
+    ├── _layout.tsx          # Layout d'authentification
     ├── login.tsx            # /login
     └── register.tsx         # /register
 ```
@@ -184,9 +184,9 @@ export default function AuthLayout() {
 
 ---
 
-## Dynamic Routes
+## Routes dynamiques
 
-### Single Parameter
+### Un seul paramètre
 
 ```typescript
 // app/article/[id].tsx
@@ -204,11 +204,11 @@ export default function ArticleScreen() {
   );
 }
 
-// Navigate: router.push('/article/123')
+// Naviguer : router.push('/article/123')
 // URL: /article/123
 ```
 
-### Multiple Parameters
+### Plusieurs paramètres
 
 ```typescript
 // app/user/[userId]/post/[postId].tsx
@@ -223,11 +223,11 @@ export default function PostScreen() {
   return <Text>User {userId}, Post {postId}</Text>;
 }
 
-// Navigate: router.push('/user/42/post/100')
+// Naviguer : router.push('/user/42/post/100')
 // URL: /user/42/post/100
 ```
 
-### Catch-all Routes
+### Routes attrape-tout (catch-all)
 
 ```typescript
 // app/blog/[...slug].tsx
@@ -242,36 +242,36 @@ export default function BlogScreen() {
   return <Text>{path}</Text>;
 }
 
-// Navigate: router.push('/blog/2024/01/my-article')
+// Naviguer : router.push('/blog/2024/01/my-article')
 // URL: /blog/2024/01/my-article
 ```
 
 ---
 
-## Navigation API
+## API de navigation
 
-### Programmatic Navigation
+### Navigation programmatique
 
 ```typescript
 import { router } from 'expo-router';
 
-// Push (add to stack)
+// Push (ajouter à la pile)
 router.push('/article/123');
 
-// Replace (replace current screen)
+// Replace (remplacer l'écran courant)
 router.replace('/login');
 
-// Go back
+// Revenir en arrière
 router.back();
 
-// Can go back?
+// Peut-on revenir en arrière ?
 if (router.canGoBack()) {
   router.back();
 } else {
   router.replace('/');
 }
 
-// Navigate with params
+// Naviguer avec des paramètres
 router.push({
   pathname: '/article/[id]',
   params: { id: '123', source: 'home' },
@@ -281,7 +281,7 @@ router.push({
 router.push('/search?q=react&category=tech');
 ```
 
-### useRouter Hook
+### Hook useRouter
 
 ```typescript
 import { useRouter } from 'expo-router';
@@ -297,7 +297,7 @@ const MyComponent = () => {
 };
 ```
 
-### useNavigation Hook
+### Hook useNavigation
 
 ```typescript
 import { useNavigation } from 'expo-router';
@@ -351,7 +351,7 @@ const MyComponent = () => {
 }
 ```
 
-### Handling Deep Links
+### Gérer les deep links
 
 ```typescript
 // app/article/[id].tsx
@@ -361,7 +361,7 @@ export default function ArticleScreen() {
   const params = useLocalSearchParams<{ id: string }>();
   const globalParams = useGlobalSearchParams();
 
-  // Both work:
+  // Les deux fonctionnent :
   // myapp://article/123
   // https://myapp.com/article/123
 
@@ -371,7 +371,7 @@ export default function ArticleScreen() {
 
 ---
 
-## Modal Screens
+## Écrans modaux
 
 ```typescript
 // app/_layout.tsx
@@ -398,13 +398,13 @@ export default function ModalScreen() {
   );
 }
 
-// Open modal
+// Ouvrir la modale
 router.push('/modal');
 ```
 
 ---
 
-## Protected Routes
+## Routes protégées
 
 ```typescript
 // app/_layout.tsx
@@ -414,7 +414,7 @@ import { useAuthStore } from '@/stores/auth.store';
 export default function RootLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  // Redirect to login if not authenticated
+  // Rediriger vers la connexion si non authentifié
   if (!isAuthenticated) {
     return <Redirect href="/(auth)/login" />;
   }
@@ -426,7 +426,7 @@ export default function RootLayout() {
   );
 }
 
-// Or per-screen protection
+// Ou protection écran par écran
 // app/profile.tsx
 export default function ProfileScreen() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -441,7 +441,7 @@ export default function ProfileScreen() {
 
 ---
 
-## Type-safe Navigation
+## Navigation typée
 
 ```typescript
 // types/navigation.types.ts
@@ -456,7 +456,7 @@ export type RootStackParamList = {
 // Usage
 import { router } from 'expo-router';
 
-// Type-safe navigation
+// Navigation typée
 const navigateToArticle = (id: string) => {
   router.push({
     pathname: '/article/[id]',
@@ -467,9 +467,9 @@ const navigateToArticle = (id: string) => {
 
 ---
 
-## Navigation Patterns
+## Patterns de navigation
 
-### 1. Bottom Tabs with Stack
+### 1. Onglets inférieurs avec pile
 
 ```
 app/
@@ -478,18 +478,18 @@ app/
     ├── _layout.tsx
     ├── home/
     │   ├── _layout.tsx
-    │   ├── index.tsx        # Home list
-    │   └── [id].tsx         # Home detail
+    │   ├── index.tsx        # Liste de l'accueil
+    │   └── [id].tsx         # Détail de l'accueil
     └── profile/
         ├── _layout.tsx
         ├── index.tsx        # Profile
         └── settings.tsx     # Settings
 ```
 
-### 2. Drawer Navigation
+### 2. Navigation par tiroir
 
 ```typescript
-// Use expo-router with react-navigation drawer
+// Utiliser expo-router avec le drawer de react-navigation
 import { Drawer } from 'expo-router/drawer';
 
 export default function DrawerLayout() {
@@ -502,7 +502,7 @@ export default function DrawerLayout() {
 }
 ```
 
-### 3. Onboarding Flow
+### 3. Parcours d'onboarding
 
 ```
 app/
@@ -516,15 +516,15 @@ app/
 
 ---
 
-## Screen Options
+## Options des écrans
 
 ```typescript
-// Per-screen options
+// Options propres à l'écran
 export default function ArticleScreen() {
   return <View />;
 }
 
-// Export options
+// Exporter les options
 export const options = {
   title: 'Article',
   headerShown: true,
@@ -532,7 +532,7 @@ export const options = {
   headerBackTitle: 'Back',
 };
 
-// Or use useNavigation
+// Ou utiliser useNavigation
 const ArticleScreen = () => {
   const navigation = useNavigation();
 
@@ -550,9 +550,9 @@ const ArticleScreen = () => {
 
 ---
 
-## Best Practices
+## Bonnes pratiques
 
-### 1. Organize by Feature
+### 1. Organiser par feature
 
 ```
 app/
@@ -568,16 +568,16 @@ app/
 │       └── settings.tsx
 ```
 
-### 2. Use Route Groups
+### 2. Utiliser des groupes de routes
 
 ```
 app/
-├── (public)/        # Public routes
-├── (protected)/     # Protected routes
-└── (modal)/         # Modal screens
+├── (public)/        # Routes publiques
+├── (protected)/     # Routes protégées
+└── (modal)/         # Écrans modaux
 ```
 
-### 3. Type All Params
+### 3. Typer tous les paramètres
 
 ```typescript
 const { id } = useLocalSearchParams<{ id: string }>();
@@ -768,7 +768,7 @@ export function RootNavigator() {
 
 ---
 
-## Checklist Navigation
+## Checklist de navigation
 
 - [ ] Expo Router configuré (projets Expo)
 - [ ] React Navigation 7 installé (projets bare RN)
@@ -778,7 +778,7 @@ export function RootNavigator() {
 - [ ] Protected routes implémentés
 - [ ] Types navigation définis (`RootStackParamList`)
 - [ ] Modal screens configurés
-- [ ] Tab navigation
+- [ ] Navigation par onglets
 - [ ] Back navigation gérée
 - [ ] `GestureHandlerRootView` au root si Drawer utilisé
 

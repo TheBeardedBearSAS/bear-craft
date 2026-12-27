@@ -1,6 +1,6 @@
 # Flutter State Management
 
-## Pattern Selection
+## Wahl des Musters
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -24,10 +24,10 @@
 
 ---
 
-## StatefulWidget (Local State)
+## StatefulWidget (lokaler State)
 
 ```dart
-// For simple and local state
+// Für einfachen, lokalen State
 class CounterWidget extends StatefulWidget {
   const CounterWidget({super.key});
 
@@ -64,7 +64,7 @@ class _CounterWidgetState extends State<CounterWidget> {
 ## ValueNotifier
 
 ```dart
-// Simple but shared state
+// Einfacher, aber geteilter State
 class CounterNotifier extends ValueNotifier<int> {
   CounterNotifier() : super(0);
 
@@ -127,7 +127,7 @@ class Counter extends ChangeNotifier {
   }
 }
 
-// App setup
+// App-Setup
 void main() {
   runApp(
     ChangeNotifierProvider(
@@ -157,7 +157,7 @@ class CounterPage extends StatelessWidget {
   }
 }
 
-// Or with Selector for optimization
+// Oder zur Optimierung mit Selector
 Selector<Counter, int>(
   selector: (context, counter) => counter.count,
   builder: (context, count, child) {
@@ -168,7 +168,7 @@ Selector<Counter, int>(
 
 ---
 
-## Riverpod (Recommended)
+## Riverpod (empfohlen)
 
 ```dart
 // pubspec.yaml
@@ -179,7 +179,7 @@ dependencies:
 // Riverpod 3: StateProvider / StateNotifierProvider sind „legacy“ -> import 'package:flutter_riverpod/legacy.dart';
 final counterProvider = StateProvider<int>((ref) => 0);
 
-// App setup
+// App-Setup
 void main() {
   runApp(
     const ProviderScope(
@@ -208,7 +208,7 @@ class CounterPage extends ConsumerWidget {
   }
 }
 
-// StateNotifierProvider for complex logic
+// StateNotifierProvider für komplexe Logik
 class CounterNotifier extends StateNotifier<int> {
   CounterNotifier() : super(0);
 
@@ -228,7 +228,7 @@ ref.read(counterNotifierProvider.notifier).increment();
 
 ---
 
-## BLoC Pattern (Recommended for complex apps)
+## BLoC-Muster (empfohlen für komplexe Apps)
 
 ```dart
 // pubspec.yaml
@@ -259,7 +259,7 @@ class CounterBloc extends Bloc<CounterEvent, CounterState> {
   }
 }
 
-// App setup
+// App-Setup
 void main() {
   runApp(
     BlocProvider(
@@ -294,13 +294,13 @@ class CounterPage extends StatelessWidget {
 
 ## Comparison
 
-| Pattern | Complexity | Testability | Boilerplate | Use Case |
+| Muster | Komplexität | Testbarkeit | Boilerplate | Anwendungsfall |
 |---------|-----------|-------------|-------------|----------|
-| StatefulWidget | Low | Low | Minimal | Simple local state |
-| ValueNotifier | Low | Medium | Minimal | Simple shared state |
-| Provider | Medium | Medium | Low | Medium apps |
-| Riverpod | Medium | High | Low | Medium/Large apps |
-| BLoC | High | Very High | High | Complex apps |
+| StatefulWidget | Niedrig | Niedrig | Minimal | Einfacher lokaler State |
+| ValueNotifier | Niedrig | Mittel | Minimal | Einfacher geteilter State |
+| Provider | Mittel | Mittel | Gering | Mittlere Apps |
+| Riverpod | Mittel | Hoch | Gering | Mittlere/große Apps |
+| BLoC | Hoch | Sehr hoch | Hoch | Komplexe Apps |
 
 ---
 
@@ -309,7 +309,7 @@ class CounterPage extends StatelessWidget {
 ### BLoC
 
 ```dart
-// ✅ GOOD - Separate Events/States
+// ✅ GUT - Events und States getrennt
 abstract class AuthEvent {}
 class LoginRequested extends AuthEvent {
   final String email, password;
@@ -328,7 +328,7 @@ class AuthError extends AuthState {
   AuthError(this.message);
 }
 
-// ✅ GOOD - Use Cases in BLoC
+// ✅ GUT - Use Cases im BLoC
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final LoginUseCase _loginUseCase;
 
@@ -358,7 +358,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 ### Riverpod
 
 ```dart
-// ✅ GOOD - FutureProvider for async
+// ✅ GUT - FutureProvider für Asynchrones
 final userProvider = FutureProvider<User>((ref) async {
   final repo = ref.read(userRepositoryProvider);
   return await repo.getCurrentUser();
@@ -371,7 +371,7 @@ ref.watch(userProvider).when(
   error: (err, stack) => Text('Error: $err'),
 );
 
-// ✅ GOOD - Provider family for parameters
+// ✅ GUT - Provider family für Parameter
 final productProvider = FutureProvider.family<Product, String>(
   (ref, id) async {
     final repo = ref.read(productRepositoryProvider);
@@ -406,4 +406,4 @@ BEGINNER TEAM:
 
 ---
 
-*The choice of state management depends on complexity and team.*
+*Die Wahl des State Managements hängt von Komplexität und Team ab.*

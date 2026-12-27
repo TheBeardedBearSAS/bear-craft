@@ -1,35 +1,35 @@
-# Structure Clean Architecture + DDD - Atoll Tourisme
+# Estrutura Clean Architecture + DDD
 
-## Overview
+## Visão geral
 
-Ce document présente la structure **complète** des répertoires pour une migration vers Clean Architecture + DDD du projet Atoll Tourisme.
+Este documento apresenta a estrutura **completa** de diretórios para migrar o projeto Acme Travel para Clean Architecture + DDD.
 
-> **Références:**
-> - `.claude/references/symfony/architecture.md` - Architecture globale
-> - `.claude/references/symfony/ddd-patterns.md` - Patterns DDD détaillés
-> - `.claude/examples/aggregate-examples.md` - Exemples d'Aggregates
-> - `.claude/examples/value-object-examples.md` - Exemples de Value Objects
-
----
-
-## Table des matières
-
-1. [Architecture complète](#architecture-complète)
-2. [Bounded Contexts détaillés](#bounded-contexts-détaillés)
-3. [Principes d'organisation](#principes-dorganisation)
-4. [Migration progressive](#migration-progressive)
-5. [Estimation des fichiers](#estimation-des-fichiers)
+> **Referências:**
+> - `.claude/references/symfony/architecture.md` - Arquitetura global
+> - `.claude/references/symfony/ddd-patterns.md` - Padrões DDD detalhados
+> - `.claude/examples/aggregate-examples.md` - Exemplos de Aggregates
+> - `.claude/examples/value-object-examples.md` - Exemplos de Value Objects
 
 ---
 
-## Architecture complète
+## Índice
 
-### Structure src/ complète
+1. [Arquitetura completa](#arquitetura-completa)
+2. [Bounded Contexts detalhados](#bounded-contexts-detalhados)
+3. [Princípios de organização](#princípios-de-organização)
+4. [Migração progressiva](#migração-progressiva)
+5. [Estimativa dos ficheiros](#estimativa-dos-ficheiros)
+
+---
+
+## Arquitetura completa
+
+### Estrutura src/ completa
 
 ```
 src/
-├── Domain/                                    # COUCHE DOMAINE (Pur PHP, 0 dépendance)
-│   ├── Catalog/                              # BC: Catalogue des séjours
+├── Domain/                                    # CAMADA DE DOMÍNIO (PHP puro, 0 dependências)
+│   ├── Catalog/                              # BC: Catálogo de estadias
 │   │   ├── Entity/
 │   │   │   └── Sejour.php                    # Aggregate Root
 │   │   ├── ValueObject/
@@ -41,10 +41,10 @@ src/
 │   │   │   └── SlugValue.php
 │   │   ├── Repository/
 │   │   │   ├── SejourRepositoryInterface.php
-│   │   │   └── SejourFinderInterface.php     # Pour queries read-only
+│   │   │   └── SejourFinderInterface.php     # Para queries read-only
 │   │   ├── Service/
-│   │   │   ├── SejourAvailabilityService.php # Calcul disponibilités
-│   │   │   └── SejourPricingService.php      # Calcul tarifs saisonniers
+│   │   │   ├── SejourAvailabilityService.php # Cálculo de disponibilidades
+│   │   │   └── SejourPricingService.php      # Cálculo de tarifas sazonais
 │   │   ├── Event/
 │   │   │   ├── SejourPublishedEvent.php
 │   │   │   ├── SejourUnpublishedEvent.php
@@ -54,10 +54,10 @@ src/
 │   │       ├── SejourFullyBookedException.php
 │   │       └── InvalidSejourException.php
 │   │
-│   ├── Reservation/                          # BC: Réservations
+│   ├── Reservation/                          # BC: Reservas
 │   │   ├── Entity/
 │   │   │   ├── Reservation.php               # Aggregate Root
-│   │   │   └── Participant.php               # Entity (partie de l'Aggregate)
+│   │   │   └── Participant.php               # Entity (parte do Aggregate)
 │   │   ├── ValueObject/
 │   │   │   ├── ReservationId.php
 │   │   │   ├── ParticipantId.php
@@ -65,22 +65,22 @@ src/
 │   │   │   ├── Money.php
 │   │   │   ├── PersonName.php
 │   │   │   ├── Gender.php                    # Enum: MALE, FEMALE, OTHER
-│   │   │   ├── MedicalInfo.php               # Données médicales chiffrées
+│   │   │   ├── MedicalInfo.php               # Dados médicos cifrados
 │   │   │   └── EmergencyContact.php
 │   │   ├── Repository/
 │   │   │   ├── ReservationRepositoryInterface.php
 │   │   │   └── ReservationFinderInterface.php
 │   │   ├── Service/
-│   │   │   ├── ReservationPricingService.php # Calcul prix total
-│   │   │   ├── ReservationValidator.php      # Validation règles métier
-│   │   │   └── DiscountCalculator.php        # Calcul remises
-│   │   ├── Pricing/                          # Sous-domaine: Politiques de remise
+│   │   │   ├── ReservationPricingService.php # Cálculo do preço total
+│   │   │   ├── ReservationValidator.php      # Validação das regras de negócio
+│   │   │   └── DiscountCalculator.php        # Cálculo de descontos
+│   │   ├── Pricing/                          # Subdomínio: políticas de desconto
 │   │   │   ├── DiscountPolicyInterface.php
 │   │   │   └── Policy/
-│   │   │       ├── FamilyDiscountPolicy.php  # Remise famille nombreuse
+│   │   │       ├── FamilyDiscountPolicy.php  # Desconto de família numerosa
 │   │   │       ├── EarlyBookingDiscountPolicy.php
-│   │   │       ├── ChildDiscountPolicy.php   # -50% enfants
-│   │   │       └── InfantDiscountPolicy.php  # Gratuit < 3 ans
+│   │   │       ├── ChildDiscountPolicy.php   # -50% crianças
+│   │   │       └── InfantDiscountPolicy.php  # Grátis < 3 anos
 │   │   ├── Event/
 │   │   │   ├── ReservationCreatedEvent.php
 │   │   │   ├── ReservationConfirmedEvent.php
@@ -97,12 +97,12 @@ src/
 │   │       ├── ParticipantNotFoundException.php
 │   │       └── MaxParticipantsExceededException.php
 │   │
-│   ├── Notification/                         # BC: Notifications
+│   ├── Notification/                         # BC: Notificações
 │   │   ├── Service/
 │   │   │   └── NotificationServiceInterface.php
 │   │   ├── ValueObject/
 │   │   │   ├── EmailTemplate.php             # Enum: CONFIRMATION, CANCELLATION
-│   │   │   ├── NotificationChannel.php       # Enum: EMAIL, SMS (futur)
+│   │   │   ├── NotificationChannel.php       # Enum: EMAIL, SMS (futuro)
 │   │   │   └── NotificationStatus.php        # Enum: PENDING, SENT, FAILED
 │   │   ├── Event/
 │   │   │   ├── NotificationSentEvent.php
@@ -110,15 +110,15 @@ src/
 │   │   └── Exception/
 │   │       └── NotificationFailedException.php
 │   │
-│   └── Shared/                               # SHARED KERNEL (partagé entre BCs)
+│   └── Shared/                               # SHARED KERNEL (partilhado entre BCs)
 │       ├── ValueObject/
-│       │   ├── Email.php                     # Validation email
-│       │   ├── PhoneNumber.php               # Format FR: +33 ou 06/07
-│       │   ├── PostalAddress.php             # Adresse postale complète
-│       │   ├── PersonName.php                # Nom + Prénom
-│       │   └── DateTimeValueObject.php       # Wrapper DateTimeImmutable
+│       │   ├── Email.php                     # Validação de e-mail
+│       │   ├── PhoneNumber.php               # Formato FR: +33 ou 06/07
+│       │   ├── PostalAddress.php             # Morada postal completa
+│       │   ├── PersonName.php                # Apelido + nome próprio
+│       │   └── DateTimeValueObject.php       # Wrapper de DateTimeImmutable
 │       ├── Exception/
-│       │   ├── DomainException.php           # Exception de base
+│       │   ├── DomainException.php           # Exceção base
 │       │   ├── ValidationException.php
 │       │   └── NotFoundException.php
 │       └── Interface/
@@ -126,7 +126,7 @@ src/
 │           ├── DomainEventInterface.php      # getOccurredOn()
 │           └── ValueObjectInterface.php      # equals()
 │
-├── Application/                              # COUCHE APPLICATION (Use Cases)
+├── Application/                              # CAMADA DE APLICAÇÃO (Use Cases)
 │   ├── Reservation/
 │   │   ├── UseCase/
 │   │   │   ├── CreateReservation/
@@ -195,7 +195,7 @@ src/
 │       └── EventHandler/
 │           └── LogNotificationFailure.php
 │
-├── Infrastructure/                           # COUCHE INFRASTRUCTURE (Technique)
+├── Infrastructure/                           # CAMADA DE INFRAESTRUTURA (Técnica)
 │   ├── Persistence/
 │   │   ├── Doctrine/
 │   │   │   ├── Repository/
@@ -212,18 +212,18 @@ src/
 │   │   │   │   ├── PhoneNumberType.php
 │   │   │   │   ├── ReservationStatusType.php
 │   │   │   │   └── GenderType.php
-│   │   │   ├── Mapping/                      # XML/YAML Mappings (pas annotations)
+│   │   │   ├── Mapping/                      # Mappings XML/YAML (sem annotations)
 │   │   │   │   ├── Reservation.orm.xml
 │   │   │   │   ├── Participant.orm.xml
 │   │   │   │   └── Sejour.orm.xml
-│   │   │   └── Migration/                    # Migrations Doctrine
+│   │   │   └── Migration/                    # Migrações Doctrine
 │   │   │       └── Version20250126000000.php
-│   │   └── InMemory/                         # Pour tests unitaires
+│   │   └── InMemory/                         # Para testes unitários
 │   │       ├── InMemoryReservationRepository.php
 │   │       └── InMemorySejourRepository.php
 │   │
 │   ├── Notification/
-│   │   ├── EmailNotificationService.php      # Implémentation NotificationServiceInterface
+│   │   ├── EmailNotificationService.php      # Implementação de NotificationServiceInterface
 │   │   ├── Mailer/
 │   │   │   ├── SymfonyMailerAdapter.php
 │   │   │   └── Template/
@@ -243,29 +243,29 @@ src/
 │   │   └── RedisCacheWarmer.php
 │   │
 │   ├── EventBus/
-│   │   ├── SymfonyEventBusAdapter.php        # Wrapper Symfony EventDispatcher
+│   │   ├── SymfonyEventBusAdapter.php        # Wrapper do Symfony EventDispatcher
 │   │   └── Middleware/
 │   │       └── DomainEventDispatcherMiddleware.php
 │   │
 │   ├── Http/
 │   │   └── Client/
-│   │       └── ExternalApiClient.php         # Pour intégrations futures
+│   │       └── ExternalApiClient.php         # Para integrações futuras
 │   │
 │   └── Security/
 │       ├── Encryption/
-│       │   ├── MedicalDataEncryptor.php      # Chiffrement données médicales (RGPD)
+│       │   ├── MedicalDataEncryptor.php      # Cifragem de dados médicos (RGPD)
 │       │   └── EncryptionKeyProvider.php
 │       └── Voter/
-│           └── ReservationVoter.php          # Security voters Symfony
+│           └── ReservationVoter.php          # Security voters do Symfony
 │
-└── Presentation/                             # COUCHE PRÉSENTATION (UI)
+└── Presentation/                             # CAMADA DE APRESENTAÇÃO (UI)
     ├── Controller/
     │   ├── Web/
     │   │   ├── HomeController.php
-    │   │   ├── SejourController.php          # Liste, détails séjours
-    │   │   ├── ReservationController.php     # Formulaire réservation
-    │   │   └── AvantApresController.php      # Page Avant/Après
-    │   ├── Api/                              # REST API (futur)
+    │   │   ├── SejourController.php          # Lista e detalhes das estadias
+    │   │   ├── ReservationController.php     # Formulário de reserva
+    │   │   └── AvantApresController.php      # Página Antes/Depois
+    │   ├── Api/                              # API REST (futuro)
     │   │   ├── ReservationApiController.php
     │   │   └── SejourApiController.php
     │   └── Admin/
@@ -297,7 +297,7 @@ src/
     │   ├── SendPendingNotificationsCommand.php
     │   └── GenerateReservationReportCommand.php
     │
-    └── Validator/                            # Contraintes Symfony Validator
+    └── Validator/                            # Restrições do Symfony Validator
         ├── Constraints/
         │   ├── ValidReservation.php
         │   ├── ValidParticipant.php
@@ -310,18 +310,18 @@ src/
 
 ---
 
-## Bounded Contexts détaillés
+## Bounded Contexts detalhados
 
-### 1. Catalog (Catalogue des séjours)
+### 1. Catalog (Catálogo de estadias)
 
-**Responsabilité:** Gestion du catalogue des séjours, destinations, tarifs, disponibilités.
+**Responsabilidade:** Gestão do catálogo de estadias, destinos, tarifas e disponibilidades.
 
 **Ubiquitous Language:**
-- **Séjour** : Voyage organisé avec dates, destination, capacité
-- **Destination** : Lieu du séjour (ville, pays, région)
-- **Capacité** : Nombre de places disponibles
-- **Tarif** : Prix par personne selon saison
-- **Publication** : Rendre un séjour visible/réservable
+- **Séjour** (estadia): Viagem organizada com datas, destino e capacidade
+- **Destination** (destino): Local da estadia (cidade, país, região)
+- **Capacité** (capacidade): Número de lugares disponíveis
+- **Tarif** (tarifa): Preço por pessoa consoante a época
+- **Publication** (publicação): Tornar uma estadia visível/reservável
 
 **Entities:**
 - `Sejour` (Aggregate Root)
@@ -330,72 +330,72 @@ src/
 - `SejourId`, `Destination`, `DateRange`, `Price`, `Capacity`, `SlugValue`
 
 **Domain Services:**
-- `SejourAvailabilityService` : Calcul places restantes
-- `SejourPricingService` : Calcul tarifs saisonniers
+- `SejourAvailabilityService`: Cálculo dos lugares restantes
+- `SejourPricingService`: Cálculo de tarifas sazonais
 
 **Events:**
 - `SejourPublishedEvent`, `SejourUnpublishedEvent`, `SejourCapacityChangedEvent`
 
 **Use Cases:**
-- Publier un séjour
-- Retirer un séjour de la vente
-- Mettre à jour la capacité
-- Rechercher des séjours (Query)
+- Publicar uma estadia
+- Retirar uma estadia da venda
+- Atualizar a capacidade
+- Pesquisar estadias (Query)
 
 ---
 
-### 2. Reservation (Réservations)
+### 2. Reservation (Reservas)
 
-**Responsabilité:** Gestion complète des réservations et participants.
+**Responsabilidade:** Gestão completa das reservas e dos participantes.
 
 **Ubiquitous Language:**
-- **Réservation** : Demande de participation à un séjour
-- **Participant** : Personne inscrite (identité, infos médicales)
-- **Statut** : EN_ATTENTE, CONFIRMEE, ANNULEE, TERMINEE
-- **Montant** : Prix total calculé avec remises
-- **Remise** : Réduction (famille nombreuse, anticipée, enfant)
+- **Réservation** (reserva): Pedido de participação numa estadia
+- **Participant** (participante): Pessoa inscrita (identidade, informações médicas)
+- **Statut** (estado): EN_ATTENTE, CONFIRMEE, ANNULEE, TERMINEE
+- **Montant** (montante): Preço total calculado com descontos
+- **Remise** (desconto): Redução (família numerosa, reserva antecipada, criança)
 
 **Entities:**
 - `Reservation` (Aggregate Root)
-- `Participant` (Entity, partie de l'Aggregate)
+- `Participant` (Entity, parte do Aggregate)
 
 **Value Objects:**
 - `ReservationId`, `ParticipantId`, `ReservationStatus`, `Money`, `PersonName`, `Gender`, `MedicalInfo`, `EmergencyContact`
 
 **Domain Services:**
-- `ReservationPricingService` : Calcul prix total
-- `ReservationValidator` : Validation règles métier
-- `DiscountCalculator` : Calcul remises
+- `ReservationPricingService`: Cálculo do preço total
+- `ReservationValidator`: Validação das regras de negócio
+- `DiscountCalculator`: Cálculo de descontos
 
 **Pricing Policies:**
-- `FamilyDiscountPolicy` : -10% si 3+ participants
-- `EarlyBookingDiscountPolicy` : -15% si réservation > 2 mois avant
-- `ChildDiscountPolicy` : -50% pour enfants (< 18 ans)
-- `InfantDiscountPolicy` : Gratuit pour bébés (< 3 ans)
+- `FamilyDiscountPolicy`: -10% com 3+ participantes
+- `EarlyBookingDiscountPolicy`: -15% se reservado > 2 meses antes
+- `ChildDiscountPolicy`: -50% para crianças (< 18 anos)
+- `InfantDiscountPolicy`: Grátis para bebés (< 3 anos)
 
 **Events:**
 - `ReservationCreatedEvent`, `ReservationConfirmedEvent`, `ReservationCancelledEvent`
 - `ParticipantAddedEvent`, `ParticipantRemovedEvent`
 
 **Use Cases:**
-- Créer une réservation
-- Confirmer une réservation
-- Annuler une réservation
-- Ajouter/Retirer un participant
-- Consulter détails réservation (Query)
-- Lister réservations avec filtres (Query)
+- Criar uma reserva
+- Confirmar uma reserva
+- Cancelar uma reserva
+- Adicionar/Remover um participante
+- Consultar os detalhes de uma reserva (Query)
+- Listar reservas com filtros (Query)
 
 ---
 
-### 3. Notification (Notifications)
+### 3. Notification (Notificações)
 
-**Responsabilité:** Envoi d'emails, notifications clients et admin.
+**Responsabilidade:** Envio de e-mails e notificações a clientes e admin.
 
 **Ubiquitous Language:**
-- **Notification** : Message envoyé à un destinataire
-- **Template** : Modèle de message (confirmation, annulation)
-- **Canal** : Email (SMS futur)
-- **Statut** : PENDING, SENT, FAILED
+- **Notification** (notificação): Mensagem enviada a um destinatário
+- **Template**: Modelo de mensagem (confirmação, cancelamento)
+- **Canal**: E-mail (SMS no futuro)
+- **Statut** (estado): PENDING, SENT, FAILED
 
 **Value Objects:**
 - `EmailTemplate`, `NotificationChannel`, `NotificationStatus`
@@ -408,42 +408,42 @@ src/
 - `NotificationSentEvent`, `NotificationFailedEvent`
 
 **Use Cases:**
-- Envoyer email de confirmation
-- Envoyer email d'annulation
-- Envoyer notification admin (nouvelle réservation)
+- Enviar e-mail de confirmação
+- Enviar e-mail de cancelamento
+- Enviar notificação ao admin (nova reserva)
 
 ---
 
-## Principes d'organisation
+## Princípios de organização
 
-### 1. Règle de dépendance
+### 1. Regra de dependência
 
 ```
-Domain (0 dépendance)
+Domain (0 dependências)
   ↑
-Application (dépend de Domain)
+Application (depende de Domain)
   ↑
-Infrastructure (dépend de Domain + Application)
+Infrastructure (depende de Domain + Application)
   ↑
-Presentation (dépend de Application + Infrastructure)
+Presentation (depende de Application + Infrastructure)
 ```
 
-### 2. Testabilité par couche
+### 2. Testabilidade por camada
 
-| Couche | Type de test | Isolement |
+| Camada | Tipo de teste | Isolamento |
 |--------|-------------|-----------|
-| **Domain** | Unit (PHPUnit) | Complet (0 dépendance) |
-| **Application** | Integration (mocks) | Use Cases avec repo mocks |
-| **Infrastructure** | Integration (DB) | Avec base de données test |
-| **Presentation** | Functional (Behat) | E2E avec navigateur |
+| **Domain** | Unit (PHPUnit) | Completo (0 dependências) |
+| **Application** | Integration (mocks) | Use Cases com repos mock |
+| **Infrastructure** | Integration (DB) | Com base de dados de teste |
+| **Presentation** | Functional (Behat) | E2E com navegador |
 
-### 3. Nommage strict
+### 3. Nomenclatura estrita
 
-| Type | Suffixe | Exemple |
+| Tipo | Sufixo | Exemplo |
 |------|---------|---------|
-| Aggregate Root | Aucun | `Reservation`, `Sejour` |
-| Entity | Aucun | `Participant` |
-| Value Object | Aucun | `Money`, `Email`, `ReservationId` |
+| Aggregate Root | Nenhum | `Reservation`, `Sejour` |
+| Entity | Nenhum | `Participant` |
+| Value Object | Nenhum | `Money`, `Email`, `ReservationId` |
 | Repository Interface | `Interface` | `ReservationRepositoryInterface` |
 | Repository Impl | `Repository` | `DoctrineReservationRepository` |
 | Finder Interface | `Interface` | `ReservationFinderInterface` |
@@ -459,11 +459,11 @@ Presentation (dépend de Application + Infrastructure)
 
 ---
 
-## Migration progressive
+## Migração progressiva
 
-### Phase 1: Shared Kernel (Semaine 1)
+### Fase 1: Shared Kernel (Semana 1)
 
-Créer les Value Objects partagés en priorité:
+Criar prioritariamente os Value Objects partilhados:
 
 ```
 Domain/Shared/ValueObject/
@@ -473,95 +473,95 @@ Domain/Shared/ValueObject/
 └── PostalAddress.php
 ```
 
-**Avantage:** Utilisables immédiatement dans le code existant.
+**Vantagem:** Utilizáveis de imediato no código existente.
 
-### Phase 2: Reservation Bounded Context (Semaine 2-3)
+### Fase 2: Reservation Bounded Context (Semanas 2-3)
 
-Migrer `Reservation` et `Participant` vers DDD:
+Migrar `Reservation` e `Participant` para DDD:
 
-1. Créer `Domain/Reservation/Entity/` avec Aggregate Root
-2. Créer Value Objects (`ReservationId`, `Money`, `ReservationStatus`)
-3. Créer Repository Interface
-4. Implémenter `Infrastructure/Persistence/Doctrine/Repository/`
-5. Migrer Use Cases
+1. Criar `Domain/Reservation/Entity/` com o Aggregate Root
+2. Criar os Value Objects (`ReservationId`, `Money`, `ReservationStatus`)
+3. Criar a Repository Interface
+4. Implementar `Infrastructure/Persistence/Doctrine/Repository/`
+5. Migrar os Use Cases
 
-### Phase 3: Catalog Bounded Context (Semaine 4)
+### Fase 3: Catalog Bounded Context (Semana 4)
 
-Migrer `Sejour`:
+Migrar `Sejour`:
 
-1. Créer `Domain/Catalog/Entity/Sejour.php`
-2. Créer Value Objects (`SejourId`, `Destination`, `DateRange`)
+1. Criar `Domain/Catalog/Entity/Sejour.php`
+2. Criar os Value Objects (`SejourId`, `Destination`, `DateRange`)
 3. Domain Services (`SejourAvailabilityService`)
 
-### Phase 4: Application Layer (Semaine 5-6)
+### Fase 4: Application Layer (Semanas 5-6)
 
-Créer les Use Cases:
+Criar os Use Cases:
 
 - Commands (write): `CreateReservation`, `ConfirmReservation`, etc.
 - Queries (read): `GetReservationDetails`, `ListReservations`
 - Event Handlers
 
-### Phase 5: Notification Bounded Context (Semaine 7)
+### Fase 5: Notification Bounded Context (Semana 7)
 
-Migrer système de notifications:
+Migrar o sistema de notificações:
 
-- Async avec Symfony Messenger
+- Assíncrono com Symfony Messenger
 - Domain Events → Event Handlers → Notifications
 
 ---
 
-## Estimation des fichiers
+## Estimativa dos ficheiros
 
-### Nombre de fichiers par couche
+### Número de ficheiros por camada
 
-| Couche | Répertoire | Fichiers estimés |
+| Camada | Diretório | Ficheiros estimados |
 |--------|-----------|------------------|
-| **Domain** | | **~120 fichiers** |
+| **Domain** | | **~120 ficheiros** |
 | | Domain/Catalog/ | 15 |
 | | Domain/Reservation/ | 35 |
 | | Domain/Notification/ | 10 |
 | | Domain/Shared/ | 15 |
-| **Application** | | **~50 fichiers** |
+| **Application** | | **~50 ficheiros** |
 | | Application/Reservation/ | 30 |
 | | Application/Catalog/ | 15 |
 | | Application/Notification/ | 5 |
-| **Infrastructure** | | **~40 fichiers** |
+| **Infrastructure** | | **~40 ficheiros** |
 | | Infrastructure/Persistence/ | 20 |
 | | Infrastructure/Notification/ | 10 |
 | | Infrastructure/Cache/ | 3 |
 | | Infrastructure/EventBus/ | 2 |
 | | Infrastructure/Security/ | 5 |
-| **Presentation** | | **~30 fichiers** |
+| **Presentation** | | **~30 ficheiros** |
 | | Presentation/Controller/ | 10 |
 | | Presentation/Form/ | 5 |
 | | Presentation/Twig/ | 8 |
 | | Presentation/Command/ | 3 |
 | | Presentation/Validator/ | 4 |
-| **TOTAL** | | **~240 fichiers** |
+| **TOTAL** | | **~240 ficheiros** |
 
-### Ratio Code actuel vs Clean Architecture
+### Rácio código atual vs Clean Architecture
 
-- **Code actuel:** ~50 fichiers (MVC classique)
-- **Clean Architecture:** ~240 fichiers
-- **Ratio:** 5x plus de fichiers
+- **Código atual:** ~50 ficheiros (MVC clássico)
+- **Clean Architecture:** ~240 ficheiros
+- **Rácio:** 5x mais ficheiros
 
-**Pourquoi?**
-- Séparation stricte des responsabilités
-- Interfaces + Implementations
+**Porquê?**
+- Separação estrita de responsabilidades
+- Interfaces + implementações
 - Commands/Queries CQRS
-- Value Objects explicites
-- Event Handlers dédiés
+- Value Objects explícitos
+- Event Handlers dedicados
 
-**Bénéfices:**
-- ✅ Testabilité unitaire complète
-- ✅ Évolutivité facilitée
-- ✅ Maintenance simplifiée (SRP)
-- ✅ Logique métier protégée
-- ✅ Migration progressive possible
+**Benefícios:**
+- ✅ Testabilidade unitária completa
+- ✅ Evolução facilitada
+- ✅ Manutenção simplificada (SRP)
+- ✅ Lógica de negócio protegida
+- ✅ Migração progressiva possível
 
 ---
 
-## Validation architecture
+## Validação da arquitetura
 
 ### Deptrac
 
@@ -593,53 +593,53 @@ deptrac:
                 value: src/Presentation/.*
 
     ruleset:
-        # ✅ Domain ne dépend de RIEN
+        # ✅ Domain não depende de NADA
         Domain: []
 
-        # ✅ Application dépend uniquement de Domain
+        # ✅ Application depende apenas de Domain
         Application:
             - Domain
 
-        # ✅ Infrastructure dépend de Domain et Application
+        # ✅ Infrastructure depende de Domain e Application
         Infrastructure:
             - Domain
             - Application
 
-        # ✅ Presentation dépend de tout
+        # ✅ Presentation depende de tudo
         Presentation:
             - Application
             - Infrastructure
-            - Domain  # Pour VOs dans DTOs
+            - Domain  # Para VOs nos DTOs
 ```
 
-**Commande:**
+**Comando:**
 ```bash
 make deptrac
 ```
 
 ---
 
-## Checklist migration
+## Checklist de migração
 
-### Before de créer un nouveau fichier
+### Antes de criar um novo ficheiro
 
-- [ ] **Couche:** Identifier la couche correcte (Domain/Application/Infrastructure/Presentation)
-- [ ] **Bounded Context:** Identifier le BC (Catalog, Reservation, Notification, Shared)
-- [ ] **Type:** Entity, VO, Service, Repository, UseCase, etc.
-- [ ] **Nommage:** Respecter le suffixe obligatoire
-- [ ] **Dépendances:** Check règle de dépendance
-- [ ] **Tests:** Créer test unitaire AVANT implémentation (TDD)
+- [ ] **Camada:** Identificar a camada correta (Domain/Application/Infrastructure/Presentation)
+- [ ] **Bounded Context:** Identificar o BC (Catalog, Reservation, Notification, Shared)
+- [ ] **Tipo:** Entity, VO, Service, Repository, UseCase, etc.
+- [ ] **Nomenclatura:** Respeitar o sufixo obrigatório
+- [ ] **Dependências:** Verificar a regra de dependência
+- [ ] **Testes:** Criar o teste unitário ANTES da implementação (TDD)
 
-### After création
+### Após a criação
 
-- [ ] **PHPStan:** `make phpstan` (niveau max)
+- [ ] **PHPStan:** `make phpstan` (nível máximo)
 - [ ] **CS-Fixer:** `make cs-fix`
 - [ ] **Deptrac:** `make deptrac`
 - [ ] **Tests:** `make test`
-- [ ] **Couverture:** Check couverture > 80%
+- [ ] **Cobertura:** Verificar cobertura > 80%
 
 ---
 
-**Date de création:** 2025-11-26
+**Data de criação:** 2025-11-26
 **Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Autor:** The Bearded Bear

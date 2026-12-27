@@ -1,17 +1,17 @@
-# Règle 05 : Aggregates et Aggregate Roots
+# Rule 05: Aggregates and Aggregate Roots
 
-## Définition
+## Definition
 
-Un **Aggregate** est un cluster d'objets (Entities + Value Objects) traités comme une unité pour les changements de données. L'**Aggregate Root** est le point d'entrée unique.
+An **Aggregate** is a cluster of objects (Entities + Value Objects) treated as a single unit for data changes. The **Aggregate Root** is the single entry point.
 
-## Règles fondamentales
+## Fundamental Rules
 
-1. **Une transaction = Un Aggregate** - Jamais modifier 2 ARs en une transaction
-2. **Références par ID** - Les ARs se référencent via IDs typés, pas objets complets
-3. **Invariants** - L'AR garantit la cohérence de toutes ses entités internes
-4. **Événements** - Toute mutation émet un Domain Event
+1. **One transaction = One Aggregate** - Never modify 2 ARs in one transaction
+2. **References by ID** - ARs reference each other through typed IDs, not full objects
+3. **Invariants** - The AR guarantees the consistency of all its internal entities
+4. **Events** - Every mutation emits a Domain Event
 
-## Template Aggregate Root
+## Aggregate Root Template
 
 ```php
 <?php
@@ -65,7 +65,7 @@ class Client extends AggregateRoot
         return new self($id, $name, $email);
     }
 
-    // ✅ Mutations via méthodes métier
+    // ✅ Mutations through business methods
     public function addAddress(Adresse $address): void
     {
         if ($this->addresses->count() >= 10) {
@@ -94,24 +94,24 @@ class Client extends AggregateRoot
         $this->recordEvent(new ClientActivated($this->id));
     }
 
-    // ✅ Getters (lecture seule)
+    // ✅ Getters (read-only)
     public function getId(): ClientId { return $this->id; }
     public function getName(): string { return $this->name; }
     public function getEmail(): Email { return $this->email; }
     public function getStatus(): ClientStatus { return $this->status; }
     public function getAddresses(): Collection { return $this->addresses; }
     
-    // ❌ PAS de setters génériques
+    // ❌ NO generic setters
 }
 ```
 
-## Checklist Aggregates
+## Aggregate Checklist
 
 - [ ] Extend `AggregateRoot` base class
-- [ ] Constructor `private`, factory `create()` statique
-- [ ] Toute mutation via méthode métier nommée
-- [ ] Événements émis pour chaque changement
-- [ ] Collections d'entités internes uniquement
-- [ ] Références externes via IDs
-- [ ] Invariants validés dans les méthodes
-- [ ] Pas de setters génériques
+- [ ] `private` constructor, static `create()` factory
+- [ ] Every mutation through a named business method
+- [ ] Events emitted for each change
+- [ ] Collections of internal entities only
+- [ ] External references through IDs
+- [ ] Invariants validated in the methods
+- [ ] No generic setters

@@ -128,6 +128,19 @@ foreach ($users as $user) {
 }
 ```
 
+### Connection Pooling
+
+```ini
+; pgbouncer.ini — PDO pgsql hat keinen eingebauten Pool: PgBouncer verwenden
+[databases]
+app = host=db port=5432 dbname=app
+
+[pgbouncer]
+pool_mode = transaction
+default_pool_size = 20
+min_pool_size = 5
+```
+
 ## Frontend-Optimierungen
 
 ### Bundle-Größe
@@ -177,6 +190,23 @@ import { debounce } from 'lodash-es'; // Nicht 'lodash'
   <style>/* Critical CSS inline */</style>
   <link rel="preload" href="styles.css" as="style" onload="this.rel='stylesheet'">
 </head>
+```
+
+### Rendering
+
+```javascript
+// Layout Thrashing vermeiden
+// SCHLECHT
+elements.forEach(el => {
+    const height = el.offsetHeight; // erzwingt einen Reflow
+    el.style.height = height + 10 + 'px'; // erzwingt erneut einen Reflow
+});
+
+// GUT
+const heights = elements.map(el => el.offsetHeight); // gebündeltes Lesen
+elements.forEach((el, i) => {
+    el.style.height = heights[i] + 10 + 'px'; // gebündeltes Schreiben
+});
 ```
 
 ## Mobile-Optimierungen
@@ -267,6 +297,17 @@ onINP(console.log);
 onCLS(console.log);
 ```
 
+### Mobile
+
+```bash
+# Flutter
+flutter run --profile
+flutter analyze --watch
+
+# DevTools
+dart devtools
+```
+
 ## Performance-Checkliste
 
 ### Backend
@@ -303,3 +344,34 @@ onCLS(console.log);
 | Synchrones I/O | Blockierung | Async/Await |
 | Memory Leaks | Absturz, Langsamkeit | Profiling, Cleanup |
 | Over-Fetching | Unnötige Daten | GraphQL, Sparse Fields |
+
+## Berichtswesen
+
+### Format des Audit-Berichts
+
+```markdown
+# Performance-Audit - [Projekt]
+
+## Zusammenfassung
+- Gesamtpunktzahl: 72/100
+- Kritische Probleme: 3
+- Vorgeschlagene Optimierungen: 8
+
+## Aktuelle Kennzahlen
+
+| Kennzahl | Wert | Ziel | Status |
+|----------|--------|-------|--------|
+| TTFB | 450ms | < 200ms | ⚠️ |
+| LCP | 3.2s | < 2.5s | ❌ |
+| API P95 | 180ms | < 200ms | ✅ |
+
+## Die 3 größten Probleme
+1. **N+1 Queries** - Auswirkung: -2s auf /orders
+2. **Bundle 1.2MB** - Auswirkung: +3s im mobilen 3G
+3. **Nicht optimierte Bilder** - Auswirkung: +500KB
+
+## Maßnahmenplan
+1. [ ] N+1-Queries beheben (Nutzen: hoch, Aufwand: gering)
+2. [ ] Code-Splitting nach Route (Nutzen: hoch, Aufwand: mittel)
+3. [ ] Bilder auf WebP umstellen (Nutzen: mittel, Aufwand: gering)
+```

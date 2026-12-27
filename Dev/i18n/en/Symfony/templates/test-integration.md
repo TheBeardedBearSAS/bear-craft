@@ -1,20 +1,20 @@
-# Template: Test d'Intégration (PHPUnit)
+# Template: Integration Test (PHPUnit)
 
-> **Pattern TDD** - Tests d'intégration pour valider l'interaction entre composants
+> **TDD Pattern** - Integration tests to validate the interaction between components
 > Reference: `.claude/references/symfony/testing.md`
 
-## Qu'est-ce qu'un test d'intégration ?
+## What Is an Integration Test?
 
-Un test d'intégration:
-- ✅ **Teste l'interaction** entre plusieurs composants
-- ✅ **Utilise la vraie infrastructure** (BDD, Symfony Kernel)
-- ✅ **Plus lent** que les tests unitaires (< 1s par test)
-- ✅ **Transactions automatiques** (rollback après chaque test)
-- ✅ **Fixtures de données** pour setup
+An integration test:
+- ✅ **Tests the interaction** between several components
+- ✅ **Uses the real infrastructure** (database, Symfony Kernel)
+- ✅ **Is slower** than unit tests (< 1s per test)
+- ✅ **Automatic transactions** (rollback after each test)
+- ✅ **Data fixtures** for setup
 
 ---
 
-## Template PHPUnit 13 (Symfony WebTestCase)
+## PHPUnit 13 Template (Symfony WebTestCase)
 
 ```php
 <?php
@@ -31,12 +31,12 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Tests d'intégration: [Feature]
+ * Integration tests: [Feature]
  *
- * Ce qui est testé:
- * - [Interaction composant 1 + composant 2]
- * - [Persistance en base de données]
- * - [Workflow complet]
+ * What is tested:
+ * - [Interaction between component 1 + component 2]
+ * - [Database persistence]
+ * - [Complete workflow]
  */
 #[Group('integration')]
 class [Feature]IntegrationTest extends WebTestCase
@@ -44,33 +44,33 @@ class [Feature]IntegrationTest extends WebTestCase
     private ?EntityManagerInterface $entityManager;
 
     /**
-     * Setup exécuté avant chaque test
+     * Setup run before each test
      */
     protected function setUp(): void
     {
-        // Booter le kernel Symfony
+        // Boot the Symfony kernel
         self::bootKernel();
 
-        // Récupérer l'EntityManager
+        // Get the EntityManager
         $this->entityManager = self::getContainer()
             ->get('doctrine')
             ->getManager();
 
-        // Démarrer une transaction (auto-rollback)
+        // Start a transaction (auto-rollback)
         $this->entityManager->beginTransaction();
     }
 
     /**
-     * Cleanup après chaque test
+     * Cleanup after each test
      */
     protected function tearDown(): void
     {
-        // Rollback automatique de la transaction
+        // Automatic rollback of the transaction
         if ($this->entityManager && $this->entityManager->getConnection()->isTransactionActive()) {
             $this->entityManager->rollback();
         }
 
-        // Fermer l'EntityManager
+        // Close the EntityManager
         if ($this->entityManager) {
             $this->entityManager->close();
             $this->entityManager = null;
@@ -80,7 +80,7 @@ class [Feature]IntegrationTest extends WebTestCase
     }
 
     #[Test]
-    public function it_[comportement]_with_real_database(): void
+    public function it_[behavior]_with_real_database(): void
     {
         // ========================================
         // ARRANGE - Fixtures
@@ -92,14 +92,14 @@ class [Feature]IntegrationTest extends WebTestCase
         $this->entityManager->flush();
 
         // ========================================
-        // ACT - Exécution
+        // ACT - Execution
         // ========================================
         $result = $this->entityManager
             ->getRepository([Entity]::class)
             ->find($entity->getId());
 
         // ========================================
-        // ASSERT - Vérification
+        // ASSERT - Verification
         // ========================================
         $this->assertNotNull($result);
         $this->assertEquals($entity->getId(), $result->getId());
@@ -109,7 +109,7 @@ class [Feature]IntegrationTest extends WebTestCase
 
 ---
 
-## Example 1: Test Controller + BDD (WebTestCase)
+## Example 1: Controller + Database Test (WebTestCase)
 
 ```php
 <?php
@@ -129,7 +129,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Tests d'intégration: ReservationController
+ * Integration tests: ReservationController
  */
 #[Group('integration')]
 #[Group('controller')]
@@ -159,13 +159,13 @@ class ReservationControllerTest extends WebTestCase
         // ARRANGE
         $client = static::createClient();
 
-        // Créer un séjour en BDD
+        // Create a trip in the database
         $sejour = $this->createSejour('Guadeloupe', 10);
 
-        // ACT - Soumettre le formulaire
+        // ACT - Submit the form
         $crawler = $client->request('GET', '/reservation/new');
 
-        $form = $crawler->selectButton('Réserver')->form([
+        $form = $crawler->selectButton('Book')->form([
             'reservation_form[sejour]' => $sejour->getId(),
             'reservation_form[emailContact]' => 'client@example.com',
             'reservation_form[telephoneContact]' => '0612345678',
@@ -176,14 +176,14 @@ class ReservationControllerTest extends WebTestCase
 
         $client->submit($form);
 
-        // ASSERT - Vérifier la redirection
+        // ASSERT - Check the redirect
         $this->assertResponseRedirects('/reservation/confirmation');
 
         $client->followRedirect();
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Réservation confirmée');
+        $this->assertSelectorTextContains('h1', 'Booking confirmed');
 
-        // Vérifier en BDD
+        // Check in the database
         $reservations = $this->entityManager
             ->getRepository(Reservation::class)
             ->findBy(['emailContact' => 'client@example.com']);
@@ -213,18 +213,18 @@ class ReservationControllerTest extends WebTestCase
             ],
         ]);
 
-        // ASSERT - Vérifier la réponse
+        // ASSERT - Check the response
         $this->assertResponseIsSuccessful();
 
-        // Vérifier les emails envoyés
+        // Check the emails sent
         $this->assertEmailCount(2); // Client + Admin
 
         $clientEmail = $this->getMailerMessage(0);
         $this->assertEmailAddressContains($clientEmail, 'to', 'client@example.com');
-        $this->assertEmailHeaderSame($clientEmail, 'subject', 'Confirmation de réservation');
+        $this->assertEmailHeaderSame($clientEmail, 'subject', 'Booking confirmation');
 
         $adminEmail = $this->getMailerMessage(1);
-        $this->assertEmailAddressContains($adminEmail, 'to', 'admin@atoll-tourisme.com');
+        $this->assertEmailAddressContains($adminEmail, 'to', 'admin@example.com');
     }
 
     #[Test]
@@ -233,7 +233,7 @@ class ReservationControllerTest extends WebTestCase
         // ARRANGE
         $client = static::createClient();
 
-        // Créer un séjour complet
+        // Create a full trip
         $sejourComplet = $this->createSejour('Saint-Martin', 1);
         $sejourComplet->setPlacesRestantes(0);
         $this->entityManager->flush();
@@ -252,7 +252,7 @@ class ReservationControllerTest extends WebTestCase
         $this->assertResponseStatusCodeSame(Response::HTTP_CONFLICT);
 
         $response = json_decode($client->getResponse()->getContent(), true);
-        $this->assertEquals('Séjour complet', $response['error']);
+        $this->assertEquals('Trip full', $response['error']);
     }
 
     #[Test]
@@ -262,23 +262,23 @@ class ReservationControllerTest extends WebTestCase
         $client = static::createClient();
         $sejour = $this->createSejour('Guadeloupe', 10);
 
-        // ACT - Données invalides
+        // ACT - Invalid data
         $crawler = $client->request('GET', '/reservation/new');
 
-        $form = $crawler->selectButton('Réserver')->form([
+        $form = $crawler->selectButton('Book')->form([
             'reservation_form[sejour]' => $sejour->getId(),
-            'reservation_form[emailContact]' => 'invalid-email', // Email invalide
-            'reservation_form[telephoneContact]' => '123', // Trop court
-            'reservation_form[participants][0][nom]' => '', // Vide
+            'reservation_form[emailContact]' => 'invalid-email', // Invalid email
+            'reservation_form[telephoneContact]' => '123', // Too short
+            'reservation_form[participants][0][nom]' => '', // Empty
         ]);
 
         $client->submit($form);
 
-        // ASSERT - Pas de redirection (erreurs de validation)
+        // ASSERT - No redirect (validation errors)
         $this->assertResponseIsUnprocessable();
         $this->assertSelectorExists('.form-error');
-        $this->assertSelectorTextContains('.form-error', 'Email invalide');
-        $this->assertSelectorTextContains('.form-error', 'Nom obligatoire');
+        $this->assertSelectorTextContains('.form-error', 'Invalid email');
+        $this->assertSelectorTextContains('.form-error', 'Last name is required');
     }
 
     #[Test]
@@ -304,10 +304,10 @@ class ReservationControllerTest extends WebTestCase
         // ASSERT
         $response = json_decode($client->getResponse()->getContent(), true);
 
-        // 1000 € × 2 participants = 2000 €
+        // €1000 × 2 participants = €2000
         $this->assertEquals(2000.00, $response['montant_total']);
 
-        // Vérifier en BDD
+        // Check in the database
         $reservation = $this->entityManager
             ->getRepository(Reservation::class)
             ->find($response['id']);
@@ -324,7 +324,7 @@ class ReservationControllerTest extends WebTestCase
         $sejour->setPrixTtc(Money::fromEuros(1000.00));
         $this->entityManager->flush();
 
-        // ACT - 1 seul participant
+        // ACT - only 1 participant
         $client->request('POST', '/api/reservation/create', [
             'sejour_id' => $sejour->getId(),
             'email_contact' => 'client@example.com',
@@ -337,7 +337,7 @@ class ReservationControllerTest extends WebTestCase
         // ASSERT
         $response = json_decode($client->getResponse()->getContent(), true);
 
-        // 1000 € + 30% supplément single = 1300 €
+        // €1000 + 30% single supplement = €1300
         $this->assertEquals(1300.00, $response['montant_total']);
     }
 
@@ -349,7 +349,7 @@ class ReservationControllerTest extends WebTestCase
     {
         $sejour = new Sejour();
         $sejour->setDestination($destination);
-        $sejour->setDescription('Magnifique séjour aux Antilles');
+        $sejour->setDescription('A wonderful stay in the Caribbean');
         $sejour->setDateDebut(new \DateTimeImmutable('2025-02-15'));
         $sejour->setDateFin(new \DateTimeImmutable('2025-02-22'));
         $sejour->setCapacite($capacite);
@@ -366,7 +366,7 @@ class ReservationControllerTest extends WebTestCase
 
 ---
 
-## Example 2: Test Repository (Doctrine)
+## Example 2: Repository Test (Doctrine)
 
 ```php
 <?php
@@ -384,7 +384,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
- * Tests d'intégration: ReservationRepository
+ * Integration tests: ReservationRepository
  */
 #[Group('integration')]
 #[Group('repository')]
@@ -419,10 +419,10 @@ class ReservationRepositoryTest extends KernelTestCase
         $sejour = $this->createSejour('Guadeloupe');
         $reservation = new Reservation($sejour, 'client@example.com', '0612345678');
 
-        // ACT - Sauvegarder
+        // ACT - Save
         $this->repository->save($reservation, true);
 
-        // Récupérer
+        // Retrieve
         $retrieved = $this->repository->find($reservation->getId());
 
         // ASSERT
@@ -465,7 +465,7 @@ class ReservationRepositoryTest extends KernelTestCase
         $reservation1->confirm();
 
         $reservation2 = new Reservation($sejour, 'client2@example.com', '0687654321');
-        // Non confirmée
+        // Not confirmed
 
         $this->repository->save($reservation1, true);
         $this->repository->save($reservation2, true);
@@ -515,13 +515,13 @@ class ReservationRepositoryTest extends KernelTestCase
 
         $participantId = $participant->getId();
 
-        // ACT - Supprimer la réservation
+        // ACT - Delete the booking
         $this->repository->remove($reservation, true);
 
-        // ASSERT - Réservation supprimée
+        // ASSERT - Booking deleted
         $this->assertNull($this->repository->find($reservation->getId()));
 
-        // Participant aussi supprimé (cascade + orphanRemoval)
+        // Participant deleted too (cascade + orphanRemoval)
         $participantRepo = $this->entityManager->getRepository(Participant::class);
         $this->assertNull($participantRepo->find($participantId));
     }
@@ -560,7 +560,7 @@ class ReservationRepositoryTest extends KernelTestCase
 
 ---
 
-## Example 3: Test Service avec vraie BDD
+## Example 3: Service Test with a Real Database
 
 ```php
 <?php
@@ -577,7 +577,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
- * Tests d'intégration: ReservationService (avec vraie BDD)
+ * Integration tests: ReservationService (with a real database)
  */
 #[Group('integration')]
 class ReservationServiceIntegrationTest extends KernelTestCase
@@ -622,7 +622,7 @@ class ReservationServiceIntegrationTest extends KernelTestCase
         // ACT
         $reservation = $this->service->createReservation($data);
 
-        // Rafraîchir depuis la BDD
+        // Refresh from the database
         $this->entityManager->clear();
         $reservationFromDb = $this->entityManager
             ->getRepository(Reservation::class)
@@ -651,10 +651,10 @@ class ReservationServiceIntegrationTest extends KernelTestCase
 
 ---
 
-## Fixtures de données
+## Data Fixtures
 
 ```php
-// Méthode 1: Fixtures inline
+// Method 1: Inline fixtures
 private function loadFixtures(): void
 {
     $sejour1 = new Sejour();
@@ -670,14 +670,14 @@ private function loadFixtures(): void
     $this->entityManager->flush();
 }
 
-// Méthode 2: Utiliser DoctrineFixturesBundle
+// Method 2: Use DoctrineFixturesBundle
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 
 protected function setUp(): void
 {
     self::bootKernel();
 
-    // Charger les fixtures du groupe "test"
+    // Load the fixtures of the "test" group
     $this->loadFixtures([
         SejourFixtures::class,
     ]);
@@ -686,15 +686,15 @@ protected function setUp(): void
 
 ---
 
-## Checklist Test d'Intégration
+## Integration Test Checklist
 
-- [ ] Extends `WebTestCase` ou `KernelTestCase`
-- [ ] Transaction en `setUp()` + rollback en `tearDown()`
-- [ ] Fixtures de données claires
-- [ ] Tester l'interaction entre composants
-- [ ] Check la persistance en BDD
-- [ ] Tester les cas d'erreur (contraintes BDD, etc.)
-- [ ] Assertions sur les emails envoyés (si applicable)
-- [ ] Performance acceptable (< 1s par test)
-- [ ] Nettoyage complet en `tearDown()`
-- [ ] Groupe `@group integration` pour isolation
+- [ ] Extends `WebTestCase` or `KernelTestCase`
+- [ ] Transaction in `setUp()` + rollback in `tearDown()`
+- [ ] Clear data fixtures
+- [ ] Test the interaction between components
+- [ ] Verify persistence in the database
+- [ ] Test error cases (database constraints, etc.)
+- [ ] Assertions on sent emails (if applicable)
+- [ ] Acceptable performance (< 1s per test)
+- [ ] Complete cleanup in `tearDown()`
+- [ ] `@group integration` group for isolation

@@ -294,7 +294,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'product.freezed.dart';
 
 @freezed
-class Product with _$Product {
+abstract class Product with _$Product {
   const Product._(); // Private constructor for custom methods
 
   const factory Product({
@@ -378,10 +378,16 @@ abstract class ProductRepository {
 
 ```dart
 // lib/core/utils/result.dart
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../features/products/domain/entities/product.dart';
+
+part 'result.freezed.dart';
+
 @freezed
-class Result<T> with _$Result<T> {
+sealed class Result<T> with _$Result<T> {
   const factory Result.success(T data) = Success<T>;
-  const factory Result.failure(String error) = Failure<T>;
+  const factory Result.failure(String error) = ResultFailure<T>;
 }
 
 // Usage in repository
@@ -444,7 +450,7 @@ class GetProducts {
       return const Left(ValidationFailure('Limit must be between 1 and 100'));
     }
 
-    // Delegation to repository
+    // Délégation to repository
     return await repository.getProducts(page: page, limit: limit);
   }
 }
@@ -452,4 +458,4 @@ class GetProducts {
 
 ---
 
-*This architecture ensures clear separation of responsibilities, facilitates testing, and allows for progressive code evolution.*
+*This architecture ensures clear separation of responsibilities, facilitates testing, and allows for progressive code évolution.*

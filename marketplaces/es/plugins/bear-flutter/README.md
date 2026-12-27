@@ -11,16 +11,16 @@ Inside Claude Code:
 /plugin install bear-flutter@bear-craft
 ```
 
-Requires Claude Code 2.1.353 or later. Version 11.3.1.
+Requires Claude Code 2.1.352 or later. Version 11.3.1.
 
 ## Commands
 
 - `/bear-flutter:analyze-performance` — Análisis de Rendimiento Flutter
 - `/bear-flutter:check` — Auditoría Flutter por eje: architecture, code-quality, security, testing o all (puntuado)
-- `/bear-flutter:generate-feature` — Generación Feature Flutter Completa
-- `/bear-flutter:generate-widget` — Generación Widget Flutter con Tests
-- `/bear-flutter:golden-update` — Actualización Golden Tests
-- `/bear-flutter:localization-check` — Verificación de Traducciones
+- `/bear-flutter:generate-feature` — Generación de una feature Flutter completa
+- `/bear-flutter:generate-widget` — Generación de widget Flutter con tests
+- `/bear-flutter:golden-update` — Actualización de golden tests
+- `/bear-flutter:localization-check` — Verificación de traducciones
 
 ## Agents
 

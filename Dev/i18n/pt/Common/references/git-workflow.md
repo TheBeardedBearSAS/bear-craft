@@ -1,13 +1,13 @@
 # Git Workflow
 
-## Visao Geral
+## Visão Geral
 
-O workflow Git e baseado no **GitHub Flow** com **Conventional Commits** obrigatorios.
+O workflow Git e baseado no **GitHub Flow** com **Conventional Commits** obrigatórios.
 
-**Principios:**
-- Branch `main` sempre implantavel
+**Princípios:**
+- Branch `main` sempre implantável
 - Feature branches curtas (< 3 dias)
-- Pull Requests obrigatorios
+- Pull Requests obrigatórios
 - Code review antes do merge
 - CI deve passar (testes + qualidade)
 
@@ -44,12 +44,12 @@ main (production-ready)
 
 ### Regras
 
-1. **`main` e sempre implantavel**
+1. **`main` e sempre implantável**
 2. **Nova funcionalidade = nova branch**
-3. **Commits atomicos e testados**
-4. **PR + Review obrigatorios**
+3. **Commits atômicos e testados**
+4. **PR + Review obrigatórios**
 5. **CI deve passar antes do merge**
-6. **Squash merge para historico limpo**
+6. **Squash merge para histórico limpo**
 
 ---
 
@@ -69,18 +69,18 @@ main (production-ready)
 
 A especificação Conventional Commits 1.0.0 exige apenas `feat` e `fix`; os demais tipos são uma convenção de equipe (`@commitlint/config-conventional`).
 
-| Tipo | Descricao | Exemplo |
+| Tipo | Descrição | Exemplo |
 |------|-----------|---------|
 | `feat` | Nova funcionalidade | `feat(auth): add login endpoint` |
-| `fix` | Correcao de bug | `fix(cart): correct total calculation` |
-| `docs` | Apenas documentacao | `docs(readme): update installation steps` |
-| `style` | Formatacao (sem mudanca de codigo) | `style: apply formatter` |
+| `fix` | Correção de bug | `fix(cart): correct total calculation` |
+| `docs` | Apenas documentação | `docs(readme): update installation steps` |
+| `style` | Formatação (sem mudança de código) | `style: apply formatter` |
 | `refactor` | Refactoring (nem feat nem fix) | `refactor(user): extract validation logic` |
 | `perf` | Melhoria de desempenho | `perf(query): add index on created_at` |
 | `test` | Adicao/correcao de testes | `test(auth): add edge cases` |
 | `build` | Build system, deps externas | `build: upgrade framework to v2.0` |
-| `ci` | Configuracao CI/CD | `ci: add lint step to pipeline` |
-| `chore` | Outros (sem codigo de producao) | `chore: update .gitignore` |
+| `ci` | Configuração CI/CD | `ci: add lint step to pipeline` |
+| `chore` | Outros (sem código de produção) | `chore: update .gitignore` |
 
 ### Breaking changes
 
@@ -88,12 +88,12 @@ Adicionar `!` antes dos dois pontos (`feat(api)!: remove v1 endpoints`) e/ou um 
 
 ### Scopes recomendados
 
-Utilize os bounded contexts ou modulos do seu projeto:
-- `auth` - Autenticacao
-- `user` - Gestao de usuarios
+Utilize os bounded contexts ou módulos do seu projeto:
+- `auth` - Autenticação
+- `user` - Gestão de usuários
 - `order` - Pedidos
 - `payment` - Pagamentos
-- `notification` - Notificacoes
+- `notification` - Notificações
 - `infra` - Infraestrutura
 
 ### Exemplos de commits
@@ -153,11 +153,11 @@ git commit -m "feat: stuff"
 # Muito longo (> 72 chars)
 git commit -m "feat(user): implement the complete user management system with registration, login, password reset and email notifications"
 
-# Varias mudancas nao relacionadas
+# Varias mudanças nao relacionadas
 git commit -m "feat: add login + fix email + update docs"
 ```
 
-### Ferramentas de validacao
+### Ferramentas de validação
 
 #### Commitlint
 
@@ -195,10 +195,10 @@ npx --no-install commitlint --edit "$1"
 
 **Tipos:**
 - `feature/` - Nova funcionalidade
-- `fix/` - Correcao de bug
+- `fix/` - Correção de bug
 - `refactor/` - Refactoring
-- `docs/` - Documentacao
-- `chore/` - Manutencao
+- `docs/` - Documentação
+- `chore/` - Manutenção
 
 ### Exemplos
 
@@ -218,7 +218,7 @@ bug-fix
 feature123
 ```
 
-### Criacao de branch
+### Criação de branch
 
 ```bash
 # Sempre partir de main atualizada
@@ -237,10 +237,10 @@ git push -u origin feature/add-user-registration
 
 ### Tempo de vida
 
-- **Maximo 3 dias** de desenvolvimento
+- **Máximo 3 dias** de desenvolvimento
 - Se > 3 dias -> **dividir** em varias PRs
 - Merge assim que funcional (mesmo se incompleto)
-- Utilizar **feature flags** se necessario
+- Utilizar **feature flags** se necessário
 
 ---
 
@@ -249,55 +249,55 @@ git push -u origin feature/add-user-registration
 ### Template PR
 
 ```markdown
-## Descricao
+## Descrição
 
 <!-- Descreva as mudancas desta PR -->
 
 Closes #[numero_issue]
 
-## Tipo de mudanca
+## Tipo de mudança
 
 - [ ] Nova funcionalidade (feat)
-- [ ] Correcao de bug (fix)
-- [ ] Documentacao (docs)
+- [ ] Correção de bug (fix)
+- [ ] Documentação (docs)
 - [ ] Refactoring (refactor)
 - [ ] Desempenho (perf)
 - [ ] Testes (test)
 
 ## Checklist
 
-### Codigo
+### Código
 
-- [ ] O codigo segue os padroes do projeto
-- [ ] Realizei uma auto-review do meu codigo
+- [ ] O código segue os padrões do projeto
+- [ ] Realizei uma auto-review do meu código
 - [ ] Comentei as partes complexas
 - [ ] Linter passa sem erros
 - [ ] Formatter aplicado
 
 ### Testes
 
-- [ ] Testes unitarios adicionados/atualizados
-- [ ] Testes de integracao se necessario
-- [ ] Cobertura de codigo >= 80%
+- [ ] Testes unitários adicionados/atualizados
+- [ ] Testes de integração se necessário
+- [ ] Cobertura de código >= 80%
 - [ ] Todos os testes passam
 
-### Documentacao
+### Documentação
 
-- [ ] README atualizado se necessario
-- [ ] Documentacao API atualizada
+- [ ] README atualizado se necessário
+- [ ] Documentação API atualizada
 - [ ] CHANGELOG.md atualizado
 
 ### Arquitetura
 
-- [ ] Principios SOLID aplicados
-- [ ] DRY respeitado (sem duplicacao)
-- [ ] YAGNI respeitado (sem codigo desnecessario)
+- [ ] Princípios SOLID aplicados
+- [ ] DRY respeitado (sem duplicação)
+- [ ] YAGNI respeitado (sem código desnecessário)
 
-### Seguranca
+### Segurança
 
-- [ ] Sem dados sensiveis em texto plano
-- [ ] Validacao dos inputs
-- [ ] Sem segredos no codigo
+- [ ] Sem dados sensíveis em texto plano
+- [ ] Validação dos inputs
+- [ ] Sem segredos no código
 
 ## Screenshots
 
@@ -310,15 +310,15 @@ Closes #[numero_issue]
 
 ### Labels
 
-| Label | Utilizacao |
+| Label | Utilização |
 |-------|------------|
 | `enhancement` | Nova funcionalidade |
-| `bug` | Correcao de bug |
-| `documentation` | Apenas documentacao |
+| `bug` | Correção de bug |
+| `documentation` | Apenas documentação |
 | `refactoring` | Refactoring |
 | `performance` | Melhoria de desempenho |
-| `security` | Seguranca |
-| `breaking-change` | Mudanca quebrando compatibilidade |
+| `security` | Segurança |
+| `breaking-change` | Mudança quebrando compatibilidade |
 | `needs-review` | Em espera de review |
 | `work-in-progress` | WIP |
 | `ready-to-merge` | Pronto para merge |
@@ -330,16 +330,16 @@ Closes #[numero_issue]
 ### Checklist do Revisor
 
 #### Arquitetura
-- [ ] Principios SOLID respeitados
+- [ ] Princípios SOLID respeitados
 - [ ] Camadas bem separadas
-- [ ] Sem dependencias invertidas
+- [ ] Sem dependências invertidas
 
-#### Qualidade de Codigo
+#### Qualidade de Código
 - [ ] KISS / DRY / YAGNI aplicados
 - [ ] Nomenclatura explicita
-- [ ] Sem duplicacao de codigo
-- [ ] Complexidade aceitavel (< 10)
-- [ ] Metodos curtos (< 20 linhas)
+- [ ] Sem duplicação de código
+- [ ] Complexidade aceitável (< 10)
+- [ ] Métodos curtos (< 20 linhas)
 
 #### Testes
 - [ ] Testes para a logica de negocio
@@ -347,20 +347,20 @@ Closes #[numero_issue]
 - [ ] Todos os testes passam
 - [ ] Sem testes comentados
 
-#### Seguranca
-- [ ] Sem segredos no codigo
-- [ ] Validacao dos inputs
-- [ ] Protecao XSS/CSRF
+#### Segurança
+- [ ] Sem segredos no código
+- [ ] Validação dos inputs
+- [ ] Proteção XSS/CSRF
 
 #### Desempenho
 - [ ] Sem N+1 queries
-- [ ] Indices apropriados
-- [ ] Paginacao se necessario
+- [ ] Índices apropriados
+- [ ] Paginação se necessário
 
 ### Processo de review
 
 1. **Auto-review** (autor)
-   - Reler seu proprio codigo
+   - Reler seu próprio código
    - Verificar a checklist PR
    - Testar manualmente
 
@@ -370,27 +370,27 @@ Closes #[numero_issue]
    - Testes
 
 3. **Segunda passada** (revisor)
-   - Detalhes de implementacao
+   - Detalhes de implementação
    - Nomenclatura
-   - Otimizacoes
+   - Otimizações
 
-4. **Comentarios**
+4. **Comentários**
    - Construtivos e respeitosos
-   - Sugerir solucoes
+   - Sugerir soluções
    - Explicar o "por que"
 
-5. **Aprovacao**
+5. **Aprovação**
    - Approve -> Pronto para merge
-   - Comment -> Sugestoes nao bloqueantes
-   - Request changes -> Correcoes necessarias
+   - Comment -> Sugestões nao bloqueantes
+   - Request changes -> Correções necessárias
 
-### Exemplos de comentarios
+### Exemplos de comentários
 
 #### BOM (construtivo)
 
 ```
-Sugestao: Este metodo faz varias coisas (calculo + validacao).
-O que voce acha de dividi-lo em dois metodos distintos para respeitar SRP?
+Sugestão: Este método faz varias coisas (calculo + validação).
+O que você acha de dividi-lo em dois métodos distintos para respeitar SRP?
 
 Exemplo:
 - validate(data)
@@ -400,7 +400,7 @@ Exemplo:
 #### RUIM (nao construtivo)
 
 ```
-Este codigo e pessimo, precisa refazer tudo.
+Este código e pessimo, precisa refazer tudo.
 ```
 
 ---
@@ -429,12 +429,12 @@ git diff main...HEAD
 ### Durante a review
 
 ```bash
-# Aplicar as sugestoes do revisor
+# Aplicar as sugestões do revisor
 git add .
 git commit -m "fix: apply code review suggestions"
 git push
 
-# Rebase se necessario
+# Rebase se necessário
 git fetch origin
 git rebase origin/main
 git push --force-with-lease
@@ -473,7 +473,7 @@ git checkout -b feature/add-payment-integration
 git add tests/
 git commit -m "test(payment): add integration tests"
 
-# 3. Implementacao (GREEN)
+# 3. Implementação (GREEN)
 git add src/
 git commit -m "feat(payment): add Stripe gateway"
 
@@ -481,7 +481,7 @@ git commit -m "feat(payment): add Stripe gateway"
 git add src/
 git commit -m "refactor(payment): extract gateway interface"
 
-# 5. Documentacao
+# 5. Documentação
 git add docs/
 git commit -m "docs(payment): document payment flow"
 
@@ -489,7 +489,7 @@ git commit -m "docs(payment): document payment flow"
 git push -u origin feature/add-payment-integration
 gh pr create --fill
 
-# 7. Review + correcoes
+# 7. Review + correções
 git add .
 git commit -m "fix: apply review suggestions"
 git push
@@ -523,7 +523,7 @@ Fixes #789"
 git push -u origin fix/critical-auth-bug
 gh pr create --fill --label "bug,urgent"
 
-# 4. Review rapida + merge
+# 4. Review rápida + merge
 
 # 5. Limpeza
 git checkout main
@@ -542,6 +542,6 @@ git branch -d fix/critical-auth-bug
 
 ---
 
-**Data da ultima atualizacao:** 2025-01
-**Versao:** 1.0.0
+**Data da ultima atualização:** 2025-01
+**Versão:** 1.0.0
 **Autor:** The Bearded Bear

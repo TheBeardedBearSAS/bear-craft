@@ -60,7 +60,7 @@ Um **Architecture Decision Record** (ADR) é um documento que captura uma decis�
 - **Trade-offs significativos** entre várias opções viáveis
 - **Restrição** regulatória/segurança/performance impondo uma escolha
 - **Pergunta recorrente** em code review necessitando resposta oficial
-- **Mudança de paradigma** (ex: sync → async, monolito → microserviços)
+- **Mudança de paradigma** (ex: sync → async, monólito → microserviços)
 - **Escolha de tecnologia** importante (framework, biblioteca, infraestrutura)
 - **Padrão arquitetural** novo para a equipe
 

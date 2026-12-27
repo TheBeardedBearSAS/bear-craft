@@ -29,7 +29,7 @@ Security is an **absolute priority**. This document covers general security prin
 ### A01: Broken Access Control (includes SSRF)
 
 **Risks:**
-- Access to resources without verification
+- Access to resources without vérification
 - Predictable URLs (/admin, /user/123/edit)
 - ID manipulation in URLs
 

@@ -1,8 +1,8 @@
-# Patrones DDD - Atoll Tourisme
+# Patrones DDD
 
 ## Descripción General
 
-Este documento detalla los **patrones Domain-Driven Design** obligatorios para el proyecto Atoll Tourisme.
+Este documento detalla los **patrones Domain-Driven Design** obligatorios para el proyecto.
 
 > **Referencias:**
 > - `02-architecture-clean-ddd.md` - Arquitectura global
@@ -382,7 +382,7 @@ class Reservation // Aggregate Root separado
 - ✅ Comparable por ID
 - ✅ Ciclo de vida
 
-**Ejemplos Atoll Tourisme:**
+**Ejemplos Acme Travel:**
 - `Reservation` (ID único)
 - `Participant` (ID único)
 - `Sejour` (ID único)
@@ -423,7 +423,7 @@ final class Reservation
 - ✅ Sin identidad
 - ✅ Reemplazable
 
-**Ejemplos Atoll Tourisme:**
+**Ejemplos Acme Travel:**
 - `Money` (monto)
 - `Email` (dirección email)
 - `DateRange` (período)

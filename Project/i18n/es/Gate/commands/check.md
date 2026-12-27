@@ -67,7 +67,7 @@ Score: 90/100 (90%)
 ✅ PRD GATE PASSED — Next: /bear-workflow:design
 ```
 
-En caso de fallo, sugerir un ejemplo por cada carencia (p. ej. objetivo «Reduce checkout time by 30%», KPI «Conversion rate > 5%», riesgo «API rate limits; Mitigation: caching»). El gate también se verifica antes de `/bear-workflow:design` y en la transición del workflow BMAD.
+En caso de fallo, sugerir un ejemplo por cada carencia (p. ej. objetivo «Reduce checkout time by 30%», KPI «Conversión rate > 5%», riesgo «API rate limits; Mitigation: caching»). El gate también se verifica antes de `/bear-workflow:design` y en la transición del workflow BMAD.
 
 ## spec
 

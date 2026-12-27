@@ -1,16 +1,16 @@
-# Template: Test Unitaire (PHPUnit)
+# Template: Teste Unitário (PHPUnit)
 
-> **Pattern TDD** - Tests unitaires pour valider la logique métier en isolation
-> Reference: `.claude/references/symfony/testing.md`
+> **Padrão TDD** - Testes unitários para validar a lógica de negócio de forma isolada
+> Referência: `.claude/references/symfony/testing.md`
 
-## Qu'est-ce qu'un test unitaire ?
+## O que é um teste unitário?
 
-Un test unitaire:
-- ✅ **Teste une unité isolée** (classe, méthode)
-- ✅ **Rapide** (< 10ms par test)
-- ✅ **Pas de dépendances externes** (BDD, filesystem, HTTP)
-- ✅ **Utilise des mocks** pour les dépendances
-- ✅ **Pattern AAA** (Arrange, Act, Assert)
+Um teste unitário:
+- ✅ **Testa uma unidade isolada** (classe, método)
+- ✅ **É rápido** (< 10ms por teste)
+- ✅ **Não tem dependências externas** (base de dados, filesystem, HTTP)
+- ✅ **Utiliza mocks** para as dependências
+- ✅ **Segue o padrão AAA** (Arrange, Act, Assert)
 
 ---
 
@@ -32,12 +32,12 @@ use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
- * Tests unitaires: [ClassToTest]
+ * Testes unitários: [ClassToTest]
  *
- * Ce qui est testé:
- * - [Comportement 1]
- * - [Comportement 2]
- * - [Cas limites]
+ * O que é testado:
+ * - [Comportamento 1]
+ * - [Comportamento 2]
+ * - [Casos limite]
  */
 #[CoversClass(\App\[Namespace]\[ClassToTest]::class)]
 class [ClassToTest]Test extends TestCase
@@ -46,37 +46,37 @@ class [ClassToTest]Test extends TestCase
     private [Dependency]|MockObject $dependencyMock;
 
     /**
-     * Setup exécuté avant chaque test
+     * Setup executado antes de cada teste
      */
     protected function setUp(): void
     {
-        // Créer les mocks
+        // Criar os mocks
         $this->dependencyMock = $this->createMock([Dependency]::class);
 
-        // Créer le SUT (System Under Test)
+        // Criar o SUT (System Under Test)
         $this->sut = new [ClassToTest]($this->dependencyMock);
     }
 
     /**
-     * Cleanup après chaque test (optionnel)
+     * Limpeza após cada teste (opcional)
      */
     protected function tearDown(): void
     {
-        // Libérer les ressources si nécessaire
+        // Libertar os recursos, se necessário
     }
 
     /**
-     * Convention de nommage: it_[comportement_attendu]_when_[condition]
+     * Convenção de nomes: it_[comportamento_esperado]_when_[condição]
      */
     #[Test]
-    public function it_[comportement]_when_[condition](): void
+    public function it_[comportamento]_when_[condicao](): void
     {
         // ========================================
-        // ARRANGE - Préparation des données
+        // ARRANGE - Preparação dos dados
         // ========================================
-        $input = 'valeur de test';
+        $input = 'valor de teste';
 
-        // Configuration du mock
+        // Configuração do mock
         $this->dependencyMock
             ->expects($this->once())
             ->method('someMethod')
@@ -84,12 +84,12 @@ class [ClassToTest]Test extends TestCase
             ->willReturn('mocked result');
 
         // ========================================
-        // ACT - Exécution de l'action
+        // ACT - Execução da ação
         // ========================================
         $result = $this->sut->methodToTest($input);
 
         // ========================================
-        // ASSERT - Vérification du résultat
+        // ASSERT - Verificação do resultado
         // ========================================
         $this->assertEquals('expected result', $result);
     }
@@ -107,7 +107,7 @@ class [ClassToTest]Test extends TestCase
     }
 
     /**
-     * Data Provider pour tests paramétrés
+     * Data provider para testes parametrizados
      *
      * @return array<string, array{0: mixed, 1: string}>
      */
@@ -124,7 +124,7 @@ class [ClassToTest]Test extends TestCase
 
 ---
 
-## Example 1: Test d'un Value Object (Money)
+## Exemplo 1: Teste de um Value Object (Money)
 
 ```php
 <?php
@@ -140,7 +140,7 @@ use App\Domain\ValueObject\Money;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Tests unitaires: Money Value Object
+ * Testes unitários: Money Value Object
  */
 #[CoversClass(\App\Domain\ValueObject\Money::class)]
 class MoneyTest extends TestCase
@@ -215,7 +215,7 @@ class MoneyTest extends TestCase
         $basePrice = Money::fromEuros(1000.00);
 
         // ACT
-        $withTax = $basePrice->multiply(1.20); // +20% TVA
+        $withTax = $basePrice->multiply(1.20); // +20% de IVA
 
         // ASSERT
         $this->assertEquals(1200.00, $withTax->toEuros());
@@ -263,7 +263,7 @@ class MoneyTest extends TestCase
     {
         // ASSERT
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Le montant ne peut pas être négatif');
+        $this->expectExceptionMessage('O montante não pode ser negativo');
 
         // ACT
         Money::fromCents(-100);
@@ -274,10 +274,10 @@ class MoneyTest extends TestCase
     {
         // ASSERT
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Le montant dépasse la limite');
+        $this->expectExceptionMessage('O montante excede o limite');
 
         // ACT
-        Money::fromCents(100000000); // > 999 999,99 EUR
+        Money::fromCents(100000000); // > 999.999,99 EUR
     }
 
     #[Test]
@@ -309,7 +309,7 @@ class MoneyTest extends TestCase
 
 ---
 
-## Example 2: Test d'un Service (avec mocks)
+## Exemplo 2: Teste de um serviço (com mocks)
 
 ```php
 <?php
@@ -335,7 +335,7 @@ use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
- * Tests unitaires: ReservationService
+ * Testes unitários: ReservationService
  */
 #[CoversClass(\App\Application\Service\ReservationService::class)]
 class ReservationServiceTest extends TestCase
@@ -349,14 +349,14 @@ class ReservationServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        // Créer tous les mocks
+        // Criar todos os mocks
         $this->reservationRepositoryMock = $this->createMock(ReservationRepositoryInterface::class);
         $this->sejourRepositoryMock = $this->createMock(SejourRepositoryInterface::class);
         $this->mailerMock = $this->createMock(ReservationMailer::class);
         $this->entityManagerMock = $this->createMock(EntityManagerInterface::class);
         $this->loggerMock = $this->createMock(LoggerInterface::class);
 
-        // Créer le service avec les mocks
+        // Criar o serviço com os mocks
         $this->service = new ReservationService(
             $this->reservationRepositoryMock,
             $this->sejourRepositoryMock,
@@ -380,7 +380,7 @@ class ReservationServiceTest extends TestCase
             ],
         ];
 
-        // Configuration des mocks
+        // Configuração dos mocks
         $this->sejourRepositoryMock
             ->expects($this->once())
             ->method('find')
@@ -411,7 +411,7 @@ class ReservationServiceTest extends TestCase
             ->expects($this->once())
             ->method('info')
             ->with(
-                'Réservation créée avec succès',
+                'Reserva criada com sucesso',
                 $this->arrayHasKey('reservation_id')
             );
 
@@ -443,7 +443,7 @@ class ReservationServiceTest extends TestCase
 
         // ASSERT
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Séjour non trouvé');
+        $this->expectExceptionMessage('Estadia não encontrada');
 
         // ACT
         $this->service->createReservation($data);
@@ -454,7 +454,7 @@ class ReservationServiceTest extends TestCase
     {
         // ARRANGE
         $sejourComplet = $this->createSejour('Martinique', 10);
-        $sejourComplet->setPlacesRestantes(0); // Complet !
+        $sejourComplet->setPlacesRestantes(0); // Lotada!
 
         $data = [
             'sejour_id' => 1,
@@ -500,7 +500,7 @@ class ReservationServiceTest extends TestCase
             ->expects($this->once())
             ->method('beginTransaction');
 
-        // Simuler une erreur lors de la sauvegarde
+        // Simular um erro ao guardar
         $this->reservationRepositoryMock
             ->method('save')
             ->willThrowException(new \RuntimeException('Database error'));
@@ -512,7 +512,7 @@ class ReservationServiceTest extends TestCase
         $this->loggerMock
             ->expects($this->once())
             ->method('error')
-            ->with('Erreur création réservation', $this->anything());
+            ->with('Erro na criação da reserva', $this->anything());
 
         // ASSERT
         $this->expectException(\RuntimeException::class);
@@ -554,15 +554,15 @@ class ReservationServiceTest extends TestCase
         return [
             'empty nom' => [
                 ['nom' => '', 'prenom' => 'Jean', 'date_naissance' => '1990-01-15'],
-                'Nom et prénom obligatoires',
+                'Apelido e nome próprio obrigatórios',
             ],
             'empty prenom' => [
                 ['nom' => 'Dupont', 'prenom' => '', 'date_naissance' => '1990-01-15'],
-                'Nom et prénom obligatoires',
+                'Apelido e nome próprio obrigatórios',
             ],
             'underage participant' => [
                 ['nom' => 'Dupont', 'prenom' => 'Enfant', 'date_naissance' => '2020-01-15'],
-                'Participant doit être majeur',
+                'O participante deve ser maior de idade',
             ],
         ];
     }
@@ -586,10 +586,10 @@ class ReservationServiceTest extends TestCase
 
 ---
 
-## Assertions courantes PHPUnit
+## Asserções comuns do PHPUnit
 
 ```php
-// Égalité
+// Igualdade
 $this->assertEquals($expected, $actual);
 $this->assertSame($expected, $actual); // Strict (===)
 $this->assertNotEquals($expected, $actual);
@@ -607,7 +607,7 @@ $this->assertNotNull($value);
 $this->assertEmpty($array);
 $this->assertNotEmpty($array);
 
-// Booléens
+// Booleanos
 $this->assertTrue($condition);
 $this->assertFalse($condition);
 
@@ -628,7 +628,7 @@ $this->expectException(ExceptionClass::class);
 $this->expectExceptionMessage('Expected message');
 $this->expectExceptionCode(500);
 
-// Floats (avec delta)
+// Floats (com delta)
 $this->assertEqualsWithDelta(1.5, 1.51, 0.1);
 
 // Objects
@@ -637,22 +637,22 @@ $this->assertObjectHasProperty('property', $object);
 
 ---
 
-## Mocking avec PHPUnit
+## Mocking com PHPUnit
 
 ```php
-// Créer un mock
+// Criar um mock
 $mock = $this->createMock(MyInterface::class);
 
-// Stub (retour de valeur)
+// Stub (valor de retorno)
 $mock->method('getValue')->willReturn(42);
 
-// Expectation (vérification d'appel)
+// Expectation (verificação de chamada)
 $mock->expects($this->once())
      ->method('save')
      ->with($this->equalTo($expectedArg))
      ->willReturn(true);
 
-// Multiples retours
+// Vários retornos
 $mock->method('getNext')
      ->willReturnOnConsecutiveCalls(1, 2, 3);
 
@@ -665,24 +665,24 @@ $mock->method('calculate')
      ->willReturnCallback(fn($x) => $x * 2);
 
 // Matchers
-$this->once()           // Appelé exactement 1 fois
-$this->never()          // Jamais appelé
-$this->exactly(3)       // Appelé exactement 3 fois
-$this->atLeastOnce()    // Au moins 1 fois
-$this->any()            // N'importe combien de fois
+$this->once()           // Chamado exatamente 1 vez
+$this->never()          // Nunca chamado
+$this->exactly(3)       // Chamado exatamente 3 vezes
+$this->atLeastOnce()    // Pelo menos 1 vez
+$this->any()            // Qualquer número de vezes
 ```
 
 ---
 
-## Bonnes pratiques
+## Boas práticas
 
 ### ✅ DO
 
 ```php
-// Nom de test expressif
+// Nome de teste expressivo
 public function it_confirms_reservation_when_payment_received(): void
 
-// Pattern AAA clair
+// Padrão AAA claro
 public function it_calculates_total_price(): void
 {
     // ARRANGE
@@ -695,7 +695,7 @@ public function it_calculates_total_price(): void
     $this->assertEquals(1299.99, $total->toEuros());
 }
 
-// Un seul concept par test
+// Um único conceito por teste
 public function it_adds_participant(): void { /* ... */ }
 public function it_throws_exception_when_sejour_full(): void { /* ... */ }
 ```
@@ -703,33 +703,33 @@ public function it_throws_exception_when_sejour_full(): void { /* ... */ }
 ### ❌ DON'T
 
 ```php
-// Nom vague
+// Nome vago
 public function test1(): void
 
-// Trop de responsabilités
+// Demasiadas responsabilidades
 public function testEverything(): void
 {
-    // Test de 50 lignes qui vérifie 10 choses différentes
+    // Teste de 50 linhas que verifica 10 coisas diferentes
 }
 
-// Dépendances réelles (ce n'est plus unitaire)
+// Dependências reais (já não é unitário)
 public function testWithRealDatabase(): void
 {
-    $em = new EntityManager(...); // ❌ Vrai EntityManager
+    $em = new EntityManager(...); // ❌ EntityManager real
 }
 ```
 
 ---
 
-## Checklist Test Unitaire
+## Checklist Teste Unitário
 
-- [ ] Pattern AAA (Arrange, Act, Assert)
-- [ ] Nom expressif `it_[comportement]_when_[condition]`
-- [ ] Une seule responsabilité par test
-- [ ] Mocks pour toutes les dépendances
-- [ ] Assertions claires et précises
-- [ ] Data providers pour tests paramétrés
-- [ ] Coverage > 80% du code testé
-- [ ] Rapide (< 100ms pour tous les tests unitaires)
-- [ ] Indépendant (pas d'ordre d'exécution)
-- [ ] Documentation PHPDoc si logique complexe
+- [ ] Padrão AAA (Arrange, Act, Assert)
+- [ ] Nome expressivo `it_[comportamento]_when_[condicao]`
+- [ ] Uma única responsabilidade por teste
+- [ ] Mocks para todas as dependências
+- [ ] Asserções claras e precisas
+- [ ] Data providers para testes parametrizados
+- [ ] Cobertura > 80% do código testado
+- [ ] Rápido (< 100ms para todos os testes unitários)
+- [ ] Independente (sem ordem de execução)
+- [ ] Documentação PHPDoc se a lógica for complexa

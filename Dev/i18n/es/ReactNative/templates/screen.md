@@ -7,54 +7,54 @@
 ## Estructura
 
 ```typescript
-// app/{{ROUTE_PATH}}.tsx (or screens/{{SCREEN_NAME}}Screen.tsx if not using Expo Router)
+// app/{{ROUTE_PATH}}.tsx (o screens/{{SCREEN_NAME}}Screen.tsx si no se usa Expo Router)
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 
-// Import components
+// Importar los componentes
 import { Button } from '@/components/ui/Button';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { ErrorMessage } from '@/components/shared/ErrorMessage';
 
-// Import hooks
+// Importar los hooks
 import { use{{FEATURE_NAME}} } from '@/hooks/use{{FEATURE_NAME}}';
 
-// Import types
+// Importar los tipos
 import type { {{TYPE_NAME}} } from '@/types/{{TYPE_NAME}}.types';
 
-// Import styles
+// Importar los estilos
 import { styles } from './{{SCREEN_NAME}}Screen.styles';
 
 /**
- * {{SCREEN_NAME}} Screen
+ * Pantalla {{SCREEN_NAME}}
  *
  * Descripción: {{DESCRIPTION}}
  *
  * @screen
  */
 export default function {{SCREEN_NAME}}Screen() {
-  // 1. Params (if dynamic route)
+  // 1. Parámetros (si la ruta es dinámica)
   const params = useLocalSearchParams<{ id: string }>();
 
   // 2. State
   const [state, setState] = React.useState<StateType>(initialState);
 
-  // 3. Hooks - Data fetching
+  // 3. Hooks - Obtención de datos
   const { data, isLoading, error } = use{{FEATURE_NAME}}();
 
   // 4. Hooks - Effects
   React.useEffect(() => {
-    // Side effects
+    // Efectos secundarios
   }, []);
 
   // 5. Handlers
   const handleAction = () => {
-    // Handle action
+    // Gestionar la acción
   };
 
-  // 6. Early returns
+  // 6. Retornos anticipados
   if (isLoading) {
     return (
       <SafeAreaView style={styles.container}>
@@ -71,7 +71,7 @@ export default function {{SCREEN_NAME}}Screen() {
     );
   }
 
-  // 7. Main render
+  // 7. Renderizado principal
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -91,7 +91,7 @@ export default function {{SCREEN_NAME}}Screen() {
   );
 }
 
-// Optional: Screen options for Expo Router
+// Opcional: opciones de pantalla para Expo Router
 export const options = {
   title: '{{SCREEN_TITLE}}',
   headerShown: true,
@@ -149,7 +149,7 @@ describe('{{SCREEN_NAME}}Screen', () => {
   });
 
   it('handles error state', async () => {
-    // Mock error
+    // Mockear un error
     const { getByText } = await render(<{{SCREEN_NAME}}Screen />);
     await waitFor(() => {
       expect(getByText('Error')).toBeTruthy();

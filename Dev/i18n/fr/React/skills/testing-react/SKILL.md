@@ -5,6 +5,6 @@ description: Stratégie de Tests React. Use when writing tests, reviewing test c
 
 # Stratégie de Tests React
 
-This skill provides guidelines and best practices.
+Cette skill fournit des directives et des bonnes pratiques.
 
-See ../../references/react/testing.md for detailed documentation.
+Voir ../../references/react/testing.md pour la documentation détaillée.

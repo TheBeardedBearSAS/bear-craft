@@ -3,22 +3,22 @@ description: "Equipo de Auditoría Completa - auditoría paralela multitecnolog�
 argument-hint: "[--techs=auto|tech1,tech2] [--max-workers=4] [--engine=subagents|teams]"
 ---
 
-# Equipo de Auditoria Completa - Auditoria Paralela Multi-Tecnologia
+# Equipo de Auditoria Completa - Auditoria Paralela Multi-Tecnología
 
-Orquestar una auditoria completa en paralelo a traves de multiples stacks tecnologicos usando Claude Code Agent Teams (v2.1.32+). Lanza un agente lider (opus) mas N auditores de stack (haiku), uno por stack tecnologico detectado, hasta un maximo configurable.
+Orquestar una auditoria completa en paralelo a través de multiples stacks tecnológicos usando Claude Code Agent Teams (v2.1.32+). Lanza un agente líder (opus) mas N auditores de stack (haiku), uno por stack tecnológico detectado, hasta un máximo configurable.
 
 ## Argumentos
 
 $ARGUMENTS
 
-- `--techs=auto`: Auto-detectar tecnologias (por defecto). O especificar separadas por comas: `--techs=symfony,react`
-- `--max-workers=4`: Maximo de auditores paralelos (por defecto: 4, max: 4)
+- `--techs=auto`: Auto-detectar tecnologías (por defecto). O especificar separadas por comas: `--techs=symfony,react`
+- `--max-workers=4`: Máximo de auditores paralelos (por defecto: 4, max: 4)
 - `--engine=subagents`: Motor de ejecución (por defecto: `subagents`). Opciones: `subagents` (delegación a subagentes mediante la herramienta `Agent`, sin requisitos previos), `teams` (Agent Teams experimental). Ver «Motor de ejecución»
 - `--output-dir=<path>`: Directorio de salida personalizado para resultados de auditoria
-- `--max-cost=<dollars>`: Presupuesto maximo en dolares. Si el costo paralelo estimado supera este umbral, la ejecucion se bloquea con un mensaje OVER BUDGET
-- `--dry-run`: Mostrar composicion del equipo y costo estimado sin ejecutar
+- `--max-cost=<dollars>`: Presupuesto máximo en dólares. Si el costo paralelo estimado supera este umbral, la ejecución se bloquea con un mensaje OVER BUDGET
+- `--dry-run`: Mostrar composición del equipo y costo estimado sin ejecutar
 - `--skip-aggregation`: Emitir resultados por stack sin fusionar
-- `--sequential`: Ejecutar auditorias secuencialmente en lugar de en paralelo (sin overhead de Agent Teams). Util para proyectos de una sola tecnologia o cuando Agent Teams no esta disponible.
+- `--sequential`: Ejecutar auditorias secuencialmente en lugar de en paralelo (sin overhead de Agent Teams). Útil para proyectos de una sola tecnología o cuando Agent Teams no esta disponible.
 
 ## Modo Plan
 
@@ -52,55 +52,55 @@ El proceso siguiente se describe con las primitivas de Agent Teams. Con `--engin
 
 - Claude Code v2.1.32+ con soporte de Agent Teams — solo con `--engine=teams`
 - Variable de entorno `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` configurada — solo con `--engine=teams`
-- Proyecto con 2+ stacks tecnologicos detectados (proyectos de un solo stack deben usar el flag `--sequential`)
+- Proyecto con 2+ stacks tecnológicos detectados (proyectos de un solo stack deben usar el flag `--sequential`)
 - `Tools/AgentTeams/lib/compatibility-check.sh` disponible
 - `Tools/AgentTeams/lib/result-aggregator.sh` disponible
 - `Tools/AgentTeams/lib/cost-estimator.sh` disponible
 
 > ℹ️ Estos scripts se instalan automáticamente con bear-craft (`make install-agentteams` o mediante el instalador). Si faltan, el comando continúa en **modo degradado**: estimación de coste manual y `--ralph-mode` no disponible (no bloqueante).
 
-## Proteccion Fast Mode (Confirmacion Bloqueante)
+## Protección Fast Mode (Confirmación Bloqueante)
 
-**OBLIGATORIO**: Antes de lanzar el equipo, el lider DEBE:
+**OBLIGATORIO**: Antes de lanzar el equipo, el líder DEBE:
 
 1. Detectar si el Fast Mode esta activo (indicador lightning bolt en la terminal)
 2. Si el Fast Mode esta activo:
-   - Mostrar el dashboard comparativo estandar vs fast via `cost-estimator.sh --fast-mode`
+   - Mostrar el dashboard comparativo estándar vs fast via `cost-estimator.sh --fast-mode`
    - **Mostrar una advertencia bloqueante** con los costos comparados:
      ```
      ⚠️  FAST MODE DETECTADO — Costos Opus 2x mas altos!
 
      | Modo     | Input ($/M) | Output ($/M) | Costo estimado esta auditoria |
      |----------|-------------|--------------|-------------------------------|
-     | Estandar | $4.00       | $20.00       | ~$X.XX                        |
+     | Estándar | $4.00       | $20.00       | ~$X.XX                        |
      | Fast     | $8.00       | $40.00       | ~$Y.YY                        |
 
      ¿Desea continuar en Fast Mode? (si/no)
-     Recomendacion: escriba /fast para desactivar antes de continuar.
+     Recomendación: escriba /fast para desactivar antes de continuar.
      ```
-   - **Esperar la confirmacion explicita** del usuario antes de continuar
+   - **Esperar la confirmación explicita** del usuario antes de continuar
    - Si el usuario rechaza, abortar con un mensaje sugiriendo `/fast` para desactivar
 
 ## Cuando usar (vs. Auditoria secuencial)
 
-| Condicion | Usar Team Audit | Usar flag `--sequential` |
+| Condición | Usar Team Audit | Usar flag `--sequential` |
 |-----------|----------------|-------------------------|
-| 1 stack tecnologico | No | Si |
-| 2+ stacks tecnologicos | Si | Tambien valido (mas simple, mas economico) |
-| Tiempo limitado | Si (2-3x mas rapido) | No |
+| 1 stack tecnológico | No | Si |
+| 2+ stacks tecnológicos | Si | También valido (mas simple, mas económico) |
+| Tiempo limitado | Si (2-3x mas rápido) | No |
 | Presupuesto limitado | No (+20-35% overhead de tokens) | Si |
 
-**Punto de equilibrio**: Los beneficios de la paralelizacion aparecen a partir de 2+ stacks. Para un solo stack, el overhead de coordinacion supera el tiempo ahorrado.
+**Punto de equilibrio**: Los beneficios de la paralelización aparecen a partir de 2+ stacks. Para un solo stack, el overhead de coordinación supera el tiempo ahorrado.
 
 ## Proceso
 
-### Paso 1: Deteccion de tecnologias
+### Paso 1: Detección de tecnologías
 
 ```
-Lider de Auditoria (opus)
+Líder de Auditoria (opus)
   |
   v
-Escanear raiz del proyecto para marcadores de tecnologia:
+Escanear raíz del proyecto para marcadores de tecnología:
   composer.json + symfony/*      -> Symfony
   pubspec.yaml + flutter:        -> Flutter
   pyproject.toml / requirements  -> Python
@@ -115,9 +115,9 @@ Escanear raiz del proyecto para marcadores de tecnologia:
 
 Si `--techs=auto`, detectar todas. Si es explicito, validar que los stacks especificados existan.
 
-**Gate de decision**: Si solo se detecta 1 tecnologia, cambiar a modo secuencial via `--sequential` (no se necesita overhead de equipo).
+**Gate de decisión**: Si solo se detecta 1 tecnología, cambiar a modo secuencial via `--sequential` (no se necesita overhead de equipo).
 
-### Paso 2: Verificacion de compatibilidad
+### Paso 2: Verificación de compatibilidad
 
 Antes de lanzar los workers, validar cada agente auditor contra los requisitos del rol:
 
@@ -129,9 +129,9 @@ Tools/AgentTeams/lib/compatibility-check.sh \
   --require-model haiku
 ```
 
-Si algun agente falla la compatibilidad, registrar una advertencia y excluir ese stack de la ejecucion paralela (el lider lo maneja secuencialmente).
+Si algún agente falla la compatibilidad, registrar una advertencia y excluir ese stack de la ejecución paralela (el líder lo maneja secuencialmente).
 
-### Paso 3: Estimacion de costos
+### Paso 3: Estimación de costos
 
 Antes de lanzar el equipo, estimar los costos de tokens:
 
@@ -144,17 +144,17 @@ Tools/AgentTeams/lib/cost-estimator.sh \
   --stacks <detected_count>
 ```
 
-Mostrar el costo estimado al usuario. En modo `--dry-run`, detenerse aqui.
+Mostrar el costo estimado al usuario. En modo `--dry-run`, detenerse aquí.
 
-**Proteccion de presupuesto**: Si se especifica `--max-cost`, verificar que `PAR_COST <= max_cost`. Si el costo estimado supera el presupuesto:
+**Protección de presupuesto**: Si se especifica `--max-cost`, verificar que `PAR_COST <= max_cost`. Si el costo estimado supera el presupuesto:
 - Mostrar `OVER BUDGET: costo estimado $X.XX > presupuesto $Y.YY`
-- Abortar la ejecucion (NO lanzar los workers)
-- Sugerir reducir el numero de stacks o usar `--sequential`
+- Abortar la ejecución (NO lanzar los workers)
+- Sugerir reducir el número de stacks o usar `--sequential`
 
 ### Paso 4: Lanzamiento del equipo (Fan-Out)
 
 ```
-Lider de Auditoria (opus) — coordina via TaskCreate/SendMessage
+Líder de Auditoria (opus) — coordina via TaskCreate/SendMessage
   |
   +-- [Workers paralelos - max 4] ---------+
   |   stack-auditor-1 (haiku): Symfony      |
@@ -164,31 +164,31 @@ Lider de Auditoria (opus) — coordina via TaskCreate/SendMessage
   +-----------------------------------------+
 ```
 
-**Patron de creacion del equipo:**
+**Patrón de creación del equipo:**
 
-1. El lider crea directorios de salida aislados por worker (uno por stack)
-2. El lider crea tareas via `TaskCreate` para cada auditoria de stack:
+1. El líder crea directorios de salida aislados por worker (uno por stack)
+2. El líder crea tareas via `TaskCreate` para cada auditoria de stack:
    - Asunto de la tarea: `Auditar stack <NombreTech>`
-   - Descripcion de la tarea: incluye instrucciones de check-architecture, check-code-quality, check-testing, check-security, check-compliance
+   - Descripción de la tarea: incluye instrucciones de check-architecture, check-code-quality, check-testing, check-security, check-compliance
    - Cada tarea especifica su ruta de salida aislada
 3. Los workers reclaman tareas via `TaskUpdate` (status: in_progress)
 4. Los workers escriben resultados solo en su directorio aislado
 
-**Contexto lean por worker (A4)**: Cada worker solo recibe la referencia tecnologica de su stack. NO cargar el contexto de todas las tecnologias.
+**Contexto lean por worker (A4)**: Cada worker solo recibe la referencia tecnológica de su stack. NO cargar el contexto de todas las tecnologías.
 - Worker Symfony → `@.claude/references/symfony/` unicamente
 - Worker React → `@.claude/references/react/` unicamente
 - Worker Python → `@.claude/references/python/` unicamente
 - etc.
 
-**Plantilla de spawn estructurada (TaskCreate)**: El lider DEBE incluir en cada `TaskCreate`:
+**Plantilla de spawn estructurada (TaskCreate)**: El líder DEBE incluir en cada `TaskCreate`:
 
 ```
 Subject: "Auditar stack <TechName>"
 Description:
   Proyecto: <nombre-del-proyecto>
-  Tecnologia: <tech-name>
+  Tecnología: <tech-name>
   Servicio Docker: <docker-service-name>
-  Directorio raiz: <tech-root-directory>
+  Directorio raíz: <tech-root-directory>
   Referencia: @.claude/references/<tech>/CLAUDE.md
   Checks: [architecture, code-quality, testing, security]
   Formato de salida: result.json en <output-dir>/<tech>/
@@ -203,14 +203,14 @@ activeForm: "Auditoria <TechName>"
 
 **Instrucciones del worker** (por stack):
 
-Cada worker ejecuta las 4 categorias de auditoria secuencialmente dentro de su stack:
+Cada worker ejecuta las 4 categorías de auditoria secuencialmente dentro de su stack:
 
-| Categoria | Puntos | Que verificar |
+| Categoría | Puntos | Que verificar |
 |-----------|--------|---------------|
-| Arquitectura (25pts) | Separacion de capas, direccion de dependencias, convenciones de carpetas, sin acoplamiento de framework |
-| Calidad de codigo (25pts) | Estandares de nomenclatura, linting, type hints, documentacion, complejidad < 10 |
-| Testing (25pts) | Cobertura >= 80%, tests unitarios, tests de integracion, tests E2E, piramide de tests |
-| Seguridad (25pts) | Sin secretos, validacion de entrada, OWASP, cifrado, CVEs de dependencias |
+| Arquitectura (25pts) | Separación de capas, dirección de dependencias, convenciones de carpetas, sin acoplamiento de framework |
+| Calidad de código (25pts) | Estándares de nomenclatura, linting, type hints, documentación, complejidad < 10 |
+| Testing (25pts) | Cobertura >= 80%, tests unitarios, tests de integración, tests E2E, pirámide de tests |
+| Seguridad (25pts) | Sin secretos, validación de entrada, OWASP, cifrado, CVEs de dependencias |
 
 Los workers ejecutan comandos de diagnostico basados en Docker por stack:
 
@@ -250,21 +250,21 @@ Cada worker escribe `result.json` en su directorio de salida aislado:
 }
 ```
 
-**Verbosidad de mensajes de finalizacion (B4)**: Los workers DEBEN limitar sus mensajes de finalizacion a < 50 tokens. Escribir los detalles en el archivo `result.json`, no en el mensaje. Formato: `DONE: <tech> <score>/100 | <findings_count> findings`
+**Verbosidad de mensajes de finalización (B4)**: Los workers DEBEN limitar sus mensajes de finalización a < 50 tokens. Escribir los detalles en el archivo `result.json`, no en el mensaje. Formato: `DONE: <tech> <score>/100 | <findings_count> findings`
 
-### Paso 5: Barrera de sincronizacion
+### Paso 5: Barrera de sincronización
 
-El lider espera a que todas las tareas de los workers alcancen el estado `completed` via sondeo de `TaskList`.
+El líder espera a que todas las tareas de los workers alcancen el estado `completed` via sondeo de `TaskList`.
 
-**Cadencia de sondeo (B5)**: `TaskList` cada 30 segundos. Despues de 3 sondeos consecutivos sin cambio de estado, reducir a 60 segundos. Usar los hooks `TeammateIdle`/`TaskCompleted` (v2.1.33+) para notificacion mas reactiva si estan disponibles.
+**Cadencia de sondeo (B5)**: `TaskList` cada 30 segundos. Después de 3 sondeos consecutivos sin cambio de estado, reducir a 60 segundos. Usar los hooks `TeammateIdle`/`TaskCompleted` (v2.1.33+) para notificación mas reactiva si están disponibles.
 
-Si un worker excede su timeout (5 minutos por stack), el lider lo marca como fallido y continua con resultados parciales.
+Si un worker excede su timeout (5 minutos por stack), el líder lo marca como fallido y continua con resultados parciales.
 
-**Recuperacion de contexto del lider (A6)**: Para mitigar el bug de compactacion de contexto (#23620), el lider DEBE releer `TaskList` cada 5 finalizaciones de workers para refrescar su conocimiento del estado del equipo. Si se detecta un periodo de inactividad prolongado (>3 min sin actualizacion), forzar una relectura completa de `TaskList`.
+**Recuperación de contexto del líder (A6)**: Para mitigar el bug de compactación de contexto (#23620), el líder DEBE releer `TaskList` cada 5 finalizaciones de workers para refrescar su conocimiento del estado del equipo. Si se detecta un periodo de inactividad prolongado (>3 min sin actualización), forzar una relectura completa de `TaskList`.
 
-### Paso 6: Agregacion de resultados
+### Paso 6: Agregación de resultados
 
-El lider ejecuta el agregador de resultados:
+El líder ejecuta el agregador de resultados:
 
 ```bash
 Tools/AgentTeams/lib/result-aggregator.sh \
@@ -275,25 +275,25 @@ Tools/AgentTeams/lib/result-aggregator.sh \
 El agregador:
 - Recopila todos los archivos `result.json` de los directorios aislados
 - Elimina hallazgos duplicados (mismo archivo + mismo mensaje = duplicado)
-- Resuelve conflictos de puntuacion via promedio ponderado
+- Resuelve conflictos de puntuación via promedio ponderado
 - Produce reporte unificado
 
-### Paso 7: Generacion del reporte
+### Paso 7: Generación del reporte
 
-El lider genera el reporte de auditoria multi-tecnologia formateado:
+El líder genera el reporte de auditoria multi-tecnología formateado:
 
 ```
 ================================================================
-AUDITORIA MULTI-TECNOLOGIA (Agent Teams) - Puntuacion global: XX/100
+AUDITORIA MULTI-TECNOLOGIA (Agent Teams) - Puntuación global: XX/100
 ================================================================
 
-Tecnologias detectadas: [lista]
-Tamano del equipo: 1 lider + N workers
-Modo de ejecucion: Paralelo
+Tecnologías detectadas: [lista]
+Tamaño del equipo: 1 líder + N workers
+Modo de ejecución: Paralelo
 Fecha: YYYY-MM-DD
 
 ----------------------------------------------------------------
-SYMFONY - Puntuacion: XX/100
+SYMFONY - Puntuación: XX/100
 ----------------------------------------------------------------
 
 Arquitectura (XX/25)
@@ -301,29 +301,29 @@ Arquitectura (XX/25)
   [PASS] CQRS implementado correctamente
   [WARN] 2 servicios acceden directamente al Repository
 
-Calidad de codigo (XX/25)
+Calidad de código (XX/25)
   [PASS] PHPStan nivel 8 - 0 errores
-  [WARN] 5 metodos > 20 lineas
+  [WARN] 5 métodos > 20 lineas
 
 Testing (XX/25)
   [PASS] Cobertura: 85%
   [WARN] Sin tests E2E Panther
 
 Seguridad (XX/25)
-  [PASS] Sin secretos en el codigo
+  [PASS] Sin secretos en el código
   [WARN] Dependencia con CVE menor
 
 ----------------------------------------------------------------
-REACT - Puntuacion: XX/100
+REACT - Puntuación: XX/100
 ----------------------------------------------------------------
 
-[Misma estructura por tecnologia]
+[Misma estructura por tecnología]
 
 ================================================================
 RESUMEN GLOBAL
 ================================================================
 
-| Tecnologia | Arquitectura | Codigo | Tests | Seguridad | Total |
+| Tecnología | Arquitectura | Código | Tests | Seguridad | Total |
 |------------|-------------|--------|-------|-----------|-------|
 | Symfony    | XX/25       | XX/25  | XX/25 | XX/25     | XX/100|
 | React      | XX/25       | XX/25  | XX/25 | XX/25     | XX/100|
@@ -333,17 +333,17 @@ RESUMEN GLOBAL
 TOP 5 ACCIONES PRIORITARIAS
 ================================================================
 
-1. [CRITICO] Descripcion de la accion
+1. [CRÍTICO] Descripción de la acción
    -> Impacto: +X puntos | Esfuerzo: Bajo/Medio/Alto
 
-2. [ALTO] Descripcion de la accion
+2. [ALTO] Descripción de la acción
    -> Impacto: +X puntos | Esfuerzo: Bajo/Medio/Alto
 
 ================================================================
-METRICAS DE EJECUCION
+MÉTRICAS DE EJECUCIÓN
 ================================================================
 
-| Metrica | Valor |
+| Métrica | Valor |
 |---------|-------|
 | Tiempo total | Xs (vs ~Ys secuencial) |
 | Aceleracion | ~X.Xx |
@@ -356,50 +356,50 @@ METRICAS DE EJECUCION
 
 ### Paso 8: Limpieza
 
-El lider envia `shutdown_request` a todos los workers y limpia los directorios de salida aislados (a menos que se especifique `--keep-artifacts`).
+El líder envía `shutdown_request` a todos los workers y limpia los directorios de salida aislados (a menos que se especifique `--keep-artifacts`).
 
-## Reglas de puntuacion
+## Reglas de puntuación
 
-Reglas de puntuacion:
+Reglas de puntuación:
 
-| Violacion | Puntos perdidos |
+| Violación | Puntos perdidos |
 |-----------|-----------------|
-| Patron de arquitectura violado | -5 |
+| Patrón de arquitectura violado | -5 |
 | Acoplamiento framework/dominio | -3 |
-| Error critico de linting | -2 |
+| Error crítico de linting | -2 |
 | Advertencia de linting | -1 |
-| Metodo > 30 lineas | -1 |
+| Método > 30 lineas | -1 |
 | Cobertura < 80% | -5 |
 | Sin tests unitarios de dominio | -5 |
-| Secreto en el codigo | -10 |
-| Vulnerabilidad CVE critica | -10 |
+| Secreto en el código | -10 |
+| Vulnerabilidad CVE crítica | -10 |
 | Vulnerabilidad CVE alta | -5 |
 
 ## Expectativas de rendimiento
 
-| Stacks | Estimacion secuencial | Estimacion equipo | Aceleracion | Overhead de tokens |
+| Stacks | Estimación secuencial | Estimación equipo | Aceleración | Overhead de tokens |
 |--------|-----------------------|------------------:|-------------|-------------------|
 | 2 | ~4 min | ~2.5 min | ~1.6x | +20% |
 | 3 | ~6 min | ~3 min | ~2x | +25% |
 | 4 | ~8 min | ~3.5 min | ~2.3x | +30% |
 | 5+ | ~10+ min | ~4 min | ~2.5x | +35% |
 
-**Nota**: Estas son estimaciones realistas que consideran el overhead de coordinacion (lanzamiento de agente ~5-10s, asignacion de tareas, agregacion de resultados). No esperar aceleracion lineal.
+**Nota**: Estas son estimaciones realistas que consideran el overhead de coordinación (lanzamiento de agente ~5-10s, asignación de tareas, agregación de resultados). No esperar aceleración lineal.
 
 ## Manejo de errores
 
-| Error | Recuperacion |
+| Error | Recuperación |
 |-------|-------------|
-| Timeout del worker (>5min) | El lider marca como fallido, continua con resultados parciales |
-| Crash del worker | El lider registra el error, excluye el stack del reporte |
-| Docker no disponible | El worker reporta error, el lider recurre a analisis solo de codigo fuente |
-| Sin tecnologias detectadas | Abortar con mensaje claro |
-| Una sola tecnologia | Cambiar a modo `--sequential` |
-| Falla la verificacion de compatibilidad | Excluir stack del paralelo, el lider lo maneja secuencialmente |
+| Timeout del worker (>5min) | El líder marca como fallido, continua con resultados parciales |
+| Crash del worker | El líder registra el error, excluye el stack del reporte |
+| Docker no disponible | El worker reporta error, el líder recurre a análisis solo de código fuente |
+| Sin tecnologías detectadas | Abortar con mensaje claro |
+| Una sola tecnología | Cambiar a modo `--sequential` |
+| Falla la verificación de compatibilidad | Excluir stack del paralelo, el líder lo maneja secuencialmente |
 
 ## Limitaciones
 
-- Maximo 4 workers paralelos (el overhead de coordinacion domina mas alla de esto)
-- El costo de tokens es ~20-35% mayor que secuencial debido a la duplicacion de contexto por worker
+- Máximo 4 workers paralelos (el overhead de coordinación domina mas allá de esto)
+- El costo de tokens es ~20-35% mayor que secuencial debido a la duplicación de contexto por worker
 - Requiere Agent Teams Research Preview (la API puede cambiar)
 - Cada worker carga el contexto del proyecto independientemente (~10-20K tokens de overhead cada uno)

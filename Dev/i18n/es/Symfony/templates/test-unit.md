@@ -66,7 +66,7 @@ class [ClassToTest]Test extends TestCase
     }
 
     /**
-     * Convención de nombres: it_[comportamiento_esperado]_when_[condicion]
+     * Convención de nombres: it_[comportamiento_esperado]_when_[condición]
      */
     #[Test]
     public function it_[comportamiento]_when_[condicion](): void
@@ -263,7 +263,7 @@ class MoneyTest extends TestCase
     {
         // ASSERT
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Le montant ne peut pas être négatif');
+        $this->expectExceptionMessage('El importe no puede ser negativo');
 
         // ACT
         Money::fromCents(-100);
@@ -274,7 +274,7 @@ class MoneyTest extends TestCase
     {
         // ASSERT
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Le montant dépasse la limite');
+        $this->expectExceptionMessage('El importe supera el límite');
 
         // ACT
         Money::fromCents(100000000); // > 999 999,99 EUR
@@ -411,7 +411,7 @@ class ReservationServiceTest extends TestCase
             ->expects($this->once())
             ->method('info')
             ->with(
-                'Réservation créée avec succès',
+                'Reserva creada correctamente',
                 $this->arrayHasKey('reservation_id')
             );
 
@@ -443,7 +443,7 @@ class ReservationServiceTest extends TestCase
 
         // ASSERT
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Séjour non trouvé');
+        $this->expectExceptionMessage('Estancia no encontrada');
 
         // ACT
         $this->service->createReservation($data);
@@ -512,7 +512,7 @@ class ReservationServiceTest extends TestCase
         $this->loggerMock
             ->expects($this->once())
             ->method('error')
-            ->with('Erreur création réservation', $this->anything());
+            ->with('Error al crear la reserva', $this->anything());
 
         // ASSERT
         $this->expectException(\RuntimeException::class);
@@ -554,15 +554,15 @@ class ReservationServiceTest extends TestCase
         return [
             'apellido vacío' => [
                 ['nom' => '', 'prenom' => 'Jean', 'date_naissance' => '1990-01-15'],
-                'Nom et prénom obligatoires',
+                'Apellido y nombre obligatorios',
             ],
             'nombre vacío' => [
                 ['nom' => 'Dupont', 'prenom' => '', 'date_naissance' => '1990-01-15'],
-                'Nom et prénom obligatoires',
+                'Apellido y nombre obligatorios',
             ],
             'participante menor de edad' => [
                 ['nom' => 'Dupont', 'prenom' => 'Niño', 'date_naissance' => '2020-01-15'],
-                'Participant doit être majeur',
+                'El participante debe ser mayor de edad',
             ],
         ];
     }

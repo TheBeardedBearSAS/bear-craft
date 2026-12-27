@@ -1,4 +1,4 @@
-# Summary - React Native Development Rules
+# Résumé - Règles de développement React Native
 
 Récapitulatif complet de tous les fichiers créés pour le développement React Native avec Claude Code.
 
@@ -61,7 +61,7 @@ ReactNative/
 
 #### README.md (6.5 KB)
 - Vue d'ensemble complète
-- Quick start guide
+- Guide de démarrage rapide
 - Structure du projet
 - Usage avec Claude Code
 - Philosophie et workflow
@@ -91,7 +91,7 @@ Template avec placeholders pour:
 - APIs et services
 - Features
 - Contraintes techniques
-- Build & deployment
+- Build et déploiement
 - Équipe
 - Conventions
 
@@ -108,63 +108,63 @@ Template avec placeholders pour:
 #### 02-architecture.md (32 KB)
 Architecture React Native complète:
 - Principes architecturaux (Clean Architecture)
-- Feature-based organization
+- Organisation par feature
 - Structure dossiers détaillée
 - Détail des couches (4 layers)
 - App Router (Expo Router)
-- Components (UI, Smart, Compound)
-- Hooks patterns
+- Composants (UI, Smart, Compound)
+- Patterns de hooks
 - State management multi-niveau
-- Services (API, Storage)
+- Services (API, stockage)
 - Navigation
-- Platform-specific code
-- Native modules
-- Best practices (DI, Repository, Adapter)
+- Code propre à chaque plateforme
+- Modules natifs
+- Bonnes pratiques (DI, Repository, Adapter)
 
 #### 03-coding-standards.md (25 KB)
 Standards TypeScript/React Native:
-- TypeScript strict mode configuration
-- Type annotations
-- Interface vs Type
+- Configuration du mode strict de TypeScript
+- Annotations de types
+- Interface ou Type
 - Generics et Type Guards
-- Utility types
-- Component standards (Functional, Structure)
-- Props destructuring
-- Conditional rendering
-- Event handlers
-- Hooks standards (naming, structure, rules)
-- Dependencies arrays
-- Styling standards (StyleSheet, Organization)
-- Dynamic styles
-- Theme integration
-- Platform-specific patterns
-- Imports organization
-- Error handling
-- Performance (memoization, FlatList)
-- Naming conventions
-- Comments & JSDoc
+- Types utilitaires
+- Standards de composants (fonctionnels, structure)
+- Déstructuration des props
+- Rendu conditionnel
+- Gestionnaires d'événements
+- Standards des hooks (nommage, structure, règles)
+- Tableaux de dépendances
+- Standards de style (StyleSheet, organisation)
+- Styles dynamiques
+- Intégration du thème
+- Patterns propres à chaque plateforme
+- Organisation des imports
+- Gestion des erreurs
+- Performance (mémoïsation, FlatList)
+- Conventions de nommage
+- Commentaires et JSDoc
 
 #### 04-solid-principles.md (27 KB)
 SOLID adapté React Native:
 - **S**RP: Single Responsibility (exemples User Profile)
-- **O**CP: Open/Closed (Button variants, Storage abstraction)
-- **L**SP: Liskov Substitution (Button contracts, List components)
-- **I**SP: Interface Segregation (ArticleCard, Form components)
-- **D**IP: Dependency Inversion (Repository pattern, DI)
+- **O**CP : ouvert/fermé (variantes de Button, abstraction du stockage)
+- **L**SP : substitution de Liskov (contrats de Button, composants de liste)
+- **I**SP : ségrégation des interfaces (ArticleCard, composants de formulaire)
+- **D**IP : inversion des dépendances (pattern Repository, DI)
 - Exemples complets pour chaque principe
 - Bénéfices et anti-patterns
 
 #### 05-kiss-dry-yagni.md (25 KB)
 Principes de simplicité:
 - **KISS**: Keep It Simple
-  - Over-engineering vs Simple solutions
+  - Sur-ingénierie ou solutions simples
   - State management simple
   - Data fetching simple
-  - Conditional rendering
+  - Rendu conditionnel
 - **DRY**: Don't Repeat Yourself
   - Code dupliqué → Code réutilisé
-  - Validation utils
-  - Reusable hooks/components
+  - Utilitaires de validation
+  - Hooks et composants réutilisables
   - Styles centralisés
   - Règle des 3
 - **YAGNI**: You Aren't Gonna Need It
@@ -177,107 +177,107 @@ Principes de simplicité:
 Outils Expo/EAS:
 - Expo CLI (installation, commandes)
 - EAS (Build, Update, Submit)
-- eas.json configuration
-- Metro bundler configuration
-- Development tools (React Native DevTools)
-- VS Code extensions
-- Package management (npm vs yarn)
+- Configuration d'eas.json
+- Configuration du bundler Metro
+- Outils de développement (React Native DevTools)
+- Extensions VS Code
+- Gestion des paquets (npm vs yarn)
 
 #### 07-testing.md (8.5 KB)
 Testing complet:
 - Types de tests (Unit, Component, Integration, E2E)
-- Jest configuration
-- Unit tests (utils, services)
-- Component tests (Testing Library)
-- Testing hooks
+- Configuration de Jest
+- Tests unitaires (utilitaires, services)
+- Tests de composants (Testing Library)
+- Tests des hooks
 - Testing avec React Query
 - E2E avec Detox
-- Test organization
+- Organisation des tests
 - Coverage
 
 #### 08-quality-tools.md (2.2 KB)
 Outils qualité:
-- ESLint configuration
-- Prettier configuration
-- TypeScript strict mode
-- Pre-commit hooks (Husky)
+- Configuration d'ESLint
+- Configuration de Prettier
+- Mode strict de TypeScript
+- Hooks de pre-commit (Husky)
 - lint-staged
 
 #### 09-git-workflow.md (4.5 KB)
-Git & Conventional Commits:
-- Branching strategy
-- Branch naming
+Git et Conventional Commits :
+- Stratégie de branches
+- Nommage des branches
 - Conventional Commits (types, format)
 - Exemples complets
-- Feature development workflow
-- Hotfix process
-- Pull Request template
-- Best practices
+- Workflow de développement d'une fonctionnalité
+- Processus de hotfix
+- Modèle de Pull Request
+- Bonnes pratiques
 - Commandes Git utiles
 
 #### 10-documentation.md (4.4 KB)
 Standards documentation:
-- JSDoc comments
-- Component documentation
-- README structure
+- Commentaires JSDoc
+- Documentation des composants
+- Structure du README
 - Inline comments (quand/comment)
 - ADR (Architecture Decision Records)
-- API documentation
+- Documentation d'API
 - Changelog
 
 #### 11-security.md (16 KB)
 Sécurité mobile complète:
-- **Secure Storage**: SecureStore, MMKV encryption
-- **API Security**: Token management, Interceptors, Certificate pinning
-- **Input Validation**: Zod schemas, Sanitization
-- **Biometric Authentication**: Setup, Implementation
-- **Code Obfuscation**: R8 (Android)
-- **Environment Variables**: .env, EAS Secrets
-- **Network Security**: HTTPS, Timeout
-- **Screen Security**: Screenshot prevention
-- **Deep Link Security**: Validation
-- **Security Checklist** (Development, Pre-Production, Post-Production)
-- **Common Vulnerabilities** (XSS, SQL Injection, MITM)
+- **Stockage sécurisé** : SecureStore, chiffrement MMKV
+- **Sécurité des API** : gestion des jetons, intercepteurs, certificate pinning
+- **Validation des entrées** : schémas Zod, assainissement
+- **Authentification biométrique** : installation, implémentation
+- **Obfuscation du code** : R8 (Android)
+- **Variables d'environnement** : .env, EAS Secrets
+- **Sécurité réseau** : HTTPS, délai d'expiration
+- **Sécurité de l'écran** : blocage des captures
+- **Sécurité des deep links** : validation
+- **Checklist de sécurité** (développement, préproduction, après mise en production)
+- **Vulnérabilités courantes** (XSS, injection SQL, MITM)
 
 #### 12-performance.md (15 KB)
-Performance optimizations:
+Optimisations de performance :
 - **Hermes Engine**: Configuration, Bénéfices
-- **FlatList Optimization**: Props, Memoization, getItemLayout
-- **Image Optimization**: expo-image, Resizing, Lazy loading
-- **Memoization**: React.memo, useMemo, useCallback
-- **Animations Performance**: Native driver, Reanimated, LayoutAnimation
-- **Bundle Size**: Analyze, Code splitting, Remove unused
-- **Network Performance**: Batching, Caching, Pagination
+- **Optimisation de FlatList** : props, mémoïsation, getItemLayout
+- **Optimisation des images** : expo-image, redimensionnement, lazy loading
+- **Mémoïsation** : React.memo, useMemo, useCallback
+- **Performances des animations** : native driver, Reanimated, LayoutAnimation
+- **Taille du bundle** : analyse, découpage du code, suppression de l'inutilisé
+- **Performances réseau** : regroupement, cache, pagination
 - **JavaScript Performance**: Éviter inline, Debounce
-- **Memory Management**: Cleanup, Cancel async
-- **Profiling Tools**: React DevTools, Performance Monitor
-- **Performance Checklist**
-- **Metrics** (Target: 60 FPS, < 3s startup, etc.)
+- **Gestion de la mémoire** : nettoyage, annulation de l'asynchrone
+- **Outils de profiling** : React DevTools, Performance Monitor
+- **Checklist de performance**
+- **Métriques** (objectifs : 60 FPS, démarrage < 3 s, etc.)
 
 #### 13-state-management.md (13 KB)
 State management multi-niveau:
-- **React Query**: Setup, Queries, Mutations, Optimistic updates, Infinite queries
-- **Zustand**: Basic store, Persistent (MMKV), Selectors, Slices
-- **MMKV**: Fast storage, Encrypted storage
+- **React Query** : installation, requêtes, mutations, mises à jour optimistes, requêtes infinies
+- **Zustand** : store de base, persistant (MMKV), sélecteurs, slices
+- **MMKV** : stockage rapide, stockage chiffré
 - **Decision Tree**: Quel outil pour quel besoin
-- **Best Practices**: Don't mix concerns, Use selectors, Normalize data
-- **Offline Support**: useOfflineQuery
+- **Bonnes pratiques** : ne pas mélanger les responsabilités, utiliser des sélecteurs, normaliser les données
+- **Prise en charge hors ligne** : useOfflineQuery
 - **Checklist**
 
 #### 14-navigation.md (12 KB)
-Expo Router (Navigation):
-- Installation & Setup
-- **File-based Routing**: Basic structure, Root layout
-- **Route Groups**: Tabs, Auth groups
-- **Dynamic Routes**: Single param, Multiple params, Catch-all
-- **Navigation API**: router.push/replace/back, useRouter, useNavigation
-- **Deep Linking**: Configuration, Handling
-- **Modal Screens**: Configuration
-- **Protected Routes**: Authentication check
-- **Type-safe Navigation**: TypeScript types
-- **Navigation Patterns**: Tabs+Stack, Drawer, Onboarding
-- **Screen Options**: Per-screen configuration
-- **Best Practices**: Organize by feature, Use route groups, Type params
+Expo Router (navigation) :
+- Installation et configuration
+- **Routage par fichiers** : structure de base, layout racine
+- **Groupes de routes** : onglets, groupes d'authentification
+- **Routes dynamiques** : paramètre unique, multiples, catch-all
+- **API de navigation** : router.push/replace/back, useRouter, useNavigation
+- **Deep linking** : configuration, traitement
+- **Écrans modaux** : configuration
+- **Routes protégées** : contrôle d'authentification
+- **Navigation typée** : types TypeScript
+- **Patterns de navigation** : onglets + pile, tiroir, onboarding
+- **Options des écrans** : configuration par écran
+- **Bonnes pratiques** : organiser par feature, groupes de routes, typer les paramètres
 
 ---
 
@@ -287,35 +287,35 @@ Expo Router (Navigation):
 Template screen complet:
 - Structure complète (imports, state, hooks, handlers, render)
 - Styles séparés
-- Tests (rendering, loading, error states)
+- Tests (rendu, chargement, états d'erreur)
 - Screen options pour Expo Router
 
 #### component.md (3.6 KB)
 Template composant réutilisable:
-- Structure (props, state, handlers, render)
+- Structure (props, état, gestionnaires, rendu)
 - Types séparés (interfaces)
 - Styles (StyleSheet)
 - Tests complets
-- Index export
+- Export via l'index
 
 #### hook.md (4.6 KB)
 Template custom hook:
-- Structure (state, refs, effects, callbacks, return)
+- Structure (état, refs, effets, callbacks, retour)
 - Exemple avec React Query (CRUD operations)
-- Tests (initialization, fetching, errors, refetch)
+- Tests (initialisation, récupération, erreurs, refetch)
 
 #### test-component.md (6.3 KB)
 Template test complet:
 - Structure test (describe, beforeEach)
-- Rendering tests
-- Interactions tests
-- States tests (loading, error, empty)
-- Async behavior tests
-- Accessibility tests
-- Styling tests
-- Edge cases tests
-- Snapshot tests
-- Integration tests
+- Tests de rendu
+- Tests d'interactions
+- Tests des états (chargement, erreur, vide)
+- Tests des comportements asynchrones
+- Tests d'accessibilité
+- Tests de style
+- Tests des cas limites
+- Tests de snapshot
+- Tests d'intégration
 
 ---
 
@@ -323,59 +323,59 @@ Template test complet:
 
 #### pre-commit.md (2.4 KB)
 Validation avant commit:
-- Code Quality (lint, format, type-check)
-- Tests (unit, component, coverage)
-- Code Standards (naming, imports, DRY, JSDoc)
-- Performance (memoization, images, FlatList)
-- Security (secrets, validation, storage)
-- Architecture (SRP, separation, DI)
+- Qualité du code (lint, formatage, vérification des types)
+- Tests (unitaires, composants, couverture)
+- Standards de code (nommage, imports, DRY, JSDoc)
+- Performance (mémoïsation, images, FlatList)
+- Sécurité (secrets, validation, stockage)
+- Architecture (SRP, séparation, DI)
 - Documentation (README, JSDoc, changelog)
-- Git (message, atomic, branch)
-- Final check
+- Git (message, atomicité, branche)
+- Vérification finale
 
 #### new-feature.md (4.5 KB)
 Workflow feature complète (10 phases):
 1. **Analysis** (obligatoire): Besoin, user stories, use cases
-2. **Design**: Architecture, data modeling, technical decisions
-3. **Setup**: Branch, ticket, dependencies
-4. **Implementation** (bottom-up): Data → Logic → UI → Screens → Integration
-5. **Quality Assurance**: Code quality, testing, performance, security, accessibility
-6. **Documentation**: JSDoc, comments, README, ADR
+2. **Conception** : architecture, modélisation des données, décisions techniques
+3. **Préparation** : branche, ticket, dépendances
+4. **Implémentation** (de bas en haut) : données → logique → UI → écrans → intégration
+5. **Assurance qualité** : qualité du code, tests, performance, sécurité, accessibilité
+6. **Documentation** : JSDoc, commentaires, README, ADR
 7. **Manual Testing**: Fonctionnel, platforms, UX
-8. **Code Review**: PR, reviewers, feedback
-9. **Merge & Deploy**: Staging, production, monitoring
-10. **Cleanup**: Branch delete, ticket close
-+ **Post-Launch**: Metrics, feedback, retrospective
+8. **Revue de code** : PR, relecteurs, retours
+9. **Fusion et déploiement** : staging, production, surveillance
+10. **Nettoyage** : suppression de la branche, clôture du ticket
++ **Après le lancement** : métriques, retours, rétrospective
 
 #### refactoring.md (5.9 KB)
 Refactoring sécurisé (5 phases):
 1. **Preparation**: Compréhension, documentation, tests
-2. **Planning**: Strategy, risk assessment
-3. **Refactoring**: Incremental changes, code quality, tests
-4. **Validation**: Automated testing, manual testing, code review
-5. **Deployment**: Pre-deploy, deploy, post-deploy
-+ **Refactoring Patterns**: Extract method, Extract component, Introduce hook
-+ **Common Pitfalls**: Avoid/Do lists
+2. **Planification** : stratégie, évaluation des risques
+3. **Refactoring** : changements incrémentaux, qualité du code, tests
+4. **Validation** : tests automatisés, tests manuels, revue de code
+5. **Déploiement** : avant, pendant, après
++ **Patterns de refactoring** : extraire une méthode, un composant, introduire un hook
++ **Pièges courants** : à éviter et à faire
 
 #### security.md (7.0 KB)
 Audit sécurité complet (16 sections):
-1. Sensitive Data Storage
-2. API Security
-3. Input Validation
-4. Authentication & Authorization
-5. Code Security
-6. Platform Security (iOS/Android)
-7. Network Security
-8. Offline Security
-9. Error Handling
-10. Third-Party Security
-11. WebView Security
-12. Biometric Security
-13. Code Obfuscation
-14. Compliance (GDPR, CCPA, HIPAA)
-15. Monitoring & Response
+1. Stockage des données sensibles
+2. Sécurité des API
+3. Validation des entrées
+4. Authentification et autorisation
+5. Sécurité du code
+6. Sécurité de la plateforme (iOS/Android)
+7. Sécurité réseau
+8. Sécurité hors ligne
+9. Gestion des erreurs
+10. Sécurité des tiers
+11. Sécurité des WebView
+12. Sécurité biométrique
+13. Obfuscation du code
+14. Conformité (RGPD, CCPA, HIPAA)
+15. Surveillance et réponse
 16. Testing
-+ **Security Score**: Critical/High/Medium/Low
++ **Score de sécurité** : critique/élevé/moyen/faible
 
 ---
 
@@ -387,10 +387,10 @@ Avant tout code, analyse complète (6 phases).
 
 ### RÈGLE #2: ARCHITECTURE FIRST
 Respecter architecture feature-based + clean architecture.
-**Structure**: Data → Logic → UI → Screens.
+**Structure** : données → logique → UI → écrans.
 
 ### RÈGLE #3: STANDARDS DE CODE
-TypeScript strict, ESLint 0 errors, Prettier auto-format.
+TypeScript strict, 0 erreur ESLint, formatage automatique Prettier.
 **Qualité**: JSDoc, named exports, imports organisés.
 
 ### RÈGLE #4: PRINCIPES SOLID
@@ -399,14 +399,14 @@ Appliquer SOLID + KISS + DRY + YAGNI.
 
 ### RÈGLE #5: TESTS OBLIGATOIRES
 Coverage > 80%, tous types de tests.
-**Testing**: Unit + Component + Integration + E2E.
+**Tests** : unitaires + composants + intégration + E2E.
 
 ### RÈGLE #6: SÉCURITÉ
-Security by design, SecureStore, validation.
+La sécurité dès la conception, SecureStore, validation.
 **Protection**: Tokens sécurisés, HTTPS, audit dependencies.
 
 ### RÈGLE #7: PERFORMANCE
-60 FPS target, Hermes, optimizations.
+Objectif 60 FPS, Hermes, optimisations.
 **Vitesse**: Memoization, FlatList, images, animations.
 
 ---
@@ -414,41 +414,41 @@ Security by design, SecureStore, validation.
 ## 📦 Stack Technique Recommandée
 
 ### Core
-- **React Native** (latest)
-- **Expo SDK** (latest)
-- **TypeScript** (strict mode)
+- **React Native** (dernière version)
+- **Expo SDK** (dernière version)
+- **TypeScript** (mode strict)
 - **Node.js** (22.13+)
 
 ### Navigation
-- **Expo Router** (file-based routing)
+- **Expo Router** (routage par fichiers)
 
-### State Management
-- **React Query** (server state, cache)
-- **Zustand** (global client state)
-- **MMKV** (fast persistence)
+### Gestion de l'état
+- **React Query** (état serveur, cache)
+- **Zustand** (état global côté client)
+- **MMKV** (persistance rapide)
 
-### UI & Styling
-- **StyleSheet** (native styling)
-- **Theme** (centralized)
+### UI et style
+- **StyleSheet** (style natif)
+- **Thème** (centralisé)
 - **Reanimated** (animations)
-- **Gesture Handler** (gestures)
+- **Gesture Handler** (gestes)
 
-### Forms & Validation
-- **React Hook Form** (forms management)
-- **Zod** (validation schemas)
+### Formulaires et validation
+- **React Hook Form** (gestion des formulaires)
+- **Zod** (schémas de validation)
 
 ### Testing
-- **Jest** (unit tests)
-- **React Native Testing Library** (component tests)
-- **Detox** (E2E tests)
+- **Jest** (tests unitaires)
+- **React Native Testing Library** (tests de composants)
+- **Detox** (tests E2E)
 
-### Quality Tools
-- **ESLint** (linting)
-- **Prettier** (formatting)
-- **Husky** (git hooks)
-- **TypeScript** (type checking)
+### Outils de qualité
+- **ESLint** (analyse statique)
+- **Prettier** (formatage)
+- **Husky** (hooks Git)
+- **TypeScript** (vérification des types)
 
-### Build & Deploy
+### Build et déploiement
 - **EAS CLI** (Expo Application Services)
 - **Metro** (bundler)
 
@@ -488,18 +488,18 @@ cp CLAUDE.md.template /existing-project/.claude/CLAUDE.md
 ### Documentation Complète
 - **~8,000+ lignes** de documentation détaillée
 - **50+ exemples** de code concrets
-- **100+ code snippets** React Native/TypeScript
+- **Plus de 100 extraits de code** React Native/TypeScript
 - Français pour explications, English pour code
 
 ### Coverage Complet
-- **Architecture**: Clean Architecture, Feature-based
-- **Code Standards**: TypeScript strict, ESLint, Prettier
-- **Patterns**: SOLID, KISS, DRY, YAGNI
-- **Testing**: Unit, Component, Integration, E2E
-- **Security**: SecureStore, validation, HTTPS, audit
-- **Performance**: Hermes, memoization, FlatList, animations
-- **State**: React Query, Zustand, MMKV
-- **Navigation**: Expo Router, deep links, types
+- **Architecture** : Clean Architecture, organisation par feature
+- **Standards de code** : TypeScript strict, ESLint, Prettier
+- **Patterns** : SOLID, KISS, DRY, YAGNI
+- **Tests** : unitaires, composants, intégration, E2E
+- **Sécurité** : SecureStore, validation, HTTPS, audit
+- **Performance** : Hermes, mémoïsation, FlatList, animations
+- **État** : React Query, Zustand, MMKV
+- **Navigation** : Expo Router, deep links, types
 
 ### Pratique
 - **4 Templates** de code prêts à l'emploi
@@ -511,32 +511,32 @@ cp CLAUDE.md.template /existing-project/.claude/CLAUDE.md
 
 ## 📈 Métriques Qualité Targets
 
-- **Code Coverage**: > 80%
-- **ESLint**: 0 errors, 0 warnings
-- **TypeScript**: 0 errors (strict mode)
-- **npm audit**: 0 vulnerabilities
-- **Bundle Size**: < 10MB
-- **Startup Time**: < 3s
-- **FPS**: 60 constant
-- **Memory**: < 200MB
+- **Couverture de code** : > 80 %
+- **ESLint** : 0 erreur, 0 avertissement
+- **TypeScript** : 0 erreur (mode strict)
+- **npm audit** : 0 vulnérabilité
+- **Taille du bundle** : < 10 Mo
+- **Temps de démarrage** : < 3 s
+- **FPS** : 60 constants
+- **Mémoire** : < 200 Mo
 
 ---
 
 ## 🎓 Philosophie
 
-### Think First, Code Later
+### Réfléchir d'abord, coder ensuite
 Analyse obligatoire avant tout code.
 
-### Architecture Matters
+### L'architecture compte
 Structure claire = Code maintenable.
 
-### Quality Over Speed
+### La qualité avant la vitesse
 Code de qualité fait gagner du temps.
 
-### Security by Design
+### La sécurité dès la conception
 Sécurité dès le début, pas après.
 
-### Performance First
+### La performance d'abord
 60 FPS target, optimizations natives.
 
 ---
@@ -549,18 +549,18 @@ Sécurité dès le début, pas après.
 - Exemples concrets partout
 
 ### Templates: 4/4 ✅
-- Screen, Component, Hook, Test
+- Écran, composant, hook, test
 - Prêts à copier-coller
 - Avec types, styles, tests
 
 ### Checklists: 4/4 ✅
-- Pre-commit, Feature, Refactoring, Security
+- Pre-commit, fonctionnalité, refactoring, sécurité
 - Validation complète
 - Process clair
 
 ### Documentation: 100% ✅
 - README complet
-- CLAUDE.md template
+- Modèle CLAUDE.md
 - Tous fichiers documentés
 
 ---
@@ -569,11 +569,11 @@ Sécurité dès le début, pas après.
 
 ### Extensions Possibles
 - [ ] Exemples de code complets (folder examples/)
-- [ ] Video tutorials
-- [ ] Interactive checklists
-- [ ] VS Code snippets
+- [ ] Tutoriels vidéo
+- [ ] Checklists interactives
+- [ ] Snippets VS Code
 - [ ] CLI tool pour setup
-- [ ] More templates (service, store, etc.)
+- [ ] Davantage de templates (service, store, etc.)
 
 ---
 

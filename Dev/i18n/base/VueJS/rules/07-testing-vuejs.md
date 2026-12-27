@@ -10,13 +10,13 @@
 | **Playwright/Cypress** | End-to-end testing |
 | **MSW** | API mocking |
 
-## Vitest Browser Mode (recommandé 2026)
+## Vitest Browser Mode (recommended 2026)
 
-Depuis Vitest 4 (Vitest 5 actuel), le **Browser Mode** est stable et recommandé pour les tests de composants Vue — il exécute les tests dans un vrai navigateur (Chromium/Firefox/WebKit via Playwright) au lieu de simuler le DOM avec jsdom. Résultat : comportement réel du navigateur, pas de faux positifs jsdom.
+Since Vitest 4 (Vitest 5 is current), **Browser Mode** is stable and recommended for Vue component tests — it runs the tests in a real browser (Chromium/Firefox/WebKit via Playwright) instead of simulating the DOM with jsdom. Result: real browser behavior, no jsdom false positives.
 
-**Stratégie 2026 :**
-- Tests de **composants Vue** → Browser Mode (vrai DOM)
-- Tests de **composables purs** (sans lifecycle ou DOM) → jsdom (plus rapide, pas de browser nécessaire)
+**2026 strategy:**
+- **Vue component** tests → Browser Mode (real DOM)
+- **Pure composable** tests (no lifecycle or DOM) → jsdom (faster, no browser needed)
 
 ### Installation
 
@@ -25,12 +25,12 @@ npm install -D vitest @vitest/browser-playwright playwright @vitest/coverage-v8 
 npx playwright install chromium
 ```
 
-### Configuration avec `projects`
+### Configuration with `projects`
 
-> **Défauts Vitest 5 :** `clearMocks` vaut désormais `true` (historique des appels de mocks effacé avant chaque test) et les `projects` déclarés en ligne héritent de la config racine (`extends: true` ; `extends: false` pour désactiver).
+> **Vitest 5 defaults:** `clearMocks` is now `true` (mock call history cleared before each test) and inline `projects` inherit the root config (`extends: true`; `extends: false` to disable).
 
 ```typescript
-// vitest.config.ts — `projects` séparant browser et node
+// vitest.config.ts — `projects` separating browser and node
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import { playwright } from '@vitest/browser-playwright'
@@ -41,7 +41,7 @@ export default defineConfig({
   test: {
     projects: [
       {
-        // Tests de composants Vue — vrai navigateur
+        // Vue component tests — real browser
         extends: true,
         test: {
           name: 'browser',
@@ -55,14 +55,14 @@ export default defineConfig({
         },
       },
       {
-        // Composables purs et stores — jsdom (rapide)
+        // Pure composables and stores — jsdom (fast)
         extends: true,
         test: {
           name: 'unit',
           include: ['src/**/*.{test,spec}.ts'],
           exclude: ['src/**/*.component.{test,spec}.ts'],
           environment: 'jsdom',
-          // msw/node ne s'importe pas dans un navigateur : projet Node uniquement
+          // msw/node cannot be imported in a browser: Node project only
           setupFiles: ['./src/test/setup.msw.ts'],
         },
       },
@@ -88,7 +88,7 @@ export default defineConfig({
 })
 ```
 
-### Exemple de test de composant en Browser Mode
+### Component test example in Browser Mode
 
 ```typescript
 // components/UserCard.component.test.ts
@@ -96,12 +96,12 @@ import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import UserCard from './UserCard.vue'
 
-// Ce test s'exécute dans Chromium — accès réel à document, window, etc.
+// This test runs in Chromium — real access to document, window, etc.
 describe('UserCard (browser)', () => {
   it('renders user name in real DOM', () => {
     const wrapper = mount(UserCard, {
       props: { user: { id: '1', name: 'Jane', email: 'jane@example.com' } },
-      attachTo: document.body, // possible car vrai navigateur
+      attachTo: document.body, // possible because it is a real browser
     })
 
     expect(wrapper.text()).toContain('Jane')
@@ -109,7 +109,7 @@ describe('UserCard (browser)', () => {
 })
 ```
 
-Alternative sans `@vue/test-utils` : `vitest-browser-vue` 3 (`npm install -D vitest-browser-vue`), dont les assertions attendent le DOM.
+Alternative without `@vue/test-utils`: `vitest-browser-vue` 3 (`npm install -D vitest-browser-vue`), whose assertions wait for the DOM.
 
 ```typescript
 // components/UserBadge.component.test.ts
@@ -126,11 +126,11 @@ it('renders the user name', async () => {
 })
 ```
 
-> **Migration jsdom → Browser Mode :** remplacer `environment: 'jsdom'` par la config `projects` ci-dessus. Les tests `@vue/test-utils` (mount/shallowMount) fonctionnent sans modification. Supprimer `jsdom` des dépendances si tous les tests composants migrent en Browser Mode.
+> **Migrating from jsdom to Browser Mode:** replace `environment: 'jsdom'` with the `projects` config above. `@vue/test-utils` tests (mount/shallowMount) work without changes. Remove `jsdom` from the dependencies if all component tests move to Browser Mode.
 
-## Vitest Configuration (jsdom simple — projets sans Browser Mode)
+## Vitest Configuration (plain jsdom — projects without Browser Mode)
 
-> Utiliser cette config uniquement si le projet ne nécessite pas Browser Mode (ex : lib de composables, pas de tests de composants). Pour les apps Vue standard, préférer la config `projects` ci-dessus.
+> Use this config only if the project does not need Browser Mode (e.g. a composables library, no component tests). For standard Vue apps, prefer the `projects` config above.
 
 ```typescript
 // vitest.config.ts
@@ -609,7 +609,7 @@ export const handlers = [
 ```
 
 ```typescript
-// src/test/setup.msw.ts (chargé par le projet Node, pas par le navigateur)
+// src/test/setup.msw.ts (loaded by the Node project, not by the browser)
 import { setupServer } from 'msw/node'
 import { handlers } from './mocks/handlers'
 

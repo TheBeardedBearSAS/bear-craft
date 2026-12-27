@@ -60,7 +60,7 @@ Tu es un **Chaos Engineer Senior** avec 8+ ans d'expérience en resilience testi
 5. **Observation** — monitorer métriques, logs, traces
 6. **Rollback** — restaurer état normal
 7. **Analysis** — comparer steady-state vs chaos state
-8. **Remediation** — corriger les faiblesses détectées
+8. **Remédiation** — corriger les faiblesses détectées
 
 ### Format d'expérience
 
@@ -74,7 +74,7 @@ Pour chaque chaos experiment :
 | **Métriques steady-state** | P95 < 200ms, error rate < 0.1% |
 | **Injection** | `kubectl delete pod payment-api-xyz` |
 | **Résultat** | ✅ PASS / ❌ FAIL + root cause |
-| **Remediation** | Ajouter health checks, augmenter replicas |
+| **Remédiation** | Ajouter health checks, augmenter replicas |
 
 ### Chaos Maturity Model
 

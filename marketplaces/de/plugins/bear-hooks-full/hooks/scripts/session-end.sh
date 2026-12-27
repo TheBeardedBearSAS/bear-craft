@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# SessionEnd : journalise la fin de session et ajoute une ligne de métriques JSONL.
-# Budget par défaut d'un SessionEnd : 1,5 s — le fragment full relève `timeout` à 5.
-# Aucune sortie n'est lue par Claude Code à ce stade : stdout reste vide.
+# SessionEnd: logs the end of the session and appends a JSONL metrics line.
+# Default SessionEnd budget: 1.5 s — the full fragment raises `timeout` to 5.
+# Claude Code reads no output at this stage: stdout stays empty.
 set -u
 # shellcheck source=lib/hook-io.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/hook-io.sh"
@@ -19,10 +19,10 @@ mkdir -p .claude/logs .claude/metrics
 
 printf '[%s] [SESSION_END] session: %s, reason: %s\n' "$NOW" "${SESSION_ID:-unknown}" "${REASON:-unknown}" >>.claude/logs/session.log
 
-# Fichiers modifiés = entrées de `git status` (0 hors dépôt git).
+# Modified files = `git status` entries (0 outside a git repository).
 FILES=$(git status --porcelain -- . ':!.claude' 2>/dev/null | wc -l | tr -d ' ')
 
-# Échecs d'outils du jour ; `|| true` : grep -c affiche déjà 0 et sort en 1 sans correspondance.
+# Tool failures of the day; `|| true`: grep -c already prints 0 and exits 1 when nothing matches.
 FAILURES=0
 if [[ -f .claude/logs/tool-failures.log ]]; then
   FAILURES=$(grep -c "^\[$(date -u +%Y-%m-%d)" .claude/logs/tool-failures.log) || true
@@ -39,13 +39,13 @@ hook_object timestamp "$NOW" session_id "${SESSION_ID:-unknown}" reason "${REASO
   files_modified "${FILES:-0}" tool_failures "${FAILURES:-0}" \
   current_story "${STORY:-none}" story_status "${STATUS:-unknown}" >>"$METRICS"
 
-# Résumé quotidien : totaux recalculés depuis le JSONL (format compact maîtrisé).
+# Daily summary: totals recomputed from the JSONL (controlled compact format).
 total() { grep -o "\"$1\":[0-9]*" "$METRICS" | cut -d: -f2 | awk '{ s += $1 } END { print s + 0 }'; }
 hook_object date "$(date -u +%Y-%m-%d)" total_sessions "$(wc -l <"$METRICS" | tr -d ' ')" \
   total_files_modified "$(total files_modified)" total_tool_failures "$(total tool_failures)" \
   generated_at "$NOW" >".claude/metrics/daily-summary-$DAY.json"
 
-# Rétention : métriques 30 jours, journaux 7 jours.
+# Retention: metrics 30 days, logs 7 days.
 find .claude/metrics -type f \( -name '*.jsonl' -o -name 'daily-summary-*.json' \) -mtime +30 -delete 2>/dev/null
 find .claude/logs -type f -name '*.log' -mtime +7 -delete 2>/dev/null
 exit 0

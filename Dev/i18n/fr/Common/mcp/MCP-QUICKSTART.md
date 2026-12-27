@@ -1,12 +1,12 @@
-# MCP Quick Start Guide
+# Guide de démarrage rapide MCP
 
-Model Context Protocol (MCP) extends Claude Code with external tools and data sources.
+Le Model Context Protocol (MCP) étend Claude Code avec des outils et des sources de données externes.
 
-## Quick Setup
+## Configuration rapide
 
-### 1. Context7 (Recommended - Up-to-date Documentation)
+### 1. Context7 (recommandé - documentation à jour)
 
-Create `.mcp.json` in your project root:
+Créez `.mcp.json` à la racine de votre projet :
 
 ```json
 {
@@ -19,9 +19,9 @@ Create `.mcp.json` in your project root:
 }
 ```
 
-Usage: Add "use context7" to any prompt for up-to-date library documentation.
+Utilisation : ajoutez « use context7 » à n'importe quel prompt pour obtenir la documentation à jour des bibliothèques.
 
-### 2. GitHub Integration
+### 2. Intégration GitHub
 
 ```json
 {
@@ -37,9 +37,9 @@ Usage: Add "use context7" to any prompt for up-to-date library documentation.
 }
 ```
 
-Set your token: `export GITHUB_TOKEN=ghp_xxx`
+Définissez votre token : `export GITHUB_TOKEN=ghp_xxx`
 
-### 3. Database (PostgreSQL)
+### 3. Base de données (PostgreSQL)
 
 ```json
 {
@@ -55,51 +55,51 @@ Set your token: `export GITHUB_TOKEN=ghp_xxx`
 }
 ```
 
-## Available Templates
+## Templates disponibles
 
-| Template | Servers Included |
-|----------|------------------|
-| `context7.mcp.json` | Context7 documentation |
-| `github.mcp.json` | GitHub integration |
-| `postgres.mcp.json` | PostgreSQL database |
-| `slack.mcp.json` | Slack messaging |
-| `full-stack.mcp.json` | All of the above |
+| Template | Serveurs inclus |
+|----------|-----------------|
+| `context7.mcp.json` | Documentation Context7 |
+| `github.mcp.json` | Intégration GitHub |
+| `postgres.mcp.json` | Base de données PostgreSQL |
+| `slack.mcp.json` | Messagerie Slack |
+| `full-stack.mcp.json` | Tous les serveurs ci-dessus |
 
-## Example Usage
+## Exemple d'utilisation
 
 ```
 You: use context7 to help me implement Symfony forms
 
-Claude: [Fetches current Symfony 7.2 form documentation]
-        Here's how to create forms in Symfony 7.2...
+Claude: [Récupère la documentation actuelle des formulaires Symfony 8.2]
+        Voici comment créer des formulaires avec Symfony 8.2...
 ```
 
-## Securite
+## Sécurité
 
 ### Variables d'environnement
-- Ne **jamais** commiter de fichiers `.mcp.json` contenant de vrais tokens dans le controle de version
-- Ajoutez `.mcp.json` a votre `.gitignore`
-- Utilisez des references de variables d'environnement (`${VAR_NAME}`) dans les templates
+- Ne **jamais** commiter de fichiers `.mcp.json` contenant de vrais tokens dans le contrôle de version
+- Ajoutez `.mcp.json` à votre `.gitignore`
+- Utilisez des références de variables d'environnement (`${VAR_NAME}`) dans les templates
 - Stockez les tokens dans votre profil shell (`~/.bashrc`, `~/.zshrc`) ou un gestionnaire de secrets
 
 ### Variables d'environnement requises
 
 | Template | Variable | Description |
 |----------|----------|-------------|
-| GitHub | `GITHUB_TOKEN` | Token d'acces personnel avec le scope repo |
-| PostgreSQL | `DATABASE_URL` | Chaine de connexion (ex : `postgresql://user:pass@host:5432/db`) |
-| Slack | `SLACK_BOT_TOKEN` | Token de bot commencant par `xoxb-` |
-| Slack | `SLACK_TEAM_ID` | ID d'equipe du workspace |
+| GitHub | `GITHUB_TOKEN` | Token d'accès personnel avec le scope repo |
+| PostgreSQL | `DATABASE_URL` | Chaîne de connexion (ex : `postgresql://user:pass@host:5432/db`) |
+| Slack | `SLACK_BOT_TOKEN` | Token de bot commençant par `xoxb-` |
+| Slack | `SLACK_TEAM_ID` | ID d'équipe du workspace |
 
 ### Permissions
 
 | Serveur | Permissions requises |
 |---------|---------------------|
-| GitHub | Scope `repo` (acces lecture/ecriture au depot) |
-| PostgreSQL | Acces en lecture seule recommande pour la securite |
-| Filesystem | Limite au repertoire du projet uniquement |
+| GitHub | Scope `repo` (accès en lecture et écriture au dépôt) |
+| PostgreSQL | Accès en lecture seule recommandé pour la sécurité |
+| Filesystem | Limité au répertoire du projet uniquement |
 | Context7 | Aucune authentification requise |
 
-## More Information
+## Pour en savoir plus
 
-See the full documentation: [docs/MCP.md](/docs/MCP.md)
+Voir la documentation complète : [docs/MCP.md](/docs/MCP.md)

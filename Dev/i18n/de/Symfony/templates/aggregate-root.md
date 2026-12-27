@@ -1,153 +1,183 @@
 # Template: Aggregate Root (DDD)
 
-> **DDD-Pattern** - Zentrale Entität, die ein Aggregate verwaltet und Invarianten sichert
-> Referenz: `.claude/references/symfony/ddd-patterns.md`
+> **DDD-Muster** - Wurzel eines Aggregats, die die fachliche Konsistenz garantiert
+> Referenz: `.claude/references/symfony/architecture.md`
 
-## Charakteristiken eines Aggregate Root
+## Was ist ein Aggregate Root?
 
-- ✅ **Einziger Einstiegspunkt** für Änderungen am Aggregate
-- ✅ **Sichert Geschäftsinvarianten**
-- ✅ **Registriert Domain Events**
-- ✅ **Verwaltet Kind-Entitäten**
-- ✅ **Globale Identität** (UUID)
-- ✅ **Transaktionale Grenze**
+Ein Aggregate Root ist:
+- ✅ **Der einzige Einstiegspunkt** zum Ändern des Aggregats
+- ✅ **Der Hüter der Geschäftsinvarianten** (Konsistenzregeln)
+- ✅ **Der Auslöser der Domain Events**
+- ✅ **Der Eigentümer seiner Kind-Entitäten**
+- ✅ **Nur über seine ID referenziert** (keine direkte Navigation)
+
+**Beispiel Acme Travel:**
+- `Reservation` ist das Aggregate Root
+- `Participant` ist eine Kind-Entität
+- Ein `Participant` kann nicht an `Reservation` vorbei geändert werden
 
 ---
 
-## Template PHP 8.2+
+## Template PHP 8.2+ (Doctrine ORM)
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-namespace App\Domain\[BoundedContext]\Entity;
+namespace App\Domain\Entity;
 
-use App\Domain\[BoundedContext]\Event\[Entity]CreatedEvent;
-use App\Domain\[BoundedContext]\Event\[Entity]UpdatedEvent;
-use App\Domain\[BoundedContext]\Exception\[Entity]Exception;
-use App\Domain\[BoundedContext]\ValueObject\[Entity]Id;
-use App\Domain\Shared\Interface\AggregateRootInterface;
-use App\Domain\Shared\Interface\DomainEventInterface;
+use App\Domain\Event\[DomainEvent];
+use App\Domain\ValueObject\[ValueObject];
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Uid\Uuid;
 
 /**
- * Aggregate Root: [Entity]
+ * Aggregate Root: [AggregateName]
  *
- * Verantwortlichkeiten:
- * - [Verantwortlichkeit 1]
- * - [Verantwortlichkeit 2]
- * - Geschäftsinvarianten aufrechterhalten
- * - Domain Events registrieren
+ * Verantwortlichkeit: [Beschreibung der fachlichen Verantwortlichkeit]
  *
- * Invarianten:
- * - [Invariante 1]
- * - [Invariante 2]
+ * Geschützte Invarianten:
+ * - [Invariante 1: Geschäftsregel, die immer gelten muss]
+ * - [Invariant 2: ...]
+ *
+ * Domain Events:
+ * - [DomainEvent1]: Wenn [Bedingung]
+ * - [DomainEvent2]: Wenn [Bedingung]
  */
-final class [Entity] implements AggregateRootInterface
+#[ORM\Entity(repositoryClass: [Aggregate]Repository::class)]
+#[ORM\Table(name: '[table_name]')]
+class [AggregateName]
 {
-    private [Entity]Id $id;
+    #[ORM\Id]
+    #[ORM\Column(type: 'uuid', unique: true)]
+    private Uuid $id;
 
-    /** @var array<ChildEntity> */
-    private array $childEntities = [];
+    // Fachliche Eigenschaften...
 
-    /** @var array<DomainEventInterface> */
+    /**
+     * Kind-Entitäten (gehören zum Aggregat)
+     *
+     * @var Collection<int, [ChildEntity]>
+     */
+    #[ORM\OneToMany(
+        mappedBy: '[aggregate]',
+        targetEntity: [ChildEntity]::class,
+        cascade: ['persist', 'remove'],
+        orphanRemoval: true
+    )]
+    private Collection $[children];
+
+    /**
+     * Zu veröffentlichende Domain Events
+     *
+     * @var array<DomainEvent>
+     */
     private array $domainEvents = [];
 
-    private \DateTimeImmutable $createdAt;
-    private \DateTimeImmutable $updatedAt;
-
-    /**
-     * Privater Konstruktor: Verwenden Sie Factory-Methoden
-     */
-    private function __construct(
-        [Entity]Id $id,
-        // Weitere Eigenschaften...
-    ) {
-        $this->id = $id;
+    public function __construct()
+    {
+        $this->id = Uuid::v4();
+        $this->[children] = new ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
-        $this->updatedAt = new \DateTimeImmutable();
     }
 
-    /**
-     * Factory-Methode: Neue [Entity] erstellen
-     */
-    public static function create([Entity]Id $id, /* Weitere Parameter */): self
-    {
-        // Validierung...
-        $entity = new self($id);
-
-        // Domain Event registrieren
-        $entity->recordEvent(new [Entity]CreatedEvent($id, new \DateTimeImmutable()));
-
-        return $entity;
-    }
+    // ========================================
+    // GESCHÄFTSMETHODEN (öffentliche API)
+    // ========================================
 
     /**
-     * Geschäftsmethode: [Beschreibung]
+     * [Beschreibung der Geschäftsmethode]
      *
-     * @throws [Entity]Exception
+     * Geprüfte Invarianten:
+     * - [Invariant 1]
+     *
+     * Ausgelöste Events:
+     * - [DomainEvent], wenn [Bedingung]
+     *
+     * @throws [DomainException] Wenn [Fehlerbedingung]
      */
-    public function [businessMethod](/* Parameter */): void
+    public function [businessMethod]([params]): void
     {
-        // ✅ INVARIANTE prüfen
-        $this->ensureInvariant();
+        // 1. Invarianten prüfen
+        $this->ensureInvariant[X]();
 
-        // Änderung durchführen
+        // 2. Geschäftslogik anwenden
         // ...
 
-        // Zeitstempel aktualisieren
-        $this->updatedAt = new \DateTimeImmutable();
-
-        // Event registrieren
-        $this->recordEvent(new [Entity]UpdatedEvent($this->id, new \DateTimeImmutable()));
+        // 3. Domain Event auslösen
+        $this->recordEvent(new [DomainEvent]($this));
     }
 
     /**
-     * Kind-Entität hinzufügen
-     */
-    public function addChild(ChildEntity $child): void
-    {
-        // Validierung...
-        $child->assignToParent($this);
-
-        $this->childEntities[] = $child;
-        $this->updatedAt = new \DateTimeImmutable();
-    }
-
-    /**
-     * Kind-Entität entfernen
-     */
-    public function removeChild(ChildEntityId $childId): void
-    {
-        // Suchen und entfernen...
-        $this->updatedAt = new \DateTimeImmutable();
-    }
-
-    /**
-     * Geschäftsinvariante sichern
+     * Fügt eine Kind-Entität hinzu
      *
-     * @throws [Entity]Exception
+     * @throws [DomainException] Wenn [Geschäftsregel verletzt]
      */
-    private function ensureInvariant(): void
+    public function add[Child]([ChildEntity] $child): void
     {
-        if (/* Invariante verletzt */) {
-            throw new [Entity]Exception('Invariant violation: [beschreibung]');
+        // Invarianten prüfen
+        $this->ensureCanAdd[Child]();
+
+        // Bidirektionale Beziehung herstellen
+        if (!$this->[children]->contains($child)) {
+            $this->[children]->add($child);
+            $child->set[Aggregate]($this);
+        }
+
+        // Event
+        $this->recordEvent(new [Child]Added($this, $child));
+    }
+
+    /**
+     * Entfernt eine Kind-Entität
+     */
+    public function remove[Child]([ChildEntity] $child): void
+    {
+        if ($this->[children]->removeElement($child)) {
+            // Beziehung auflösen
+            $child->set[Aggregate](null);
+
+            // Event
+            $this->recordEvent(new [Child]Removed($this, $child));
         }
     }
 
     // ========================================
-    // Domain Events Management
+    // INVARIANT PROTECTION
     // ========================================
 
-    private function recordEvent(DomainEventInterface $event): void
+    /**
+     * Invariante: [Beschreibung der Geschäftsregel]
+     *
+     * @throws [DomainException]
+     */
+    private function ensureInvariant[X](): void
+    {
+        if (/* Bedingung verletzt */) {
+            throw new [DomainException]('[Fachliche Fehlermeldung]');
+        }
+    }
+
+    // ========================================
+    // DOMAIN EVENTS
+    // ========================================
+
+    /**
+     * Zeichnet ein Domain Event auf
+     */
+    private function recordEvent(object $event): void
     {
         $this->domainEvents[] = $event;
     }
 
     /**
-     * Domain Events abrufen und leeren (für Dispatch)
+     * Holt die Domain Events und leert die Liste
      *
-     * @return array<DomainEventInterface>
+     * @return array<object>
      */
     public function pullDomainEvents(): array
     {
@@ -158,333 +188,310 @@ final class [Entity] implements AggregateRootInterface
     }
 
     // ========================================
-    // Getters (keine Setters!)
+    // GETTERS (READ-ONLY ACCESS)
     // ========================================
 
-    public function getId(): [Entity]Id
+    public function getId(): Uuid
     {
         return $this->id;
     }
 
     /**
-     * @return array<ChildEntity>
+     * Gibt eine unveränderliche Kopie der Collection zurück
+     *
+     * @return Collection<int, [ChildEntity]>
      */
-    public function getChildren(): array
+    public function get[Children](): Collection
     {
-        return $this->childEntities;
+        return $this->[children];
     }
 
-    public function getCreatedAt(): \DateTimeImmutable
-    {
-        return $this->createdAt;
-    }
-
-    public function getUpdatedAt(): \DateTimeImmutable
-    {
-        return $this->updatedAt;
-    }
+    // Weitere Getter...
 }
 ```
 
 ---
 
-## Beispiel: Sejour (Aggregate Root)
+## Konkretes Beispiel: Reservation (Aggregate Root)
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-namespace App\Domain\Catalog\Entity;
+namespace App\Domain\Entity;
 
-use App\Domain\Catalog\Event\SejourCreatedEvent;
-use App\Domain\Catalog\Event\SejourPublishedEvent;
-use App\Domain\Catalog\Exception\InvalidSejourException;
-use App\Domain\Catalog\Exception\SejourFullException;
-use App\Domain\Catalog\ValueObject\DateRange;
-use App\Domain\Catalog\ValueObject\SejourId;
-use App\Domain\Catalog\ValueObject\SejourStatus;
-use App\Domain\Reservation\ValueObject\Money;
-use App\Domain\Shared\Interface\AggregateRootInterface;
-use App\Domain\Shared\Interface\DomainEventInterface;
+use App\Domain\Event\ReservationCreated;
+use App\Domain\Event\ReservationConfirmed;
+use App\Domain\Event\ReservationCancelled;
+use App\Domain\Event\ParticipantAdded;
+use App\Domain\Exception\SejourCompletException;
+use App\Domain\Exception\ReservationInvalideException;
+use App\Domain\ValueObject\Money;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Uid\Uuid;
 
 /**
- * Aggregate Root: Sejour (Reise)
+ * Aggregate Root: Reservation
  *
- * Verantwortlichkeiten:
- * - Verfügbarkeit verwalten (Plätze)
- * - Veröffentlichung validieren
- * - Reservierungen verhindern, wenn voll
- * - Preise anpassen
+ * Verantwortlichkeit: Eine Reisebuchung mit ihren Teilnehmern verwalten
  *
- * Invarianten:
- * - Verfügbare Plätze >= 0
- * - Verfügbare Plätze <= Gesamtkapazität
- * - Veröffentlichtes Sejour hat gültige Daten (Zeitraum, Preis)
- * - Zeitraum Start < Ende
+ * Geschützte Invarianten:
+ * - Eine Buchung muss mindestens 1 Teilnehmer haben
+ * - Die Teilnehmerzahl darf die Kapazität der Reise nicht übersteigen
+ * - Eine bestätigte Buchung kann nicht geändert werden
+ * - Der Gesamtbetrag muss immer zu den Teilnehmern passen
+ *
+ * Domain Events:
+ * - ReservationCreated: Beim Anlegen
+ * - ParticipantAdded: Ein Teilnehmer wird hinzugefügt
+ * - ReservationConfirmed: Zahlungsbestätigung
+ * - ReservationCancelled: Stornierung
  */
-final class Sejour implements AggregateRootInterface
+#[ORM\Entity(repositoryClass: ReservationRepository::class)]
+#[ORM\Table(name: 'reservation')]
+class Reservation
 {
-    private SejourId $id;
-    private string $destination;
-    private string $description;
-    private DateRange $period;
-    private Money $pricePerPerson;
-    private int $capacity;
-    private int $availablePlaces;
-    private SejourStatus $status;
-    private ?string $imageUrl;
+    #[ORM\Id]
+    #[ORM\Column(type: 'uuid', unique: true)]
+    private Uuid $id;
 
-    /** @var array<DomainEventInterface> */
+    #[ORM\ManyToOne(targetEntity: Sejour::class)]
+    #[ORM\JoinColumn(nullable: false)]
+    private Sejour $sejour;
+
+    /**
+     * @var Collection<int, Participant>
+     */
+    #[ORM\OneToMany(
+        mappedBy: 'reservation',
+        targetEntity: Participant::class,
+        cascade: ['persist', 'remove'],
+        orphanRemoval: true
+    )]
+    private Collection $participants;
+
+    #[ORM\Column(type: 'string', length: 20)]
+    private string $statut = 'en_attente'; // en_attente, confirmee, annulee
+
+    #[ORM\Column(type: 'integer')]
+    private int $montantTotalCents = 0;
+
+    #[ORM\Column(type: 'string', length: 255)]
+    private string $emailContact;
+
+    #[ORM\Column(type: 'string', length: 20)]
+    private string $telephoneContact;
+
+    #[ORM\Column(type: 'datetime_immutable')]
+    private \DateTimeImmutable $createdAt;
+
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    private ?\DateTimeImmutable $confirmedAt = null;
+
+    #[ORM\Column(type: 'string', length: 500, nullable: true)]
+    private ?string $motifAnnulation = null;
+
+    /**
+     * @var array<object>
+     */
     private array $domainEvents = [];
 
-    private \DateTimeImmutable $createdAt;
-    private \DateTimeImmutable $updatedAt;
-
-    private function __construct(
-        SejourId $id,
-        string $destination,
-        DateRange $period,
-        Money $pricePerPerson,
-        int $capacity
+    public function __construct(
+        Sejour $sejour,
+        string $emailContact,
+        string $telephoneContact
     ) {
-        $this->id = $id;
-        $this->destination = $destination;
-        $this->description = '';
-        $this->period = $period;
-        $this->pricePerPerson = $pricePerPerson;
-        $this->capacity = $capacity;
-        $this->availablePlaces = $capacity;
-        $this->status = SejourStatus::DRAFT;
-        $this->imageUrl = null;
+        $this->id = Uuid::v4();
+        $this->sejour = $sejour;
+        $this->emailContact = $emailContact;
+        $this->telephoneContact = $telephoneContact;
+        $this->participants = new ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
-        $this->updatedAt = new \DateTimeImmutable();
+
+        $this->recordEvent(new ReservationCreated($this));
     }
 
-    /**
-     * Neuen Sejour erstellen (im ENTWURF-Status)
-     */
-    public static function create(
-        SejourId $id,
-        string $destination,
-        DateRange $period,
-        Money $pricePerPerson,
-        int $capacity
-    ): self {
-        if (empty($destination)) {
-            throw new InvalidSejourException('Destination cannot be empty');
-        }
-
-        if ($capacity <= 0) {
-            throw new InvalidSejourException('Capacity must be positive');
-        }
-
-        if (!$pricePerPerson->isPositive()) {
-            throw new InvalidSejourException('Price must be positive');
-        }
-
-        $sejour = new self($id, $destination, $period, $pricePerPerson, $capacity);
-
-        $sejour->recordEvent(new SejourCreatedEvent(
-            $id,
-            $destination,
-            new \DateTimeImmutable()
-        ));
-
-        return $sejour;
-    }
+    // ========================================
+    // BUSINESS METHODS
+    // ========================================
 
     /**
-     * Sejour veröffentlichen (für Buchung verfügbar machen)
+     * Fügt der Buchung einen Teilnehmer hinzu
      *
-     * @throws InvalidSejourException
-     */
-    public function publish(): void
-    {
-        // ✅ INVARIANTE: Gültige Daten erforderlich
-        if (empty($this->description)) {
-            throw new InvalidSejourException('Description required to publish');
-        }
-
-        if (!$this->period->isInFuture()) {
-            throw new InvalidSejourException('Cannot publish sejour in the past');
-        }
-
-        if (!$this->pricePerPerson->isPositive()) {
-            throw new InvalidSejourException('Price must be positive');
-        }
-
-        // Status ändern
-        $this->status = SejourStatus::PUBLISHED;
-        $this->updatedAt = new \DateTimeImmutable();
-
-        // Event registrieren
-        $this->recordEvent(new SejourPublishedEvent(
-            $this->id,
-            $this->period->getStart(),
-            new \DateTimeImmutable()
-        ));
-    }
-
-    /**
-     * Sejour archivieren (vorbei oder storniert)
-     */
-    public function archive(): void
-    {
-        $this->status = SejourStatus::ARCHIVED;
-        $this->updatedAt = new \DateTimeImmutable();
-    }
-
-    /**
-     * Plätze reservieren
+     * Geprüfte Invarianten:
+     * - Die Buchung darf nicht bestätigt sein
+     * - Die Reise muss genügend Plätze haben
      *
-     * @throws SejourFullException
-     * @throws InvalidSejourException
+     * Ausgelöste Events:
+     * - ParticipantAdded
+     *
+     * @throws ReservationInvalideException Wenn die Buchung bestätigt ist
+     * @throws SejourCompletException Wenn die Reise ausgebucht ist
      */
-    public function reservePlaces(int $numberOfPlaces): void
+    public function addParticipant(Participant $participant): void
     {
-        // ✅ INVARIANTE: Muss veröffentlicht sein
-        if (!$this->status->isPublished()) {
-            throw new InvalidSejourException('Cannot reserve places on unpublished sejour');
+        // Invariants
+        $this->ensureNotConfirmed();
+        $this->ensureSejourHasAvailablePlaces();
+
+        // Hinzufügen
+        if (!$this->participants->contains($participant)) {
+            $this->participants->add($participant);
+            $participant->setReservation($this);
+
+            // Preis neu berechnen
+            $this->recalculateMontantTotal();
+
+            // Event
+            $this->recordEvent(new ParticipantAdded($this, $participant));
+        }
+    }
+
+    /**
+     * Bestätigt die Buchung (Zahlung erhalten)
+     *
+     * Geprüfte Invarianten:
+     * - Muss mindestens 1 Teilnehmer haben
+     * - Darf noch nicht bestätigt sein
+     *
+     * @throws ReservationInvalideException
+     */
+    public function confirm(): void
+    {
+        // Invariants
+        $this->ensureHasParticipants();
+        $this->ensureNotConfirmed();
+
+        // Confirmation
+        $this->statut = 'confirmee';
+        $this->confirmedAt = new \DateTimeImmutable();
+
+        // Plätze der Reise reservieren
+        $this->sejour->reserverPlaces($this->getNbParticipants());
+
+        // Event
+        $this->recordEvent(new ReservationConfirmed($this));
+    }
+
+    /**
+     * Storniert die Buchung
+     *
+     * @throws ReservationInvalideException Wenn bereits storniert
+     */
+    public function cancel(string $motif): void
+    {
+        if ($this->statut === 'annulee') {
+            throw new ReservationInvalideException('Buchung bereits storniert');
         }
 
-        // ✅ INVARIANTE: Genug verfügbare Plätze
-        if ($this->availablePlaces < $numberOfPlaces) {
-            throw SejourFullException::notEnoughPlaces(
-                $this->id,
-                $numberOfPlaces,
-                $this->availablePlaces
+        // Falls bestätigt, die Plätze freigeben
+        if ($this->statut === 'confirmee') {
+            $this->sejour->libererPlaces($this->getNbParticipants());
+        }
+
+        // Stornierung
+        $this->statut = 'annulee';
+        $this->motifAnnulation = $motif;
+
+        // Event
+        $this->recordEvent(new ReservationCancelled($this, $motif));
+    }
+
+    /**
+     * Berechnet den Gesamtbetrag nach den Geschäftsregeln neu
+     *
+     * Regeln:
+     * - Grundpreis × Anzahl der Teilnehmer
+     * - + 30 % Einzelzimmerzuschlag bei nur 1 Teilnehmer
+     */
+    public function recalculateMontantTotal(): void
+    {
+        $nbParticipants = $this->getNbParticipants();
+
+        if ($nbParticipants === 0) {
+            $this->montantTotalCents = 0;
+            return;
+        }
+
+        // Grundpreis
+        $prixUnitaire = $this->sejour->getPrixTtc();
+        $total = $prixUnitaire->multiply($nbParticipants);
+
+        // Einzelzimmerzuschlag (+30 % bei 1 Teilnehmer)
+        if ($nbParticipants === 1) {
+            $supplement = $total->multiply(0.30);
+            $total = $total->add($supplement);
+        }
+
+        $this->montantTotalCents = $total->toCents();
+    }
+
+    // ========================================
+    // INVARIANTS PROTECTION
+    // ========================================
+
+    /**
+     * Invariante: Eine Buchung muss mindestens 1 Teilnehmer haben
+     *
+     * @throws ReservationInvalideException
+     */
+    private function ensureHasParticipants(): void
+    {
+        if ($this->participants->isEmpty()) {
+            throw new ReservationInvalideException(
+                'Eine Buchung muss mindestens 1 Teilnehmer haben'
             );
         }
-
-        // ✅ INVARIANTE: Positive Anzahl
-        if ($numberOfPlaces <= 0) {
-            throw new InvalidSejourException('Number of places must be positive');
-        }
-
-        // Plätze reservieren
-        $this->availablePlaces -= $numberOfPlaces;
-
-        // ✅ INVARIANTE sichern: availablePlaces >= 0
-        $this->ensurePlacesInvariant();
-
-        $this->updatedAt = new \DateTimeImmutable();
     }
 
     /**
-     * Plätze freigeben (Stornierung)
+     * Invariante: Eine bestätigte Buchung kann nicht geändert werden
+     *
+     * @throws ReservationInvalideException
      */
-    public function releasePlaces(int $numberOfPlaces): void
+    private function ensureNotConfirmed(): void
     {
-        if ($numberOfPlaces <= 0) {
-            throw new InvalidSejourException('Number of places must be positive');
-        }
-
-        $this->availablePlaces += $numberOfPlaces;
-
-        // ✅ INVARIANTE sichern: availablePlaces <= capacity
-        $this->ensurePlacesInvariant();
-
-        $this->updatedAt = new \DateTimeImmutable();
-    }
-
-    /**
-     * Beschreibung aktualisieren
-     */
-    public function updateDescription(string $description): void
-    {
-        if (empty($description)) {
-            throw new InvalidSejourException('Description cannot be empty');
-        }
-
-        $this->description = $description;
-        $this->updatedAt = new \DateTimeImmutable();
-    }
-
-    /**
-     * Preis aktualisieren
-     */
-    public function updatePrice(Money $newPrice): void
-    {
-        if (!$newPrice->isPositive()) {
-            throw new InvalidSejourException('Price must be positive');
-        }
-
-        // Veröffentlichte Sejourse können Preisänderungen verhindern (Business-Regel)
-        if ($this->status->isPublished() && $this->hasReservations()) {
-            throw new InvalidSejourException('Cannot change price with existing reservations');
-        }
-
-        $this->pricePerPerson = $newPrice;
-        $this->updatedAt = new \DateTimeImmutable();
-    }
-
-    /**
-     * Bild festlegen
-     */
-    public function setImage(?string $imageUrl): void
-    {
-        $this->imageUrl = $imageUrl;
-        $this->updatedAt = new \DateTimeImmutable();
-    }
-
-    /**
-     * Prüfen ob voll
-     */
-    public function isFull(): bool
-    {
-        return $this->availablePlaces === 0;
-    }
-
-    /**
-     * Prüfen ob genug Plätze verfügbar sind
-     */
-    public function hasEnoughPlaces(int $requestedPlaces): bool
-    {
-        return $this->availablePlaces >= $requestedPlaces;
-    }
-
-    /**
-     * Prüfen ob Reservierungen existieren
-     */
-    private function hasReservations(): bool
-    {
-        return $this->availablePlaces < $this->capacity;
-    }
-
-    /**
-     * Invariante sichern: 0 <= verfügbare Plätze <= Kapazität
-     */
-    private function ensurePlacesInvariant(): void
-    {
-        if ($this->availablePlaces < 0) {
-            throw new InvalidSejourException(
-                sprintf('Available places cannot be negative: %d', $this->availablePlaces)
+        if ($this->statut === 'confirmee') {
+            throw new ReservationInvalideException(
+                'Eine bestätigte Buchung kann nicht geändert werden'
             );
         }
+    }
 
-        if ($this->availablePlaces > $this->capacity) {
-            throw new InvalidSejourException(
+    /**
+     * Invariante: Die Reise muss genügend Plätze haben
+     *
+     * @throws SejourCompletException
+     */
+    private function ensureSejourHasAvailablePlaces(): void
+    {
+        $nbParticipantsActuels = $this->getNbParticipants();
+
+        if (!$this->sejour->hasAvailablePlaces($nbParticipantsActuels + 1)) {
+            throw new SejourCompletException(
                 sprintf(
-                    'Available places (%d) cannot exceed capacity (%d)',
-                    $this->availablePlaces,
-                    $this->capacity
+                    'Reise %s ist ausgebucht: noch %d Plätze',
+                    $this->sejour->getDestination(),
+                    $this->sejour->getPlacesRestantes()
                 )
             );
         }
     }
 
     // ========================================
-    // Domain Events
+    // DOMAIN EVENTS
     // ========================================
 
-    private function recordEvent(DomainEventInterface $event): void
+    private function recordEvent(object $event): void
     {
         $this->domainEvents[] = $event;
     }
 
     /**
-     * @return array<DomainEventInterface>
+     * @return array<object>
      */
     public function pullDomainEvents(): array
     {
@@ -495,52 +502,60 @@ final class Sejour implements AggregateRootInterface
     }
 
     // ========================================
-    // Getters
+    // GETTERS
     // ========================================
 
-    public function getId(): SejourId
+    public function getId(): Uuid
     {
         return $this->id;
     }
 
-    public function getDestination(): string
+    public function getSejour(): Sejour
     {
-        return $this->destination;
+        return $this->sejour;
     }
 
-    public function getDescription(): string
+    /**
+     * @return Collection<int, Participant>
+     */
+    public function getParticipants(): Collection
     {
-        return $this->description;
+        return $this->participants;
     }
 
-    public function getPeriod(): DateRange
+    public function getNbParticipants(): int
     {
-        return $this->period;
+        return $this->participants->count();
     }
 
-    public function getPricePerPerson(): Money
+    public function getMontantTotal(): Money
     {
-        return $this->pricePerPerson;
+        return Money::fromCents($this->montantTotalCents);
     }
 
-    public function getCapacity(): int
+    public function getStatut(): string
     {
-        return $this->capacity;
+        return $this->statut;
     }
 
-    public function getAvailablePlaces(): int
+    public function isConfirmee(): bool
     {
-        return $this->availablePlaces;
+        return $this->statut === 'confirmee';
     }
 
-    public function getStatus(): SejourStatus
+    public function isAnnulee(): bool
     {
-        return $this->status;
+        return $this->statut === 'annulee';
     }
 
-    public function getImageUrl(): ?string
+    public function getEmailContact(): string
     {
-        return $this->imageUrl;
+        return $this->emailContact;
+    }
+
+    public function getTelephoneContact(): string
+    {
+        return $this->telephoneContact;
     }
 
     public function getCreatedAt(): \DateTimeImmutable
@@ -548,239 +563,300 @@ final class Sejour implements AggregateRootInterface
         return $this->createdAt;
     }
 
-    public function getUpdatedAt(): \DateTimeImmutable
+    public function getConfirmedAt(): ?\DateTimeImmutable
     {
-        return $this->updatedAt;
+        return $this->confirmedAt;
     }
 }
 ```
 
-**Tests:**
+---
+
+## Kind-Entität: Participant
+
 ```php
 <?php
 
 declare(strict_types=1);
 
-namespace App\Tests\Unit\Domain\Catalog\Entity;
+namespace App\Domain\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Uid\Uuid;
+
+/**
+ * Entität: Participant (gehört zum Aggregat Reservation)
+ *
+ * ⚠️ Kann NUR über Reservation (das Aggregate Root) geändert werden
+ */
+#[ORM\Entity]
+#[ORM\Table(name: 'participant')]
+class Participant
+{
+    #[ORM\Id]
+    #[ORM\Column(type: 'uuid', unique: true)]
+    private Uuid $id;
+
+    /**
+     * Referenz auf das Aggregate Root (verpflichtend)
+     */
+    #[ORM\ManyToOne(targetEntity: Reservation::class, inversedBy: 'participants')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Reservation $reservation = null;
+
+    #[ORM\Column(type: 'string', length: 100)]
+    private string $nom;
+
+    #[ORM\Column(type: 'string', length: 100)]
+    private string $prenom;
+
+    #[ORM\Column(type: 'date_immutable')]
+    private \DateTimeImmutable $dateNaissance;
+
+    #[ORM\Column(type: 'integer')]
+    private int $numeroOrdre;
+
+    public function __construct()
+    {
+        $this->id = Uuid::v4();
+    }
+
+    // ========================================
+    // PACKAGE-PROTECTED SETTERS
+    // (nur von Reservation aus zugänglich)
+    // ========================================
+
+    /**
+     * @internal Wird nur von Reservation aufgerufen
+     */
+    public function setReservation(?Reservation $reservation): void
+    {
+        $this->reservation = $reservation;
+    }
+
+    // ========================================
+    // GETTERS
+    // ========================================
+
+    public function getId(): Uuid
+    {
+        return $this->id;
+    }
+
+    public function getNom(): string
+    {
+        return $this->nom;
+    }
+
+    public function setNom(string $nom): void
+    {
+        $this->nom = $nom;
+    }
+
+    public function getPrenom(): string
+    {
+        return $this->prenom;
+    }
+
+    public function setPrenom(string $prenom): void
+    {
+        $this->prenom = $prenom;
+    }
+
+    public function getDateNaissance(): \DateTimeImmutable
+    {
+        return $this->dateNaissance;
+    }
+
+    public function setDateNaissance(\DateTimeImmutable $dateNaissance): void
+    {
+        $this->dateNaissance = $dateNaissance;
+    }
+
+    public function getNumeroOrdre(): int
+    {
+        return $this->numeroOrdre;
+    }
+
+    public function setNumeroOrdre(int $numeroOrdre): void
+    {
+        $this->numeroOrdre = $numeroOrdre;
+    }
+
+    public function getAge(): int
+    {
+        return $this->dateNaissance->diff(new \DateTimeImmutable())->y;
+    }
+}
+```
+
+---
+
+## Tests des Aggregate Root
+
+```php
+<?php
+
+namespace App\Tests\Unit\Domain\Entity;
 
 use PHPUnit\Framework\Attributes\Test;
-use App\Domain\Catalog\Entity\Sejour;
-use App\Domain\Catalog\Exception\InvalidSejourException;
-use App\Domain\Catalog\Exception\SejourFullException;
-use App\Domain\Catalog\ValueObject\DateRange;
-use App\Domain\Catalog\ValueObject\SejourId;
-use App\Domain\Reservation\ValueObject\Money;
+use App\Domain\Entity\Reservation;
+use App\Domain\Entity\Participant;
+use App\Domain\Entity\Sejour;
+use App\Domain\Event\ReservationCreated;
+use App\Domain\Event\ParticipantAdded;
+use App\Domain\Event\ReservationConfirmed;
+use App\Domain\Exception\ReservationInvalideException;
+use App\Domain\Exception\SejourCompletException;
+use App\Domain\ValueObject\Money;
 use PHPUnit\Framework\TestCase;
 
-class SejourTest extends TestCase
+class ReservationTest extends TestCase
 {
-    #[Test]
-    public function it_creates_sejour_in_draft_status(): void
-    {
-        // ARRANGE
-        $id = SejourId::generate();
-        $period = DateRange::fromStrings('2025-07-15', '2025-07-22');
-        $price = Money::fromEuros(1299.99);
+    private Sejour $sejour;
 
+    protected function setUp(): void
+    {
+        $this->sejour = new Sejour();
+        $this->sejour->setDestination('Guadeloupe');
+        $this->sejour->setCapacite(10);
+        $this->sejour->setPrixTtc(Money::fromEuros(1299.99));
+    }
+
+    #[Test]
+    public function it_creates_reservation_with_domain_event(): void
+    {
         // ACT
-        $sejour = Sejour::create($id, 'Guadeloupe', $period, $price, 10);
-
-        // ASSERT
-        $this->assertTrue($sejour->getStatus()->isDraft());
-        $this->assertEquals(10, $sejour->getAvailablePlaces());
-        $this->assertCount(1, $sejour->pullDomainEvents()); // SejourCreatedEvent
-    }
-
-    #[Test]
-    public function it_publishes_sejour_when_valid(): void
-    {
-        // ARRANGE
-        $sejour = $this->createValidSejour();
-        $sejour->updateDescription('Magnifique séjour en Guadeloupe');
-
-        // ACT
-        $sejour->publish();
-
-        // ASSERT
-        $this->assertTrue($sejour->getStatus()->isPublished());
-        $this->assertCount(1, $sejour->pullDomainEvents()); // SejourPublishedEvent
-    }
-
-    #[Test]
-    public function it_throws_exception_when_publishing_without_description(): void
-    {
-        // ARRANGE
-        $sejour = $this->createValidSejour();
-        // Keine Beschreibung festgelegt
-
-        // ASSERT
-        $this->expectException(InvalidSejourException::class);
-        $this->expectExceptionMessage('Description required to publish');
-
-        // ACT
-        $sejour->publish();
-    }
-
-    #[Test]
-    public function it_reserves_places_successfully(): void
-    {
-        // ARRANGE
-        $sejour = $this->createPublishedSejour();
-
-        // ACT
-        $sejour->reservePlaces(3);
-
-        // ASSERT
-        $this->assertEquals(7, $sejour->getAvailablePlaces()); // 10 - 3
-    }
-
-    #[Test]
-    public function it_throws_exception_when_not_enough_places(): void
-    {
-        // ARRANGE
-        $sejour = $this->createPublishedSejour();
-
-        // ASSERT
-        $this->expectException(SejourFullException::class);
-
-        // ACT
-        $sejour->reservePlaces(15); // Mehr als Kapazität
-    }
-
-    #[Test]
-    public function it_releases_places_on_cancellation(): void
-    {
-        // ARRANGE
-        $sejour = $this->createPublishedSejour();
-        $sejour->reservePlaces(3); // 10 -> 7
-
-        // ACT
-        $sejour->releasePlaces(3); // 7 -> 10
-
-        // ASSERT
-        $this->assertEquals(10, $sejour->getAvailablePlaces());
-    }
-
-    #[Test]
-    public function it_prevents_price_change_with_reservations(): void
-    {
-        // ARRANGE
-        $sejour = $this->createPublishedSejour();
-        $sejour->reservePlaces(1); // Hat Reservierungen
-
-        // ASSERT
-        $this->expectException(InvalidSejourException::class);
-        $this->expectExceptionMessage('Cannot change price with existing reservations');
-
-        // ACT
-        $sejour->updatePrice(Money::fromEuros(1499.99));
-    }
-
-    #[Test]
-    public function it_detects_when_full(): void
-    {
-        // ARRANGE
-        $sejour = $this->createPublishedSejour();
-        $sejour->reservePlaces(10); // Alle Plätze
-
-        // ASSERT
-        $this->assertTrue($sejour->isFull());
-        $this->assertFalse($sejour->hasEnoughPlaces(1));
-    }
-
-    private function createValidSejour(): Sejour
-    {
-        $period = DateRange::fromStrings('2025-07-15', '2025-07-22');
-        $price = Money::fromEuros(1299.99);
-
-        return Sejour::create(
-            SejourId::generate(),
-            'Guadeloupe',
-            $period,
-            $price,
-            10
+        $reservation = new Reservation(
+            $this->sejour,
+            'client@example.com',
+            '0612345678'
         );
+
+        // ASSERT
+        $events = $reservation->pullDomainEvents();
+        $this->assertCount(1, $events);
+        $this->assertInstanceOf(ReservationCreated::class, $events[0]);
     }
 
-    private function createPublishedSejour(): Sejour
+    #[Test]
+    public function it_adds_participant_and_recalculates_total(): void
     {
-        $sejour = $this->createValidSejour();
-        $sejour->updateDescription('Magnifique séjour en Guadeloupe');
-        $sejour->publish();
-        $sejour->pullDomainEvents(); // Events leeren für Tests
+        // ARRANGE
+        $reservation = new Reservation($this->sejour, 'client@example.com', '0612345678');
+        $participant = new Participant();
+        $participant->setNom('Dupont');
+        $participant->setPrenom('Jean');
 
-        return $sejour;
+        // ACT
+        $reservation->addParticipant($participant);
+
+        // ASSERT
+        $this->assertCount(1, $reservation->getParticipants());
+        // 1299.99 + 30 % Einzelzimmerzuschlag
+        $this->assertEqualsWithDelta(1689.99, $reservation->getMontantTotal()->toEuros(), 0.01);
+
+        $events = $reservation->pullDomainEvents();
+        $this->assertInstanceOf(ParticipantAdded::class, $events[1]); // events[0] = ReservationCreated
+    }
+
+    #[Test]
+    public function it_confirms_reservation_and_reserves_places(): void
+    {
+        // ARRANGE
+        $reservation = new Reservation($this->sejour, 'client@example.com', '0612345678');
+        $reservation->addParticipant(new Participant());
+        $reservation->addParticipant(new Participant());
+
+        // ACT
+        $reservation->confirm();
+
+        // ASSERT
+        $this->assertTrue($reservation->isConfirmee());
+        $this->assertNotNull($reservation->getConfirmedAt());
+        $this->assertEquals(8, $this->sejour->getPlacesRestantes()); // 10 - 2
+
+        $events = $reservation->pullDomainEvents();
+        $lastEvent = end($events);
+        $this->assertInstanceOf(ReservationConfirmed::class, $lastEvent);
+    }
+
+    #[Test]
+    public function it_throws_exception_when_confirming_without_participants(): void
+    {
+        // ARRANGE
+        $reservation = new Reservation($this->sejour, 'client@example.com', '0612345678');
+
+        // ASSERT
+        $this->expectException(ReservationInvalideException::class);
+        $this->expectExceptionMessage('Eine Buchung muss mindestens 1 Teilnehmer haben');
+
+        // ACT
+        $reservation->confirm();
+    }
+
+    #[Test]
+    public function it_throws_exception_when_modifying_confirmed_reservation(): void
+    {
+        // ARRANGE
+        $reservation = new Reservation($this->sejour, 'client@example.com', '0612345678');
+        $reservation->addParticipant(new Participant());
+        $reservation->confirm();
+
+        // ASSERT
+        $this->expectException(ReservationInvalideException::class);
+        $this->expectExceptionMessage('Eine bestätigte Buchung kann nicht geändert werden');
+
+        // ACT
+        $reservation->addParticipant(new Participant());
+    }
+
+    #[Test]
+    public function it_throws_exception_when_sejour_full(): void
+    {
+        // ARRANGE
+        $sejourComplet = new Sejour();
+        $sejourComplet->setCapacite(1);
+        $sejourComplet->setPlacesRestantes(0); // Ausgebucht
+
+        $reservation = new Reservation($sejourComplet, 'client@example.com', '0612345678');
+
+        // ASSERT
+        $this->expectException(SejourCompletException::class);
+
+        // ACT
+        $reservation->addParticipant(new Participant());
+    }
+
+    #[Test]
+    public function it_cancels_reservation_and_releases_places(): void
+    {
+        // ARRANGE
+        $reservation = new Reservation($this->sejour, 'client@example.com', '0612345678');
+        $reservation->addParticipant(new Participant());
+        $reservation->confirm(); // Plätze reserviert
+
+        // ACT
+        $reservation->cancel('Der Kunde hat es sich anders überlegt');
+
+        // ASSERT
+        $this->assertTrue($reservation->isAnnulee());
+        $this->assertEquals(10, $this->sejour->getPlacesRestantes()); // Plätze freigegeben
     }
 }
 ```
 
 ---
 
-## Aggregate Root Checkliste
+## Checkliste Aggregate Root
 
-- [ ] Implementiert `AggregateRootInterface`
-- [ ] Privater Konstruktor (Factory-Methoden verwenden)
-- [ ] Globale Identität (UUID via Value Object)
-- [ ] Domain Events verwalten (`recordEvent()`, `pullDomainEvents()`)
-- [ ] Geschäftsinvarianten validieren (in Methoden)
-- [ ] Privates `ensure*Invariant()` für Validierungen
-- [ ] Kind-Entitäten nur über Aggregate Root verwalten
-- [ ] Keine öffentlichen Setters (nur Business-Methoden)
-- [ ] Unit-Tests > 90% Abdeckung
-- [ ] Factory für komplexe Erstellung
-- [ ] Repository-Interface in Domain-Layer
-
----
-
-## Best Practices
-
-### ✅ DO
-
-```php
-// Geschäftslogik kapseln
-public function confirm(): void
-{
-    $this->ensureCanBeConfirmed();
-    $this->status = Status::CONFIRMED;
-    $this->recordEvent(new ConfirmedEvent(...));
-}
-
-// Invarianten sichern
-private function ensureCanBeConfirmed(): void
-{
-    if (!$this->status->canBeConfirmed()) {
-        throw new InvalidStateException();
-    }
-}
-```
-
-### ❌ DON'T
-
-```php
-// ❌ Öffentliche Setters vermeiden
-public function setStatus(Status $status): void
-{
-    $this->status = $status; // Keine Validierung!
-}
-
-// ❌ Kind-Entitäten direkt exponieren
-public function getParticipants(): array
-{
-    return $this->participants; // Kann extern modifiziert werden!
-}
-
-// ✅ Stattdessen: Read-only Kopie zurückgeben
-public function getParticipants(): array
-{
-    return array_map(
-        fn(Participant $p) => clone $p,
-        $this->participants
-    );
-}
-```
-
----
-
-**Erstellungsdatum:** 2025-11-26
-**Version:** 1.0.0
-**Autor:** The Bearded Bear
+- [ ] Klasse mit Identität (UUID)
+- [ ] Konstruktor erzeugt einen gültigen Zustand
+- [ ] OneToMany-Beziehungen mit `cascade: ['persist', 'remove']`
+- [ ] `orphanRemoval: true` für Kind-Entitäten
+- [ ] Geschäftsinvarianten geschützt (private Methoden `ensure*()`)
+- [ ] Domain Events aufgezeichnet (`recordEvent()`)
+- [ ] Keine öffentlichen Setter (starke Kapselung)
+- [ ] Sprechende Geschäftsmethoden (klare Absicht)
+- [ ] Umfassende Unit-Tests (Invarianten, Events)
+- [ ] Geschäftsregeln im PHPDoc dokumentiert

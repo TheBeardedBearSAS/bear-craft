@@ -10,14 +10,14 @@ Validate Clean Architecture implementation in PHP project.
    - Validate Infrastructure implementations
    - Analyze Presentation layer structure
 
-2. **Dependency Verification**
+2. **Dependency Vérification**
    - Check dependency direction (inward only)
    - Identify circular dependencies
    - Verify interface segregation
    - Validate dependency injection
 
 3. **Pattern Compliance**
-   - Repository pattern verification
+   - Repository pattern vérification
    - CQRS/Command pattern analysis
    - Event-driven architecture check
    - Value Object validation

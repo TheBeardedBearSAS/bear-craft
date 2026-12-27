@@ -68,7 +68,7 @@ Karpathy rapporte être passé de 80% de code manuel à **80% de code généré 
 
 - **Petits diffs** : agent produit des diffs < 50 lignes, reviewés unitairement
 - **Tests first** : spécifier le comportement par un test avant de laisser l'agent coder
-- **Verification loops** : toujours fournir un moyen de vérifier (test, screenshot, commande)
+- **Vérification loops** : toujours fournir un moyen de vérifier (test, screenshot, commande)
 - **Fresh context** : nouvelle session agent pour chaque feature indépendante
 - **Human-in-the-loop** : jamais d'auto-merge sans review humaine sur code critique
 

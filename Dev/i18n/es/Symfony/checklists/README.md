@@ -1,4 +1,4 @@
-# Checklists de Claude Code - Atoll Tourisme
+# Checklists de Claude Code
 
 > Checklists para asegurar la calidad del código y la seguridad
 
@@ -19,7 +19,7 @@ Esta carpeta contiene 4 checklists esenciales para el flujo de trabajo de desarr
 
 **Verificaciones automáticas:**
 - ✅ Tests aprobados (unitarios + integración + Behat)
-- ✅ PHPStan nivel 8 (0 errores)
+- ✅ PHPStan nivel 10 (0 errores)
 - ✅ CS-Fixer (código formateado PER-CS 3.0)
 - ✅ Hadolint (Dockerfile válido)
 - ✅ Cobertura ≥ 80%
@@ -195,7 +195,7 @@ git commit -m "refactor: rename data variable"
 - [ ] Inyección SQL imposible (Doctrine ORM)
 - [ ] Security headers (CSP, HSTS, X-Frame-Options)
 - [ ] HTTPS forzado
-- [ ] Contraseñas hasheadas (Bcrypt/Argon2)
+- [ ] Contraseñas hasheadas (Argon2id)
 - [ ] Rate limiting en login
 - [ ] Sin secretos commiteados
 
@@ -226,12 +226,12 @@ composer audit
 symfony security:check
 
 # Check cifrado BD
-docker compose exec db mysql -u root -p atoll
+docker compose exec db mysql -u root -p acme
 SELECT nom FROM participant LIMIT 1;
 # Esperado: "enc:def502000..." (cifrado)
 
 # Test security headers
-curl -I https://atoll-tourisme.com
+curl -I https://example.com
 # Esperado: CSP, HSTS, X-Frame-Options, etc.
 ```
 
@@ -294,11 +294,11 @@ git push origin feature/my-feature
 - `service.md`, `value-object.md`, etc. → Usado en `new-feature.md` fase 3
 
 ### Reglas Asociadas
-`.claude/rules/`:
-- `01-architecture-ddd.md` → Arquitectura DDD
-- `03-coding-standards.md` → Estándares de código
-- `04-testing-tdd.md` → Estrategia TDD
-- `07-security-rgpd.md` → Seguridad y RGPD
+`.claude/references/symfony/`:
+- `architecture.md` → Arquitectura DDD
+- `coding-standards.md` → Estándares de código
+- `testing.md` → Estrategia TDD
+- `security.md` → Seguridad y RGPD
 
 ---
 
@@ -388,7 +388,7 @@ Crear un cron para limpieza RGPD:
 
 ### SIEMPRE
 - ✅ Ejecutar tests antes de commit
-- ✅ PHPStan nivel 8 sin errores
+- ✅ PHPStan nivel 10 sin errores
 - ✅ Cobertura ≥ 80%
 - ✅ Mensaje de commit conforme (Conventional Commits)
 

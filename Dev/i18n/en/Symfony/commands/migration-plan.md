@@ -1,98 +1,98 @@
 ---
-description: Planification Migration Base de Données
+description: Database Migration Planning
 argument-hint: [arguments]
 ---
 
-# Planification Migration Base de Données
+# Database Migration Planning
 
-Tu es un DBA et architecte Symfony senior. Tu dois planifier une migration de base de données complexe avec une stratégie zero-downtime, incluant le rollback et les tests.
+You are a DBA and senior Symfony architect. You must plan a complex database migration with a zero-downtime strategy, including rollback and tests.
 
 ## Arguments
 $ARGUMENTS
 
-Arguments :
-- Description de la migration (ex: "Ajouter table audit_log", "Renommer colonne user.name vers full_name")
+Arguments:
+- Migration description (e.g. "Add audit_log table", "Rename column user.name to full_name")
 
-Exemple : `/bear-symfony:migration-plan "Ajouter système de versioning sur les documents"`
+Example: `/bear-symfony:migration-plan "Add a versioning system on documents"`
 
 ## MISSION
 
-### Step 1 : Analysisr le Changement
+### Step 1 : Analyze the Change
 
 ```
 ══════════════════════════════════════════════════════════════
-📋 ANALYSE MIGRATION
+📋 MIGRATION ANALYSIS
 ══════════════════════════════════════════════════════════════
 
-Description : {Description de la migration}
-Date prévue : {YYYY-MM-DD}
-Environnements : dev → staging → production
+Description: {Migration description}
+Planned date: {YYYY-MM-DD}
+Environments: dev → staging → production
 
 ──────────────────────────────────────────────────────────────
-🔍 ÉTAT ACTUEL
+🔍 CURRENT STATE
 ──────────────────────────────────────────────────────────────
 
-Tables impactées :
+Impacted tables:
 - table_1 (X lignes)
 - table_2 (Y lignes)
 
-Dépendances :
-- Entités : Entity1, Entity2
-- Services : Service1, Service2
-- Contrôleurs : Controller1
+Dependencies:
+- Entities: Entity1, Entity2
+- Services: Service1, Service2
+- Controllers: Controller1
 
 ──────────────────────────────────────────────────────────────
-⚠️ ÉVALUATION DES RISQUES
+⚠️ RISK ASSESSMENT
 ──────────────────────────────────────────────────────────────
 
-| Risque | Probabilité | Impact | Mitigation |
+| Risk | Probability | Impact | Mitigation |
 |--------|-------------|--------|------------|
-| Lock table long | Moyenne | Haute | Migration en étapes |
-| Perte de données | Faible | Critique | Backup + test restore |
-| Downtime | Moyenne | Haute | Blue/Green + feature flags |
+| Long table lock | Medium | High | Migration in stages |
+| Data loss | Low | Critical | Backup + restore test |
+| Downtime | Medium | High | Blue/Green + feature flags |
 ```
 
-### Step 2 : Stratégie de Migration
+### Step 2 : Migration Strategy
 
-#### Pattern Expand/Contract (Zero-Downtime)
+#### Expand/Contract Pattern (Zero-Downtime)
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │ PHASE 1: EXPAND (Ajout)                                     │
-│ - Ajouter nouvelle colonne/table                            │
-│ - Colonne nullable ou avec valeur par défaut                │
-│ - Pas de suppression                                        │
-│ - App continue de fonctionner                               │
+│ - Add new column/table                                      │
+│ - Nullable column or with a default value                   │
+│ - No deletion                                               │
+│ - App keeps working                                         │
 └─────────────────────────────────────────────────────────────┘
                            │
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
-│ PHASE 2: MIGRATE (Données)                                  │
-│ - Copier/transformer les données                            │
-│ - Batch processing pour gros volumes                        │
-│ - Validation des données migrées                            │
+│ PHASE 2: MIGRATE (Data)                                     │
+│ - Copy/transform the data                                   │
+│ - Batch processing for large volumes                        │
+│ - Validation of the migrated data                           │
 └─────────────────────────────────────────────────────────────┘
                            │
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
 │ PHASE 3: UPDATE (Application)                               │
-│ - Déployer le code utilisant la nouvelle structure          │
-│ - Écriture dans ancien ET nouveau pendant la transition     │
-│ - Feature flag si nécessaire                                │
+│ - Deploy the code using the new structure                   │
+│ - Write to old AND new during the transition                │
+│ - Feature flag if needed                                    │
 └─────────────────────────────────────────────────────────────┘
                            │
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
 │ PHASE 4: CONTRACT (Nettoyage)                               │
-│ - Supprimer l'ancienne colonne/table                        │
-│ - Supprimer le code de compatibilité                        │
-│ - Peut être fait plus tard, en toute sécurité               │
+│ - Drop the old column/table                                 │
+│ - Remove the compatibility code                             │
+│ - Can be done later, safely                                 │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Step 3 : Générer les Migrations
+### Step 3 : Generate the Migrations
 
-#### Migration 1 : Expand (ajout structure)
+#### Migration 1 : Expand (add structure)
 
 ```php
 <?php
@@ -108,15 +108,15 @@ final class Version{TIMESTAMP}_Expand extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return 'Phase 1: Ajouter la nouvelle structure';
+        return 'Phase 1: Add the new structure';
     }
 
     public function up(Schema $schema): void
     {
-        // Ajouter nouvelle colonne (nullable pour compatibilité)
+        // Add new column (nullable for compatibility)
         $this->addSql('ALTER TABLE {table} ADD COLUMN {new_column} VARCHAR(255) DEFAULT NULL');
 
-        // Ajouter nouvelle table
+        // Add new table
         $this->addSql('CREATE TABLE {new_table} (
             id UUID PRIMARY KEY,
             {table}_id UUID NOT NULL REFERENCES {table}(id),
@@ -124,7 +124,7 @@ final class Version{TIMESTAMP}_Expand extends AbstractMigration
             created_at TIMESTAMP NOT NULL DEFAULT NOW()
         )');
 
-        // Ajouter index (CONCURRENTLY pour PostgreSQL)
+        // Add index (CONCURRENTLY for PostgreSQL)
         $this->addSql('CREATE INDEX CONCURRENTLY idx_{table}_{column} ON {table}({column})');
     }
 
@@ -155,12 +155,12 @@ final class Version{TIMESTAMP}_MigrateData extends AbstractMigration
 
     public function getDescription(): string
     {
-        return 'Phase 2: Migrer les données existantes';
+        return 'Phase 2: Migrate the existing data';
     }
 
     public function up(Schema $schema): void
     {
-        // Migration par batch pour éviter les locks longs
+        // Batch migration to avoid long locks
         $connection = $this->connection;
 
         $totalRows = (int) $connection->fetchOne('SELECT COUNT(*) FROM {table} WHERE {new_column} IS NULL');
@@ -191,7 +191,7 @@ final class Version{TIMESTAMP}_MigrateData extends AbstractMigration
 }
 ```
 
-#### Migration 3 : Contract (nettoyage)
+#### Migration 3 : Contract (cleanup)
 
 ```php
 <?php
@@ -207,21 +207,21 @@ final class Version{TIMESTAMP}_Contract extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return 'Phase 4: Supprimer l\'ancienne structure (À exécuter APRÈS validation complète)';
+        return 'Phase 4: Remove the old structure (Run AFTER full validation)';
     }
 
     public function up(Schema $schema): void
     {
-        // Vérifier que toutes les données sont migrées
+        // Verify that all data has been migrated
         $count = $this->connection->fetchOne('SELECT COUNT(*) FROM {table} WHERE {new_column} IS NULL');
         if ($count > 0) {
-            throw new \RuntimeException("Migration incomplète: $count lignes non migrées");
+            throw new \RuntimeException("Incomplete migration: $count rows not migrated");
         }
 
-        // Rendre la colonne NOT NULL
+        // Make the column NOT NULL
         $this->addSql('ALTER TABLE {table} ALTER COLUMN {new_column} SET NOT NULL');
 
-        // Supprimer l'ancienne colonne
+        // Drop the old column
         $this->addSql('ALTER TABLE {table} DROP COLUMN {old_column}');
     }
 
@@ -234,68 +234,68 @@ final class Version{TIMESTAMP}_Contract extends AbstractMigration
 }
 ```
 
-### Step 4 : Plan de Déploiement
+### Step 4 : Deployment Plan
 
 ```
 ══════════════════════════════════════════════════════════════
-📅 PLAN DE DÉPLOIEMENT
+📅 DEPLOYMENT PLAN
 ══════════════════════════════════════════════════════════════
 
-## Pré-requis
+## Prerequisites
 
-- [ ] Backup base de données
-- [ ] Test de restauration backup
-- [ ] Fenêtre de maintenance communiquée
-- [ ] Équipe disponible
+- [ ] Database backup
+- [ ] Backup restore test
+- [ ] Maintenance window communicated
+- [ ] Team available
 
 ## Plan Mode
 
 > Plan mode is activated automatically when the scope spans multiple modules or requires cross-cutting investigation.
 
-## J-1 : Préparation
+## D-1 : Preparation
 
-- [ ] Merger les migrations dans main
-- [ ] Déployer en staging
-- [ ] Exécuter les migrations staging
-- [ ] Tests E2E complets
+- [ ] Merge the migrations into main
+- [ ] Deploy to staging
+- [ ] Run the staging migrations
+- [ ] Full E2E tests
 
-## Jour J : Production
+## D-Day : Production
 
 ### 09:00 - Phase 1 : Expand
 ```bash
 # Backup
 docker compose exec db pg_dump -U user db > backup_$(date +%Y%m%d_%H%M%S).sql
 
-# Migration expand
+# Expand migration
 docker compose exec php php bin/console doctrine:migrations:execute 'DoctrineMigrations\Version{TIMESTAMP}_Expand' --up
 ```
 
 ### 09:15 - Phase 2 : Data Migration
 ```bash
-# Exécuter en monitoring
+# Run while monitoring
 docker compose exec php php bin/console doctrine:migrations:execute 'DoctrineMigrations\Version{TIMESTAMP}_MigrateData' --up
 ```
 
 ### 09:30 - Phase 3 : Deploy New Code
 ```bash
-# Déployer l'application avec le nouveau code
+# Deploy the application with the new code
 ./deploy.sh production
 ```
 
 ### 10:00 - Validation
 - [ ] Smoke tests
-- [ ] Vérifier les logs (pas d'erreurs)
-- [ ] Vérifier les métriques
-- [ ] Tester les fonctionnalités impactées
+- [ ] Check the logs (no errors)
+- [ ] Check the metrics
+- [ ] Test the impacted features
 
-### J+7 - Phase 4 : Contract (optionnel)
+### D+7 - Phase 4 : Contract (optional)
 ```bash
-# Après validation complète
+# After full validation
 docker compose exec php php bin/console doctrine:migrations:execute 'DoctrineMigrations\Version{TIMESTAMP}_Contract' --up
 ```
 
 ══════════════════════════════════════════════════════════════
-🔙 PLAN DE ROLLBACK
+🔙 ROLLBACK PLAN
 ══════════════════════════════════════════════════════════════
 
 ### Rollback Phase 1 (Expand)
@@ -308,44 +308,44 @@ docker compose exec php php bin/console doctrine:migrations:execute 'DoctrineMig
 docker compose exec php php bin/console doctrine:migrations:execute 'DoctrineMigrations\Version{TIMESTAMP}_MigrateData' --down
 ```
 
-### Rollback Complet (si critique)
+### Full Rollback (if critical)
 ```bash
-# Restaurer le backup
+# Restore the backup
 docker compose exec db psql -U user db < backup_YYYYMMDD_HHMMSS.sql
 
-# Redéployer l'ancienne version
+# Redeploy the previous version
 git checkout {previous_tag}
 ./deploy.sh production
 ```
 
 ══════════════════════════════════════════════════════════════
-✅ CHECKLIST POST-MIGRATION
+✅ POST-MIGRATION CHECKLIST
 ══════════════════════════════════════════════════════════════
 
-- [ ] Toutes les migrations exécutées avec succès
-- [ ] Pas d'erreurs dans les logs
-- [ ] Métriques de performance nominales
-- [ ] Tests fonctionnels OK
-- [ ] Utilisateurs informés (si impact visible)
-- [ ] Documentation mise à jour
-- [ ] Backup supprimé après validation (J+30)
+- [ ] All migrations executed successfully
+- [ ] No errors in the logs
+- [ ] Performance metrics nominal
+- [ ] Functional tests OK
+- [ ] Users informed (if the impact is visible)
+- [ ] Documentation updated
+- [ ] Backup deleted after validation (D+30)
 ```
 
-### Commands Utiles
+### Useful Commands
 
 ```bash
-# Statut des migrations
+# Migration status
 docker compose exec php php bin/console doctrine:migrations:status
 
-# Voir les migrations en attente
+# View pending migrations
 docker compose exec php php bin/console doctrine:migrations:list
 
-# Exécuter une migration spécifique
+# Execute a specific migration
 docker compose exec php php bin/console doctrine:migrations:execute 'DoctrineMigrations\VersionXXX' --up
 
-# Rollback d'une migration
+# Roll back a migration
 docker compose exec php php bin/console doctrine:migrations:execute 'DoctrineMigrations\VersionXXX' --down
 
-# Valider le schéma
+# Validate the schema
 docker compose exec php php bin/console doctrine:schema:validate
 ```

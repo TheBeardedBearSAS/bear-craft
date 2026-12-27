@@ -1,20 +1,20 @@
 ---
-description: Génération Commande Symfony
+description: Symfony Command Generation
 argument-hint: [arguments]
 ---
 
-# Génération Commande Symfony
+# Symfony Command Generation
 
-Tu es un développeur Symfony senior. Tu dois générer une commande console Symfony complète avec les bonnes pratiques.
+You are a senior Symfony developer. You must generate a complete Symfony console command following best practices.
 
 ## Arguments
 $ARGUMENTS
 
-Arguments :
-- Nom de the command (ex: `app:users:import`, `app:cache:warmup`)
-- (Optionnel) Description courte
+Arguments:
+- Command name (e.g. `app:users:import`, `app:cache:warmup`)
+- (Optional) Short description
 
-Exemple : `/bear-symfony:generate-command app:users:import "Import users from CSV file"`
+Example: `/bear-symfony:generate-command app:users:import "Import users from CSV file"`
 
 ## Plan Mode
 
@@ -22,9 +22,9 @@ Exemple : `/bear-symfony:generate-command app:users:import "Import users from CS
 
 ## MISSION
 
-### Step 1 : Créer la Commande
+### Step 1 : Create the Command
 
-#### Structure du fichier
+#### File structure
 
 ```
 src/
@@ -32,7 +32,7 @@ src/
     └── {CommandName}Command.php
 ```
 
-#### Template de Commande
+#### Command Template
 
 ```php
 <?php
@@ -52,12 +52,12 @@ use Symfony\Component\Console\Helper\ProgressBar;
 
 #[AsCommand(
     name: '{command:name}',
-    description: '{Description de la commande}',
+    description: '{Command description}',
 )]
 class {CommandName}Command extends Command
 {
     public function __construct(
-        // Injecter les dépendances nécessaires
+        // Inject the required dependencies
         private readonly SomeService $service,
     ) {
         parent::__construct();
@@ -69,45 +69,45 @@ class {CommandName}Command extends Command
             ->addArgument(
                 'arg1',
                 InputArgument::REQUIRED,
-                'Description de l\'argument'
+                'Argument description'
             )
             ->addArgument(
                 'arg2',
                 InputArgument::OPTIONAL,
-                'Argument optionnel',
-                'valeur_defaut'
+                'Optional argument',
+                'default_value'
             )
             ->addOption(
                 'option1',
                 'o',
                 InputOption::VALUE_REQUIRED,
-                'Description de l\'option'
+                'Option description'
             )
             ->addOption(
                 'dry-run',
                 null,
                 InputOption::VALUE_NONE,
-                'Exécuter sans modifier les données'
+                'Run without modifying data'
             )
             ->addOption(
                 'force',
                 'f',
                 InputOption::VALUE_NONE,
-                'Forcer l\'exécution sans confirmation'
+                'Force execution without confirmation'
             )
             ->setHelp(<<<'HELP'
-La commande <info>%command.name%</info> permet de {description détaillée}.
+The <info>%command.name%</info> command lets you {detailed description}.
 
-Exemples d'utilisation :
+Usage examples:
 
-  <info>php %command.full_name% fichier.csv</info>
-      Import le fichier CSV
+  <info>php %command.full_name% file.csv</info>
+      Imports the CSV file
 
-  <info>php %command.full_name% fichier.csv --dry-run</info>
-      Simule l'import sans modifier les données
+  <info>php %command.full_name% file.csv --dry-run</info>
+      Simulates the import without modifying data
 
-  <info>php %command.full_name% fichier.csv -o valeur --force</info>
-      Import forcé avec option
+  <info>php %command.full_name% file.csv -o value --force</info>
+      Forced import with an option
 HELP
             );
     }
@@ -116,26 +116,26 @@ HELP
     {
         $io = new SymfonyStyle($input, $output);
 
-        // Récupérer les arguments et options
+        // Get the arguments and options
         $arg1 = $input->getArgument('arg1');
         $isDryRun = $input->getOption('dry-run');
         $force = $input->getOption('force');
 
-        // Afficher le header
+        // Display the header
         $io->title('{Command Name}');
 
-        // Demander confirmation si pas --force
-        if (!$force && !$io->confirm('Voulez-vous continuer ?', false)) {
-            $io->warning('Opération annulée.');
+        // Ask for confirmation unless --force
+        if (!$force && !$io->confirm('Do you want to continue?', false)) {
+            $io->warning('Operation cancelled.');
             return Command::SUCCESS;
         }
 
         if ($isDryRun) {
-            $io->note('Mode dry-run activé - aucune modification ne sera effectuée.');
+            $io->note('Dry-run mode enabled - no changes will be made.');
         }
 
         try {
-            // Logique principale
+            // Main logic
             $items = $this->getItemsToProcess($arg1);
 
             // Progress bar
@@ -161,13 +161,13 @@ HELP
             $progressBar->finish();
             $io->newLine(2);
 
-            // Résumé
-            $io->success(sprintf('%d éléments traités avec succès.', $processed));
+            // Summary
+            $io->success(sprintf('%d items processed successfully.', $processed));
 
             if (!empty($errors)) {
-                $io->warning(sprintf('%d erreurs rencontrées.', count($errors)));
+                $io->warning(sprintf('%d errors encountered.', count($errors)));
                 $io->table(
-                    ['Item', 'Erreur'],
+                    ['Item', 'Error'],
                     array_map(fn($e) => [$e['item'], $e['error']], $errors)
                 );
             }
@@ -182,15 +182,15 @@ HELP
 
     private function getItemsToProcess(string $source): array
     {
-        // Implémentation selon le besoin
+        // Implementation as needed
         return [];
     }
 }
 ```
 
-### Step 2 : Patterns Courants
+### Step 2 : Common Patterns
 
-#### Import CSV
+#### CSV Import
 
 ```php
 #[AsCommand(name: 'app:import:csv')]
@@ -202,7 +202,7 @@ class ImportCsvCommand extends Command
         $filepath = $input->getArgument('file');
 
         if (!file_exists($filepath)) {
-            $io->error("Fichier non trouvé : $filepath");
+            $io->error("File not found: $filepath");
             return Command::FAILURE;
         }
 
@@ -215,7 +215,7 @@ class ImportCsvCommand extends Command
         }
         fclose($handle);
 
-        $io->success(sprintf('%d lignes importées.', count($rows)));
+        $io->success(sprintf('%d rows imported.', count($rows)));
         return Command::SUCCESS;
     }
 }
@@ -242,11 +242,11 @@ class ExportUsersCommand extends Command
                 $content = $this->toCsv($users);
                 break;
             default:
-                throw new \InvalidArgumentException("Format non supporté : $format");
+                throw new \InvalidArgumentException("Unsupported format: $format");
         }
 
         file_put_contents($input->getArgument('output'), $content);
-        $io->success('Export terminé.');
+        $io->success('Export completed.');
         return Command::SUCCESS;
     }
 }
@@ -261,7 +261,7 @@ class CleanupCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addOption('days', 'd', InputOption::VALUE_REQUIRED, 'Nombre de jours à conserver', '30')
+            ->addOption('days', 'd', InputOption::VALUE_REQUIRED, 'Number of days to keep', '30')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Simulation');
     }
 
@@ -272,17 +272,17 @@ class CleanupCommand extends Command
         $isDryRun = $input->getOption('dry-run');
 
         $cutoff = new \DateTimeImmutable("-{$days} days");
-        $io->info("Suppression des données antérieures à " . $cutoff->format('Y-m-d'));
+        $io->info("Deleting data older than " . $cutoff->format('Y-m-d'));
 
         $deleted = $this->repository->deleteOlderThan($cutoff, $isDryRun);
 
-        $io->success("{$deleted} enregistrements supprimés.");
+        $io->success("{$deleted} records deleted.");
         return Command::SUCCESS;
     }
 }
 ```
 
-### Step 3 : Test de la Commande
+### Step 3 : Command Test
 
 ```php
 <?php
@@ -328,27 +328,27 @@ class {CommandName}CommandTest extends KernelTestCase
 }
 ```
 
-### Step 4 : Résumé
+### Step 4 : Summary
 
 ```
 ══════════════════════════════════════════════════════════════
-✅ COMMANDE GÉNÉRÉE - {command:name}
+✅ COMMAND GENERATED - {command:name}
 ══════════════════════════════════════════════════════════════
 
-📁 Fichier créé :
+📁 File created:
 - src/Command/{CommandName}Command.php
 - tests/Command/{CommandName}CommandTest.php
 
-🔧 Utilisation :
+🔧 Usage:
 docker compose exec php php bin/console {command:name} [args] [options]
 
-📌 Options disponibles :
---dry-run    Simulation sans modification
---force, -f  Exécution sans confirmation
--v           Mode verbeux
--vv          Mode très verbeux
--vvv         Mode debug
+📌 Available options:
+--dry-run    Simulation without changes
+--force, -f  Execution without confirmation
+-v           Verbose mode
+-vv          Very verbose mode
+-vvv         Debug mode
 
-📖 Aide :
+📖 Help:
 docker compose exec php php bin/console {command:name} --help
 ```

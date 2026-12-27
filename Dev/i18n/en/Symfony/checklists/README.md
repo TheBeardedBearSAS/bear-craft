@@ -1,4 +1,4 @@
-# Claude Code Checklists - Atoll Tourisme
+# Claude Code Checklists
 
 > Checklists to ensure code quality and security
 
@@ -195,7 +195,7 @@ git commit -m "refactor: rename data variable"
 - [ ] SQL Injection impossible (Doctrine ORM)
 - [ ] Security headers (CSP, HSTS, X-Frame-Options)
 - [ ] HTTPS enforced
-- [ ] Hashed passwords (Bcrypt/Argon2)
+- [ ] Hashed passwords (Argon2id)
 - [ ] Rate limiting on login
 - [ ] No committed secrets
 
@@ -226,12 +226,12 @@ composer audit
 symfony security:check
 
 # Check DB encryption
-docker compose exec db mysql -u root -p atoll
+docker compose exec db mysql -u root -p acme
 SELECT nom FROM participant LIMIT 1;
 # Expected: "enc:def502000..." (encrypted)
 
 # Test security headers
-curl -I https://atoll-tourisme.com
+curl -I https://example.com
 # Expected: CSP, HSTS, X-Frame-Options, etc.
 ```
 
@@ -294,11 +294,11 @@ git push origin feature/my-feature
 - `service.md`, `value-object.md`, etc. → Used in `new-feature.md` phase 3
 
 ### Associated Rules
-`.claude/rules/`:
-- `01-architecture-ddd.md` → DDD Architecture
-- `03-coding-standards.md` → Code standards
-- `04-testing-tdd.md` → TDD strategy
-- `07-security-rgpd.md` → Security and GDPR
+`.claude/references/symfony/`:
+- `architecture.md` → DDD Architecture
+- `coding-standards.md` → Code standards
+- `testing.md` → TDD strategy
+- `security.md` → Security and GDPR
 
 ---
 

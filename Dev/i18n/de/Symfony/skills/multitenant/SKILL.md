@@ -5,6 +5,6 @@ description: "Regel 08: Multitenant - Isolation und Sicherheit. Use when working
 
 # Regel 08: Multitenant - Isolation und Sicherheit
 
-This skill provides guidelines and best practices.
+Dieser Skill enthält Richtlinien und Best Practices.
 
-See ../../references/symfony/multitenant.md for detailed documentation.
+Die ausführliche Dokumentation steht in ../../references/symfony/multitenant.md.

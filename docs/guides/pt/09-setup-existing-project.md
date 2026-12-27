@@ -343,7 +343,7 @@ Qual framework ou stack tecnológica é usada?
 Peça ao Claude para identificar padrões arquiteturais:
 
 ```
-Analise a arquitetura deste projeto:
+Análise a arquitetura deste projeto:
 1. Qual padrão arquitetural ele segue? (MVC, Clean Architecture, etc.)
 2. Quais são as principais camadas e suas responsabilidades?
 3. Como o código está organizado em módulos/domínios?
@@ -379,7 +379,7 @@ Liste as entidades principais e explique seus relacionamentos.
 
 ```
 @database-architect
-Analise o schema do banco de dados neste projeto.
+Análise o schema do banco de dados neste projeto.
 Quais são as entidades principais, seus relacionamentos e padrões que você nota?
 ```
 
@@ -478,7 +478,7 @@ Peça ao Claude para analisar antes de fazer alterações:
 Eu quero [descreva sua tarefa].
 
 Antes de fazer quaisquer alterações:
-1. Analise o código relevante
+1. Análise o código relevante
 2. Explique sua abordagem
 3. Liste os arquivos que você vai modificar
 4. Descreva os testes que você vai adicionar ou atualizar

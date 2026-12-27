@@ -103,10 +103,10 @@ Si OUI:
 **Benchmark:**
 ```bash
 # Avant
-ab -n 1000 -c 10 https://atoll.local/api/endpoint
+ab -n 1000 -c 10 https://acme.localhost/api/endpoint
 
 # Après
-ab -n 1000 -c 10 https://atoll.local/api/endpoint
+ab -n 1000 -c 10 https://acme.localhost/api/endpoint
 ```
 
 ### RGPD / Données personnelles
@@ -279,7 +279,7 @@ Avant de commencer l'implémentation:
 
 ---
 
-## Exemple concret Atoll Tourisme
+## Exemple concret Acme Travel
 
 ### Objectif
 Ajouter la gestion des options payantes sur les réservations (assurance annulation, supplément single, etc.)

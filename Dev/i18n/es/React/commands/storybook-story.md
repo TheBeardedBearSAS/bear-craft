@@ -1,405 +1,379 @@
 ---
-description: Generar Historia de Storybook
+description: Generar una story de Storybook
 ---
 
-# Generar Historia de Storybook
+# Generar una story de Storybook
 
-Genera historias de Storybook para documentar y probar componentes React de forma aislada.
+Generar una story de Storybook para un componente React existente.
 
-## Que es Storybook
+## Qué hace este comando
 
-Storybook es una herramienta para desarrollar componentes de UI de forma aislada. Permite:
+1. **Generación de la story**
+   - Crear el archivo de story del componente
+   - Generar todas las variantes del componente
+   - Añadir controles interactivos (args)
+   - Configurar los parámetros de la story
+   - Añadir documentación
 
-- Documentar componentes visualmente
-- Probar diferentes estados y props
-- Desarrollar componentes independientemente
-- Crear una biblioteca de componentes reutilizables
+2. **Plantillas utilizadas**
+   - Formato CSF 3.0 (Component Story Format)
+   - Tipos TypeScript
+   - Args y argTypes
+   - Variantes de stories
+
+3. **Archivo generado**
+   ```
+   src/components/ComponentName/
+   └── ComponentName.stories.tsx
+   ```
+
+## Cómo usar
+
+```bash
+# Generar la story de un componente existente
+npm run generate:story ComponentName
+
+# Con una ruta personalizada
+npm run generate:story features/users/components/UserCard
+```
 
 ## Modo Plan
 
-> **El modo plan es obligatorio.** Antes de ejecutar, Claude activa el modo plan para analizar el código impactado, proponer un plan de implementación y esperar tu validación antes de realizar cualquier cambio.
+> **El modo plan es obligatorio.** Antes de ejecutar, Claude activa el modo plan para analizar el código afectado, proponer un plan de implementación y esperar tu validación antes de hacer cambios.
 
-## Instalacion
+## Plantillas de stories
 
-```bash
-# Inicializar Storybook
-npx storybook@latest init
-
-# Instalar addons utiles
-npm install -D @storybook/addon-a11y @storybook/addon-docs
-```
-
-## Estructura Basica
+### 1. Story básica
 
 ```typescript
 // Button.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button';
 
-/**
- * Configuracion del meta objeto
- */
-const meta = {
+const meta: Meta<typeof Button> = {
   title: 'Components/Button',
   component: Button,
   parameters: {
-    layout: 'centered'
+    layout: 'centered',
   },
   tags: ['autodocs'],
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'outline']
-    }
-  }
-} satisfies Meta<typeof Button>;
+      options: ['primary', 'secondary', 'danger'],
+      description: 'Button variant style',
+    },
+    size: {
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
+      description: 'Button size',
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Disable the button',
+    },
+  },
+};
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof Button>;
 
-/**
- * Historia por defecto
- */
+// Story por defecto
+export const Default: Story = {
+  args: {
+    children: 'Button',
+    variant: 'primary',
+    size: 'md',
+  },
+};
+
+// Todas las variantes
 export const Primary: Story = {
   args: {
+    children: 'Primary Button',
     variant: 'primary',
-    children: 'Button'
-  }
-};
-```
-
-## Historias Avanzadas
-
-### Multiples Variantes
-
-```typescript
-export const AllVariants: Story = {
-  render: () => (
-    <div style={{ display: 'flex', gap: '1rem' }}>
-      <Button variant="primary">Primary</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-    </div>
-  )
+  },
 };
 
-export const AllSizes: Story = {
-  render: () => (
-    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-      <Button size="sm">Small</Button>
-      <Button size="md">Medium</Button>
-      <Button size="lg">Large</Button>
-    </div>
-  )
+export const Secondary: Story = {
+  args: {
+    children: 'Secondary Button',
+    variant: 'secondary',
+  },
 };
-```
 
-### Estados del Componente
+export const Danger: Story = {
+  args: {
+    children: 'Danger Button',
+    variant: 'danger',
+  },
+};
 
-```typescript
+// Variantes de tamaño
+export const Small: Story = {
+  args: {
+    children: 'Small Button',
+    size: 'sm',
+  },
+};
+
+export const Large: Story = {
+  args: {
+    children: 'Large Button',
+    size: 'lg',
+  },
+};
+
+// Variantes de estado
+export const Disabled: Story = {
+  args: {
+    children: 'Disabled Button',
+    disabled: true,
+  },
+};
+
 export const Loading: Story = {
   args: {
+    children: 'Loading Button',
     isLoading: true,
-    children: 'Loading...'
-  }
+  },
+};
+```
+
+### 2. Story de un componente de formulario
+
+```typescript
+// Input.stories.tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Input } from './Input';
+
+const meta: Meta<typeof Input> = {
+  title: 'Forms/Input',
+  component: Input,
+  parameters: {
+    layout: 'padded',
+  },
+  tags: ['autodocs'],
+  argTypes: {
+    type: {
+      control: 'select',
+      options: ['text', 'email', 'password', 'number'],
+    },
+    error: {
+      control: 'text',
+    },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof Input>;
+
+export const Default: Story = {
+  args: {
+    label: 'Email',
+    placeholder: 'Enter your email',
+  },
+};
+
+export const WithError: Story = {
+  args: {
+    label: 'Email',
+    value: 'invalid-email',
+    error: 'Invalid email format',
+  },
+};
+
+export const Password: Story = {
+  args: {
+    label: 'Password',
+    type: 'password',
+    placeholder: 'Enter password',
+  },
 };
 
 export const Disabled: Story = {
   args: {
+    label: 'Email',
     disabled: true,
-    children: 'Disabled'
-  }
-};
-
-export const WithIcon: Story = {
-  args: {
-    children: (
-      <>
-        <Icon /> Button with Icon
-      </>
-    )
-  }
-};
-```
-
-### Interacciones
-
-```typescript
-import { expect, userEvent, within } from 'storybook/test';
-
-export const Clickable: Story = {
-  args: {
-    children: 'Click me'
+    value: 'disabled@example.com',
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const button = canvas.getByRole('button');
-
-    await userEvent.click(button);
-    await expect(button).toHaveFocus();
-  }
 };
 ```
 
-### Con Decoradores
+### 3. Componente complejo con acciones
 
 ```typescript
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+// UserCard.stories.tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { action } from 'storybook/actions';
+import { UserCard } from './UserCard';
 
-const meta = {
+const meta: Meta<typeof UserCard> = {
+  title: 'Features/UserCard',
+  component: UserCard,
+  parameters: {
+    layout: 'centered',
+  },
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '400px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+type Story = StoryObj<typeof UserCard>;
+
+const mockUser = {
+  id: '1',
+  name: 'John Doe',
+  email: 'john@example.com',
+  avatar: 'https://i.pravatar.cc/150?img=1',
+  role: 'admin' as const,
+};
+
+export const Default: Story = {
+  args: {
+    user: mockUser,
+    onEdit: action('onEdit'),
+    onDelete: action('onDelete'),
+  },
+};
+
+export const WithoutAvatar: Story = {
+  args: {
+    user: { ...mockUser, avatar: undefined },
+    onEdit: action('onEdit'),
+    onDelete: action('onDelete'),
+  },
+};
+
+export const Loading: Story = {
+  args: {
+    isLoading: true,
+  },
+};
+```
+
+### 4. Story con varias composiciones
+
+```typescript
+// Card.stories.tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Card } from './Card';
+
+const meta: Meta<typeof Card> = {
+  title: 'Components/Card',
+  component: Card,
+  parameters: {
+    layout: 'centered',
+  },
+  tags: ['autodocs'],
+};
+
+export default meta;
+type Story = StoryObj<typeof Card>;
+
+export const Default: Story = {
+  args: {
+    children: 'Card content',
+  },
+};
+
+export const WithHeader: Story = {
+  render: () => (
+    <Card>
+      <Card.Header>Card Title</Card.Header>
+      <Card.Body>Card content goes here</Card.Body>
+    </Card>
+  ),
+};
+
+export const Complete: Story = {
+  render: () => (
+    <Card>
+      <Card.Header>
+        <h3>User Profile</h3>
+      </Card.Header>
+      <Card.Body>
+        <p>Name: John Doe</p>
+        <p>Email: john@example.com</p>
+      </Card.Body>
+      <Card.Footer>
+        <button>Edit</button>
+        <button>Delete</button>
+      </Card.Footer>
+    </Card>
+  ),
+};
+```
+
+### 5. Story con MSW (mock de API)
+
+```typescript
+// UserList.stories.tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { http, HttpResponse } from 'msw';
+import { UserList } from './UserList';
+
+const meta: Meta<typeof UserList> = {
   title: 'Features/UserList',
   component: UserList,
-  decorators: [
-    (Story) => {
-      const queryClient = new QueryClient();
-      return (
-        <QueryClientProvider client={queryClient}>
-          <Story />
-        </QueryClientProvider>
-      );
-    }
-  ]
-} satisfies Meta<typeof UserList>;
-```
-
-## Controles y ArgTypes
-
-### Tipos de Controles
-
-```typescript
-const meta = {
-  argTypes: {
-    // Select
-    variant: {
-      control: 'select',
-      options: ['primary', 'secondary', 'outline']
-    },
-
-    // Radio
-    size: {
-      control: 'radio',
-      options: ['sm', 'md', 'lg']
-    },
-
-    // Boolean
-    disabled: {
-      control: 'boolean'
-    },
-
-    // Text
-    label: {
-      control: 'text'
-    },
-
-    // Number
-    count: {
-      control: { type: 'number', min: 0, max: 100, step: 1 }
-    },
-
-    // Color
-    backgroundColor: {
-      control: 'color'
-    },
-
-    // Date
-    date: {
-      control: 'date'
-    },
-
-    // Object
-    user: {
-      control: 'object'
-    },
-
-    // Sin control
-    onClick: {
-      action: 'clicked',
-      control: false
-    }
-  }
-} satisfies Meta<typeof Component>;
-```
-
-### Documentacion de ArgTypes
-
-```typescript
-const meta = {
-  argTypes: {
-    variant: {
-      description: 'Variante visual del componente',
-      table: {
-        type: { summary: 'primary | secondary | outline' },
-        defaultValue: { summary: 'primary' }
-      },
-      control: 'select',
-      options: ['primary', 'secondary', 'outline']
-    }
-  }
-} satisfies Meta<typeof Component>;
-```
-
-## Documentacion
-
-### JSDoc Comments
-
-```typescript
-/**
- * El componente Button se usa para desencadenar acciones.
- * Soporta multiples variantes, tamanos y estados.
- */
-const meta = {
-  title: 'Components/Button',
-  component: Button,
   parameters: {
-    docs: {
-      description: {
-        component: 'Un boton flexible con multiples opciones de estilo'
-      }
-    }
-  }
-} satisfies Meta<typeof Button>;
-```
+    layout: 'fullscreen',
+  },
+  tags: ['autodocs'],
+};
 
-### Ejemplos de Codigo
+export default meta;
+type Story = StoryObj<typeof UserList>;
 
-```typescript
-export const Example: Story = {
+export const Default: Story = {
   parameters: {
-    docs: {
-      source: {
-        code: `
-<Button
-  variant="primary"
-  size="md"
-  onClick={handleClick}
->
-  Click me
-</Button>
-        `
-      }
-    }
-  }
-};
-```
-
-## Addons Utiles
-
-### Accesibilidad (a11y)
-
-```typescript
-// .storybook/main.ts
-export default {
-  addons: ['@storybook/addon-a11y']
+    msw: {
+      handlers: [
+        http.get('/api/users', () => {
+          return HttpResponse.json([
+            { id: '1', name: 'John Doe', email: 'john@example.com' },
+            { id: '2', name: 'Jane Smith', email: 'jane@example.com' },
+          ]);
+        }),
+      ],
+    },
+  },
 };
 
-// En historias
-export const Accessible: Story = {
+export const Empty: Story = {
   parameters: {
-    a11y: {
-      config: {
-        rules: [
-          {
-            id: 'color-contrast',
-            enabled: true
-          }
-        ]
-      }
-    }
-  }
+    msw: {
+      handlers: [
+        http.get('/api/users', () => {
+          return HttpResponse.json([]);
+        }),
+      ],
+    },
+  },
+};
+
+export const Error: Story = {
+  parameters: {
+    msw: {
+      handlers: [
+        http.get('/api/users', () => {
+          return new HttpResponse(null, { status: 500 });
+        }),
+      ],
+    },
+  },
 };
 ```
 
-### Viewport
+## Configuración de stories
 
-```typescript
-export const Mobile: Story = {
-  globals: {
-    viewport: {
-      value: 'mobile1'
-    }
-  }
-};
-
-export const Tablet: Story = {
-  globals: {
-    viewport: {
-      value: 'tablet'
-    }
-  }
-};
-```
-
-### Fondos
-
-```typescript
-export const OnDark: Story = {
-  globals: {
-    backgrounds: { value: 'dark' }
-  }
-};
-```
-
-> `msw-storybook-addon` 3.x exige `msw` ^2 (peer dependency, diciembre de 2026): con este addon, mantener MSW 2 en el proyecto.
-
-## Organizacion de Historias
-
-### Por Atomic Design
-
-```
-stories/
-├── atoms/
-│   ├── Button.stories.tsx
-│   ├── Input.stories.tsx
-│   └── Badge.stories.tsx
-├── molecules/
-│   ├── SearchBar.stories.tsx
-│   └── Card.stories.tsx
-└── organisms/
-    ├── Header.stories.tsx
-    └── UserProfile.stories.tsx
-```
-
-### Por Features
-
-```
-stories/
-├── auth/
-│   ├── LoginForm.stories.tsx
-│   └── RegisterForm.stories.tsx
-├── users/
-│   ├── UserList.stories.tsx
-│   └── UserCard.stories.tsx
-└── products/
-    ├── ProductGrid.stories.tsx
-    └── ProductCard.stories.tsx
-```
-
-## Configuracion de Storybook
-
-### main.ts
-
-```typescript
-// .storybook/main.ts
-import type { StorybookConfig } from '@storybook/react-vite';
-
-const config: StorybookConfig = {
-  stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
-  addons: [
-    '@storybook/addon-links',
-    '@storybook/addon-docs',
-    '@storybook/addon-a11y'
-  ],
-  framework: {
-    name: '@storybook/react-vite',
-    options: {}
-  }
-};
-
-export default config;
-```
-
-### preview.ts
+### Parámetros globales
 
 ```typescript
 // .storybook/preview.ts
@@ -412,15 +386,15 @@ const preview: Preview = {
     controls: {
       matchers: {
         color: /(background|color)$/i,
-        date: /Date$/
-      }
+        date: /Date$/,
+      },
     },
     backgrounds: {
       options: {
         light: { name: 'light', value: '#ffffff' },
         dark: { name: 'dark', value: '#1a1a1a' }
       }
-    }
+    },
   },
   initialGlobals: { backgrounds: { value: 'light' } }
 };
@@ -428,97 +402,223 @@ const preview: Preview = {
 export default preview;
 ```
 
-## Scripts NPM
+### Decoradores
 
-```json
-{
-  "scripts": {
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
-    "storybook:test": "test-storybook"
-  }
-}
-```
+```tsx
+import type { Decorator } from '@storybook/react-vite';
 
-## Mejores Practicas
+// Decorador global
+export const decorators: Decorator[] = [
+  (Story) => (
+    <div style={{ padding: '3rem' }}>
+      <Story />
+    </div>
+  ),
+];
 
-### 1. Una Historia por Estado
-
-```typescript
-// ✅ BIEN - Historias separadas
-export const Empty: Story = {
-  args: { items: [] }
-};
-
-export const WithItems: Story = {
-  args: { items: mockItems }
-};
-
-export const Loading: Story = {
-  args: { items: [], isLoading: true }
-};
-```
-
-### 2. Usar Args
-
-```typescript
-// ✅ BIEN - Usar args
-export const Primary: Story = {
+// Decorador específico de la story
+export const WithPadding: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '2rem', backgroundColor: '#f0f0f0' }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
-    variant: 'primary',
-    children: 'Button'
-  }
-};
-
-// ❌ MAL - Hardcodear props
-export const Primary: Story = {
-  render: () => <Button variant="primary">Button</Button>
-};
-```
-
-### 3. Documentar Comportamiento
-
-```typescript
-export const WithValidation: Story = {
-  args: {
-    value: ''
+    children: 'Padded content',
   },
-  parameters: {
-    docs: {
-      description: {
-        story: 'El formulario muestra errores de validacion cuando se envia vacio'
-      }
-    }
-  }
 };
 ```
 
-## Testing con Storybook
+## Controles interactivos
+
+### Configuración de ArgTypes
 
 ```typescript
-// Button.test.tsx
-import { composeStories } from '@storybook/react-vite';
-import { render, screen } from '@testing-library/react';
-import * as stories from './Button.stories';
+const meta: Meta<typeof Component> = {
+  argTypes: {
+    // Select
+    variant: {
+      control: 'select',
+      options: ['primary', 'secondary'],
+      description: 'Component variant',
+      table: {
+        defaultValue: { summary: 'primary' },
+      },
+    },
 
-const { Primary, Disabled } = composeStories(stories);
+    // Radio
+    size: {
+      control: 'radio',
+      options: ['sm', 'md', 'lg'],
+    },
 
-describe('Button', () => {
-  it('should render primary button', () => {
-    render(<Primary />);
-    expect(screen.getByRole('button')).toBeInTheDocument();
-  });
+    // Boolean
+    disabled: {
+      control: 'boolean',
+    },
 
-  it('should render disabled button', () => {
-    render(<Disabled />);
-    expect(screen.getByRole('button')).toBeDisabled();
-  });
-});
+    // Number
+    count: {
+      control: { type: 'number', min: 0, max: 100, step: 1 },
+    },
+
+    // Range
+    opacity: {
+      control: { type: 'range', min: 0, max: 1, step: 0.1 },
+    },
+
+    // Color
+    color: {
+      control: 'color',
+    },
+
+    // Date
+    date: {
+      control: 'date',
+    },
+
+    // Text
+    label: {
+      control: 'text',
+    },
+
+    // Object
+    user: {
+      control: 'object',
+    },
+
+    // Función (control desactivado)
+    onClick: {
+      action: 'clicked',
+      table: {
+        category: 'Events',
+      },
+    },
+  },
+};
 ```
+
+## Documentación
+
+### Documentación MDX
+
+````mdx
+<!-- Button.mdx -->
+import { Canvas, Meta, Story } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Button component with multiple variants and sizes.
+
+## Uso
+
+```tsx
+import { Button } from '@/components/Button';
+
+<Button variant="primary" onClick={handleClick}>
+  Click me
+</Button>
+```
+
+## Variants
+
+<Canvas of={ButtonStories.Primary} />
+<Canvas of={ButtonStories.Secondary} />
+<Canvas of={ButtonStories.Danger} />
+
+## Sizes
+
+<Canvas of={ButtonStories.Small} />
+<Canvas of={ButtonStories.Large} />
+````
+
+## Mejores prácticas
+
+1. **Nombres de stories**: nombres descriptivos (Default, Primary, WithError)
+2. **Args**: proporcionar valores por defecto sensatos
+3. **ArgTypes**: documentar todas las props
+4. **Actions**: usarlas para los manejadores de eventos
+5. **Decoradores**: añadir contexto cuando haga falta
+6. **MSW**: simular las llamadas API
+7. **Accesibilidad**: probar con el addon a11y
+8. **Documentación**: añadir MDX para componentes complejos
+9. **Variantes**: cubrir todos los estados visuales
+10. **Casos límite**: incluir estados de error, carga y vacío
+
+## Pruebas con Storybook
+
+### Pruebas de interacción
+
+```typescript
+// Button.stories.tsx
+import { expect, userEvent, within } from 'storybook/test';
+
+export const ClickTest: Story = {
+  args: {
+    children: 'Click me',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole('button');
+
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+  },
+};
+```
+
+### Pruebas visuales
+
+```typescript
+// Configurar Chromatic
+export const parameters = {
+  chromatic: {
+    viewports: [320, 768, 1200],
+    delay: 300,
+  },
+};
+```
+
+## Script generador
+
+```typescript
+// scripts/generate-story.ts
+import fs from 'fs/promises';
+import path from 'path';
+
+async function generateStory(componentName: string, componentPath: string) {
+  const storyPath = path.join(componentPath, `${componentName}.stories.tsx`);
+
+  await fs.writeFile(storyPath, getStoryTemplate(componentName));
+
+  console.log(`✅ Story created: ${storyPath}`);
+}
+
+// Ejecutar
+const [,, name, pathArg] = process.argv;
+generateStory(name, pathArg || `src/components/${name}`);
+```
+
+## Addons de Storybook
+
+Addons esenciales que instalar:
+
+```bash
+npm install -D @storybook/addon-docs
+npm install -D @storybook/addon-a11y
+npm install -D msw-storybook-addon
+```
+
+> `msw-storybook-addon` 3.x requiere `msw` ^2 (dependencia peer, diciembre de 2026): con este addon, mantén el proyecto en MSW 2.
 
 ## Recursos
 
-- [Documentacion Storybook](https://storybook.js.org/docs/react/)
-- [Addons de Storybook](https://storybook.js.org/addons)
-- [Storybook Testing](https://storybook.js.org/docs/react/writing-tests/introduction)
-- [Design System for Developers](https://www.learnstorybook.com/)
+- [Documentación de Storybook](https://storybook.js.org/docs/react/get-started/introduction)
+- [CSF 3.0](https://storybook.js.org/docs/react/api/csf)
+- [Pruebas de interacción](https://storybook.js.org/docs/react/writing-tests/interaction-testing)
+- [Addon MSW](https://storybook.js.org/addons/msw-storybook-addon)

@@ -87,15 +87,22 @@ describe('runDoctor', () => {
     expect(output).toContain('Claude Code not found');
   });
 
-  // Version-check branches (security minimum 2.1.353 since the 2026-12-21 audit.
-  // The minimum equals the recommended version, so the [WARN] "below recommended" branch is unreachable with this config).
+  it('accepts the Claude Code `stable` channel (2.1.352) and only recommends the newer version', () => {
+    mkdirSync(join(tempDir, '.claude'));
 
-  it('reports outdated Claude Code (< 2.1.353 minimum) as failure with upgrade hint', () => {
+    runDoctor(tempDir, { execFn: (cmd) => (cmd.includes('claude') ? '2.1.352' : '10.0.0') });
+
+    const line = consoleSpy.mock.calls.map((c) => c[0]).find((l) => l.includes('Claude Code 2.1.352'));
+    expect(line).toContain('[WARN]');
+    expect(line).toContain('2.1.353');
+  });
+
+  it('reports outdated Claude Code (< 2.1.352 minimum) as failure with upgrade hint', () => {
     mkdirSync(join(tempDir, '.claude'));
 
     const execFn = (cmd) => {
       if (cmd.includes('npm')) return '10.0.0';
-      // 2.1.321 is an old floor, below 2.1.353 ; must produce [FAIL].
+      // 2.1.321 is an old floor, below 2.1.352 ; must produce [FAIL].
       if (cmd.includes('claude')) return '2.1.321';
       if (cmd.includes('git')) return 'git version 2.45.0';
       if (cmd.includes('yq')) return 'yq v4.44.1';
@@ -108,7 +115,7 @@ describe('runDoctor', () => {
     expect(output).toContain('[FAIL]');
     expect(output).toContain('2.1.321');
     // MIN_CLAUDE_CODE is loaded from config/versions.yaml (claudeCode.minimum)
-    expect(output).toContain('requires >= 2.1.353');
+    expect(output).toContain('requires >= 2.1.352');
     expect(output).toContain('CVE-2026-86063');
     // Upgrade hint must mention the npm install command.
     expect(output).toContain('npm install -g @anthropic-ai/claude-code@latest');

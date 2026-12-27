@@ -298,7 +298,7 @@ function handle((A&B)|C $value): void
 
 > **Source:** [PHP 8.4 Property Hooks RFC](https://wiki.php.net/rfc/property-hooks), [PHP Manual](https://www.php.net/manual/en/language.oop5.property-hooks.php)
 
-Les property hooks permettent de definir une logique get/set directement sur les proprietes, simplifiant les Value Objects et entites.
+Les property hooks permettent de définir une logique get/set directement sur les propriétés, simplifiant les Value Objects et entités.
 
 ```php
 <?php
@@ -340,11 +340,11 @@ echo $user->fullName; // "John Doe" — pas de stockage reel
 
 > **Source:** [PHP 8.4 Asymmetric Visibility RFC](https://wiki.php.net/rfc/asymmetric-visibility), [PHP Manual](https://www.php.net/manual/en/language.oop5.visibility.php#language.oop5.visibility.asymmetric)
 
-Permet de definir une visibilite differente pour la lecture et l'ecriture (public read, private write).
+Permet de définir une visibilité différente pour la lecture et l'écriture (public read, private write).
 
 ```php
 <?php
-// Asymmetric visibility - immutabilite renforcee
+// Asymmetric visibility - immutabilité renforcée
 final class Money
 {
     public private(set) int $amount;      // Public read, private write
@@ -355,7 +355,7 @@ final class Money
         $this->currency = $currency;
     }
 
-    // Methode metier pour modifier (retourne une nouvelle instance)
+    // Méthode métier pour modifier (retourne une nouvelle instance)
     public function add(self $other): self
     {
         if ($this->currency !== $other->currency) {
@@ -370,7 +370,7 @@ echo $price->amount; // ✅ 1000
 $price->amount = 500; // ❌ Error: Cannot modify readonly property Money::$amount
 ```
 
-**Usage recommande :** Value Objects immutables, entites avec encapsulation stricte.
+**Usage recommande :** Value Objects immutables, entités avec encapsulation stricte.
 
 ## Type Declarations
 

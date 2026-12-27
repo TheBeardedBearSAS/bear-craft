@@ -5,6 +5,6 @@ description: Herramientas de Calidad de Código. Use when setting up quality too
 
 # Herramientas de Calidad de Código
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/react/quality-tools.md for detailed documentation.
+Consulte ../../references/react/quality-tools.md para la documentación detallada.

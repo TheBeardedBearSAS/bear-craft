@@ -133,7 +133,7 @@ class SecureHeaders
     {
         $response = $next($request);
 
-        // X-XSS-Protection est déprécié — s'appuyer sur CSP Level 3
+        // X-XSS-Protection is deprecated — rely on CSP Level 3
         return $response
             ->header('X-Content-Type-Options', 'nosniff')
             ->header('X-Frame-Options', 'DENY')

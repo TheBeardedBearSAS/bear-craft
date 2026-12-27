@@ -1,41 +1,41 @@
-# Performance & Optimization - Atoll Tourisme
+# Performance & Optimization
 
 ## Overview
 
-L'optimisation des performances est **OBLIGATOIRE** pour garantir une expérience utilisateur fluide.
+Performance optimization is **MANDATORY** to guarantee a smooth user experience.
 
-**Objectifs:**
-- ✅ Temps de réponse < 200ms (pages)
-- ✅ Temps de réponse < 100ms (API)
-- ✅ Cache Redis pour requêtes fréquentes
-- ✅ Symfony Messenger pour tâches asynchrones
-- ✅ Pagination systématique
-- ✅ Lazy loading Doctrine
-- ✅ Prévention N+1 queries
+**Goals:**
+- ✅ Response time < 200ms (pages)
+- ✅ Response time < 100ms (API)
+- ✅ Redis cache for frequent queries
+- ✅ Symfony Messenger for asynchronous tasks
+- ✅ Systematic pagination
+- ✅ Doctrine lazy loading
+- ✅ N+1 query prevention
 
-> **Références:**
-> - `01-symfony-best-practices.md` - Cache Symfony
-> - `06-docker-hadolint.md` - Docker optimisé
-> - `07-testing-tdd-bdd.md` - Tests de performance
+> **References:**
+> - `01-symfony-best-practices.md` - Symfony cache
+> - `06-docker-hadolint.md` - Optimized Docker
+> - `07-testing-tdd-bdd.md` - Performance tests
 
 ---
 
-## Table des matières
+## Table of Contents
 
-1. [Cache Redis](#cache-redis)
+1. [Redis Cache](#redis-cache)
 2. [Symfony Messenger - Async](#symfony-messenger---async)
 3. [Pagination](#pagination)
 4. [Doctrine Optimizations](#doctrine-optimizations)
 5. [N+1 Query Prevention](#n1-query-prevention)
 6. [Lazy Loading](#lazy-loading)
 7. [HTTP Cache](#http-cache)
-8. [Métriques et monitoring](#métriques-et-monitoring)
+8. [Metrics and Monitoring](#metrics-and-monitoring)
 
 ---
 
-## Cache Redis
+## Redis Cache
 
-### Configuration Redis
+### Redis Configuration
 
 ```yaml
 # config/packages/cache.yaml
@@ -46,22 +46,22 @@ framework:
         default_redis_provider: '%env(REDIS_URL)%'
 
         pools:
-            # ✅ Cache séjours (données rarement modifiées)
+            # ✅ Trip cache (rarely modified data)
             cache.sejours:
                 adapter: cache.adapter.redis
-                default_lifetime: 3600 # 1 heure
+                default_lifetime: 3600 # 1 hour
                 tags: true
 
-            # ✅ Cache statistiques (recalculées régulièrement)
+            # ✅ Statistics cache (recalculated regularly)
             cache.statistics:
                 adapter: cache.adapter.redis
                 default_lifetime: 300 # 5 minutes
                 tags: true
 
-            # ✅ Cache API externe (éviter rate limiting)
+            # ✅ External API cache (avoid rate limiting)
             cache.external_api:
                 adapter: cache.adapter.redis
-                default_lifetime: 7200 # 2 heures
+                default_lifetime: 7200 # 2 hours
 ```
 
 ```bash
@@ -69,7 +69,7 @@ framework:
 REDIS_URL=redis://redis:6379/0
 ```
 
-### Usage du cache
+### Cache Usage
 
 ```php
 <?php
@@ -88,17 +88,17 @@ final readonly class CachedSejourRepository implements SejourRepositoryInterface
 
     public function findById(SejourId $id): Sejour
     {
-        // ✅ Cache par ID
+        // ✅ Cache by ID
         return $this->sejoursCache->get(
             'sejour_' . $id->getValue(),
             function (ItemInterface $item) use ($id): Sejour {
-                // ✅ TTL: 1 heure
+                // ✅ TTL: 1 hour
                 $item->expiresAfter(3600);
 
-                // ✅ Tags pour invalidation ciblée
+                // ✅ Tags for targeted invalidation
                 $item->tag(['sejours', 'sejour_' . $id->getValue()]);
 
-                // ✅ Calcul uniquement si cache miss
+                // ✅ Computed only on cache miss
                 return $this->decorated->findById($id);
             }
         );
@@ -114,7 +114,7 @@ final readonly class CachedSejourRepository implements SejourRepositoryInterface
         return $this->sejoursCache->get(
             $cacheKey,
             function (ItemInterface $item) use ($dateDebut): array {
-                $item->expiresAfter(300); // 5 minutes (données changeantes)
+                $item->expiresAfter(300); // 5 minutes (changing data)
                 $item->tag(['sejours', 'sejours_available']);
 
                 return $this->decorated->findAvailable($dateDebut);
@@ -126,7 +126,7 @@ final readonly class CachedSejourRepository implements SejourRepositoryInterface
     {
         $this->decorated->save($sejour);
 
-        // ✅ Invalidation du cache après modification
+        // ✅ Invalidate the cache after modification
         $this->sejoursCache->invalidateTags([
             'sejours',
             'sejour_' . $sejour->getId()->getValue(),
@@ -135,7 +135,7 @@ final readonly class CachedSejourRepository implements SejourRepositoryInterface
 }
 ```
 
-### Cache warming
+### Cache Warming
 
 ```php
 <?php
@@ -158,7 +158,7 @@ final readonly class SejourCacheWarmer implements CacheWarmerInterface
 
     public function warmUp(string $cacheDir, ?string $buildDir = null): array
     {
-        // ✅ Précharge les séjours actifs en cache
+        // ✅ Preload active trips into the cache
         $sejours = $this->sejourRepository->findActive();
 
         foreach ($sejours as $sejour) {
@@ -177,7 +177,7 @@ final readonly class SejourCacheWarmer implements CacheWarmerInterface
 
 ## Symfony Messenger - Async
 
-### Configuration Messenger
+### Messenger Configuration
 
 ```yaml
 # config/packages/messenger.yaml
@@ -187,18 +187,18 @@ framework:
         failure_transport: failed
 
         transports:
-            # ✅ Transport async pour emails
+            # ✅ Async transport for emails
             async_emails:
                 dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
                 options:
                     queue_name: emails
                 retry_strategy:
                     max_retries: 3
-                    delay: 1000 # 1 seconde
-                    multiplier: 2 # Backoff exponentiel
-                    max_delay: 10000 # Max 10 secondes
+                    delay: 1000 # 1 second
+                    multiplier: 2 # Exponential backoff
+                    max_delay: 10000 # Max 10 seconds
 
-            # ✅ Transport async pour statistiques
+            # ✅ Async transport for statistics
             async_statistics:
                 dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
                 options:
@@ -206,17 +206,17 @@ framework:
                 retry_strategy:
                     max_retries: 5
 
-            # ✅ Failed messages (pour retry manuel)
+            # ✅ Failed messages (for manual retry)
             failed: 'doctrine://default?queue_name=failed'
 
         routing:
-            # ✅ Emails asynchrones
+            # ✅ Asynchronous emails
             'App\Infrastructure\Notification\Message\SendReservationConfirmationEmail': async_emails
 
-            # ✅ Statistiques asynchrones
+            # ✅ Asynchronous statistics
             'App\Application\Statistics\Message\UpdateMonthlyStatistics': async_statistics
 
-            # ✅ Domain Events synchrones par défaut
+            # ✅ Domain events synchronous by default
             'App\Domain\*\Event\*': sync
 ```
 
@@ -225,7 +225,7 @@ framework:
 MESSENGER_TRANSPORT_DSN=redis://redis:6379/messages
 ```
 
-### Message asynchrone pour emails
+### Asynchronous Message for Emails
 
 ```php
 <?php
@@ -234,7 +234,7 @@ namespace App\Infrastructure\Notification\Message;
 
 use App\Domain\Reservation\ValueObject\ReservationId;
 
-// ✅ Message simple (DTO)
+// ✅ Simple message (DTO)
 final readonly class SendReservationConfirmationEmail
 {
     public function __construct(
@@ -243,7 +243,7 @@ final readonly class SendReservationConfirmationEmail
 }
 ```
 
-### Handler asynchrone
+### Asynchronous Handler
 
 ```php
 <?php
@@ -252,7 +252,7 @@ namespace App\Infrastructure\Notification\MessageHandler;
 
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
-// ✅ Handler traité de manière asynchrone
+// ✅ Handler processed asynchronously
 #[AsMessageHandler]
 final readonly class SendReservationConfirmationEmailHandler
 {
@@ -265,10 +265,10 @@ final readonly class SendReservationConfirmationEmailHandler
     {
         $reservation = $this->reservationRepository->findById($message->reservationId);
 
-        // ✅ Envoi email (traité en arrière-plan)
+        // ✅ Send the email (processed in the background)
         $email = (new Email())
             ->to((string) $reservation->getClientEmail())
-            ->subject('Confirmation de réservation')
+            ->subject('Booking confirmation')
             ->htmlTemplate('emails/confirmation_client.html.twig')
             ->context(['reservation' => $reservation]);
 
@@ -277,7 +277,7 @@ final readonly class SendReservationConfirmationEmailHandler
 }
 ```
 
-### Dispatch du message
+### Dispatching the Message
 
 ```php
 <?php
@@ -295,25 +295,25 @@ final readonly class CreateReservationUseCase
 
     public function execute(CreateReservationCommand $command): ReservationId
     {
-        // 1. Créer la réservation
+        // 1. Create the booking
         $reservation = Reservation::create(/* ... */);
         $this->repository->save($reservation);
 
-        // 2. ✅ Dispatch message asynchrone (non bloquant)
+        // 2. ✅ Dispatch the asynchronous message (non-blocking)
         $this->messageBus->dispatch(
             new SendReservationConfirmationEmail($reservation->getId())
         );
 
-        // 3. Retour immédiat (email envoyé en arrière-plan)
+        // 3. Immediate return (email sent in the background)
         return $reservation->getId();
     }
 }
 ```
 
-### Worker Messenger
+### Messenger Worker
 
 ```bash
-# Consommer les messages (en arrière-plan)
+# Consume messages (in the background)
 make console CMD="messenger:consume async_emails async_statistics -vv"
 
 # ✅ Production: Supervisord
@@ -329,7 +329,7 @@ autorestart=true
 
 ## Pagination
 
-### Pagination Doctrine
+### Doctrine Pagination
 
 ```php
 <?php
@@ -364,13 +364,13 @@ final class DoctrineReservationRepository implements ReservationRepositoryInterf
             ->setMaxResults($limit) // ✅ Limit
             ->getQuery();
 
-        // ✅ Paginator Doctrine (gère le COUNT automatiquement)
+        // ✅ Doctrine Paginator (handles the COUNT automatically)
         return new Paginator($query, fetchJoinCollection: true);
     }
 }
 ```
 
-### Controller avec pagination
+### Controller with Pagination
 
 ```php
 <?php
@@ -384,7 +384,7 @@ final class ReservationController extends AbstractController
     #[Route('/admin/reservations', name: 'admin_reservations')]
     public function list(Request $request, ReservationRepositoryInterface $repository): Response
     {
-        // ✅ Page depuis query string (?page=2)
+        // ✅ Page from the query string (?page=2)
         $page = max(1, (int) $request->query->get('page', 1));
         $limit = 20;
 
@@ -401,7 +401,7 @@ final class ReservationController extends AbstractController
 }
 ```
 
-### Template pagination
+### Pagination Template
 
 ```twig
 {# templates/admin/reservations/list.html.twig #}
@@ -431,7 +431,7 @@ final class ReservationController extends AbstractController
 <nav>
     <ul class="pagination">
         {% if page > 1 %}
-            <li><a href="{{ path('admin_reservations', {page: page - 1}) }}">Précédent</a></li>
+            <li><a href="{{ path('admin_reservations', {page: page - 1}) }}">Previous</a></li>
         {% endif %}
 
         {% for p in 1..pages %}
@@ -451,36 +451,36 @@ final class ReservationController extends AbstractController
 
 ## Doctrine Optimizations
 
-### Fetch JOIN pour éviter N+1
+### Fetch JOIN to Avoid N+1
 
 ```php
 <?php
 
-// ❌ LENT: N+1 queries
+// ❌ SLOW: N+1 queries
 $reservations = $this->createQueryBuilder('r')
     ->getQuery()
     ->getResult();
 
 foreach ($reservations as $reservation) {
-    // ✅ Chaque accès = 1 query supplémentaire!
+    // ✅ Each access = 1 extra query!
     echo $reservation->getSejour()->getTitre(); // +1 query
-    foreach ($reservation->getParticipants() as $participant) { // +1 query par reservation
+    foreach ($reservation->getParticipants() as $participant) { // +1 query per booking
         echo $participant->getNom();
     }
 }
 // Total: 1 + N + (N * M) queries
 
-// ✅ RAPIDE: Fetch JOIN (1 seule query)
+// ✅ FAST: Fetch JOIN (a single query)
 $reservations = $this->createQueryBuilder('r')
     ->leftJoin('r.sejour', 's')
-    ->addSelect('s') // ✅ Charge sejour en même temps
+    ->addSelect('s') // ✅ Loads sejour at the same time
     ->leftJoin('r.participants', 'p')
-    ->addSelect('p') // ✅ Charge participants en même temps
+    ->addSelect('p') // ✅ Loads participants at the same time
     ->getQuery()
     ->getResult();
 
 foreach ($reservations as $reservation) {
-    // ✅ Pas de query supplémentaire (déjà en mémoire)
+    // ✅ No extra query (already in memory)
     echo $reservation->getSejour()->getTitre();
     foreach ($reservation->getParticipants() as $participant) {
         echo $participant->getNom();
@@ -494,19 +494,19 @@ foreach ($reservations as $reservation) {
 ```php
 <?php
 
-// ❌ LENT: Charge toute l'entité
+// ❌ SLOW: Loads the whole entity
 $reservations = $this->createQueryBuilder('r')
     ->getQuery()
-    ->getResult(); // Hydrate tous les champs
+    ->getResult(); // Hydrates every field
 
-// ✅ RAPIDE: Charge uniquement les champs nécessaires
+// ✅ FAST: Loads only the required fields
 $results = $this->createQueryBuilder('r')
     ->select('r.id', 'r.montantTotal', 's.titre')
     ->leftJoin('r.sejour', 's')
     ->getQuery()
-    ->getArrayResult(); // ✅ Array, pas d'objet Doctrine
+    ->getArrayResult(); // ✅ Array, no Doctrine object
 
-// Ou avec un DTO
+// Or with a DTO
 $results = $this->createQueryBuilder('r')
     ->select('NEW App\Application\Reservation\DTO\ReservationListDTO(r.id, r.montantTotal, s.titre)')
     ->leftJoin('r.sejour', 's')
@@ -519,8 +519,8 @@ $results = $this->createQueryBuilder('r')
 ```php
 <?php
 
-// ❌ LENT: Tout en mémoire
-$reservations = $this->repository->findAll(); // ⚠️ 10,000 réservations!
+// ❌ SLOW: Everything in memory
+$reservations = $this->repository->findAll(); // ⚠️ 10,000 bookings!
 
 foreach ($reservations as $reservation) {
     $reservation->updateStatistics();
@@ -529,7 +529,7 @@ foreach ($reservations as $reservation) {
 
 $this->entityManager->flush(); // ⚠️ Out of memory!
 
-// ✅ RAPIDE: Batch processing
+// ✅ FAST: Batch processing
 $batchSize = 100;
 $i = 0;
 
@@ -540,15 +540,15 @@ foreach ($query->toIterable() as $reservation) {
     $this->entityManager->persist($reservation);
 
     if (($i % $batchSize) === 0) {
-        // ✅ Flush + clear tous les 100 items
+        // ✅ Flush + clear every 100 items
         $this->entityManager->flush();
-        $this->entityManager->clear(); // ✅ Libère la mémoire
+        $this->entityManager->clear(); // ✅ Frees the memory
     }
 
     ++$i;
 }
 
-// Flush final
+// Final flush
 $this->entityManager->flush();
 $this->entityManager->clear();
 ```
@@ -557,20 +557,20 @@ $this->entityManager->clear();
 
 ## N+1 Query Prevention
 
-### Doctrine Extension pour logging
+### Doctrine Extension for Logging
 
 ```yaml
 # config/packages/dev/doctrine.yaml
 
 doctrine:
     dbal:
-        logging: true # ✅ Active le logging SQL en dev
+        logging: true # ✅ Enables SQL logging in dev
         profiling: true
 
-# ✅ Utiliser la Symfony Profiler toolbar pour voir les queries
+# ✅ Use the Symfony Profiler toolbar to inspect queries
 ```
 
-### Détection N+1 avec tests
+### Detecting N+1 with Tests
 
 ```php
 <?php
@@ -585,18 +585,18 @@ final class ReservationPerformanceTest extends KernelTestCase
     #[Test]
     public function it_does_not_generate_n_plus_1_queries_when_listing_reservations(): void
     {
-        // Given: 10 réservations avec participants
+        // Given: 10 bookings with participants
         $this->loadFixtures(10);
 
-        // ✅ Commence à compter les queries
+        // ✅ Start counting queries
         $this->enableQueryLogger();
 
-        // When: Liste les réservations
+        // When: List the bookings
         $repository = static::getContainer()->get(ReservationRepositoryInterface::class);
         $reservations = $repository->findAll();
 
         foreach ($reservations as $reservation) {
-            // Accès aux relations
+            // Access the relations
             $reservation->getSejour()->getTitre();
             foreach ($reservation->getParticipants() as $participant) {
                 $participant->getNom();
@@ -618,11 +618,11 @@ final class ReservationPerformanceTest extends KernelTestCase
 
 ## Lazy Loading
 
-### Configuration Doctrine Lazy Loading
+### Doctrine Lazy Loading Configuration
 
 With DoctrineBundle 3, lazy loading relies on PHP 8.4 native lazy objects: nothing to configure (`auto_generate_proxy_classes` and `proxy_dir` were removed).
 
-### Usage Lazy Loading
+### Using Lazy Loading
 
 ```php
 <?php
@@ -634,21 +634,21 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class Reservation
 {
-    // ✅ Lazy loading par défaut (fetch="LAZY")
+    // ✅ Lazy loading by default (fetch="LAZY")
     #[ORM\ManyToOne(targetEntity: Sejour::class, fetch: 'LAZY')]
     private Sejour $sejour;
 
-    // ✅ Eager loading si toujours nécessaire
+    // ✅ Eager loading if always required
     #[ORM\ManyToOne(targetEntity: Client::class, fetch: 'EAGER')]
     private Client $client;
 
-    // ✅ Extra lazy pour collections (COUNT sans charger tous)
+    // ✅ Extra lazy for collections (COUNT without loading everything)
     #[ORM\OneToMany(targetEntity: Participant::class, mappedBy: 'reservation', fetch: 'EXTRA_LAZY')]
     private Collection $participants;
 
     public function getParticipantCount(): int
     {
-        // ✅ SELECT COUNT sans charger tous les participants
+        // ✅ SELECT COUNT without loading all participants
         return $this->participants->count();
     }
 }
@@ -658,7 +658,7 @@ class Reservation
 
 ## HTTP Cache
 
-### Configuration HTTP Cache
+### HTTP Cache Configuration
 
 ```yaml
 # config/packages/framework.yaml
@@ -667,12 +667,12 @@ framework:
     http_cache:
         enabled: true
 
-    # ✅ ESI (Edge Side Includes) pour fragments cachés
+    # ✅ ESI (Edge Side Includes) for cached fragments
     esi: { enabled: true }
     fragments: { path: /_fragment }
 ```
 
-### Controller avec cache HTTP
+### Controller with HTTP Cache
 
 ```php
 <?php
@@ -690,19 +690,19 @@ final class SejourController extends AbstractController
             'sejour' => $sejour,
         ]);
 
-        // ✅ Cache HTTP public (CDN)
+        // ✅ Public HTTP cache (CDN)
         $response->setPublic();
 
-        // ✅ Max age: 1 heure
+        // ✅ Max age: 1 hour
         $response->setMaxAge(3600);
 
-        // ✅ ETag pour validation cache
+        // ✅ ETag for cache validation
         $response->setEtag(md5($sejour->getUpdatedAt()->getTimestamp()));
 
         // ✅ Last-Modified
         $response->setLastModified($sejour->getUpdatedAt());
 
-        // ✅ Validation: retourne 304 Not Modified si cache valide
+        // ✅ Validation: returns 304 Not Modified if the cache is valid
         if ($response->isNotModified($this->container->get('request_stack')->getCurrentRequest())) {
             return $response;
         }
@@ -712,7 +712,7 @@ final class SejourController extends AbstractController
 }
 ```
 
-### ESI pour fragments
+### ESI for Fragments
 
 ```twig
 {# templates/sejour/show.html.twig #}
@@ -720,7 +720,7 @@ final class SejourController extends AbstractController
 <div class="sejour">
     <h1>{{ sejour.titre }}</h1>
 
-    {# ✅ Fragment caché indépendamment (5 minutes) #}
+    {# ✅ Fragment cached independently (5 minutes) #}
     {{ render_esi(controller('App\\Controller\\SejourController::availabilityWidget', {
         'sejourId': sejour.id
     })) }}
@@ -736,7 +736,7 @@ public function availabilityWidget(string $sejourId): Response
         'availability' => $this->getAvailability($sejourId),
     ]);
 
-    // ✅ Cache fragment: 5 minutes
+    // ✅ Fragment cache: 5 minutes
     $response->setPublic();
     $response->setMaxAge(300);
 
@@ -746,7 +746,7 @@ public function availabilityWidget(string $sejourId): Response
 
 ---
 
-## Métriques et monitoring
+## Metrics and Monitoring
 
 ### Blackfire.io (profiling)
 
@@ -759,27 +759,27 @@ blackfire:
 ```
 
 ```bash
-# Profiling d'une requête
+# Profiling a request
 blackfire curl http://localhost:8080/reservations
 
-# Profiling d'une commande
+# Profiling a command
 blackfire run php bin/console app:update-statistics
 ```
 
 ### Symfony Profiler
 
 ```bash
-# ✅ Actif en dev automatiquement
-# Accès: http://localhost:8080/_profiler
+# ✅ Automatically active in dev
+# Access: http://localhost:8080/_profiler
 
-# Vérifier:
-# - Database queries (détecte N+1)
+# Check:
+# - Database queries (detects N+1)
 # - Cache hits/misses
-# - Temps d'exécution
-# - Mémoire utilisée
+# - Execution time
+# - Memory used
 ```
 
-### Monitoring production
+### Production Monitoring
 
 ```php
 <?php
@@ -804,7 +804,7 @@ final readonly class PerformanceMonitor
 
         $duration = microtime(true) - $request->server->get('REQUEST_TIME_FLOAT');
 
-        // ✅ Log performances
+        // ✅ Performance logging
         $this->performanceLogger->info('Request completed', [
             'route' => $request->attributes->get('_route'),
             'method' => $request->getMethod(),
@@ -813,7 +813,7 @@ final readonly class PerformanceMonitor
             'memory_mb' => round(memory_get_peak_usage(true) / 1024 / 1024, 2),
         ]);
 
-        // ✅ Alerte si trop lent
+        // ✅ Alert if too slow
         if ($duration > 0.5) { // 500ms
             $this->performanceLogger->warning('Slow request detected', [
                 'route' => $request->attributes->get('_route'),
@@ -826,46 +826,46 @@ final readonly class PerformanceMonitor
 
 ---
 
-## Checklist performance
+## Performance Checklist
 
-### Before chaque commit
+### Before Every Commit
 
-- [ ] **N+1 Queries:** Pas de queries dans les boucles
-- [ ] **Fetch JOIN:** Relations nécessaires chargées en 1 query
-- [ ] **Pagination:** Listes paginées (max 50 items/page)
-- [ ] **Lazy Loading:** Extra lazy sur collections
-- [ ] **Cache:** Données rarement modifiées en cache Redis
-- [ ] **Async:** Emails et tâches lourdes via Messenger
+- [ ] **N+1 Queries:** No queries inside loops
+- [ ] **Fetch JOIN:** Required relations loaded in 1 query
+- [ ] **Pagination:** Paginated lists (max 50 items/page)
+- [ ] **Lazy Loading:** Extra lazy on collections
+- [ ] **Cache:** Rarely modified data cached in Redis
+- [ ] **Async:** Emails and heavy tasks through Messenger
 
-### Métriques cibles
+### Target Metrics
 
-| Métrique | Cible | Limite |
+| Metric | Target | Limit |
 |----------|-------|--------|
 | Page load | < 200ms | < 500ms |
 | API response | < 100ms | < 200ms |
-| Database queries par page | < 10 | < 20 |
+| Database queries per page | < 10 | < 20 |
 | Cache hit ratio | > 80% | > 60% |
 | Memory usage | < 50MB | < 128MB |
 
-### Outils de validation
+### Validation Tools
 
 ```bash
-# Profiling Blackfire
+# Blackfire profiling
 blackfire curl http://localhost:8080/reservations
 
-# Test N+1 queries
+# N+1 query test
 make test-integration
 
 # Cache hit ratio
 docker-compose exec redis redis-cli info stats | grep keyspace
 
 # Slow query log
-docker-compose exec postgres psql -U atoll -c "SELECT * FROM pg_stat_statements ORDER BY total_time DESC LIMIT 10"
+docker-compose exec postgres psql -U acme -c "SELECT * FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10"
 ```
 
 ---
 
-## Ressources
+## Resources
 
 - **Symfony Performance:** https://symfony.com/doc/current/performance.html
 - **Doctrine Performance:** https://www.doctrine-project.org/projects/doctrine-orm/en/latest/reference/improving-performance.html
@@ -874,6 +874,6 @@ docker-compose exec postgres psql -U atoll -c "SELECT * FROM pg_stat_statements 
 
 ---
 
-**Date de dernière mise à jour:** 2025-01-26
+**Last updated:** 2025-01-26
 **Version:** 1.0.0
-**Auteur:** The Bearded Bear
+**Author:** The Bearded Bear

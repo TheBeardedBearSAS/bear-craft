@@ -1,280 +1,280 @@
-# Product Requirements Document (PRD)
+# Documento de requisitos del producto (PRD)
 
-## Document Information
+## Información del documento
 
-| Field | Value |
+| Campo | Valor |
 |-------|-------|
-| **Product Name** | {product_name} |
-| **Version** | {version} |
-| **Date** | {date} |
-| **Author** | {author} |
-| **Status** | Draft / In Review / Approved |
+| **Nombre del producto** | {product_name} |
+| **Versión** | {version} |
+| **Fecha** | {date} |
+| **Autor** | {author} |
+| **Estado** | Borrador / En revisión / Aprobado |
 
 ---
 
-## 1. Executive Summary
+## 1. Resumen ejecutivo
 
-### 1.1 Purpose
-Brief description of what this product/feature aims to achieve.
+### 1.1 Propósito
+Breve descripción de lo que este producto o funcionalidad pretende lograr.
 
-### 1.2 Background
-Context and history leading to this initiative.
+### 1.2 Antecedentes
+Contexto e historia que han llevado a esta iniciativa.
 
-### 1.3 Scope
-High-level overview of what is included and excluded.
+### 1.3 Alcance
+Visión general de lo que se incluye y lo que se excluye.
 
 ---
 
 ## 2. Problem Statement
 
-### 2.1 Current Situation
-Describe the current state and its limitations.
+### 2.1 Situación actual
+Describa el estado actual y sus limitaciones.
 
-### 2.2 Pain Points
-| Pain Point | Impact | Affected Users |
+### 2.2 Puntos de dolor
+| Punto de dolor | Impacto | Usuarios afectados |
 |------------|--------|----------------|
-| {pain_1} | High/Medium/Low | {users} |
-| {pain_2} | High/Medium/Low | {users} |
+| {pain_1} | Alto/Medio/Bajo | {users} |
+| {pain_2} | Alto/Medio/Bajo | {users} |
 
-### 2.3 Opportunity
-What opportunity does solving this problem present?
+### 2.3 Oportunidad
+¿Qué oportunidad ofrece resolver este problema?
 
 ---
 
 ## 3. Goals & Success Metrics
 
-### 3.1 Business Goals
-- **Primary Goal**: {goal}
-- **Secondary Goals**: {goals}
+### 3.1 Objetivos de negocio
+- **Objetivo principal**: {goal}
+- **Objetivos secundarios**: {goals}
 
-### 3.2 User Goals
-- As a {persona}, I want to {goal} so that {benefit}
+### 3.2 Objetivos de usuario
+- Como {persona}, quiero {goal} para {benefit}
 
-### 3.3 Key Performance Indicators (KPIs)
+### 3.3 Indicadores clave de rendimiento (KPI)
 
-| KPI | Current Baseline | Target | Timeline |
+| KPI | Línea base actual | Meta | Plazo |
 |-----|------------------|--------|----------|
 | {metric_1} | {current} | {target} | {date} |
 | {metric_2} | {current} | {target} | {date} |
 
-### 3.4 Success Criteria
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] Criterion 3
+### 3.4 Criterios de éxito
+- [ ] Criterio 1
+- [ ] Criterio 2
+- [ ] Criterio 3
 
 ---
 
 ## 4. Target Users
 
-### 4.1 Primary Personas
+### 4.1 Personas principales
 
 #### Persona 1: {name}
-- **Role**: {role}
-- **Demographics**: {demographics}
-- **Goals**: {goals}
-- **Frustrations**: {frustrations}
-- **Tech Savviness**: Low / Medium / High
+- **Rol**: {role}
+- **Datos demográficos**: {demographics}
+- **Objetivos**: {goals}
+- **Frustraciones**: {frustrations}
+- **Soltura tecnológica**: Baja / Media / Alta
 
 #### Persona 2: {name}
-- **Role**: {role}
-- **Demographics**: {demographics}
-- **Goals**: {goals}
-- **Frustrations**: {frustrations}
-- **Tech Savviness**: Low / Medium / High
+- **Rol**: {role}
+- **Datos demográficos**: {demographics}
+- **Objetivos**: {goals}
+- **Frustraciones**: {frustrations}
+- **Soltura tecnológica**: Baja / Media / Alta
 
-### 4.2 Secondary Personas
-Brief description of secondary user types.
+### 4.2 Personas secundarias
+Breve descripción de los tipos de usuarios secundarios.
 
-### 4.3 User Journey Map
+### 4.3 Mapa del recorrido del usuario
 
 ```
-[Awareness] → [Consideration] → [Decision] → [Onboarding] → [Usage] → [Advocacy]
+[Conocimiento] → [Consideración] → [Decisión] → [Incorporación] → [Uso] → [Recomendación]
      ↓              ↓               ↓             ↓            ↓           ↓
   {touchpoint}  {touchpoint}   {touchpoint}  {touchpoint} {touchpoint} {touchpoint}
 ```
 
 ---
 
-## 5. Functional Requirements
+## 5. Requisitos funcionales
 
-### 5.1 Must Have (P0) - MVP
-| ID | Requirement | User Story | Acceptance Criteria |
+### 5.1 Imprescindibles (P0) - MVP
+| ID | Requisito | Historia de usuario | Criterios de aceptación |
 |----|-------------|------------|---------------------|
-| FR-001 | {requirement} | As a {persona}, I want... | Given/When/Then |
-| FR-002 | {requirement} | As a {persona}, I want... | Given/When/Then |
+| FR-001 | {requirement} | Como {persona}, quiero... | Given/When/Then |
+| FR-002 | {requirement} | Como {persona}, quiero... | Given/When/Then |
 
-### 5.2 Should Have (P1) - Post-MVP
-| ID | Requirement | User Story | Acceptance Criteria |
+### 5.2 Recomendables (P1) - Post-MVP
+| ID | Requisito | Historia de usuario | Criterios de aceptación |
 |----|-------------|------------|---------------------|
-| FR-010 | {requirement} | As a {persona}, I want... | Given/When/Then |
+| FR-010 | {requirement} | Como {persona}, quiero... | Given/When/Then |
 
-### 5.3 Nice to Have (P2) - Future
-| ID | Requirement | User Story | Acceptance Criteria |
+### 5.3 Opcionales (P2) - Futuro
+| ID | Requisito | Historia de usuario | Criterios de aceptación |
 |----|-------------|------------|---------------------|
-| FR-020 | {requirement} | As a {persona}, I want... | Given/When/Then |
+| FR-020 | {requirement} | Como {persona}, quiero... | Given/When/Then |
 
 ---
 
-## 6. Non-Functional Requirements
+## 6. Requisitos no funcionales
 
-### 6.1 Performance
-| Metric | Requirement |
+### 6.1 Rendimiento
+| Métrica | Requisito |
 |--------|-------------|
-| Page Load Time | < 2 seconds |
-| API Response Time | < 200ms (p95) |
-| Concurrent Users | 1000+ |
-| Uptime | 99.9% |
+| Tiempo de carga de la página | < 2 segundos |
+| Tiempo de respuesta de la API | < 200ms (p95) |
+| Usuarios concurrentes | 1000+ |
+| Disponibilidad | 99.9% |
 
-### 6.2 Security
-- [ ] Authentication: {method}
-- [ ] Authorization: {method}
-- [ ] Data Encryption: At rest and in transit
-- [ ] Compliance: GDPR, SOC2, etc.
+### 6.2 Seguridad
+- [ ] Autenticación: {method}
+- [ ] Autorización: {method}
+- [ ] Cifrado de datos: en reposo y en tránsito
+- [ ] Cumplimiento: RGPD, SOC2, etc.
 
-### 6.3 Scalability
-- Horizontal scaling capability
-- Database sharding strategy
-- CDN for static assets
+### 6.3 Escalabilidad
+- Capacidad de escalado horizontal
+- Estrategia de sharding de la base de datos
+- CDN para los recursos estáticos
 
-### 6.4 Accessibility (WCAG)
-- [ ] WCAG 2.1 Level AA compliance
-- [ ] Screen reader support
-- [ ] Keyboard navigation
-- [ ] Color contrast ratios
+### 6.4 Accesibilidad (WCAG)
+- [ ] Conformidad con WCAG 2.1 nivel AA
+- [ ] Compatibilidad con lectores de pantalla
+- [ ] Navegación por teclado
+- [ ] Ratios de contraste de color
 
-### 6.5 Internationalization
-- [ ] Multi-language support: {languages}
-- [ ] RTL support: Yes/No
-- [ ] Currency/Date localization
+### 6.5 Internacionalización
+- [ ] Soporte multilingüe: {languages}
+- [ ] Soporte RTL: Sí/No
+- [ ] Localización de moneda y fechas
 
 ---
 
 ## 7. Scope & Constraints
 
-### 7.1 In Scope
-- Feature A
-- Feature B
-- Integration with X
+### 7.1 Dentro del alcance
+- Funcionalidad A
+- Funcionalidad B
+- Integración con X
 
-### 7.2 Out of Scope
-- Feature C (deferred to Phase 2)
-- Legacy system migration
-- Mobile native apps
+### 7.2 Fuera del alcance
+- Funcionalidad C (aplazada a la fase 2)
+- Migración del sistema heredado
+- Aplicaciones móviles nativas
 
-### 7.3 Constraints
-| Type | Constraint | Impact |
+### 7.3 Restricciones
+| Tipo | Restricción | Impacto |
 |------|------------|--------|
-| Technical | {constraint} | {impact} |
-| Business | {constraint} | {impact} |
-| Resource | {constraint} | {impact} |
-| Timeline | {constraint} | {impact} |
+| Técnica | {constraint} | {impact} |
+| De negocio | {constraint} | {impact} |
+| De recursos | {constraint} | {impact} |
+| De plazos | {constraint} | {impact} |
 
 ### 7.4 Assumptions
-- Assumption 1
-- Assumption 2
-- Assumption 3
+- Supuesto 1
+- Supuesto 2
+- Supuesto 3
 
-### 7.5 Dependencies
-| Dependency | Type | Owner | Status |
+### 7.5 Dependencias
+| Dependencia | Tipo | Responsable | Estado |
 |------------|------|-------|--------|
-| {dependency} | Internal/External | {team} | On Track/At Risk |
+| {dependency} | Interna/Externa | {team} | En plazo/En riesgo |
 
 ---
 
-## 8. Timeline & Milestones
+## 8. Cronograma e hitos
 
-### 8.1 High-Level Timeline
+### 8.1 Cronograma general
 
 ```
-Phase 1: Discovery & Planning     [Week 1-2]  ████░░░░░░░░
-Phase 2: Design & Architecture    [Week 3-4]  ░░░░████░░░░
-Phase 3: Development Sprint 1     [Week 5-6]  ░░░░░░░░████
-Phase 4: Development Sprint 2     [Week 7-8]  ░░░░░░░░░░░░
-Phase 5: Testing & QA             [Week 9]    ░░░░░░░░░░░░
-Phase 6: Launch & Monitor         [Week 10]   ░░░░░░░░░░░░
+Fase 1: Descubrimiento y plan    [Semana 1-2]  ████░░░░░░░░
+Fase 2: Diseño y arquitectura    [Semana 3-4]  ░░░░████░░░░
+Fase 3: Sprint de desarrollo 1   [Semana 5-6]  ░░░░░░░░████
+Fase 4: Sprint de desarrollo 2   [Semana 7-8]  ░░░░░░░░░░░░
+Fase 5: Pruebas y QA             [Semana 9]    ░░░░░░░░░░░░
+Fase 6: Lanzamiento y control    [Semana 10]   ░░░░░░░░░░░░
 ```
 
-### 8.2 Milestones
+### 8.2 Hitos
 
-| Milestone | Description | Target Date | Owner |
+| Hito | Descripción | Fecha objetivo | Responsable |
 |-----------|-------------|-------------|-------|
-| M1 | PRD Approved | {date} | Product |
-| M2 | Tech Spec Complete | {date} | Engineering |
-| M3 | MVP Ready | {date} | Engineering |
-| M4 | Beta Launch | {date} | Product |
-| M5 | GA Release | {date} | Product |
+| M1 | PRD aprobado | {date} | Producto |
+| M2 | Especificación técnica completa | {date} | Ingeniería |
+| M3 | MVP listo | {date} | Ingeniería |
+| M4 | Lanzamiento beta | {date} | Producto |
+| M5 | Versión general (GA) | {date} | Producto |
 
 ---
 
 ## 9. Risks & Mitigations
 
-| ID | Risk | Impact | Probability | Mitigation Strategy | Owner |
+| ID | Riesgo | Impacto | Probabilidad | Estrategia de mitigación | Responsable |
 |----|------|--------|-------------|---------------------|-------|
-| R1 | {risk} | High | Medium | {mitigation} | {owner} |
-| R2 | {risk} | Medium | Low | {mitigation} | {owner} |
-| R3 | {risk} | Low | High | {mitigation} | {owner} |
+| R1 | {risk} | Alto | Media | {mitigation} | {owner} |
+| R2 | {risk} | Medio | Baja | {mitigation} | {owner} |
+| R3 | {risk} | Bajo | Alta | {mitigation} | {owner} |
 
 ---
 
-## 10. Requirement Traceability
+## 10. Trazabilidad de requisitos
 
-### 10.1 Requirement IDs
+### 10.1 Identificadores de requisitos
 
-Every functional requirement in section 5 uses a unique FR-xxx ID. These IDs serve as the primary traceability anchor across user stories, code, and tests.
+Cada requisito funcional de la sección 5 usa un ID FR-xxx único. Estos ID son el principal punto de anclaje de la trazabilidad entre historias de usuario, código y tests.
 
-| FR ID | Requirement | Priority | Stories | Status |
+| ID FR | Requisito | Prioridad | Historias | Estado |
 |-------|-------------|----------|---------|--------|
-| FR-001 | {requirement} | P0/P1/P2 | US-{xxx} | Draft / Covered / Verified |
+| FR-001 | {requirement} | P0/P1/P2 | US-{xxx} | Borrador / Cubierto / Verificado |
 
-### 10.2 Coverage Summary
+### 10.2 Resumen de cobertura
 
-| Metric | Count | Percentage |
+| Métrica | Cantidad | Porcentaje |
 |--------|-------|------------|
-| Total Requirements | {n} | 100% |
-| Covered by Stories | {n} | {%} |
-| Covered by Code | {n} | {%} |
-| Covered by Tests | {n} | {%} |
+| Requisitos totales | {n} | 100% |
+| Cubiertos por historias | {n} | {%} |
+| Cubiertos por código | {n} | {%} |
+| Cubiertos por tests | {n} | {%} |
 
-> Run `/bear-project:trace --gaps` to generate an up-to-date coverage report.
-> Run `/bear-project:trace` to view the full bidirectional traceability matrix.
+> Ejecute `/bear-project:trace --gaps` para generar un informe de cobertura actualizado.
+> Ejecute `/bear-project:trace` para ver la matriz de trazabilidad bidireccional completa.
 
 ---
 
-## 11. Stakeholders & Approval
+## 11. Partes interesadas y aprobación
 
-### 11.1 Stakeholders
+### 11.1 Partes interesadas
 
-| Name | Role | Responsibility |
+| Nombre | Rol | Responsabilidad |
 |------|------|----------------|
-| {name} | Product Owner | Final approval |
-| {name} | Tech Lead | Technical feasibility |
-| {name} | Design Lead | UX approval |
-| {name} | QA Lead | Quality sign-off |
+| {name} | Product Owner | Aprobación final |
+| {name} | Tech Lead | Viabilidad técnica |
+| {name} | Responsable de diseño | Aprobación de UX |
+| {name} | Responsable de QA | Visto bueno de calidad |
 
-### 11.2 Approval Sign-off
+### 11.2 Firma de aprobación
 
-| Role | Name | Date | Signature |
+| Rol | Nombre | Fecha | Firma |
 |------|------|------|-----------|
 | Product Owner | | | |
-| Engineering Lead | | | |
-| Design Lead | | | |
+| Responsable de ingeniería | | | |
+| Responsable de diseño | | | |
 
 ---
 
-## 12. Appendix
+## 12. Anexos
 
-### 12.1 Glossary
-| Term | Definition |
+### 12.1 Glosario
+| Término | Definición |
 |------|------------|
 | {term} | {definition} |
 
-### 12.2 References
-- [Link to related document]
-- [Link to research]
-- [Link to competitor analysis]
+### 12.2 Referencias
+- [Enlace a un documento relacionado]
+- [Enlace a la investigación]
+- [Enlace al análisis de la competencia]
 
-### 12.3 Revision History
-| Version | Date | Author | Changes |
+### 12.3 Historial de revisiones
+| Versión | Fecha | Autor | Cambios |
 |---------|------|--------|---------|
-| 0.1 | {date} | {author} | Initial draft |
-| 1.0 | {date} | {author} | Approved version |
+| 0.1 | {date} | {author} | Borrador inicial |
+| 1.0 | {date} | {author} | Versión aprobada |

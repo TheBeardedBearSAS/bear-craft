@@ -5,42 +5,42 @@ argument-hint: --scope=<story|epic|sprint|task> --id=<target-id> [--resume|--rec
 
 # QA Recette - Tests d'Acceptance Automatises
 
-Execute des tests d'acceptance automatises (recette) sur les applications web en utilisant Claude in Chrome pour l'automatisation navigateur. Ce systeme implemente la **Regle d'Or** : Un bug corrige ne doit JAMAIS reapparaitre.
+Execute des tests d'acceptance automatises (recette) sur les applications web en utilisant Claude in Chrome pour l'automatisation navigateur. Ce système implemente la **Règle d'Or** : Un bug corrige ne doit JAMAIS réapparaître.
 
 ## Arguments
 
 **$ARGUMENTS**
 
-- `--scope=<type>` : Perimetre de test (story, epic, sprint, task)
+- `--scope=<type>` : Périmètre de test (story, epic, sprint, task)
 - `--id=<target-id>` : Identifiant cible (ex: US-001, EPIC-01, Sprint-3)
-- `--resume=<session-id>` : Reprendre depuis une session precedente
+- `--resume=<session-id>` : Reprendre depuis une session précédente
 - `--record-gif` : Enregistrer un GIF de l'execution
-- `--dry-run` : Generer le plan sans executer les tests
+- `--dry-run` : Générer le plan sans executer les tests
 - `--base-url=<url>` : Surcharger l'URL de base
 
 ## Mode Plan
 
 > **Le mode plan est obligatoire.** Avant l'exécution, Claude active le mode plan pour analyser le code impacté, proposer un plan d'implémentation et attendre votre validation avant toute modification.
 
-## Fonctionnalites Cles
+## Fonctionnalités Clés
 
-| Fonctionnalite | Description |
+| Fonctionnalité | Description |
 |----------------|-------------|
-| **Plans Exhaustifs** | Genere des plans de test exhaustifs depuis les criteres d'acceptance |
+| **Plans Exhaustifs** | Genere des plans de test exhaustifs depuis les critères d'acceptance |
 | **Automatisation Navigateur** | Utilise Claude in Chrome pour des tests navigateur reels |
 | **Reprise de Session** | Resume base sur des checkpoints pour les sessions interrompues |
-| **Regle d'Or** | Generation automatique de tests de regression pour toutes les erreurs |
-| **Documentation Vivante** | Maintient la documentation de test avec tracabilite |
-| **Detection de Regressions** | Compare les executions pour detecter les regressions |
+| **Règle d'Or** | Generation automatique de tests de régression pour toutes les erreurs |
+| **Documentation Vivante** | Maintient la documentation de test avec traçabilité |
+| **Détection de Regressions** | Compare les executions pour detecter les regressions |
 
-## Prerequis
+## Prérequis
 
-1. **Extension Claude in Chrome** : Version 1.0.36 ou superieure
+1. **Extension Claude in Chrome** : Version 1.0.36 ou supérieure
 2. **Navigateur Chrome** : Ouvert avec l'extension active
 3. **Claude Code** : Demarre avec le flag `--chrome` ou la commande `/chrome`
 
 ```bash
-# Demarrer Claude Code avec support Chrome
+# Démarrer Claude Code avec support Chrome
 claude --chrome
 
 # Ou activer Chrome dans une session existante
@@ -49,7 +49,7 @@ claude --chrome
 
 ## Processus
 
-### 1. Verification
+### 1. Vérification
 
 La commande verifie d'abord que le MCP Chrome est disponible :
 
@@ -66,12 +66,12 @@ La commande verifie d'abord que le MCP Chrome est disponible :
 
 Genere un plan de test complet couvrant :
 
-| Categorie | Description |
+| Catégorie | Description |
 |-----------|-------------|
 | `acceptance_criteria_validation` | Tests pour chaque AC |
 | `edge_cases` | Conditions limites |
 | `error_scenarios` | Gestion des erreurs |
-| `ui_ux_verification` | Coherence UI/UX |
+| `ui_ux_verification` | Cohérence UI/UX |
 | `performance_checks` | Temps de chargement |
 | `security_basics` | XSS, CSRF, injection |
 
@@ -81,20 +81,20 @@ Chaque test est execute via Chrome :
 
 ```
 Test TC-001
-├── Etape 1: navigate → /login
-├── Etape 2: type → #email = "user@test.com"
-├── Etape 3: click → button[type='submit']
+├── Étape 1: navigate → /login
+├── Étape 2: type → #email = "user@test.com"
+├── Étape 3: click → button[type='submit']
 └── Assertions
     ├── url_matches → ^.*/dashboard$
     └── element_visible → .welcome-message
 ```
 
-### 4. Erreur → Test → Regression
+### 4. Erreur → Test → Régression
 
-Quand une erreur est detectee :
+Quand une erreur est détectée :
 
 ```
-1. Erreur detectee en recette
+1. Erreur détectée en recette
          │
          ▼
 2. Classification (visual, interaction, validation, logic, security, API)
@@ -106,19 +106,19 @@ Quand une erreur est detectee :
    - Parcours utilisateur → Feature Behat
          │
          ▼
-4. Ajout au registre de regression avec tag @regression
+4. Ajout au registre de régression avec tag @regression
          │
          ▼
 5. Correction du bug (workflow TDD)
          │
          ▼
-6. Verification : tous les tests de regression passent
+6. Vérification : tous les tests de régression passent
 ```
 
 ## Exemples Rapides
 
 ```bash
-# Tester une story specifique
+# Tester une story spécifique
 /bear-qa:recette --scope=story --id=US-001
 
 # Tester toutes les stories d'un sprint
@@ -136,7 +136,7 @@ Quand une erreur est detectee :
 
 ## Reprise de Session
 
-Les sessions sont sauvegardees apres chaque test :
+Les sessions sont sauvegardees après chaque test :
 
 ```yaml
 # .recette/sessions/{session-id}/state.yaml
@@ -165,9 +165,9 @@ Pour reprendre :
 /bear-qa:recette --scope=story --id=US-001 --resume=REC-20260130-143022
 ```
 
-## Registre de Regression
+## Registre de Régression
 
-Toutes les erreurs detectees sont tracees :
+Toutes les erreurs détectées sont tracees :
 
 ```yaml
 # .recette/regression/registry.yaml
@@ -192,60 +192,60 @@ entries:
 .recette/
 ├── plans/              # Plans de test (YAML)
 │   └── story-US-001-plan.yaml
-├── sessions/           # Etats de session
+├── sessions/           # États de session
 │   └── REC-20260130-143022/
 │       ├── state.yaml
 │       ├── screenshots/
 │       ├── checkpoints/
 │       └── logs/
-├── regression/         # Suite de regression
+├── regression/         # Suite de régression
 │   ├── registry.yaml
 │   └── tests/
 │       ├── Unit/
 │       ├── Functional/
 │       └── Behat/
-├── metrics/            # Donnees historiques
+├── metrics/            # Données historiques
 │   └── history.jsonl
-└── reports/            # Rapports generes
+└── reports/            # Rapports générés
     └── REC-20260130-143022-report.md
 ```
 
-## Commandes Associees
+## Commandes Associées
 
 | Commande | Description |
 |----------|-------------|
 | `/bear-qa:fix` | Corriger les bugs d'une session |
 | `/bear-qa:status` | Afficher le statut de session |
-| `/bear-qa:regression` | Voir les tests de regression |
-| `/bear-qa:status --report` | Generer un rapport |
+| `/bear-qa:regression` | Voir les tests de régression |
+| `/bear-qa:status --report` | Générer un rapport |
 | `/bear-gate:check story` | Valider les AC d'une story |
 
-## Capacites Chrome
+## Capacités Chrome
 
-| Categorie | Actions |
+| Catégorie | Actions |
 |-----------|---------|
 | **Navigation** | navigate, back, forward, refresh |
 | **Interaction** | click, type, fill_form, scroll, hover |
-| **Lecture** | Etat DOM, texte element, attributs |
-| **Debug** | Logs console, requetes reseau, erreurs |
+| **Lecture** | État DOM, texte element, attributs |
+| **Debug** | Logs console, requêtes réseau, erreurs |
 | **Capture** | Screenshot, enregistrement GIF |
 
 ## Messages d'Erreur
 
 | Erreur | Solution |
 |--------|----------|
-| "MCP non detecte" | Executez `claude --chrome` ou `/chrome` |
-| "Extension non connectee" | Ouvrez Chrome, verifiez l'extension |
+| "MCP non detecte" | Exécutez `claude --chrome` ou `/chrome` |
+| "Extension non connectee" | Ouvrez Chrome, vérifiez l'extension |
 | "Permission requise" | Autorisez l'extension sur le domaine |
 | "Version obsolete" | Mettez a jour l'extension Chrome vers v1.0.36+ |
 
 ## Bonnes Pratiques
 
-1. **Commencez par dry-run** : Verifiez le plan de test avant execution
-2. **Utilisez des scopes specifiques** : Testez les stories individuellement pour un meilleur suivi
-3. **Examinez les regressions** : Consultez `.recette/regression/` apres chaque execution
-4. **Activez l'enregistrement GIF** : Pour debugger les echecs complexes
-5. **Maintenez l'URL de base** : Configurez dans le plan pour des tests coherents
+1. **Commencez par dry-run** : Vérifiez le plan de test avant execution
+2. **Utilisez des scopes spécifiques** : Testez les stories individuellement pour un meilleur suivi
+3. **Examinez les regressions** : Consultez `.recette/regression/` après chaque execution
+4. **Activez l'enregistrement GIF** : Pour debugger les échecs complexes
+5. **Maintenez l'URL de base** : Configurez dans le plan pour des tests cohérents
 
 ## Prochaine étape
 

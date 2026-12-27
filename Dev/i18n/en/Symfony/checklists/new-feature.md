@@ -1,107 +1,107 @@
-# Checklist: Nouvelle fonctionnalité
+# Checklist: New Feature
 
-> **Processus complet** pour implémenter une nouvelle feature
+> **Complete process** for implementing a new feature
 > Reference: `.claude/references/symfony/architecture.md`, `.claude/references/symfony/testing.md`
 
 ## Overview
 
 ```
-1. ANALYSE (30 min)     → Template: .claude/templates/analysis.md
+1. ANALYSIS (30 min)   → Template: .claude/templates/analysis.md
 2. TDD RED (1h)         → Template: .claude/templates/test-*.md
 3. TDD GREEN (2h)       → Templates: .claude/templates/*.md
-4. TDD REFACTOR (1h)    → Principes SOLID
-5. VALIDATION (30 min)  → Checklist pre-commit
+4. TDD REFACTOR (1h)    → SOLID principles
+5. VALIDATION (30 min)  → Pre-commit checklist
 ```
 
-**Estimated time total:** 5 heures pour une feature moyenne
+**Estimated total time:** 5 hours for a medium-sized feature
 
 ---
 
-## Phase 1: Analysis pré-implémentation
+## Phase 1: Pre-implementation Analysis
 
-### ✅ Analysis complète documentée
+### ✅ Complete, documented analysis
 
 **Template:** `.claude/templates/analysis.md`
 
 ```bash
-# Créer le document d'analyse
+# Create the analysis document
 vim docs/analysis/[YYYY-MM-DD]-[feature-name].md
 ```
 
-**Contenu obligatoire:**
-- [ ] **Objectif métier** clairement défini
-- [ ] **Acceptance criteria** (3-5 critères testables)
-- [ ] **Impacted files** (nouveaux + modifiés)
-- [ ] **Impacts identifiés:**
-  - [ ] Breaking changes (oui/non + détails)
-  - [ ] Migration BDD (oui/non + script)
-  - [ ] Performance (benchmarks si nécessaire)
-  - [ ] RGPD (données perso + chiffrement)
-- [ ] **Risques + mitigations** (tableau)
-- [ ] **Approche TDD** (tests à écrire AVANT)
-- [ ] **Validation** (relecture équipe)
+**Mandatory content:**
+- [ ] **Business goal** clearly defined
+- [ ] **Acceptance criteria** (3-5 testable criteria)
+- [ ] **Impacted files** (new + modified)
+- [ ] **Identified impacts:**
+  - [ ] Breaking changes (yes/no + details)
+  - [ ] Database migration (yes/no + script)
+  - [ ] Performance (benchmarks if needed)
+  - [ ] GDPR (personal data + encryption)
+- [ ] **Risks + mitigations** (table)
+- [ ] **TDD approach** (tests to write FIRST)
+- [ ] **Validation** (team review)
 
 **Concrete example:**
 ```markdown
-# Analyse: Supplément single sur réservations
+# Analysis: Single supplement on bookings
 
-## Objectif
-Ajouter un supplément de 30% sur le prix total si la réservation
-ne contient qu'un seul participant.
+## Goal
+Add a 30% supplement to the total price if the booking
+contains only one participant.
 
-## Critères d'acceptation
-- [ ] 1 participant → prix × 1.30
-- [ ] 2+ participants → pas de supplément
-- [ ] Affichage du détail dans le récapitulatif
-- [ ] Email de confirmation inclut le détail
+## Acceptance criteria
+- [ ] 1 participant → price × 1.30
+- [ ] 2+ participants → no supplement
+- [ ] Breakdown shown in the summary
+- [ ] Confirmation email includes the breakdown
 
-## Fichiers impactés
-Nouveaux:
+## Impacted files
+New:
 - tests/Unit/Service/PrixCalculatorServiceTest.php
 
-Modifiés:
+Modified:
 - src/Service/PrixCalculatorService.php
 - src/Entity/Reservation.php
 - templates/emails/confirmation_client.html.twig
 
 ## Impacts
-- Breaking changes: NON
-- Migration BDD: NON
-- Performance: OK (calcul simple)
-- RGPD: NON (pas de données perso)
+- Breaking changes: NO
+- Database migration: NO
+- Performance: OK (simple calculation)
+- GDPR: NO (no personal data)
 
-## Tests TDD
+## TDD tests
 1. it_applies_single_supplement_when_one_participant()
 2. it_does_not_apply_supplement_when_multiple_participants()
 3. it_calculates_correct_total_with_supplement()
 ```
 
-**Validation avant de passer à la suite:**
-- [ ] Analysis relue par au moins 1 personne
-- [ ] Approche technique validée
-- [ ] Tests TDD définis
+**Validation before moving on:**
+- [ ] Analysis reviewed by at least 1 person
+- [ ] Technical approach validated
+- [ ] TDD tests defined
 
 ---
 
-## Phase 2: TDD - RED (Tests qui échouent)
+## Phase 2: TDD - RED (Failing tests)
 
-### ✅ Tests écrits AVANT l'implémentation
+### ✅ Tests written BEFORE the implementation
 
 **Templates:**
 - `.claude/templates/test-unit.md`
 - `.claude/templates/test-integration.md`
 - `.claude/templates/test-behat.md`
 
-### 2.1 Tests unitaires
+### 2.1 Unit tests
 
 ```bash
-# Créer le test AVANT le code
+# Create the test BEFORE the code
 vim tests/Unit/Service/PrixCalculatorServiceTest.php
 ```
 
 ```php
 <?php
-// Test qui va échouer (classe n'existe pas encore)
+// Test that will fail (the class does not exist yet)
 
 class PrixCalculatorServiceTest extends TestCase
 {
@@ -123,13 +123,13 @@ class PrixCalculatorServiceTest extends TestCase
 }
 ```
 
-**Lancer the test (doit ÉCHOUER):**
+**Run the test (it must FAIL):**
 ```bash
 make test-unit
-# ❌ Class PrixCalculatorService not found (ATTENDU)
+# ❌ Class PrixCalculatorService not found (EXPECTED)
 ```
 
-### 2.2 Tests d'intégration
+### 2.2 Integration tests
 
 ```bash
 vim tests/Integration/Controller/ReservationControllerTest.php
@@ -141,7 +141,7 @@ public function it_calculates_price_with_single_supplement(): void
 {
     // ARRANGE
     $client = static::createClient();
-    $sejour = $this->createSejour(1000.00); // Prix base
+    $sejour = $this->createSejour(1000.00); // Base price
 
     // ACT
     $client->request('POST', '/api/reservation/create', [
@@ -157,44 +157,44 @@ public function it_calculates_price_with_single_supplement(): void
 }
 ```
 
-### 2.3 Tests BDD (Behat)
+### 2.3 BDD tests (Behat)
 
 ```bash
 vim features/reservation_pricing.feature
 ```
 
 ```gherkin
-Scénario: Supplément single pour 1 participant
-  Étant donné un séjour à "1000.00" €
-  Quand je réserve avec "1" participant
-  Alors le montant total est de "1300.00 €"
-  Et je vois le détail "Supplément single: +300.00 €"
+Scenario: Single supplement for 1 participant
+  Given a stay priced at "1000.00" €
+  When I book with "1" participant
+  Then the total amount is "1300.00 €"
+  And I see the detail "Single supplement: +300.00 €"
 ```
 
-**Lancer tous les tests (doivent TOUS ÉCHOUER):**
+**Run all the tests (they must ALL FAIL):**
 ```bash
 make test
-# ❌ Tous les tests échouent (ATTENDU - phase RED)
+# ❌ All tests fail (EXPECTED - RED phase)
 ```
 
-**Checklist phase RED:**
-- [ ] Tests unitaires écrits et échouent
-- [ ] Tests d'intégration écrits et échouent
-- [ ] Tests Behat écrits et échouent
-- [ ] Au moins 3 tests par fonctionnalité
-- [ ] Tests couvrent les cas nominaux + erreurs
-- [ ] Commit des tests (même s'ils échouent)
+**RED phase checklist:**
+- [ ] Unit tests written and failing
+- [ ] Integration tests written and failing
+- [ ] Behat tests written and failing
+- [ ] At least 3 tests per feature
+- [ ] Tests cover nominal cases + errors
+- [ ] Tests committed (even though they fail)
 
 ```bash
 git add tests/ features/
-git commit -m "test(reservation): ajoute tests supplément single (RED)
+git commit -m "test(reservation): add single supplement tests (RED)
 
-Tests TDD phase RED pour la fonctionnalité supplément single.
-Tous les tests échouent car l'implémentation n'existe pas encore.
+TDD RED phase tests for the single supplement feature.
+All tests fail because the implementation does not exist yet.
 
-- Tests unitaires: PrixCalculatorServiceTest
-- Tests intégration: ReservationControllerTest
-- Tests BDD: reservation_pricing.feature
+- Unit tests: PrixCalculatorServiceTest
+- Integration tests: ReservationControllerTest
+- BDD tests: reservation_pricing.feature
 
 Ref: #42
 "
@@ -202,19 +202,19 @@ Ref: #42
 
 ---
 
-## Phase 3: TDD - GREEN (Implementation minimale)
+## Phase 3: TDD - GREEN (Minimal implementation)
 
-### ✅ Implémenter le strict minimum pour passer les tests
+### ✅ Implement the bare minimum to pass the tests
 
 **Templates:**
 - `.claude/templates/value-object.md`
 - `.claude/templates/service.md`
 - `.claude/templates/aggregate-root.md`
 
-### 3.1 Implémenter le code métier
+### 3.1 Implement the business code
 
 ```bash
-# Créer le service
+# Create the service
 vim src/Service/PrixCalculatorService.php
 ```
 
@@ -239,7 +239,7 @@ final readonly class PrixCalculatorService
 
         $total = $basePrice->multiply($nbParticipants);
 
-        // Supplément single si 1 seul participant
+        // Single supplement when there is only 1 participant
         if ($nbParticipants === 1) {
             $supplement = $total->multiply(self::SUPPLEMENT_SINGLE_PERCENT / 100);
             $total = $total->add($supplement);
@@ -250,7 +250,7 @@ final readonly class PrixCalculatorService
 }
 ```
 
-### 3.2 Intégrer dans l'aggregate
+### 3.2 Integrate into the aggregate
 
 ```bash
 vim src/Entity/Reservation.php
@@ -265,35 +265,35 @@ public function calculerMontantTotal(): void
 }
 ```
 
-### 3.3 Lancer les tests (doivent PASSER)
+### 3.3 Run the tests (they must PASS)
 
 ```bash
 make test
-# ✅ Tous les tests passent (phase GREEN)
+# ✅ All tests pass (GREEN phase)
 ```
 
-**Si tests échouent:**
-- 🔧 Debug the test qui échoue
-- 🔧 Corriger l'implémentation
-- 🔁 Relancer jusqu'à GREEN
+**If tests fail:**
+- 🔧 Debug the failing test
+- 🔧 Fix the implementation
+- 🔁 Run again until GREEN
 
-**Checklist phase GREEN:**
-- [ ] Tous les tests unitaires passent
-- [ ] Tous les tests d'intégration passent
-- [ ] Tous les tests Behat passent
-- [ ] Implementation minimale (pas de sur-engineering)
-- [ ] Pas de code mort
-- [ ] Commit de l'implémentation
+**GREEN phase checklist:**
+- [ ] All unit tests pass
+- [ ] All integration tests pass
+- [ ] All Behat tests pass
+- [ ] Minimal implementation (no over-engineering)
+- [ ] No dead code
+- [ ] Implementation committed
 
 ```bash
 git add src/
-git commit -m "feat(reservation): implémente supplément single (GREEN)
+git commit -m "feat(reservation): implement single supplement (GREEN)
 
-Implémentation minimale pour passer les tests TDD.
+Minimal implementation to pass the TDD tests.
 
-Logique:
-- 1 participant → prix × 1.30
-- 2+ participants → pas de supplément
+Logic:
+- 1 participant → price × 1.30
+- 2+ participants → no supplement
 
 Tests: ✅ 8/8 passed
 
@@ -303,11 +303,11 @@ Ref: #42
 
 ---
 
-## Phase 4: TDD - REFACTOR (Amélioration du code)
+## Phase 4: TDD - REFACTOR (Code improvement)
 
-### ✅ Améliorer le code sans changer le comportement
+### ✅ Improve the code without changing behavior
 
-**Principes à appliquer:**
+**Principles to apply:**
 - SOLID (Single Responsibility, Open/Closed, etc.)
 - DRY (Don't Repeat Yourself)
 - KISS (Keep It Simple, Stupid)
@@ -315,16 +315,16 @@ Ref: #42
 
 ### 4.1 Refactoring: Dependency Injection
 
-**AVANT (couplage fort):**
+**BEFORE (tight coupling):**
 ```php
 public function calculerMontantTotal(): void
 {
-    $calculator = new PrixCalculatorService(); // ❌ New dans la méthode
+    $calculator = new PrixCalculatorService(); // ❌ New inside the method
     $total = $calculator->calculate($this);
 }
 ```
 
-**APRÈS (injection):**
+**AFTER (injection):**
 ```php
 // Reservation.php
 public function calculerMontantTotal(PrixCalculatorService $calculator): void
@@ -345,16 +345,16 @@ public function createReservation(array $data): Reservation
 }
 ```
 
-### 4.2 Refactoring: Extraire Value Object
+### 4.2 Refactoring: Extract a Value Object
 
-**AVANT (primitive obsession):**
+**BEFORE (primitive obsession):**
 ```php
 private const SUPPLEMENT_SINGLE_PERCENT = 30;
 
 $supplement = $total->multiply(self::SUPPLEMENT_SINGLE_PERCENT / 100);
 ```
 
-**APRÈS (Value Object):**
+**AFTER (Value Object):**
 ```php
 final readonly class SupplementRate
 {
@@ -375,35 +375,35 @@ final readonly class SupplementRate
 $supplement = SupplementRate::single()->apply($total);
 ```
 
-### 4.3 Lancer les tests (doivent TOUJOURS PASSER)
+### 4.3 Run the tests (they must STILL PASS)
 
 ```bash
 make test
-# ✅ Tous les tests passent (pas de régression)
+# ✅ All tests pass (no regression)
 ```
 
-**Checklist phase REFACTOR:**
-- [ ] Tests passent toujours (pas de régression)
-- [ ] Code plus lisible/maintenable
-- [ ] Principes SOLID respectés
-- [ ] Pas de duplication
-- [ ] Noms expressifs (méthodes, variables)
-- [ ] Complexité réduite
-- [ ] PHPStan niveau 8 OK
-- [ ] Commit du refactoring
+**REFACTOR phase checklist:**
+- [ ] Tests still pass (no regression)
+- [ ] Code more readable/maintainable
+- [ ] SOLID principles respected
+- [ ] No duplication
+- [ ] Expressive names (methods, variables)
+- [ ] Reduced complexity
+- [ ] PHPStan level 10 OK
+- [ ] Refactoring committed
 
 ```bash
 git add src/
-git commit -m "refactor(reservation): améliore PrixCalculatorService (REFACTOR)
+git commit -m "refactor(reservation): improve PrixCalculatorService (REFACTOR)
 
-Refactoring TDD sans changement de comportement:
+TDD refactoring with no change in behavior:
 
-- Injection de dépendances (pas de new)
-- Extraction Value Object SupplementRate
-- Meilleure séparation des responsabilités
+- Dependency injection (no more new)
+- SupplementRate Value Object extracted
+- Better separation of responsibilities
 
-Tests: ✅ 8/8 passed (pas de régression)
-PHPStan: niveau 8 OK
+Tests: ✅ 8/8 passed (no regression)
+PHPStan: level 10 OK
 
 Ref: #42
 "
@@ -411,53 +411,53 @@ Ref: #42
 
 ---
 
-## Phase 5: Validation finale
+## Phase 5: Final Validation
 
-### ✅ Checklist complète avant merge
+### ✅ Complete checklist before merge
 
-### 5.1 Qualité du code
+### 5.1 Code quality
 
 ```bash
 # PHPStan
 make phpstan
-# ✅ Niveau 8, 0 erreurs
+# ✅ Level 10, 0 errors
 
 # CS-Fixer
 make cs-fix
-# ✅ Code formaté PER-CS 3.0
+# ✅ Code formatted to PER-CS 3.0
 
-# Hadolint (si Dockerfile modifié)
+# Hadolint (if Dockerfile changed)
 make hadolint
-# ✅ Pas d'erreurs
+# ✅ No errors
 ```
 
-### 5.2 Tests complets
+### 5.2 Full test run
 
 ```bash
-# Tous les tests
+# All tests
 make test
-# ✅ Tous passent
+# ✅ All pass
 
 # Coverage
 make test-coverage
 # ✅ Coverage ≥ 80%
 ```
 
-**Check le rapport de coverage:**
+**Check the coverage report:**
 ```bash
 open build/coverage/index.html
 ```
 
-- [ ] Nouvelles classes/méthodes ≥ 80% couvertes
-- [ ] Branches principales testées
-- [ ] Cas d'erreur testés
+- [ ] New classes/methods ≥ 80% covered
+- [ ] Main branches tested
+- [ ] Error cases tested
 
-### 5.3 Clean Architecture respectée
+### 5.3 Clean Architecture respected
 
-**Check la structure:**
+**Check the structure:**
 ```
 src/
-├── Domain/               # Entités, Value Objects, Events
+├── Domain/               # Entities, Value Objects, Events
 │   ├── Entity/
 │   ├── ValueObject/
 │   ├── Event/
@@ -469,56 +469,56 @@ src/
     └── Controller/
 ```
 
-**Checklist architecture:**
-- [ ] Domain ne dépend de RIEN
-- [ ] Application dépend de Domain uniquement
-- [ ] Infrastructure dépend de Domain + Application
-- [ ] Pas de couplage circulaire
-- [ ] Interfaces dans Domain, implémentations dans Infrastructure
+**Architecture checklist:**
+- [ ] Domain depends on NOTHING
+- [ ] Application depends on Domain only
+- [ ] Infrastructure depends on Domain + Application
+- [ ] No circular coupling
+- [ ] Interfaces in Domain, implementations in Infrastructure
 
-### 5.4 SOLID respecté
+### 5.4 SOLID respected
 
 #### Single Responsibility Principle
-- [ ] Chaque classe a UNE seule responsabilité
-- [ ] Chaque méthode fait UNE seule chose
+- [ ] Each class has ONE single responsibility
+- [ ] Each method does ONE single thing
 
 #### Open/Closed Principle
-- [ ] Extensible sans modifier le code existant
-- [ ] Utilise interfaces/abstract pour extension
+- [ ] Extensible without modifying existing code
+- [ ] Uses interfaces/abstract classes for extension
 
 #### Liskov Substitution Principle
-- [ ] Les implémentations respectent le contrat
-- [ ] Pas de surprises dans les sous-classes
+- [ ] Implementations honor the contract
+- [ ] No surprises in subclasses
 
 #### Interface Segregation Principle
-- [ ] Interfaces petites et focalisées
-- [ ] Pas d'interfaces "fourre-tout"
+- [ ] Small, focused interfaces
+- [ ] No "catch-all" interfaces
 
 #### Dependency Inversion Principle
-- [ ] Dépend d'abstractions (interfaces)
-- [ ] Pas de dépendances concrètes
+- [ ] Depends on abstractions (interfaces)
+- [ ] No concrete dependencies
 
 ### 5.5 Documentation
 
-- [ ] PHPDoc complète sur méthodes publiques
-- [ ] README.md mis à jour (si API publique)
-- [ ] CHANGELOG.md mis à jour
-- [ ] ADR si décision architecturale importante
+- [ ] Complete PHPDoc on public methods
+- [ ] README.md updated (if public API)
+- [ ] CHANGELOG.md updated
+- [ ] ADR if a significant architectural decision
 
-**Exemple PHPDoc:**
+**PHPDoc example:**
 ```php
 /**
- * Calcule le prix total d'une réservation
+ * Calculates the total price of a booking
  *
- * Applique les règles métier:
- * - Prix de base × nombre de participants
- * - Supplément single (+30%) si 1 seul participant
- * - Options payantes
+ * Applies the business rules:
+ * - Base price × number of participants
+ * - Single supplement (+30%) if only 1 participant
+ * - Paid options
  *
- * @param Reservation $reservation Réservation à calculer
- * @return Money Montant total TTC
+ * @param Reservation $reservation Booking to calculate
+ * @return Money Total amount including tax
  *
- * @throws ReservationInvalideException Si réservation sans participants
+ * @throws ReservationInvalideException If the booking has no participants
  */
 public function calculate(Reservation $reservation): Money
 {
@@ -526,120 +526,120 @@ public function calculate(Reservation $reservation): Money
 }
 ```
 
-### 5.6 Sécurité & RGPD
+### 5.6 Security & GDPR
 
-**Si données personnelles:**
-- [ ] Chiffrement en BDD (`doctrine-encrypt-bundle`)
-- [ ] Validation stricte inputs
-- [ ] Pas de données sensibles en logs
-- [ ] Consentement RGPD
-- [ ] Durée de conservation définie
+**If personal data:**
+- [ ] Database encryption (`doctrine-encrypt-bundle`)
+- [ ] Strict input validation
+- [ ] No sensitive data in logs
+- [ ] GDPR consent
+- [ ] Retention period defined
 
-**Si exposition API:**
+**If an API is exposed:**
 - [ ] Authentication/Authorization
 - [ ] Rate limiting
 - [ ] Input validation
 - [ ] Output sanitization
-- [ ] CORS configuré
+- [ ] CORS configured
 
 ---
 
 ## Phase 6: Pull Request
 
-### ✅ Créer une PR de qualité
+### ✅ Create a high-quality PR
 
 ```bash
-# Push de la branche
+# Push the branch
 git push origin feature/supplement-single
 
-# Créer la PR (via GitHub/GitLab)
+# Create the PR (via GitHub/GitLab)
 ```
 
-**Template de PR:**
+**PR template:**
 ```markdown
 ## Description
 
-Ajoute un supplément de 30% sur le prix total des réservations
-avec un seul participant (chambre single).
+Adds a 30% supplement to the total price of bookings
+with a single participant (single room).
 
 ## Motivation
 
-Alignement avec la politique tarifaire des hôtels partenaires.
+Alignment with the partner hotels' pricing policy.
 
-## Changements
+## Changes
 
-- ✅ `PrixCalculatorService`: Calcul du supplément
-- ✅ `Reservation::calculerMontantTotal()`: Utilise le service
-- ✅ `SupplementRate` Value Object: Encapsulation du taux
-- ✅ Templates emails: Affichage du détail
+- ✅ `PrixCalculatorService`: Supplement calculation
+- ✅ `Reservation::calculerMontantTotal()`: Uses the service
+- ✅ `SupplementRate` Value Object: Encapsulates the rate
+- ✅ Email templates: Breakdown displayed
 
 ## Tests
 
-- ✅ 8 tests unitaires (100% coverage)
-- ✅ 3 tests d'intégration
-- ✅ 2 scénarios Behat
+- ✅ 8 unit tests (100% coverage)
+- ✅ 3 integration tests
+- ✅ 2 Behat scenarios
 
 **Coverage:** 85% (+5%)
 
 ## Checklist
 
-- [x] Tests passent
-- [x] PHPStan niveau 8 OK
-- [x] Code formaté (PER-CS 3.0)
-- [x] Documentation à jour
-- [x] Pas de breaking changes
-- [x] Migration BDD: N/A
-- [x] RGPD: N/A
+- [x] Tests pass
+- [x] PHPStan level 10 OK
+- [x] Code formatted (PER-CS 3.0)
+- [x] Documentation up to date
+- [x] No breaking changes
+- [x] Database migration: N/A
+- [x] GDPR: N/A
 
 ## Screenshots
 
-[Captures d'écran si UI]
+[Screenshots if UI]
 
 ## Closes
 
 Closes #42
 ```
 
-**Checklist PR:**
-- [ ] Titre clair et concis
-- [ ] Description complète
-- [ ] Lien vers le ticket/issue
-- [ ] Screenshots si UI
-- [ ] Tests passent sur CI/CD
-- [ ] Reviewers assignés
-- [ ] Labels appropriés
+**PR checklist:**
+- [ ] Clear and concise title
+- [ ] Complete description
+- [ ] Link to the ticket/issue
+- [ ] Screenshots if UI
+- [ ] Tests pass on CI/CD
+- [ ] Reviewers assigned
+- [ ] Appropriate labels
 
 ---
 
-## Example complet: Feature "Options payantes"
+## Full example: "Paid options" feature
 
 ### Step 1: Analysis (30 min)
 
 ```markdown
-# Analyse: Options payantes sur réservations
+# Analysis: Paid options on bookings
 
-## Objectif
-Permettre d'ajouter des options payantes (assurance, supplément bagages)
-sur les réservations.
+## Goal
+Allow paid options (insurance, extra luggage) to be added
+to bookings.
 
-## Critères d'acceptation
-- [ ] Ajout d'options via formulaire
-- [ ] Prix total inclut les options
-- [ ] Email de confirmation liste les options
-- [ ] Admin peut gérer les options disponibles
+## Acceptance criteria
+- [ ] Options added via a form
+- [ ] Total price includes the options
+- [ ] Confirmation email lists the options
+- [ ] Admin can manage the available options
 
-## Fichiers impactés
-Nouveaux:
+## Impacted files
+New:
 - src/Entity/OptionReservation.php
 - src/Form/OptionType.php
 - tests/Unit/Entity/OptionReservationTest.php
 
-Modifiés:
-- src/Entity/Reservation.php (relation OneToMany)
-- src/Service/PrixCalculatorService.php (calcul avec options)
-- templates/reservation/index.html.twig (formulaire)
+Modified:
+- src/Entity/Reservation.php (OneToMany relation)
+- src/Service/PrixCalculatorService.php (calculation with options)
+- templates/reservation/index.html.twig (form)
 
-## Migration BDD
+## Database migration
 ```sql
 CREATE TABLE option_reservation (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -650,7 +650,7 @@ CREATE TABLE option_reservation (
 );
 ```
 
-## Tests TDD
+## TDD tests
 1. it_adds_option_to_reservation()
 2. it_calculates_total_with_options()
 3. it_removes_option_from_reservation()
@@ -659,21 +659,21 @@ CREATE TABLE option_reservation (
 ### Step 2: TDD RED (1h)
 
 ```bash
-# Tests unitaires
+# Unit tests
 vim tests/Unit/Entity/ReservationTest.php
 
-# Tests intégration
+# Integration tests
 vim tests/Integration/Service/ReservationServiceTest.php
 
-# Tests Behat
+# Behat tests
 vim features/reservation_options.feature
 
-# Lancer (doivent échouer)
+# Run (must fail)
 make test
-# ❌ 12 tests failed (ATTENDU)
+# ❌ 12 tests failed (EXPECTED)
 
 # Commit
-git commit -m "test(reservation): ajoute tests options payantes (RED)"
+git commit -m "test(reservation): add paid options tests (RED)"
 ```
 
 ### Step 3: TDD GREEN (2h)
@@ -684,7 +684,7 @@ docker compose exec php bin/console make:migration
 vim migrations/Version20YYMMDDHHMMSS.php
 docker compose exec php bin/console doctrine:migrations:migrate
 
-# Entité
+# Entity
 vim src/Entity/OptionReservation.php
 
 # Relation
@@ -693,35 +693,35 @@ vim src/Entity/Reservation.php
 # Service
 vim src/Service/PrixCalculatorService.php
 
-# Lancer (doivent passer)
+# Run (must pass)
 make test
 # ✅ 12/12 tests passed
 
 # Commit
-git commit -m "feat(reservation): implémente options payantes (GREEN)"
+git commit -m "feat(reservation): implement paid options (GREEN)"
 ```
 
 ### Step 4: TDD REFACTOR (1h)
 
 ```bash
-# Extraire Value Object
+# Extract Value Object
 vim src/ValueObject/OptionPrice.php
 
-# Injection de dépendances
+# Dependency injection
 vim src/Service/PrixCalculatorService.php
 
-# Lancer (doivent toujours passer)
+# Run (must still pass)
 make test
 # ✅ 12/12 tests passed
 
 # Commit
-git commit -m "refactor(reservation): améliore gestion options (REFACTOR)"
+git commit -m "refactor(reservation): improve options handling (REFACTOR)"
 ```
 
 ### Step 5: Validation (30 min)
 
 ```bash
-# Qualité
+# Quality
 make quality
 # ✅ PHPStan + CS-Fixer OK
 
@@ -731,35 +731,35 @@ make test-coverage
 
 # Pre-commit checklist
 make pre-commit
-# ✅ Tout OK
+# ✅ All OK
 ```
 
 ### Step 6: PR
 
 ```bash
 git push origin feature/options-payantes
-# Créer PR sur GitHub/GitLab
+# Create the PR on GitHub/GitLab
 ```
 
 ---
 
-## Estimated times par taille de feature
+## Estimated time by feature size
 
-| Taille | Analysis | TDD RED | TDD GREEN | REFACTOR | Validation | Total |
+| Size | Analysis | TDD RED | TDD GREEN | REFACTOR | Validation | Total |
 |--------|---------|---------|-----------|----------|------------|-------|
-| **Petite** (1 fichier) | 15 min | 30 min | 1h | 30 min | 15 min | **2h30** |
-| **Moyenne** (3-5 fichiers) | 30 min | 1h | 2h | 1h | 30 min | **5h** |
-| **Grande** (10+ fichiers) | 1h | 2h | 4h | 2h | 1h | **10h** |
+| **Small** (1 file) | 15 min | 30 min | 1h | 30 min | 15 min | **2h30** |
+| **Medium** (3-5 files) | 30 min | 1h | 2h | 1h | 30 min | **5h** |
+| **Large** (10+ files) | 1h | 2h | 4h | 2h | 1h | **10h** |
 
 ---
 
-## Checklist finale
+## Final checklist
 
-- [ ] Phase 1: Analysis documentée et validée
-- [ ] Phase 2: Tests écrits (RED)
-- [ ] Phase 3: Implementation minimale (GREEN)
-- [ ] Phase 4: Refactoring SOLID (REFACTOR)
-- [ ] Phase 5: Validation complète (qualité + tests)
-- [ ] Phase 6: PR créée et reviewée
+- [ ] Phase 1: Analysis documented and validated
+- [ ] Phase 2: Tests written (RED)
+- [ ] Phase 3: Minimal implementation (GREEN)
+- [ ] Phase 4: SOLID refactoring (REFACTOR)
+- [ ] Phase 5: Complete validation (quality + tests)
+- [ ] Phase 6: PR created and reviewed
 
-**Si toutes les cases cochées → MERGE!** 🎉
+**If every box is checked → MERGE!** 🎉

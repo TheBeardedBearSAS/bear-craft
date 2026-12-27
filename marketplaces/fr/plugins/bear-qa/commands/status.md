@@ -11,32 +11,32 @@ Affiche le statut et la progression des sessions QA Recette. Consultez les detai
 
 **$ARGUMENTS**
 
-- `--session=<id>` : Afficher le statut detaille d'une session specifique (ex: REC-20260130-143022)
+- `--session=<id>` : Afficher le statut detaille d'une session spécifique (ex: REC-20260130-143022)
 - `--all` : Lister toutes les sessions avec resume
-- `--scope=<type>` : Filtrer par perimetre (story, sprint)
+- `--scope=<type>` : Filtrer par périmètre (story, sprint)
 - `--status=<status>` : Filtrer par statut (running, completed, paused, failed)
-- `--format=<type>` : Format de sortie (table, yaml, json) — defaut : table
-- `--watch` : Mode rafraichissement en direct (toutes les 5 secondes)
+- `--format=<type>` : Format de sortie (table, yaml, json) — défaut : table
+- `--watch` : Mode rafraîchissement en direct (toutes les 5 secondes)
 - `--report` : Mode rapport (ancien `/bear-qa:status --report`) : générer un rapport à partir d'une session ; nécessite `--session=<id>`
 - `--format=<type>` : avec `--report` : md, html, json (défaut : md)
 - `--output=<path>` : avec `--report` : chemin de sortie personnalisé (défaut : `.recette/reports/`)
 - `--include-screenshots` : avec `--report` : intégrer les captures d'écran dans le rapport HTML
 - `--compare=<id>` : avec `--report` : comparer avec une autre session pour un différentiel de régression
 
-## Fonctionnalites Cles
+## Fonctionnalités Clés
 
-| Fonctionnalite | Description |
+| Fonctionnalité | Description |
 |----------------|-------------|
 | **Liste des Sessions** | Lister toutes les sessions avec statut, progression et dates |
-| **Vue Detaillee** | Session unique avec repartition des tests, erreurs, chronometrage |
+| **Vue Détaillée** | Session unique avec repartition des tests, erreurs, chronométrage |
 | **Barres de Progression** | Indicateurs visuels de progression pour les sessions en cours |
-| **Filtrage** | Filtrer par perimetre, statut ou plage de dates |
+| **Filtrage** | Filtrer par périmètre, statut ou plage de dates |
 | **Mode Direct** | Mode watch pour le suivi en temps reel |
-| **Etat de Correction** | Affiche le statut fix-state.yaml si recette-fix a ete execute |
+| **État de Correction** | Affiche le statut fix-state.yaml si recette-fix a ete execute |
 
 ## Processus
 
-### 1. Decouverte des Sessions
+### 1. Découverte des Sessions
 
 ```
 ┌─────────────────────────────────────────┐
@@ -50,11 +50,11 @@ Affiche le statut et la progression des sessions QA Recette. Consultez les detai
 
 ### 2. Liste des Sessions (--all)
 
-Affiche un tableau recapitulatif :
+Affiche un tableau récapitulatif :
 
 ```
 ┌──────────────────────┬────────┬──────────┬───────────┬──────────┬────────────┐
-│ ID Session           │ Scope  │ Cible    │ Statut    │ Progres  │ Date       │
+│ ID Session           │ Scope  │ Cible    │ Statut    │ Progrès  │ Date       │
 ├──────────────────────┼────────┼──────────┼───────────┼──────────┼────────────┤
 │ REC-20260130-143022  │ story  │ US-001   │ completed │ 15/15    │ 2026-01-30 │
 │ REC-20260131-091500  │ sprint │ Sprint-3 │ paused    │ 8/23     │ 2026-01-31 │
@@ -70,22 +70,22 @@ Affiche les informations completes :
 Session:  REC-20260130-143022
 Statut:   completed
 Scope:    story → US-001
-Debut:    2026-01-30 14:30:22
+Début:    2026-01-30 14:30:22
 Fin:      2026-01-30 14:45:10
-Duree:    14m 48s
+Durée:    14m 48s
 
 Tests:
   Total:   15
-  Reussis: 12  ████████████░░░  80%
-  Echoues:  2  ██░░░░░░░░░░░░░  13%
+  Réussis: 12  ████████████░░░  80%
+  Échoués:  2  ██░░░░░░░░░░░░░  13%
   Ignores:  1  █░░░░░░░░░░░░░░   7%
 
 Erreurs:
-  - ERR-001: Validation formulaire login non affichee (visual)
+  - ERR-001: Validation formulaire login non affichée (visual)
   - ERR-002: Timeout API sur /api/users (api)
 
-Tests de Regression Generes: 3
-Etat de Correction: completed (2/2 bugs corriges)
+Tests de Régression Générés: 3
+État de Correction: completed (2/2 bugs corriges)
 ```
 
 ## Utilisation
@@ -109,11 +109,11 @@ Génère des rapports détaillés à partir des données de session. Sortie mult
 │     - Load state.yaml                   │
 │     - Load fix-state.yaml if present    │
 │     - Collect screenshots and logs      │
-│     - Load regression registry          │
+│     - Load régression registry          │
 ├─────────────────────────────────────────┤
 │  2. generate_report(format)             │
 │     - Build summary, test results,      │
-│       error details, regression tests   │
+│       error details, régression tests   │
 │     - Build Golden Rule statement       │
 │     - Apply format template             │
 │     - Write to output path              │
@@ -141,13 +141,13 @@ Génère des rapports détaillés à partir des données de session. Sortie mult
 ### ERR-001: Login validation not displayed
 - Type: visual · Severity: medium · Screenshot: screenshots/err-001.png
 
-## Regression Tests Generated
+## Régression Tests Generated
 | ID | Error | Test Type | Path |
 |----|-------|-----------|------|
 | REG-001 | ERR-001 | behat | features/auth/login_validation.feature |
 
 ## Golden Rule Compliance
-All detected errors have generated regression tests.
+All detected errors have generated régression tests.
 Registry updated: .recette/regression/registry.yaml
 ```
 
@@ -163,7 +163,7 @@ Compare deux exécutions : écarts de métriques, erreurs résolues, nouvelles e
 | Passed | 12 | 14 | +2 |
 | Failed | 2 | 0 | -2 |
 
-### Resolved Errors / New Errors / Regression Status
+### Resolved Errors / New Errors / Régression Status
 ```
 
 ### Sources de données du rapport
@@ -210,14 +210,14 @@ Compare deux exécutions : écarts de métriques, erreurs résolues, nouvelles e
 └── REC-20260201-vs-20260130-diff.md    # Comparison report (if --compare)
 ```
 
-## Sources de Donnees
+## Sources de Données
 
 | Source | Chemin | Description |
 |--------|--------|-------------|
-| Etat de session | `.recette/sessions/{id}/state.yaml` | Progression et resultats des tests |
-| Etat de correction | `.recette/sessions/{id}/fix-state.yaml` | Progression des corrections |
-| Captures d'ecran | `.recette/sessions/{id}/screenshots/` | Captures des erreurs |
-| Logs | `.recette/sessions/{id}/logs/` | Logs d'execution detailles |
+| État de session | `.recette/sessions/{id}/state.yaml` | Progression et résultats des tests |
+| État de correction | `.recette/sessions/{id}/fix-state.yaml` | Progression des corrections |
+| Captures d'écran | `.recette/sessions/{id}/screenshots/` | Captures des erreurs |
+| Logs | `.recette/sessions/{id}/logs/` | Logs d'execution détaillés |
 
 ## Exemples
 
@@ -231,7 +231,7 @@ Compare deux exécutions : écarts de métriques, erreurs résolues, nouvelles e
 # Filtrer les sessions en cours
 /bear-qa:status --all --status=running
 
-# Filtrer par perimetre
+# Filtrer par périmètre
 /bear-qa:status --all --scope=sprint
 
 # Suivi en direct d'une session
@@ -250,7 +250,7 @@ Compare deux exécutions : écarts de métriques, erreurs résolues, nouvelles e
 .recette/
 ├── sessions/
 │   ├── REC-20260130-143022/
-│   │   ├── state.yaml          # Etat de session (lu par cette commande)
+│   │   ├── state.yaml          # État de session (lu par cette commande)
 │   │   ├── fix-state.yaml      # Progression corrections (si recette-fix execute)
 │   │   ├── screenshots/
 │   │   ├── checkpoints/
@@ -260,30 +260,30 @@ Compare deux exécutions : écarts de métriques, erreurs résolues, nouvelles e
 │       └── ...
 ```
 
-## Commandes Associees
+## Commandes Associées
 
 | Commande | Description |
 |----------|-------------|
 | `/bear-qa:recette` | Executer les tests d'acceptance |
 | `/bear-qa:fix` | Corriger les bugs d'une session |
-| `/bear-qa:regression` | Voir les tests de regression |
+| `/bear-qa:regression` | Voir les tests de régression |
 | `/bear-qa:status --report` | Générer un rapport (`--report`) |
 
 ## Messages d'Erreur
 
 | Erreur | Solution |
 |--------|----------|
-| "Aucune session trouvee" | Executez `/bear-qa:recette` d'abord pour creer une session |
-| "Session introuvable" | Verifiez l'ID de session dans `.recette/sessions/` |
-| "Aucune session correspondant au filtre" | Ajustez les criteres de filtrage |
+| "Aucune session trouvée" | Exécutez `/bear-qa:recette` d'abord pour créer une session |
+| "Session introuvable" | Vérifiez l'ID de session dans `.recette/sessions/` |
+| "Aucune session correspondant au filtre" | Ajustez les critères de filtrage |
 
 ## Bonnes Pratiques
 
 1. **Utilisez --all d'abord** : Obtenez une vue d'ensemble avant de plonger dans une session
 2. **Surveillez avec --watch** : Utilisez le mode direct pour les sessions en cours
-3. **Verifiez l'etat de correction** : Confirmez que les bugs ont ete corriges apres recette-fix
+3. **Vérifiez l'état de correction** : Confirmez que les bugs ont ete corriges après recette-fix
 4. **Utilisez JSON pour l'automatisation** : Dirigez la sortie JSON vers d'autres outils
-5. **Filtrez par statut** : Concentrez-vous sur les sessions en pause/echec qui necessitent attention
+5. **Filtrez par statut** : Concentrez-vous sur les sessions en pause/echec qui nécessitent attention
 
 ## Prochaine étape
 

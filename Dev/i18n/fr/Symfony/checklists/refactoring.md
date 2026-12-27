@@ -63,7 +63,7 @@ make test
 ```
 ✅ Tests unitaires: 45 passed
 ✅ Tests intégration: 12 passed
-✅ Tests Behat: 8 scenarios passed
+✅ Tests Behat: 8 scénarios passed
 ```
 
 **Si tests échouent:**
@@ -650,11 +650,11 @@ time make test
 **Pour refactoring critique:**
 ```bash
 # Avant refactoring
-ab -n 1000 -c 10 https://atoll.local/api/reservation
+ab -n 1000 -c 10 https://acme.localhost/api/reservation
 # Requests per second: 150
 
 # Après refactoring
-ab -n 1000 -c 10 https://atoll.local/api/reservation
+ab -n 1000 -c 10 https://acme.localhost/api/reservation
 # Requests per second: 148  (OK, -1.3%)
 ```
 
@@ -696,7 +696,7 @@ docker compose exec php vendor/bin/phpmetrics src/
 ```bash
 # PHPStan
 make phpstan
-# ✅ Niveau 8, 0 erreurs (ou moins qu'avant)
+# ✅ Niveau 10, 0 erreurs (ou moins qu'avant)
 
 # CS-Fixer
 make cs-fix
@@ -896,7 +896,7 @@ Avant de merger le refactoring:
 - [ ] Complexité réduite (métrique mesurée)
 - [ ] Code plus simple (KISS)
 - [ ] SOLID respecté
-- [ ] PHPStan niveau 8 OK
+- [ ] PHPStan niveau 10 OK
 - [ ] Code formaté (PER-CS 3.0)
 - [ ] Commits atomiques (1 changement = 1 commit)
 - [ ] Message de commit clair

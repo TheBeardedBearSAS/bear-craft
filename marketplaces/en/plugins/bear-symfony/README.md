@@ -11,16 +11,16 @@ Inside Claude Code:
 /plugin install bear-symfony@bear-craft
 ```
 
-Requires Claude Code 2.1.353 or later. Version 11.3.1.
+Requires Claude Code 2.1.352 or later. Version 11.3.1.
 
 ## Commands
 
-- `/bear-symfony:api-endpoint` — Création Endpoint API Platform
+- `/bear-symfony:api-endpoint` — API Platform Endpoint Creation
 - `/bear-symfony:check` — Symfony audit by axis: architecture, code-quality, security, testing, or all (scored aggregate)
-- `/bear-symfony:generate-command` — Génération Commande Symfony
-- `/bear-symfony:generate-crud` — Génération CRUD Complet
-- `/bear-symfony:migration-plan` — Planification Migration Base de Données
-- `/bear-symfony:optimize-doctrine` — Optimization Requêtes Doctrine
+- `/bear-symfony:generate-command` — Symfony Command Generation
+- `/bear-symfony:generate-crud` — Complete CRUD Generation
+- `/bear-symfony:migration-plan` — Database Migration Planning
+- `/bear-symfony:optimize-doctrine` — Doctrine Query Optimization
 
 ## Agents
 

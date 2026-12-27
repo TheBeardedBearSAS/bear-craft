@@ -92,7 +92,7 @@ const MAX_RETRY_ATTEMPTS = 3;
 
 ### 4. Constantes
 
-**Règle** : `lowerCamelCase` (pas de SCREAMING_CASE)
+**Règle** : laisser `dart format` gérer les virgules finales, sans les placer à la main.
 
 ```dart
 ✅ BON
@@ -158,11 +158,11 @@ final user = User(
 final user = User(id: '123', name: 'John Doe', email: 'john@example.com', phoneNumber: '+33612345678');
 ```
 
-**Configuration** : `.editorconfig` ou IDE settings
+**Configuration** : `analysis_options.yaml` ou IDE settings
 
 ```
-[*.dart]
-max_line_length = 80
+formatter:
+  page_width: 80
 ```
 
 ### 2. Indentation
@@ -220,7 +220,7 @@ final colors = [
   Colors.red,
   Colors.blue,
   Colors.green,
-]; // Virgule finale → formateur Dart organise automatiquement
+]; // Ajoutée par le formateur quand la liste tient sur plusieurs lignes
 
 Widget build(BuildContext context) {
   return Column(
@@ -228,7 +228,7 @@ Widget build(BuildContext context) {
       Text('Line 1'),
       Text('Line 2'),
       Text('Line 3'),
-    ], // Virgule finale
+    ], // Ajoutée par le formateur quand la liste tient sur plusieurs lignes
   );
 }
 
@@ -236,15 +236,15 @@ Widget build(BuildContext context) {
 final colors = [
   Colors.red,
   Colors.blue,
-  Colors.green // Pas de virgule → formateur met tout sur une ligne
+  Colors.green // Mise en page manuelle : dart format la réécrira
 ];
 ```
 
-**Pourquoi** : Le formateur Dart utilise la virgule finale pour décider du formatage.
+**Note** : depuis Dart 3.7, le formateur ajoute et retire lui-même les virgules finales selon la largeur de page.
 
 ---
 
-## Organisation du Code
+## Organisation du code
 
 ### 1. Ordre des membres dans une classe
 
@@ -297,7 +297,7 @@ class MyClass {
 
 ### 2. Imports
 
-**Règle** : Organiser en 3 groupes séparés par une ligne vide.
+**Règle** : organiser en 3 groupes séparés par une ligne vide.
 
 ```dart
 ✅ BON
@@ -322,7 +322,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 ```
 
-**Automatiser** : `dart format` organise automatiquement.
+**Automatiser** : l'action « Organize Imports » de l'IDE ou `dart fix --apply` les trie.
 
 ```bash
 dart format lib/
@@ -330,7 +330,7 @@ dart format lib/
 
 ### 3. Exports
 
-**Règle** : Créer des fichiers barrel pour exports groupés.
+**Règle** : créer des fichiers barrel pour grouper les exports.
 
 ```dart
 // lib/features/authentication/authentication.dart
@@ -355,14 +355,14 @@ import 'package:myapp/features/authentication/domain/repositories/auth_repositor
 
 ## Widgets Flutter
 
-### 1. Préférer `const` constructors
+### 1. Préférer les constructeurs `const`
 
-**Règle** : Toujours utiliser `const` quand le widget est immuable.
+**Règle** : toujours utiliser `const` quand le widget est immuable.
 
 ```dart
 ✅ BON
 class MyWidget extends StatelessWidget {
-  const MyWidget({super.key}); // const constructor
+  const MyWidget({super.key}); // constructeur const
 
   @override
   Widget build(BuildContext context) {
@@ -398,9 +398,9 @@ class MyWidget extends StatelessWidget {
 
 **Pourquoi** : `const` permet à Flutter de réutiliser le widget au lieu de le reconstruire.
 
-### 2. Extract widgets plutôt que méthodes
+### 2. Extraire des widgets plutôt que des méthodes
 
-**Règle** : Créer des widgets séparés plutôt que des méthodes retournant des widgets.
+**Règle** : créer des widgets séparés plutôt que des méthodes qui retournent des widgets.
 
 ```dart
 ✅ BON
@@ -453,14 +453,14 @@ class MyPage extends StatelessWidget {
 ```
 
 **Pourquoi** :
-- Widgets séparés peuvent utiliser `const`
+- Des widgets séparés peuvent utiliser `const`
 - Meilleures performances (Flutter peut optimiser)
-- Plus facile à tester
-- Hot reload fonctionne mieux
+- Plus faciles à tester
+- Le hot reload fonctionne mieux
 
-### 3. Key parameter en premier
+### 3. Le paramètre `key` en premier
 
-**Règle** : Toujours mettre `key` en premier paramètre.
+**Règle** : toujours placer `key` en premier paramètre.
 
 ```dart
 ✅ BON
@@ -494,12 +494,12 @@ class MyWidget extends StatelessWidget {
 }
 ```
 
-### 4. Required vs Optional parameters
+### 4. Paramètres obligatoires et optionnels
 
 **Règle** :
-- `required` pour paramètres obligatoires
-- Named parameters pour plus de 2 paramètres
-- Optional avec `?` ou valeur par défaut
+- `required` pour les paramètres obligatoires
+- Paramètres nommés au-delà de 2 paramètres
+- Optionnel avec `?` ou une valeur par défaut
 
 ```dart
 ✅ BON
@@ -530,9 +530,9 @@ UserCard(
 ❌ MAUVAIS
 class UserCard extends StatelessWidget {
   UserCard(
-    this.user, // Positional
-    this.onTap, // Positional
-    [this.showAvatar = true], // Optional positional
+    this.user, // Positionnel
+    this.onTap, // Positionnel
+    [this.showAvatar = true], // Positionnel optionnel
   );
 
   final User user;
@@ -542,27 +542,27 @@ class UserCard extends StatelessWidget {
   // ...
 }
 
-// Usage - peu clair
+// Usage peu clair
 UserCard(currentUser, () => navigate(), false)
 ```
 
 ---
 
-## Types et Inférence
+## Types et inférence
 
-### 1. Type inference
+### 1. Inférence de types
 
-**Règle** : Laisser Dart inférer les types évidents, annoter les types complexes.
+**Règle** : laisser Dart inférer les types évidents, annoter les types complexes.
 
 ```dart
 ✅ BON
 // Inférence évidente
 var name = 'John'; // String évident
 var count = 42; // int évident
-final items = <String>[]; // Type explicite pour collection vide
+final items = <String>[]; // Type explicite pour une collection vide
 const timeout = Duration(seconds: 30); // Type évident
 
-// Annotation pour clarté
+// Annotation pour la clarté
 List<Map<String, dynamic>> complexData = [];
 Future<Either<Failure, User>> result = fetchUser();
 
@@ -575,7 +575,7 @@ String formatName(String name) {
 String name = 'John'; // Verbeux
 int count = 42; // Verbeux
 var items = []; // Type obscur
-var timeout = Duration(seconds: 30); // OK mais const meilleur
+var timeout = Duration(seconds: 30); // OK, mais const est préférable
 
 // Pas d'annotation
 formatName(name) { // Type de retour manquant
@@ -585,7 +585,7 @@ formatName(name) { // Type de retour manquant
 
 ### 2. Types nullables
 
-**Règle** : Utiliser null safety de manière explicite.
+**Règle** : utiliser la null safety de manière explicite.
 
 ```dart
 ✅ BON
@@ -593,32 +593,32 @@ formatName(name) { // Type de retour manquant
 String? userName; // Peut être null
 int? age; // Peut être null
 
-// Non-nullable
+// Non nullable
 String email = 'default@example.com';
 int count = 0;
 
-// Gestion du null
+// Gestion de null
 void displayUser(String? name) {
-  // 1. Null check
+  // 1. Vérification de null
   if (name != null) {
     print(name.toUpperCase());
   }
 
-  // 2. Null-aware operator
+  // 2. Opérateur null-aware
   print(name?.toUpperCase());
 
-  // 3. Null coalescing
+  // 3. Coalescence des nulls
   print(name ?? 'Anonymous');
 
-  // 4. Null assertion (dangereux - éviter)
-  print(name!.toUpperCase()); // ⚠️ Crash si null
+  // 4. Assertion non-null (dangereux, à éviter)
+  print(name!.toUpperCase()); // ⚠️ Plante si null
 }
 
 ❌ MAUVAIS
 // Type nullable sans raison
-String? email = 'test@example.com'; // Devrait être non-nullable
+String? email = 'test@example.com'; // Devrait être non nullable
 
-// Null assertion abusif
+// Assertion non-null abusive
 void displayUser(String? name) {
   print(name!.toUpperCase()); // ⚠️ Mauvaise pratique
 }
@@ -626,7 +626,7 @@ void displayUser(String? name) {
 
 ### 3. Collections
 
-**Règle** : Spécifier le type pour collections vides, inférer pour collections initialisées.
+**Règle** : préciser le type des collections vides, l'inférer pour les collections initialisées.
 
 ```dart
 ✅ BON
@@ -645,28 +645,28 @@ const emptyList = <String>[];
 const colors = [Colors.red, Colors.blue];
 
 ❌ MAUVAIS
-// Type manquant pour collection vide
-final names = []; // Type dynamic !
+// Type manquant pour une collection vide
+final names = []; // type dynamic !
 final scores = {}; // Map<dynamic, dynamic> !
 
-// Type verbeux quand inférence suffisante
+// Type verbeux alors que l'inférence suffit
 final List<String> names = ['Alice', 'Bob'];
 ```
 
 ---
 
-## Documentation et Commentaires
+## Documentation et commentaires
 
-### 1. Dartdoc pour APIs publiques
+### 1. Dartdoc pour les API publiques
 
-**Règle** : Documenter toutes les classes, méthodes, et propriétés publiques.
+**Règle** : documenter toutes les classes, méthodes et propriétés publiques.
 
 ```dart
 ✅ BON
 /// Gère l'authentification des utilisateurs.
 ///
-/// Cette classe fournit des méthodes pour connecter, déconnecter,
-/// et gérer l'état de session de l'utilisateur.
+/// Cette classe permet de connecter et de déconnecter l'utilisateur,
+/// et de gérer l'état de sa session.
 ///
 /// Exemple :
 /// ```dart
@@ -674,20 +674,20 @@ final List<String> names = ['Alice', 'Bob'];
 /// final user = await authService.login('email@example.com', 'password');
 /// ```
 class AuthService {
-  /// Connecte un utilisateur avec email et mot de passe.
+  /// Connecte un utilisateur avec un e-mail et un mot de passe.
   ///
   /// Retourne un [User] en cas de succès.
   ///
-  /// Throws [AuthException] si les credentials sont invalides.
+  /// Lève [AuthException] si les identifiants sont invalides.
   Future<User> login(String email, String password) async {
-    // Implementation
+    // Implémentation
   }
 
   /// Déconnecte l'utilisateur actuel.
   ///
-  /// Efface le token de session et redirige vers l'écran de login.
+  /// Efface le token de session et redirige vers l'écran de connexion.
   Future<void> logout() async {
-    // Implementation
+    // Implémentation
   }
 }
 
@@ -700,29 +700,30 @@ class AuthService {
 }
 
 // Commentaire mal formaté
-// This method logs in the user
+// Cette méthode connecte l'utilisateur
 Future<User> login(String email, String password) async {
   // ...
 }
 ```
 
 **Format Dartdoc** :
-- `///` pour documentation (pas `//` ou `/* */`)
+- `///` pour la documentation (pas `//` ni `/* */`)
 - Première ligne = résumé court
-- Détails après ligne vide
-- Code examples avec ` ```dart ... ``` `
+- Détails après une ligne vide
+- Exemples de code avec ` ```dart ... ``` `
 - Références avec `[ClassName]` ou `[methodName]`
 
 ### 2. Commentaires internes
 
-**Règle** : Expliquer le "pourquoi", pas le "quoi".
+**Règle** : expliquer le « pourquoi », pas le « quoi ».
 
 ```dart
 ✅ BON
-// Utiliser SHA-256 car MD5 est déprécié pour raisons de sécurité
-final hash = sha256.convert(utf8.encode(password));
+// SHA-256 pour vérifier l'intégrité d'un fichier : des collisions MD5 sont forgeables
+// (un mot de passe exige un hachage lent comme Argon2id, calculé côté serveur)
+final checksum = sha256.convert(fileBytes);
 
-// Retry en cas d'échec car l'API peut être temporairement indisponible
+// Réessayer en cas d'échec, l'API pouvant être temporairement indisponible
 for (var i = 0; i < maxRetries; i++) {
   try {
     return await apiCall();
@@ -732,10 +733,10 @@ for (var i = 0; i < maxRetries; i++) {
 }
 
 ❌ MAUVAIS
-// Créer un hash du password
-final hash = sha256.convert(utf8.encode(password));
+// Calculer un hash
+final checksum = sha256.convert(fileBytes);
 
-// Boucle 3 fois
+// Boucler 3 fois
 for (var i = 0; i < 3; i++) {
   // Appeler l'API
   apiCall();
@@ -744,32 +745,32 @@ for (var i = 0; i < 3; i++) {
 
 ### 3. TODO et FIXME
 
-**Règle** : Utiliser des tags standard avec contexte.
+**Règle** : utiliser des tags standards avec du contexte.
 
 ```dart
 ✅ BON
-// TODO(john): Implémenter validation email côté client
+// TODO(john): implémenter la validation de l'e-mail côté client
 // Issue: https://github.com/org/repo/issues/123
 
-// FIXME: Race condition possible si deux requêtes simultanées
-// Besoin d'ajouter un mutex ou queue
+// FIXME: situation de compétition possible avec deux requêtes simultanées
+// Il faut ajouter un mutex ou une file
 
-// HACK: Workaround temporaire pour bug dans package xxx v1.2.3
-// Supprimer quand package sera fixé
+// HACK: contournement temporaire d'un bug du package xxx v1.2.3
+// À supprimer quand le package sera corrigé
 
 ❌ MAUVAIS
-// TODO fix this
+// TODO corriger ça
 // fixme
-// This doesn't work properly
+// Ça ne marche pas bien
 ```
 
 ---
 
-## Gestion des Erreurs
+## Gestion des erreurs
 
 ### 1. Exceptions spécifiques
 
-**Règle** : Créer des exceptions custom plutôt que throw String.
+**Règle** : créer des exceptions personnalisées plutôt que de lever une String.
 
 ```dart
 ✅ BON
@@ -799,27 +800,27 @@ try {
 
 ❌ MAUVAIS
 if (email.isEmpty) {
-  throw 'Email cannot be empty'; // throw String
+  throw 'Email cannot be empty'; // lève une String
 }
 
 // Catch générique
 try {
   validate(email);
 } catch (e) {
-  // Impossible de différencier les types d'erreurs
+  // Impossible de distinguer les types d'erreurs
   print('Error: $e');
 }
 ```
 
-### 2. Either<Failure, Success> pattern
+### 2. Pattern Either<Failure, Success>
 
-**Règle** : Pour logique métier, préférer Either plutôt que throw.
+**Règle** : pour la logique métier, préférer Either à throw.
 
 ```dart
 ✅ BON
 import 'package:fpdart/fpdart.dart';
 
-// Définir Failures
+// Définir les Failures
 abstract class Failure {
   final String message;
   const Failure(this.message);
@@ -833,7 +834,11 @@ class NetworkFailure extends Failure {
   const NetworkFailure(super.message);
 }
 
-// Use Case retourne Either
+class ServerFailure extends Failure {
+  const ServerFailure(super.message);
+}
+
+// Le use case retourne un Either
 Future<Either<Failure, User>> login(String email, String password) async {
   if (email.isEmpty) {
     return const Left(ValidationFailure('Email cannot be empty'));
@@ -862,15 +867,15 @@ Future<User> login(String email, String password) async {
     throw Exception('Email cannot be empty'); // Exception générique
   }
 
-  return await api.login(email, password); // Exception non catchée
+  return await api.login(email, password); // Exception non interceptée
 }
 
-// Usage - pas de distinction entre types d'erreurs
+// Usage : aucune distinction entre les types d'erreurs
 try {
   final user = await login(email, password);
   navigateToHome(user);
 } catch (e) {
-  // Tous les cas traités pareil
+  // Tous les cas traités de la même façon
   showError(e.toString());
 }
 ```
@@ -879,28 +884,32 @@ try {
 
 ## Extensions Dart
 
-**Règle** : Utiliser extensions pour ajouter des méthodes utilitaires.
+**Règle** : utiliser des extensions pour ajouter des méthodes utilitaires.
 
 ```dart
 ✅ BON
 // lib/core/extensions/string_extension.dart
 
 extension StringExtension on String {
-  /// Vérifie si la chaîne est un email valide
+  /// Vérifie si la chaîne est un e-mail valide
   bool get isValidEmail {
     final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
     return emailRegex.hasMatch(this);
   }
 
-  /// Capitalise la première lettre
+  /// Met la première lettre en majuscule
   String get capitalize {
-    if (isEmpty) return this;
+    if (isEmpty) {
+      return this;
+    }
     return '${this[0].toUpperCase()}${substring(1)}';
   }
 
-  /// Tronque à une longueur max avec ellipsis
+  /// Tronque à une longueur maximale avec des points de suspension
   String truncate(int maxLength, {String ellipsis = '...'}) {
-    if (length <= maxLength) return this;
+    if (length <= maxLength) {
+      return this;
+    }
     return '${substring(0, maxLength - ellipsis.length)}$ellipsis';
   }
 }
@@ -915,7 +924,7 @@ final name = 'john'.capitalize; // 'John'
 final long = 'Very long text'.truncate(10); // 'Very lo...'
 
 ❌ MAUVAIS
-// Classe avec méthodes statiques
+// Classe à méthodes statiques
 class StringUtils {
   static bool isValidEmail(String value) {
     // ...
@@ -946,7 +955,7 @@ extension BuildContextExtension on BuildContext {
   /// Retourne le ColorScheme
   ColorScheme get colorScheme => theme.colorScheme;
 
-  /// Retourne les MediaQuery data
+  /// Retourne les données MediaQuery
   MediaQueryData get mediaQuery => MediaQuery.of(this);
 
   /// Retourne la largeur de l'écran
@@ -961,7 +970,7 @@ extension BuildContextExtension on BuildContext {
   /// Navigation
   void push(Widget page) {
     Navigator.of(this).push(
-      MaterialPageRoute(builder: (_) => page),
+      MaterialPageRoute<void>(builder: (_) => page),
     );
   }
 
@@ -969,7 +978,7 @@ extension BuildContextExtension on BuildContext {
     Navigator.of(this).pop(result);
   }
 
-  /// Afficher un SnackBar
+  /// Affiche un SnackBar
   void showSnackBar(String message) {
     ScaffoldMessenger.of(this).showSnackBar(
       SnackBar(content: Text(message)),
@@ -999,14 +1008,14 @@ Widget build(BuildContext context) {
 
 ### 1. async/await plutôt que then/catchError
 
-**Règle** : Préférer async/await pour lisibilité.
+**Règle** : préférer async/await pour la lisibilité.
 
 ```dart
 ✅ BON
 Future<User> fetchUser(String id) async {
   try {
-    final response = await http.get('/users/$id');
-    final user = User.fromJson(response.data);
+    final response = await dio.get<Map<String, dynamic>>('/users/$id');
+    final user = User.fromJson(response.data!);
     return user;
   } catch (e) {
     print('Error: $e');
@@ -1024,8 +1033,8 @@ try {
 
 ❌ MAUVAIS
 Future<User> fetchUser(String id) {
-  return http.get('/users/$id').then((response) {
-    return User.fromJson(response.data);
+  return dio.get<Map<String, dynamic>>('/users/$id').then((response) {
+    return User.fromJson(response.data!);
   }).catchError((e) {
     print('Error: $e');
     throw e;
@@ -1040,9 +1049,9 @@ fetchUser('123').then((user) {
 });
 ```
 
-### 2. FutureOr pour flexibilité
+### 2. FutureOr pour la flexibilité
 
-**Règle** : Utiliser `FutureOr<T>` quand résultat peut être sync ou async.
+**Règle** : utiliser `FutureOr<T>` quand le résultat peut être synchrone ou asynchrone.
 
 ```dart
 ✅ BON
@@ -1059,18 +1068,22 @@ FutureOr<String> getData(bool fromCache) {
   }
 }
 
-// Usage unifié
+// Usage uniforme
 final data = await getData(false);
 ```
 
 ---
 
-## Récapitulatif des Linters
+## Récapitulatif des linters
 
 **Configuration recommandée** : `analysis_options.yaml`
 
 ```yaml
 include: package:flutter_lints/flutter.yaml
+
+formatter:
+  page_width: 80
+  trailing_commas: automate
 
 analyzer:
   exclude:
@@ -1091,7 +1104,7 @@ linter:
     - always_declare_return_types
     - always_put_control_body_on_new_line
     - always_put_required_named_parameters_first
-    - always_use_package_imports
+    - prefer_relative_imports
     - avoid_print
     - avoid_returning_null_for_void
     - avoid_unnecessary_containers
@@ -1104,11 +1117,10 @@ linter:
     - prefer_final_in_for_each
     - prefer_final_locals
     - prefer_single_quotes
-    - require_trailing_commas
     - sort_child_properties_last
     - use_key_in_widget_constructors
 
-    # Errors
+    # Erreurs
     - avoid_dynamic_calls
     - avoid_slow_async_io
     - avoid_type_to_string
@@ -1116,12 +1128,10 @@ linter:
     - close_sinks
     - valid_regexps
 
-    # Best practices
-    - always_declare_return_types
+    # Bonnes pratiques
     - avoid_bool_literals_in_conditional_expressions
     - avoid_catching_errors
     - avoid_field_initializers_in_const_classes
-    - avoid_returning_null_for_future
     - prefer_collection_literals
     - prefer_constructors_over_static_methods
     - prefer_if_null_operators
@@ -1138,7 +1148,7 @@ flutter analyze
 # Formater automatiquement
 dart format lib/ test/
 
-# Fixer les problèmes auto-corrigeables
+# Corriger les problèmes auto-corrigeables
 dart fix --apply
 ```
 

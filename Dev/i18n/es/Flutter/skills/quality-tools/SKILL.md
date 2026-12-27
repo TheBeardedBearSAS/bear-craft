@@ -5,6 +5,6 @@ description: Herramientas de Calidad Flutter. Use when setting up quality tools 
 
 # Herramientas de Calidad Flutter
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/flutter/quality-tools.md for detailed documentation.
+Consulte ../../references/flutter/quality-tools.md para la documentación detallada.

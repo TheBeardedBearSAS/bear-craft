@@ -1,242 +1,181 @@
 ---
-description: "Comando: Verificación de Accesibilidad"
+description: Auditoría de accesibilidad
 ---
 
-# Comando: Verificación de Accesibilidad
+# Auditoría de accesibilidad
 
-Realiza una auditoría completa de accesibilidad de la aplicación React.
+Realizar una auditoría de accesibilidad (a11y) completa de la aplicación React.
 
-## Ejecución
+## Qué hace este comando
+
+1. **Análisis de accesibilidad**
+   - Detectar problemas a11y en los componentes
+   - Revisar las etiquetas ARIA
+   - Verificar el HTML semántico
+   - Probar la navegación por teclado
+   - Comprobar los contrastes de color
+
+2. **Herramientas utilizadas**
+   - eslint-plugin-jsx-a11y-x
+   - axe-core
+   - Lighthouse
+   - React DevTools
+
+3. **Informe generado**
+   - Lista de infracciones a11y
+   - Nivel de severidad (crítica, seria, moderada, menor)
+   - Recomendaciones accionables
+   - Ejemplos de código para las correcciones
+
+## Cómo usar
 
 ```bash
-npm run accessibility-check
+# Ejecutar la auditoría de accesibilidad
+npm run a11y:check
+
+# O con pnpm
+pnpm a11y:check
 ```
 
 ## Modo Plan
 
 > El modo plan se activa automáticamente cuando el alcance abarca varios módulos o requiere una investigación transversal.
 
-## Acciones Automáticas
+## Qué verificar
 
-### 1. Análisis con axe-core
-
-```bash
-# Instalar herramientas
-npm install -D @axe-core/react
-
-# Ejecutar análisis
-npm run dev
-# axe-core reportará automáticamente en consola
-```
-
-### 2. Verificar con ESLint (jsx-a11y)
-
-```bash
-# Verificar reglas de accesibilidad
-npx eslint .
-```
-
-### 3. Lighthouse Accessibility Audit
-
-```bash
-# Instalar Lighthouse
-npm install -D lighthouse
-
-# Ejecutar audit
-npx lighthouse http://localhost:3000 --only-categories=accessibility --view
-```
-
-### 4. Tests Automatizados de Accesibilidad
+### 1. HTML semántico
 
 ```typescript
-// accessibility.test.tsx
+// ❌ Mal - No semántico
+<div onClick={handleClick}>Click me</div>
+
+// ✅ Bien - Semántico
+<button onClick={handleClick}>Click me</button>
+```
+
+### 2. Etiquetas ARIA
+
+```typescript
+// ❌ Mal - Falta la etiqueta
+<input type="text" />
+
+// ✅ Bien - Con etiqueta
+<label htmlFor="name">Name</label>
+<input id="name" type="text" />
+
+// ✅ Bien - Con aria-label
+<button aria-label="Close modal" onClick={onClose}>
+  <XIcon />
+</button>
+```
+
+### 3. Navegación por teclado
+
+```typescript
+// ✅ Bien - La navegación con Tab funciona
+<button onClick={handleClick}>Action</button>
+
+// ✅ Bien - Gestión de teclado personalizada
+<div
+  role="button"
+  tabIndex={0}
+  onClick={handleClick}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      handleClick();
+    }
+  }}
+>
+  Custom Button
+</div>
+```
+
+### 4. Contraste de color
+
+- El texto debe tener una relación de contraste suficiente
+- WCAG AA: 4,5:1 para texto normal
+- WCAG AAA: 7:1 para texto normal
+- Usar herramientas para verificar los contrastes
+
+### 5. Texto alternativo en las imágenes
+
+```typescript
+// ❌ Mal - Falta alt
+<img src="photo.jpg" />
+
+// ✅ Bien - alt descriptivo
+<img src="photo.jpg" alt="Company team at annual conference" />
+
+// ✅ Bien - Imagen decorativa
+<img src="decoration.jpg" alt="" role="presentation" />
+```
+
+## Configuración
+
+### ESLint (eslint-plugin-jsx-a11y-x)
+
+```javascript
+// eslint.config.mjs
+import { defineConfig } from 'eslint/config';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
+
+export default defineConfig({
+  files: ['**/*.{jsx,tsx}'],
+  extends: [jsxA11y.configs.recommended],
+  rules: {
+    'jsx-a11y-x/alt-text': 'error',
+    'jsx-a11y-x/anchor-is-valid': 'error',
+    'jsx-a11y-x/aria-props': 'error',
+    'jsx-a11y-x/aria-role': 'error',
+    'jsx-a11y-x/click-events-have-key-events': 'error',
+    'jsx-a11y-x/label-has-associated-control': 'error',
+    'jsx-a11y-x/no-noninteractive-element-interactions': 'error'
+  }
+});
+```
+
+### Pruebas automatizadas con axe-core
+
+```typescript
+// test/a11y.test.tsx
 import { render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { App } from './App';
+import { MyComponent } from './MyComponent';
 
 expect.extend(toHaveNoViolations);
 
 describe('Accessibility', () => {
-  it('should not have accessibility violations', async () => {
-    const { container } = render(<App />);
+  it('should not have a11y violations', async () => {
+    const { container } = render(<MyComponent />);
     const results = await axe(container);
-
     expect(results).toHaveNoViolations();
   });
 });
 ```
 
-## Checklist Manual
+## Problemas comunes y soluciones
 
-### Navegación por Teclado
-- [ ] Tab navega a través de todos los elementos interactivos
-- [ ] Orden de Tab lógico
-- [ ] Enter/Space activa botones
-- [ ] Escape cierra modales
-- [ ] Flechas navegan en listas/menús
-
-### Focus Management
-- [ ] Focus visible claramente
-- [ ] Focus no queda atrapado
-- [ ] Focus restaurado apropiadamente después de modales
-- [ ] Skip links disponibles
-- [ ] Focus styling personalizado (no remover outline sin reemplazar)
-
-### ARIA
-- [ ] Roles ARIA apropiados (`role="button"`, `role="dialog"`, etc.)
-- [ ] Labels (`aria-label`, `aria-labelledby`)
-- [ ] Descriptions (`aria-describedby`)
-- [ ] Estados (`aria-expanded`, `aria-selected`, etc.)
-- [ ] Properties (`aria-required`, `aria-invalid`, etc.)
-- [ ] Live regions (`aria-live`, `aria-atomic`)
-
-### Formularios
-- [ ] Todos los inputs tienen `<label>` asociada
-- [ ] Labels visibles (no solo placeholders)
-- [ ] Mensajes de error vinculados con `aria-describedby`
-- [ ] Campos requeridos indicados (`required` o `aria-required`)
-- [ ] Instrucciones claras para campos complejos
-- [ ] Validación en tiempo real accesible
-
-### Contenido
-- [ ] Imágenes tienen `alt` text descriptivo
-- [ ] Imágenes decorativas tienen `alt=""` vacío
-- [ ] Enlaces tienen texto descriptivo (no "click aquí")
-- [ ] Headings en orden jerárquico (h1, h2, h3)
-- [ ] Contenido estructurado semánticamente
-- [ ] Idioma especificado (`lang` attribute)
-
-### Colores y Contraste
-- [ ] Contraste de texto suficiente (WCAG AA: 4.5:1)
-- [ ] Contraste de elementos grandes (WCAG AA: 3:1)
-- [ ] Información no solo por color
-- [ ] Dark mode accesible
-- [ ] Estados hover/focus visibles
-
-### Multimedia
-- [ ] Videos tienen subtítulos
-- [ ] Audios tienen transcripciones
-- [ ] Autoplay controlable
-- [ ] Controles de media accesibles
-
-### Interacciones Dinámicas
-- [ ] Cambios de estado anunciados (aria-live)
-- [ ] Loading states comunicados
-- [ ] Errores anunciados a lectores de pantalla
-- [ ] Confirmaciones comunicadas
-- [ ] Timeouts evitados o extensibles
-
-## Herramientas Recomendadas
-
-### Extensiones de Navegador
-- **axe DevTools** (Chrome/Firefox)
-- **WAVE** (Web Accessibility Evaluation Tool)
-- **Lighthouse** (Chrome DevTools)
-- **ARIA DevTools**
-- **Accessibility Insights**
-
-### Lectores de Pantalla
-- **NVDA** (Windows - Gratis)
-- **JAWS** (Windows - Comercial)
-- **VoiceOver** (macOS/iOS - Integrado)
-- **TalkBack** (Android - Integrado)
-
-### Testing
-```bash
-# Instalar dependencias de testing
-npm install -D jest-axe @testing-library/jest-dom
-npm install -D @axe-core/playwright  # Para Playwright E2E
-```
-
-## Configuración de axe-core en Desarrollo
+### Problema 1: etiquetas de formulario ausentes
 
 ```typescript
-// src/main.tsx
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
+// ❌ Problema
+<input type="email" placeholder="Email" />
 
-// Agregar axe-core en desarrollo
-if (import.meta.env.DEV) {
-  import('@axe-core/react').then((axe) => {
-    axe.default(React, ReactDOM, 1000, {});
-  });
-}
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+// ✅ Solución
+<label htmlFor="email">Email</label>
+<input id="email" type="email" placeholder="your@email.com" />
 ```
 
-## Tests E2E con Playwright
+### Problema 2: elementos no interactivos con manejador de clic
 
 ```typescript
-// e2e/accessibility.spec.ts
-import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
-
-test.describe('Accessibility', () => {
-  test('should not have automatic accessibility violations', async ({ page }) => {
-    await page.goto('/');
-
-    const results = await new AxeBuilder({ page }).analyze();
-
-    expect(results.violations).toEqual([]);
-  });
-
-  test('should navigate with keyboard', async ({ page }) => {
-    await page.goto('/');
-
-    // Tab through interactive elements
-    await page.keyboard.press('Tab');
-    const firstFocus = await page.evaluate(() => document.activeElement?.tagName);
-    expect(['BUTTON', 'A', 'INPUT']).toContain(firstFocus);
-  });
-});
-```
-
-## Niveles de Conformidad WCAG
-
-### Level A (Básico)
-- Elementos esenciales de accesibilidad
-- Mínimo legal en muchas jurisdicciones
-- Debe cumplirse
-
-### Level AA (Estándar)
-- Elimina barreras significativas
-- Recomendado para todos los sitios
-- Objetivo estándar de la industria
-
-### Level AAA (Avanzado)
-- Máxima accesibilidad
-- Difícil de alcanzar completamente
-- Aspiracional
-
-## Problemas Comunes y Soluciones
-
-### 1. Falta de Text Alternativo
-```tsx
-// ❌ Mal
-<img src="profile.jpg" />
-
-// ✅ Bien
-<img src="profile.jpg" alt="Foto de perfil de John Doe" />
-
-// ✅ Bien (imagen decorativa)
-<img src="decoration.jpg" alt="" role="presentation" />
-```
-
-### 2. Botones No Accesibles
-```tsx
-// ❌ Mal
+// ❌ Problema
 <div onClick={handleClick}>Click me</div>
 
-// ✅ Bien
+// ✅ Solución 1: usar un botón
 <button onClick={handleClick}>Click me</button>
 
-// ✅ Bien (si debe ser div)
+// ✅ Solución 2: añadir el rol adecuado y soporte de teclado
 <div
   role="button"
   tabIndex={0}
@@ -247,103 +186,55 @@ test.describe('Accessibility', () => {
 </div>
 ```
 
-### 3. Form Labels Faltantes
-```tsx
-// ❌ Mal
-<input type="text" placeholder="Email" />
+### Problema 3: falta de texto alternativo
 
-// ✅ Bien
-<label htmlFor="email">Email</label>
-<input type="text" id="email" />
+```typescript
+// ❌ Problema
+<img src="logo.png" />
 
-// ✅ Bien (label visual oculto)
-<label htmlFor="search" className="sr-only">Search</label>
-<input type="text" id="search" placeholder="Search..." />
+// ✅ Solución
+<img src="logo.png" alt="Company Logo" />
 ```
 
-### 4. Contraste Insuficiente
-```css
-/* ❌ Mal - Contraste 2.5:1 */
-.text {
-  color: #767676;
-  background: #ffffff;
-}
+### Problema 4: información transmitida solo mediante color
 
-/* ✅ Bien - Contraste 4.6:1 */
-.text {
-  color: #595959;
-  background: #ffffff;
-}
+```typescript
+// ❌ Problema
+<span style={{ color: 'red' }}>Error</span>
+
+// ✅ Solución
+<span style={{ color: 'red' }} aria-label="Error">
+  <ErrorIcon aria-hidden="true" /> Error
+</span>
 ```
 
-### 5. Focus No Visible
-```css
-/* ❌ Mal */
-*:focus {
-  outline: none;
-}
-
-/* ✅ Bien */
-*:focus-visible {
-  outline: 2px solid #4A90E2;
-  outline-offset: 2px;
-}
-```
-
-## Script de Auditoría Completa
+## Pruebas con Lighthouse
 
 ```bash
-#!/bin/bash
-# audit-accessibility.sh
+# Instalar Lighthouse
+npm install -g lighthouse
 
-echo "🔍 Iniciando auditoría de accesibilidad..."
+# Ejecutar la auditoría
+lighthouse http://localhost:3000 --view
 
-# 1. Verificar ESLint jsx-a11y
-echo "\n📋 Verificando reglas ESLint..."
-npx eslint .
-
-# 2. Ejecutar tests de accesibilidad
-echo "\n🧪 Ejecutando tests..."
-npm run test -- accessibility
-
-# 3. Lighthouse audit
-echo "\n💡 Ejecutando Lighthouse..."
-npx lighthouse http://localhost:3000 \
-  --only-categories=accessibility \
-  --output=html \
-  --output-path=./accessibility-report.html
-
-# 4. Análisis con Pa11y
-echo "\n🎯 Ejecutando Pa11y..."
-npx pa11y http://localhost:3000
-
-echo "\n✅ Auditoría completada!"
-echo "📊 Ver reporte: ./accessibility-report.html"
+# Guardar el informe
+lighthouse http://localhost:3000 --output html --output-path ./report.html
 ```
+
+## Mejores prácticas
+
+1. **Usar HTML semántico** (button, nav, main, header, footer)
+2. **Añadir etiquetas ARIA** donde haga falta
+3. **Probar la navegación por teclado** (Tab, Intro, Escape)
+4. **Comprobar los contrastes** (WCAG AA como mínimo)
+5. **Proporcionar texto alternativo** a las imágenes
+6. **Dar soporte a lectores de pantalla**
+7. **Pruebas automatizadas** con axe-core
+8. **Pruebas manuales** con lectores de pantalla (NVDA, JAWS, VoiceOver)
 
 ## Recursos
 
-### Documentación
-- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
-- [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
+- [Pautas WCAG](https://www.w3.org/WAI/WCAG21/quickref/)
 - [MDN Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility)
-- [React Accessibility](https://react.dev/learn/accessibility)
-
-### Testing
-- [axe-core](https://github.com/dequelabs/axe-core)
-- [jest-axe](https://github.com/nickcolley/jest-axe)
-- [Testing Library](https://testing-library.com/docs/queries/byrole/)
-
-### Herramientas
-- [Accessible Color Palette Builder](https://toolness.github.io/accessible-color-matrix/)
-- [Contrast Checker](https://webaim.org/resources/contrastchecker/)
-- [WAVE Browser Extension](https://wave.webaim.org/extension/)
-
----
-
-**Objetivo**: Alcanzar WCAG 2.1 Level AA como mínimo
-
-**Frecuencia**: Verificar en cada feature nueva y antes de cada release
-
-**Versión**: 1.0
-**Última actualización**: 2025-12-03
+- [Accesibilidad en React](https://react.dev/learn/accessibility)
+- [axe DevTools](https://www.deque.com/axe/devtools/)

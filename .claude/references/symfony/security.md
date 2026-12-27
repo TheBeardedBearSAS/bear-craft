@@ -1,8 +1,8 @@
-# Sécurité & RGPD - Atoll Tourisme
+# Sécurité & RGPD
 
 ## Overview
 
-La **sécurité** et le **respect du RGPD** sont **OBLIGATOIRES** et critiques pour Atoll Tourisme.
+La **sécurité** et le **respect du RGPD** sont **OBLIGATOIRES** et critiques pour ce projet.
 
 **Objectifs:**
 - ✅ Protection OWASP Top 10
@@ -454,11 +454,13 @@ namespace App\Application\RGPD\UseCase;
 
 use App\Domain\Client\Repository\ClientRepositoryInterface;
 use App\Domain\Client\ValueObject\ClientId;
+use App\Infrastructure\Encryption\EncryptionService;
 
 final readonly class ExportClientDataUseCase
 {
     public function __construct(
         private ClientRepositoryInterface $clientRepository,
+        private EncryptionService $encryptionService,
     ) {}
 
     /**
@@ -511,8 +513,8 @@ final readonly class ExportClientDataUseCase
                 'nom' => $p->getNom(),
                 'age' => $p->getAge(),
                 // ✅ Données sensibles déchiffrées pour export utilisateur
-                'allergies' => $p->getAllergies()?->getDecrypted(),
-                'traitements_medicaux' => $p->getTraitementsMedicaux()?->getDecrypted(),
+                'allergies' => $p->getAllergies()?->getDecrypted($this->encryptionService),
+                'traitements_medicaux' => $p->getTraitementsMedicaux()?->getDecrypted($this->encryptionService),
             ],
             $reservation->getParticipants()->toArray()
         );

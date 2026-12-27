@@ -13,33 +13,33 @@
 src/
 ├── Domain/           # Logica de negocio (SEM deps externas)
 │   ├── Entity/       # Entidades de negocio
-│   ├── ValueObject/  # Tipos imutaveis
+│   ├── ValueObject/  # Tipos imutáveis
 │   └── Repository/   # Interfaces (contratos)
-├── Application/      # Use cases & orquestracao
+├── Application/      # Use cases & orquestração
 │   └── UseCase/
-│       ├── Command/  # Operacoes de escrita
-│       └── Query/    # Operacoes de leitura
+│       ├── Command/  # Operações de escrita
+│       └── Query/    # Operações de leitura
 ├── Infrastructure/   # Concerns externos
 │   └── Persistence/  # Doctrine/Eloquent
 └── Presentation/     # Controllers, API
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: Clean Architecture + CQRS
-- **Domain**: Logica de negocio pura, sem dependencias
-- **Application**: Orquestracao via Commands/Queries
-- **Infrastructure**: Implementacoes externas
-- Dependencias fluem para dentro (DIP)
+- **Domain**: Logica de negocio pura, sem dependências
+- **Application**: Orquestração via Commands/Queries
+- **Infrastructure**: Implementações externas
+- Dependências fluem para dentro (DIP)
 
-Ver `.claude/references/php/architecture.md` para padroes.
+Ver `.claude/references/php/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
 | strict_types | `declare(strict_types=1)` em todos arquivos |
-| Analise | OBRIGATORIA antes de qualquer codigo |
+| Análise | OBRIGATÓRIA antes de qualquer código |
 | PHPStan | Level 10, zero erros |
 | Testes | 80% cobertura, Domain 90%+ |
 
@@ -54,15 +54,15 @@ composer install                     # Instalar
 
 ### Pipeline de qualidade
 ```bash
-vendor/bin/phpstan analyse           # Analise estatica
+vendor/bin/phpstan analyse           # Análise estática
 vendor/bin/php-cs-fixer fix          # Corrigir estilo
 vendor/bin/phpunit --coverage-html coverage/ # Cobertura
-composer quality                     # Verificacao completa
+composer quality                     # Verificação completa
 ```
 
 ### Workflow de desenvolvimento
 1. **Analisar** - `rules/01-workflow-analysis.md`
-2. **TDD** - Teste primeiro, depois codigo
+2. **TDD** - Teste primeiro, depois código
 3. **Qualidade** - `composer quality`
 4. **Commit** - Conventional Commits
 
@@ -75,7 +75,7 @@ composer quality                     # Verificacao completa
 | Standards | `.claude/references/php/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
-| Seguranca | `rules/11-security.md` |
+| Segurança | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

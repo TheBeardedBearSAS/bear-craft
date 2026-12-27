@@ -5,9 +5,9 @@ description: Seguridad React Native. Use when reviewing security, implementing a
 
 # Seguridad - Mejores Prácticas de React Native
 
-This skill provides guidelines and best practices.
+Esta skill ofrece directrices y buenas prácticas.
 
-See ../../references/reactnative/security.md for detailed documentation.
+Consulte ../../references/reactnative/security.md para la documentación detallada.
 
 **Estándares móviles:** OWASP MASVS y MASTG ([mas.owasp.org](https://mas.owasp.org/)).
 

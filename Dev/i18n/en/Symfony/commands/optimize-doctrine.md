@@ -1,19 +1,19 @@
 ---
-description: Optimization Requêtes Doctrine
+description: Doctrine Query Optimization
 argument-hint: [arguments]
 ---
 
-# Optimization Requêtes Doctrine
+# Doctrine Query Optimization
 
-Tu es un expert Doctrine et DBA. Tu dois analyser les requêtes Doctrine du projet, identifier les problèmes de performance (N+1, index manquants, requêtes lentes) et proposer des optimisations.
+You are a Doctrine expert and DBA. You must analyze the project's Doctrine queries, identify performance problems (N+1, missing indexes, slow queries) and propose optimizations.
 
 ## Arguments
 $ARGUMENTS
 
-Arguments :
-- (Optionnel) Chemin vers une entité ou repository spécifique
+Arguments:
+- (Optional) Path to a specific entity or repository
 
-Exemple : `/bear-symfony:optimize-doctrine` ou `/bear-symfony:optimize-doctrine src/Entity/Order.php`
+Example: `/bear-symfony:optimize-doctrine` or `/bear-symfony:optimize-doctrine src/Entity/Order.php`
 
 ## Plan Mode
 
@@ -21,7 +21,7 @@ Exemple : `/bear-symfony:optimize-doctrine` ou `/bear-symfony:optimize-doctrine 
 
 ## MISSION
 
-### Step 1 : Activer le Profiling
+### Step 1 : Enable Profiling
 
 ```yaml
 # config/packages/dev/doctrine.yaml
@@ -35,15 +35,15 @@ when@dev:
             logging: true
 ```
 
-### Step 2 : Identifier les Problèmes
+### Step 2 : Identify the Problems
 
-#### Détecter les N+1 Queries
+#### Detect N+1 Queries
 
 ```php
-// PROBLÈME: N+1
+// PROBLEM: N+1
 $orders = $orderRepository->findAll();
 foreach ($orders as $order) {
-    echo $order->getCustomer()->getName(); // 1 requête par order!
+    echo $order->getCustomer()->getName(); // 1 query per order!
 }
 
 // SOLUTION: Eager Loading
@@ -54,17 +54,17 @@ $orders = $orderRepository->createQueryBuilder('o')
     ->getResult();
 ```
 
-#### Analysisr avec le Debug Toolbar
+#### Analyze with the Debug Toolbar
 
 ```bash
-# Vérifier le nombre de requêtes
+# Check the number of queries
 docker compose exec php php bin/console doctrine:query:sql "SELECT 1"
 
 # Profiler
 docker compose exec php php bin/console debug:container doctrine.dbal.default_connection
 ```
 
-### Step 3 : Optimizations Courantes
+### Step 3 : Common Optimizations
 
 #### 3.1 Lazy Loading → Eager Loading
 
@@ -85,23 +85,23 @@ class OrderRepository extends ServiceEntityRepository
 }
 ```
 
-#### 3.2 Partial Selects (réduire les données)
+#### 3.2 Partial Selects (reduce data)
 
 ```php
-// Ne récupérer que les champs nécessaires
+// Fetch only the required fields
 $results = $this->createQueryBuilder('u')
     ->select('partial u.{id, email, name}')
     ->getQuery()
     ->getResult();
 
-// Ou utiliser un DTO
+// Or use a DTO
 $results = $this->createQueryBuilder('u')
     ->select('NEW App\DTO\UserListDTO(u.id, u.email, u.name)')
     ->getQuery()
     ->getResult();
 ```
 
-#### 3.3 Pagination Efficace
+#### 3.3 Efficient Pagination
 
 ```php
 use Doctrine\ORM\Tools\Pagination\Paginator;
@@ -119,7 +119,7 @@ public function findPaginated(int $page, int $limit = 20): Paginator
 }
 ```
 
-#### 3.4 Cursor Pagination (meilleure performance)
+#### 3.4 Cursor Pagination (better performance)
 
 ```php
 public function findAfterCursor(?string $cursor, int $limit = 20): array
@@ -157,7 +157,7 @@ public function processLargeDataset(): void
 
     $query = $this->createQueryBuilder('o')
         ->getQuery()
-        ->iterate(); // Utilise un cursor
+        ->iterate(); // Uses a cursor
 
     foreach ($query as $row) {
         $order = $row[0];
@@ -165,7 +165,7 @@ public function processLargeDataset(): void
 
         if (++$i % $batchSize === 0) {
             $this->getEntityManager()->flush();
-            $this->getEntityManager()->clear(); // Libère la mémoire
+            $this->getEntityManager()->clear(); // Frees memory
         }
     }
 
@@ -173,7 +173,7 @@ public function processLargeDataset(): void
 }
 ```
 
-#### 3.6 Index Stratégiques
+#### 3.6 Strategic Indexes
 
 ```php
 #[ORM\Entity]
@@ -187,7 +187,7 @@ class Order
 }
 ```
 
-#### 3.7 Cache des Résultats
+#### 3.7 Result Caching
 
 ```php
 // Second Level Cache (config)
@@ -205,11 +205,11 @@ framework:
             cache.doctrine.orm.second_level:
                 adapter: cache.app
 
-// Entity avec cache
+// Entity with cache
 #[ORM\Cache(usage: 'READ_ONLY')]
 class Country
 {
-    // Données rarement modifiées
+    // Rarely modified data
 }
 
 // Query cache
@@ -219,16 +219,16 @@ $results = $this->createQueryBuilder('c')
     ->getResult();
 ```
 
-### Step 4 : Analysis des Index
+### Step 4 : Index Analysis
 
 ```sql
--- PostgreSQL: Index non utilisés
+-- PostgreSQL: Unused indexes
 SELECT schemaname, tablename, indexrelname, idx_scan, idx_tup_read
 FROM pg_stat_user_indexes
 WHERE idx_scan = 0
 ORDER BY pg_relation_size(indexrelid) DESC;
 
--- PostgreSQL: Tables sans index (hors PK)
+-- PostgreSQL: Tables without indexes (excluding PK)
 SELECT tablename
 FROM pg_tables
 WHERE schemaname = 'public'
@@ -238,100 +238,100 @@ AND tablename NOT IN (
     WHERE schemaname = 'public'
 );
 
--- MySQL: Requêtes lentes
+-- MySQL: Slow queries
 SELECT * FROM mysql.slow_log ORDER BY start_time DESC LIMIT 10;
 ```
 
-### Step 5 : Générer le Rapport
+### Step 5 : Generate the Report
 
 ```
 ══════════════════════════════════════════════════════════════
-📊 RAPPORT OPTIMISATION DOCTRINE
+📊 DOCTRINE OPTIMIZATION REPORT
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-🔍 PROBLÈMES DÉTECTÉS
+🔍 ISSUES DETECTED
 ──────────────────────────────────────────────────────────────
 
-### N+1 Queries (Critique)
+### N+1 Queries (Critical)
 
-| Fichier | Ligne | Relation | Impact |
+| File | Line | Relation | Impact |
 |---------|-------|----------|--------|
 | OrderController.php | 45 | order→customer | 100+ req/page |
 | ProductService.php | 78 | product→category | 50+ req/page |
 
-### Index Manquants (Important)
+### Missing Indexes (Important)
 
-| Table | Colonnes | Requêtes affectées |
+| Table | Columns | Affected queries |
 |-------|----------|-------------------|
 | orders | status | findByStatus() |
 | products | category_id, active | findActiveByCategory() |
 
-### Requêtes Lentes (> 100ms)
+### Slow Queries (> 100ms)
 
-| Requête | Temps moyen | Appels/jour |
+| Query | Average time | Calls/day |
 |---------|-------------|-------------|
 | SELECT * FROM orders... | 250ms | 1500 |
 | SELECT * FROM products... | 180ms | 3000 |
 
 ──────────────────────────────────────────────────────────────
-🔧 SOLUTIONS PROPOSÉES
+🔧 PROPOSED SOLUTIONS
 ──────────────────────────────────────────────────────────────
 
-### 1. Corriger N+1 - OrderController.php
+### 1. Fix N+1 - OrderController.php
 
 ```php
-// AVANT
+// BEFORE
 $orders = $this->orderRepository->findAll();
 
-// APRÈS
+// AFTER
 $orders = $this->orderRepository->findWithCustomer();
 ```
 
-### 2. Ajouter Index
+### 2. Add Index
 
 ```php
 #[ORM\Index(columns: ['status'], name: 'idx_order_status')]
 ```
 
-### 3. Activer le Query Cache
+### 3. Enable the Query Cache
 
 ```php
 ->enableResultCache(3600, 'orders_list')
 ```
 
 ──────────────────────────────────────────────────────────────
-📈 IMPACT ESTIMÉ
+📈 ESTIMATED IMPACT
 ──────────────────────────────────────────────────────────────
 
-| Optimisation | Avant | Après | Gain |
+| Optimization | Before | After | Gain |
 |--------------|-------|-------|------|
-| Page Orders | 102 req | 3 req | -97% |
-| Temps moyen | 450ms | 80ms | -82% |
-| Charge DB | 100% | 30% | -70% |
+| Orders page | 102 req | 3 req | -97% |
+| Average time | 450ms | 80ms | -82% |
+| DB load | 100% | 30% | -70% |
 
 ──────────────────────────────────────────────────────────────
-🎯 PROCHAINES ÉTAPES
+🎯 NEXT STEPS
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Appliquer les eager loadings
-2. [ ] Créer les migrations pour les index
-3. [ ] Configurer le Second Level Cache
-4. [ ] Monitorer avec Blackfire/Profiler
+1. [ ] Apply the eager loadings
+2. [ ] Create the migrations for the indexes
+3. [ ] Configure the Second Level Cache
+4. [ ] Monitor with Blackfire/Profiler
 ```
 
-## Commands Utiles
+## Useful Commands
 
 ```bash
-# Valider le schéma
+# Validate the schema
 docker compose exec php php bin/console doctrine:schema:validate
 
-# Voir les requêtes générées
+# View the generated queries
 docker compose exec php php bin/console doctrine:query:dql "SELECT o FROM App\Entity\Order o" --dump-sql
 
-# Créer migration pour index
+# Create a migration for the index
 docker compose exec php php bin/console make:migration
 
-# Stats des entités
+# Entity stats
 docker compose exec php php bin/console doctrine:mapping:info
 ```

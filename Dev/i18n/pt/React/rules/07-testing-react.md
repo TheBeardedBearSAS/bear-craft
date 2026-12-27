@@ -5,25 +5,25 @@
 ```
               /\
              /  \
-            / E2E\     <- Poucos testes, lentos, cobrem caminhos criticos
+            / E2E\     <- Poucos testes, lentos, cobrem caminhos críticos
            /------\
           /        \
-         /Integracao\ <- Testes de multiplos componentes juntos
+         /Integracao\ <- Testes de múltiplos componentes juntos
         /------------\
        /              \
-      /    Unitarios  \ <- Muitos testes, rapidos, isolados
+      /    Unitários  \ <- Muitos testes, rápidos, isolados
      /------------------\
 ```
 
-### Distribuicao Recomendada
+### Distribuição Recomendada
 
-- **70%**: Testes unitarios (componentes, hooks, utils)
-- **20%**: Testes de integracao (funcionalidades completas)
-- **10%**: Testes E2E (jornadas criticas do usuario)
+- **70%**: Testes unitários (componentes, hooks, utils)
+- **20%**: Testes de integração (funcionalidades completas)
+- **10%**: Testes E2E (jornadas críticas do usuário)
 
 ## Vitest - Framework de Testes
 
-### Instalacao
+### Instalação
 
 ```bash
 npm install -D vitest @vitest/ui @testing-library/react @testing-library/jest-dom
@@ -31,7 +31,7 @@ npm install -D @testing-library/user-event jsdom
 npm install -D @vitest/coverage-v8
 ```
 
-### Configuracao vitest.config.ts
+### Configuração vitest.config.ts
 
 ```typescript
 import { defineConfig } from 'vitest/config';
@@ -86,7 +86,7 @@ afterEach(() => {
   cleanup();
 });
 
-// Mock window.matchMedia
+// Mock de window.matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({
@@ -101,7 +101,7 @@ Object.defineProperty(window, 'matchMedia', {
   }))
 });
 
-// Mock IntersectionObserver
+// Mock de IntersectionObserver
 global.IntersectionObserver = class IntersectionObserver {
   constructor() {}
   disconnect() {}
@@ -113,7 +113,7 @@ global.IntersectionObserver = class IntersectionObserver {
 } as any;
 ```
 
-## Testes Unitarios - React Testing Library
+## Testes Unitários - React Testing Library
 
 ### Teste de Componente Simples
 
@@ -211,7 +211,7 @@ describe('Counter', () => {
 });
 ```
 
-### Teste de Formulario
+### Teste de Formulário
 
 ```typescript
 // LoginForm.test.tsx
@@ -349,7 +349,7 @@ describe('useCounter', () => {
 });
 ```
 
-### Teste de Hook com Dependencias
+### Teste de Hook com Dependências
 
 ```typescript
 // useAuth.test.tsx
@@ -359,7 +359,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useAuth } from './useAuth';
 import { authService } from '@/services/auth.service';
 
-// Mock do servico
+// Mock do serviço
 vi.mock('@/services/auth.service');
 
 const createWrapper = () => {
@@ -437,7 +437,7 @@ describe('useAuth', () => {
 
 ## MSW (Mock Service Worker) - Mock de API
 
-### Instalacao
+### Instalação
 
 ```bash
 npm install -D msw
@@ -445,7 +445,7 @@ npm install -D msw
 
 > MSW 3 é somente ESM e exige Node ≥ 22; `onUnhandledRequest` foi renomeada para `onUnhandledFrame` (a opção antiga é ignorada sem erro).
 
-### Configuracao (src/test/mocks/handlers.ts)
+### Configuração (src/test/mocks/handlers.ts)
 
 ```typescript
 import { http, HttpResponse } from 'msw';
@@ -503,7 +503,7 @@ export const handlers = [
 ];
 ```
 
-### Configuracao do Servidor (src/test/mocks/server.ts)
+### Configuração do Servidor (src/test/mocks/server.ts)
 
 ```typescript
 import { setupServer } from 'msw/node';
@@ -512,7 +512,7 @@ import { handlers } from './handlers';
 export const server = setupServer(...handlers);
 ```
 
-### Configuracao no setup.ts
+### Configuração no setup.ts
 
 ```typescript
 // src/test/setup.ts
@@ -599,7 +599,7 @@ describe('UserList', () => {
 });
 ```
 
-## Testes de Integracao
+## Testes de Integração
 
 ```typescript
 // UserManagement.integration.test.tsx
@@ -632,17 +632,17 @@ describe('UserManagement Integration', () => {
       expect(screen.getByText('Joao Silva')).toBeInTheDocument();
     });
 
-    // Clicar no botao adicionar usuario
-    await user.click(screen.getByRole('button', { name: /adicionar usuario/i }));
+    // Clicar no botão adicionar usuário
+    await user.click(screen.getByRole('button', { name: /adicionar usuário/i }));
 
-    // Preencher formulario
+    // Preencher formulário
     await user.type(screen.getByLabelText(/nome/i), 'Novo Usuario');
     await user.type(screen.getByLabelText(/email/i), 'novo@exemplo.com');
 
     // Enviar
     await user.click(screen.getByRole('button', { name: /salvar/i }));
 
-    // Verificar que usuario foi adicionado
+    // Verificar que usuário foi adicionado
     await waitFor(() => {
       expect(screen.getByText('Novo Usuario')).toBeInTheDocument();
       expect(screen.getByText('novo@exemplo.com')).toBeInTheDocument();
@@ -658,7 +658,7 @@ describe('UserManagement Integration', () => {
       expect(screen.getByText('Joao Silva')).toBeInTheDocument();
     });
 
-    // Clicar em editar no primeiro usuario
+    // Clicar em editar no primeiro usuário
     const editButtons = screen.getAllByRole('button', { name: /editar/i });
     await user.click(editButtons[0]);
 
@@ -670,7 +670,7 @@ describe('UserManagement Integration', () => {
     // Enviar
     await user.click(screen.getByRole('button', { name: /salvar/i }));
 
-    // Verificar que usuario foi atualizado
+    // Verificar que usuário foi atualizado
     await waitFor(() => {
       expect(screen.getByText('Nome Atualizado')).toBeInTheDocument();
       expect(screen.queryByText('Joao Silva')).not.toBeInTheDocument();
@@ -686,14 +686,14 @@ describe('UserManagement Integration', () => {
       expect(screen.getByText('Joao Silva')).toBeInTheDocument();
     });
 
-    // Clicar em excluir no primeiro usuario
+    // Clicar em excluir no primeiro usuário
     const deleteButtons = screen.getAllByRole('button', { name: /excluir/i });
     await user.click(deleteButtons[0]);
 
-    // Confirmar exclusao
+    // Confirmar exclusão
     await user.click(screen.getByRole('button', { name: /confirmar/i }));
 
-    // Verificar que usuario foi excluido
+    // Verificar que usuário foi excluído
     await waitFor(() => {
       expect(screen.queryByText('Joao Silva')).not.toBeInTheDocument();
     });
@@ -712,7 +712,7 @@ npm install -D @playwright/test   # @1.65.2
 npx playwright install
 ```
 
-### Configuracao (playwright.config.ts)
+### Configuração (playwright.config.ts)
 
 ```typescript
 import { defineConfig, devices } from '@playwright/test';
@@ -770,10 +770,10 @@ test.describe('Autenticacao', () => {
   });
 
   test('deve fazer login com sucesso', async ({ page }) => {
-    // Clicar no botao de login
+    // Clicar no botão de login
     await page.click('text=Login');
 
-    // Preencher formulario
+    // Preencher formulário
     await page.fill('input[name="email"]', 'usuario@exemplo.com');
     await page.fill('input[name="password"]', 'senha123');
 
@@ -783,7 +783,7 @@ test.describe('Autenticacao', () => {
     // Verificar redirecionamento para dashboard
     await expect(page).toHaveURL('/dashboard');
 
-    // Verificar que usuario esta logado
+    // Verificar que usuário esta logado
     await expect(page.locator('text=Bem-vindo de volta')).toBeVisible();
   });
 
@@ -818,13 +818,13 @@ test.describe('Autenticacao', () => {
     // Verificar redirecionamento para home
     await expect(page).toHaveURL('/');
 
-    // Verificar que botao de login esta visivel
+    // Verificar que botão de login esta visível
     await expect(page.locator('text=Login')).toBeVisible();
   });
 });
 ```
 
-## Utilitarios e Helpers de Teste
+## Utilitários e Helpers de Teste
 
 ### Render Personalizado
 
@@ -884,14 +884,14 @@ export const createUsers = (count: number): User[] => {
 };
 ```
 
-## Organizacao de Testes
+## Organização de Testes
 
 ```
 src/
 ├── components/
 │   └── Button/
 │       ├── Button.tsx
-│       ├── Button.test.tsx         # Testes unitarios
+│       ├── Button.test.tsx         # Testes unitários
 │       └── Button.stories.tsx      # Storybook
 │
 ├── features/
@@ -902,10 +902,10 @@ src/
 │       │       └── UserList.test.tsx
 │       ├── hooks/
 │       │   └── useUsers.test.ts
-│       └── UserManagement.integration.test.tsx  # Testes de integracao
+│       └── UserManagement.integration.test.tsx  # Testes de integração
 │
 ├── test/
-│   ├── setup.ts                    # Configuracao global
+│   ├── setup.ts                    # Configuração global
 │   ├── mocks/
 │   │   ├── handlers.ts             # Handlers MSW
 │   │   └── server.ts               # Servidor MSW
@@ -937,9 +937,9 @@ src/
 }
 ```
 
-## Melhores Praticas
+## Melhores Práticas
 
-### 1. Padrao AAA (Arrange, Act, Assert)
+### 1. Padrão AAA (Arrange, Act, Assert)
 
 ```typescript
 it('deve incrementar contador', async () => {
@@ -955,16 +955,16 @@ it('deve incrementar contador', async () => {
 });
 ```
 
-### 2. Testar Comportamento do Usuario, Nao Implementacao
+### 2. Testar Comportamento do Usuário, Nao Implementação
 
 ```typescript
-// ❌ Ruim - Testa implementacao
+// ❌ Ruim - Testa implementação
 it('deve chamar setState com count + 1', () => {
   const setStateSpy = vi.spyOn(React, 'useState');
   // ...
 });
 
-// ✅ Bom - Testa comportamento do usuario
+// ✅ Bom - Testa comportamento do usuário
 it('deve exibir contador incrementado quando botao clicado', async () => {
   const user = userEvent.setup();
   render(<Counter />);
@@ -978,13 +978,13 @@ it('deve exibir contador incrementado quando botao clicado', async () => {
 ### 3. Prioridade de Queries
 
 ```typescript
-// 1. Acessivel a todos (melhor)
+// 1. Acessível a todos (melhor)
 screen.getByRole('button', { name: /enviar/i });
 screen.getByLabelText(/email/i);
 screen.getByPlaceholderText(/buscar/i);
 screen.getByText(/bem-vindo/i);
 
-// 2. Queries semanticas
+// 2. Queries semânticas
 screen.getByAltText(/foto de perfil/i);
 screen.getByTitle(/fechar/i);
 
@@ -992,14 +992,14 @@ screen.getByTitle(/fechar/i);
 screen.getByTestId('elemento-customizado');
 ```
 
-## Conclusao
+## Conclusão
 
 Uma estrategia de testes completa garante:
 
-1. ✅ **Confianca**: Codigo funciona como esperado
-2. ✅ **Documentacao**: Testes documentam comportamento
-3. ✅ **Refatoracao**: Modificar sem quebrar
+1. ✅ **Confiança**: Código funciona como esperado
+2. ✅ **Documentação**: Testes documentam comportamento
+3. ✅ **Refatoração**: Modificar sem quebrar
 4. ✅ **Qualidade**: Detectar bugs cedo
-5. ✅ **Regressao**: Prevenir regressoes
+5. ✅ **Regressão**: Prevenir regressões
 
-**Regra de ouro**: Escrever testes que testam comportamento do usuario, nao implementacao tecnica.
+**Regra de ouro**: Escrever testes que testam comportamento do usuário, nao implementação técnica.

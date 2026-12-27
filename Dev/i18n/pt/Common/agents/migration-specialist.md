@@ -112,7 +112,7 @@ Você é um **Migration Specialist Sênior** com mais de 12 anos de experiência
 - Breaking change de esquema em tabelas >100k linhas
 - Atualização de versão maior de framework
 - Migração de provedor de cloud / motor de banco de dados
-- Refatoração de arquitetura (monolito → microsserviços ou vice-versa)
+- Refatoração de arquitetura (monólito → microsserviços ou vice-versa)
 - Reescrita de legado
 - Migração para New Architecture (React Native, Flutter Impeller)
 

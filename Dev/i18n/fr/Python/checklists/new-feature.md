@@ -156,7 +156,7 @@ Voir `rules/01-workflow-analysis.md` pour le détail.
 
 - [ ] **API Routes** créées
   - [ ] FastAPI router
-  - [ ] Pydantic schemas
+  - [ ] Pydantic schémas
   - [ ] Dependency injection
   - [ ] Status codes appropriés
   - [ ] Error handling
@@ -294,7 +294,7 @@ Voir `rules/01-workflow-analysis.md` pour le détail.
 - [ ] **API Documentation** à jour
   - [ ] Nouveaux endpoints documentés
   - [ ] Exemples fournis
-  - [ ] Request/Response schemas clairs
+  - [ ] Request/Response schémas clairs
 
 - [ ] **README** mis à jour si nécessaire
   - [ ] Nouvelles features documentées

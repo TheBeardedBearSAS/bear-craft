@@ -10,8 +10,8 @@
 ### Structure du projet
 ```
 lib/
-├── core/                 # Fonctionnalites communes
-├── features/             # Features metier
+├── core/                 # Fonctionnalités communes
+├── features/             # Features métier
 │   └── [feature_name]/
 │       ├── data/         # Models, DataSources, Repositories
 │       ├── domain/       # Entities, UseCases, Interfaces
@@ -23,39 +23,39 @@ lib/
 
 ### Architecture: Clean Architecture
 - **Presentation**: UI et state management (BLoC/Provider)
-- **Domain**: Logique metier pure, use cases
-- **Data**: Sources de donnees et implementations
+- **Domain**: Logique métier pure, use cases
+- **Data**: Sources de données et implementations
 
-Regle de dependance: `PRESENTATION -> DOMAIN <- DATA`
+Règle de dépendance: `PRESENTATION -> DOMAIN <- DATA`
 
 Voir `.claude/references/flutter/architecture.md` pour les patterns.
 
-### Regles critiques
+### Règles critiques
 
-| Regle | Description |
+| Règle | Description |
 |-------|-------------|
 | Analyse avant code | Consulter `rules/01-workflow-analysis.md` |
 | const partout | Utiliser `const` widgets |
-| Coverage 80%+ | Unit 70%, Widget 20%, Integration 10% |
+| Coverage 80%+ | Unit 70%, Widget 20%, Intégration 10% |
 | Docker obligatoire | Toutes commandes via Makefile |
 
 ## Comment (Commandes & Workflows)
 
-### Commandes de developpement
+### Commandes de développement
 ```bash
-make setup             # Installer dependances
+make setup             # Installer dépendances
 make run               # Lancer app
-make generate          # Generer code (freezed, json_serializable)
+make generate          # Générer code (freezed, json_serializable)
 make generate-watch    # Mode watch
 ```
 
-### Pipeline de qualite
+### Pipeline de qualité
 ```bash
 make analyze           # Analyser code
 make format            # Formater code
 make test              # Tous les tests
 make test-coverage     # Tests avec coverage
-make quality           # Toutes verifications
+make quality           # Toutes vérifications
 make ci                # Pipeline complete
 ```
 
@@ -66,13 +66,13 @@ make build-appbundle   # Android App Bundle
 make build-ios         # iOS
 ```
 
-### Workflow de developpement
+### Workflow de développement
 1. **Analyser** - `rules/01-workflow-analysis.md`
-2. **TDD** - Test first, puis implementation
-3. **Qualite** - `make ci`
+2. **TDD** - Test first, puis implémentation
+3. **Qualité** - `make ci`
 4. **Commit** - Conventional Commits
 
-## References
+## Références
 
 | Contexte | Fichier |
 |----------|---------|
@@ -82,11 +82,11 @@ make build-ios         # iOS
 | SOLID | `rules/04-solid-principles.md` |
 | Tests | `rules/07-testing.md` |
 | State | `.claude/references/flutter/state-management.md` |
-| Securite | `rules/11-security.md` |
+| Sécurité | `rules/11-security.md` |
 | Performance | `.claude/references/flutter/performance.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
-## Specificites du projet
+## Spécificités du projet
 
 <!-- Cette section est preservee lors des mises a jour -->
 

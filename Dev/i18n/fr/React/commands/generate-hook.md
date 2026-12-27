@@ -1,682 +1,544 @@
 ---
-description: Génération Custom Hook React
-argument-hint: [arguments]
+description: Générer un hook personnalisé
 ---
 
-# Génération Custom Hook React
+# Générer un hook personnalisé
 
-Tu es un développeur React senior. Tu dois générer un custom hook React avec TypeScript, tests et documentation.
+Générer un nouveau hook React personnalisé avec TypeScript et tests.
 
-## Arguments
-$ARGUMENTS
+## Ce que fait cette commande
 
-Arguments :
-- Nom du hook (ex: `useDebounce`, `useLocalStorage`, `useFetch`)
-- (Optionnel) Description du comportement
+1. **Génération du hook**
+   - Créer le fichier du hook
+   - Générer les types TypeScript
+   - Créer le fichier de test
+   - Ajouter des exemples d'utilisation en commentaires
 
-Exemple : `/bear-react:generate-hook useDebounce` ou `/bear-react:generate-hook useFetch "Hook pour fetch avec cache"`
+2. **Gabarits utilisés**
+   - Fonction de hook personnalisé
+   - Définitions de types
+   - Structure de test avec renderHook
+   - Documentation JSDoc
+
+3. **Fichiers générés**
+   ```
+   src/hooks/
+   ├── useHookName.ts
+   └── useHookName.test.ts
+   ```
+
+## Comment utiliser
+
+```bash
+# Générer un hook
+npm run generate:hook useHookName
+
+# Avec un chemin personnalisé
+npm run generate:hook features/users/hooks/useUserData
+
+# Hook propre à une feature
+npm run generate:hook features/auth/hooks/useLogin
+```
 
 ## Mode Plan
 
-> **Le mode plan est obligatoire.** Avant l'exécution, Claude active le mode plan pour analyser le code impacté, proposer un plan d'implémentation et attendre votre validation avant toute modification.
+> **Le mode plan est obligatoire.** Avant d'exécuter, Claude active le mode plan pour analyser le code impacté, proposer un plan d'implémentation et attendre votre validation avant toute modification.
 
-## MISSION
+## Gabarits de hooks
 
-### Étape 1 : Structure du Hook
-
-```
-src/
-└── hooks/
-    ├── index.ts
-    └── {hookName}/
-        ├── index.ts
-        ├── {hookName}.ts
-        ├── {hookName}.types.ts
-        └── {hookName}.test.ts
-```
-
-### Étape 2 : Types
+### 1. Hook d'état simple
 
 ```typescript
-// src/hooks/{hookName}/{hookName}.types.ts
+// useCounter.ts
+import { useState, useCallback } from 'react';
 
-/**
- * Options pour le hook {hookName}
- */
-export interface {HookName}Options {
-  /**
-   * Délai en millisecondes
-   * @default 500
-   */
-  delay?: number;
-
-  /**
-   * Activer/désactiver le hook
-   * @default true
-   */
-  enabled?: boolean;
-
-  /**
-   * Callback appelé lors du changement
-   */
-  onChange?: (value: unknown) => void;
+export interface UseCounterOptions {
+  initialValue?: number;
+  min?: number;
+  max?: number;
 }
 
-/**
- * Retour du hook {hookName}
- */
-export interface {HookName}Return<T> {
-  /**
-   * La valeur actuelle
-   */
-  value: T;
-
-  /**
-   * Fonction pour mettre à jour la valeur
-   */
-  setValue: (value: T | ((prev: T) => T)) => void;
-
-  /**
-   * Indique si le hook est en cours de traitement
-   */
-  isPending: boolean;
-
-  /**
-   * Réinitialiser à la valeur initiale
-   */
+export interface UseCounterReturn {
+  count: number;
+  increment: () => void;
+  decrement: () => void;
   reset: () => void;
+  setCount: (value: number) => void;
 }
+
+/**
+ * Hook gérant l'état d'un compteur
+ *
+ * @param options - Options de configuration
+ * @returns État du compteur et méthodes
+ *
+ * @example
+ * const { count, increment, decrement } = useCounter({ initialValue: 0 });
+ */
+export const useCounter = (
+  options: UseCounterOptions = {}
+): UseCounterReturn => {
+  const { initialValue = 0, min, max } = options;
+  const [count, setCount] = useState(initialValue);
+
+  const increment = useCallback(() => {
+    setCount((prev) => {
+      const next = prev + 1;
+      return max !== undefined ? Math.min(next, max) : next;
+    });
+  }, [max]);
+
+  const decrement = useCallback(() => {
+    setCount((prev) => {
+      const next = prev - 1;
+      return min !== undefined ? Math.max(next, min) : next;
+    });
+  }, [min]);
+
+  const reset = useCallback(() => {
+    setCount(initialValue);
+  }, [initialValue]);
+
+  return {
+    count,
+    increment,
+    decrement,
+    reset,
+    setCount
+  };
+};
 ```
 
-### Étape 3 : Implémentation - Exemples de Hooks Courants
-
-#### useDebounce
+### 2. Hook de récupération de données
 
 ```typescript
-// src/hooks/useDebounce/useDebounce.ts
-import { useState, useEffect, useCallback, useRef } from 'react';
+// useUser.ts
+import { useQuery } from '@tanstack/react-query';
+import { userService } from '@/services/user.service';
+import type { User } from '@/types/user.types';
 
-export interface UseDebounceOptions {
-  delay?: number;
-  leading?: boolean;
+export interface UseUserOptions {
+  enabled?: boolean;
+  refetchInterval?: number;
 }
 
-export interface UseDebounceReturn<T> {
-  debouncedValue: T;
-  isPending: boolean;
-  cancel: () => void;
-  flush: () => void;
+export interface UseUserReturn {
+  user: User | undefined;
+  isLoading: boolean;
+  error: Error | null;
+  refetch: () => void;
 }
 
-export function useDebounce<T>(
-  value: T,
-  options: UseDebounceOptions = {}
-): UseDebounceReturn<T> {
-  const { delay = 500, leading = false } = options;
+/**
+ * Hook qui récupère les données d'un utilisateur
+ *
+ * @param userId - Identifiant de l'utilisateur à récupérer
+ * @param options - Options de la requête
+ * @returns Données de l'utilisateur et état de la requête
+ *
+ * @example
+ * const { user, isLoading } = useUser('123');
+ */
+export const useUser = (
+  userId: string,
+  options: UseUserOptions = {}
+): UseUserReturn => {
+  const { data, isLoading, error, refetch } = useQuery({
+    queryKey: ['user', userId],
+    queryFn: () => userService.getById(userId),
+    enabled: options.enabled !== false,
+    refetchInterval: options.refetchInterval
+  });
 
-  const [debouncedValue, setDebouncedValue] = useState<T>(
-    leading ? value : (undefined as T)
-  );
-  const [isPending, setIsPending] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const valueRef = useRef(value);
-
-  useEffect(() => {
-    valueRef.current = value;
-  }, [value]);
-
-  useEffect(() => {
-    setIsPending(true);
-
-    if (leading && timeoutRef.current === null) {
-      setDebouncedValue(value);
-    }
-
-    timeoutRef.current = setTimeout(() => {
-      setDebouncedValue(value);
-      setIsPending(false);
-      timeoutRef.current = null;
-    }, delay);
-
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, [value, delay, leading]);
-
-  const cancel = useCallback(() => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setIsPending(false);
-  }, []);
-
-  const flush = useCallback(() => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setDebouncedValue(valueRef.current);
-    setIsPending(false);
-  }, []);
-
-  return { debouncedValue, isPending, cancel, flush };
-}
+  return {
+    user: data,
+    isLoading,
+    error: error as Error | null,
+    refetch
+  };
+};
 ```
 
-#### useLocalStorage
+### 3. Hook localStorage
 
 ```typescript
-// src/hooks/useLocalStorage/useLocalStorage.ts
-import { useState, useCallback, useEffect } from 'react';
+// useLocalStorage.ts
+import { useState, useEffect } from 'react';
 
 export interface UseLocalStorageOptions<T> {
   serializer?: (value: T) => string;
   deserializer?: (value: string) => T;
 }
 
-export interface UseLocalStorageReturn<T> {
-  value: T;
-  setValue: (value: T | ((prev: T) => T)) => void;
-  remove: () => void;
-}
-
+/**
+ * Hook synchronisant un état avec localStorage
+ *
+ * @param key - Clé localStorage
+ * @param initialValue - Valeur initiale si la clé n'existe pas
+ * @param options - Options de sérialisation
+ * @returns Valeur de l'état et fonction de mise à jour
+ *
+ * @example
+ * const [theme, setTheme] = useLocalStorage('theme', 'light');
+ */
 export function useLocalStorage<T>(
   key: string,
   initialValue: T,
   options: UseLocalStorageOptions<T> = {}
-): UseLocalStorageReturn<T> {
+): [T, (value: T | ((val: T) => T)) => void] {
   const {
     serializer = JSON.stringify,
-    deserializer = JSON.parse,
+    deserializer = JSON.parse
   } = options;
 
-  // Initialiser avec la valeur stockée ou la valeur initiale
+  // Lire la valeur initiale dans localStorage ou utiliser initialValue
   const [storedValue, setStoredValue] = useState<T>(() => {
-    if (typeof window === 'undefined') {
-      return initialValue;
-    }
-
     try {
       const item = window.localStorage.getItem(key);
       return item ? deserializer(item) : initialValue;
     } catch (error) {
-      console.warn(`Error reading localStorage key "${key}":`, error);
+      console.error(`Error reading localStorage key "${key}":`, error);
       return initialValue;
     }
   });
 
-  // Mettre à jour la valeur
-  const setValue = useCallback(
-    (value: T | ((prev: T) => T)) => {
-      try {
-        const valueToStore =
-          value instanceof Function ? value(storedValue) : value;
-
-        setStoredValue(valueToStore);
-
-        if (typeof window !== 'undefined') {
-          window.localStorage.setItem(key, serializer(valueToStore));
-
-          // Dispatch event pour synchroniser entre onglets
-          window.dispatchEvent(
-            new StorageEvent('storage', {
-              key,
-              newValue: serializer(valueToStore),
-            })
-          );
-        }
-      } catch (error) {
-        console.warn(`Error setting localStorage key "${key}":`, error);
-      }
-    },
-    [key, serializer, storedValue]
-  );
-
-  // Supprimer la valeur
-  const remove = useCallback(() => {
+  // Mettre à jour localStorage quand la valeur change
+  const setValue = (value: T | ((val: T) => T)) => {
     try {
-      setStoredValue(initialValue);
-      if (typeof window !== 'undefined') {
-        window.localStorage.removeItem(key);
-      }
+      const valueToStore = value instanceof Function ? value(storedValue) : value;
+      setStoredValue(valueToStore);
+      window.localStorage.setItem(key, serializer(valueToStore));
     } catch (error) {
-      console.warn(`Error removing localStorage key "${key}":`, error);
+      console.error(`Error setting localStorage key "${key}":`, error);
     }
-  }, [key, initialValue]);
+  };
 
-  // Synchroniser entre onglets
-  useEffect(() => {
-    const handleStorageChange = (event: StorageEvent) => {
-      if (event.key === key && event.newValue !== null) {
-        try {
-          setStoredValue(deserializer(event.newValue));
-        } catch (error) {
-          console.warn(`Error parsing storage event for key "${key}":`, error);
-        }
-      }
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
-  }, [key, deserializer]);
-
-  return { value: storedValue, setValue, remove };
+  return [storedValue, setValue];
 }
 ```
 
-#### useFetch
+### 4. Hook de formulaire
 
 ```typescript
-// src/hooks/useFetch/useFetch.ts
-import { useState, useEffect, useCallback, useRef } from 'react';
+// useForm.ts
+import { useState, useCallback, FormEvent } from 'react';
 
-export interface UseFetchOptions<T> extends RequestInit {
-  enabled?: boolean;
-  refetchInterval?: number;
-  onSuccess?: (data: T) => void;
-  onError?: (error: Error) => void;
-  select?: (data: unknown) => T;
+export interface UseFormOptions<T> {
+  initialValues: T;
+  onSubmit: (values: T) => void | Promise<void>;
+  validate?: (values: T) => Partial<Record<keyof T, string>>;
 }
 
-export interface UseFetchReturn<T> {
-  data: T | undefined;
-  error: Error | null;
-  isLoading: boolean;
-  isError: boolean;
-  isSuccess: boolean;
-  refetch: () => Promise<void>;
-  abort: () => void;
+export interface UseFormReturn<T> {
+  values: T;
+  errors: Partial<Record<keyof T, string>>;
+  isSubmitting: boolean;
+  handleChange: (name: keyof T, value: unknown) => void;
+  handleSubmit: (e: FormEvent) => Promise<void>;
+  reset: () => void;
 }
 
-export function useFetch<T = unknown>(
-  url: string | null,
-  options: UseFetchOptions<T> = {}
-): UseFetchReturn<T> {
-  const {
-    enabled = true,
-    refetchInterval,
-    onSuccess,
-    onError,
-    select,
-    ...fetchOptions
-  } = options;
+/**
+ * Hook gérant l'état et la validation d'un formulaire
+ *
+ * @param options - Configuration du formulaire
+ * @returns État du formulaire et gestionnaires
+ *
+ * @example
+ * const form = useForm({
+ *   initialValues: { email: '', password: '' },
+ *   onSubmit: async (values) => { ... },
+ *   validate: (values) => { ... }
+ * });
+ */
+export function useForm<T extends Record<string, unknown>>(
+  options: UseFormOptions<T>
+): UseFormReturn<T> {
+  const { initialValues, onSubmit, validate } = options;
 
-  const [data, setData] = useState<T | undefined>(undefined);
-  const [error, setError] = useState<Error | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [values, setValues] = useState<T>(initialValues);
+  const [errors, setErrors] = useState<Partial<Record<keyof T, string>>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const abortControllerRef = useRef<AbortController | null>(null);
-
-  const fetchData = useCallback(async () => {
-    if (!url || !enabled) return;
-
-    // Annuler la requête précédente
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
-
-    abortControllerRef.current = new AbortController();
-
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const response = await fetch(url, {
-        ...fetchOptions,
-        signal: abortControllerRef.current.signal,
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const json = await response.json();
-      const result = select ? select(json) : (json as T);
-
-      setData(result);
-      onSuccess?.(result);
-    } catch (err) {
-      if (err instanceof Error && err.name !== 'AbortError') {
-        setError(err);
-        onError?.(err);
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  }, [url, enabled, fetchOptions, select, onSuccess, onError]);
-
-  const abort = useCallback(() => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
+  const handleChange = useCallback((name: keyof T, value: unknown) => {
+    setValues((prev) => ({ ...prev, [name]: value }));
+    // Effacer l'erreur de ce champ
+    setErrors((prev) => ({ ...prev, [name]: undefined }));
   }, []);
 
-  // Fetch initial et sur changement d'URL
-  useEffect(() => {
-    fetchData();
+  const handleSubmit = useCallback(
+    async (e: FormEvent) => {
+      e.preventDefault();
+      setIsSubmitting(true);
 
-    return () => {
-      abort();
-    };
-  }, [fetchData, abort]);
+      // Valider
+      if (validate) {
+        const validationErrors = validate(values);
+        if (Object.keys(validationErrors).length > 0) {
+          setErrors(validationErrors);
+          setIsSubmitting(false);
+          return;
+        }
+      }
 
-  // Refetch interval
-  useEffect(() => {
-    if (!refetchInterval || !enabled) return;
+      try {
+        await onSubmit(values);
+      } catch (error) {
+        console.error('Form submission error:', error);
+      } finally {
+        setIsSubmitting(false);
+      }
+    },
+    [values, validate, onSubmit]
+  );
 
-    const interval = setInterval(fetchData, refetchInterval);
-    return () => clearInterval(interval);
-  }, [refetchInterval, enabled, fetchData]);
+  const reset = useCallback(() => {
+    setValues(initialValues);
+    setErrors({});
+    setIsSubmitting(false);
+  }, [initialValues]);
 
   return {
-    data,
-    error,
-    isLoading,
-    isError: error !== null,
-    isSuccess: data !== undefined && error === null,
-    refetch: fetchData,
-    abort,
+    values,
+    errors,
+    isSubmitting,
+    handleChange,
+    handleSubmit,
+    reset
   };
 }
 ```
 
-#### useMediaQuery
+### 5. Hook media query
 
 ```typescript
-// src/hooks/useMediaQuery/useMediaQuery.ts
-import { useState, useEffect, useCallback } from 'react';
+// useMediaQuery.ts
+import { useState, useEffect } from 'react';
 
-export function useMediaQuery(query: string): boolean {
-  const getMatches = useCallback((query: string): boolean => {
+/**
+ * Hook qui suit le résultat d'une media query
+ *
+ * @param query - La media query
+ * @returns Indique si la media query correspond
+ *
+ * @example
+ * const isMobile = useMediaQuery('(max-width: 768px)');
+ */
+export const useMediaQuery = (query: string): boolean => {
+  const [matches, setMatches] = useState(() => {
     if (typeof window !== 'undefined') {
       return window.matchMedia(query).matches;
     }
     return false;
-  }, []);
-
-  const [matches, setMatches] = useState<boolean>(() => getMatches(query));
+  });
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(query);
 
-    const handleChange = () => {
-      setMatches(mediaQuery.matches);
+    const handleChange = (event: MediaQueryListEvent) => {
+      setMatches(event.matches);
     };
 
-    // Initial check
-    handleChange();
+    // Définir la valeur initiale
+    setMatches(mediaQuery.matches);
 
-    // Listen for changes
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', handleChange);
-    } else {
-      // Fallback pour anciens navigateurs
-      mediaQuery.addListener(handleChange);
-    }
+    // Écouter les changements
+    mediaQuery.addEventListener('change', handleChange);
 
     return () => {
-      if (mediaQuery.removeEventListener) {
-        mediaQuery.removeEventListener('change', handleChange);
-      } else {
-        mediaQuery.removeListener(handleChange);
-      }
+      mediaQuery.removeEventListener('change', handleChange);
     };
   }, [query]);
 
   return matches;
-}
-
-// Hooks dérivés pratiques
-export function useIsMobile(): boolean {
-  return useMediaQuery('(max-width: 768px)');
-}
-
-export function useIsTablet(): boolean {
-  return useMediaQuery('(min-width: 769px) and (max-width: 1024px)');
-}
-
-export function useIsDesktop(): boolean {
-  return useMediaQuery('(min-width: 1025px)');
-}
-
-export function usePrefersDarkMode(): boolean {
-  return useMediaQuery('(prefers-color-scheme: dark)');
-}
-
-export function usePrefersReducedMotion(): boolean {
-  return useMediaQuery('(prefers-reduced-motion: reduce)');
-}
+};
 ```
 
-### Étape 4 : Tests
+## Gabarit de test
 
 ```typescript
-// src/hooks/{hookName}/{hookName}.test.ts
-import { vi, type Mock } from 'vitest';
-import { renderHook, act, waitFor } from '@testing-library/react';
-import { useDebounce } from './useDebounce';
+// useCounter.test.ts
+import { renderHook, act } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import { useCounter } from './useCounter';
 
-// Mock timers
-vi.useFakeTimers();
+describe('useCounter', () => {
+  it('should initialize with default value', () => {
+    const { result } = renderHook(() => useCounter());
 
-describe('useDebounce', () => {
-  afterEach(() => {
-    vi.clearAllTimers();
+    expect(result.current.count).toBe(0);
   });
 
-  it('returns initial value immediately', () => {
-    const { result } = renderHook(() => useDebounce('initial'));
+  it('should initialize with custom value', () => {
+    const { result } = renderHook(() => useCounter({ initialValue: 10 }));
 
-    expect(result.current.debouncedValue).toBe('initial');
+    expect(result.current.count).toBe(10);
   });
 
-  it('debounces value changes', () => {
-    const { result, rerender } = renderHook(
-      ({ value }) => useDebounce(value, { delay: 500 }),
-      { initialProps: { value: 'initial' } }
-    );
-
-    // Change value
-    rerender({ value: 'updated' });
-
-    // Value should not change immediately
-    expect(result.current.debouncedValue).toBe('initial');
-    expect(result.current.isPending).toBe(true);
-
-    // Fast-forward time
-    act(() => {
-      vi.advanceTimersByTime(500);
-    });
-
-    // Now value should be updated
-    expect(result.current.debouncedValue).toBe('updated');
-    expect(result.current.isPending).toBe(false);
-  });
-
-  it('cancels pending updates on unmount', () => {
-    const { result, unmount, rerender } = renderHook(
-      ({ value }) => useDebounce(value, { delay: 500 }),
-      { initialProps: { value: 'initial' } }
-    );
-
-    rerender({ value: 'updated' });
-    unmount();
-
-    // Should not throw
-    act(() => {
-      vi.advanceTimersByTime(500);
-    });
-  });
-
-  it('cancel() stops pending debounce', () => {
-    const { result, rerender } = renderHook(
-      ({ value }) => useDebounce(value, { delay: 500 }),
-      { initialProps: { value: 'initial' } }
-    );
-
-    rerender({ value: 'updated' });
+  it('should increment count', () => {
+    const { result } = renderHook(() => useCounter());
 
     act(() => {
-      result.current.cancel();
+      result.current.increment();
     });
+
+    expect(result.current.count).toBe(1);
+  });
+
+  it('should decrement count', () => {
+    const { result } = renderHook(() => useCounter({ initialValue: 5 }));
 
     act(() => {
-      vi.advanceTimersByTime(500);
+      result.current.decrement();
     });
 
-    // Value should not have updated
-    expect(result.current.debouncedValue).toBe('initial');
+    expect(result.current.count).toBe(4);
   });
 
-  it('flush() immediately applies pending value', () => {
-    const { result, rerender } = renderHook(
-      ({ value }) => useDebounce(value, { delay: 500 }),
-      { initialProps: { value: 'initial' } }
-    );
-
-    rerender({ value: 'updated' });
+  it('should reset to initial value', () => {
+    const { result } = renderHook(() => useCounter({ initialValue: 0 }));
 
     act(() => {
-      result.current.flush();
+      result.current.increment();
+      result.current.increment();
+      result.current.reset();
     });
 
-    // Value should be updated immediately
-    expect(result.current.debouncedValue).toBe('updated');
-    expect(result.current.isPending).toBe(false);
+    expect(result.current.count).toBe(0);
   });
 
-  it('supports leading option', () => {
-    const { result, rerender } = renderHook(
-      ({ value }) => useDebounce(value, { delay: 500, leading: true }),
-      { initialProps: { value: 'initial' } }
-    );
-
-    // With leading: true, first value is applied immediately
-    expect(result.current.debouncedValue).toBe('initial');
-
-    rerender({ value: 'updated' });
-
-    // Update should still be debounced
-    expect(result.current.debouncedValue).toBe('initial');
+  it('should respect max value', () => {
+    const { result } = renderHook(() => useCounter({ initialValue: 9, max: 10 }));
 
     act(() => {
-      vi.advanceTimersByTime(500);
+      result.current.increment();
+      result.current.increment(); // Ne doit pas dépasser le max
     });
 
-    expect(result.current.debouncedValue).toBe('updated');
-  });
-});
-
-// Test for useFetch
-describe('useFetch', () => {
-  beforeEach(() => {
-    global.fetch = vi.fn();
+    expect(result.current.count).toBe(10);
   });
 
-  afterEach(() => {
-    vi.resetAllMocks();
-  });
+  it('should respect min value', () => {
+    const { result } = renderHook(() => useCounter({ initialValue: 1, min: 0 }));
 
-  it('fetches data successfully', async () => {
-    const mockData = { id: 1, name: 'Test' };
-    (global.fetch as Mock).mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve(mockData),
+    act(() => {
+      result.current.decrement();
+      result.current.decrement(); // Ne doit pas descendre sous le min
     });
 
-    const { result } = renderHook(() =>
-      useFetch<typeof mockData>('https://api.example.com/data')
-    );
-
-    expect(result.current.isLoading).toBe(true);
-
-    await waitFor(() => {
-      expect(result.current.isLoading).toBe(false);
-    });
-
-    expect(result.current.data).toEqual(mockData);
-    expect(result.current.isSuccess).toBe(true);
-    expect(result.current.isError).toBe(false);
-  });
-
-  it('handles fetch error', async () => {
-    (global.fetch as Mock).mockRejectedValue(new Error('Network error'));
-
-    const { result } = renderHook(() =>
-      useFetch('https://api.example.com/data')
-    );
-
-    await waitFor(() => {
-      expect(result.current.isLoading).toBe(false);
-    });
-
-    expect(result.current.isError).toBe(true);
-    expect(result.current.error?.message).toBe('Network error');
-  });
-
-  it('does not fetch when enabled is false', () => {
-    const { result } = renderHook(() =>
-      useFetch('https://api.example.com/data', { enabled: false })
-    );
-
-    expect(global.fetch).not.toHaveBeenCalled();
-    expect(result.current.isLoading).toBe(false);
+    expect(result.current.count).toBe(0);
   });
 });
 ```
 
-### Étape 5 : Export
+## Patterns de hooks
+
+### Composition
 
 ```typescript
-// src/hooks/index.ts
-export { useDebounce } from './useDebounce';
-export type { UseDebounceOptions, UseDebounceReturn } from './useDebounce';
+// useAuth.ts
+export const useAuth = () => {
+  const user = useUser();
+  const permissions = usePermissions(user?.id);
+  const logout = useLogout();
 
-export { useLocalStorage } from './useLocalStorage';
-export type { UseLocalStorageOptions, UseLocalStorageReturn } from './useLocalStorage';
-
-export { useFetch } from './useFetch';
-export type { UseFetchOptions, UseFetchReturn } from './useFetch';
-
-export {
-  useMediaQuery,
-  useIsMobile,
-  useIsTablet,
-  useIsDesktop,
-  usePrefersDarkMode,
-  usePrefersReducedMotion,
-} from './useMediaQuery';
+  return {
+    user,
+    permissions,
+    logout,
+    isAuthenticated: !!user
+  };
+};
 ```
 
-### Résumé
+### Injection de dépendances
 
+```typescript
+// useRepository.ts
+export const useUserRepository = () => {
+  const apiClient = useApiClient();
+
+  return useMemo(
+    () => createUserRepository(apiClient),
+    [apiClient]
+  );
+};
 ```
-══════════════════════════════════════════════════════════════
-✅ HOOK GÉNÉRÉ - {hookName}
-══════════════════════════════════════════════════════════════
 
-📁 Fichiers créés :
-- src/hooks/{hookName}/index.ts
-- src/hooks/{hookName}/{hookName}.ts
-- src/hooks/{hookName}/{hookName}.types.ts
-- src/hooks/{hookName}/{hookName}.test.ts
+### Gestionnaires d'événements
 
-📝 Features :
-- TypeScript strict avec types exportés
-- Options configurables
-- Tests complets avec mocks
-- SSR compatible (typeof window check)
-- Cleanup automatique
+```typescript
+// useClickOutside.ts
+export const useClickOutside = (
+  ref: RefObject<HTMLElement>,
+  handler: () => void
+) => {
+  useEffect(() => {
+    const listener = (event: MouseEvent | TouchEvent) => {
+      if (!ref.current || ref.current.contains(event.target as Node)) {
+        return;
+      }
+      handler();
+    };
 
-🔧 Commandes :
-# Lancer les tests
-npm test {hookName}
+    document.addEventListener('mousedown', listener);
+    document.addEventListener('touchstart', listener);
 
-# Usage
-import { {hookName} } from '@/hooks';
-
-const result = {hookName}(value, options);
+    return () => {
+      document.removeEventListener('mousedown', listener);
+      document.removeEventListener('touchstart', listener);
+    };
+  }, [ref, handler]);
+};
 ```
+
+## Script générateur
+
+```typescript
+// scripts/generate-hook.ts
+import fs from 'fs/promises';
+import path from 'path';
+
+async function generateHook(name: string, hookPath = 'src/hooks') {
+  const fileName = name.startsWith('use') ? name : `use${name}`;
+  const dir = path.join(hookPath);
+
+  await fs.mkdir(dir, { recursive: true });
+
+  // Générer le fichier du hook
+  await fs.writeFile(
+    path.join(dir, `${fileName}.ts`),
+    getHookTemplate(fileName)
+  );
+
+  // Générer le fichier de test
+  await fs.writeFile(
+    path.join(dir, `${fileName}.test.ts`),
+    getTestTemplate(fileName)
+  );
+
+  console.log(`✅ Hook ${fileName} created at ${dir}`);
+}
+
+// Exécution
+const [,, name] = process.argv;
+generateHook(name);
+```
+
+## Bonnes pratiques
+
+1. **Nommage** : toujours commencer par le préfixe `use`
+2. **Responsabilité unique** : un hook, un objectif
+3. **Dépendances** : lister toutes les dépendances dans useEffect/useCallback
+4. **TypeScript** : typer strictement les valeurs de retour et les paramètres
+5. **Documentation** : commentaires JSDoc avec exemples
+6. **Tests** : tester tous les cas d'usage et les cas limites
+7. **Mémoïsation** : utiliser useMemo/useCallback à bon escient
+8. **Gestion des erreurs** : gérer les erreurs proprement
+
+## Ressources
+
+- [Documentation des hooks React](https://react.dev/reference/react)
+- [Guide des hooks personnalisés](https://react.dev/learn/reusing-logic-with-custom-hooks)
+- [Testing Library Hooks](https://react-hooks-testing-library.com/)
+- [usehooks.com](https://usehooks.com/)

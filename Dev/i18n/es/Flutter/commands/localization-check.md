@@ -1,19 +1,19 @@
 ---
-description: Verificación de Traducciones
+description: Verificación de traducciones
 argument-hint: [arguments]
 ---
 
 # Verificación de Traducciones
 
-Tu es un développeur Flutter senior. Tu dois vérifier la complétude et la cohérence des traductions (i18n) du projet.
+Eres un desarrollador Flutter senior. Debes verificar la completitud y la coherencia de las traducciones (i18n) del proyecto.
 
 ## Argumentos
 $ARGUMENTS
 
-Arguments :
-- (Optionnel) Langue à vérifier (ex: `fr`, `en`, `all`)
+Argumentos:
+- (Opcional) Idioma a verificar (p. ej.: `fr`, `en`, `all`)
 
-Exemple : `/bear-flutter:localization-check all`
+Ejemplo: `/bear-flutter:localization-check all`
 
 ## Modo Plan
 
@@ -21,7 +21,7 @@ Exemple : `/bear-flutter:localization-check all`
 
 ## MISIÓN
 
-### Étape 1 : Identifier la Configuration i18n
+### Paso 1: Identificar la configuración i18n
 
 ```yaml
 # pubspec.yaml
@@ -40,20 +40,20 @@ output-localization-file: app_localizations.dart
 output-class: AppLocalizations
 ```
 
-### Étape 2 : Analyser les Fichiers ARB
+### Paso 2: Analizar los archivos ARB
 
 ```bash
-# Lister les fichiers de traduction
+# Listar los archivos de traducción
 ls -la lib/l10n/
 
-# Générer les fichiers Dart
+# Generar los archivos Dart
 flutter gen-l10n
 ```
 
-### Étape 3 : Vérifier les Clés
+### Paso 3: Verificar las claves
 
 ```dart
-// Script de vérification (à exécuter manuellement ou via test)
+// Script de verificación (ejecutar manualmente o mediante un test)
 import 'dart:convert';
 import 'dart:io';
 
@@ -71,7 +71,7 @@ void main() {
     translations[lang] = content;
   }
 
-  // Trouver la langue de référence (template)
+  // Encontrar el idioma de referencia (template)
   final reference = translations['en']!;
   final referenceKeys = reference.keys
       .where((k) => !k.startsWith('@'))
@@ -107,30 +107,30 @@ void main() {
 }
 ```
 
-### Étape 4 : Vérifier l'Utilisation
+### Paso 4: Verificar el uso
 
 ```bash
-# Rechercher les clés hardcodées
+# Buscar las cadenas hardcodeadas
 grep -rn "Text('" lib/ --include="*.dart" | grep -v "AppLocalizations"
 grep -rn 'Text("' lib/ --include="*.dart" | grep -v "AppLocalizations"
 
-# Rechercher les usages corrects
+# Buscar los usos correctos
 grep -rn "AppLocalizations.of(context)" lib/ --include="*.dart"
-grep -rn "context.l10n" lib/ --include="*.dart"  # Si extension
+grep -rn "context.l10n" lib/ --include="*.dart"  # Si hay extensión
 ```
 
-### Étape 5 : Générer le Rapport
+### Paso 5: Generar el informe
 
 ```
 ══════════════════════════════════════════════════════════════
-🌍 RAPPORT LOCALISATION
+🌍 INFORME DE LOCALIZACIÓN
 ══════════════════════════════════════════════════════════════
 
 ──────────────────────────────────────────────────────────────
-📊 RÉSUMÉ
+📊 RESUMEN
 ──────────────────────────────────────────────────────────────
 
-| Langue | Clés | Complétude | Status |
+| Idioma | Claves | Completitud | Estado |
 |--------|------|------------|--------|
 | en (ref) | 145 | 100% | ✅ |
 | fr | 142 | 98% | ⚠️ |
@@ -139,58 +139,58 @@ grep -rn "context.l10n" lib/ --include="*.dart"  # Si extension
 | ja | 120 | 83% | ❌ |
 
 ──────────────────────────────────────────────────────────────
-❌ CLÉS MANQUANTES
+❌ CLAVES FALTANTES
 ──────────────────────────────────────────────────────────────
 
-### fr (3 clés manquantes)
+### fr (3 claves faltantes)
 
-| Clé | Valeur EN | Priorité |
+| Clave | Valor EN | Prioridad |
 |-----|-----------|----------|
-| `orderCancelled` | "Order cancelled" | Haute |
-| `paymentFailed` | "Payment failed" | Haute |
-| `retryButton` | "Retry" | Moyenne |
+| `orderCancelled` | "Order cancelled" | Alta |
+| `paymentFailed` | "Payment failed" | Alta |
+| `retryButton` | "Retry" | Media |
 
-### de (15 clés manquantes)
+### de (15 claves faltantes)
 
-| Clé | Valeur EN | Priorité |
+| Clave | Valor EN | Prioridad |
 |-----|-----------|----------|
-| `settingsTitle` | "Settings" | Haute |
-| `profileSection` | "Profile" | Moyenne |
+| `settingsTitle` | "Settings" | Alta |
+| `profileSection` | "Profile" | Media |
 | ... | ... | ... |
 
-### ja (25 clés manquantes)
+### ja (25 claves faltantes)
 
-[Liste complète dans le fichier report_ja.md]
+[Lista completa en el archivo report_ja.md]
 
 ──────────────────────────────────────────────────────────────
-⚠️ CLÉS NON UTILISÉES
+⚠️ CLAVES NO UTILIZADAS
 ──────────────────────────────────────────────────────────────
 
-Les clés suivantes sont définies mais non utilisées dans le code :
+Las siguientes claves están definidas pero no se usan en el código:
 
-| Clé | Langues | Action |
+| Clave | Idiomas | Acción |
 |-----|---------|--------|
-| `oldFeatureTitle` | en, fr, de | Supprimer ? |
-| `deprecatedMessage` | en, fr | Supprimer ? |
-| `testKey` | en | Supprimer |
+| `oldFeatureTitle` | en, fr, de | ¿Eliminar? |
+| `deprecatedMessage` | en, fr | ¿Eliminar? |
+| `testKey` | en | Eliminar |
 
 ──────────────────────────────────────────────────────────────
-🔍 TEXTES HARDCODÉS
+🔍 TEXTOS HARDCODEADOS
 ──────────────────────────────────────────────────────────────
 
-Fichiers avec textes potentiellement non traduits :
+Archivos con textos potencialmente sin traducir:
 
-| Fichier | Ligne | Texte |
+| Archivo | Línea | Texto |
 |---------|-------|-------|
 | lib/screens/home.dart | 45 | `Text('Welcome')` |
 | lib/widgets/header.dart | 23 | `Text("Loading...")` |
 | lib/screens/error.dart | 12 | `Text('An error occurred')` |
 
 ──────────────────────────────────────────────────────────────
-📝 BONNES PRATIQUES
+📝 BUENAS PRÁCTICAS
 ──────────────────────────────────────────────────────────────
 
-### Extension Recommandée
+### Extensión recomendada
 
 ```dart
 // lib/core/extensions/l10n_extension.dart
@@ -205,7 +205,7 @@ extension L10nExtension on BuildContext {
 Text(context.l10n.welcomeMessage)
 ```
 
-### Format des Clés
+### Formato de las claves
 
 ```json
 // app_en.arb
@@ -236,25 +236,25 @@ Text(context.l10n.welcomeMessage)
 🔧 COMMANDES
 ──────────────────────────────────────────────────────────────
 
-# Générer les fichiers de localisation
+# Generar los archivos de localización
 flutter gen-l10n
 
-# gen-l10n signale aussi les erreurs de syntaxe ARB
-# Lister les traductions manquantes : ajouter dans l10n.yaml
+# gen-l10n también señala los errores de sintaxis ARB
+# Listar las traducciones faltantes: añadir en l10n.yaml
 #   untranslated-messages-file: untranslated.json
 
 ──────────────────────────────────────────────────────────────
-🎯 ACTIONS PRIORITAIRES
+🎯 ACCIONES PRIORITARIAS
 ──────────────────────────────────────────────────────────────
 
-1. [ ] Traduire 3 clés manquantes en français (critique)
-2. [ ] Traduire 15 clés manquantes en allemand
-3. [ ] Supprimer 3 clés non utilisées
-4. [ ] Convertir 3 textes hardcodés en clés i18n
-5. [ ] Mettre à jour les traductions japonaises (25 clés)
+1. [ ] Traducir 3 claves faltantes al francés (crítico)
+2. [ ] Traducir 15 claves faltantes al alemán
+3. [ ] Eliminar 3 claves no utilizadas
+4. [ ] Convertir 3 textos hardcodeados en claves i18n
+5. [ ] Actualizar las traducciones japonesas (25 claves)
 ```
 
-### Étape 6 : Template ARB
+### Paso 6: Plantilla ARB
 
 ```json
 // lib/l10n/app_en.arb

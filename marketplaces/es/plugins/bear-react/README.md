@@ -11,16 +11,16 @@ Inside Claude Code:
 /plugin install bear-react@bear-craft
 ```
 
-Requires Claude Code 2.1.353 or later. Version 11.3.1.
+Requires Claude Code 2.1.352 or later. Version 11.3.1.
 
 ## Commands
 
-- `/bear-react:accessibility-check` — Comando: Verificación de Accesibilidad
-- `/bear-react:bundle-analyze` — Comando: Analizar Bundle
+- `/bear-react:accessibility-check` — Auditoría de accesibilidad
+- `/bear-react:bundle-analyze` — Análisis del tamaño del bundle
 - `/bear-react:check` — Auditoría React por eje: architecture, code-quality, security, testing o all (puntuado)
-- `/bear-react:generate-component` — Generar Componente
-- `/bear-react:generate-hook` — Generar Hook Personalizado
-- `/bear-react:storybook-story` — Generar Historia de Storybook
+- `/bear-react:generate-component` — Generar un componente React
+- `/bear-react:generate-hook` — Generar un hook personalizado
+- `/bear-react:storybook-story` — Generar una story de Storybook
 
 ## Agents
 

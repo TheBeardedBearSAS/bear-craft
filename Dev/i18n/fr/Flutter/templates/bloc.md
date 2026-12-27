@@ -1,4 +1,4 @@
-# BLoC Template
+# Template BLoC
 
 ## Event
 

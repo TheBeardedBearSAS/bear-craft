@@ -107,11 +107,11 @@ eas login
 # Configurar
 eas build:configure
 
-# Build iOS
+# Gerar build iOS
 eas build --platform ios
 eas build --platform ios --profile preview
 
-# Build Android
+# Gerar build Android
 eas build --platform android
 eas build --platform android --profile preview
 
@@ -384,7 +384,7 @@ npx expo install expo-camera@latest
 
 ---
 
-## Checklist Tooling
+## Checklist de ferramentas
 
 - [ ] Node.js >= 22.13 instalado
 - [ ] Expo CLI instalado

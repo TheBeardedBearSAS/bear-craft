@@ -1,8 +1,8 @@
-# Code Quality Tools
+# Werkzeuge für Codequalität
 
-## ESLint - JavaScript/TypeScript Linting
+## ESLint - Linting für JavaScript/TypeScript
 
-### Complete Installation
+### Vollständige Installation
 
 ```bash
 npm install -D eslint @eslint/js typescript@~6.0 typescript-eslint
@@ -82,7 +82,7 @@ export default defineConfig(
 );
 ```
 
-## Prettier - Code Formatting
+## Prettier - Code-Formatierung
 
 ### Installation
 
@@ -90,7 +90,7 @@ export default defineConfig(
 npm install -D prettier prettier-plugin-tailwindcss
 ```
 
-### .prettierrc Configuration
+### Konfiguration .prettierrc
 
 ```json
 {
@@ -128,14 +128,14 @@ yarn.lock
 public
 ```
 
-## TypeScript Strict Configuration
+## Strikte TypeScript-Konfiguration
 
 ### tsconfig.json
 
 ```json
 {
   "compilerOptions": {
-    // ========== Strict Type-Checking ==========
+    // ========== Strikte Typprüfung ==========
     "strict": true,
     "noImplicitAny": true,
     "strictNullChecks": true,
@@ -145,7 +145,7 @@ public
     "noImplicitThis": true,
     "alwaysStrict": true,
 
-    // ========== Additional Checks ==========
+    // ========== Zusätzliche Prüfungen ==========
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
@@ -156,7 +156,7 @@ public
     "allowUnusedLabels": false,
     "allowUnreachableCode": false,
 
-    // ========== Module Resolution ==========
+    // ========== Modulauflösung ==========
     "target": "ES2020",
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
@@ -175,7 +175,7 @@ public
     "noEmit": true,
     "jsx": "react-jsx",
 
-    // ========== Interop Constraints ==========
+    // ========== Interop-Vorgaben ==========
     "allowSyntheticDefaultImports": true,
     "verbatimModuleSyntax": false,
 
@@ -210,20 +210,20 @@ npm install -D husky lint-staged
 npx husky init
 ```
 
-### .husky/pre-commit Configuration
+### Konfiguration .husky/pre-commit
 
 ```bash
 npx lint-staged
 ```
 
-### .husky/pre-push Configuration
+### Konfiguration .husky/pre-push
 
 ```bash
 npm run type-check
 npm run test:run
 ```
 
-### .husky/commit-msg Configuration
+### Konfiguration .husky/commit-msg
 
 ```bash
 npx --no -- commitlint --edit "$1"
@@ -231,14 +231,14 @@ npx --no -- commitlint --edit "$1"
 
 ## Lint-Staged
 
-### .lintstagedrc.cjs Configuration
+### Konfiguration .lintstagedrc.cjs
 
 ```javascript
 module.exports = {
   '*.{ts,tsx}': [
     'eslint --fix',
     'prettier --write',
-    () => 'tsc --noEmit' // Type check
+    () => 'tsc --noEmit' // Typprüfung
   ],
   '*.{json,css,md}': ['prettier --write'],
   '*.{test,spec}.{ts,tsx}': ['vitest run --related']
@@ -253,7 +253,7 @@ module.exports = {
 npm install -D @commitlint/cli @commitlint/config-conventional
 ```
 
-### commitlint.config.cjs Configuration
+### Konfiguration commitlint.config.cjs
 
 ```javascript
 module.exports = {
@@ -263,17 +263,17 @@ module.exports = {
       2,
       'always',
       [
-        'feat', // New feature
-        'fix', // Bug fix
+        'feat', // Neue Funktion
+        'fix', // Fehlerbehebung
         'docs', // Documentation
-        'style', // Formatting, missing semi colons, etc
-        'refactor', // Code refactoring
-        'perf', // Performance improvement
-        'test', // Adding tests
-        'build', // Build changes
-        'ci', // CI changes
-        'chore', // Other changes
-        'revert' // Revert previous commit
+        'style', // Formatierung, fehlende Semikolons usw.
+        'refactor', // Code-Refactoring
+        'perf', // Performance-Verbesserung
+        'test', // Tests hinzufügen
+        'build', // Build-Änderungen
+        'ci', // CI-Änderungen
+        'chore', // Sonstige Änderungen
+        'revert' // Vorherigen Commit zurücknehmen
       ]
     ],
     'type-case': [2, 'always', 'lower-case'],
@@ -288,7 +288,7 @@ module.exports = {
 };
 ```
 
-### Valid Commit Examples
+### Beispiele für gültige Commits
 
 ```bash
 feat: add user authentication
@@ -309,15 +309,15 @@ revert: revert "feat: add user authentication"
 
 ## SonarQube / SonarLint
 
-### sonar-project.properties Configuration
+### Konfiguration sonar-project.properties
 
 ```properties
-# Project Information
+# Projektinformationen
 sonar.projectKey=my-react-app
 sonar.projectName=My React App
 sonar.projectVersion=1.0
 
-# Source Code
+# Quellcode
 sonar.sources=src
 sonar.tests=src
 sonar.test.inclusions=**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx
@@ -326,22 +326,22 @@ sonar.exclusions=**/node_modules/**,**/dist/**,**/build/**,**/coverage/**
 # TypeScript
 sonar.typescript.lcov.reportPaths=coverage/lcov.info
 
-# Code Coverage
+# Testabdeckung
 sonar.coverage.exclusions=**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx,**/*.config.ts,**/test/**
 
-# Code Duplication
+# Code-Duplikate
 sonar.cpd.exclusions=**/*.test.ts,**/*.test.tsx
 
 # Encoding
 sonar.sourceEncoding=UTF-8
 ```
 
-## EditorConfig - Consistency Across IDEs
+## EditorConfig - Einheitlichkeit über alle IDEs
 
 ### .editorconfig
 
 ```ini
-# EditorConfig is awesome: https://EditorConfig.org
+# EditorConfig ist großartig: https://EditorConfig.org
 
 root = true
 
@@ -363,7 +363,7 @@ trim_trailing_whitespace = false
 indent_style = tab
 ```
 
-## VS Code Configuration
+## VS-Code-Konfiguration
 
 ### .vscode/settings.json
 
@@ -418,7 +418,7 @@ indent_style = tab
     "**/pnpm-lock.yaml": true
   },
 
-  // ========== Specific extensions ==========
+  // ========== Spezifische Erweiterungen ==========
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
@@ -455,7 +455,7 @@ indent_style = tab
 }
 ```
 
-## Package.json Scripts
+## Skripte der package.json
 
 ```json
 {
@@ -485,7 +485,7 @@ indent_style = tab
 }
 ```
 
-## CI/CD Pipeline - GitHub Actions
+## CI/CD-Pipeline - GitHub Actions
 
 ### .github/workflows/ci.yml
 
@@ -546,49 +546,49 @@ jobs:
         run: pnpm run test:e2e
 ```
 
-## Quality Checklist
+## Qualitäts-Checkliste
 
-### Before Each Commit
+### Vor jedem Commit
 
-- [ ] Code formatted with Prettier
-- [ ] No ESLint errors
-- [ ] No TypeScript errors
-- [ ] Tests pass
-- [ ] Commit message follows Conventional Commits
+- [ ] Code mit Prettier formatiert
+- [ ] Keine ESLint-Fehler
+- [ ] Keine TypeScript-Fehler
+- [ ] Tests laufen durch
+- [ ] Commit-Nachricht folgt Conventional Commits
 
-### Before Each Push
+### Vor jedem Push
 
-- [ ] All tests pass
-- [ ] Sufficient coverage
-- [ ] Build succeeds
-- [ ] No ESLint warnings
+- [ ] Alle Tests laufen durch
+- [ ] Ausreichende Abdeckung
+- [ ] Build erfolgreich
+- [ ] Keine ESLint-Warnungen
 
-### Before Merge Pull Request
+### Vor dem Mergen des Pull Requests
 
-- [ ] Code reviewed
-- [ ] E2E tests pass
-- [ ] Documentation updated
-- [ ] No dead code
-- [ ] Performance verified
+- [ ] Code-Review durchgeführt
+- [ ] E2E-Tests laufen durch
+- [ ] Dokumentation aktualisiert
+- [ ] Kein toter Code
+- [ ] Performance überprüft
 
-## Quality Metrics
+## Qualitätsmetriken
 
 ### Goals
 
-- **Test Coverage**: > 80%
-- **TypeScript Strict**: 100%
-- **ESLint Warnings**: 0
-- **Build Size**: < 500kb (initial)
+- **Testabdeckung**: > 80 %
+- **TypeScript Strict**: 100 %
+- **ESLint-Warnungen**: 0
+- **Build-Größe**: < 500kb (initial)
 - **Performance**: Lighthouse > 90
 
 ## Conclusion
 
-Quality tools enable:
+Qualitätswerkzeuge ermöglichen:
 
-1. ✅ **Consistency**: Uniform code across the team
-2. ✅ **Quality**: Early error detection
-3. ✅ **Maintainability**: Easy-to-maintain code
-4. ✅ **Productivity**: Automation of repetitive tasks
-5. ✅ **Confidence**: Deploy with confidence
+1. ✅ **Konsistenz**: Einheitlicher Code im ganzen Team
+2. ✅ **Qualität**: Frühe Fehlererkennung
+3. ✅ **Wartbarkeit**: Leicht zu wartender Code
+4. ✅ **Produktivität**: Automatisierung wiederkehrender Aufgaben
+5. ✅ **Sicherheit**: Mit gutem Gefühl deployen
 
-**Golden rule**: Code quality must be automated and non-negotiable.
+**Goldene Regel**: Codequalität muss automatisiert und nicht verhandelbar sein.

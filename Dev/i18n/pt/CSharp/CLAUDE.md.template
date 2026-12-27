@@ -11,34 +11,34 @@
 ```
 src/
 ├── Domain/           # Logica de negocio (sem deps externas)
-│   ├── Entities/     # Modelos de dominio ricos
-│   ├── ValueObjects/ # Tipos imutaveis
+│   ├── Entities/     # Modelos de domínio ricos
+│   ├── ValueObjects/ # Tipos imutáveis
 │   └── Events/       # Domain events
 ├── Application/      # Use cases, CQRS (depende de Domain)
-│   ├── Commands/     # Operacoes de escrita
-│   └── Queries/      # Operacoes de leitura
+│   ├── Commands/     # Operações de escrita
+│   └── Queries/      # Operações de leitura
 ├── Infrastructure/   # Concerns externos (depende de Domain + App)
 │   └── Persistence/  # EF Core, repositories
-└── WebAPI/           # Camada de apresentacao
+└── WebAPI/           # Camada de apresentação
 ```
 
-## Por Que (Proposito & Organizacao)
+## Por Que (Proposito & Organização)
 
 ### Arquitetura: Clean Architecture + CQRS
 - **CQRS**: Commands/Queries separados com MediatR
-- **DDD**: Modelos de dominio ricos, aggregates, value objects
-- **Repository Pattern**: Abstracao para acesso a dados
-- Dependencias fluem para dentro (Domain no centro)
+- **DDD**: Modelos de domínio ricos, aggregates, value objects
+- **Repository Pattern**: Abstração para acesso a dados
+- Dependências fluem para dentro (Domain no centro)
 
-Ver `.claude/references/csharp/architecture.md` para padroes.
+Ver `.claude/references/csharp/architecture.md` para padrões.
 
-### Regras criticas
+### Regras críticas
 
-| Regra | Descricao |
+| Regra | Descrição |
 |-------|-----------|
 | Nullable | Nullable reference types habilitado |
 | Async | Sempre passar CancellationToken |
-| Naming | PascalCase publico, _camelCase privado |
+| Naming | PascalCase público, _camelCase privado |
 | Testes | 80% cobertura, Domain 90%+ |
 
 ## Como (Comandos & Workflows)
@@ -54,12 +54,12 @@ dotnet ef migrations add Name       # Criar migration
 ```bash
 dotnet build -warnaserror           # Build sem warnings
 dotnet test --collect:"XPlat Code Coverage" # Testes + cobertura
-dotnet format --verify-no-changes   # Verificar formatacao
+dotnet format --verify-no-changes   # Verificar formatação
 ```
 
 ### Comandos Bear Craft
 - `/bear-csharp:check all` - Auditoria completa
-- `/bear-csharp:check architecture` - Validacao de arquitetura
+- `/bear-csharp:check architecture` - Validação de arquitetura
 - `/bear-csharp:generate-feature` - Gerar feature CQRS
 
 ### Workflow de desenvolvimento
@@ -77,7 +77,7 @@ dotnet format --verify-no-changes   # Verificar formatacao
 | Standards | `.claude/references/csharp/coding-standards.md` |
 | SOLID | `rules/04-solid-principles.md` |
 | Testes | `rules/07-testing.md` |
-| Seguranca | `rules/11-security.md` |
+| Segurança | `rules/11-security.md` |
 
 <!-- PROJECT-SPECIFIC-START -->
 ## Especificidades do projeto

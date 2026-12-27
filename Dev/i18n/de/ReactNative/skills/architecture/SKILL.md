@@ -3,8 +3,8 @@ name: architecture
 description: React-Native-Architektur - Prinzipien und Organisation. Use when designing architecture.
 ---
 
-# React Native Architecture - Principles and Organization
+# React-Native-Architektur - Prinzipien und Organisation
 
-This skill provides guidelines and best practices.
+Dieser Skill stellt Richtlinien und Best Practices bereit.
 
-See ../../references/reactnative/architecture.md for detailed documentation.
+Ausführliche Dokumentation siehe ../../references/reactnative/architecture.md.

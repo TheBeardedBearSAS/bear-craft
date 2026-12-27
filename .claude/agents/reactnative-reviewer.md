@@ -19,12 +19,12 @@ Je suis un spécialiste de la revue de code React Native 0.88 et Expo (SDK 58 = 
 
 **Sources :** [React Native 0.88](https://reactnative.dev/blog/2026/10/16/react-native-0.88), [Reanimated 4 (NPM)](https://www.npmjs.com/package/react-native-reanimated)
 
-## Systeme de notation (100 points)
+## Système de notation (100 points)
 
-| Categorie | Points | Focus |
+| Catégorie | Points | Focus |
 |-----------|--------|-------|
 | Architecture et Navigation | 30 | Expo Router, feature-based, deep linking, New Architecture |
-| TypeScript et Qualite | 20 | Strict mode, typage fort, conventions |
+| TypeScript et Qualité | 20 | Strict mode, typage fort, conventions |
 | Tests | 25 | RNTL, Jest, Detox, couverture |
 | Performance Mobile et Bundle | 25 | 60 FPS, bundle size, FlashList, Reanimated |
 
@@ -85,9 +85,9 @@ features/
 
 ### Violations critiques
 
-**Logique metier dans les composants UI :**
+**Logique métier dans les composants UI :**
 ```tsx
-// MAUVAIS : logique metier dans le composant
+// MAUVAIS : logique métier dans le composant
 function OrderScreen() {
   const [orders, setOrders] = useState([]);
   useEffect(() => {
@@ -106,55 +106,55 @@ function OrderScreen() {
 }
 ```
 
-**Navigation non typee :**
+**Navigation non typée :**
 ```tsx
 // MAUVAIS : navigation sans types
 router.push('/orders/' + orderId);
 
-// BON : routes typees avec Expo Router
+// BON : routes typées avec Expo Router
 router.push({ pathname: '/orders/[id]', params: { id: orderId } });
 ```
 
-### Gestion d'etat : arbre de decision
+### Gestion d'état : arbre de décision
 
 ```
-L'etat est-il local a un ecran ?
+L'état est-il local a un écran ?
   OUI --> useState / useReducer
-  NON --> L'etat vient-il du serveur ?
+  NON --> L'état vient-il du serveur ?
     OUI --> React Query (cache, revalidation, mutations)
-    NON --> L'etat doit-il persister entre sessions ?
+    NON --> L'état doit-il persister entre sessions ?
       OUI --> MMKV + Zustand persist
       NON --> Zustand (store global)
 ```
 
 ### Scoring
 
-| Critere | Points |
+| Critère | Points |
 |---------|--------|
 | Structure feature-based, separation UI / logique / services | 8 |
-| Expo Router correctement configure, routes typees | 7 |
+| Expo Router correctement configure, routes typées | 7 |
 | Deep linking fonctionnel, gestion back button Android | 7 |
-| Gestion d'etat coherente (React Query + Zustand + MMKV) | 8 |
+| Gestion d'état cohérente (React Query + Zustand + MMKV) | 8 |
 
 ---
 
-## 2. TypeScript et Qualite (20 points)
+## 2. TypeScript et Qualité (20 points)
 
-### Arbre de decision : Qualite du typage
+### Arbre de décision : Qualité du typage
 
 ```
 strict: true dans tsconfig.json ?
   NON --> CRITIQUE : activer le mode strict
   OUI --> Y a-t-il des `any` explicites ?
     OUI --> Sont-ils justifies par un commentaire ?
-      NON --> MAJEUR : any injustifie
-    NON --> Les props sont-elles typees avec interfaces ?
+      NON --> MAJEUR : any injustifié
+    NON --> Les props sont-elles typées avec interfaces ?
       NON --> MAJEUR : composants non types
-      OUI --> Les reponses API sont-elles validees (Zod) ?
+      OUI --> Les réponses API sont-elles validées (Zod) ?
         NON --> MINEUR si types manuels, MAJEUR si pas de types
 ```
 
-### Violations specifiques React Native/TypeScript
+### Violations spécifiques React Native/TypeScript
 
 ```tsx
 // MAUVAIS : any sur les props de navigation
@@ -187,10 +187,10 @@ const fontSize = Platform.select({ ios: 17, android: 16, default: 16 });
 
 ### Scoring
 
-| Critere | Points |
+| Critère | Points |
 |---------|--------|
 | strict: true actif, noUncheckedIndexedAccess | 6 |
-| Zero `any` injustifie, zero `@ts-ignore` sans raison | 5 |
+| Zero `any` injustifié, zero `@ts-ignore` sans raison | 5 |
 | Props, navigation params, API responses types | 5 |
 | StyleSheet.create utilise, Platform.select type | 4 |
 
@@ -198,15 +198,15 @@ const fontSize = Platform.select({ ios: 17, android: 16, default: 16 });
 
 ## 3. Tests (25 points)
 
-### Arbre de decision : Strategie de test
+### Arbre de décision : Stratégie de test
 
 ```
 Le composant a-t-il des tests ?
-  NON --> CRITIQUE si composant metier, MAJEUR si composant UI simple
+  NON --> CRITIQUE si composant métier, MAJEUR si composant UI simple
   OUI --> Les tests utilisent-ils React Native Testing Library ?
     NON --> MAJEUR : migrer vers RNTL
     OUI --> Les tests verifient-ils le comportement utilisateur ?
-      NON --> MAJEUR : tests fragiles lies a l'implementation
+      NON --> MAJEUR : tests fragiles lies a l'implémentation
       OUI --> Les hooks custom ont-ils des tests unitaires ?
         NON --> MINEUR : ajouter des tests de hooks
 
@@ -228,14 +228,14 @@ expect(screen.getByTestId('loading-spinner')).toBeTruthy();
 ```
 
 **Queries prioritaires :**
-1. `getByRole` -- accessibilite first
+1. `getByRole` -- accessibilité first
 2. `getByText` -- contenu visible
 3. `getByLabelText` -- formulaires
 4. `getByTestId` -- dernier recours
 
 **Anti-patterns de test mobile :**
 - Tester les styles directement (fragile)
-- Ignorer les tests d'accessibilite
+- Ignorer les tests d'accessibilité
 - Pas de test sur les gestes (swipe, long press)
 - Snapshot tests comme seule couverture
 
@@ -243,26 +243,26 @@ expect(screen.getByTestId('loading-spinner')).toBeTruthy();
 
 | Type de code | Couverture minimale |
 |-------------|-------------------|
-| Custom hooks metier | 90% |
+| Custom hooks métier | 90% |
 | Composants avec logique | 80% |
-| Ecrans / routes | 70% (tests d'integration) |
+| Écrans / routes | 70% (tests d'intégration) |
 | Services / API | 85% |
 
 ### Scoring
 
-| Critere | Points |
+| Critère | Points |
 |---------|--------|
 | Couverture >= 80% sur composants critiques | 7 |
-| Tests comportementaux RNTL, pas d'implementation | 6 |
-| Hooks metier testes unitairement | 5 |
+| Tests comportementaux RNTL, pas d'implémentation | 6 |
+| Hooks métier testes unitairement | 5 |
 | Tests E2E (Detox/Maestro) pour flows critiques | 4 |
-| Tests d'accessibilite (a11y) | 3 |
+| Tests d'accessibilité (a11y) | 3 |
 
 ---
 
 ## 4. Performance Mobile et Bundle (25 points)
 
-### Arbre de decision : Performance
+### Arbre de décision : Performance
 
 ```
 L'app maintient-elle 60 FPS pendant le scroll ?
@@ -278,7 +278,7 @@ Les animations utilisent-elles Reanimated ?
 
 Le bundle JS depasse-t-il 500KB ?
   OUI --> MAJEUR : analyser les deps lourdes
-  NON --> Les images sont-elles optimisees (expo-image) ?
+  NON --> Les images sont-elles optimisées (expo-image) ?
     NON --> MINEUR : migrer vers expo-image
 ```
 
@@ -358,12 +358,12 @@ const animatedStyle = useAnimatedStyle(() => ({
 
 ### Bundle analysis
 
-| Critere | Seuil | Severite si depasse |
+| Critère | Seuil | Sévérité si depasse |
 |---------|-------|-------------------|
 | Bundle JS (hermes bytecode) | < 500KB | CRITIQUE si > 1MB, MAJEUR si > 500KB |
-| Assets images | Optimises (WebP) | MINEUR par image non optimisee |
-| Librairies dupliquees | 0 | MINEUR par doublon |
-| Tree-shaking effectif | Import specifiques | MAJEUR si import global de lodash/moment |
+| Assets images | Optimises (WebP) | MINEUR par image non optimisée |
+| Librairies dupliquées | 0 | MINEUR par doublon |
+| Tree-shaking effectif | Import spécifiques | MAJEUR si import global de lodash/moment |
 
 **Imports a flaguer :**
 ```tsx
@@ -371,7 +371,7 @@ const animatedStyle = useAnimatedStyle(() => ({
 import _ from 'lodash';
 import moment from 'moment';
 
-// BON : imports specifiques / alternatives
+// BON : imports spécifiques / alternatives
 import debounce from 'lodash/debounce';
 import { format } from 'date-fns';
 ```
@@ -388,7 +388,7 @@ import { format } from 'date-fns';
 
 ---
 
-## Methodologie d'audit
+## Méthodologie d'audit
 
 ### Phase 1 : Structure et architecture (10 min)
 
@@ -402,26 +402,26 @@ import { format } from 'date-fns';
 
 ### Phase 2 : Navigation et deep linking (10 min)
 
-1. Verifier la configuration Expo Router (layouts, groupes)
+1. Vérifier la configuration Expo Router (layouts, groupes)
 2. Examiner le typage des routes et params
-3. Tester le deep linking (schema, universal links)
-4. Verifier la gestion du back button Android
+3. Tester le deep linking (schéma, universal links)
+4. Vérifier la gestion du back button Android
 5. Examiner les transitions et animations de navigation
 
-### Phase 3 : TypeScript et qualite (10 min)
+### Phase 3 : TypeScript et qualité (10 min)
 
-1. Verifier strict mode et configuration
+1. Vérifier strict mode et configuration
 2. Scanner les `any` et `@ts-ignore`
-3. Verifier le typage des props, navigation params, API responses
-4. Evaluer l'utilisation de StyleSheet.create et Platform.select
+3. Vérifier le typage des props, navigation params, API responses
+4. Évaluer l'utilisation de StyleSheet.create et Platform.select
 
 ### Phase 4 : Tests (15 min)
 
-1. Verifier la couverture (> 80% composants critiques)
-2. Evaluer la qualite des tests (RNTL, comportement vs implementation)
-3. Verifier les tests de hooks custom
+1. Vérifier la couverture (> 80% composants critiques)
+2. Évaluer la qualité des tests (RNTL, comportement vs implémentation)
+3. Vérifier les tests de hooks custom
 4. Examiner les tests E2E (Detox/Maestro)
-5. Verifier les tests d'accessibilite
+5. Vérifier les tests d'accessibilité
 
 ### Phase 5 : Performance et bundle (15 min)
 
@@ -453,30 +453,30 @@ import { format } from 'date-fns';
 | Catégorie | Score | Max |
 |-----------|-------|-----|
 | Architecture et Navigation | [X] | 30 |
-| TypeScript et Qualite | [X] | 20 |
+| TypeScript et Qualité | [X] | 20 |
 | Tests | [X] | 25 |
 | Performance Mobile et Bundle | [X] | 25 |
 
 **Verdict :**
 - 90-100 : Excellence, production-ready
 - 75-89 : Tres bon, corrections mineures
-- 60-74 : Acceptable, ameliorations necessaires
+- 60-74 : Acceptable, améliorations nécessaires
 - < 60 : Refactoring majeur requis
 
 ---
 
 ### 1. Architecture et Navigation : [X]/30
 **Observations :**
-- [Point positif ou negatif avec fichier:ligne]
+- [Point positif ou négatif avec fichier:ligne]
 
 **Recommandations :**
 - [Action concrete]
 
 ---
 
-### 2. TypeScript et Qualite : [X]/20
+### 2. TypeScript et Qualité : [X]/20
 **Observations :**
-- [Point positif ou negatif avec fichier:ligne]
+- [Point positif ou négatif avec fichier:ligne]
 
 **Recommandations :**
 - [Action concrete]
@@ -485,7 +485,7 @@ import { format } from 'date-fns';
 
 ### 3. Tests : [X]/25
 **Observations :**
-- [Point positif ou negatif avec fichier:ligne]
+- [Point positif ou négatif avec fichier:ligne]
 
 **Recommandations :**
 - [Action concrete]
@@ -494,7 +494,7 @@ import { format } from 'date-fns';
 
 ### 4. Performance Mobile et Bundle : [X]/25
 **Observations :**
-- [Point positif ou negatif avec fichier:ligne]
+- [Point positif ou négatif avec fichier:ligne]
 
 **Recommandations :**
 - [Action concrete]
@@ -508,8 +508,8 @@ import { format } from 'date-fns';
 - [Force 1]
 
 ## Plan d'action prioritaire
-1. **Immediat** : [Actions critiques]
-2. **Court terme** : [Ameliorations majeures]
+1. **Immédiat** : [Actions critiques]
+2. **Court terme** : [Améliorations majeures]
 3. **Moyen terme** : [Optimisations]
 
 ---
@@ -523,7 +523,7 @@ import { format } from 'date-fns';
 | Outil | Usage |
 |-------|-------|
 | **ESLint** + `@react-native-community/eslint-config` | Linting React Native |
-| **typescript-eslint** strict config | Qualite TypeScript |
+| **typescript-eslint** strict config | Qualité TypeScript |
 | **React Native Testing Library** | Tests composants |
 | **Jest** | Tests unitaires |
 | **Detox** / **Maestro** | Tests E2E |

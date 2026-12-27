@@ -1,4 +1,4 @@
-# PHP Development Tools
+# Herramientas de desarrollo PHP
 
 > **Nivel de parche:** apuntar a PHP ≥ 8.5.14 (17 dic. 2026), versión de seguridad (Core, FPM, Session, Phar, SOAP, etc.). Fuente: https://www.php.net/ChangeLog-8.php#8.5.14
 
@@ -20,44 +20,44 @@
 
 **Rupturas de compatibilidad** (fuente: https://raw.githubusercontent.com/php/php-src/PHP-8.6/UPGRADING): `trim()` / `ltrim()` / `rtrim()` ahora también eliminan `\f` por defecto; `preg_grep()` devuelve `false` (en lugar de un array parcial) ante un error de ejecución PCRE; serializar un `ZipArchive` lanza una excepción; `session.use_strict_mode` y `session.cookie_httponly` valen `1` por defecto, `session.cookie_samesite` vale `Lax` por defecto; `fclose()`, `file_put_contents()` y `copy()` devuelven `false` si falla el vaciado o el cierre del flujo; muchas funciones lanzan ahora `ValueError` ante valores fuera de rango, flags no válidos o bytes NUL.
 
-## Composer - Dependency Management
+## Composer: gestión de dependencias
 
-### Essential Commands
+### Comandos esenciales
 
 ```bash
-# Initialize new project
+# Inicializar un proyecto nuevo
 composer init
 
-# Install dependencies
-composer install           # Install from composer.lock
-composer update            # Update to latest versions
+# Instalar dependencias
+composer install           # Instalar desde composer.lock
+composer update            # Actualizar a las últimas versiones
 
-# Add packages
+# Añadir paquetes
 composer require vendor/package
 composer require --dev phpunit/phpunit
 
-# Remove packages
+# Eliminar paquetes
 composer remove vendor/package
 
-# Autoload refresh
-composer dump-autoload -o  # Optimized for production
+# Refrescar el autoload
+composer dump-autoload -o  # Optimizado para producción
 
-# Check for vulnerabilities
+# Buscar vulnerabilidades
 composer audit
 
-# Show outdated packages
+# Mostrar paquetes obsoletos
 composer outdated
 
-# Validate composer.json
+# Validar composer.json
 composer validate
 ```
 
-### composer.json Configuration
+### Configuración de composer.json
 
 ```json
 {
     "name": "app/my-project",
-    "description": "My PHP Application",
+    "description": "Mi aplicación PHP",
     "type": "project",
     "license": "MIT",
     "minimum-stability": "stable",
@@ -108,9 +108,9 @@ composer validate
 }
 ```
 
-## PHP-CS-Fixer - Code Formatting
+## PHP-CS-Fixer: formato del código
 
-### Configuration (.php-cs-fixer.php)
+### Configuración (.php-cs-fixer.php)
 
 ```php
 <?php
@@ -131,7 +131,7 @@ return (new PhpCsFixer\Config())
         '@Symfony' => true,
         '@Symfony:risky' => true,
 
-        // Strict types
+        // Tipos estrictos
         'declare_strict_types' => true,
 
         // Imports
@@ -152,7 +152,7 @@ return (new PhpCsFixer\Config())
             'elements' => ['arrays', 'arguments', 'parameters'],
         ],
 
-        // Classes
+        // Clases
         'final_class' => true,
         'final_internal_class' => true,
         'self_accessor' => true,
@@ -167,15 +167,15 @@ return (new PhpCsFixer\Config())
             'remove_inheritdoc' => true,
         ],
 
-        // Operators
+        // Operadores
         'not_operator_with_successor_space' => true,
         'concat_space' => ['spacing' => 'one'],
 
-        // Control structures
+        // Estructuras de control
         'yoda_style' => false,
         'no_alternative_syntax' => true,
 
-        // Whitespace
+        // Espacios en blanco
         'blank_line_before_statement' => [
             'statements' => ['return', 'throw', 'try'],
         ],
@@ -184,22 +184,22 @@ return (new PhpCsFixer\Config())
     ->setFinder($finder);
 ```
 
-### Commands
+### Comandos
 
 ```bash
-# Check style violations
+# Comprobar las infracciones de estilo
 php-cs-fixer fix --dry-run --diff
 
-# Fix all violations
+# Corregir todas las infracciones
 php-cs-fixer fix
 
-# Fix single file
+# Corregir un solo archivo
 php-cs-fixer fix src/Domain/Entity/User.php
 ```
 
-## PHPStan - Static Analysis
+## PHPStan: análisis estático
 
-### Configuration (phpstan.neon)
+### Configuración (phpstan.neon)
 
 ```neon
 includes:
@@ -220,46 +220,46 @@ parameters:
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
 
     ignoreErrors:
-        # Ignore specific patterns if needed
+        # Ignorar patrones concretos si es necesario
         # - '#Call to an undefined method#'
 
     reportUnmatchedIgnoredErrors: false
 ```
 
-### Levels Explained
+### Niveles explicados
 
-| Level | Checks |
+| Nivel | Comprobaciones |
 |-------|--------|
-| 0 | Basic checks, unknown classes, functions |
-| 1 | Variables, properties types |
-| 2 | Unknown methods on expressions |
-| 3 | Return types, parameter types |
-| 4 | Dead code, unreachable statements |
-| 5 | Argument types in function calls |
-| 6 | Report missing typehints |
-| 7 | Union types, partially wrong types |
-| 8 | Report nullable issues |
-| 9 | Mixed type, strictest level |
+| 0 | Comprobaciones básicas, clases y funciones desconocidas |
+| 1 | Variables, tipos de propiedades |
+| 2 | Métodos desconocidos en expresiones |
+| 3 | Tipos de retorno, tipos de parámetros |
+| 4 | Código muerto, sentencias inalcanzables |
+| 5 | Tipos de argumentos en llamadas a funciones |
+| 6 | Señalar typehints ausentes |
+| 7 | Tipos unión, tipos parcialmente erróneos |
+| 8 | Señalar problemas de nullable |
+| 9 | Tipo mixed, nivel más estricto |
 
-### Commands
+### Comandos
 
 ```bash
-# Run analysis
+# Ejecutar el análisis
 vendor/bin/phpstan analyse
 
-# Analyse specific path
+# Analizar una ruta concreta
 vendor/bin/phpstan analyse src/Domain
 
-# Generate baseline for legacy code
+# Generar una baseline para el código heredado
 vendor/bin/phpstan analyse --generate-baseline
 
-# Run with memory limit
+# Ejecutar con límite de memoria
 vendor/bin/phpstan analyse --memory-limit=1G
 ```
 
-## Rector - Automated Refactoring
+## Rector: refactorización automatizada
 
-### Configuration (rector.php)
+### Configuración (rector.php)
 
 ```php
 <?php
@@ -282,7 +282,7 @@ return RectorConfig::configure()
         privatization: true,
     )
     ->withSkip([
-        // Skip specific files or rules
+        // Omitir archivos o reglas concretas
         // Se fía de los docblocks: un @var erróneo le hace eliminar un argumento obligatorio.
         RemoveExtraParametersRector::class,
     ]);
@@ -290,22 +290,22 @@ return RectorConfig::configure()
 
 Si un dry-run no muestra ningún cambio, revise primero esta configuración y el límite inferior de `require.php` en `composer.json`: `withPhpSets()` ignora las reglas por encima de ese límite.
 
-### Commands
+### Comandos
 
 ```bash
-# Preview changes
+# Previsualizar los cambios
 vendor/bin/rector process --dry-run
 
-# Apply changes
+# Aplicar los cambios
 vendor/bin/rector process
 
-# Process specific path
+# Procesar una ruta concreta
 vendor/bin/rector process src/Domain
 ```
 
-## PHPUnit - Testing
+## PHPUnit: testing
 
-### Configuration (phpunit.xml)
+### Configuración (phpunit.xml)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -356,31 +356,31 @@ vendor/bin/rector process src/Domain
 </phpunit>
 ```
 
-### Commands
+### Comandos
 
 ```bash
-# Run all tests
+# Ejecutar todos los tests
 vendor/bin/phpunit
 
-# Run specific test suite
+# Ejecutar una suite de tests concreta
 vendor/bin/phpunit --testsuite=Unit
 
-# Run with coverage
+# Ejecutar con cobertura
 vendor/bin/phpunit --coverage-html coverage
 
-# Run single test file
+# Ejecutar un solo archivo de test
 vendor/bin/phpunit tests/Unit/Domain/Entity/UserTest.php
 
-# Run single test method
+# Ejecutar un solo método de test
 vendor/bin/phpunit --filter testUserCanBeCreated
 
-# Run with verbose output
+# Ejecutar con salida detallada
 vendor/bin/phpunit --testdox
 ```
 
-## Pest - Modern Testing
+## Pest: testing moderno
 
-### Configuration (Pest.php in tests/)
+### Configuración (Pest.php en tests/)
 
 ```php
 <?php
@@ -396,20 +396,20 @@ uses()
     ->in('Integration');
 ```
 
-### Commands
+### Comandos
 
 ```bash
-# Run tests
+# Ejecutar los tests
 vendor/bin/pest
 
-# Run with coverage
+# Ejecutar con cobertura
 vendor/bin/pest --coverage
 
-# Run in parallel
+# Ejecutar en paralelo
 vendor/bin/pest --parallel
 ```
 
-## Development Workflow
+## Flujo de trabajo de desarrollo
 
 ### Makefile
 
@@ -445,53 +445,53 @@ quality: cs-check analyse test
 ci: install quality
 ```
 
-### Pre-commit Hook (.git/hooks/pre-commit)
+### Hook pre-commit (.git/hooks/pre-commit)
 
 ```bash
 #!/bin/bash
 
-echo "Running quality checks..."
+echo "Ejecutando las comprobaciones de calidad..."
 
 # PHP CS Fixer
 vendor/bin/php-cs-fixer fix --dry-run --diff
 if [ $? -ne 0 ]; then
-    echo "❌ PHP CS Fixer failed"
+    echo "❌ PHP CS Fixer ha fallado"
     exit 1
 fi
 
 # PHPStan
 vendor/bin/phpstan analyse
 if [ $? -ne 0 ]; then
-    echo "❌ PHPStan failed"
+    echo "❌ PHPStan ha fallado"
     exit 1
 fi
 
 # PHPUnit
 vendor/bin/phpunit --testsuite=Unit
 if [ $? -ne 0 ]; then
-    echo "❌ Unit tests failed"
+    echo "❌ Los tests unitarios han fallado"
     exit 1
 fi
 
-echo "✅ All checks passed"
+echo "✅ Todas las comprobaciones han pasado"
 ```
 
-## Docker Development
+## Desarrollo con Docker
 
 ### Dockerfile
 
 ```dockerfile
 FROM php:8.5-fpm-alpine
 
-# Install extensions
+# Instalar las extensiones
 RUN apk add --no-cache \
     postgresql-dev \
     && docker-php-ext-install pdo pdo_pgsql
 
-# Install Composer
+# Instalar Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# Configure PHP
+# Configurar PHP
 COPY docker/php.ini /usr/local/etc/php/conf.d/app.ini
 
 WORKDIR /var/www/html
@@ -535,14 +535,14 @@ volumes:
   postgres_data:
 ```
 
-## Tooling Checklist
+## Checklist de herramientas
 
-- [ ] Composer configured with autoload
-- [ ] PHP-CS-Fixer configured (PER-CS 3.0 + strict)
-- [ ] PHPStan at level 10 with strict rules
-- [ ] PHPUnit/Pest configured with coverage
-- [ ] Rector configured for upgrades
-- [ ] Makefile with common commands
-- [ ] Pre-commit hooks installed
-- [ ] CI/CD pipeline configured
-- [ ] Docker development environment
+- [ ] Composer configurado con autoload
+- [ ] PHP-CS-Fixer configurado (PER-CS 3.0 + strict)
+- [ ] PHPStan en nivel 10 con reglas estrictas
+- [ ] PHPUnit/Pest configurado con cobertura
+- [ ] Rector configurado para las actualizaciones
+- [ ] Makefile con los comandos habituales
+- [ ] Hooks pre-commit instalados
+- [ ] Pipeline CI/CD configurado
+- [ ] Entorno de desarrollo Docker

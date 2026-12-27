@@ -439,7 +439,7 @@ public function download(Request $request, string $file)
 
 // Request forgery protection (enabled by default, Laravel 13)
 // `Illuminate\Foundation\Http\Middleware\PreventRequestForgery` (web group) checks the
-// Sec-Fetch-Site header first (origin verification), then falls back to the CSRF token.
+// Sec-Fetch-Site header first (origin vérification), then falls back to the CSRF token.
 // Origin-only mode (403 on failure instead of 419): $middleware->preventRequestForgery(originOnly: true);
 <form method="POST" action="/orders">
     @csrf

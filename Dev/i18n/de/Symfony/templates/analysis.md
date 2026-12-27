@@ -1,485 +1,323 @@
-# Template: Architekturanalyse
+# Analyse vor der Implementierung
 
-> **Template für Feature-Design** - Vorbereitung vor Code-Implementierung
-> Referenz: `.claude/rules/01-workflow-analysis.md`
+> **Vor jeder Implementierung verpflichtend** - Referenz: `.claude/references/symfony/coding-standards.md`
 
-## Zweck
+## Ziel
 
-Dieses Template wird verwendet um:
-- Eine neue Feature/Epic zu **analysieren**
-- Architekturentscheidungen zu **dokumentieren**
-- Klare **Implementierungsspezifikationen** bereitzustellen
+**Welches Feature soll implementiert werden?**
 
-**WICHTIG**: Diese Datei wird NIEMALS ins Repository committed. Sie dient als Arbeitsdokument zwischen dem PO und dem Lead Dev.
+[Das fachliche und technische Ziel klar beschreiben]
 
----
-
-## 1. Feature-Übersicht
-
-### Titel
-[Titel des Features]
-
-### Priorität
-- [ ] P0 - Kritisch (Blocker)
-- [ ] P1 - Hoch (nächster Sprint)
-- [ ] P2 - Mittel (Backlog priorisiert)
-- [ ] P3 - Niedrig (Nice to have)
-
-### Geschäftlicher Kontext
-[Warum dieses Feature? Welches geschäftliche Problem löst es?]
-
-**Geschäftsnutzen:**
-- [Nutzen 1]
-- [Nutzen 2]
-
-**Betroffene Stakeholder:**
-- [Stakeholder 1: Rolle]
-- [Stakeholder 2: Rolle]
-
----
-
-## 2. Funktionale Anforderungen
-
-### User Stories
-
-#### US-001: [Titel]
-```gherkin
-Als [Rolle]
-Möchte ich [Aktion]
-Um [Nutzen]
-```
+**Geschäftlicher Nutzen:**
+- [Wie verbessert dies die Nutzererfahrung oder das Geschäft?]
 
 **Akzeptanzkriterien:**
-- [ ] [Kriterium 1]
-- [ ] [Kriterium 2]
-- [ ] [Kriterium 3]
-
-**Out of Scope:**
-- [Was NICHT eingeschlossen ist]
+- [ ] Kriterium 1
+- [ ] Kriterium 2
+- [ ] Kriterium 3
 
 ---
 
-#### US-002: [Titel]
-[Weitere User Stories...]
+## Betroffene Dateien
+
+### Neu anzulegende Dateien
+
+```
+src/
+├── Entity/
+│   └── [EntityName].php
+├── Repository/
+│   └── [EntityName]Repository.php
+├── Service/
+│   └── [ServiceName].php
+└── Controller/
+    └── [ControllerName].php
+
+tests/
+├── Unit/
+│   └── [TestName].php
+└── Integration/
+    └── [IntegrationTestName].php
+```
+
+### Zu ändernde bestehende Dateien
+
+- `src/Entity/Reservation.php` - [Grund der Änderung]
+- `src/Controller/Admin/DashboardController.php` - [Grund der Änderung]
+- `config/services.yaml` - [Zu ergänzende Konfiguration]
 
 ---
 
-## 3. Technische Analyse
+## Auswirkungen
 
-### Betroffene Bounded Contexts
+### Breaking Changes
 
-- [ ] **Catalog** (Séjours, Destinations)
-- [ ] **Reservation** (Réservations, Participants)
-- [ ] **Payment** (Paiements, Factures)
-- [ ] **Customer** (Clients, Comptes)
-- [ ] **Notification** (Emails, SMS)
+**Gibt es Breaking Changes?** ☐ JA ☑ NEIN
 
-**Primärer BC:** [Name]
+Falls JA:
+- [ ] Auswirkung auf die öffentliche API
+- [ ] Auswirkung auf bestehende Formulare
+- [ ] Auswirkung auf CLI-Befehle
+- [ ] Datenmigration erforderlich
 
-**Sekundäre BCs:**
-- [Name BC]: [Grund der Abhängigkeit]
+**Migrationsplan:**
+```
+[Bei Bedarf die Migrationsstrategie beschreiben]
+```
 
----
+### Datenbankmigration
 
-### Domain-Modellierung
+**Ist eine Migration erforderlich?** ☐ JA ☑ NEIN
 
-#### Neue Aggregates
-
-**[Aggregate Name]** (Aggregate Root)
-
-**Verantwortlichkeiten:**
-- [Verantwortlichkeit 1]
-- [Verantwortlichkeit 2]
-
-**Invarianten:**
-- [Invariante 1]
-- [Invariante 2]
-
-**Geschäftsregeln:**
-- [Regel 1]
-- [Regel 2]
-
-**Kind-Entities:**
-- `[Entity Name]`: [Beschreibung]
-
-**Value Objects:**
-- `[VO Name]`: [Beschreibung]
-
----
-
-#### Domain Events
-
-| Event | Auslöser | Handler | Zweck |
-|-------|----------|---------|-------|
-| `[Entity]CreatedEvent` | [Aggregate]::create() | [Handler] | [Zweck] |
-| `[Entity]UpdatedEvent` | [Aggregate]::update() | [Handler] | [Zweck] |
-
----
-
-#### Domain Services
-
-**[Service Name]**
-
-**Verantwortlichkeit:** [Beschreibung]
-
-**Methoden:**
-- `method1(params): ReturnType` - [Beschreibung]
-- `method2(params): ReturnType` - [Beschreibung]
-
-**Abhängigkeiten:**
-- [Repository Interface]
-- [Anderer Service]
-
----
-
-### Anwendungsschicht
-
-#### Use Cases
-
-**UC-001: [Use Case Name]**
-
-**Command:**
+Falls JA:
 ```php
-final readonly class [UseCaseCommand]
+// Version20YYMMDDHHMMSS.php
+public function up(Schema $schema): void
 {
-    public function __construct(
-        public string $param1,
-        public array $param2,
-    ) {}
+    // SQL DDL
+    $this->addSql('ALTER TABLE reservation ADD COLUMN ...');
+}
+
+public function down(Schema $schema): void
+{
+    // Rollback
+    $this->addSql('ALTER TABLE reservation DROP COLUMN ...');
 }
 ```
 
-**Handler:**
-```php
-final readonly class [UseCaseHandler]
-{
-    public function __construct(
-        private [Repository]Interface $repository,
-        private [Service] $service,
-    ) {}
-
-    public function handle([UseCaseCommand] $command): [Result]
-    {
-        // 1. Validierung
-        // 2. Aggregate abrufen/erstellen
-        // 3. Geschäftslogik
-        // 4. Speichern
-        // 5. Events dispatchen
-
-        return new [Result](...);
-    }
-}
+**Testdaten:**
+```bash
+make fixtures-load
 ```
-
-**Workflow:**
-```
-1. Controller empfängt Request
-2. DTO validieren (Symfony Validator)
-3. Command erstellen
-4. CommandHandler aufrufen
-5. Events dispatchen
-6. Response zurückgeben
-```
-
----
-
-#### Queries (CQRS)
-
-**Q-001: [Query Name]**
-
-**Query:**
-```php
-final readonly class [QueryName]
-{
-    public function __construct(
-        public string $filter1,
-        public ?int $limit = 20,
-    ) {}
-}
-```
-
-**Query Handler:**
-```php
-final readonly class [QueryHandler]
-{
-    public function __construct(
-        private [ReadModel]RepositoryInterface $repository,
-    ) {}
-
-    public function handle([QueryName] $query): array
-    {
-        return $this->repository->findBy(...);
-    }
-}
-```
-
----
-
-### Infrastruktur-Schicht
-
-#### Doctrine-Mapping
-
-**[Entity]** → Tabelle `[table_name]`
-
-| Feld | Typ | Constraint | Index | Verschlüsselt |
-|------|-----|-----------|-------|---------------|
-| `id` | UUID | PK | ✅ | ❌ |
-| `field1` | VARCHAR(255) | NOT NULL | ✅ | ❌ |
-| `field2` | TEXT | NULL | ❌ | ✅ (Halite) |
-| `created_at` | TIMESTAMP | NOT NULL | ✅ | ❌ |
-
-**Doctrine-Extensions:**
-- [ ] Timestampable (createdAt, updatedAt)
-- [ ] Blameable (createdBy, updatedBy)
-- [ ] SoftDeleteable
-- [ ] Loggable
-
-**Indizes:**
-```sql
-CREATE INDEX idx_[table]_[field] ON [table]([field]);
-CREATE UNIQUE INDEX uniq_[table]_[field] ON [table]([field]);
-```
-
----
-
-#### Repository
-
-**Interface:** `[Entity]RepositoryInterface`
-
-```php
-interface [Entity]RepositoryInterface
-{
-    public function findById([Entity]Id $id): [Entity];
-    public function save([Entity] $entity): void;
-    public function delete([Entity] $entity): void;
-
-    // Custom Queries
-    public function findByFilter(array $criteria): array;
-}
-```
-
-**Implementierung:** Doctrine ORM
-
----
-
-#### API-Endpunkte
-
-| Methode | Route | Controller | Use Case |
-|---------|-------|------------|----------|
-| POST | `/api/[resource]` | Create[Resource]Controller | Create[Resource]UseCase |
-| GET | `/api/[resource]/{id}` | Get[Resource]Controller | Get[Resource]Query |
-| PUT | `/api/[resource]/{id}` | Update[Resource]Controller | Update[Resource]UseCase |
-| DELETE | `/api/[resource]/{id}` | Delete[Resource]Controller | Delete[Resource]UseCase |
-
-**Request/Response DTOs:**
-```php
-// Request
-final readonly class Create[Resource]Request
-{
-    #[Assert\NotBlank]
-    public string $field1;
-
-    #[Assert\Email]
-    public string $field2;
-}
-
-// Response
-final readonly class [Resource]Response
-{
-    public string $id;
-    public string $field1;
-    public \DateTimeImmutable $createdAt;
-}
-```
-
----
-
-## 4. Nicht-funktionale Anforderungen
 
 ### Performance
 
-**Ziele:**
-- [ ] Antwortzeit < 200ms (p95)
-- [ ] Durchsatz > 100 req/s
-- [ ] DB-Abfragen < 50ms
+**Auswirkung auf die Performance?** ☐ JA ☑ NEIN
 
-**Optimierungen:**
-- [ ] Doctrine Query-Optimierung
-- [ ] Cache (Redis) für [was]
-- [ ] Eager loading für [Relationen]
-- [ ] Asynchrone Verarbeitung für [Tasks]
+Falls JA:
+- [ ] Mögliche N+1-Abfragen → Mit dem Symfony Profiler prüfen
+- [ ] Fehlende Indizes → `CREATE INDEX idx_xxx ON table(column)`
+- [ ] Cache nötig → Redis/Symfony Cache
+- [ ] Paginierung erforderlich → Pagerfanta
 
----
-
-### Sicherheit
-
-**DSGVO/Datenschutz:**
-- [ ] Persönliche Daten mit Halite verschlüsselt
-- [ ] Recht auf Vergessenwerden implementiert
-- [ ] Audit-Trail mit Gedmo Loggable
-- [ ] Zugriffskontrollen (Voter)
-
-**Validierungen:**
-- [ ] Input-Sanitization (Symfony Validator)
-- [ ] CSRF-Protection
-- [ ] Rate Limiting (API)
-- [ ] SQL Injection Prevention (Doctrine ORM)
-
----
-
-### Skalierbarkeit
-
-**Erwartetes Volumen:**
-- [X] Benutzer/Tag
-- [Y] Transaktionen/Stunde
-- [Z] GB Daten/Monat
-
-**Skalierungsstrategie:**
-- [ ] Horizontale Skalierung (Docker + Kubernetes)
-- [ ] Database Read Replicas
-- [ ] Caching-Layer (Redis)
-- [ ] Asynchrone Jobs (Symfony Messenger)
-
----
-
-## 5. Abhängigkeiten
-
-### Externe Services
-
-| Service | Zweck | Kritikalität | Fallback |
-|---------|-------|--------------|----------|
-| [Service API] | [Zweck] | Hoch/Mittel/Niedrig | [Fallback-Strategie] |
-
----
-
-### Composer-Pakete
-
-**Neu hinzufügen:**
+**Benchmark:**
 ```bash
-composer require vendor/package:^version
+# Vorher
+ab -n 1000 -c 10 https://acme.localhost/api/endpoint
+
+# Nachher
+ab -n 1000 -c 10 https://acme.localhost/api/endpoint
 ```
 
-**Zu aktualisierende Pakete:**
-- `vendor/package`: ^old-version → ^new-version
+### DSGVO / Personenbezogene Daten
+
+**Werden personenbezogene Daten verarbeitet?** ☐ JA ☑ NEIN
+
+Referenz: `.claude/references/symfony/security.md`
+
+Falls JA:
+- [ ] Erhobene Daten: [Nachname, Vorname, E-Mail, Telefon usw.]
+- [ ] Ausdrückliche Einwilligung eingeholt
+- [ ] Aufbewahrungsfrist festgelegt: [X Monate/Jahre]
+- [ ] Recht auf Löschung umgesetzt
+- [ ] Verschlüsselung in der Datenbank: `doctrine-encrypt-bundle`
+- [ ] Anonymisierung in den Logs
+
+**Beispiel:**
+```php
+use Doctrine\ORM\Mapping as ORM;
+use DoctrineEncryptBundle\Configuration\Encrypted;
+
+class Participant
+{
+    #[ORM\Column(type: 'string')]
+    #[Encrypted]
+    private string $nom; // In der Datenbank verschlüsselt
+}
+```
 
 ---
 
-## 6. Risiken & Mitigations
+## Risiken und Gegenmaßnahmen
 
-| Risiko | Wahrscheinlichkeit | Auswirkung | Mitigation |
-|--------|-------------------|------------|-----------|
-| [Risiko 1] | Hoch/Mittel/Niedrig | Hoch/Mittel/Niedrig | [Strategie] |
-| [Risiko 2] | Hoch/Mittel/Niedrig | Hoch/Mittel/Niedrig | [Strategie] |
-
----
-
-## 7. Aufwandsschätzung
-
-### Story Points (Planning Poker)
-
-**Fibonacci-Skala:** 1, 2, 3, 5, 8, 13, 21
-
-**US-001:** [Titel] → **[X] SP**
-- Entwicklung: [Y] SP
-- Tests: [Z] SP
-- Code Review: [W] SP
-
-**US-002:** [Titel] → **[X] SP**
-
-**TOTAL:** **[Summe] SP** ≈ **[Tage] Tage** (Velocity: [X] SP/Tag)
+| Risiko | Wahrscheinlichkeit | Auswirkung | Gegenmaßnahme |
+|--------|-------------|--------|------------|
+| Datenverlust bei der Migration | Gering | Kritisch | Datenbank-Backup vor der Migration + umkehrbare Migration |
+| Schlechtere Performance | Mittel | Mittel | Datenbankindizes + Redis-Cache + Lasttests |
+| Funktionale Regression | Mittel | Hoch | Umfassende automatisierte Tests (>80 % Abdeckung) |
+| Verstoß gegen die DSGVO | Gering | Kritisch | Sicherheitsreview + Verschlüsselung + Audit-Logs |
 
 ---
 
-### Aufgliederung
+## TDD-Vorgehen
 
-| Aufgabe | Geschätzt | Verantwortlich |
-|---------|----------|----------------|
-| Domain-Modell | [X]h | Lead Dev |
-| Repository-Implementierung | [Y]h | Backend Dev |
-| Use Cases | [Z]h | Backend Dev |
-| API-Controller | [W]h | Backend Dev |
-| Tests (Unit + Integration) | [V]h | Backend Dev |
-| Dokumentation | [U]h | Lead Dev |
+Referenz: `.claude/references/symfony/architecture.md` und `.claude/references/symfony/testing.md`
 
-**TOTAL:** **[Summe] Stunden** ≈ **[Tage] Tage**
+### 1. VOR der Implementierung zu schreibende Tests
+
+#### Unit-Tests (PHPUnit)
+
+```php
+// tests/Unit/Service/ReservationServiceTest.php
+class ReservationServiceTest extends TestCase
+{
+    #[Test]
+    public function it_creates_reservation_with_valid_data(): void
+    {
+        // ARRANGE
+        $repository = $this->createMock(ReservationRepository::class);
+        $service = new ReservationService($repository);
+
+        // ACT
+        $reservation = $service->create([...]);
+
+        // ASSERT
+        $this->assertInstanceOf(Reservation::class, $reservation);
+    }
+
+    #[Test]
+    public function it_throws_exception_when_sejour_full(): void
+    {
+        // ARRANGE
+        // ACT
+        // ASSERT
+        $this->expectException(SejourCompletException::class);
+    }
+}
+```
+
+#### Integrationstests (Symfony Kernel)
+
+```php
+// tests/Integration/Controller/ReservationControllerTest.php
+class ReservationControllerTest extends WebTestCase
+{
+    #[Test]
+    public function it_submits_reservation_form_successfully(): void
+    {
+        // ARRANGE
+        $client = static::createClient();
+
+        // ACT
+        $crawler = $client->request('POST', '/reservation/create', [...]);
+
+        // ASSERT
+        $this->assertResponseIsSuccessful();
+        $this->assertEmailCount(2); // Client + Admin
+    }
+}
+```
+
+#### BDD-Tests (Behat)
+
+```gherkin
+# features/reservation.feature
+Feature: Buchung anlegen
+  Als Kunde
+  möchte ich eine Reise buchen
+  damit ich in den Urlaub fahren kann
+
+  Scenario: Buchung mit 2 Teilnehmern
+    Given eine Reise "Guadeloupe" mit 10 freien Plätzen
+    When ich eine Buchung für 2 Teilnehmer anlege
+    Then ist die Buchung bestätigt
+    And es sind noch 8 Plätze frei
+    And ich erhalte eine Bestätigungs-E-Mail
+```
+
+### 2. TDD-Zyklus
+
+```
+🔴 RED   → Den fehlschlagenden Test schreiben
+🟢 GREEN → Das Minimum implementieren, damit der Test besteht
+🔵 REFACTOR → Den Code verbessern (SOLID, Clean Code)
+```
+
+**Befehle:**
+```bash
+# RED: Der Test schlägt fehl
+make test-unit
+
+# GREEN: minimale Implementierung
+vim src/Service/ReservationService.php
+
+# Prüfen, dass er besteht
+make test-unit
+
+# REFACTOR: Code verbessern
+make quality  # PHPStan + CS-Fixer
+
+# Prüfen, dass er weiterhin besteht
+make test
+```
+
+### 3. Erwartete Abdeckung
+
+**Ziel:** mindestens 80 % (Referenz: `.claude/references/symfony/testing.md`)
+
+```bash
+make test-coverage
+# build/coverage/index.html öffnen
+```
 
 ---
 
-## 8. Implementierungs-Plan
+## Checkliste zur Freigabe
 
-### Sprint 1 - Woche 1-2
+Vor Beginn der Implementierung:
 
-- [ ] Domain-Modell (Aggregates, VOs, Events)
-- [ ] Repository-Interfaces
-- [ ] Doctrine-Mapping
-- [ ] Basis-Use-Cases
+- [ ] Analyse abgeschlossen und geprüft
+- [ ] Auswirkungen ermittelt und Gegenmaßnahmen festgelegt
+- [ ] TDD-Tests geschrieben (RED)
+- [ ] Vorgehen vom Team bestätigt
+- [ ] Datenbankmigration vorbereitet (falls nötig)
+- [ ] DSGVO-Konformität geprüft (bei personenbezogenen Daten)
 
-### Sprint 2 - Woche 3-4
-
-- [ ] API-Endpunkte
-- [ ] Event-Handler
-- [ ] Frontend-Integration
-- [ ] Unit-Tests
-
-### Sprint 3 - Woche 5-6
-
-- [ ] Integrationstests
-- [ ] Performance-Optimierungen
-- [ ] Dokumentation
-- [ ] Code Review
+**Datum der Analyse:** [JJJJ-MM-TT]
+**Analyse durch:** [Name]
+**Review durch:** [Namen]
 
 ---
 
-## 9. Definition of Done
+## Konkretes Beispiel Acme Travel
 
-- [ ] **Code:**
-  - [ ] Folgt `.claude/rules/` (Architecture, Coding Standards)
-  - [ ] PHPStan Level 8 ohne Fehler
-  - [ ] PHP-CS-Fixer durchgeführt
-  - [ ] Keine TODOs/FIXME im Code
+### Ziel
+Kostenpflichtige Optionen bei Buchungen verwalten (Reiserücktrittsversicherung, Einzelzimmerzuschlag usw.)
 
-- [ ] **Tests:**
-  - [ ] Unit-Tests: > 90% Coverage
-  - [ ] Integrationstests: Happy Paths + Edge Cases
-  - [ ] Behat-Szenarien (falls zutreffend)
-  - [ ] Alle Tests grün auf CI
+### Betroffene Dateien
+- `src/Entity/Reservation.php` - OneToMany-Beziehung zu OptionReservation
+- `src/Entity/OptionReservation.php` - Neue Entität
+- `src/Form/ReservationFormType.php` - CollectionType für die Optionen ergänzt
 
-- [ ] **Dokumentation:**
-  - [ ] PHPDoc für alle öffentlichen Methoden
-  - [ ] ADR erstellt (falls architektonische Entscheidung)
-  - [ ] README aktualisiert
-  - [ ] API-Dokumentation (OpenAPI)
+### Datenbankmigration
+```sql
+CREATE TABLE option_reservation (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reservation_id INT NOT NULL,
+    libelle VARCHAR(255) NOT NULL,
+    prix_ttc DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (reservation_id) REFERENCES reservation(id)
+);
+```
 
-- [ ] **Review:**
-  - [ ] Code Review vom Lead Dev
-  - [ ] Sicherheitsreview (bei sensiblen Daten)
-  - [ ] Performance-Review (bei kritischem Pfad)
+### TDD-Tests
+```php
+#[Test]
+public function it_calculates_total_with_options(): void
+{
+    // ARRANGE
+    $reservation = new Reservation();
+    $reservation->setPrixBase(1000);
+    $reservation->addOption(new OptionReservation('Assurance', 50));
 
-- [ ] **Deployment:**
-  - [ ] Migrations erstellt und getestet
-  - [ ] Env-Variablen dokumentiert (.env.example)
-  - [ ] Docker-Build erfolgreich
-  - [ ] Staging-Tests bestanden
+    // ACT
+    $total = $reservation->getMontantTotal();
 
----
+    // ASSERT
+    $this->assertEquals(1050, $total);
+}
+```
 
-## 10. Post-Implementation
-
-### Metriken zu verfolgen
-
-- **Performance:** Antwortzeit, Durchsatz, DB-Abfragen
-- **Business:** Konversionsrate, Benutzernutzung
-- **Technisch:** Fehlerrate, Verfügbarkeit
-
-### Feedback-Loop
-
-- Sprint Review: [Datum]
-- Retrospektive: [Datum]
-- Produktionsbereitstellung: [Datum]
-
----
-
-**Analysiert von:** [Name]
-**Datum:** [JJJJ-MM-TT]
-**Validiert von:** [Lead Dev Name]
-**Status:** [Draft / Approved / In Progress / Done]
+### Risiken
+- Performance: N+1-Abfragen → `$qb->leftJoin('r.options', 'o')`
+- DSGVO: Nicht betroffen (keine personenbezogenen Daten)
