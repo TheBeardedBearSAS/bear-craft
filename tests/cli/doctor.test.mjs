@@ -21,12 +21,12 @@ vi.mock('../../cli/lib/colors.js', () => ({
 import { runDoctor } from '../../cli/lib/doctor.js';
 
 /** Helper: exec mock with all tools present (including yq).
- *  Uses Claude Code 2.1.353 (recommended baseline since 2026-12-21)
+ *  Uses Claude Code 2.1.358 (recommended baseline since 2026-12-27)
  *  so the version check does not emit [WARN]/[FAIL] in tests that don't expect one.
  */
 function allToolsExec(cmd) {
   if (cmd.includes('npm')) return '10.0.0';
-  if (cmd.includes('claude')) return '2.1.353';
+  if (cmd.includes('claude')) return '2.1.358';
   if (cmd.includes('git')) return 'git version 2.45.0';
   if (cmd.includes('yq')) return 'yq (https://github.com/mikefarah/yq/) version v4.44.1';
   return null;
@@ -94,7 +94,7 @@ describe('runDoctor', () => {
 
     const line = consoleSpy.mock.calls.map((c) => c[0]).find((l) => l.includes('Claude Code 2.1.352'));
     expect(line).toContain('[WARN]');
-    expect(line).toContain('2.1.353');
+    expect(line).toContain('2.1.358');
   });
 
   it('reports outdated Claude Code (< 2.1.352 minimum) as failure with upgrade hint', () => {
@@ -148,7 +148,7 @@ describe('runDoctor', () => {
 
     const execFn = (cmd) => {
       if (cmd.includes('npm')) return '10.0.0';
-      if (cmd.includes('claude')) return '2.1.353';
+      if (cmd.includes('claude')) return '2.1.358';
       if (cmd.includes('git')) return null;
       if (cmd.includes('yq')) return 'yq v4.44.1';
       return null;
@@ -167,7 +167,7 @@ describe('runDoctor', () => {
 
     const execFn = (cmd) => {
       if (cmd.includes('npm')) return null;
-      if (cmd.includes('claude')) return '2.1.353';
+      if (cmd.includes('claude')) return '2.1.358';
       if (cmd.includes('git')) return 'git version 2.45.0';
       if (cmd.includes('yq')) return 'yq v4.44.1';
       return null;
@@ -241,7 +241,7 @@ describe('runDoctor', () => {
 
     const execFn = (cmd) => {
       if (cmd.includes('npm')) return '10.0.0';
-      if (cmd.includes('claude')) return '2.1.353';
+      if (cmd.includes('claude')) return '2.1.358';
       if (cmd.includes('git')) return 'git version 2.45.0';
       if (cmd.includes('yq')) return null;
       return null;

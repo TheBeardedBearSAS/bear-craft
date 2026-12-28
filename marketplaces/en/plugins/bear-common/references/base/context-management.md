@@ -176,7 +176,7 @@ These fields allow optimizing costs and scope of sub-agents.
 
 Claude Code automatically compacts context when approaching window limits. Older messages are summarized to free space.
 
-> **Append-only history (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable/Mythos 5.1 and 5.2):** editing an earlier message, rebuilding `system` or `tools`, or summarizing old turns in place invalidates the thinking blocks that follow. Append to the end of the history instead of rewriting it. Source: [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+> **Append-only history (Opus and Sonnet 5.5 and 5.6, Haiku 5.5, Fable/Mythos 5.1 and 5.2):** editing an earlier message, rebuilding `system` or `tools`, or summarizing old turns in place invalidates the thinking blocks that follow; Opus 5.6, Sonnet 5.6, Mythos 5.1 and Fable/Mythos 5.2 then always answer with a 400 error. Append to the end of the history instead of rewriting it. Source: [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Proactive Compaction
 
@@ -206,7 +206,7 @@ Use the `PreCompact` hook to save critical context before compaction:
 
 ### PostCompact Hook
 
-Use the `PostCompact` hook (v2.1.76+) to re-inject critical context after compaction:
+The `PostCompact` hook (v2.1.76+) runs after compaction, but its output never reaches the model. Keep it for side effects such as a log; to re-inject context, see the next section:
 
 ```json
 {
@@ -216,7 +216,7 @@ Use the `PostCompact` hook (v2.1.76+) to re-inject critical context after compac
         "matcher": "auto",
         "hooks": [{
           "type": "command",
-          "command": "cat .claude/context-essentials.md"
+          "command": "date >> .claude/compactions.log"
         }]
       }
     ]
@@ -359,15 +359,15 @@ Adjust the model's effort level based on task complexity:
 | `/effort low` | Minimal reasoning, fast answers | Simple tasks, lookups, classification |
 | `/effort medium` | Standard depth | Standard implementation |
 | `/effort high` | Deeper reasoning | Complex reasoning, architecture |
-| `/effort xhigh` | Maximum adaptive thinking | Critical decisions, complex migrations, ADR |
+| `/effort xhigh` | Very deep reasoning (the deepest level is `max`) | Critical decisions, complex migrations, ADR |
 | `/effort ultracode` | Separate toggle (v2.1.284+), Dynamic Workflows | Maximum code throughput — automated pipelines, massive generation |
 
-> **Effort does not switch models:** it sets the reasoning depth of the current model; pick the model with `/model`. Recommended pairs: `low` on Haiku 5.5, `medium` on Sonnet 5.5, `high`/`xhigh` on Opus 5.5.
+> **Effort does not switch models:** it sets the reasoning depth of the current model; pick the model with `/model`. Recommended pairs: `low` on Haiku 5.5, `medium` on Sonnet 5.6, `high`/`xhigh` on Opus 5.6.
 
-> **Default effort in Claude Code:** medium on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5; older models have other defaults (see the model config documentation). The API has its own defaults.
+> **Default effort in Claude Code:** medium on Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5, and on version 5.5 of Opus and Sonnet; older models have other defaults (see the model config documentation). The API has its own defaults.
 > **Fable 5.2** (`claude-fable-5-2`, $8/$40 per Mtok) is the current Fable model, suitable for creative/narrative agents; Fable 5.1 and Fable 5 remain available (legacy). On Fable 5.2 (as on Mythos 5.2) thinking is always on (adaptive only) and, at `high` effort and above, precedes almost every reply: to reduce it, lower the effort — an "answer directly" instruction is not enough at `medium` and above. **Mythos** is limited availability (Cyber Verification Program only). Cache reads cost 5% of the input price on Opus/Sonnet 5.5 and 2.5% on Fable/Mythos 5.1 and 5.2; 10% on other models, including Fable 5 and Mythos 5 ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
 
-> **Default thinking and API migration:** on Sonnet 5.5 and Haiku 5.5 (as on the legacy Opus 5 and Sonnet 5), thinking is on when `thinking` is omitted: select content blocks by `type`, not by position, and leave room in `max_tokens`. It can only be turned off (`disabled`) on Haiku 5.5 and Opus 5, at effort `high` or lower; on Sonnet 5.5 and Opus 5.5, `disabled` returns a 400 error, and only Sonnet 5.5 accepts `between_tools`, the lowest setting. `budget_tokens` returns a 400 error since Claude 4.7 (set `effort` instead), and prefilling the last assistant turn is no longer supported since Claude 4.6. Source: [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+> **Default thinking and API migration:** on Opus 5.6, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5 (as on the legacy Opus 5 and Sonnet 5), thinking is on when `thinking` is omitted: select content blocks by `type`, not by position, and leave room in `max_tokens`. It can only be turned off (`disabled`) on Haiku 5.5 and Opus 5, at effort `high` or lower; on Opus and Sonnet 5.5 and 5.6, `disabled` returns a 400 error, and only Sonnet 5.5 accepts `between_tools`, the lowest setting. `budget_tokens` returns a 400 error since Claude 4.7 (set `effort` instead), and prefilling the last assistant turn is no longer supported since Claude 4.6. Source: [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Inactivity Alert (v2.1.84+)
 
@@ -636,9 +636,9 @@ Use `/model` to switch models based on task complexity:
 | Command | Model | Usage |
 |---------|-------|-------|
 | `/model haiku` | Haiku 5.5 | Simple tasks, classification |
-| `/model sonnet` | Sonnet 5.5 | Standard tasks, implementation |
-| `/model opus` | Opus 5.5 | Complex reasoning, architecture |
-| `/model opusplan` | Opus 5.5 (plan) / Sonnet 5.5 (execute) | **Dynamic tiering**: Opus for Plan Mode, Sonnet for execution — optimizes cost/quality ratio on long tasks |
+| `/model sonnet` | Sonnet 5.6 | Standard tasks, implementation |
+| `/model opus` | Opus 5.6 | Complex reasoning, architecture |
+| `/model opusplan` | Opus 5.6 (plan) / Sonnet 5.6 (execute) | **Dynamic tiering**: Opus for Plan Mode, Sonnet for execution — optimizes cost/quality ratio on long tasks |
 
 ### Output Filtering via Hooks
 
@@ -760,7 +760,7 @@ Files are merged in alphabetical order, allowing teams to layer configurations w
 **Reliability + cost** setting: up to 3 fallback models tried in order when the primary is overloaded/unavailable (equivalent `--fallback-model` flag, also applies to interactive sessions).
 
 ```json
-{ "fallbackModel": ["claude-sonnet-5-5", "claude-haiku-5-5"] }
+{ "fallbackModel": ["sonnet", "haiku"] }
 ```
 
 For the 5 `opus` agents (security-auditor, database-architect, migration-specialist, ralph-conductor, tdd-coach), this `opus → sonnet → haiku` fallback avoids interruptions during Opus peak load without degrading current work. Ready-to-use example in `.claude/settings.local.json.example`.
@@ -787,7 +787,7 @@ For the 5 `opus` agents (security-auditor, database-architect, migration-special
 
 **RTK (Rust Token Killer):** CLI proxy that reduces token consumption by 60-90% on dev commands. Install: `rtk init -g`.
 
-**Sub-agent model:** `export CLAUDE_CODE_SUBAGENT_MODEL="claude-sonnet-5-5"` — 40-60% cost reduction.
+**Sub-agent model:** `export CLAUDE_CODE_SUBAGENT_MODEL="sonnet"` — 40-60% cost reduction.
 
 **Optimization hooks:**
 
@@ -803,7 +803,7 @@ Templates available in `.claude/templates/hooks/`: `output-filter.json`, `pre-co
 | Optimization | Savings |
 |---|---|
 | RTK + ultra-compact | 60-90% on CLI outputs |
-| SUBAGENT_MODEL=claude-sonnet-5-5 | 40-60% sub-agent cost |
+| SUBAGENT_MODEL=sonnet | 40-60% sub-agent cost |
 | ENABLE_PROMPT_CACHING_1H | -40% on repetitive sessions (active by default in settings.json) |
 | fallbackModel | Opus reliability — no session interruptions (active by default in settings.json) |
 | PostToolUse hook (Bash+Read) | Reduces context pollution (5K-50K tokens/session on large files) |

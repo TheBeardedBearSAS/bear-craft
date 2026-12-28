@@ -54,7 +54,7 @@ Todo el contenido está disponible en 5 idiomas:
 
 | Versión | Estado |
 |---------|--------|
-| **2.1.353** | Recomendada (soporte completo de funcionalidades) |
+| **2.1.358** | Recomendada (soporte completo de funcionalidades) |
 | **2.1.352+** | Mínima soportada (CVE-2026-86063 / CVE-2026-103435 parcheado) |
 
 ### Opcionales (Recomendados)
@@ -153,7 +153,7 @@ Deberías ver:
 .claude/
 ├── CLAUDE.md           # Configuración principal
 ├── .claudeignore       # Patrones de ignorado para reducir el contexto
-├── settings.json       # Valores predeterminados optimizados con hook PostCompact
+├── settings.json       # Valores predeterminados optimizados con hook SessionStart
 ├── settings.local.json # Permisos locales (patrones con comodín)
 ├── rules/              # 21 archivos de reglas
 ├── agents/             # Agentes IA con optimización de esfuerzo/memoria
@@ -309,7 +309,7 @@ Bear-Craft ahora incluye valores predeterminados optimizados de fábrica:
 
 **Instalados automáticamente:**
 - ✓ `.claudeignore` para reducir el ruido en el contexto
-- ✓ `settings.json` con hook PostCompact para reinyección del contexto
+- ✓ `settings.json` con hook SessionStart para reinyección del contexto
 - ✓ `settings.local.json` con permisos con comodín
 - ✓ `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` aplicado para reducir costes
 - ✓ RTK `--ultra-compact` parcheado automáticamente durante la instalación

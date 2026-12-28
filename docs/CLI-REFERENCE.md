@@ -916,7 +916,7 @@ Alias for `/rewind` (v2.1.108+). Reverts the last change in the session.
 
 ### /effort
 
-Interactive effort level slider (v2.1.111+). Pick the thinking depth: `low`, `medium`, `high`, `xhigh` (Opus 5.5, adaptive thinking), `ultracode` (v2.1.154+, Dynamic Workflows ; separate toggle since v2.1.284).
+Interactive effort level slider (v2.1.111+). Pick the thinking depth: `low`, `medium`, `high`, `xhigh` (Opus 5.6, adaptive thinking), `ultracode` (v2.1.154+, Dynamic Workflows ; separate toggle since v2.1.284).
 
 #### Usage
 
@@ -926,15 +926,15 @@ Interactive effort level slider (v2.1.111+). Pick the thinking depth: `low`, `me
 /effort ultracode     # Dynamic Workflows — max code throughput (trigger keyword: ultracode)
 ```
 
-Default effort: `medium` on Opus 5.5 and Haiku 5.5, `high` on Sonnet 5.5, Fable 5.2 and legacy models. Since v2.1.284 Ultracode is a separate toggle in `/effort` and no longer forces `xhigh`.
+Default effort: `medium` on Fable 5.2, Haiku 5.5, and Opus and Sonnet from version 5.5; `xhigh` on the legacy Opus 4.7; `high` on the other models that support effort levels. Since v2.1.284 Ultracode is a separate toggle in `/effort` and no longer forces `xhigh`.
 
 | Niveau | Modèle | Usage |
 |--------|--------|-------|
 | `low` | Haiku 5.5 (`claude-haiku-5-5`) | Tâches simples, lookups, classification |
-| `medium` | Sonnet 5.5 (`claude-sonnet-5-5`) | Implémentation standard |
-| `high` | Opus 5.5 (`claude-opus-5-5`) | Raisonnement complexe, architecture |
-| `xhigh` | Opus 5.5 (adaptive thinking) | Décisions critiques, migrations complexes, ADR |
-| `ultracode` | Opus 5.5 (toggle séparé depuis v2.1.284, Dynamic Workflows) | Mode débit code maximal — pipelines automatisés, génération massive |
+| `medium` | Sonnet 5.6 (`claude-sonnet-5-6`) | Implémentation standard |
+| `high` | Opus 5.6 (`claude-opus-5-6`) | Raisonnement complexe, architecture |
+| `xhigh` | Opus 5.6 (adaptive thinking) | Décisions critiques, migrations complexes, ADR |
+| `ultracode` | Opus 5.6 (toggle séparé depuis v2.1.284, Dynamic Workflows) | Mode débit code maximal — pipelines automatisés, génération massive |
 
 > **Note Fable 5.2 / Mythos :** **Fable 5.2** (`claude-fable-5-2`, $8/$40) est le modèle Fable courant, adapté aux agents créatifs/narratifs ; Fable 5.1 et Fable 5 restent disponibles (*legacy*). Réflexion toujours active sur Fable 5.2 : pour la réduire, baisser l'effort. **Mythos 5 / 5.1 / 5.2** sont en disponibilité limitée (Cyber Verification Program) — ne pas les configurer par défaut.
 
@@ -1004,7 +1004,7 @@ projects:
 | `CLAUDE_CODE_FORK_SUBAGENT` | Fork each subagent in isolated context (v2.1.117+); on by default in `-p`, the SDK, desktop and VS Code since 2.1.302, `0` to turn it off | _unset_ (on in `-p`/SDK since 2.1.302) |
 | `ENABLE_PROMPT_CACHING_1H` | Use 1-hour prompt cache tier (v2.1.108+) | _unset_ |
 | `FORCE_PROMPT_CACHING_5M` | Force 5-minute cache tier (v2.1.108+) | _unset_ |
-| `CLAUDE_CODE_SUBAGENT_MODEL` | Model for subagents (e.g. `claude-sonnet-5-5`) | _unset_ |
+| `CLAUDE_CODE_SUBAGENT_MODEL` | Model for subagents (e.g. `sonnet`) | _unset_ |
 
 ---
 

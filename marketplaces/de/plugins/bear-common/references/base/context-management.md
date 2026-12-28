@@ -176,7 +176,7 @@ Diese Felder ermoeglichen die Optimierung von Kosten und Umfang der Sub-Agents.
 
 Claude Code kompaktiert den Kontext automatisch, wenn er sich den Fenstergrenzen naehert. Aeltere Nachrichten werden zusammengefasst, um Platz freizugeben.
 
-> **Append-only-Verlauf (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable/Mythos 5.1 und 5.2):** Eine frühere Nachricht zu ändern, `system` oder `tools` neu aufzubauen oder alte Turns an Ort und Stelle zusammenzufassen, macht die nachfolgenden Thinking-Blöcke ungültig. Am Ende des Verlaufs anhängen statt ihn umzuschreiben. Quelle: [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+> **Append-only-Verlauf (Opus und Sonnet 5.5 und 5.6, Haiku 5.5, Fable/Mythos 5.1 und 5.2):** Eine frühere Nachricht zu ändern, `system` oder `tools` neu aufzubauen oder alte Turns an Ort und Stelle zusammenzufassen, macht die nachfolgenden Thinking-Blöcke ungültig; Opus 5.6, Sonnet 5.6, Mythos 5.1 und Fable/Mythos 5.2 antworten dann immer mit einem 400-Fehler. Am Ende des Verlaufs anhängen statt ihn umzuschreiben. Quelle: [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Proaktive Kompaktierung
 
@@ -206,7 +206,7 @@ Den `PreCompact`-Hook verwenden, um kritischen Kontext vor einer Kompaktierung z
 
 ### PostCompact Hook
 
-Den `PostCompact`-Hook (v2.1.76+) verwenden, um kritischen Kontext nach einer Kompaktierung erneut einzufuegen:
+Der `PostCompact`-Hook (v2.1.76+) läuft nach der Kompaktierung, seine Ausgabe erreicht das Modell aber nie. Nur für Nebeneffekte wie ein Protokoll verwenden; zum erneuten Einfügen von Kontext siehe den nächsten Abschnitt:
 
 ```json
 {
@@ -216,7 +216,7 @@ Den `PostCompact`-Hook (v2.1.76+) verwenden, um kritischen Kontext nach einer Ko
         "matcher": "auto",
         "hooks": [{
           "type": "command",
-          "command": "cat .claude/context-essentials.md"
+          "command": "date >> .claude/compactions.log"
         }]
       }
     ]
@@ -359,15 +359,15 @@ Das Aufwandsniveau des Modells je nach Aufgabenkomplexität anpassen:
 | `/effort low` | Minimales Reasoning, schnelle Antworten | Einfache Aufgaben, Lookups, Klassifikation |
 | `/effort medium` | Standardtiefe | Standardimplementierung |
 | `/effort high` | Tieferes Reasoning | Komplexes Reasoning, Architektur |
-| `/effort xhigh` | Maximales Adaptive Thinking | Kritische Entscheidungen, komplexe Migrationen, ADR |
+| `/effort xhigh` | Sehr tiefes Reasoning (die tiefste Stufe ist `max`) | Kritische Entscheidungen, komplexe Migrationen, ADR |
 | `/effort ultracode` | Separater Toggle (v2.1.284+), Dynamic Workflows | Maximaler Code-Durchsatz — automatisierte Pipelines, Massengenerierung |
 
-> **Effort wechselt nicht das Modell:** Es steuert die Reasoning-Tiefe des aktuellen Modells; das Modell wählt man mit `/model`. Empfohlene Paare: `low` mit Haiku 5.5, `medium` mit Sonnet 5.5, `high`/`xhigh` mit Opus 5.5.
+> **Effort wechselt nicht das Modell:** Es steuert die Reasoning-Tiefe des aktuellen Modells; das Modell wählt man mit `/model`. Empfohlene Paare: `low` mit Haiku 5.5, `medium` mit Sonnet 5.6, `high`/`xhigh` mit Opus 5.6.
 
-> **Standard-Effort in Claude Code:** medium bei Fable 5.2, Opus 5.5, Sonnet 5.5 und Haiku 5.5; ältere Modelle haben andere Standardwerte (siehe Dokumentation „model config“). Die API hat eigene Standardwerte.
+> **Standard-Effort in Claude Code:** medium bei Fable 5.2, Opus 5.6, Sonnet 5.6 und Haiku 5.5 sowie bei Version 5.5 von Opus und Sonnet; ältere Modelle haben andere Standardwerte (siehe Dokumentation „model config“). Die API hat eigene Standardwerte.
 > **Fable 5.2** (`claude-fable-5-2`, $8/$40 pro Mtok) ist das aktuelle Fable-Modell, geeignet für kreative/narrative Agents; Fable 5.1 und Fable 5 bleiben verfügbar (Legacy). Bei Fable 5.2 (wie bei Mythos 5.2) ist das Denken immer aktiv (nur adaptive) und geht ab Effort `high` fast jeder Antwort voraus: Um es zu reduzieren, den Effort senken — eine Anweisung „antworte direkt“ reicht ab `medium` nicht aus. **Mythos** hat eingeschränkte Verfügbarkeit (nur Cyber Verification Program). Cache-Lesezugriffe kosten 5 % des Input-Preises bei Opus/Sonnet 5.5 und 2,5 % bei Fable/Mythos 5.1 und 5.2; 10 % bei den übrigen Modellen, darunter Fable 5 und Mythos 5 ([Pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
 
-> **Standard-Thinking und API-Migration:** Bei Sonnet 5.5 und Haiku 5.5 (wie bei den Legacy-Modellen Opus 5 und Sonnet 5) ist Thinking aktiv, wenn `thinking` fehlt: Content-Blöcke nach `type` statt nach Position auswählen und Spielraum in `max_tokens` lassen. Abschalten (`disabled`) lässt es sich nur bei Haiku 5.5 und Opus 5, bei Effort `high` oder niedriger; bei Sonnet 5.5 und Opus 5.5 liefert `disabled` einen 400-Fehler, und nur Sonnet 5.5 akzeptiert `between_tools`, die niedrigste Stufe. `budget_tokens` liefert seit Claude 4.7 einen 400-Fehler (stattdessen `effort` setzen), und das Vorbefüllen des letzten Assistant-Turns wird seit Claude 4.6 nicht mehr unterstützt. Quelle: [Prompting Best Practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+> **Standard-Thinking und API-Migration:** Bei Opus 5.6, Sonnet 5.6, Sonnet 5.5 und Haiku 5.5 (wie bei den Legacy-Modellen Opus 5 und Sonnet 5) ist Thinking aktiv, wenn `thinking` fehlt: Content-Blöcke nach `type` statt nach Position auswählen und Spielraum in `max_tokens` lassen. Abschalten (`disabled`) lässt es sich nur bei Haiku 5.5 und Opus 5, bei Effort `high` oder niedriger; bei Opus und Sonnet 5.5 und 5.6 liefert `disabled` einen 400-Fehler, und nur Sonnet 5.5 akzeptiert `between_tools`, die niedrigste Stufe. `budget_tokens` liefert seit Claude 4.7 einen 400-Fehler (stattdessen `effort` setzen), und das Vorbefüllen des letzten Assistant-Turns wird seit Claude 4.6 nicht mehr unterstützt. Quelle: [Prompting Best Practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Inaktivitaetswarnung (v2.1.84+)
 
@@ -636,9 +636,9 @@ Das `Monitor`-Tool ermoeglicht das Streamen von Ereignissen eines Hintergrundpro
 | Befehl | Modell | Verwendung |
 |--------|--------|------------|
 | `/model haiku` | Haiku 5.5 | Einfache Aufgaben, Klassifikation |
-| `/model sonnet` | Sonnet 5.5 | Standardaufgaben, Implementierung |
-| `/model opus` | Opus 5.5 | Komplexes Reasoning, Architektur |
-| `/model opusplan` | Opus 5.5 (Plan) / Sonnet 5.5 (Ausführung) | **Dynamisches Tiering**: Opus für Plan Mode, Sonnet für die Ausführung — optimiert das Kosten/Qualitäts-Verhältnis bei langen Aufgaben |
+| `/model sonnet` | Sonnet 5.6 | Standardaufgaben, Implementierung |
+| `/model opus` | Opus 5.6 | Komplexes Reasoning, Architektur |
+| `/model opusplan` | Opus 5.6 (Plan) / Sonnet 5.6 (Ausführung) | **Dynamisches Tiering**: Opus für Plan Mode, Sonnet für die Ausführung — optimiert das Kosten/Qualitäts-Verhältnis bei langen Aufgaben |
 
 ### Ausgabefilterung via Hooks
 
@@ -760,7 +760,7 @@ Dateien werden in alphabetischer Reihenfolge zusammengefuehrt, sodass Teams Konf
 Einstellung für **Zuverlässigkeit + Kosten**: bis zu 3 Fallback-Modelle werden der Reihe nach versucht, wenn das primäre überlastet/nicht verfügbar ist (entsprechendes `--fallback-model`-Flag, gilt auch für interaktive Sitzungen).
 
 ```json
-{ "fallbackModel": ["claude-sonnet-5-5", "claude-haiku-5-5"] }
+{ "fallbackModel": ["sonnet", "haiku"] }
 ```
 
 Für die 5 `opus`-Agents (security-auditor, database-architect, migration-specialist, ralph-conductor, tdd-coach) vermeidet dieser `opus → sonnet → haiku`-Fallback Unterbrechungen bei Opus-Spitzenlast, ohne die laufende Arbeit zu beeinträchtigen. Gebrauchsfertiges Beispiel in `.claude/settings.local.json.example`.
