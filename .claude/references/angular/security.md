@@ -569,6 +569,6 @@ describe('Security Tests', () => {
 ## Resources
 
 - [Angular Security Guide](https://angular.dev/best-practices/security)
-- [OWASP Top 10](https://owasp.org/Top10/)
+- [OWASP Top 10](https://top10.owasp.org/)
 - [OWASP Angular Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Angular_Security_Cheat_Sheet.html)
 - [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)

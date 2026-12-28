@@ -97,7 +97,7 @@ Para cada vulnerabilidade:
 
 ## Recursos
 
-- [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
+- [OWASP Top 10:2025](https://top10.owasp.org/2025/)
 - [CWE Top 25 (MITRE/CISA)](https://cwe.mitre.org/top25/)
 - [SLSA framework](https://slsa.dev/)
 - [OWASP ASVS 5.0](https://owasp.org/www-project-application-security-verification-standard/)

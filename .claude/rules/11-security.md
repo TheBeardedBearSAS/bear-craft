@@ -19,7 +19,7 @@ La sécurité est une **priorité absolue**. Références : **OWASP Top 10:2025*
 
 > La liste 2025 intègre SSRF dans A01, remonte Security Misconfiguration en A02, ajoute Supply Chain (A03, qui remplace « Vulnerable and Outdated Components ») et Exceptional Conditions (A10). Toujours référencer les 10 catégories. Code d'agents IA/LLM : OWASP Top 10 for Agentic Applications 2026 et OWASP Top 10 for LLM Applications 2026 (genai.owasp.org) ; exigences de vérification : OWASP ASVS 5.0.0.
 
-Sources : [OWASP Top 10:2025](https://owasp.org/Top10/2025/), [SLSA 1.2](https://slsa.dev/spec/v1.2/), [CycloneDX](https://cyclonedx.org/specification/overview/).
+Sources : [OWASP Top 10:2025](https://top10.owasp.org/2025/), [SLSA 1.2](https://slsa.dev/spec/v1.2/), [CycloneDX](https://cyclonedx.org/specification/overview/).
 
 ## Règles non-negociables
 

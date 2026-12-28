@@ -396,7 +396,7 @@ let app = Router::new()
 
 ## Sources
 
-- OWASP Top 10:2025: https://owasp.org/Top10/2025/
+- OWASP Top 10:2025: https://top10.owasp.org/2025/
 - OWASP Password Storage Cheat Sheet (Argon2id minimum 19 MiB / t=2 / p=1): https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
 - RFC 9457 (Problem Details), RFC 9449 (DPoP): https://www.rfc-editor.org/rfc/rfc9457
 - RustSec: https://rustsec.org/ ; cargo-deny: https://embarkstudios.github.io/cargo-deny/
