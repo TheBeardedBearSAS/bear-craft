@@ -8,7 +8,7 @@ const PROJECT_ROOT = path.resolve(__dirname, '../..');
 
 // Guard against a wrong OWASP Top 10:2025 ranking in the security rule loaded
 // at every session. Audit freshness 2026-10-13: 8/10 categories were misnumbered
-// and A08 was missing. Official list: https://owasp.org/Top10/2025/
+// and A08 was missing. Official list: https://top10.owasp.org/2025/
 const OFFICIAL_2025 = [
   /Broken Access Control/i,
   /Security Misconfiguration/i,

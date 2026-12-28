@@ -30,7 +30,7 @@ La sécurité est une **priorité absolue**. Ce document présente les principes
 
 ## OWASP Top 10:2025
 
-> **Source:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/) — publie novembre 2025.
+> **Source:** [OWASP Top 10:2025](https://top10.owasp.org/2025/) — publie novembre 2025.
 > Changements majeurs vs 2021 : SSRF consolidé dans A01, Security Misconfiguration remonte en A02, Software Supply Chain Failures nouveau en A03 (absorbe l'ancien « Vulnerable and Outdated Components »), Software or Data Integrity Failures en A08, Mishandling of Exceptional Conditions nouveau en A10.
 
 > **Listes connexes :** OWASP Top 10 for Agentic Applications 2026 (publié le 2025-12-09) et OWASP Top 10 for LLM Applications 2026 ([genai.owasp.org](https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/), v1.0, 2026-08-03) pour le code d'agents IA/LLM ; OWASP API Security Top 10:2023 pour les API ([api-security.owasp.org](https://api-security.owasp.org/)) ; OWASP ASVS 5.0.0 pour les exigences de vérification. **OWASP Agentic Skills Top 10 (AST10)** : projet OWASP Incubator (version 1.0-2026, https://owasp.org/www-project-agentic-skills-top-10/) qui recense les 10 risques majeurs des *skills* d'agents IA (couche d'exécution derrière MCP), mappés sur le modèle MAESTRO de la CSA — à consulter avant d'installer un skill tiers.
@@ -735,7 +735,7 @@ Utiliser les hooks Claude Code pour bloquer les patterns dangereux:
 
 ## Ressources
 
-- **OWASP Top 10:2025:** [owasp.org/Top10/2025/](https://owasp.org/Top10/2025/)
+- **OWASP Top 10:2025:** [top10.owasp.org/2025](https://top10.owasp.org/2025/)
 - **OWASP Cheat Sheets:** [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/)
 - **CWE Top 25:** [cwe.mitre.org/top25](https://cwe.mitre.org/top25/)
 - **NIST SP 800-63B-4:** [pages.nist.gov](https://pages.nist.gov/800-63-4/sp800-63b.html)

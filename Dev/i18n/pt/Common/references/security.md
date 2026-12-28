@@ -30,7 +30,7 @@ A segurança e uma **prioridade absoluta**. Este documento apresenta os princíp
 
 ## OWASP Top 10:2025
 
-> **Fonte:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/) — publicado novembro 2025.
+> **Fonte:** [OWASP Top 10:2025](https://top10.owasp.org/2025/) — publicado novembro 2025.
 > Principais mudanças vs 2021: SSRF consolidado em A01, Security Misconfiguration sobe para A02, Software Supply Chain Failures novo em A03 (absorve o antigo "Vulnerable and Outdated Components"), Software or Data Integrity Failures em A08, Mishandling of Exceptional Conditions novo em A10.
 
 > **Listas relacionadas:** OWASP Top 10 for Agentic Applications 2026 (publicado em 2025-12-09) e OWASP Top 10 for LLM Applications 2026 ([genai.owasp.org](https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/)) para código de agentes IA/LLM; OWASP API Security Top 10:2023 para APIs ([api-security.owasp.org](https://api-security.owasp.org/)); OWASP ASVS 5.0.0 para requisitos de verificação.
@@ -706,7 +706,7 @@ Antes de instalar um servidor MCP de terceiros:
 
 ## Recursos
 
-- **OWASP Top 10:2025:** [owasp.org/Top10/2025/](https://owasp.org/Top10/2025/)
+- **OWASP Top 10:2025:** [top10.owasp.org/2025](https://top10.owasp.org/2025/)
 - **OWASP Cheat Sheets:** [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/)
 - **CWE Top 25:** [cwe.mitre.org/top25](https://cwe.mitre.org/top25/)
 - **NIST SP 800-63B-4:** [pages.nist.gov](https://pages.nist.gov/800-63-4/sp800-63b.html)

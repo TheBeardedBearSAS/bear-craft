@@ -30,7 +30,7 @@ Security is an **absolute priority**. This document presents the general securit
 
 ## OWASP Top 10:2025
 
-> **Source:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/) — published November 2025.
+> **Source:** [OWASP Top 10:2025](https://top10.owasp.org/2025/) — published November 2025.
 > Key changes vs 2021: SSRF consolidated into A01, Security Misconfiguration moves up to A02, Software Supply Chain Failures new at A03 (absorbs the former "Vulnerable and Outdated Components"), Software or Data Integrity Failures at A08, Mishandling of Exceptional Conditions new at A10.
 
 > **Related lists:** OWASP Top 10 for Agentic Applications 2026 (published 2025-12-09) and OWASP Top 10 for LLM Applications 2026 ([genai.owasp.org](https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/)) for AI-agent/LLM code; OWASP API Security Top 10:2023 for APIs ([api-security.owasp.org](https://api-security.owasp.org/)); OWASP ASVS 5.0.0 for verification requirements.
@@ -708,7 +708,7 @@ Use Claude Code hooks to block dangerous patterns.
 
 ## Resources
 
-- **OWASP Top 10:2025:** [owasp.org/Top10/2025/](https://owasp.org/Top10/2025/)
+- **OWASP Top 10:2025:** [top10.owasp.org/2025](https://top10.owasp.org/2025/)
 - **OWASP Cheat Sheets:** [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/)
 - **CWE Top 25:** [cwe.mitre.org/top25](https://cwe.mitre.org/top25/)
 - **NIST SP 800-63B-4:** [pages.nist.gov](https://pages.nist.gov/800-63-4/sp800-63b.html)

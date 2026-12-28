@@ -173,4 +173,4 @@ When the plugin stores personal data, register exporters and erasers (`wp_privac
 - https://developer.wordpress.org/reference/classes/wpdb/prepare/
 - https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/#permissions-callback
 - https://developer.wordpress.org/plugins/privacy/
-- https://owasp.org/Top10/2025/
+- https://top10.owasp.org/2025/
