@@ -202,7 +202,7 @@ Utiliser le hook `PreCompact` pour sauvegarder le contexte critique avant une co
 
 ### Hook PostCompact
 
-Utiliser le hook `PostCompact` (v2.1.76+) pour re-injecter le contexte critique après une compaction:
+Le hook `PostCompact` (v2.1.76+) s'exécute après la compaction, mais sa sortie n'atteint jamais le modèle. Le réserver aux effets de bord comme un journal ; pour réinjecter du contexte, voir la section suivante :
 
 ```json
 {
@@ -212,7 +212,7 @@ Utiliser le hook `PostCompact` (v2.1.76+) pour re-injecter le contexte critique 
         "matcher": "auto",
         "hooks": [{
           "type": "command",
-          "command": "cat .claude/context-essentials.md"
+          "command": "date >> .claude/compactions.log"
         }]
       }
     ]
@@ -612,8 +612,8 @@ Utiliser `/model` pour changer de modèle selon la complexité de la tâche:
 | Commande | Modèle | Usage |
 |----------|--------|-------|
 | `/model haiku` | Haiku 5.5 | Tâches simples, classification |
-| `/model sonnet` | Sonnet 5.5 | Tâches standard, implémentation |
-| `/model opus` | Opus 5.5 | Raisonnement complexe, architecture |
+| `/model sonnet` | Sonnet 5.6 | Tâches standard, implémentation |
+| `/model opus` | Opus 5.6 | Raisonnement complexe, architecture |
 
 ### Filtrage de sortie via hooks PostToolUse
 

@@ -56,7 +56,7 @@
 # 2026-10-28 (release 8.27.0) : Claude Code recommandé/testé 2.1.296 → 2.1.312 (changelog 2.1.297–2.1.312 relu).
 
 meta:
-  lastUpdated: '2026-12-21'
+  lastUpdated: '2026-12-27'
 
 claudeCode:
   # minimum : plancher sécurité — couvre GHSA-5j29 (2.1.129), GHSA-7835 (2.1.163),
@@ -66,14 +66,15 @@ claudeCode:
   # puis 2.1.325 → 2.1.353 le 2026-12-21 (durcissements sans GHSA : find -prune -delete, xargs vs Bash(rm *), sandbox).
   # Ramené à 2.1.352 le 2026-12-27 : version du canal `stable`, que 2.1.353 excluait sans avis de sécurité à l'appui.
   minimum: '2.1.352'
-  recommended: '2.1.353'
-  testedUpTo: '2.1.353'
-  # Génération courante (2026-11) : Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (audit d'alignement 2026-11-10).
-  # Opus 4.8, Sonnet 5, Haiku 4.5, Fable 5 et Fable 5.1 restent disponibles mais sont legacy.
+  recommended: '2.1.358'
+  testedUpTo: '2.1.358'
+  # Génération courante (2026-12) : Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 (audit d'alignement 2026-12-27).
+  # Opus 5.6 et Sonnet 5.6 exigent Claude Code 2.1.354+, au-dessus de `minimum`.
+  # Opus 5.5, Sonnet 5.5, Opus 4.8, Sonnet 5, Haiku 4.5, Fable 5 et Fable 5.1 restent disponibles mais sont legacy.
   models:
-    opus: 'claude-opus-5-5'
-    sonnet: 'claude-sonnet-5-5'
-    sonnetPrev: 'claude-sonnet-5'
+    opus: 'claude-opus-5-6'
+    sonnet: 'claude-sonnet-5-6'
+    sonnetPrev: 'claude-sonnet-5-5'
     haiku: 'claude-haiku-5-5'
     fable: 'claude-fable-5-2'
   # Modèles à disponibilité limitée (Cyber Verification Program) : ni courants par défaut, ni legacy.
@@ -81,9 +82,11 @@ claudeCode:
     - 'claude-mythos-5-2'
     - 'claude-mythos-5-1'
     - 'claude-mythos-5'
-  # Legacy officiels encore disponibles (models overview, 2026-11-10). Prime sur `models`
+  # Legacy officiels encore disponibles (models overview, 2026-12-27). Prime sur `models`
   # (ex. sonnetPrev) pour scripts/scan-claude-claims.mjs.
   legacyModels:
+    - 'claude-opus-5-5'
+    - 'claude-sonnet-5-5'
     - 'claude-fable-5-1'
     - 'claude-fable-5'
     - 'claude-opus-5'
@@ -93,10 +96,10 @@ claudeCode:
     - 'claude-sonnet-5'
     - 'claude-sonnet-4-6'
     - 'claude-haiku-4-5-20251001'
-  # Prix par MTok entrée/sortie des modèles courants (models overview, 2026-11-10).
+  # Prix par MTok entrée/sortie des modèles courants (models overview, 2026-12-27).
   pricing:
-    claude-opus-5-5: '$4/$20'
-    claude-sonnet-5-5: '$2/$10'
+    claude-opus-5-6: '$4/$20'
+    claude-sonnet-5-6: '$2/$10'
     claude-haiku-5-5: '$0.10/$0.50'
     claude-fable-5-2: '$8/$40'
 

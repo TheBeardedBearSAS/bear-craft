@@ -74,7 +74,7 @@ Claude Code supporte 24 événements de hook (8 ajoutés dans les versions réce
 | **PreToolUse** | Avant l'exécution de l'outil | Bloquer les commandes dangereuses, réécrire avec RTK |
 | **PostToolUse** | Après l'exécution de l'outil | Filtrer les sorties verbeuses, résumer les résultats |
 | **PreCompact** | Avant la compaction du contexte | Sauvegarder le contexte critique ; le code de sortie 2 bloque la compaction (v2.1.105+) |
-| **PostCompact** | Après la compaction du contexte | Réinjecter le contexte essentiel |
+| **PostCompact** | Après la compaction du contexte | Effets de bord comme un journal (la sortie n'atteint pas le modèle) |
 | **SessionStart** | Au démarrage d'une session | Charger les essentiels du contexte, configurer l'environnement |
 | **StopFailure** | Lors d'un arrêt inattendu | Sauvegarder l'état, alerter sur les échecs |
 | **Notification** | Sur les événements de notification | Alertes personnalisées |

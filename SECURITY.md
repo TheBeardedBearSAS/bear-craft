@@ -54,14 +54,14 @@ If you discover a security vulnerability in Bear Craft, please report it respons
 
 When using Bear Craft:
 
-- Keep Claude Code at or above the security minimum (2.1.352+; 2.1.353 recommended).
+- Keep Claude Code at or above the security minimum (2.1.352+; 2.1.358 recommended).
 - Review agent permissions in `.claude/settings.json` before granting access.
 - Never commit sensitive data (API keys, tokens) in BMAD configuration files.
 - Use the sandbox mode to restrict skill directory writes.
 
 ### Known CVE Fixes (Claude Code)
 
-Claude Code v2.1.325+ (bear-craft security minimum) includes critical security fixes:
+Claude Code v2.1.352+ (bear-craft security minimum) includes critical security fixes:
 
 | CVE | Severity | Fixed In | Description |
 |-----|----------|----------|-------------|

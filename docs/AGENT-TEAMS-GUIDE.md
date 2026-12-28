@@ -8,9 +8,9 @@ Agent Teams (Claude Code v2.1.32+ Research Preview) enables multi-agent coordina
 
 | Requirement | Minimum Version | Check |
 |-------------|-----------------|-------|
-| Claude Code | v2.1.352+ (v2.1.353 recommended, security advisories through CVE-2026-86063 patched) | `claude --version` |
+| Claude Code | v2.1.352+ (v2.1.358 recommended, security advisories through CVE-2026-86063 patched) | `claude --version` |
 | Environment variable | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` (must be enabled explicitly) | `echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` |
-| Claude model | Opus 5.5 (recommended for leader) | Model selector in Claude Code |
+| Claude model | Opus 5.6 (recommended for leader) | Model selector in Claude Code |
 
 **Important:** Agent Teams is no longer always-on. You must explicitly enable it:
 
@@ -137,8 +137,8 @@ Each parallel agent incurs overhead from:
 
 | Model | Input ($/M tokens) | Output ($/M tokens) | Best For |
 |-------|--------------------|--------------------|----------|
-| Opus 5.5 | $4.00 | $20.00 | Team leader, complex reasoning |
-| Sonnet 5.5 | $2.00 | $10.00 | Worker agents, balanced cost/quality |
+| Opus 5.6 | $4.00 | $20.00 | Team leader, complex reasoning |
+| Sonnet 5.6 | $2.00 | $10.00 | Worker agents, balanced cost/quality |
 | Haiku 5.5 | $0.10 | $0.50 | Cost-optimized workers, simple checks (≤ 100K-token prompts; $0.50/$2.50 above) |
 
 > Prices as of 2026-10-13 — see [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing).

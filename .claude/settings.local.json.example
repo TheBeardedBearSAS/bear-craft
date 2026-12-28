@@ -1,13 +1,13 @@
 {
-  "$schema": "https://docs.claude.ai/reference/settings-schema.json",
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
     "CLAUDE_CODE_FORK_SUBAGENT": "1",
     "ENABLE_PROMPT_CACHING_1H": "1"
   },
   "fallbackModel": [
-    "claude-sonnet-5-5",
-    "claude-haiku-5-5"
+    "sonnet",
+    "haiku"
   ],
   "hooks": {
     "PreToolUse": [

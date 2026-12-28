@@ -176,7 +176,7 @@ Ces champs permettent d'optimiser les coûts et le scope des sous-agents.
 
 Claude Code compacte automatiquement le contexte quand il approche les limites de la fenêtre. Les messages anciens sont resumes pour libérer de l'espace.
 
-> **Historique append-only (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable/Mythos 5.1 et 5.2) :** modifier un message antérieur, reconstruire `system` ou `tools`, ou résumer d'anciens tours sur place invalide les blocs de thinking suivants. Ajouter en fin d'historique plutôt que réécrire. Source : [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+> **Historique append-only (Opus et Sonnet 5.5 et 5.6, Haiku 5.5, Fable/Mythos 5.1 et 5.2) :** modifier un message antérieur, reconstruire `system` ou `tools`, ou résumer d'anciens tours sur place invalide les blocs de thinking suivants ; Opus 5.6, Sonnet 5.6, Mythos 5.1 et Fable/Mythos 5.2 répondent alors toujours par une erreur 400. Ajouter en fin d'historique plutôt que réécrire. Source : [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Compaction proactive
 
@@ -206,7 +206,7 @@ Utiliser le hook `PreCompact` pour sauvegarder le contexte critique avant une co
 
 ### Hook PostCompact
 
-Utiliser le hook `PostCompact` (v2.1.76+) pour re-injecter le contexte critique après une compaction:
+Le hook `PostCompact` (v2.1.76+) s'exécute après la compaction, mais sa sortie n'atteint jamais le modèle. Le réserver aux effets de bord comme un journal ; pour réinjecter du contexte, voir la section suivante :
 
 ```json
 {
@@ -216,7 +216,7 @@ Utiliser le hook `PostCompact` (v2.1.76+) pour re-injecter le contexte critique 
         "matcher": "auto",
         "hooks": [{
           "type": "command",
-          "command": "cat .claude/context-essentials.md"
+          "command": "date >> .claude/compactions.log"
         }]
       }
     ]
@@ -359,15 +359,15 @@ Ajuster le niveau d'effort du modèle selon la complexité de la tâche:
 | `/effort low` | Raisonnement minimal, réponses rapides | Tâches simples, lookups, classification |
 | `/effort medium` | Profondeur standard | Implémentation standard |
 | `/effort high` | Raisonnement approfondi | Raisonnement complexe, architecture |
-| `/effort xhigh` | Adaptive thinking au maximum | Décisions critiques, migrations complexes, ADR |
+| `/effort xhigh` | Raisonnement très approfondi (le niveau le plus profond est `max`) | Décisions critiques, migrations complexes, ADR |
 | `/effort ultracode` | Toggle séparé (v2.1.284+), Dynamic Workflows | Débit de code maximal — pipelines automatisés, génération massive |
 
-> **L'effort ne change pas de modèle :** il règle la profondeur de raisonnement du modèle courant ; le modèle se choisit avec `/model`. Couples conseillés : `low` sur Haiku 5.5, `medium` sur Sonnet 5.5, `high`/`xhigh` sur Opus 5.5.
+> **L'effort ne change pas de modèle :** il règle la profondeur de raisonnement du modèle courant ; le modèle se choisit avec `/model`. Couples conseillés : `low` sur Haiku 5.5, `medium` sur Sonnet 5.6, `high`/`xhigh` sur Opus 5.6.
 
-> **Effort par défaut dans Claude Code :** medium sur Fable 5.2, Opus 5.5, Sonnet 5.5 et Haiku 5.5 ; les modèles plus anciens ont d'autres défauts (voir la documentation « model config »). L'API a ses propres défauts.
+> **Effort par défaut dans Claude Code :** medium sur Fable 5.2, Opus 5.6, Sonnet 5.6 et Haiku 5.5, ainsi que sur la version 5.5 d'Opus et de Sonnet ; les modèles plus anciens ont d'autres défauts (voir la documentation « model config »). L'API a ses propres défauts.
 > **Fable 5.2** (`claude-fable-5-2`, 8 $/40 $ par Mtok) est le modèle Fable actuel, adapté aux agents créatifs/narratifs ; Fable 5.1 et Fable 5 restent disponibles (legacy). Sur Fable 5.2 (comme sur Mythos 5.2), la réflexion est toujours active (mode adaptive seul) et, à `high` et au-delà, précède presque chaque réponse : pour la réduire, baisser l'effort — une consigne « réponds directement » ne suffit pas à `medium` et au-delà. **Mythos** est en disponibilité limitée (Cyber Vérification Program uniquement). La lecture de cache coûte 5 % du prix d'entrée sur Opus/Sonnet 5.5 et 2,5 % sur Fable/Mythos 5.1 et 5.2 ; 10 % sur les autres modèles, dont Fable 5 et Mythos 5 ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
 
-> **Thinking par défaut et migration API :** sur Sonnet 5.5 et Haiku 5.5 (comme les modèles *legacy* Opus 5 et Sonnet 5), le thinking est actif quand `thinking` est omis : sélectionner les blocs par `type` et non par position, et garder de la marge dans `max_tokens`. Il ne se désactive (`disabled`) que sur Haiku 5.5 et Opus 5, à effort `high` ou moins ; sur Sonnet 5.5 et Opus 5.5, `disabled` renvoie une erreur 400, et seul Sonnet 5.5 accepte `between_tools`, le réglage minimal. `budget_tokens` renvoie une erreur 400 depuis Claude 4.7 (régler l'`effort` à la place), et le préremplissage du dernier tour assistant n'est plus supporté depuis Claude 4.6. Source : [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+> **Thinking par défaut et migration API :** sur Opus 5.6, Sonnet 5.6, Sonnet 5.5 et Haiku 5.5 (comme les modèles *legacy* Opus 5 et Sonnet 5), le thinking est actif quand `thinking` est omis : sélectionner les blocs par `type` et non par position, et garder de la marge dans `max_tokens`. Il ne se désactive (`disabled`) que sur Haiku 5.5 et Opus 5, à effort `high` ou moins ; sur Opus et Sonnet 5.5 et 5.6, `disabled` renvoie une erreur 400, et seul Sonnet 5.5 accepte `between_tools`, le réglage minimal. `budget_tokens` renvoie une erreur 400 depuis Claude 4.7 (régler l'`effort` à la place), et le préremplissage du dernier tour assistant n'est plus supporté depuis Claude 4.6. Source : [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Alerte d'inactivité (v2.1.84+)
 
@@ -636,9 +636,9 @@ Utiliser `/model` pour changer de modèle selon la complexité de la tâche:
 | Commande | Modèle | Usage |
 |----------|--------|-------|
 | `/model haiku` | Haiku 5.5 | Tâches simples, classification |
-| `/model sonnet` | Sonnet 5.5 | Tâches standard, implémentation |
-| `/model opus` | Opus 5.5 | Raisonnement complexe, architecture |
-| `/model opusplan` | Opus 5.5 (plan) / Sonnet 5.5 (exécution) | **Tiering dynamique** : Opus pour le Plan Mode, Sonnet pour l'exécution — optimise le ratio coût/qualité sur les tâches longues |
+| `/model sonnet` | Sonnet 5.6 | Tâches standard, implémentation |
+| `/model opus` | Opus 5.6 | Raisonnement complexe, architecture |
+| `/model opusplan` | Opus 5.6 (plan) / Sonnet 5.6 (exécution) | **Tiering dynamique** : Opus pour le Plan Mode, Sonnet pour l'exécution — optimise le ratio coût/qualité sur les tâches longues |
 
 ### Filtrage de sortie via hooks PostToolUse
 
@@ -760,7 +760,7 @@ Les fichiers sont fusionnes par ordre alphabétique, permettant aux équipes de 
 Réglage **fiabilité + coût** : jusqu'à 3 modèles de repli essayés dans l'ordre quand le primaire est surchargé/indisponible (flag équivalent `--fallback-model`, s'applique aussi aux sessions interactives).
 
 ```json
-{ "fallbackModel": ["claude-sonnet-5-5", "claude-haiku-5-5"] }
+{ "fallbackModel": ["sonnet", "haiku"] }
 ```
 
 Pour les 5 agents `opus` (security-auditor, database-architect, migration-specialist, ralph-conductor, tdd-coach), ce repli `opus → sonnet → haiku` évite les interruptions en pic de charge Opus sans dégrader le travail courant. Exemple prêt à l'emploi dans `.claude/settings.local.json.example`.
@@ -785,7 +785,7 @@ Pour les 5 agents `opus` (security-auditor, database-architect, migration-specia
 
 **RTK (Rust Token Killer) :** proxy CLI qui réduit la consommation de tokens de 60 à 90 % sur les commandes de développement. Installation : `rtk init -g`.
 
-**Modèle des sous-agents :** `export CLAUDE_CODE_SUBAGENT_MODEL="claude-sonnet-5-5"` — 40 à 60 % de réduction des coûts.
+**Modèle des sous-agents :** `export CLAUDE_CODE_SUBAGENT_MODEL="sonnet"` — 40 à 60 % de réduction des coûts.
 
 **Hooks d'optimisation :**
 
@@ -801,7 +801,7 @@ Templates disponibles dans `.claude/templates/hooks/` : `output-filter.json`, `p
 | Optimisation | Économie |
 |---|---|
 | RTK + ultra-compact | 60 à 90 % sur les sorties CLI |
-| SUBAGENT_MODEL=claude-sonnet-5-5 | 40 à 60 % du coût des sous-agents |
+| SUBAGENT_MODEL=sonnet | 40 à 60 % du coût des sous-agents |
 | ENABLE_PROMPT_CACHING_1H | -40 % sur les sessions répétitives (actif par défaut dans settings.json) |
 | fallbackModel | Fiabilité d'Opus — pas d'interruption de session (actif par défaut dans settings.json) |
 | Hook PostToolUse (Bash+Read) | Réduit la pollution du contexte (5K à 50K tokens par session sur les gros fichiers) |

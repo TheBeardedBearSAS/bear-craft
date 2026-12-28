@@ -74,7 +74,7 @@ Claude Code supports 24 hook events (8 added in recent Claude Code versions) for
 | **PreToolUse** | Before tool execution | Block dangerous commands, rewrite with RTK |
 | **PostToolUse** | After tool execution | Filter verbose output, summarize results |
 | **PreCompact** | Before context compaction | Save critical context; exit code 2 blocks compaction (v2.1.105+) |
-| **PostCompact** | After context compaction | Re-inject essential context |
+| **PostCompact** | After context compaction | Side effects such as logging (output never reaches the model) |
 | **SessionStart** | On session start | Load context essentials, setup environment |
 | **StopFailure** | On unexpected stop | Save state, alert on failures |
 | **Notification** | On notification events | Custom alerting |
