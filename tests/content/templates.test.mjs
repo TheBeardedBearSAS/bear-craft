@@ -39,6 +39,14 @@ describe('template content validation', () => {
       expect(settings.permissions.deny.length).toBeGreaterThan(0);
     });
 
+    // Exact rules only: `make --eval=…` and `make -f …` run arbitrary code.
+    it('pre-approves make for exact check targets only', () => {
+      const settings = JSON.parse(fs.readFileSync(templatePath, 'utf8'));
+      const makeRules = settings.permissions.allow.filter((rule) => rule.startsWith('Bash(make'));
+      expect(makeRules).toContain('Bash(make test)');
+      for (const rule of makeRules) expect(rule).toMatch(/^Bash\(make [a-z-]+\)$/);
+    });
+
     it('deny list blocks dangerous patterns', () => {
       const settings = JSON.parse(fs.readFileSync(templatePath, 'utf8'));
       const deny = settings.permissions.deny;
@@ -120,7 +128,6 @@ describe('template content validation', () => {
       const settings = JSON.parse(fs.readFileSync(templatePath, 'utf8'));
       expect(settings.permissions.allow).toBeInstanceOf(Array);
       expect(settings.permissions.allow).toContain('Bash(git:*)');
-      expect(settings.permissions.allow).toContain('Bash(npm:*)');
       expect(settings.permissions.allow).toContain('Bash(docker:*)');
       expect(settings.permissions.allow).toContain('WebSearch');
       expect(settings.permissions.allow).toContain('WebFetch');
@@ -128,7 +135,7 @@ describe('template content validation', () => {
 
     // `bash -c "…"`, `python3 -c "…"` or `xargs …` run any command: an allow rule on them
     // bypasses the deny list (https://code.claude.com/docs/en/permissions.md).
-    it.each(['bash', 'python3', 'node', 'xargs', 'curl'])('does not pre-approve %s', (command) => {
+    it.each(['bash', 'python3', 'node', 'xargs', 'curl', 'npx', 'npm', 'make'])('does not pre-approve %s', (command) => {
       const settings = JSON.parse(fs.readFileSync(templatePath, 'utf8'));
       expect(settings.permissions.allow).not.toContain(`Bash(${command}:*)`);
     });

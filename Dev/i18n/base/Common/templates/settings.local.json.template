@@ -4,9 +4,6 @@
   "permissions": {
     "allow": [
       "Bash(git:*)",
-      "Bash(make:*)",
-      "Bash(npm:*)",
-      "Bash(npx:*)",
       "Bash(chmod:*)",
       "Bash(find:*)",
       "Bash(ls:*)",
