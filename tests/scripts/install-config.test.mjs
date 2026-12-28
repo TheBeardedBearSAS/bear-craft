@@ -142,7 +142,6 @@ describe('install_config() in install-common-rules.sh', { timeout: 60000 }, () =
 
     // Verify wildcard patterns
     expect(localSettings.permissions.allow).toContain('Bash(git:*)');
-    expect(localSettings.permissions.allow).toContain('Bash(npm:*)');
     expect(localSettings.permissions.allow).toContain('Bash(docker:*)');
     expect(localSettings.permissions.allow).toContain('WebSearch');
   });

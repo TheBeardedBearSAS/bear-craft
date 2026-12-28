@@ -20,7 +20,12 @@
       "Grep",
       "__STACK_PERMISSIONS__",
       "Bash(git:*)",
-      "Bash(make:*)",
+      "Bash(make test)",
+      "Bash(make test-unit)",
+      "Bash(make test-integration)",
+      "Bash(make test-coverage)",
+      "Bash(make lint)",
+      "Bash(make quality)",
       "Bash(docker compose:*)"
     ],
     "deny": [

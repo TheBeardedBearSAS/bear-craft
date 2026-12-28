@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - **Permission templates**: `bash`, `python3`, `node`, `xargs` and `curl` are no longer pre-approved in `settings.local.json`. Each can run or fetch arbitrary code, which bypassed the deny list. Claude Code now asks before these commands. An existing `settings.local.json` is never overwritten: remove these entries by hand to get the same protection.
+- **Package runners**: `npx`, `npm` and `make` are no longer pre-approved as a whole. JavaScript stacks keep `npm run`, `npm test` and their own `npx` tools. The shared settings allow `make test`, `test-unit`, `test-integration`, `test-coverage`, `lint` and `quality`, without extra arguments. Other commands, such as `npm install` or `make up`, now ask first. Existing settings files are kept as they are.
 - **Force push**: `--force` and `-f` are now denied anywhere in a `git push` command, not only right after `push`.
 
 ### Changed
