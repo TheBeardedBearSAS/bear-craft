@@ -46,6 +46,23 @@ describe('template content validation', () => {
       expect(deny).toContain('Bash(sudo:*)');
       expect(deny.some((d) => d.includes('.env'))).toBe(true);
     });
+
+    it.each([
+      'git push --force',
+      'git push -f',
+      'git push origin main --force',
+      'git push origin main -f',
+      'git push -u origin main --force-with-lease',
+    ])('deny list blocks "%s"', (command) => {
+      const settings = JSON.parse(fs.readFileSync(templatePath, 'utf8'));
+      const matches = (rule) => {
+        const pattern = rule.match(/^Bash\((.*)\)$/)?.[1];
+        if (!pattern) return false;
+        const regex = pattern.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&'));
+        return new RegExp(`^${regex.join('.*')}$`).test(command);
+      };
+      expect(settings.permissions.deny.some(matches)).toBe(true);
+    });
   });
 
   // Claude Code reads hook `timeout` in SECONDS (default 60). Values like 5000
@@ -107,6 +124,13 @@ describe('template content validation', () => {
       expect(settings.permissions.allow).toContain('Bash(docker:*)');
       expect(settings.permissions.allow).toContain('WebSearch');
       expect(settings.permissions.allow).toContain('WebFetch');
+    });
+
+    // `bash -c "…"`, `python3 -c "…"` or `xargs …` run any command: an allow rule on them
+    // bypasses the deny list (https://code.claude.com/docs/en/permissions.md).
+    it.each(['bash', 'python3', 'node', 'xargs', 'curl'])('does not pre-approve %s', (command) => {
+      const settings = JSON.parse(fs.readFileSync(templatePath, 'utf8'));
+      expect(settings.permissions.allow).not.toContain(`Bash(${command}:*)`);
     });
 
     it('has reasonable number of wildcards (< 50)', () => {

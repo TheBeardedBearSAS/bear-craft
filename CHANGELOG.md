@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Permission templates**: `bash`, `python3`, `node`, `xargs` and `curl` are no longer pre-approved in `settings.local.json`. Each can run or fetch arbitrary code, which bypassed the deny list. Claude Code now asks before these commands. An existing `settings.local.json` is never overwritten: remove these entries by hand to get the same protection.
+- **Force push**: `--force` and `-f` are now denied anywhere in a `git push` command, not only right after `push`.
+
 ### Changed
 
 - **Settings template**: the model settings now use the aliases `opus`, `sonnet` and `haiku` instead of fixed model IDs. Each machine runs the version its Claude Code resolves, so the model can change without a Bear Craft update.
